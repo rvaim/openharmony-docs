@@ -1301,9 +1301,6 @@ Represents the station information. This information contains details about the 
 | macAddress | string | No| No| MAC address.|
 | macAddressType<sup>10+</sup> | [DeviceAddressType](js-apis-wifiManager.md#deviceaddresstype10) | No| Yes| MAC address type.|
 | ipAddress | string | No| No| IP address.|
-| reasonCode | number | No| No| The reason code of the device disconnection, as defined by the IEEE 802.11 protocol. The default value is 1. Vehicle products return the real reason code; other products return the default value. |
-| locallyGenerated | boolean | No| No| Whether the disconnection is initiated by the local device. The default value is false. Vehicle products return the real value; other products return the default value. |
-| rssi | number | No| No| The Received Signal Strength Indicator (RSSI) in dBm when the device disconnected. The default value is -127. Vehicle products return the real RSSI; other products return the default value. |
 
 ## wifiManager.addHotspotBlockList<sup>11+</sup>
 
