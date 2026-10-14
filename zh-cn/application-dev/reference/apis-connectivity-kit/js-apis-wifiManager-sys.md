@@ -1301,6 +1301,9 @@ try {
 | macAddress | string | 否 | 否 | MAC地址。 |
 | macAddressType<sup>10+</sup> | [DeviceAddressType](js-apis-wifiManager.md#deviceaddresstype10) | 否 | 是 | MAC地址类型。 |
 | ipAddress | string | 否 | 否 | IP地址。 |
+| reasonCode | number | 否 | 否 | 断开原因码，由IEEE 802.11协议定义，默认值：1。仅车产品返回真实值，其他产品固定返回默认值。 |
+| locallyGenerated | boolean | 否 | 否 | 断开是否由本地设备发起，默认值：false。仅车产品返回真实值，其他产品固定返回默认值。 |
+| rssi | number | 否 | 否 | 设备断开时的信号强度，单位dBm，默认值：-127。仅车产品返回真实值，其他产品固定返回默认值。 |
 
 ## wifiManager.addHotspotBlockList<sup>11+</sup>
 
