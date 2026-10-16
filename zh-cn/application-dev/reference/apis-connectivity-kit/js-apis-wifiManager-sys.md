@@ -1321,7 +1321,7 @@ addHotspotBlockList(stationInfo: StationInfo): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| stationInfo | [StationInfo](#stationinfo) | 是 | 将添加到热点的阻止列表中的设备。|
+| stationInfo | [StationInfo](#stationinfo) | 是 | 将添加到热点的阻止列表中的设备。 |
 
 **错误码：**
 
