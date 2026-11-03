@@ -71,7 +71,7 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })
-          .enableNativeMediaPlayer({ enable: true, shouldOverlay: true })
+          .enableNativeMediaPlayer({ enable: true, shouldOverlay: false }
       }
     }
   }
@@ -525,7 +525,6 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
   // 实现 webview.NativeMediaPlayerBridge 接口。
   // ArkWeb 内核调用该类的方法来对 NativeMediaPlayer 进行播控。
   class NativeMediaPlayerImpl implements webview.NativeMediaPlayerBridge {
-    // ... 实现 NativeMediaPlayerBridge 里的接口方法 ...
     private surfaceId: string;
     mediaSource: string;
     private mediaHandler: webview.NativeMediaPlayerHandler;
@@ -994,7 +993,7 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
   }
   ```
 
-- 应用侧代码，视频播放示例：./PlayerDemo.ets。XComponent创建方法请参考[自定义渲染(XComponent)](../ui/napi-xcomponent-guidelines.md)。
+- 应用侧代码，视频播放示例，./PlayerDemo.ets。XComponent创建方法请参考[自定义渲染(XComponent)](../ui/napi-xcomponent-guidelines.md)。
 
 <!-- @[Video Playback Sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/PlayerDemo.ets) -->
 
