@@ -491,7 +491,7 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
 
   ```ts
   // xxxAbility.ets
-  
+
   import { UIAbility } from '@kit.AbilityKit';
   import { window } from '@kit.ArkUI';
 
