@@ -71,7 +71,7 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })
-          .enableNativeMediaPlayer({ enable: true, shouldOverlay: false }
+          .enableNativeMediaPlayer({ enable: true, shouldOverlay: false })
       }
     }
   }
