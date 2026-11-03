@@ -61,6 +61,7 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
 
 <!-- @[Enable Native_Media_Player](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/Index.ets) -->
   ```ts
+  // xxx.ets
   import { webview } from '@kit.ArkWeb';
 
   @Entry
@@ -489,6 +490,8 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
 <!-- @[save the UIContext](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
   ```ts
+  // xxxAbility.ets
+  
   import { UIAbility } from '@kit.AbilityKit';
   import { window } from '@kit.ArkUI';
 
@@ -518,6 +521,7 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
 <!-- @[AVPlayer for Web Playback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/Index.ets) -->
 
   ```ts
+  // Index.ets
   import { webview } from '@kit.ArkWeb';
   import { BuilderNode, FrameNode, NodeController, NodeRenderType } from '@kit.ArkUI';
   import { AVPlayerDemo, AVPlayerListener } from './PlayerDemo';
