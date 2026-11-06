@@ -60,23 +60,27 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
 需要先通过[enableNativeMediaPlayer](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativemediaplayer12)接口开启接管网页媒体播放的功能。
 
 <!-- @[Enable Native_Media_Player](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/Index.ets) -->
-  ```ts
-  // xxx.ets
-  import { webview } from '@kit.ArkWeb';
 
-  @Entry
-  @Component
-  struct WebComponent {
-    controller: webview.WebviewController = new webview.WebviewController();
+``` TypeScript
+import { webview } from '@kit.ArkWeb';
+// ...
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
 
-    build() {
-      Column() {
-        Web({ src: 'www.example.com', controller: this.controller })
-          .enableNativeMediaPlayer({ enable: true, shouldOverlay: false })
+  // ...
+  build() {
+    Column() {
+      // ...
+        Web({ src: $rawfile('main.html'), controller: this.controller })
+          .cacheMode(CacheMode.Online)
+          .enableNativeMediaPlayer({ enable: true, shouldOverlay: true })
+          // ...
       }
     }
   }
-  ```
+```
 
 ### 创建本地播放器(NativeMediaPlayer)
 
