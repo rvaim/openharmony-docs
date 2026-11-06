@@ -487,6 +487,9 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
         "name" : "ohos.permission.INTERNET"
       }
     ]
+  ```
+
+- 在应用启动阶段保存[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)。
 <!-- @[save the UIContext](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
 ``` TypeScript
