@@ -487,34 +487,39 @@ ArkWeb内核需要本地播放器的状态信息来更新到网页（例如：�
         "name" : "ohos.permission.INTERNET"
       }
     ]
-  ```
-
-- 在应用启动阶段保存[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)。
-
 <!-- @[save the UIContext](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
-  ```ts
-  // xxxAbility.ets
+``` TypeScript
+import { UIAbility } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
+import { fileIo } from '@kit.CoreFileKit';
 
-  import { UIAbility } from '@kit.AbilityKit';
-  import { window } from '@kit.ArkUI';
-
-  export default class EntryAbility extends UIAbility {
-    onWindowStageCreate(windowStage: window.WindowStage): void {
-      windowStage.loadContent('pages/Index', (err, data) => {
-        if (err && err.code) {
-          return;
-        }
-        
-        let mainWindow = windowStage.getMainWindowSync();
-        if (mainWindow) {
-          // 保存UIContext， 在后续的同层渲染绘制中使用。
-          AppStorage.setOrCreate<UIContext>("UIContext", mainWindow.getUIContext());
-        } else {
-          console.error("Failed to get the main window");
-        }
-      });
+export default class EntryAbility extends UIAbility {
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    try {
+      fileIo.rmdirSync(this.context.cacheDir + '/web/Cache');
+    } catch (err) {
+      console.error(`Failed to remove web cache: ${err}`);
     }
+
+    windowStage.loadContent('pages/Index', (err, data) => {
+      if (err && err.code) {
+        return;
+      }
+
+      let mainWindow = windowStage.getMainWindowSync();
+      if (mainWindow) {
+        // 保存UIContext， 在后续的同层渲染绘制中使用。
+        AppStorage.setOrCreate<UIContext>('UIContext', mainWindow.getUIContext());
+      } else {
+        console.error('Failed to get the main window');
+      }
+    });
+  }
+
+  // ... 其他需要重写的方法 ...
+}
+```
 
     // ... 其他需要重写的方法 ...
   }
