@@ -1015,7 +1015,7 @@ struct WebComponent {
 
 - 应用侧代码，视频播放示例，./PlayerDemo.ets。XComponent创建方法请参考[自定义渲染(XComponent)](../ui/napi-xcomponent-guidelines.md)。
 
-<!-- @[Video Playback Sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/PlayerDemo.ets) -->
+<!-- @[Video Playback Sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/PlayerDemo.ets) --> 
 
 ``` TypeScript
 import { media } from '@kit.MediaKit';
