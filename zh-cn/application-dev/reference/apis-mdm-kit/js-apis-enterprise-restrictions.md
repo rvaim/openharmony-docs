@@ -1327,7 +1327,7 @@ try {
 | SUPER_PRIVACY   | 53   | 超级隐私模式。禁用后无法打开超级隐私模式。当前仅支持手机、平板设备使用。<br>**起始版本：** 26.0.1 |
 | CONTROL_CENTER   | 59   | 控制中心。禁用后手机、平板设备无法通过屏幕右上方下滑手势打开控制中心，PC/2in1设备无法通过点击任务栏控制中心图标方式进入，也无法使用控制中心中的快捷开关（如Wi-Fi、蓝牙、音量、亮度调节等）功能。<br>**起始版本：** 26.1.0 |
 | NOTIFICATION_CENTER   | 60   | 通知中心。禁用后手机、平板设备无法通过屏幕左上方下滑手势打开通知中心，PC/2in1设备无法通过点击任务栏通知中心图标方式进入，也无法查看、清除通知中心的通知消息。<br>**起始版本：** 26.1.0 |
-| PARENT_CONTROL   | 61   | 健康使用设备能力。禁用后无法打开未成年人模式，点击设置中的健康使用设备菜单项会进入空白页，调用[addHiddenSettingsMenu](./js-apis-enterprise-deviceSettings.md)接口，传入[DIGITAL_BALANCE](./js-apis-enterprise-deviceSettings.md#settingsmenu24)参数，隐藏设置的“健康使用设备”入口。<br>**起始版本：** 26.1.0 |
+| PARENT_CONTROL   | 61   | 健康使用设备能力。禁用后无法打开未成年人模式，点击设置中的健康使用设备菜单项会进入空白页，调用[addHiddenSettingsMenu](./js-apis-enterprise-deviceSettings.md#devicesettingsaddhiddensettingsmenu24)接口，传入[DIGITAL_BALANCE](./js-apis-enterprise-deviceSettings.md#settingsmenu24)参数，隐藏设置的“健康使用设备”入口。<br>**起始版本：** 26.1.0 |
 
 ## FeatureForAccount
 
