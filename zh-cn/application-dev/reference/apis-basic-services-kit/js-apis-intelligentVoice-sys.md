@@ -3,7 +3,7 @@
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: AI-->
 <!--Owner: @y00416036-->
-<!--Designer: @jinjunwen-->
+<!--Designer: @anspires2018-->
 <!--Tester: @gx1016-->
 <!--Adviser: @fang-jinxu-->
 
