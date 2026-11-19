@@ -732,7 +732,7 @@ restoreAllPolicies(iccid: string): Promise\<void>
  
 **错误码：**
  
-以下错误码的详细介绍请参见[网络连接管理错误码](errorcode-net-connection.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[策略管理错误码](errorcode-net-connection.md)和[通用错误码](../errorcode-universal.md)。
  
 | 错误码 ID | 错误信息                                     |
 | --------- | -------------------------------------------- |
