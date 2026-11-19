@@ -567,7 +567,7 @@ updateIfacesStats(iface: string, start: number, end: number, stats: NetStatsInfo
 | iface       | string                  | 是  | 更新的目标网卡名。                               |
 | start       | number                  | 是  | 起始时间戳(单位：秒)。           |
 | end         | number                  | 是  | 结束时间戳(单位：秒)。            |
-| stats | [NetStatsInfo](#netstatsinfo) | 是  | 需要更新的流量信息，参见[NetStatsInfo](#netstatsinfo)。 |
+| stats | [NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22) | 是  | 需要更新的流量信息，参见[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)。 |
  
 **返回值：**
  
