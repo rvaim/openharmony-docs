@@ -222,3 +222,5 @@
 > - Image组件或backgroundImage属性的入参格式为`memory://fileName`时表示进行远端内存图片显示，`fileName`来自WgtImgUpdateEntryFormAbility传递对象('formImages': {key: fd})中的key。
 >
 > - Image组件或backgroundImage属性通过传入的参数是否有变化来决定是否刷新图片，因此WgtImgUpdateEntryFormAbility每次传递过来的imgName都需要不同，连续传递两个相同的imgName时，图片不会刷新。
+>
+> - 卡片刷新图片时，需将卡片上使用的所有图片一次性全部更新，切勿分批刷新。图片刷新采用覆盖逻辑，每次传递的formImages对象会整体覆盖上一次的图片数据，若仅传递部分图片，则未传递的图片对应的FD会丢失，Image组件或backgroundImage属性因找不到FD而不会报错，从而导致卡片上部分图片刷新异常。因此，WgtImgUpdateEntryFormAbility每次刷新时都应传递卡片上使用的全部图片，确保所有图片的imgName均发生变化，实现整体覆盖刷新。
