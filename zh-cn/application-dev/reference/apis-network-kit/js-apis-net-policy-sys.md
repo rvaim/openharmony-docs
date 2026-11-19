@@ -2069,7 +2069,7 @@ off(type: 'netMeteredIfacesChange', callback?: Callback\<Array\<string>>): void
 | 参数名   | 类型                      | 必填 | 说明                                      |
 | -------- | ------------------------- | ---- | ----------------------------------------- |
 | type     | string                    | 是   | 注销的事件类型。'netMeteredIfacesChange'：注销计量iface发生改变事件。                 |
-| callback | Callback\<Array\<string>> | 否   | 回调函数。注册计量iface发生改变时调用。 |
+| callback | Callback\<Array\<string>> | 否   | 回调函数。注销计量iface发生改变时调用。 |
 
 **错误码：**
 
@@ -2174,7 +2174,7 @@ off(type: 'netQuotaPolicyChange', callback?: Callback\<Array\<NetQuotaPolicy>>):
 | 参数名   | 类型                                                   | 必填 | 说明                                       |
 | -------- | ------------------------------------------------------ | ---- | ------------------------------------------ |
 | type     | string                                                 | 是   | 注销的事件类型。'netQuotaPolicyChange'：注销计量网络策略发生改变事件。                 |
-| callback | Callback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | 否   | 回调函数。注册计量网络策略发生改变时调用。 |
+| callback | Callback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | 否   | 回调函数。注销计量网络策略发生改变时调用。 |
 
 **错误码：**
 
@@ -2274,7 +2274,7 @@ off(type: 'netBackgroundPolicyChange', callback?: Callback\<boolean>): void
 | 参数名   | 类型               | 必填 | 说明                                       |
 | -------- | ------------------ | ---- | ------------------------------------------ |
 | type     | string             | 是   | 注销的事件类型。'netBackgroundPolicyChange'：注销后台网络策略发生改变事件。                 |
-| callback | Callback\<boolean> | 否   | 回调函数。注册后台网络策略发生改变时调用。 |
+| callback | Callback\<boolean> | 否   | 回调函数。注销后台网络策略发生改变时调用。 |
 
 **错误码：**
 
