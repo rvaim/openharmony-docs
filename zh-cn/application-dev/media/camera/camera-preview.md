@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口获取镜头支持列表、创建预览输出流并显示预览画面，适用于预览功能的开发场景。"
+keywords: [预览, PreviewOutput, XComponent, Surface, surfaceId, 预览流]
+doctype: guide
+status: active
+---
 # 预览(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

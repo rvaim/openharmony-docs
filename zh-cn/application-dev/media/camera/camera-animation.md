@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍通过预览流截图结合animateToImmediately实现模式切换、前后置切换与拍照闪黑的动效平滑过渡，适用于动效功能的开发场景。"
+keywords: [相机动效, 预览流截图, animateToImmediately, 模式切换, 前后置切换, 拍照闪黑, 模糊动效过渡, 翻转模糊动效过渡, 闪黑动效过渡]
+doctype: guide
+status: active
+---
 # 相机基础动效(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

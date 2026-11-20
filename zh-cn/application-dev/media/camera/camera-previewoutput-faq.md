@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍与surfaceId、输出流创建、addOutput和分辨率比例相关问题的排查方法，适用于预览流启动后黑屏或画面拉伸问题的排查场景。"
+keywords: [预览流, 黑屏, 画面拉伸, createPreviewOutput, addOutput, surfaceId]
+doctype: faq
+status: active
+---
 # 相机预览流启动问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

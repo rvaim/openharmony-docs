@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现录像的流程，包括创建并打开相机设备、创建录像流、开始/停止录像，适用于录像功能开发场景。"
+keywords: [录像, NDK, VideoOutput, 录像流, 视频录制]
+doctype: guide
+status: active
+---
 # 录像(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

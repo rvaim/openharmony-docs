@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现拍摄YUV格式图片并保存到媒体库，适用于视频编码与图像处理的开发场景。"
+keywords: [YUV拍照, YUV格式, 未编码图像, 亮度色度信息, getSupportedFullOutputCapability]
+doctype: guide
+status: active
+---
 # YUV拍照(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

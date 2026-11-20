@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何设置白平衡效果，适用于拍照、录像和安全相机模式的开发场景。"
+keywords: [白平衡, setWhiteBalanceMode, getWhiteBalanceMode, setWhiteBalance, getWhiteBalance, 色彩校正, 色温]
+doctype: guide
+status: active
+---
 # 白平衡设置(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

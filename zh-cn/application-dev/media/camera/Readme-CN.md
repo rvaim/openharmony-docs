@@ -7,6 +7,7 @@
 <!--Adviser: @w_Machine_cc-->
 
 - [Camera Kit简介](camera-overview.md)
+- [Camera Kit指南配套示例代码](camera-kit-samples.md)
 - [申请相机开发的权限](camera-preparation.md)
 - 相机应用开发(ArkTS)<!--camera-dev-arkts-->
   - 配置相机设备与输入(ArkTS)<!--camera-dev-arkts-mandatory-->

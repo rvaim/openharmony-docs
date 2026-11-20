@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现单段式拍照，支持设置画质优先策略，适用于拍照功能的开发场景。"
+keywords: [拍照, NDK, PhotoOutput, 拍照流, 分辨率]
+doctype: guide
+status: active
+---
 # 拍照(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

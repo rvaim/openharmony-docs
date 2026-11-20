@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机、麦克风和媒体位置权限的声明方式与动态申请授权流程，实现权限配置，适用于相机应用开发前的准备场景。"
+keywords: [权限申请, CAMERA, 麦克风, 媒体位置, 授权]
+doctype: guide
+status: active
+---
 # 申请相机开发的权限
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

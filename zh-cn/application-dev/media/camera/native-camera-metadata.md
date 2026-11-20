@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现获取相机元数据并监听元数据输出结果，适用于图像信息处理的开发场景。"
+keywords: [元数据, NDK, MetadataOutput, 人脸检测, 取景框坐标]
+doctype: guide
+status: active
+---
 # 元数据(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

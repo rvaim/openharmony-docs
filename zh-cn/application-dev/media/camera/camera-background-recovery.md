@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机应用切后台再回前台的启动恢复流程，在onPageShow回调中重新初始化并重建预览流、拍照流与会话，适用于相机应用切换前后台的开发场景。"
+keywords: [后台恢复, 前后台切换, onPageShow, 重新初始化, 预览流, 会话管理, 断流]
+doctype: guide
+status: active
+---
 # 相机启动恢复实践(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何为拍摄照片添加C2PA内容凭证，适用于需要认证照片来源与完整性的开发场景。"
+keywords: [内容凭证, C2PA, 证真溯源, 签名, 图片来源, 完整性校验, 图库]
+doctype: guide
+status: active
+---
 # 拍摄成片内容证真溯源设置(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

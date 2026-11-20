@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍双路预览方案，一路用于屏幕显示、一路交由ImageReceiver处理，适用于预览画面同时送显与图像处理的开发场景。"
+keywords: [双路预览, 预览流, ImageReceiver, XComponent, Surface, 图像处理]
+doctype: guide
+status: active
+---
 # 双路预览(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

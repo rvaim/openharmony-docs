@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍setFrameRate调用时机、模式限制及录像流帧率约束的方法，适用于录像帧率设置不生效问题的排查场景。"
+keywords: [帧率, setFrameRate, 录像, commitConfig, 固定帧率, 范围帧率]
+doctype: faq
+status: active
+---
 # 帧率设置不生效问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

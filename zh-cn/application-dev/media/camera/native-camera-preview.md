@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现获取SurfaceId、创建预览输出流和显示预览画面，适用于预览功能的开发场景。"
+keywords: [预览, PreviewOutput, XComponent, Surface, surfaceId, NDK]
+doctype: guide
+status: active
+---
 # 预览(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

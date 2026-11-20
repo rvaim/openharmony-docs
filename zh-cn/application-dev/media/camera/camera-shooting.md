@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现单段式拍照，支持设置画质优先策略调整出图速度或质量，适用于拍照功能的开发场景。"
+keywords: [拍照, PhotoOutput, 拍照流, 单段式拍照, 画质优先策略, 分辨率]
+doctype: guide
+status: active
+---
 # 拍照(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
@@ -461,3 +468,4 @@
     console.error(`photoOutput error, err code: ${err.code}`);
   });
   ```
+  

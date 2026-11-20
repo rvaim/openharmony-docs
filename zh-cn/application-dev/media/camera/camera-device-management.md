@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口获取相机管理器、查询相机设备列表，适用于相机应用功能的开发场景。"
+keywords: [相机管理, getCameraManager, CameraManager, 相机设备, 相机列表]
+doctype: guide
+status: active
+---
 # 相机管理(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
