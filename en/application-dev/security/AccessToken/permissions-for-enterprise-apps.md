@@ -455,8 +455,6 @@ Allows an application to be started as an **AppServiceExtension**.
 
 With this permission, the application can be started or connected as an **AppServiceExtension** by the same application or an application in the **appidentifierAllowList** configuration.
 
-This permission is only available to IT management applications.
-
 <!--RP2--><!--RP2End-->
 
 **Permission level**: system_basic
