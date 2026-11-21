@@ -2628,15 +2628,14 @@ installFont(path: string): Promise&lt;void&gt;
 
 ```ts
 import { systemManager } from '@kit.MDMKit';
-async function installFont() {
-  try {
-    await systemManager.installFont('fontPath');
-    console.info('Succeeded installFont.');
-  } catch (err) {
-    console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
-  }
-  return;
+
+try {
+  await systemManager.installFont('fontPath');
+  console.info('Succeeded installFont.');
+} catch (err) {
+  console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
 }
+return;
 ```
 
 ## systemManager.uninstallFont
@@ -2685,15 +2684,14 @@ uninstallFont(fullName: string): Promise&lt;void&gt;
 
 ```ts
 import { systemManager } from '@kit.MDMKit';
-async function uninstallFont() {
-  try {
-    await systemManager.uninstallFont('fontName');
-    console.info('Succeeded uninstallFont.');
-  } catch (error) {
-    console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
-  }
-  return;
+
+try {
+  await systemManager.uninstallFont('fontName');
+  console.info('Succeeded uninstallFont.');
+} catch (error) {
+  console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
 }
+return;
 ```
 
 ## SystemUpdateInfo
