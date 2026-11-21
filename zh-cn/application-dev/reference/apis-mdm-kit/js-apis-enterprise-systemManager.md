@@ -2576,6 +2576,126 @@ try {
 }
 ```
 
+## systemManager.installFont
+
+installFont(path: string): Promise&lt;void&gt;
+
+将指定路径下的字体文件安装到系统字体库中。使用Promise异步回调。
+> **说明：**
+>
+> - 支持安装的字体文件最大数量为800。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1企业设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：** 
+
+| 参数名   | 类型     | 必填   | 说明    |
+| ----- | ------ | ---- | ----- |
+| path | string | 是    | 待安装的字体文件路径，仅支持`.ttf`、`.ttc`和`.otf`格式的字体文件。 |
+
+**返回值：**
+
+| 类型                    | 说明                     |
+| --------------------- | ---------------------- |
+| Promise&lt;void&gt; | 无返回结果的Promise对象。当安装失败时，会抛出错误对象。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.|
+| 9201060  | Font file does not exist.|
+| 9201061  | Font not supported.|
+| 9201062  | Font already installed.|
+| 9201063  | Number of installed fonts exceeds the limit.|
+
+**示例：**
+
+```ts
+import { systemManager } from '@kit.MDMKit';
+async function installFont() {
+  try {
+    await systemManager.installFont('fontPath');
+    console.info('Succeeded installFont.');
+  } catch (err) {
+    console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
+  }
+  return;
+}
+```
+
+## systemManager.uninstallFont
+
+uninstallFont(fullName: string): Promise&lt;void&gt;
+
+根据字体名称从系统字体库中卸载已安装的字体文件。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1企业设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：** 
+
+| 参数名   | 类型     | 必填   | 说明    |
+| ----- | ------ | ---- | ----- |
+| fullName | string | 是    | 需要卸载的字体名称，可通过打开`.ttf`、`.ttc`和`.otf`字体文件获取。<br>字体名称区分大小写，请确保与实际字体名称完全一致。 |
+
+**返回值：**
+
+| 类型                    | 说明                     |
+| --------------------- | ---------------------- |
+| Promise&lt;void&gt; | 无返回结果的Promise对象。当卸载失败时，会抛出错误对象。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.|
+| 9201064  | Font to uninstall does not exist.|
+
+**示例：**
+
+```ts
+import { systemManager } from '@kit.MDMKit';
+async function uninstallFont() {
+  try {
+    await systemManager.uninstallFont('fontName');
+    console.info('Succeeded uninstallFont.');
+  } catch (error) {
+    console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
+  }
+  return;
+}
+```
+
 ## SystemUpdateInfo
 
 待更新的系统版本信息。
