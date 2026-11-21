@@ -10,7 +10,7 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 20开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> 本模块首批接口从API version 20开始支持。后续版本的新增接口，API 25及以下采用上角标单独标记接口的起始版本，API 26及以上采用内联起始版本说明。
 >
 > 本模块接口仅适用于Stage模型。
 >
@@ -1149,6 +1149,420 @@ telephonyManager.getSmsMessages(queryConfig).then((result) => {
 }).catch((err) => {
   console.error(`Failed to get SMS messages. Code: ${err.code}, message: ${err.message}`);
 });
+```
+
+## telephonyManager.addOutgoingSmsPolicyNumbers
+
+addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+
+添加短信发送的允许或禁用名单，如果不添加名单，任意号码都可以发送短信，添加后只有名单内的号码允许或禁止发送短信。例如，企业可限制员工只能向客户服务热线等授权号码发送短信，或禁止向特定号码发送短信。
+
+以下情况下，通过本接口添加短信发送的允许或禁用名单，会报策略冲突：
+
+1. 设备短信能力已被禁用，再通过本接口添加短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信能力后，可解除冲突。
+2. 已经通过本接口设置了短信发送的禁用名单，再通过本接口添加短信发送允许名单，返回9200010错误码。通过[removeOutgoingSmsPolicyNumbers](#telephonymanagerremoveoutgoingsmspolicynumbers)接口将之前设置的短信发送禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信发送的允许名单，再通过本接口添加短信发送禁用名单，返回9200010错误码。通过[removeOutgoingSmsPolicyNumbers](#telephonymanagerremoveoutgoingsmspolicynumbers)接口将之前设置的短信发送允许名单移除后，可解除冲突。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型                                                    | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
+| policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度不能超过10000。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200010  | A conflict policy has been configured.                       |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9200019  | The policy list has exceeded the limit.                      |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+
+**示例：**
+
+```ts
+import { Want } from '@kit.AbilityKit';
+import { adminManager, telephonyManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  // 设置策略类型为禁用名单
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // 设置要添加到禁用名单的短信号码
+  let numbers: Array<string> = [
+    // 需根据实际情况进行替换
+    '13112345678'
+  ];
+  // 添加短信发送禁用名单
+  telephonyManager.addOutgoingSmsPolicyNumbers(wantTemp, policy, numbers);
+  console.info('Succeeded in adding outgoing SMS policy.');
+} catch (err) {
+  console.error(`Failed to add outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## telephonyManager.removeOutgoingSmsPolicyNumbers
+
+removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+
+移除短信发送的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信发送限制、恢复员工正常发送短信权限时使用。
+
+以下情况下，通过本接口移除短信发送的允许或禁用名单，会报策略冲突：
+
+设备短信能力已被禁用，再通过本接口移除短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信能力后，可解除冲突。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型                                                    | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
+| policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度不能超过10000。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+
+**示例：**
+
+```ts
+import { Want } from '@kit.AbilityKit';
+import { adminManager, telephonyManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  // 设置策略类型为禁用名单
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // 设置要从禁用名单中移除的短信号码
+  let numbers: Array<string> = [
+    // 需根据实际情况进行替换
+    '13112345678'
+  ];
+  // 移除短信发送禁用名单中的指定号码
+  telephonyManager.removeOutgoingSmsPolicyNumbers(wantTemp, policy, numbers);
+  console.info('Succeeded in removing outgoing SMS policy.');
+} catch (err) {
+  console.error(`Failed to remove outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## telephonyManager.getOutgoingSmsPolicyNumbers
+
+getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array\<string>
+
+获取短信发送的允许或禁用名单。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型                                                    | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是 | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。<br>当设备存在多个MDM应用时，传入Want时查询对应企业设备管理应用设置的策略，传入null时查询实际生效的策略。 |
+| policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+
+**返回值：**
+
+| 类型            | 说明                         |
+| --------------- | ---------------------------- |
+| Array\<string> | 短信发送禁用或允许名单的号码数组。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+
+**示例：**
+
+```ts
+import { adminManager, telephonyManager } from '@kit.MDMKit';
+
+try {
+  // 设置策略类型为禁用名单
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // 获取短信发送禁用名单
+  let numbers: Array<string> = telephonyManager.getOutgoingSmsPolicyNumbers(null, policy);
+  console.info(`Succeeded in getting outgoing SMS policy. result: ${JSON.stringify(numbers)}`);
+} catch (err) {
+  console.error(`Failed to get outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## telephonyManager.addIncomingSmsPolicyNumbers
+
+addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+
+添加短信接收的允许或禁用名单，如果不添加名单，任意号码都可以接收短信，添加后只有名单内的号码允许或禁止接收短信。例如，企业可限制员工只能接收特定号码发来的短信，或禁止接收骚扰号码发来的短信。
+
+以下情况下，通过本接口添加短信接收的允许或禁用名单，会报策略冲突：
+
+1. 设备短信能力已被禁用，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信能力后，可解除冲突。
+2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeIncomingSmsPolicyNumbers](#telephonymanagerremoveincomingsmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeIncomingSmsPolicyNumbers](#telephonymanagerremoveincomingsmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型                                                    | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
+| policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度不能超过10000。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200010  | A conflict policy has been configured.                       |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9200019  | The policy list has exceeded the limit.                      |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+
+**示例：**
+
+```ts
+import { Want } from '@kit.AbilityKit';
+import { adminManager, telephonyManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  // 设置策略类型为禁用名单
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // 设置要添加到禁用名单的短信号码
+  let numbers: Array<string> = [
+    // 需根据实际情况进行替换
+    '13112345678'
+  ];
+  // 添加短信接收禁用名单
+  telephonyManager.addIncomingSmsPolicyNumbers(wantTemp, policy, numbers);
+  console.info('Succeeded in adding incoming SMS policy.');
+} catch (err) {
+  console.error(`Failed to add incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## telephonyManager.removeIncomingSmsPolicyNumbers
+
+removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+
+移除短信接收的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信接收限制、恢复员工正常接收短信权限时使用。
+
+以下情况下，通过本接口移除短信接收的允许或禁用名单，会报策略冲突：
+
+设备短信能力已被禁用，再通过本接口移除短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信能力后，可解除冲突。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型                                                    | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
+| policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度不能超过10000。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+
+**示例：**
+
+```ts
+import { Want } from '@kit.AbilityKit';
+import { adminManager, telephonyManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  // 设置策略类型为禁用名单
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // 设置要从禁用名单中移除的短信号码
+  let numbers: Array<string> = [
+    // 需根据实际情况进行替换
+    '13112345678'
+  ];
+  // 移除短信接收禁用名单中的指定号码
+  telephonyManager.removeIncomingSmsPolicyNumbers(wantTemp, policy, numbers);
+  console.info('Succeeded in removing incoming SMS policy.');
+} catch (err) {
+  console.error(`Failed to remove incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## telephonyManager.getIncomingSmsPolicyNumbers
+
+getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array\<string>
+
+获取短信接收的允许或禁用名单。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型                                                    | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是 | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。<br>当设备存在多个MDM应用时，传入Want时查询对应企业设备管理应用设置的策略，传入null时查询实际生效的策略。 |
+| policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+
+**返回值：**
+
+| 类型            | 说明                         |
+| --------------- | ---------------------------- |
+| Array\<string> | 短信接收禁用或允许名单的号码数组。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+
+**示例：**
+
+```ts
+import { adminManager, telephonyManager } from '@kit.MDMKit';
+
+try {
+  // 设置策略类型为禁用名单
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // 获取短信接收禁用名单
+  let numbers: Array<string> = telephonyManager.getIncomingSmsPolicyNumbers(null, policy);
+  console.info(`Succeeded in getting incoming SMS policy. result: ${JSON.stringify(numbers)}`);
+} catch (err) {
+  console.error(`Failed to get incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
+}
 ```
 
 ## TelephonyQueryConfig
