@@ -456,7 +456,7 @@
 
 从API版本26.1.0开始，此权限不再开放申请。建议MDM应用申请[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED](permissions-for-mdm-apps.md#ohospermissionsupport_app_service_extension_advanced)。已获授此权限的应用可继续在PC/2in1设备上使用。
 
-<!--RP2-->该权限仅面向IT管理类应用开放，在AppGallery Connect完成审核后可使用。<!--RP2End-->
+<!--RP2--><!--RP2End-->
 
 **权限级别**：system_basic
 
