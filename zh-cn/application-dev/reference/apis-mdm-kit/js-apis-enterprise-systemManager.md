@@ -2688,7 +2688,7 @@ import { systemManager } from '@kit.MDMKit';
 try {
   await systemManager.uninstallFont('fontName');
   console.info('Succeeded uninstallFont.');
-} catch (error) {
+} catch (err) {
   console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
 }
 return;
