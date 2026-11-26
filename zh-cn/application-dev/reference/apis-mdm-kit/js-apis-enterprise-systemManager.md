@@ -2635,7 +2635,6 @@ try {
 } catch (err) {
   console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
 }
-return;
 ```
 
 ## systemManager.uninstallFont
@@ -2691,7 +2690,6 @@ try {
 } catch (err) {
   console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
 }
-return;
 ```
 
 ## SystemUpdateInfo
