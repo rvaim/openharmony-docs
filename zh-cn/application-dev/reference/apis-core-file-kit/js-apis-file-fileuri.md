@@ -205,7 +205,7 @@ getUriFromPath(path: string): string
 
 getUriFromPathWithExtName(path: string, extensionName: string): string
 
-通过传入的路径path和应用的extension ability名称生成应用扩展的URI；将path转URI时，路径中的中文及非数字字母的特殊字符将会被百分号编码，拼接在URI中。传入路径可通过应用上下文获取，例如context.filesDir。
+通过传入的路径path和应用的extensionAbility名称生成应用扩展的URI；将path转URI时，路径中的中文及非数字字母的特殊字符将会被百分号编码，拼接在URI中。传入路径可通过应用上下文获取，例如context.filesDir。
 
 **原子化服务API**：从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -216,7 +216,7 @@ getUriFromPathWithExtName(path: string, extensionName: string): string
 | 参数名 | 类型   | 必填 | 说明|
 | ------ | ------ | ---- | ------- |
 | path   | string | 是   | 文件的沙箱路径。路径中的中文及非数字字母的特殊字符会被百分号编码；参数无效时抛出错误码401。 |
-| extensionName   | string | 是   | 应用的extension ability名称。参数无效时抛出错误码401。 |
+| extensionName   | string | 是   | 应用的extensionAbility名称。参数无效时抛出错误码401。 |
 
 **返回值：**
 
@@ -236,6 +236,6 @@ getUriFromPathWithExtName(path: string, extensionName: string): string
  ```ts
  let pathDir = this.context.filesDir; // 获取应用沙箱路径
  let filePath = pathDir + '/test';
- let extensionName = 'ExampleExtensionName'; // 应用目标extension ability名称
+ let extensionName = 'ExampleExtensionName'; // 应用目标extensioAbility名称
  let uri = fileUri.getUriFromPathWithExtName(filePath, extensionName);
  ```
