@@ -1153,7 +1153,7 @@ telephonyManager.getSmsMessages(queryConfig).then((result) => {
 
 ## telephonyManager.addOutgoingSmsPolicyNumbers
 
-addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 添加短信发送的允许或禁用名单，如果不添加名单，任意号码都可以发送短信，添加后只有名单内的号码允许或禁止发送短信。例如，企业可限制员工只能向客户服务热线等授权号码发送短信，或禁止向特定号码发送短信。
 
@@ -1181,7 +1181,6 @@ addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: A
 
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
 | numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度不能超过10000。 |
 
@@ -1204,14 +1203,8 @@ addOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: A
 **示例：**
 
 ```ts
-import { Want } from '@kit.AbilityKit';
 import { adminManager, telephonyManager } from '@kit.MDMKit';
 
-let wantTemp: Want = {
-  // 需根据实际情况进行替换
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
@@ -1221,7 +1214,7 @@ try {
     '13112345678'
   ];
   // 添加短信发送禁用名单
-  telephonyManager.addOutgoingSmsPolicyNumbers(wantTemp, policy, numbers);
+  telephonyManager.addOutgoingSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in adding outgoing SMS policy.');
 } catch (err) {
   console.error(`Failed to add outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
@@ -1230,7 +1223,7 @@ try {
 
 ## telephonyManager.removeOutgoingSmsPolicyNumbers
 
-removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+removeOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 移除短信发送的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信发送限制、恢复员工正常发送短信权限时使用。
 
@@ -1256,7 +1249,6 @@ removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers
 
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
 | numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度不能超过10000。 |
 
@@ -1277,14 +1269,8 @@ removeOutgoingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers
 **示例：**
 
 ```ts
-import { Want } from '@kit.AbilityKit';
 import { adminManager, telephonyManager } from '@kit.MDMKit';
 
-let wantTemp: Want = {
-  // 需根据实际情况进行替换
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
@@ -1294,7 +1280,7 @@ try {
     '13112345678'
   ];
   // 移除短信发送禁用名单中的指定号码
-  telephonyManager.removeOutgoingSmsPolicyNumbers(wantTemp, policy, numbers);
+  telephonyManager.removeOutgoingSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in removing outgoing SMS policy.');
 } catch (err) {
   console.error(`Failed to remove outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
@@ -1303,7 +1289,7 @@ try {
 
 ## telephonyManager.getOutgoingSmsPolicyNumbers
 
-getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array\<string>
+getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
 
 获取短信发送的允许或禁用名单。
 
@@ -1321,7 +1307,6 @@ getOutgoingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Ar
 
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是 | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。<br>当设备存在多个MDM应用时，传入Want时查询对应企业设备管理应用设置的策略，传入null时查询实际生效的策略。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
 
 **返回值：**
@@ -1351,7 +1336,7 @@ try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
   // 获取短信发送禁用名单
-  let numbers: Array<string> = telephonyManager.getOutgoingSmsPolicyNumbers(null, policy);
+  let numbers: Array<string> = telephonyManager.getOutgoingSmsPolicyNumbers(policy);
   console.info(`Succeeded in getting outgoing SMS policy. result: ${JSON.stringify(numbers)}`);
 } catch (err) {
   console.error(`Failed to get outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
@@ -1360,7 +1345,7 @@ try {
 
 ## telephonyManager.addIncomingSmsPolicyNumbers
 
-addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 添加短信接收的允许或禁用名单，如果不添加名单，任意号码都可以接收短信，添加后只有名单内的号码允许或禁止接收短信。例如，企业可限制员工只能接收特定号码发来的短信，或禁止接收骚扰号码发来的短信。
 
@@ -1388,7 +1373,6 @@ addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: A
 
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
 | numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度不能超过10000。 |
 
@@ -1411,14 +1395,8 @@ addIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: A
 **示例：**
 
 ```ts
-import { Want } from '@kit.AbilityKit';
 import { adminManager, telephonyManager } from '@kit.MDMKit';
 
-let wantTemp: Want = {
-  // 需根据实际情况进行替换
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
@@ -1428,7 +1406,7 @@ try {
     '13112345678'
   ];
   // 添加短信接收禁用名单
-  telephonyManager.addIncomingSmsPolicyNumbers(wantTemp, policy, numbers);
+  telephonyManager.addIncomingSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in adding incoming SMS policy.');
 } catch (err) {
   console.error(`Failed to add incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
@@ -1437,7 +1415,7 @@ try {
 
 ## telephonyManager.removeIncomingSmsPolicyNumbers
 
-removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: Array\<string>): void
+removeIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 移除短信接收的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信接收限制、恢复员工正常接收短信权限时使用。
 
@@ -1463,7 +1441,6 @@ removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers
 
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
 | numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度不能超过10000。 |
 
@@ -1484,14 +1461,8 @@ removeIncomingSmsPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers
 **示例：**
 
 ```ts
-import { Want } from '@kit.AbilityKit';
 import { adminManager, telephonyManager } from '@kit.MDMKit';
 
-let wantTemp: Want = {
-  // 需根据实际情况进行替换
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
@@ -1501,7 +1472,7 @@ try {
     '13112345678'
   ];
   // 移除短信接收禁用名单中的指定号码
-  telephonyManager.removeIncomingSmsPolicyNumbers(wantTemp, policy, numbers);
+  telephonyManager.removeIncomingSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in removing incoming SMS policy.');
 } catch (err) {
   console.error(`Failed to remove incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
@@ -1510,7 +1481,7 @@ try {
 
 ## telephonyManager.getIncomingSmsPolicyNumbers
 
-getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Array\<string>
+getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
 
 获取短信接收的允许或禁用名单。
 
@@ -1528,7 +1499,6 @@ getIncomingSmsPolicyNumbers(admin: Want | null, policy: adminManager.Policy): Ar
 
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是 | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。<br>当设备存在多个MDM应用时，传入Want时查询对应企业设备管理应用设置的策略，传入null时查询实际生效的策略。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
 
 **返回值：**
@@ -1558,7 +1528,7 @@ try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
   // 获取短信接收禁用名单
-  let numbers: Array<string> = telephonyManager.getIncomingSmsPolicyNumbers(null, policy);
+  let numbers: Array<string> = telephonyManager.getIncomingSmsPolicyNumbers(policy);
   console.info(`Succeeded in getting incoming SMS policy. result: ${JSON.stringify(numbers)}`);
 } catch (err) {
   console.error(`Failed to get incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
