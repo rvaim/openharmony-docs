@@ -201,7 +201,7 @@ getUriFromPath(path: string): string
   let uri = fileUri.getUriFromPath(filePath);
   ```
   
-  ## fileUri.getUriFromPathWithExtName
+## fileUri.getUriFromPathWithExtName
 
 getUriFromPathWithExtName(path: string, extensionName: string): string
 
@@ -233,9 +233,9 @@ getUriFromPathWithExtName(path: string, extensionName: string): string
 
 **示例：**
 
-  ```ts
-  let pathDir = this.context.filesDir; // 获取应用沙箱路径
-  let filePath = pathDir + '/test';
-  let extensionName = 'ExampleExtensionName'; // 应用目标extension ability名称
-  let uri = fileUri.getUriFromPathWithExtName(filePath, extensionName);
-  ```
+ ```ts
+ let pathDir = this.context.filesDir; // 获取应用沙箱路径
+ let filePath = pathDir + '/test';
+ let extensionName = 'ExampleExtensionName'; // 应用目标extension ability名称
+ let uri = fileUri.getUriFromPathWithExtName(filePath, extensionName);
+ ```
