@@ -10,7 +10,7 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 20开始支持。后续版本的新增接口，API 25及以下采用上角标单独标记接口的起始版本，API 26及以上采用内联起始版本说明。
+> 本模块首批接口从API version 20开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > 本模块接口仅适用于Stage模型。
 >
@@ -1195,7 +1195,6 @@ addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>
 | 9200010  | A conflict policy has been configured.                       |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 9200019  | The policy list has exceeded the limit.                      |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 203      | This function is prohibited by enterprise management policies. |
 | 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
@@ -1387,7 +1386,6 @@ addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>
 | 9200010  | A conflict policy has been configured.                       |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 9200019  | The policy list has exceeded the limit.                      |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 203      | This function is prohibited by enterprise management policies. |
 | 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
