@@ -236,6 +236,6 @@ getUriFromPathWithExtName(path: string, extensionName: string): string
   ```ts
   let pathDir = this.context.filesDir; // 获取应用沙箱路径
   let filePath = pathDir + '/test';
-  let extensionName = 'com.example.myextension'; // 应用目标 extension ability 名称
+  let extensionName = 'ExampleExtensionName'; // 应用目标extension ability名称
   let uri = fileUri.getUriFromPathWithExtName(filePath, extensionName);
   ```
