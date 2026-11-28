@@ -1,7 +1,7 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何获取VM原始堆快照用于内存分析与泄漏定位，并注册堆内存阈值回调在堆使用量达到阈值时触发监控逻辑。"
-keywords: [OH_JSVM_TakeRawHeapSnapshot, OH_JSVM_SetHeapThresholdCallback, OH_JSVM_ClearHeapThresholdCallback, 堆快照, 堆内存阈值, 阈值回调, 内存泄漏定位, 堆内存监控]
+keywords: [OH_JSVM_TakeRawHeapSnapshot, OH_JSVM_TakeRawHeapSnapshotWithFormat, JSVM_RawHeapSnapshotFormat, OH_JSVM_SetHeapThresholdCallback, OH_JSVM_ClearHeapThresholdCallback, 堆快照, 堆内存阈值, 阈值回调, 内存泄漏定位, 堆内存监控]
 doctype: guide
 status: active
 ---
@@ -18,7 +18,8 @@ status: active
 
 从API版本26.0.0开始，JSVM-API提供了堆内存管理相关的核心能力，包含**获取原始堆快照**和**监控堆内存阈值**两类关键接口：
 
-- `OH_JSVM_TakeRawHeapSnapshot`：获取当前JS虚拟机（VM）的原始堆快照（二进制格式）并输出到指定流，可用于堆内存分析、内存泄漏定位、调试等场景。
+- `OH_JSVM_TakeRawHeapSnapshot`：获取当前JS虚拟机（VM）的原始堆快照（二进制格式，从API版本26.0.1开始默认输出优化后的rawheap v4格式）并输出到指定流，可用于堆内存分析、内存泄漏定位、调试等场景。
+- `OH_JSVM_TakeRawHeapSnapshotWithFormat`：从API版本26.0.1开始新增，支持按次显式选择输出`JSVM_RAW_HEAP_V3`或`JSVM_RAW_HEAP_V4`格式的原始堆快照。
 - `OH_JSVM_SetHeapThresholdCallback`：为VM注册堆内存阈值回调函数，当堆内存使用量达到指定阈值时自动触发回调。
 - `OH_JSVM_ClearHeapThresholdCallback`：移除已注册的堆内存阈值回调函数，释放相关资源。
 
@@ -40,11 +41,12 @@ JSVM-API提供了OH_JSVM_SetHeapThresholdCallback接口，为指定的VM注册�
 
 ### 接口说明
 
-| 接口                                | 功能说明                                           |
-| ----------------------------------- | -------------------------------------------------- |
-| OH_JSVM_TakeRawHeapSnapshot         | 获取VM的原始堆快照，并通过流回调输出二进制数据。   |
-| OH_JSVM_SetHeapThresholdCallback    | 为VM注册堆内存阈值回调，达到阈值时触发自定义逻辑。 |
-| OH_JSVM_ClearHeapThresholdCallback | 移除VM中已注册的堆内存阈值回调函数。               |
+| 接口                                  | 功能说明                                                     |
+| ------------------------------------- | ------------------------------------------------------------ |
+| OH_JSVM_TakeRawHeapSnapshot           | 获取VM的原始堆快照（从API版本26.0.1开始默认输出优化后的rawheap v4格式），并通过流回调输出二进制数据。 |
+| OH_JSVM_TakeRawHeapSnapshotWithFormat | 按指定格式（rawheap v3格式或rawheap v4格式）获取VM的原始堆快照，并通过流回调输出二进制数据。 |
+| OH_JSVM_SetHeapThresholdCallback      | 为VM注册堆内存阈值回调，达到阈值时触发自定义逻辑。           |
+| OH_JSVM_ClearHeapThresholdCallback    | 移除VM中已注册的堆内存阈值回调函数。                         |
 
 ## 使用示例
 
