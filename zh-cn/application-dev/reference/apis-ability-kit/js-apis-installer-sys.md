@@ -660,6 +660,7 @@ recover(bundleName: string, installParam: InstallParam, callback: AsyncCallback&
 | 17700001 | The specified bundle name is not found. |
 | 17700004 | The specified user ID is not found. |
 | 17700058 | Failed to install the HAP because this application is prohibited from being installed on this device or by specified users.<br>适用版本： 14+ |
+| 17700063 | Failed to recover the app because a recovery disposal rule exists.<br>适用版本： 26.1.0+ |
 | 17700073 | Failed to install the HAP because an application with the same bundle name but different signature information exists on the device.<br>适用版本： 13+ |
 
 **示例：**
@@ -724,6 +725,7 @@ recover(bundleName: string, callback: AsyncCallback&lt;void&gt;): void
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 17700001 | The specified bundle name is not found. |
 | 17700058 | Failed to install the HAP because this application is prohibited from being installed on this device or by specified users.<br>适用版本： 14+ |
+| 17700063 | Failed to recover the app because a recovery disposal rule exists.<br>适用版本： 26.1.0+ |
 | 17700073 | Failed to install the HAP because an application with the same bundle name but different signature information exists on the device.<br>适用版本： 13+ |
 
 **示例：**
@@ -789,6 +791,7 @@ recover(bundleName: string, installParam?: InstallParam) : Promise\<void\>
 | 17700001 | The specified bundle name is not found. |
 | 17700004 | The specified user ID is not found. |
 | 17700058 | Failed to install the HAP because this application is prohibited from being installed on this device or by specified users.<br>适用版本： 14+ |
+| 17700063 | Failed to recover the app because a recovery disposal rule exists.<br>适用版本： 26.1.0+ |
 | 17700073 | Failed to install the HAP because an application with the same bundle name but different signature information exists on the device.<br>适用版本： 13+ |
 
 **示例：**

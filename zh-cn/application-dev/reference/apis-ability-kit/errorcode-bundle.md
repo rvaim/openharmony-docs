@@ -1050,14 +1050,12 @@ Failed to install the HAP because this application is prohibited from being inst
 1. 当前使用的设备是洗白机。
 2. 指定的应用不支持在指定的用户下安装。
 3. 在[BOPD](../../quick-start/application-package-glossary.md#bopd-boot-on-pseudo-data)模式下安装三方应用。
-4. 指定用户存在恢复处置规则，不允许直接恢复应用。
 
 **处理步骤**
 
 1. 确认使用的设备是否是洗白机。
 2. 将指定的应用安装在其他用户下。
 3. 退出BOPD模式或重启设备重新安装三方应用。
-4. 检查该用户下是否存在恢复处置规则；若存在，则由设置方对规则进行处理。
 
 ## 17700059 指定的开发者ID不存在
 
@@ -1137,6 +1135,24 @@ Failed to uninstall the app because the app has uninstall rule.
 **处理步骤**
 
 检查应用是否设置了卸载处置规则，由设置方对规则进行处理。
+
+## 17700063 应用存在恢复处置规则，不允许直接恢复应用
+
+**错误信息**
+
+Failed to recover the app because a recovery disposal rule exists.
+
+**错误描述**
+
+恢复应用时，应用存在恢复处置规则，不允许直接恢复应用。
+
+**可能原因**
+
+应用存在恢复处置规则，不允许直接恢复应用。
+
+**处理步骤**
+
+检查该用户下是否有处置规则，由设置方对规则进行处理。
 
 ## 17700065 ShortcutInfo结构体中指定的want，不支持被拉起
 
