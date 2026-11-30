@@ -28,6 +28,7 @@ import {
   ItemsDeletedCallback, ExceedMaxSelectedCallback, CurrentAlbumDeletedCallback, SingleLineConfig,
   BadgeConfig, PreselectedInfo, SaveMode, BadgeType, VideoPlayerState, ItemDisplayRatio
 } from '@kit.MediaLibraryKit';
+import type image from '@ohos.multimedia.image';
 ```
 
 ## 属性
@@ -511,7 +512,7 @@ onRecommendedLabelClicked推荐标签点击事件的回调。
  
 | 参数名 | 类型                            | 必填 | 说明 |
 | ----- |-------------------------------| ----- |----------------------------------------------|
-| RecommendedLabel  | [RecommendedLabel](#recommendedlabel) | 是 | 用户点击的推荐标签。 |
+| recommendedLabel  | [RecommendedLabel](#recommendedlabel) | 是 | 用户点击的推荐标签。 |
 
 ## PickerController
 
