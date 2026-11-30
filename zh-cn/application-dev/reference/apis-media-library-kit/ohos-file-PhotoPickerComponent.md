@@ -75,6 +75,8 @@ PhotoPickerComponent({ pickerOptions?: PickerOptions, onSelect?: (uri: string) =
 | onError<sup>23+</sup> | [ErrorCallback](#errorcallback23) | 否 | - | 使用图片选择器组件发生错误时产生的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。 |
 | onPhotoBrowserZoom| [PhotoBrowserZoomCallback](#photobrowserzoomcallback) | 否 | - | 图片选择器组件进入大图后，双指放大缩小时的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.0 |
 | onUnselectableItemClicked| [UnselectableItemClickedCallback](#unselectableitemclickedcallback) | 否 | - | 在picker宫格或大图预览界面，当不可选中的图片被点击时产生的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.1 |
+| onPickerStateChanged| [PickerStateChangedCallback](#pickerstatechangedcallback) | 否 | - |  图片选择器组件在默认状态与搜索状态之间切换时产生的回调事件。<br>触发时机：进入或退出搜索状态后触发。图片选择器组件初始状态为[PickerState.DEFAULT](#pickerstate)；进入搜索状态时，回调参数为[PickerState.SEARCH](#pickerstate)；返回首页宫格界面时，回调参数为[PickerState.DEFAULT](#pickerstate)。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.1.0 |
+| onRecommendedLabelClicked| [RecommendedLabelClickedCallback](#recommendedlabelclickedcallback) | 否 | - |     用户在搜索推荐页面点击推荐标签时产生的回调事件。<br>点击后，可通过回调参数中的[RecommendedLabel.smartEntity](#recommendedlabel)获取推荐的智能实体，在调用[search](#pickercontroller)时通过传入智能实体[SmartEntity.id](#smartentity)执行关联搜索。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.1.0 |
 
 ## PickerOptions
 
@@ -471,6 +473,46 @@ type UnselectableItemClickedCallback = (unselectableItemInfo: UnselectableItemIn
 | ----- |-------------------------------| ----- |----------------------------------------------|
 | unselectableItemInfo  | [UnselectableItemInfo](#unselectableiteminfo) | 是 | 被点击的不可选中的图片详情。 |
 
+## PickerStateChangedCallback 
+ 
+type PickerStateChangedCallback = (pickerState: PickerState) => void
+ 
+onPickerStateChanged图片选择器组件状态变化事件的回调。
+ 
+**起始版本：** 26.1.0
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+**参数：**
+ 
+| 参数名 | 类型                            | 必填 | 说明 |
+| ----- |-------------------------------| ----- |----------------------------------------------|
+| PickerState  | [PickerState](#pickerstate) | 是 | 切换后的图片选择器组件状态。 |
+
+## RecommendedLabelClickedCallback 
+ 
+type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabel) => void
+ 
+onRecommendedLabelClicked推荐标签点击事件的回调。
+ 
+**起始版本：** 26.1.0
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+**参数：**
+ 
+| 参数名 | 类型                            | 必填 | 说明 |
+| ----- |-------------------------------| ----- |----------------------------------------------|
+| RecommendedLabel  | [RecommendedLabel](#recommendedlabel) | 是 | 用户点击的推荐标签。 |
+
 ## PickerController
 
 应用可通过PickerController向picker组件发送数据。
@@ -752,6 +794,145 @@ completed(): Promise\<CompletedResult>
 | ------ | ------------------------ |
 | Promise\<[CompletedResult](#completedresult)> | Promise对象，返回恢复现场的信息。 |
 
+### enterSearchPage
+
+enterSearchPage(): Promise\<void>
+
+进入图片选择器组件搜索推荐页面。
+
+**前提条件：**
+  - 图片选择器组件已完成初始化，即[onPickerControllerReady](#photopickercomponent)
+  回调已被触发。
+  - 图片选择器组件选项isSearchSupported设置为false，即搜索框由应用自绘。
+  调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发
+  [onPickerStateChanged](#photopickercomponent)回调，
+  参数为[PickerState.SEARCH](#pickerstate)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800202 | Invalid call context. Possible causes: 1. The picker is not ready (onPickerControllerReady has not been invoked).<br>2. The search UI is rendered by the picker itself (that is, `isSearchSupported`is set to `true`).<br>3. The picker is in the photo browsing view.     |   
+| 801 |  Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+### exitSearchPage
+
+exitSearchPage(): Promise\<void>
+
+退出搜索页面，图片选择器组件返回首页宫格界面。
+
+**前提条件：** 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br>调用成功后，图片选择器组件返回首页宫格界面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800202 | Invalid call context: the picker is not in the search state.     |   
+| 801 |  Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+### navigateBackInSearchPage
+
+navigateBackInSearchPage(): Promise\<void>
+
+在搜索页面中返回上一级。等同于返回操作。
+
+**前提条件：** 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800202 | Invalid call context: the picker is not in the search state.     |   
+| 801 |  Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+### search
+
+search(searchInfo: SearchInfo): Promise\<void>;
+
+根据给定搜索信息触发图片选择器组件搜索，Picker内显示搜索结果页面。
+
+**前提条件：**
+  - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br>若图片选择器组件处于默认状态，需先调用[enterSearchPage](#pickercontroller)进入搜索状态。
+  - 搜索信息[searchInfo](#searchinfo)不为空。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名         | 类型                                                             | 必填  | 说明                |
+|-------------|----------------------------------------------------------------| ----- |-------------------|
+|searchInfo|[SearchInfo](#searchinfo) | 是 | 搜索信息，包含搜索文本与智能实体id列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800151 | Scene parameter check failed: empty search info or invalid entity id.     |   
+| 23800202 | Invalid call context: the picker is not in the search state.     |   
+| 801 |  Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
 ## BaseItemInfo
 
 图片、视频相关信息。
@@ -958,6 +1139,57 @@ Picker上次退出时现场的信息。
 | mimeType | string | 否   | 是 | 媒体文件类型。 |
 | photoSubType | [photoAccessHelper.PhotoSubtype](arkts-apis-photoAccessHelper-e.md#photosubtype12)  | 否   | 是 | 图片资源的子类型。|
 
+## SearchInfo
+ 
+搜索信息，用于调用[search](#pickercontroller)接口执行图片选择器组件搜索。
+ 
+**起始版本：** 26.1.0
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| 名称 | 类型                                             | 只读 | 可选 | 说明      |
+| ---- | ------------------------------------------------ | ---- | ---- |---------|
+| text | string | 否   | 是 | 搜索文本。 |
+| smartEntityIds | Array&lt;int&gt;  | 否   | 是 | 智能实体id列表，id来源于推荐标签回调[onRecommendedLabelClicked](#photopickercomponent)返回的[SmartEntity#id]{@link @ohos.file.PhotoPickerComponent:SmartEntity#id}。每个id仅在当前图片选择器组件会话生命周期内有效。|
+
+## SmartEntity
+ 
+推荐标签关联的智能实体。
+ 
+**起始版本：** 26.1.0
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| 名称 | 类型                                             | 只读 | 可选 | 说明      |
+| ---- | ------------------------------------------------ | ---- | ---- |---------|
+| id | int | 否   | 是 | 推荐的智能实体唯一id，仅在当前图片选择器组件会话生命周期内有效。 |
+| name | string  | 否   | 是 | 智能实体名称。|
+| thumbnail | image.PixelMap  | 否   | 是 | 智能实体对应的缩略图，例如人物头像。|
+
+## RecommendedLabel
+ 
+搜索推荐页面展示的推荐标签，用户点击后通过[onRecommendedLabelClicked](#photopickercomponent)回调返回给应用。
+ 
+**起始版本：** 26.1.0
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| 名称 | 类型                                             | 只读 | 可选 | 说明      |
+| ---- | ------------------------------------------------ | ---- | ---- |---------|
+| smartEntity | [SmartEntity](#smartentity) | 否   | 是 | 标签关联的智能实体。可通过智能实体[id](#smartentity)执行关联搜索。 |
+
 ## DataType
 
 枚举，PickerController向picker组件发送数据的数据类型。
@@ -1147,6 +1379,21 @@ Picker的颜色模式。
 | ------------------- | --- | -------------- |
 | SQUARE_RATIO        | 0   | 1:1比例显示。    |
 | ORIGINAL_SIZE_RATIO | 1   | 原图宽高比显示。 |
+
+## PickerState
+
+图片选择器组件页面状态。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| 名称          | 值   | 说明       |
+|-------------|-----|----------|
+| DEFAULT     | 0   | 默认的相册浏览状态。  |
+| SEARCH     | 1   | 搜索状态，包括搜索推荐页面和搜索结果页面。  |
 
 ## 示例一（PhotoPickerComponent组件的使用）
 
