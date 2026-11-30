@@ -1914,3 +1914,31 @@ Allows an application to manipulate text in focused input boxes of other applica
 **Supported devices**: PCs/2-in-1 devices
 
 **Since**: 26.1.0
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+Allows an application to keep running in the background when the system is idle.
+
+<!--RP125--><!--RP125End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+Allows an application to maintain a Bluetooth connection while running in the background.
+
+<!--RP126--><!--RP126End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0
