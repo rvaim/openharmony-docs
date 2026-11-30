@@ -1,4 +1,4 @@
-# 网盘服务底座适配指导
+# 云盘服务底座适配指导
 <!--Kit: Core File Kit-->
 <!--Subsystem: FileManagement-->
 <!--Owner: @lcm_kiku-->
@@ -8,28 +8,28 @@
 
 ## 场景介绍
 
-从API版本21开始，网盘服务底座为应用开发者提供了一套高效、安全的文件管理能力，支持对网盘同步根目录及其子目录进行状态管理，状态查询，变更监听等功能。网盘服务底座的接口由CloudDisk模块提供，详细API请参考[oh_cloud_disk_manager.h](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md)。
+从API版本21开始，云盘服务底座为应用开发者提供了一套高效、安全的文件管理能力，支持对云盘同步根及其子目录进行状态管理，状态查询，变更监听等功能。云盘服务底座的接口由CloudDisk模块提供，详细API请参考[oh_cloud_disk_manager.h](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md)。
 
 本开发指导围绕以下五个方面展开，各项能力存在层层依赖关系：
 
 - [同步根管理开发指导](#同步根管理开发指导)：注册/取消注册、激活/取消激活同步根，是其余各项能力的前置条件。
 - [文件变更感知与同步状态管理开发指导](#文件变更感知与同步状态管理开发指导)：监听同步根下文件变更、查询历史操作记录、管理文件同步状态，依赖已注册的同步根。
-- [占位符文件操作开发指导](#占位符文件操作开发指导)：在同步根下创建、更新、识别占位符文件，查询水合状态与读写自定义信息，是水合/脱水的操作对象，依赖已注册的同步根。
+- [占位符文件操作开发指导](#占位符文件操作开发指导)：在同步根下创建、更新、识别占位符文件，查询占位符状态与读写自定义信息，是水合/脱水的操作对象，依赖已注册的同步根。
 - [按需水合与脱水开发指导](#按需水合与脱水开发指导)：注册回调表后触发水合/脱水，依赖已创建的占位符文件与已注册的同步根。
 - [占位符元数据一致性开发指导](#占位符元数据一致性开发指导)：说明占位符预设大小与云侧文件实际大小不一致的影响及设置修正要求，依赖已创建的占位符文件。
 
 ## 约束与限制
 
-使用网盘服务底座能力的相关接口，需确认设备具有以下系统能力：SystemCapability.FileManagement.CloudDiskManager
+使用云盘服务底座能力的相关接口，需确认设备具有以下系统能力：SystemCapability.FileManagement.CloudDiskManager
 
 ## 环境准备
 
-网盘服务底座各项能力对IDE与SDK版本的要求不同，请根据实际使用的能力选择对应的版本：
+云盘服务底座各项能力对IDE与SDK版本的要求不同，请根据实际使用的能力选择对应的版本：
 
 - [同步根管理开发](#同步根管理开发指导)与[文件变更感知与同步状态管理开发](#文件变更感知与同步状态管理开发指导)：IDE为DevEco Studio 6.0.0 Release及以上版本，SDK为API版本21及以上。
 - [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
 
-如需使用网盘服务底座的全部能力，请使用DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。IDE下载地址：[DevEco Studio官网](https://developer.huawei.com/consumer/cn/deveco-studio/)。
+如需使用云盘服务底座的全部能力，请使用DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。IDE下载地址：[DevEco Studio官网](https://developer.huawei.com/consumer/cn/deveco-studio/)。
 
 **添加动态链接库**
 
@@ -47,7 +47,7 @@ target_link_libraries(sample PUBLIC libohclouddiskmanager.so)
 
 ## 同步根管理开发指导
 
-支持网盘接入方应用注册/取消注册、激活/取消激活同步根，注册成功后文件管理器侧边栏展示网盘入口；支持同步根列表查询和自定义别名更新。取消注册同步根时会自动批量清理同步根下的占位符文件，普通文件保留。同步根管理是网盘服务底座各项能力的基础，文件变更监听、占位符文件操作、按需水合与脱水均依赖已注册的同步根。
+支持云盘接入方应用注册/取消注册、激活/取消激活同步根，注册成功后文件管理器侧边栏展示云盘入口；支持同步根列表查询和自定义别名更新。取消注册同步根时会自动批量清理同步根下的占位符文件，普通文件保留。同步根管理是云盘服务底座各项能力的基础，文件变更监听、占位符文件操作、按需水合与脱水均依赖已注册的同步根。
 
 ### 接口说明
 
@@ -64,7 +64,7 @@ target_link_libraries(sample PUBLIC libohclouddiskmanager.so)
 
 **注册同步根**
 
-应用首次接入时，可调用OH_CloudDisk_RegisterSyncFolder()将用户授权的网盘目录注册为同步根，注册成功后文件管理器侧边栏才会展示网盘入口，系统才会开始记录该目录下的文件变更。这是接入网盘服务底座的第一步，后续的变更监听、占位符创建、水合/脱水等能力均依赖已注册的同步根。
+应用首次接入时，可调用OH_CloudDisk_RegisterSyncFolder()将用户授权的云盘目录注册为同步根，注册成功后文件管理器侧边栏才会展示云盘入口，系统才会开始记录该目录下的文件变更。这是接入云盘服务底座的第一步，后续的变更监听、占位符创建、水合/脱水等能力均依赖已注册的同步根。
 
 <!-- @[register_sync_folder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -112,11 +112,11 @@ static napi_value RegisterSyncFolder(napi_env env, napi_callback_info info)
 
 **取消注册同步根**
 
-应用不再需要某个同步根，或需替换同步根目录时，可调用OH_CloudDisk_UnregisterSyncFolder()接口注销该同步根，注销后会自动批量清理同步根下的占位符文件，普通文件保留。
+应用不再需要某个同步根，或需替换同步根时，可调用OH_CloudDisk_UnregisterSyncFolder()接口取消注册该同步根，取消注册后会自动批量清理同步根下的占位符文件，普通文件保留。
 
 > **注意：**
 >
-> 每个应用最大注册同步根目录数量为10，超过上限时需先注销一个同步根目录才能注册新的同步根目录。
+> 每个应用最大注册同步根数量为10，超过上限时需先取消注册一个同步根才能注册新的同步根。
 
 <!-- @[unregister_sync_folder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -134,7 +134,7 @@ static napi_value UnregisterSyncFolder(napi_env env, napi_callback_info info)
     // 构造同步根路径信息
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
     // ...
-    // 调用云盘SDK注销同步根
+    // 调用云盘SDK取消注册同步根
     auto ret = OH_CloudDisk_UnregisterSyncFolder(syncFolderPath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_UnregisterSyncFolder failed, errorCode: %{public}d.", ret);
@@ -204,7 +204,7 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
     // ...
-    // 调用云盘SDK去激活同步根
+    // 调用云盘SDK取消激活同步根
     auto ret = OH_CloudDisk_DeactiveSyncFolder(syncFolderPath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_DeactiveSyncFolder failed, errorCode: %{public}d.", ret);
@@ -270,7 +270,7 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
 
 **更新同步根别名**
 
-当用户在应用侧修改了网盘目录的显示名称时，可调用OH_CloudDisk_UpdateCustomAlias()接口同步更新同步根的自定义别名，更新后文件管理器侧边栏将按新别名展示网盘入口。
+当用户在应用侧修改了云盘目录的显示名称时，可调用OH_CloudDisk_UpdateCustomAlias()接口同步更新同步根的自定义别名，更新后文件管理器侧边栏将按新别名展示云盘入口。
 
 <!-- @[update_custom_alias](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -310,7 +310,7 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
 
 ## 文件变更感知与同步状态管理开发指导
 
-感知同步根下文件的变化，支撑网盘接入方应用完成文件同步。包含同步根文件变更监听、历史操作记录增量查询，以及文件同步状态的设置与查询。同步根下文件增删改通过回调实时通知网盘接入方应用，应用可据此进行自身端云数据同步的流程。本章节各项能力依赖[同步根管理开发指导](#同步根管理开发指导)中已注册并激活的同步根。
+感知同步根下文件的变化，支撑云盘接入方应用完成文件同步。包含同步根文件变更监听、历史操作记录增量查询，以及文件同步状态的设置与查询。同步根下文件增删改通过回调实时通知云盘接入方应用，应用可据此进行自身端云数据同步的流程。本章节各项能力依赖[同步根管理开发指导](#同步根管理开发指导)中已注册并激活的同步根。
 
 ### 接口说明
 
@@ -689,7 +689,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 
 ## 占位符文件操作开发指导
 
-从API版本26.0.1开始，云侧文件以占位符形式映射到本地，本地仅保留元数据、不落盘实体数据。支持在同步根下创建占位符文件、识别占位符与普通文件、查询占位符水合状态、更新占位符元数据、读写占位符自定义信息，以及占位符文件与普通文件之间的相互转换。本章节各项能力依赖[同步根管理开发指导](#同步根管理开发指导)中已注册的同步根，创建的占位符文件是[按需水合与脱水开发指导](#按需水合与脱水开发指导)的操作对象。
+从API版本26.0.1开始，云侧文件以占位符形式映射到本地，本地仅保留元数据、不落盘实体数据。支持在同步根下创建占位符文件、识别占位符与普通文件、查询占位符状态、更新占位符元数据、读写占位符自定义信息，以及占位符文件与普通文件之间的相互转换。本章节各项能力依赖[同步根管理开发指导](#同步根管理开发指导)中已注册的同步根，创建的占位符文件是[按需水合与脱水开发指导](#按需水合与脱水开发指导)的操作对象。
 
 ### 接口说明
 
@@ -698,7 +698,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 | CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo, const OH_CloudDisk_PlaceholderCustomInfo *customInfo) | 在同步根内创建占位符文件，写入逻辑大小、atimeMs、mtimeMs等元数据，可通过customInfo可选写入自定义信息。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo, const OH_CloudDisk_PlaceholderCustomInfo *customInfo) | 更新占位符文件的元数据信息（logicalSize、atimeMs、mtimeMs等），customInfo为NULL时保留原有自定义信息。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, bool *isPlaceholder) | 判断同步根内文件是否为占位符文件。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
-| CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, OH_CloudDisk_PlaceholderState *state) | 查询占位符文件的水合状态（未水合、部分水合、完全水合）。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
+| CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, OH_CloudDisk_PlaceholderState *state) | 查询文件的占位符状态（未水合、部分水合、完全水合）。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, uint8_t *dataBuf, size_t *inOutDataLength) | 读取占位符文件的自定义信息（上限1024字节）。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_ConvertPlaceholderToFile(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo) | 将占位符文件转换为0字节普通文件。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_MarkFileAsPlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo) | 将文件的占位符状态从普通文件标记为完全水合占位符文件。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
@@ -775,7 +775,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
 
 **更新占位符文件的元数据信息**
 
-云侧的数据有更新，需要同步更新到端侧的占位符元数据，以映射最新的元数据信息，应用可调用OH_CloudDisk_UpdatePlaceholder()接口，更新占位符文件的元数据信息（逻辑大小、访问时间、修改时间等），仅支持更新占位符文件不支持更新普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。
+云侧的数据有更新，需要同步更新到端侧的占位符元数据，以映射最新的元数据信息，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、访问时间、修改时间等），仅支持占位符文件、不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态；若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或取消水合后重试，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
 
 <!-- @[update_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -898,9 +898,9 @@ static napi_value IsPlaceholderFile(napi_env env, napi_callback_info info)
 }
 ```
 
-**查询占位符水合状态**
+**查询占位符状态**
 
-应用需要了解占位符文件的水合状态（如展示下载状态、判断文件是否可脱水）时，可调用OH_CloudDisk_GetPlaceholderState()接口，查询结果通过出参state带出，取值包括：OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE（非占位符文件）、OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED（未水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED（部分水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED（完全水合）；存储状态非法时返回错误码OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE。
+应用需要了解占位符文件的占位符状态（如展示水合进度、判断文件是否可脱水）时，可调用OH_CloudDisk_GetPlaceholderState()接口，查询结果通过出参state带出，取值包括：OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE（非占位符文件）、OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED（未水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED（部分水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED（完全水合）；占位符状态非法时返回错误码OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE。
 
 <!-- @[get_placeholder_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -932,7 +932,7 @@ static napi_value GetPlaceholderState(napi_env env, napi_callback_info info)
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(syncPath);
     CloudDisk_PathInfo relativePathInfo = MakePathInfo(relativePath);
 
-    // 调用SDK查询占位符水合状态（结果写入state，出错时SDK置NONE）
+    // 调用SDK查询占位符状态（结果写入state，出错时SDK置NONE）
     OH_CloudDisk_PlaceholderState state = OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE;
     // ...
     auto ret = OH_CloudDisk_GetPlaceholderState(syncFolderPath, relativePathInfo, &state);
@@ -1018,7 +1018,7 @@ static napi_value GetPlaceholderCustomInfo(napi_env env, napi_callback_info info
 
 **将占位符文件转换为0字节普通文件**
 
-当应用需要清除占位符语义、使文件回归普通文件操作策略时（如文件被移出同步根、或不再走网盘同步流程），可调用OH_CloudDisk_ConvertPlaceholderToFile()接口将占位符文件转换为0字节普通文件。
+当应用需要清除占位符语义、使文件回归普通文件操作策略时（如文件被移出同步根、或不再走云盘同步流程），可调用OH_CloudDisk_ConvertPlaceholderToFile()接口将占位符文件转换为0字节普通文件；转换后原占位符内容将被丢弃（如需保留文件数据，应先将文件完全水合，再调用OH_CloudDisk_UnmarkPlaceholderFile()取消占位符标记）。
 
 <!-- @[convert_placeholder_to_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1155,29 +1155,62 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
 
 ## 按需水合与脱水开发指导
 
-从API版本26.0.1开始，云侧文件实体按需下载到本地或释放本地数据块，避免全量下载占用本地空间。水合将云侧数据按需下载到本地，脱水释放文件的本地数据块。本章节依赖[同步根管理开发指导](#同步根管理开发指导)中已注册的同步根与[占位符文件操作开发指导](#占位符文件操作开发指导)中已创建的占位符文件。水合/脱水依赖回调表机制：触发水合前需通过 `OH_CloudDisk_RegisterCallbackTable()` 注册回调表。回调中可获取回调类型与请求上下文，应用据此从云侧下载文件数据，再调用 `OH_CloudDisk_Execute()` 回传数据完成落盘。
+从API版本26.0.1开始，云侧文件实体按需上下行，避免全量水合占用本地空间。水合将云侧数据按需取回并写入本地，脱水释放文件的本地数据块。本章节依赖[同步根管理开发指导](#同步根管理开发指导)中已注册的同步根与[占位符文件操作开发指导](#占位符文件操作开发指导)中已创建的占位符文件。水合/脱水依赖回调表机制：触发水合前需通过 `OH_CloudDisk_RegisterCallbackTable()` 注册回调表。回调中可获取回调类型与请求上下文，应用据此从云侧取数，再调用 `OH_CloudDisk_Execute()` 回传数据完成落盘。
+
+### 系统行为边界
+
+对处于占位符状态（未水合/部分水合/完全水合）的文件，系统按**操作主体**与**占位符状态**实施差异化行为边界：
+
+- **应用**：云盘接入方应用及其他普通进程（CloudDiskService之外的进程）。
+- **服务**：CloudDiskService（云盘服务）。
+- 同步根内的普通文件（非占位符）不受下表限制，全部沿用标准文件语义。
+
+（"允许"表示不拦截、沿用标准语义；"拒绝"表示系统拒绝该操作）
+
+| 操作 | **应用** | | | **服务** |
+|---|:---:|:---:|:---:|:---:|
+| **占位符状态** | **未水合** | **部分水合** | **完全水合** | **各状态** |
+| open（不带O_TRUNC） | 允许 | 允许 | 允许 | 允许 |
+| open（带O_TRUNC） | 拒绝 | 拒绝 | 拒绝 | 允许 |
+| truncate（ftruncate） | 拒绝 | 拒绝 | 拒绝 | 允许 |
+| read（读取） | 拒绝 | 拒绝 | 允许 | 允许 |
+| write（写入） | 拒绝 | 拒绝 | 允许 | 允许 |
+| mmap（内存映射） | 拒绝 | 拒绝 | 允许 | 允许 |
+| rename（重命名） | 允许 | 允许 | 允许 | 允许 |
+| symlink（创建符号链接） | 允许 | 允许 | 允许 | 允许 |
+| getxattr（读取扩展属性） | 允许 | 允许 | 允许 | 允许 |
+| setxattr（设置占位符状态扩展属性filesyncstate） | 拒绝 | 拒绝 | 拒绝 | 允许 |
+| unlink（删除） | 允许 | 允许 | 允许 | 允许 |
+
+补充说明：
+
+- 带O_TRUNC的open与truncate操作行为一致，均按截断规则拦截，各占位符状态均拒绝；
+- 完全水合状态应用可read/write/mmap：数据已本地完整，应用的写入经变更事件（CLOSE_MODIFY）回传云盘接入方应用同步，详见[文件变更感知与同步状态管理开发指导](#文件变更感知与同步状态管理开发指导)；
+- 脱水授权：脱水是否执行由应用在DEHYDRATE回调中自行确认（allow决策），系统侧不会根据同步状态拦截脱水请求，详见"注册回调表"示例中的脱水授权分支。
 
 ### 接口说明
 
 | 接口名称 | 描述 |
 | -------- | -------- |
-| CloudDisk_ErrorCode OH_CloudDisk_RegisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath, void (*callback)(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext)) | 注册回调表。注册后，网盘服务底座在水合取数、取消取数、脱水等场景通过回调通知网盘接入方应用。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
-| CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath) | 注销回调表，注销后不再接收相关回调通知。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
-| CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext, OH_CloudDisk_CallbackResponse rsp) | 网盘接入方应用响应水合取数或取消取数回调请求。取数据回调类型需在rsp参数中携带响应数据，取消取数据回调类型不需要携带响应数据。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
+| CloudDisk_ErrorCode OH_CloudDisk_RegisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath, void (*callback)(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext)) | 注册回调表。注册后，云盘服务底座在水合取数、取消取数、脱水等场景通过回调通知云盘接入方应用。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
+| CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath) | 取消注册回调表，取消注册后不再接收相关回调通知。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
+| CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext, OH_CloudDisk_CallbackResponse rsp) | 云盘接入方应用响应水合取数或取消取数回调请求。取数据回调类型需在rsp参数中携带响应数据，取消取数据回调类型不需要携带响应数据。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath, OH_CloudDisk_CallbackType type, OH_CloudDisk_HydratePriority priority) | 触发占位符水合或取消水合。开始水合前需已注册回调表。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
-| CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath) | 将完全水合的占位符文件脱水为未水合的占位符文件，目标不能处于水合进行中。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
+| CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath) | 将完全或部分水合的占位符文件脱水为未水合的占位符文件（部分水合时已水合的数据将被丢弃），目标不能处于水合进行中；脱水是否执行由应用在DEHYDRATE回调中授权确认，应用拒绝时返回OH_CLOUD_DISK_DEHYDRATE_DENIED。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 
 ### 示例代码
 
 **注册回调表**
 
-应用需承接水合取数、取消取数、流式读取、脱水授权等场景的回调时，可调用OH_CloudDisk_RegisterCallbackTable接口为同步根注册回调表，注册后网盘服务底座会通过回调向应用下发相应请求。需已注册同步根，这是水合/脱水操作的前置条件。
+应用需承接水合取数、取消取数、脱水授权等场景的回调时，可调用OH_CloudDisk_RegisterCallbackTable接口为同步根注册回调表，注册后云盘服务底座会通过回调向应用下发相应请求。需已注册同步根，这是水合/脱水操作的前置条件。
 
 > **注意：**
 >
 > 开始水合前必须先注册回调表。
+>
+> 回调请求中的所有指针均为借用指针，仅在回调返回前有效：应用如需异步处理（如水合取数、取消取数），必须先深拷贝请求数据再返回，示例中的CopyCallbackContext、DeepCopyReqHead即为此目的；DEHYDRATE（脱水授权）为同步回调，须在回调返回前完成处理并填写授权结果。
 
-1. OnCallbackTableCallback()回调函数，具体实现以水合取数、取消取数、去水合操作为例。
+1. OnCallbackTableCallback()回调函数，具体实现以水合取数、取消取数、脱水操作为例。
 
    <!-- @[on_callback_table_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -1296,9 +1329,21 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
    }
    ```
 
-**注销回调表**
+3. OnCallbackTableCallback()中处理DEHYDRATE（脱水授权）分支。
 
-应用退出或不再需要承接水合/脱水回调时，可调用OH_CloudDisk_UnregisterCallbackTable()接口注销回调表，避免无效回调与资源占用。
+   DEHYDRATE为**同步回调**：应用调用OH_CloudDisk_DehydrateFile()后，云盘服务底座通过回调向应用征求脱水授权。应用须在回调返回前读取reqContext.dehydrateData（OH_CloudDisk_DehydrateInfo），结合自身同步状态决策并填写allow后返回：allow为true时系统执行脱水（释放本地数据块，部分水合时已水合的数据将被丢弃）；allow为false时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED。系统侧不会根据同步状态拦截脱水请求，是否允许脱水完全由应用决策（例如目标文件存在未上传的本地修改时，应拒绝脱水）。
+
+   ``` C++
+   // DEHYDRATE（脱水授权）分支：同步回调，须在返回前完成决策
+   if (reqHead.callbackType == OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE && reqContext.dehydrateData) {
+       // 结合应用自身同步状态决策：存在未上传的本地修改时应拒绝
+       reqContext.dehydrateData->allow = CheckUploadState(reqContext.dehydrateData->filePath);
+   }
+   ```
+
+**取消注册回调表**
+
+应用退出或不再需要承接水合/脱水回调时，可调用OH_CloudDisk_UnregisterCallbackTable()接口取消注册回调表，避免无效回调与资源占用。
 
 <!-- @[unregister_callback_table](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1320,7 +1365,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(syncPath);
 
     // ...
-    // 注销回调表
+    // 取消注册回调表
     auto ret = OH_CloudDisk_UnregisterCallbackTable(syncFolderPath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_UnregisterCallbackTable failed, errorCode: %{public}d.", ret);
@@ -1338,7 +1383,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 
 **响应回调请求**
 
-应用在回调中收到水合取数请求后，从云侧下载完文件数据，可调用OH_CloudDisk_Execute()接口将数据回传给网盘服务底座完成落盘；收到取消取数请求时，也通过该接口响应。该接口为统一的Execute函数，根据不同的回调类型处理不同的请求。
+应用在回调中收到水合取数请求并完成取数后，可调用OH_CloudDisk_Execute()接口将数据回传给云盘服务底座完成落盘；收到取消取数请求时，也通过该接口响应。该接口为统一的Execute函数，根据不同的回调类型处理不同的请求。
 
 > **注意：**
 >
@@ -1347,7 +1392,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 > - 占位符logicalSize即创建占位符时设置的预设大小，不参与水合总量控制；若预设大小与回传totalSize不一致，可能导致水合后文件体积异常，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
 > - 系统不保障水合后本地文件实际数据大小与占位符预设大小（logicalSize）的一致性。应用需通过OH_CloudDisk_UpdatePlaceholder()接口及时更新占位符元数据，使其与云侧文件的真实大小保持一致，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
 
-调用OH_CloudDisk_Execute()回传数据前，需了解网盘服务底座对占位符与水合任务的以下限制：
+调用OH_CloudDisk_Execute()回传数据前，需了解云盘服务底座对占位符与水合任务的以下限制：
 
 | 约束项 | 上限/规则 | 后果 |
 | -------- | -------- | -------- |
@@ -1414,13 +1459,13 @@ static napi_value Execute(napi_env env, napi_callback_info info)
 }
 ```
 
-**取消水合**
+**触发水合与取消水合**
 
-用户在文件管理器打开占位符文件、或应用主动需要将占位符文件变为可访问的普通文件时，可调用OH_CloudDisk_HydratePlaceholder()接口触发水合；不再需要下载时可取消水合。
+应用需要获取占位符文件对应的云侧数据时（如用户请求打开文件、应用预取数据），可调用OH_CloudDisk_HydratePlaceholder()接口触发水合：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件（完全水合状态应用可正常读写，见[系统行为边界](#系统行为边界)）。不再需要取数时，可通过该接口取消水合，取消时已收到的部分数据保留在文件中。
 
 > **注意：**
 >
-> 开始水合前需已通过OH_CloudDisk_RegisterCallbackTable注册回调表；该接口为同步接口，触发成功后立即返回，应用收到回调后再开始下载数据。
+> 开始水合前需已通过OH_CloudDisk_RegisterCallbackTable注册回调表；该接口为同步接口，触发成功后立即返回，应用收到回调后再开始取数。
 
 <!-- @[hydrate_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1445,7 +1490,7 @@ static napi_value HydratePlaceholder(napi_env env, napi_callback_info info)
         return result;
     }
 
-    // 回调类型：FETCH_DATA(取数据)/CANCEL_FETCH_DATA(取消取数据)/DEHYDRATE(去水合) 等
+    // 回调类型：FETCH_DATA(取数据)/CANCEL_FETCH_DATA(取消取数据)/DEHYDRATE(脱水) 等
     int64_t callbackType = GetNumberParam(env, args[2]);
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(syncPath);
@@ -1473,11 +1518,13 @@ static napi_value HydratePlaceholder(napi_env env, napi_callback_info info)
 
 **脱水**
 
-用户或应用需要释放本地存储空间、且文件内容仍保留在云侧时，可调用OH_CloudDisk_DehydrateFile()接口将完全水合的占位符文件脱水为未水合状态。
+用户或应用需要释放本地存储空间、且文件内容仍保留在云侧时，可调用OH_CloudDisk_DehydrateFile()接口将完全或部分水合的占位符文件脱水为未水合状态，释放本地数据块；部分水合的占位符脱水时，已水合的数据将被丢弃。
 
 > **注意：**
 >
-> 目标须为已水合的占位符文件且未在水合中，否则返回错误码。
+> 目标须为已水合（完全或部分水合）的占位符文件且未在水合中，否则返回错误码；对未水合的占位符调用直接返回成功，无实际动作。
+>
+> 脱水授权由应用确认：系统通过DEHYDRATE同步回调征求应用授权（应用填写allow，见"注册回调表"示例的脱水授权分支），应用拒绝时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED；系统侧不会根据同步状态拦截脱水请求（见[系统行为边界](#系统行为边界)）。
 
 <!-- @[dehydrate_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1503,7 +1550,7 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
     CloudDisk_PathInfo filePath = MakePathInfo(relativePath);
 
     // ...
-    // 去水合（注意这里传的是结构体指针，与其它接口传值不同）
+    // 脱水（注意这里传的是结构体指针，与其它接口传值不同）
     auto ret = OH_CloudDisk_DehydrateFile(&syncFolderPath, &filePath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_DehydrateFile failed, errorCode: %{public}d.", ret);
@@ -1543,7 +1590,7 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 Button($r('app.string.update_on_cloud_size_change_btn'))
   .id('updateOnCloudSizeChangeBtn')
   .onClick(() => {
-    // 步骤1：查询占位符水合状态，确认目标文件为占位符文件
+    // 步骤1：查询占位符状态，确认目标文件为占位符文件
     // （非占位符文件无法更新占位符元数据）
     let stateRet: PlaceholderStateResult = cloudDisk.getPlaceholderState(
       this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath);
