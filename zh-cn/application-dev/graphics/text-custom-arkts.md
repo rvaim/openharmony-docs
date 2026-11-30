@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍文本塑形能力，如何获取字形序号、字体对象与字形宽度等底层信息，并通过TextBlob实现自定义排版逻辑与逐字形精细绘制。"
+keywords: [文本塑形, 字形信息, TextLine, getGlyphRuns, getAdvances, TextBlob, makeFromRunBuffer, 自定义排版, drawTextBlob]
+doctype: guide
+status: active
+---
+
 # 自定义文本绘制与显示（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->

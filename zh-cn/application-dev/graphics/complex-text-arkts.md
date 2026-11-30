@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍通过locale实现多语言文本绘制，通过段落样式控制多行断词、对齐与行数限制，以及装饰线、可变字体、文本阴影、占位符等多样式文本绘制。"
+keywords: [多语言文本, 多行文本, 断词策略, 文本对齐, 装饰线, 可变字体, 文本阴影, 占位符, 行高调整]
+doctype: guide
+status: active
+---
+
 # 复杂文本绘制与显示（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
