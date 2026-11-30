@@ -656,43 +656,41 @@ status: active
    }
    ```
 
-## 多会话并发管理
+9. 多会话并发管理
 
-一个应用进程仅允许存在一个AVSession对象。当应用内多个模块（如浏览器小说播放与网页视频）需要复用同一会话时，可通过抢占机制实现分时复用。
+   一个应用进程仅允许存在一个AVSession对象。当应用内多个模块（如浏览器小说播放与网页视频）需要复用同一会话时，可通过抢占机制实现分时复用。
 
-### 抢占机制
+   1. 模块A创建AVSession后，注册[onOccupiedLost](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
 
-1. 模块A创建AVSession后，注册[onOccupiedLost](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
+   2. 模块B通过[getAVSession](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
 
-2. 模块B通过[getAVSession](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
+   3. 抢占成功后，模块A的onOccupiedLost回调会被触发，参数为抢占来源的模块名。模块A收到回调后应停止当前业务。
 
-3. 抢占成功后，模块A的onOccupiedLost回调会被触发，参数为抢占来源的模块名。模块A收到回调后应停止当前业务。
+   4. 模块B随后可设置新的元数据和播放状态。
 
-4. 模块B随后可设置新的元数据和播放状态。
+   > **说明：**
+   >
+   > 抢占后的具体业务衔接（如清空元数据、获取Controller防止对象销毁等）需要各模块间协调保证，避免反复抢占。
 
-> **说明：**
->
-> 抢占后的具体业务衔接（如清空元数据、获取Controller防止对象销毁等）需要各模块间协调保证。原则上允许反向抢占，但业务间需做好控制，避免反复抢占。
+   示例代码：
 
-示例代码：
-
-``` TypeScript
-import { avSession as AVSessionManager } from '@kit.AVSessionKit';
-
-// 模块A：创建会话并注册抢占监听。
-let context = getContext(this);
-let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
-session.onOccupiedLost((moduleName: string) => {
-  console.info(`Session is occupied by: ${moduleName}, stop current business.`);
-  // 模块A停止当前播放业务。
-});
-await session.activate();
-
-// 模块B：获取已有会话并抢占。
-let existingSession = await AVSessionManager.getAVSession(context);
-await existingSession.occupy('video_module');
-// 模块B设置新的元数据和播放状态。
-```
+   ``` TypeScript
+   import { avSession as AVSessionManager } from '@kit.AVSessionKit';
+   
+   // 模块A：创建会话并注册抢占监听。
+   let context = getContext(this);
+   let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
+   session.onOccupiedLost((moduleName: string) => {
+     console.info(`Session is occupied by: ${moduleName}, stop current business.`);
+     // 模块A停止当前播放业务。
+   });
+   await session.activate();
+   
+   // 模块B：获取已有会话并抢占。
+   let existingSession = await AVSessionManager.getAVSession(context);
+   await existingSession.occupy('video_module');
+   // 模块B设置新的元数据和播放状态。
+   ```
 
 ## 相关实例
 
