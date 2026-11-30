@@ -120,9 +120,7 @@ policy.getNetAccessPolicy().then((policyInfo: policy.NetAccessPolicy) => {
 
 on(type: 'appNetAccessPolicyChange', callback: Callback\<[NetAccessPolicy](#netaccesspolicy)>): void
 
-注册应用自身联网访问策略发生改变时的回调，应用仅能感知自身联网权限的变化。当用户通过**设置** > **移动网络** > **流量管理** > **应用联网**修改应用的联网权限时，触发回调通知，返回应用最新的联网策略。使用callback异步回调。
-
-同一回调重复注册时，仅最后一次注册生效；注册不同的回调时，事件发生时所有已注册的回调均会被调用。
+注册应用自身联网访问策略发生改变时的回调，应用仅能感知自身联网权限的变化。当用户通过**设置** > **移动网络** > **流量管理** > **应用联网**修改应用的联网权限时，触发回调通知，返回应用最新的联网策略。使用callback异步回调。同一回调重复注册时，仅最后一次注册生效；注册不同的回调时，事件发生时所有已注册的回调均会被调用。
 
 **起始版本：** 26.1.0
 
@@ -134,8 +132,8 @@ on(type: 'appNetAccessPolicyChange', callback: Callback\<[NetAccessPolicy](#neta
 
 | 参数名   | 类型                                              | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| type     | string                                            | 是   | 订阅的事件类型。'appNetAccessPolicyChange'：应用自身联网访问策略变化事件。 |
-| callback | Callback\<[NetAccessPolicy](#netaccesspolicy)> | 是   | 回调函数。应用自身联网访问策略变化时调用，返回应用最新的联网策略。 |
+| type     | string                                            | 是   | 事件回调类型，支持的事件为`'appNetAccessPolicyChange'`，当应用的联网权限发生变化时，触发该事件。 |
+| callback | Callback\<[NetAccessPolicy](#netaccesspolicy)> | 是   | 回调函数，返回应用最新的联网策略。 |
 
 **错误码：**
 
@@ -167,9 +165,7 @@ try {
 
 off(type: 'appNetAccessPolicyChange', callback?: Callback\<[NetAccessPolicy](#netaccesspolicy)>): void
 
-注销应用自身联网访问策略发生改变时的回调。注销后，应用将不再接收联网权限变化通知。
-
-若指定callback，仅注销指定的回调；若不指定callback，则注销该事件类型下所有已注册的回调。指定的回调未注册过时，本次操作会被忽略，不产生错误。
+注销应用自身联网访问策略发生改变时的回调。注销后，应用将不再接收联网权限变化通知。若指定callback，仅注销指定的回调；若不指定callback，则注销该事件类型下所有已注册的回调；指定的回调未注册过时，本次操作会被忽略，不产生错误。
 
 **起始版本：** 26.1.0
 
@@ -181,7 +177,7 @@ off(type: 'appNetAccessPolicyChange', callback?: Callback\<[NetAccessPolicy](#ne
 
 | 参数名   | 类型                                              | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| type     | string                                            | 是   | 取消订阅的事件类型。'appNetAccessPolicyChange'：应用自身联网访问策略变化事件。 |
+| type     | string                                            | 是   | 取消订阅的事件类型，支持的事件为`'appNetAccessPolicyChange'`。 |
 | callback | Callback\<[NetAccessPolicy](#netaccesspolicy)> | 否   | 需要注销的回调。若不传入该参数，注销该事件类型下所有已注册的回调。 |
 
 **错误码：**
