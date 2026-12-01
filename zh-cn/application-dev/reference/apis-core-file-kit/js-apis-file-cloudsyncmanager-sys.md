@@ -1203,7 +1203,7 @@ try {
 
 ## cloudSyncManager.triggerCloudCheck
 
-triggerCloudCheck(userId: number, bundleName: string): Promise&lt;number&gt;
+triggerCloudCheck(userId: number, bundleName: string): Promise&lt;void&gt;
 
 触发指定应用的云文件校验。使用Promise异步回调。
 
@@ -1221,14 +1221,14 @@ triggerCloudCheck(userId: number, bundleName: string): Promise&lt;number&gt;
 
 | 参数名     | 类型   | 必填 | 说明           |
 | ---------- | ------ | ---- | -------------- |
-| userId     | number | 是   | 用户ID。<br>取值限定为整数，取值范围大于等于100，小于等于2147483647。 |
+| userId     | number | 是   | 用户ID。<br>取值需与当前用户 ID 一致。 |
 | bundleName | string | 是   | 应用包名。长度小于255字节。 |
 
 **返回值：**
 
-| 类型                  | 说明                                                                 |
-| --------------------- | -------------------------------------------------------------------- |
-| Promise&lt;number&gt; | Promise对象，返回API调用状态。值为**0**表示请求已接受；其他值为错误码，错误码对应信息见下方。 |
+| 类型                  | 说明                     |
+| --------------------- | ------------------------ |
+| Promise&lt;void&gt;   | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1252,8 +1252,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let userId: number = 100;
 let bundleName: string = "com.example.bundle";
-cloudSyncManager.triggerCloudCheck(userId, bundleName).then((result: number) => {
-  console.info(`triggerCloudCheck successfully, result: ${result}`);
+cloudSyncManager.triggerCloudCheck(userId, bundleName).then(() => {
+  console.info('triggerCloudCheck successfully');
 }).catch((err: BusinessError) => {
   console.error(`triggerCloudCheck failed with error message: ${err.message}, error code: ${err.code}`);
 });
