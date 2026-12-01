@@ -640,3 +640,30 @@ audioVolumeManager.on('streamVolumeChange', audio.StreamUsage.STREAM_USAGE_MUSIC
 
 audioVolumeManager.off('streamVolumeChange', streamVolumeChangeCallback);
 ```
+
+## getAppVolumePercentageSetByUser
+
+getAppVolumePercentageSetByUser(): number
+
+获取用户在系统提供的应用音量条上设置的音量值。
+
+[getAppVolumePercentage()](#getappvolumepercentage19)返回的是应用通过[setAppVolumePercentage()](#setappvolumepercentage19)设置的音量，而本方法返回的是用户在系统提供的应用音量条上设置的音量值。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**返回值：**
+
+| 类型                | 说明                          |
+| ------------------- | ----------------------------- |
+| number | 用户在系统提供的应用音量条上设置的音量值。<br>取值范围为[0, 100]，仅支持整数，单位为百分号（%）。 |
+
+**示例：**
+
+```ts
+let volumePercentage: number = audioVolumeManager.getAppVolumePercentageSetByUser();
+console.info(`Succeeded in getting app volume percentage set by user, volumePercentage: ${volumePercentage}.`);
+```
