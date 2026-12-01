@@ -15,8 +15,8 @@
 - [同步根管理开发指导](#同步根管理开发指导)：注册/取消注册、激活/取消激活同步根，是其余各项能力的前置条件。
 - [文件变更感知与同步状态管理开发指导](#文件变更感知与同步状态管理开发指导)：监听同步根下文件变更、查询历史操作记录、管理文件同步状态，依赖已注册的同步根。
 - [占位符文件操作开发指导](#占位符文件操作开发指导)：在同步根下创建、更新、识别占位符文件，查询占位符状态与读写自定义信息，是水合/脱水的操作对象，依赖已注册的同步根。
+- [占位符行为边界与元数据一致性开发指导](#占位符行为边界与元数据一致性开发指导)：说明占位符文件操作的行为边界（应用/服务×占位符状态×允许/拒绝）与占位符预设大小的一致性要求，依赖已创建的占位符文件。
 - [按需水合与脱水开发指导](#按需水合与脱水开发指导)：注册回调表后触发水合/脱水，依赖已创建的占位符文件与已注册的同步根。
-- [占位符元数据一致性开发指导](#占位符元数据一致性开发指导)：说明占位符预设大小与云侧文件实际大小不一致的影响及设置修正要求，依赖已创建的占位符文件。
 
 ## 约束与限制
 
@@ -27,7 +27,7 @@
 网盘服务底座各项能力对IDE与SDK版本的要求不同，请根据实际使用的能力选择对应的版本：
 
 - [同步根管理开发](#同步根管理开发指导)与[文件变更感知与同步状态管理开发](#文件变更感知与同步状态管理开发指导)：IDE为DevEco Studio 6.0.0 Release及以上版本，SDK为API版本21及以上。
-- [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
+- [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符行为边界与元数据一致性开发指导](#占位符行为边界与元数据一致性开发指导)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
 
 如需使用网盘服务底座的全部能力，请使用DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。IDE下载地址：[DevEco Studio官网](https://developer.huawei.com/consumer/cn/deveco-studio/)。
 
@@ -708,7 +708,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 
 **创建占位符文件**
 
-调用OH_CloudDisk_CreatePlaceholder()接口，应用创建一个本地的占位符文件来映射云侧的真实数据，以达到在端侧浏览云侧文件的目的。需已注册同步根，创建的占位符文件是后续水合/脱水的操作对象。创建时可通过customInfo参数可选写入自定义信息（如云侧文件标识），不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
+调用OH_CloudDisk_CreatePlaceholder()接口，应用创建一个本地的占位符文件来映射云侧的真实数据，以达到在端侧浏览云侧文件的目的。需已注册同步根，创建的占位符文件是后续水合/脱水的操作对象。创建时可通过customInfo参数可选写入自定义信息（如云侧文件标识），不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符行为边界与元数据一致性开发指导](#占位符行为边界与元数据一致性开发指导)。
 
 <!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -775,7 +775,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
 
 **更新占位符文件的元数据信息**
 
-云侧的数据有更新，需要同步更新到端侧的占位符元数据，以映射最新的元数据信息，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、创建时间、修改时间等），仅支持占位符文件、不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
+云侧的数据有更新，需要同步更新到端侧的占位符元数据，以映射最新的元数据信息，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、创建时间、修改时间等），仅支持占位符文件、不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符行为边界与元数据一致性开发指导](#占位符行为边界与元数据一致性开发指导)。
 
 <!-- @[update_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1153,9 +1153,8 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
 ```
 
 
-## 按需水合与脱水开发指导
 
-从API版本26.0.1开始，云侧文件实体按需上下行，避免全量水合占用本地空间。水合将云侧数据按需取回并写入本地，脱水释放文件的本地数据块。本章节依赖[同步根管理开发指导](#同步根管理开发指导)中已注册的同步根与[占位符文件操作开发指导](#占位符文件操作开发指导)中已创建的占位符文件。水合/脱水依赖回调表机制：触发水合前需通过 `OH_CloudDisk_RegisterCallbackTable()` 注册回调表。回调中可获取回调类型与请求上下文，应用据此从云侧取数，再调用 `OH_CloudDisk_Execute()` 回传数据完成落盘。
+从API版本26.0.1开始，## 占位符行为边界与元数据一致性开发指导
 
 ### 系统行为边界
 
@@ -1186,6 +1185,68 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
 
 - 带O_TRUNC的open与truncate操作行为一致，均按截断规则拦截，各占位符状态均拒绝；
 - 完全水合状态应用可read/write/mmap：数据已本地完整，应用的写入经变更事件（CLOSE_MODIFY）回传网盘接入方应用同步，详见[文件变更感知与同步状态管理开发指导](#文件变更感知与同步状态管理开发指导)。
+
+
+### 占位符元数据一致性
+
+
+占位符的logicalSize是应用创建占位符时设置的预设大小，用于映射云侧文件的实际大小。本章节说明占位符预设大小与云侧文件实际大小不一致的影响，以及应用侧的设置与修正要求，依赖[占位符文件操作开发指导](#占位符文件操作开发指导)中的占位符创建与更新能力。
+
+**占位符预设大小与云侧文件实际大小不一致的影响**
+
+
+- 占位符预设大小（logicalSize）小于云侧文件实际大小：水合时本地文件被实际数据扩展至云侧文件实际大小（大于logicalSize），导致水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据的一致性。应用需调用OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据修正logicalSize。
+- 占位符预设大小（logicalSize）大于云侧文件实际大小：水合完成后本地文件体积大于实际数据量，尾部区域无实际数据；按本地文件大小全量读取、拷贝、上传时，尾部区域会被当作真实数据处理，一旦被写入实际数据还会占用额外磁盘空间，造成磁盘占用与流量放大。
+
+**示例代码**
+
+
+- 创建占位符时按云侧文件实际大小设置logicalSize；云侧大小未知时，应用应先从自身维护的云侧元数据获取实际大小，再创建占位符，避免为未知大小的文件创建占位符。
+- 云侧文件大小变化时，需先通过OH_CloudDisk_GetPlaceholderState()确认目标文件为占位符文件，再调用OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据重置占位符（重置会清空本地已水合数据，占位符回到未水合状态；若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或者取消水合后重试），详见下方示例代码。
+- 不要以本地文件大小判断文件实际数据量：未水合占位符的本地文件大小等于预设大小但本地无数据，应以应用自身记录的云侧文件大小为准。
+
+云侧文件大小变化后重置占位符的示例代码如下（源自CloudDisk示例更新占位符元数据模块，示例中cloudDisk为该工程对CAPI的ETS封装）：
+
+<!-- @[update_on_cloud_size_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+Button($r('app.string.update_on_cloud_size_change_btn'))
+  .id('updateOnCloudSizeChangeBtn')
+  .onClick(() => {
+    // 步骤1：查询占位符状态，确认目标文件为占位符文件
+    // （非占位符文件无法更新占位符元数据）
+    let stateRet: PlaceholderStateResult = cloudDisk.getPlaceholderState(
+      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath);
+    if (stateRet.code !== 0) {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + stateRet.code.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(stateRet.code), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+      return;
+    }
+    if (stateRet.state === 0) {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: $r('app.string.not_placeholder'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+      return;
+    }
+    // 步骤2：按云侧最新元数据（大小、时间戳从云侧元数据查询获得，此处由入参模拟；
+    // 示例简化了输入校验，实际使用时应对非法输入做校验）
+    // 更新占位符：本地已水合数据会被清空，占位符回到未水合状态；
+    // 若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或者取消水合后重试。
+    // 重置完成后，应用需再通过OH_CloudDisk_HydratePlaceholder()接口触发水合，
+    // 并在收到水合取数回调后调用OH_CloudDisk_Execute()回传云侧最新数据，完成重新水合
+    let ret: number = cloudDisk.updatePlaceholder(
+      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath,
+      parseInt(this.updateOnCloudSizeChangeAtimeMs) || 0,
+      parseInt(this.updateOnCloudSizeChangeMtimeMs) || 0,
+      parseInt(this.updateOnCloudSizeChangeSize) || 0
+    );
+    if (ret === 0) {
+      // 重置成功：占位符已回到未水合状态，本地数据已清空，提示重置后的目标状态
+      this.promptAction.showDialog({ title: $r('app.string.update_success'), message: $r('app.string.state_unhydrated'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+    } else {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + ret.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(ret), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+    }
+  })
+```
+
+## 按需水合与脱水开发指导
 
 ### 接口说明
 
@@ -1391,8 +1452,8 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 >
 > - 数据分多次传输时，需重复调用直至fetchDataRsp.isComplete为true。
 > - 水合总量以首次调用OH_CloudDisk_Execute()回传的fetchDataRsp.totalSize为准，后续回传的totalSize必须与首次一致，否则返回CLOUD_DISK_INVALID_ARG。
-> - 占位符logicalSize即创建占位符时设置的预设大小，不参与水合总量控制；若预设大小与回传totalSize不一致，可能导致水合后文件体积异常，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
-> - 系统不保障水合后本地文件实际数据大小与占位符预设大小（logicalSize）的一致性。应用需通过OH_CloudDisk_UpdatePlaceholder()接口及时更新占位符元数据，使其与云侧文件的真实大小保持一致，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
+> - 占位符logicalSize即创建占位符时设置的预设大小，不参与水合总量控制；若预设大小与回传totalSize不一致，可能导致水合后文件体积异常，详见[占位符行为边界与元数据一致性开发指导](#占位符行为边界与元数据一致性开发指导)。
+> - 系统不保障水合后本地文件实际数据大小与占位符预设大小（logicalSize）的一致性。应用需通过OH_CloudDisk_UpdatePlaceholder()接口及时更新占位符元数据，使其与云侧文件的真实大小保持一致，详见[占位符行为边界与元数据一致性开发指导](#占位符行为边界与元数据一致性开发指导)。
 
 调用OH_CloudDisk_Execute()回传数据前，需了解网盘服务底座对占位符与水合任务的以下限制：
 
@@ -1569,58 +1630,3 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 }
 ```
 
-## 占位符元数据一致性开发指导
-
-从API版本26.0.1开始，占位符的logicalSize是应用创建占位符时设置的预设大小，用于映射云侧文件的实际大小。本章节说明占位符预设大小与云侧文件实际大小不一致的影响，以及应用侧的设置与修正要求，依赖[占位符文件操作开发指导](#占位符文件操作开发指导)中的占位符创建与更新能力。
-
-### 占位符预设大小与云侧文件实际大小不一致的影响
-
-- 占位符预设大小（logicalSize）小于云侧文件实际大小：水合时本地文件被实际数据扩展至云侧文件实际大小（大于logicalSize），导致水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据的一致性。应用需调用OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据修正logicalSize。
-- 占位符预设大小（logicalSize）大于云侧文件实际大小：水合完成后本地文件体积大于实际数据量，尾部区域无实际数据；按本地文件大小全量读取、拷贝、上传时，尾部区域会被当作真实数据处理，一旦被写入实际数据还会占用额外磁盘空间，造成磁盘占用与流量放大。
-
-### 示例代码
-
-- 创建占位符时按云侧文件实际大小设置logicalSize；云侧大小未知时，应用应先从自身维护的云侧元数据获取实际大小，再创建占位符，避免为未知大小的文件创建占位符。
-- 云侧文件大小变化时，需先通过OH_CloudDisk_GetPlaceholderState()确认目标文件为占位符文件，再调用OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据重置占位符（重置会清空本地已水合数据，占位符回到未水合状态；若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或者取消水合后重试），详见下方示例代码。
-- 不要以本地文件大小判断文件实际数据量：未水合占位符的本地文件大小等于预设大小但本地无数据，应以应用自身记录的云侧文件大小为准。
-
-云侧文件大小变化后重置占位符的示例代码如下（源自CloudDisk示例更新占位符元数据模块，示例中cloudDisk为该工程对CAPI的ETS封装）：
-
-<!-- @[update_on_cloud_size_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/ets/pages/Index.ets) -->
-
-``` TypeScript
-Button($r('app.string.update_on_cloud_size_change_btn'))
-  .id('updateOnCloudSizeChangeBtn')
-  .onClick(() => {
-    // 步骤1：查询占位符状态，确认目标文件为占位符文件
-    // （非占位符文件无法更新占位符元数据）
-    let stateRet: PlaceholderStateResult = cloudDisk.getPlaceholderState(
-      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath);
-    if (stateRet.code !== 0) {
-      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + stateRet.code.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(stateRet.code), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
-      return;
-    }
-    if (stateRet.state === 0) {
-      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: $r('app.string.not_placeholder'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
-      return;
-    }
-    // 步骤2：按云侧最新元数据（大小、时间戳从云侧元数据查询获得，此处由入参模拟；
-    // 示例简化了输入校验，实际使用时应对非法输入做校验）
-    // 更新占位符：本地已水合数据会被清空，占位符回到未水合状态；
-    // 若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或者取消水合后重试。
-    // 重置完成后，应用需再通过OH_CloudDisk_HydratePlaceholder()接口触发水合，
-    // 并在收到水合取数回调后调用OH_CloudDisk_Execute()回传云侧最新数据，完成重新水合
-    let ret: number = cloudDisk.updatePlaceholder(
-      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath,
-      parseInt(this.updateOnCloudSizeChangeAtimeMs) || 0,
-      parseInt(this.updateOnCloudSizeChangeMtimeMs) || 0,
-      parseInt(this.updateOnCloudSizeChangeSize) || 0
-    );
-    if (ret === 0) {
-      // 重置成功：占位符已回到未水合状态，本地数据已清空，提示重置后的目标状态
-      this.promptAction.showDialog({ title: $r('app.string.update_success'), message: $r('app.string.state_unhydrated'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
-    } else {
-      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + ret.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(ret), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
-    }
-  })
-```
