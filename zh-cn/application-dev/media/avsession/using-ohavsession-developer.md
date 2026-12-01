@@ -191,7 +191,7 @@ target_link_libraries(entry PUBLIC libohavsession.so)
    OH_AVSession_Destroy(avsession);
    ```
 
-## 多会话并发管理
+## 多会话并发场景
 
 一个应用进程仅允许存在一个AVSession对象。当应用内多个模块需要复用同一会话时，可通过抢占机制实现分时复用。
 
