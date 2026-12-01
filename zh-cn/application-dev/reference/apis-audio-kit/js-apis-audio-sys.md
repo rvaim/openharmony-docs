@@ -4865,6 +4865,79 @@ audioRoutingManager.getActiveOutputDeviceDescriptors().then((audioDeviceDescript
 });
 ```
 
+## AudioStreamManager<sup>9+</sup>
+
+音频流管理，提供音频流生命周期管理能力。在使用AudioStreamManager的接口前，需要使用[getStreamManager](arkts-apis-audio-AudioManager.md#getstreammanager9)获取AudioStreamManager实例。
+
+### getHighestPipeStreamInfo
+
+getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Promise&lt;AudioStreamInfo | null&gt;
+
+获取路由到指定设备的播放流实际所选通路中最高规格的流信息。使用Promise异步返回结果。
+
+> **说明：**
+>
+> - 返回的格式为系统路由后实际所选通路的格式，可能与创建流时请求的格式不同。
+> - 不指定uid时查询所有应用的流。没有播放流路由到指定设备时返回null，包括应用没有创建AudioRenderer或应用创建的AudioRenderer输出设备不是传入的设备。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ----------------------------------- | ---- | ----------------------------------- |
+| deviceDescriptor | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 音频设备描述符。指定的设备必须已存在且有效，否则返回6800101错误码。 |
+| uid | int | 否 | 表示要指定查询的应用ID。该参数为可选参数。取值限定为整数。默认值：不指定时查询所有应用的流信息。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ----------------------------------- | ----------------------------------- |
+| Promise&lt;[AudioStreamInfo](arkts-apis-audio-i.md#audiostreaminfo8) \| null&gt; | Promise用于返回流信息。未查询到流信息时返回null（见上方说明）。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------------------- |
+| 202 | The caller is not a system application. |
+| 6800101 | Parameter verification failed. Ensure that the specified AudioDeviceDescriptor is valid and the device exists. Ensure that the specified uid is valid. |
+| 6800301 | System error. An unexpected error occurred in audio system. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let audioStreamManager = audio.getAudioManager().getStreamManager();
+  let audioRoutingManager = audio.getAudioManager().getRoutingManager();
+  let outputDevices = audioRoutingManager.getDevicesSync(audio.DeviceFlag.OUTPUT_DEVICES_FLAG);
+  if (outputDevices.length > 0) {
+    audioStreamManager.getHighestPipeStreamInfo(outputDevices[0]).then((streamInfo: audio.AudioStreamInfo | null) => {
+      if (streamInfo === null) {
+        console.info('No playback stream is routed to the specified device.');
+        return;
+      }
+      console.info(`Succeeded in obtaining the highest pipe stream info: ${JSON.stringify(streamInfo)}.`);
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to obtain the highest pipe stream info. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to obtain the output devices. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
 ## AudioRecordingManager
 
 录音策略管理，提供协同录音和录音控制能力。
