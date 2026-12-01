@@ -2024,9 +2024,7 @@ currentAVSession.destroy((err: BusinessError) => {
 
 occupy(moduleName?: string): Promise\<void>
 
-抢占当前AVSession对象。当应用内多个模块复用会话时，用于抢占会话。
-
-调用该接口后，会通知当前占用会话的模块（通过[onOccupiedLost](#onoccupiedlost)注册的回调），告知其会话已被其他模块抢占。
+设置是否抢占当前AVSession对象。在应用内多个模块复用一个会话时使用该接口进行抢占。
 
 **起始版本：** 26.1.0
 
