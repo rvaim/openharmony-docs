@@ -38,8 +38,8 @@
 
 | 名称 | 值 | 说明 |
 | ---- | ---- | ---- |
-| DESKTOP_MODE | 0 | 桌面模式。当满足以下条件时处于桌面模式：<br>1. 当前设备折叠状态为半折叠状态（[FoldStatus.FOLD_STATUS_HALF_FOLDED](js-apis-display.md#foldstatus10)）；<br>2. 窗口所在屏幕通过[getLiveCreaseRegion()](js-apis-display.md#getlivecreaseregion20)获取的creaseRects宽度大于高度；<br>3. 窗口模式为全屏模式（[WindowStatusType.FULL_SCREEN](#windowstatustype11)）或最大化模式（[WindowStatusType.MAXIMIZE](#windowstatustype11)）。<br>4. 屏幕折痕区域位于窗口显示区域内。 |
-| TENT_MODE | 1 | 帐篷模式。当满足以下条件时处于帐篷模式：<br>1. 当前设备折叠为帐篷形态；<br>2. 窗口模式为全屏模式（[WindowStatusType.FULL_SCREEN](#windowstatustype11)），窗口处于前台，且窗口显示区域铺满屏幕。 |
+| DESKTOP_MODE | 0 | 桌面模式。桌面模式适用于折叠屏设备半折叠状态下，窗口铺满整个屏幕并在上下半屏之间适配不同布局的场景，例如视频播放、阅读等。 |
+| TENT_MODE | 1 | 帐篷模式。帐篷模式适用于折叠屏设备折叠为帐篷形态放置时，窗口铺满屏幕并处于前台显示的场景，例如视频播放、免手持观影等。 |
 
 ## AvoidAreaType<sup>7+</sup>
 
