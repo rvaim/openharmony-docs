@@ -775,7 +775,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
 
 **更新占位符文件的元数据信息**
 
-云侧的数据有更新，需要同步更新到端侧的占位符元数据，以映射最新的元数据信息，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、访问时间、修改时间等），仅支持占位符文件、不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态；若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或取消水合后重试，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
+云侧的数据有更新，需要同步更新到端侧的占位符元数据，以映射最新的元数据信息，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、访问时间、修改时间等），仅支持占位符文件、不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
 
 <!-- @[update_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1391,7 +1391,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 >
 > - 数据分多次传输时，需重复调用直至fetchDataRsp.isComplete为true。
 > - 水合总量以首次调用OH_CloudDisk_Execute()回传的fetchDataRsp.totalSize为准，后续回传的totalSize必须与首次一致，否则返回CLOUD_DISK_INVALID_ARG。
-> - 当totalSize小于logicalSize时：水合完成后占位符状态仍推进到完全水合，但本地文件末尾（totalSize至logicalSize区间）为稀疏数据（全零）。应用应以fetchDataRsp.totalSize（即云侧文件实际大小）为准，通过OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据修正logicalSize，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
+> - 占位符logicalSize即创建占位符时设置的预设大小，不参与水合总量控制；若预设大小与回传totalSize不一致，可能导致水合后文件体积异常，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
 > - 系统不保障水合后本地文件实际数据大小与占位符预设大小（logicalSize）的一致性。应用需通过OH_CloudDisk_UpdatePlaceholder()接口及时更新占位符元数据，使其与云侧文件的真实大小保持一致，详见[占位符元数据一致性开发指导](#占位符元数据一致性开发指导)。
 
 调用OH_CloudDisk_Execute()回传数据前，需了解网盘服务底座对占位符与水合任务的以下限制：
@@ -1575,7 +1575,7 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 
 ### 占位符预设大小与云侧文件实际大小不一致的影响
 
-- 占位符预设大小（logicalSize）小于云侧文件实际大小：水合后文件被实际数据扩展至真实大小，水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据的一致性。
+- 占位符预设大小（logicalSize）小于云侧文件实际大小：水合时本地文件被实际数据扩展至云侧文件实际大小（大于logicalSize），导致水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据的一致性。应用需调用OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据修正logicalSize。
 - 占位符预设大小（logicalSize）大于云侧文件实际大小：水合完成后本地文件体积大于实际数据量，尾部区域无实际数据；按本地文件大小全量读取、拷贝、上传时，尾部区域会被当作真实数据处理，一旦被写入实际数据还会占用额外磁盘空间，造成磁盘占用与流量放大。
 
 ### 示例代码
