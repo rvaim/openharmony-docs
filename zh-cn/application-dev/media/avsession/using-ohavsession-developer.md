@@ -193,7 +193,7 @@ target_link_libraries(entry PUBLIC libohavsession.so)
 
 ## 多会话并发场景
 
-一个应用进程仅允许存在一个AVSession对象。当应用内多个模块需要复用同一会话时，可通过抢占机制实现分时复用。
+一个应用进程仅允许存在一个AVSession对象。当应用内多个模块需要复用同一会话时，可通过抢占机制实现会话对象复用。
 
 模块A创建会话后，调用[OH_AVSession_RegisterOccupiedLost](../../reference/apis-avsession-kit/capi-native-avsession-h.md#oh_avsession_registeroccupiedlost)注册抢占监听。模块B获取已有会话后，调用[OH_AVSession_Occupy](../../reference/apis-avsession-kit/capi-native-avsession-h.md#oh_avsession_occupy)抢占会话，模块A会收到抢占回调。
 
