@@ -40,7 +40,7 @@ Enumerates the window posture modes.
 | Name | Value | Description |
 | ---- | ---- | ---- |
 | DESKTOP_MODE | 0 | Desktop mode. The device is in desktop mode when all the following conditions are met:<br>1. The current device is in the half-folded state ([FoldStatus.FOLD_STATUS_HALF_FOLDED](js-apis-display.md#foldstatus10)).<br>2. The width of **creaseRects** obtained through [getLiveCreaseRegion()](js-apis-display.md#getlivecreaseregion20) on the screen where the window is located is greater than the height.<br>3. The window mode is full-screen mode ([WindowStatusType.FULL_SCREEN](#windowstatustype11)) or maximized mode ([WindowStatusType.MAXIMIZE](#windowstatustype11)).<br>4. The screen crease region is within the window display area. |
-| TENT_MODE | 1 | Tent mode. The device is in tent mode when all the following conditions are met:<br>1. The current device is folded in tent posture.<br>2. The window mode is full-screen mode ([WindowStatusType.FULL_SCREEN](#windowstatustype11)) and the window is in foreground. |
+| TENT_MODE | 1 | Tent mode. The device is in tent mode when all the following conditions are met:<br>1. The current device is folded in tent posture.<br>2. The window mode is full-screen mode ([WindowStatusType.FULL_SCREEN](#windowstatustype11)), the window is in foreground, and the window display area fully covers the screen. |
 
 ## AvoidAreaType<sup>7+</sup>
 
