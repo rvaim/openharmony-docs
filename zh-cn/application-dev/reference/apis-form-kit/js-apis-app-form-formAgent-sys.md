@@ -392,6 +392,20 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 | 16501001 | The ID of the form to be operated does not exist. |
 | 16501003 | The form cannot be operated by the current application. |
 
+**错误码返回对应场景：**
+
+| 错误码ID | 触发场景 | 处理方式 |
+| -------- | -------- | -------- |
+| 202 | 调用方不是系统应用。 | 调用级失败，Promise立即reject。 |
+| 401 | 参数校验失败：formIds非Array&lt;string&gt;类型、包含无法解析为卡片ID的元素或数量超过1024（调用时同步抛出异常，不返回Promise）；formIds为空数组（经服务校验后Promise reject）。 | 调用级失败，整批不处理。 |
+| 16500001 | 卡片管理服务内部执行异常。 | 调用级失败，Promise立即reject。 |
+| 16501001 | 对应卡片ID不存在。 | 单卡片级失败：跳过该卡片并继续处理批内其余卡片；仅当批内所有卡片均处理失败时，Promise以最后遇到的错误码reject。 |
+| 16501003 | 对应卡片不属于调用方（非调用方添加的卡片）。 | 单卡片级失败：跳过该卡片并继续处理批内其余卡片；仅当批内所有卡片均处理失败时，Promise以最后遇到的错误码reject。 |
+
+> **说明：**
+> - 部分成功时Promise resolve，返回值为成功处理（已通知）的卡片数量，失败卡片数量可通过formIds.length减去返回值推算。
+> - resolve仅表示删除通知已发出，实际删除由各卡片使用方收到onUninstall回调后自行调用formHost.deleteForm异步完成。
+
 **示例：**
 
 ```ts
@@ -409,3 +423,15 @@ try {
   console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
 }
 ```
+
+**建议测试场景：**
+
+| 场景 | 预期结果 |
+| ---- | -------- |
+| 系统应用传入全部有效（本应用添加）的卡片ID | Promise resolve，返回值等于有效卡片数量；各卡片使用方收到onUninstall回调。 |
+| 传入混合有效与无效的卡片ID（不存在或非本应用添加） | 无效卡片被跳过，Promise resolve返回有效卡片数量，批内其余卡片处理不受影响。 |
+| 传入的所有卡片ID均无效 | Promise reject，错误码为批内最后遇到的单卡片级错误码（16501001或16501003）。 |
+| formIds类型错误、包含无法解析为卡片ID的元素或数量超过1024 | 同步抛出BusinessError 401（需通过try/catch捕获）。 |
+| 传入空数组 | Promise reject，错误码401。 |
+| 非系统应用调用本接口 | Promise reject，错误码202。 |
+| 与使用方删除流程联动 | 使用方收到onUninstall回调后调用formHost.deleteForm完成实际删除；删除完成后该卡片不再出现在卡片提供方的卡片查询结果中。 |
