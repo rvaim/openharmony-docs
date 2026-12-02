@@ -1123,6 +1123,7 @@ hiAppEvent.configure(config2);
 | 名称       | 类型    | 只读 | 可选 | 说明                                         |
 | ---------- | ------- | ---- | ---- | ------------------------------------------ |
 | mainThreadJankPolicy | [MainThreadJankPolicy](#mainthreadjankpolicy22) | 否 | 是   | 主线程超时事件配置策略。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| scrollJankPolicy<sup>26.1.0+</sup> | [ScrollJankPolicy](#scrolljankpolicy2610) | 否 | 是   | 滑动丢帧事件配置策略。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | cpuUsageHighPolicy | [CpuUsageHighPolicy](#cpuusagehighpolicy22) | 否 | 是   | CPU高负载事件配置策略。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | appCrashPolicy<sup>24+</sup> | [AppCrashPolicy](#appcrashpolicy24) | 否 | 是   | 崩溃事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | appFreezePolicy<sup>24+</sup> | [AppFreezePolicy](#appfreezepolicy24) | 否 | 是   | 应用冻屏事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
@@ -1146,6 +1147,18 @@ hiAppEvent.configure(config2);
 | reportTimesPerApp | number | 否 | 是 | 同一个应用的PID一个生命周期内，主线程超时采样上报次数。一个生命周期内只能设置一次。<br>默认值：1，单位：次。<br>每分钟上报次数范围：[1, 3]。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | autoStopSampling | boolean | 否 | 是 | 主线程超时结束时，是否自动停止采样主线程堆栈。<br>true: 超时结束或达到设置的采样次数，停止采样。<br>false：达到设置的采样次数时停止采样。<br>默认值：false。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | enableEventHandlerDump | boolean | 否 | 是 | 主线程超时发生时，是否采集EventHandler任务队列信息。<br>true：使能采集EventHandler任务队列信息。<br>false：不使能采集EventHandler任务队列信息。<br>默认值：false。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+
+## ScrollJankPolicy<sup>26.1.0+</sup>
+
+提供滑动丢帧事件配置策略的定义。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
+
+| 名称       | 类型    | 只读 | 可选 | 说明                                         |
+| ---------- | ------- | ---- | ---- | ------------------------------------------ |
+| scrollJankThreshold | number | 否 | 是 | 滑动丢帧检测阈值。单位：毫秒，默认值：50，取值范围：[33, 500]。<br>当应用主线程或RenderService绘制流程的最大单帧耗时超过该阈值时，触发滑动丢帧事件上报。<br>若设置值在阈值范围外，系统将取用上次设置值，上次没有设置则为默认值50。 |
 
 ## CpuUsageHighPolicy<sup>22+</sup>
  
