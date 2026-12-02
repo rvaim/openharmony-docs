@@ -3061,7 +3061,6 @@ struct SwiperExample {
 ```ts
 import { LengthMetrics } from '@kit.ArkUI';
 
-// MyDataSource.ets
 class MyDataSource implements IDataSource {
   private list: number[] = [];
 
@@ -3084,7 +3083,6 @@ class MyDataSource implements IDataSource {
   }
 }
 
-// SwiperExample.ets
 @Entry
 @Component
 struct SwiperExample {
