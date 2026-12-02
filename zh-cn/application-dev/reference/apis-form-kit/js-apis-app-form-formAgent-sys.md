@@ -358,27 +358,27 @@ try {
 
 requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 
-请求删除调用方已添加的卡片，使用Promise异步回调。尽力而为（best-effort）语义：卡片管理服务通过onUninstall通知各卡片使用方，由使用方自行删除卡片；卡片ID不存在或卡片不属于调用方时跳过该卡片，不中断批次中其余卡片的处理。仅当所有卡片均处理失败时，Promise以最后一个错误码拒绝。
+删除所属应用的已加桌的卡片，使用Promise异步回调。
 
-**需要权限：** ohos.permission.AGENT_REQUIRE_FORM
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Ability.Form
 
 **系统接口：** 此接口为系统接口。
 
-**起始版本：** 26
+**起始版本：** 26.1.0
 
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ------ | ---- | -------|
-| formIds | Array&lt;string&gt; | 是 | 待删除的卡片ID列表。 |
+| formIds | Array&lt;string&gt; | 是 | 要删除的卡片id列表。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;number&gt; | Promise对象，返回成功处理（已通知）的卡片数量。 |
+| Promise&lt;number&gt; | Promise对象，返回成功处理的卡片数量。 |
 
 **错误码：**
 
@@ -387,11 +387,10 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
-| 16500050 | IPC connection error. |
-| 16501000 | An internal functional error occurred. |
-| 16501001 | The ID of the form to be operated does not exist. |
-| 16501003 | The form cannot be operated by the current application. |
+| 16500050 | Possible cause IPC connection error. Such as the remote object does not exist. |
+| 16501000 | Possible cause internal functional error. |
+| 16501001 | Some Id of the forms to be operated does not exist. |
+| 16501003 | Some form not belong to the current application. |
 
 **示例：**
 
