@@ -388,7 +388,8 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 | -------- | -------- |
 | 202 | The application is not a system application. |
 | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
-| 16500001 | Internal system error. |
+| 16500050 | IPC connection error. |
+| 16501000 | An internal functional error occurred. |
 | 16501001 | The ID of the form to be operated does not exist. |
 | 16501003 | The form cannot be operated by the current application. |
 
