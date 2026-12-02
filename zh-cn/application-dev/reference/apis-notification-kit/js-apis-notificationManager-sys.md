@@ -6,7 +6,7 @@
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
 
-本模块提供通知管理的系统接口能力，包括发布通知给指定用户、发布[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)、取消代理通知，创建、获取、移除[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)，设定和查询通知使能状态、角标使能状态、渠道使能状态，设置和查询免打扰时间及勿扰模式配置，管理[分布式通知](../../notification/notification-glossary.md#distributed-notification分布式通知)协同，管理通知发布权限管控，获取活动通知信息，设置[通知提醒方式](../../notification/notification-glossary.md#notification-reminder-mode通知提醒方式)，订阅[系统实况窗](../../notification/notification-glossary.md#system-live-view系统实况窗)，注册[通知校验](../../notification/notification-glossary.md#notification-check通知校验)回调，管理通知优先级策略，以及设置[地理围栏](../../notification/notification-glossary.md#geofence地理围栏)、铃声信息、[静默提醒](../../notification/notification-glossary.md#silent-reminder静默提醒)等高级功能。
+本模块提供通知管理的系统接口能力，包括发布通知给指定用户、发布代理通知、取消代理通知，创建、获取、移除[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)，设定和查询通知使能状态、角标使能状态、渠道使能状态，设置和查询免打扰时间及勿扰模式配置，管理[分布式通知](../../notification/notification-glossary.md#distributed-notification分布式通知)协同，管理通知发布权限管控，获取活动通知信息，设置[通知提醒方式](../../notification/notification-glossary.md#notification-reminder-mode通知提醒方式)，订阅[系统实况窗](../../notification/notification-glossary.md#system-live-view系统实况窗)，注册通知校验回调，管理通知优先级策略，以及设置[地理围栏](../../notification/notification-glossary.md#geofence地理围栏)、铃声信息、静默提醒等高级功能。
 
 > **说明：**
 >
@@ -431,6 +431,7 @@ setNotificationEnable(bundle: BundleOption, enable: boolean, callback: AsyncCall
 | -------- | ---------------------------------------- |
 | 201      | Permission denied.     |  
 | 202      | Not system application to call the interface.                                      |  
+| 203      | This function is prohibited by enterprise management policies.                     |
 | 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                          |
 | 1600002  | Marshalling or unmarshalling error.      |
@@ -488,6 +489,7 @@ setNotificationEnable(bundle: BundleOption, enable: boolean): Promise\<void\>
 | -------- | ---------------------------------------- |
 | 201      | Permission denied.     |  
 | 202      | Not system application to call the interface.                                      |  
+| 203      | This function is prohibited by enterprise management policies.                     |
 | 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                          |
 | 1600002  | Marshalling or unmarshalling error.      |
@@ -1508,6 +1510,127 @@ notificationManager.getSlotNumByBundle(bundle).then((data: number) => {
 });
 ```
 
+## notificationManager.setSlotFlagsByBundle
+
+setSlotFlagsByBundle(bundle: BundleOption, slotFlags: number, notificationType: NotificationType): Promise\<void\>
+
+设定指定应用中通知类型的提醒方式开关。使用Promise异步回调。
+
+**起始版本：**26.1.0
+
+**系统能力：**SystemCapability.Notification.Notification
+
+**设备行为差异：**该接口在Phone、Tablet可正常调用，在其他设备类型中返回801错误码。
+
+**需要权限：**ohos.permission.NOTIFICATION_CONTROLLER
+
+**系统接口：**此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型         | 必填 | 说明       |
+| ------ | ------------ | ---- | ---------- |
+| bundle | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | 是 | 指定应用的包信息。 |
+| slotFlags | number | 是 | 通知提醒方式开关。<br>- bit0：铃声提示。0表示关闭，1表示开启。 <br>- bit1：锁屏。0表示关闭，1表示开启。 <br>- bit2：横幅。0表示关闭，1表示开启。 <br>- bit3：亮屏。0表示关闭，1表示开启。 <br>- bit4：振动。0表示关闭，1表示开启。 <br>- bit5：状态栏通知图标。0表示关闭，1表示开启。 |
+| notificationType | [NotificationType](#notificationtype) | 是 | 通知类型。 |
+
+**返回值：**
+
+| 类型      | 说明        |
+|---------|-----------|
+| Promise\<void\> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)和[包管理子系统通用错误码](../../reference/apis-ability-kit/errorcode-bundle.md)。
+
+| 错误码ID | 错误信息                                  |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Not system application to call the interface. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 1600001  | Internal error.                          |
+| 1600002  | Marshalling or unmarshalling error.      |
+| 1600003  | Failed to connect to the service.        |
+| 17700001 | The specified bundle name was not found. |
+
+**示例：**
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName', uid: 0 };
+let slotFlags: number = 1;
+let notificationType: notificationManager.NotificationType =
+    notificationManager.NotificationType.PRIORITY_NOTIFICATION;
+try {
+    notificationManager.setSlotFlagsByBundle(bundleOption, slotFlags, notificationType).then(() => {
+        console.info(`setSlotFlagsByBundle success`);
+    })
+} catch (e) {
+    let error: BusinessError = e as BusinessError
+    console.error(`setSlotFlagsByBundle failed, code is ${error.code}, message is ${error.message}`);
+}
+```
+
+## notificationManager.getSlotFlagsByBundle
+
+getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): Promise\<number\>
+
+获取指定应用中通知类型的提醒方式开关。使用Promise异步回调。
+
+**起始版本：**26.1.0
+
+**系统能力：**SystemCapability.Notification.Notification
+
+**设备行为差异：**该接口在Phone、Tablet可正常调用，在其他设备类型中返回801错误码。
+
+**需要权限：**ohos.permission.NOTIFICATION_CONTROLLER
+
+**系统接口：**此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型         | 必填 | 说明       |
+| ------ | ------------ | ---- | ---------- |
+| bundle | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | 是 | 指定应用的包信息。 |
+| notificationType | [NotificationType](#notificationtype) | 是 | 通知类型。 |
+
+**返回值：**
+
+| 类型                                                        | 说明                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| Promise\<number\>| Promise对象，返回通知提醒方式开关。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)和[包管理子系统通用错误码](../../reference/apis-ability-kit/errorcode-bundle.md)。
+
+| 错误码ID | 错误信息                                  |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Not system application to call the interface. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 1600001  | Internal error.                          |
+| 1600002  | Marshalling or unmarshalling error.      |
+| 1600003  | Failed to connect to the service.        |
+| 17700001 | The specified bundle name was not found. |
+
+**示例：**
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName', uid: 0 };
+let notificationType: notificationManager.NotificationType =
+    notificationManager.NotificationType.PRIORITY_NOTIFICATION;
+try {
+    notificationManager.getSlotFlagsByBundle(bundleOption, notificationType).then((data: number) => {
+        console.info(`getSlotFlagsByBundle success data: ${data}`);
+    })
+} catch (e) {
+    let error: BusinessError = e as BusinessError
+    console.error(`getSlotFlagsByBundle failed, code is ${error.code}, message is ${error.message}`);
+}
+```
 
 ## notificationManager.getAllActiveNotifications
 
@@ -1595,6 +1718,61 @@ notificationManager.getAllActiveNotifications().then((data: Array<notificationMa
     console.info(`getAllActiveNotifications success, data: ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
     console.error(`getAllActiveNotifications failed, code is ${err.code}, message is ${err.message}`);
+});
+```
+
+## notificationManager.getActiveNotification
+
+getActiveNotification(hashCode: string): Promise\<NotificationRequest\>
+
+根据通知的唯一标识hashCode获取当前未删除的通知信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Notification.Notification
+
+**需要权限**：ohos.permission.NOTIFICATION_CONTROLLER
+
+**系统接口**：此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型   | 必填 | 说明             |
+| -------- | ------ | ---- | ---------------- |
+| hashCode | string | 是   | 通知的唯一标识。 |
+
+**返回值：**
+
+| 类型                                                                                                          | 说明                             |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Promise\<[NotificationRequest](js-apis-inner-notification-notificationRequest-sys.md#notificationrequest)\> | Promise对象。返回获取到的通知信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission denied. |
+| 202      | Not system application to call the interface. |
+| 1600001  | Internal error. |
+| 1600002  | Marshalling or unmarshalling error. |
+| 1600003  | Failed to connect to the service. |
+| 1600007  | The notification does not exist. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 此处应改为开发者需要查询的通知唯一标识
+let hashCode: string = 'hashCode';
+notificationManager.getActiveNotification(hashCode).then((data: notificationManager.NotificationRequest) => {
+    console.info(`getActiveNotification success, data: ${JSON.stringify(data)}`);
+}).catch((err: BusinessError) => {
+    console.error(`getActiveNotification failed, code is ${err.code}, message is ${err.message}`);
 });
 ```
 
@@ -2384,7 +2562,7 @@ setDistributedEnable(enable: boolean, callback: AsyncCallback\<void\>): void
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃，建议使用[setDistributedEnabled](#notificationmanagersetdistributedenabled20)替代。
+> 从API version 9开始支持，从API版本26.0.0开始废弃，建议使用[setDistributedEnabled](#notificationmanagersetdistributedenabled20)替代。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2438,7 +2616,7 @@ setDistributedEnable(enable: boolean): Promise\<void>
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃，建议使用[setDistributedEnabled](#notificationmanagersetdistributedenabled20)替代。
+> 从API version 9开始支持，从API版本26.0.0开始废弃，建议使用[setDistributedEnabled](#notificationmanagersetdistributedenabled20)替代。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2494,7 +2672,7 @@ setDistributedEnableByBundle(bundle: BundleOption, enable: boolean, callback: As
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃，建议使用[setDistributedEnabledByBundle](#notificationmanagersetdistributedenabledbybundle12)替代。
+> 从API version 9开始支持，从API版本26.0.0开始废弃，建议使用[setDistributedEnabledByBundle](#notificationmanagersetdistributedenabledbybundle12)替代。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2555,7 +2733,7 @@ setDistributedEnableByBundle(bundle: BundleOption, enable: boolean): Promise\<vo
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃，建议使用[setDistributedEnabledByBundle](#notificationmanagersetdistributedenabledbybundle12)替代。
+> 从API version 9开始支持，从API版本26.0.0开始废弃，建议使用[setDistributedEnabledByBundle](#notificationmanagersetdistributedenabledbybundle12)替代。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2616,7 +2794,7 @@ isDistributedEnabledByBundle(bundle: BundleOption, callback: AsyncCallback\<bool
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃，建议使用[isDistributedEnabledByBundle](#notificationmanagerisdistributedenabledbybundle12)替代。
+> 从API version 9开始支持，从API版本26.0.0开始废弃，建议使用[isDistributedEnabledByBundle](#notificationmanagerisdistributedenabledbybundle12)替代。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2673,7 +2851,7 @@ isDistributedEnabledByBundle(bundle: BundleOption): Promise\<boolean>
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃，建议使用[isDistributedEnabledByBundle](#notificationmanagerisdistributedenabledbybundle12)替代。
+> 从API version 9开始支持，从API版本26.0.0开始废弃，建议使用[isDistributedEnabledByBundle](#notificationmanagerisdistributedenabledbybundle12)替代。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2733,7 +2911,7 @@ getDeviceRemindType(callback: AsyncCallback\<DeviceRemindType\>): void
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃。
+> 从API version 9开始支持，从API版本26.0.0开始废弃。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2784,7 +2962,7 @@ getDeviceRemindType(): Promise\<DeviceRemindType\>
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃。
+> 从API version 9开始支持，从API版本26.0.0开始废弃。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2828,7 +3006,7 @@ notificationManager.getDeviceRemindType().then((data: notificationManager.Device
 
 publishAsBundle(request: NotificationRequest, representativeBundle: string, userId: number, callback: AsyncCallback\<void\>): void
 
-发布[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)。使用callback异步回调。
+发布代理通知。使用callback异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2912,7 +3090,7 @@ notificationManager.publishAsBundle(request, representativeBundle, userId, callb
 
 publishAsBundle(request: NotificationRequest, representativeBundle: string, userId: number): Promise\<void\>
 
-发布[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)。使用Promise异步回调。
+发布代理通知。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -2998,7 +3176,7 @@ notificationManager.publishAsBundle(request, representativeBundle, userId).then(
 
 publishAsBundle(representativeBundle: BundleOption, request: NotificationRequest): Promise\<void\>
 
-发布[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)。使用Promise异步回调。
+发布代理通知。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3081,7 +3259,7 @@ notificationManager.publishAsBundle(representativeBundle, request).then(() => {
 
 cancelAsBundle(id: number, representativeBundle: string, userId: number, callback: AsyncCallback\<void\>): void
 
-取消[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)。使用callback异步回调。
+取消代理通知。使用callback异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3138,7 +3316,7 @@ notificationManager.cancelAsBundle(0, representativeBundle, userId, cancelAsBund
 
 cancelAsBundle(id: number, representativeBundle: string, userId: number): Promise\<void\>
 
-取消[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)。使用Promise异步回调。
+取消代理通知。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3197,7 +3375,7 @@ notificationManager.cancelAsBundle(0, representativeBundle, userId).then(() => {
 
 cancelAsBundle(representativeBundle: BundleOption, id: number): Promise\<void\>
 
-取消[代理通知](../../notification/notification-glossary.md#notification-proxy代理通知)。使用Promise异步回调。
+取消代理通知。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3672,7 +3850,7 @@ setSyncNotificationEnabledWithoutApp(userId: number, enable: boolean, callback: 
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃。
+> 从API version 9开始支持，从API版本26.0.0开始废弃。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3730,7 +3908,7 @@ setSyncNotificationEnabledWithoutApp(userId: number, enable: boolean): Promise\<
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃。
+> 从API version 9开始支持，从API版本26.0.0开始废弃。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3790,7 +3968,7 @@ getSyncNotificationEnabledWithoutApp(userId: number, callback: AsyncCallback\<bo
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃。
+> 从API version 9开始支持，从API版本26.0.0开始废弃。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -3846,7 +4024,7 @@ getSyncNotificationEnabledWithoutApp(userId: number): Promise\<boolean>
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 26.0.0开始废弃。
+> 从API version 9开始支持，从API版本26.0.0开始废弃。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -5314,7 +5492,7 @@ notificationManager.isDistributedEnabledBySlot(slot, deviceType).then((data: boo
 
 setSilentReminderEnabled(bundle: BundleOption, enabled: boolean): Promise\<void\>
 
-设置[静默提醒](../../notification/notification-glossary.md#silent-reminder静默提醒)的开关状态。使用Promise进行异步回调。
+设置静默提醒的开关状态。使用Promise进行异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -5369,7 +5547,7 @@ notificationManager.setSilentReminderEnabled(bundle, true).then(() => {
 
 isSilentReminderEnabled(bundle: BundleOption): Promise\<SwitchState\>
 
-查询[静默提醒](../../notification/notification-glossary.md#silent-reminder静默提醒)的开关状态。使用Promise进行异步回调。
+查询静默提醒的开关状态。使用Promise进行异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -5534,6 +5712,65 @@ notificationManager.getNotificationSwitch(switchName, userId).then((data: notifi
     console.info(`getNotificationSwitch success, switchState: ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
     console.error(`getNotificationSwitch failed, code is ${err.code}, message is ${err.message}`);
+});
+```
+
+## notificationManager.getNotificationSwitchLimitedBundles
+
+getNotificationSwitchLimitedBundles(userId: number): Promise\<Map\<string, boolean\>\>
+
+获取通知开关受限的应用列表。使用Promise异步回调。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Notification.Notification
+
+**需要权限**：ohos.permission.NOTIFICATION_CONTROLLER
+
+**系统接口**：此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------ | ---- | ---- |
+| userId | number | 是 | 用户ID。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+|-----------------|-------------------------|
+| Promise\<Map\<string, boolean\>\> | Promise对象，返回应用通知开关状态的键值对集合。<br>true: 表示开启。<br>false: 表示关闭。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ------------------------------------------------------------ |
+| 201 | Permission denied. |
+| 202 | Not system application to call the interface. |
+| 1600001 | Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error. |
+| 1600002 | Marshalling or unmarshalling error. |
+| 1600003 | Failed to connect to the service. |
+| 1600008 | The user does not exist. |
+| 1600012 | No memory space. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let userId: number = 100;
+
+notificationManager.getNotificationSwitchLimitedBundles(userId).then((data: Map<string, boolean>) => {
+    console.info(`getNotificationSwitchLimitedBundles success`);
+    data.forEach((state: boolean, bundleName: string) => {
+        console.info(`bundle: ${bundleName}, state: ${state}`);
+    });  
+}).catch((err: BusinessError) => {
+    console.error(`getNotificationSwitchLimitedBundles failed, code is ${err.code}, message is ${err.message}`);
 });
 ```
 
@@ -6087,7 +6324,7 @@ isPriorityEnabled(): Promise\<boolean\>
 
 | 类型            | 说明                     |
 |-----------------|-------------------------|
-| Promise\<boolean\> | Promise对象，返回包含通知优先级总开关使能状态的Promise对象。<br> - true：允许设置为[优先通知](../../notification/notification-glossary.md#priority-notification优先通知)。<br> - false：禁止设置为优先通知。 |
+| Promise\<boolean\> | Promise对象，返回包含通知优先级总开关使能状态的Promise对象。<br> - true：允许设置为优先通知。<br> - false：禁止设置为优先通知。 |
 
 **错误码**：
 
@@ -6129,7 +6366,7 @@ setPriorityEnabled(enable: boolean): Promise\<void\>
 
 | 参数名   | 类型                                                         | 必填 | 说明                     |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------ |
-| enable   | boolean | 是  | 所有通知的优先使能状态。<br> - true：允许设置为[优先通知](../../notification/notification-glossary.md#priority-notification优先通知)。<br> - false：禁止设置为优先通知。 |
+| enable   | boolean | 是  | 所有通知的优先使能状态。<br> - true：允许设置为优先通知。<br> - false：禁止设置为优先通知。 |
 
 **返回值：**
 
@@ -6230,7 +6467,7 @@ setPriorityEnabledByBundle(bundle: BundleOption, enableStatus: PriorityEnableSta
 | 参数名   | 类型                                                         | 必填 | 说明                     |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------ |
 | bundle | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | 是 | 指定应用的包信息。|
-| enableStatus | [PriorityEnableStatus](#priorityenablestatus23) | 是 | 应用通知优先级开关状态。<br> - DISABLE：不允许设置为[优先通知](../../notification/notification-glossary.md#priority-notification优先通知)。<br> - ENABLE_BY_INTELLIGENT：允许经智能识别、用户关键词匹配、应用规则匹配等方式设置为优先通知。<br> - ENABLE：应用通知均设置为优先通知。 |
+| enableStatus | [PriorityEnableStatus](#priorityenablestatus23) | 是 | 应用通知优先级开关状态。<br> - DISABLE：不允许设置为优先通知。<br> - ENABLE_BY_INTELLIGENT：允许经智能识别、用户关键词匹配、应用规则匹配等方式设置为优先通知。<br> - ENABLE：应用通知均设置为优先通知。 |
 
 **返回值：**
 
@@ -6372,7 +6609,7 @@ notificationManager.setBundlePriorityConfig(bundleOption, 'keyword\nkeyword1').t
 
 isPriorityIntelligentEnabled(): Promise\<boolean\>
 
-获取[优先通知](../../notification/notification-glossary.md#priority-notification优先通知)智能服务使能状态。使用Promise异步回调。
+获取优先通知智能服务使能状态。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -6417,7 +6654,7 @@ notificationManager.isPriorityIntelligentEnabled().then((result: boolean) => {
 
 setPriorityIntelligentEnabled(enable: boolean): Promise\<void\>
 
-设置[优先通知](../../notification/notification-glossary.md#priority-notification优先通知)智能服务使能状态。使用Promise异步回调。
+设置优先通知智能服务使能状态。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -6874,7 +7111,7 @@ notificationManager.getNotificationStatisticsByBundle(bundles).then(
 
 snoozeNotification(hashCode: string, delayTime: number): Promise\<void\>
 
-设置通知[稍后提醒](../../notification/notification-glossary.md#notification-snooze稍后提醒)。该通知在指定时间后再次提醒，每次设置只会提醒一次，提醒方式与该通知相同。<br/>设置后该通知被删除。
+设置通知稍后提醒。该通知在指定时间后再次提醒，每次设置只会提醒一次，提醒方式与该通知相同。<br/>设置后该通知被删除。
 
 **起始版本**：26.0.0
 
@@ -6989,7 +7226,7 @@ notificationManager.snoozeNotification(hashCode, delayTime).then(() => {
 
 ## NotificationCheckInfo<sup>10+</sup>
 
-[通知校验](../../notification/notification-glossary.md#notification-check通知校验)参数。
+通知校验参数。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -7009,7 +7246,7 @@ notificationManager.snoozeNotification(hashCode, delayTime).then(() => {
 
 ## NotificationCheckResult<sup>10+</sup>
 
-[通知校验](../../notification/notification-glossary.md#notification-check通知校验)结果。
+通知校验结果。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -7061,7 +7298,7 @@ notificationManager.snoozeNotification(hashCode, delayTime).then(() => {
 
 | 名称                                | 值     | 说明                                                         |
 | ----------------------------------- | ------ | ------------------------------------------------------------ |
-| EMERGENCY_INFORMATION<sup>12+</sup> | 10     | 紧急事件。**系统接口**：此接口为系统接口。                               |
+| EMERGENCY_INFORMATION<sup>(deprecated)</sup> | 10     | 紧急事件。<br>从API version 12开始支持，从API版本26.1.0开始废弃。<br>**系统接口**：此接口为系统接口。                               |
 
 
 ## NotificationControlFlagStatus<sup>12+</sup>
@@ -7180,7 +7417,7 @@ type NotificationLiveViewContent = _NotificationLiveViewContent
 | --------- | ------ | ---- | ---- | ------------- |
 | bundle | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | 否 | 否 | 指定应用的包信息。|
 | reminderFlags | number | 否 | 否 | 表示[通知提醒方式](../../notification/notification-glossary.md#notification-reminder-mode通知提醒方式)的标志位。<br>- bit0：铃声提示。0表示关闭，1表示开启。 <br>- bit1：锁屏。0表示关闭，1表示开启。 <br>- bit2：横幅。0表示关闭，1表示开启。 <br>- bit3：亮屏。0表示关闭，1表示开启。 <br>- bit4：振动。0表示关闭，1表示开启。 <br>- bit5：状态栏通知图标。0表示关闭，1表示开启。 |
-| silentReminderEnabled | boolean | 否 | 否 | 表示[静默提醒](../../notification/notification-glossary.md#silent-reminder静默提醒)开关使能状态（true：使能，false：禁止）。 |
+| silentReminderEnabled | boolean | 否 | 否 | 表示静默提醒开关使能状态（true：使能，false：禁止）。 |
 
 ## BundleNotificationStatistics
 
@@ -7232,7 +7469,7 @@ type NotificationLiveViewContent = _NotificationLiveViewContent
 | 名称                 | 值  | 说明                               |
 | --------------------| --- | --------------------------------- |
 | DISABLE    | 0   | 应用通知的优先级开关为关闭状态。 |
-| ENABLE_BY_INTELLIGENT  | 1  | 应用通知的优先级开关为智能识别状态。允许经智能识别、用户关键词匹配、应用规则匹配等方式设置为[优先通知](../../notification/notification-glossary.md#priority-notification优先通知)。 |
+| ENABLE_BY_INTELLIGENT  | 1  | 应用通知的优先级开关为智能识别状态。允许经智能识别、用户关键词匹配、应用规则匹配等方式设置为优先通知。 |
 | ENABLE   | 2   | 应用通知均设置为优先通知。 |
 
 ## NotificationIconButton<sup>23+</sup>
@@ -7347,6 +7584,23 @@ type MonitorEvent = _MonitorEvent
 | STATUS_USER_DEFINED | 1<<3 | 仅用户自定义。 |
 | STATUS_APPLICATION_DEFINED | 1<<4 | 仅应用自定义。 |
 | STATUS_ALL_PRIORITY | 1<<5 | 全部通知优先。 |
+
+## NotificationType
+
+描述通知类型。
+
+**起始版本**：26.1.0
+
+**系统能力：** SystemCapability.Notification.Notification
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+| 名称                 | 值  | 说明                              |
+| ------------------- | --- | --------------------------------- |
+| NOTIFICATION | 0 | 表示普通通知类型。 |
+| PRIORITY_NOTIFICATION | 1 | 表示优先通知类型。 |
 
 ## GroupInfo
 

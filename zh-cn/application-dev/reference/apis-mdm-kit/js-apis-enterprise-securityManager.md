@@ -509,9 +509,9 @@ setScreenLockDisabledForAccount(admin: Want, disable: boolean): void
 >
 > 3. 设备上存在密码时，设置禁用滑动解锁会失败，抛出9201021错误码。
 >
-> 4.下发禁用滑动解锁的策略后，用户输入了设备密码，此时密码会生效，设备需要验证密码后才能进入桌面，之前下发的策略失效。
+> 4. 下发禁用滑动解锁的策略后，用户输入了设备密码，此时密码会生效，设备需要验证密码后才能进入桌面，之前下发的策略失效。
 >
-> 5.在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
+> 5. 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
 
 **起始版本：** 26.0.0
 
@@ -969,9 +969,9 @@ setWatermarkImage(admin: Want, bundleName: string, source: string | image.PixelM
 >
 > 1. 本接口适用于企业场景下为三方应用设置水印，降低企业信息泄露风险。不建议为系统应用设置水印（如：桌面应用），可能存在未知异常。
 >
-> 2.水印图片会以平铺方式重复覆盖整个应用界面。
+> 2. 水印图片会以平铺方式重复覆盖整个应用界面。
 >
-> 3.在多个MDM应用场景下，同一个用户下的同一个应用的水印遵循[独占](../../mdm/mdm-kit-multi-mdm.md#规则2独占)规则。不同用户、不同应用的水印遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+> 3. 在多个MDM应用场景下，同一个用户下的同一个应用的水印遵循[独占](../../mdm/mdm-kit-multi-mdm.md#规则2独占)规则。不同用户、不同应用的水印遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
 
@@ -1079,11 +1079,17 @@ try {
 
 setPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permissions: Array\<string>, managedState: PermissionManagedState): void
 
-设置指定应用的[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)的管理策略。适用于企业应用批量部署场景，如静默授权减少权限弹窗干扰、统一企业应用权限管理策略，提升员工使用体验和管理效率。
+设置指定应用的[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)和[manual_settings权限](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)的管理策略。适用于企业应用批量部署场景，如静默授权减少权限弹窗干扰、统一企业应用权限管理策略，提升员工使用体验和管理效率。
 
 > **说明：**
 >
+> 在接入、使用本能力前，您需要在隐私政策中向用户告知收集的个人信息类型、使用目的及隐私政策链接等信息，并获取用户的同意或取得其他合法性基础。
+>
 > 在多个MDM应用场景下，同一个应用实例的同一个权限[独占](../../mdm/mdm-kit-multi-mdm.md#规则2独占)，不同应用实例不同权限[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)。
+>
+> 从API版本26.1.0开始，支持管理[manual_settings](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)类型的权限。
+>
+> 未设置管理策略（managedState为DEFAULT）时，权限由用户按默认方式管理：user_grant权限由用户在权限弹窗中授权，manual_settings权限由用户在系统设置应用中授权。策略设置后，对应权限的授权状态将被固定为策略指定的状态：设置为GRANTED表示权限被静默授予，设置为DENIED表示权限被静默拒绝。权限被管控期间，用户无法通过权限弹窗或系统设置界面修改该权限的授权状态，应用可通过权限校验接口（如[checkAccessTokenSync](../apis-ability-kit/js-apis-abilityAccessCtrl.md#checkaccesstokensync10)）感知权限的授权结果。将managedState设置为DEFAULT可取消管控，取消管控后权限恢复为用户可管理的状态。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
 
@@ -1097,7 +1103,7 @@ setPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance,
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。      |
 | applicationInstance    | [ApplicationInstance](#applicationinstance20)  | 是 | 指定应用实例。 |
-| permissions | Array&lt;string&gt;  | 是 | 需要管理的权限名称列表，仅支持[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)。权限名称列表以[应用权限组](../../security/AccessToken/app-permission-group-list.md)为单位。列表中应包含应用在[module.json5](../../quick-start/module-configuration-file.md)中声明的同一权限组内的所有权限。例如：应用如果在module.json5中声明需要ohos.permission.READ_CALENDAR和ohos.permission.WRITE_CALENDAR权限，则传入的权限名称列表必须同时包含ohos.permission.READ_CALENDAR和ohos.permission.WRITE_CALENDAR两个权限。 |
+| permissions | Array&lt;string&gt;  | 是 | 需要管理的权限名称列表，支持[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)和[manual_settings权限](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)。权限名称列表以[应用权限组](../../security/AccessToken/app-permission-group-list.md)为单位。列表中应包含应用在[module.json5](../../quick-start/module-configuration-file.md)中声明的同一权限组内的所有权限。例如：应用如果在module.json5中声明需要ohos.permission.READ_CALENDAR和ohos.permission.WRITE_CALENDAR权限，则传入的权限名称列表必须同时包含ohos.permission.READ_CALENDAR和ohos.permission.WRITE_CALENDAR两个权限。 |
 | managedState | [PermissionManagedState](#permissionmanagedstate20) | 是 | 应用权限的管理策略。 |
 
 **错误码**：
@@ -1143,7 +1149,15 @@ try {
 
 getPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permission: string): PermissionManagedState
 
-获取指定应用的指定[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)的管理策略。
+获取指定应用的指定[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)和[manual_settings权限](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)的管理策略。
+
+> **说明：**
+>
+> 在接入、使用本能力前，您需要在隐私政策中向用户告知收集的个人信息类型、使用目的及隐私政策链接等信息，并获取用户的同意或取得其他合法性基础。
+>
+> 在多个MDM应用场景下，同一个应用实例的同一个权限[独占](../../mdm/mdm-kit-multi-mdm.md#规则2独占)，不同应用实例不同权限[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)。
+>
+> 从API版本26.1.0开始，支持获取[manual_settings](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)类型的权限的管理策略。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
 
@@ -1157,7 +1171,7 @@ getPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance,
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。      |
 | applicationInstance  | [ApplicationInstance](#applicationinstance20)  | 是 | 指定应用实例。 |
-| permission | string | 是 | 需要获取管理策略的权限名称，仅支持user_grant权限。 |
+| permission | string | 是 | 需要获取管理策略的权限名称，支持[user_grant权限](../../security/AccessToken/permissions-for-all-user.md)和[manual_settings权限](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)。 |
 
 **返回值：**
 
@@ -1388,7 +1402,7 @@ try {
 
 installEnterpriseReSignatureCertificate(admin: Want, certificateAlias: string, fd: number, accountId: number): void
 
-安装企业应用重签名证书。安装成功后，企业可使用该证书对应用进行重签名。
+安装企业应用重签名证书。安装成功后，企业可使用该证书对应用进行重签名。<!--RP5--><!--RP5End-->
 
 同一用户下最多可下发10本不同证书。证书别名作为证书的唯一标识，不支持重复下发相同别名的证书。如需更新同一别名的证书，需先调用[uninstallEnterpriseReSignatureCertificate](#securitymanageruninstallenterpriseresignaturecertificate24)进行卸载。
 
@@ -1525,6 +1539,60 @@ try {
 };
 ```
 
+## securityManager.getEnterpriseReSignatureCertificates
+
+getEnterpriseReSignatureCertificates(accountId: number): Array&lt;ReSignatureCertificateInfo&gt;
+
+获取指定用户下企业重签名证书信息。本接口查询的是通过[installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24)接口安装到指定用户下的证书。如需卸载证书，请调用[uninstallEnterpriseReSignatureCertificate](#securitymanageruninstallenterpriseresignaturecertificate24)接口。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型   | 必填 | 说明                                                         |
+| --------- | ------ | ---- | ------------------------------------------------------------ |
+| accountId | number | 是   | 用户ID，指定具体用户，取值范围：大于等于0。accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型   | 说明                 |
+| ------ | -------------------- |
+| Array&lt;[ReSignatureCertificateInfo](#resignaturecertificateinfo)&gt; | 返回指定用户下已安装的企业重签名证书信息列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+try {
+  let result: Array<securityManager.ReSignatureCertificateInfo> =
+    securityManager.getEnterpriseReSignatureCertificates(accountId);
+  console.info(`Succeeded in getting enterprise re-signature certificates, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get enterprise re-signature certificates. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## securityManager.setScreenWatermarkImage
 
 setScreenWatermarkImage(admin: Want, pixelMap: image.PixelMap): void
@@ -1535,9 +1603,9 @@ setScreenWatermarkImage(admin: Want, pixelMap: image.PixelMap): void
 >
 > 1. 屏幕水印策略会将设置的图片平铺覆盖整个屏幕，建议使用带透明度的图片以确保设备屏幕内容可见。
 >
-> 2.当水印图片尺寸小于屏幕时，图片会被拉伸；当水印图片尺寸大于屏幕时，图片会被压缩。该实现方式与应用级别水印的重复平铺方式不同。
+> 2. 当水印图片尺寸小于屏幕时，图片会被拉伸；当水印图片尺寸大于屏幕时，图片会被压缩。该实现方式与应用级别水印的重复平铺方式不同。
 >
-> 3.在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
+> 3. 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
 
 **起始版本：** 26.0.0
 
@@ -1657,9 +1725,9 @@ setDisallowedPermission(admin: Want, permission: string, disallow: boolean, acco
 >
 > 2. 单个用户下最多可以禁用200个权限。
 >
-> 3.权限禁用后，仅影响应用（系统应用和普通应用）使用对应的权限，不影响系统SA使用对应的权限。
+> 3. 权限禁用后，仅影响应用（系统应用和普通应用）使用对应的权限，不影响系统SA使用对应的权限。
 >
-> 4.在多个MDM应用场景下，针对同一个权限设置[从严管控](../../mdm/mdm-kit-multi-mdm.md#规则1从严管控)，不同权限设置[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)。
+> 4. 在多个MDM应用场景下，针对同一个权限设置[从严管控](../../mdm/mdm-kit-multi-mdm.md#规则1从严管控)，不同权限设置[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)。
 
 **起始版本：** 26.0.0
 
@@ -1786,11 +1854,11 @@ addAllowedPermissionBundle(admin: Want, permission: string, applicationInstance:
 >
 > 3. 当指定权限通过[setDisallowedPermission](#securitymanagersetdisallowedpermission)接口取消禁用后，该权限对应的权限使用例外名单会同步清理。
 >
-> 4.所有用户下单个权限最多可以设置1024个应用到权限使用例外名单。
+> 4. 所有用户下单个权限最多可以设置1024个应用到权限使用例外名单。
 >
-> 5.系统应用和普通应用都可以添加。
+> 5. 系统应用和普通应用都可以添加。
 >
-> 6.在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+> 6. 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **起始版本：** 26.0.0
 
@@ -2209,6 +2277,7 @@ setDeviceSecurityLevelPolicy(level: DeviceSecurityLevelPolicy): void
 | 9200001 | The application is not an administrator application of the device. |
 | 9200002 | The administrator application does not have permission to manage the device. |
 | 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
 
@@ -2265,6 +2334,7 @@ getDeviceSecurityLevelPolicy(): DeviceSecurityLevelPolicy
 | -------- | -------- |
 | 9200001 | The application is not an administrator application of the device. |
 | 9200002 | The administrator application does not have permission to manage the device. |
+| 9200016 | Service timeout. |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 
 **示例：**
@@ -2600,6 +2670,7 @@ setUnlockPolicy(policy: UnlockPolicy, accountId: number): void
 | 9200001  | The application is not an administrator application of the device.             |
 | 9200002  | The administrator application does not have permission to manage the device.   |
 | 9200012  | Parameter verification failed.                                                 |
+| 9200016  | Service timeout.                                                               |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
@@ -2654,6 +2725,7 @@ getUnlockPolicy(accountId: number): UnlockPolicy
 | 9200001  | The application is not an administrator application of the device.             |
 | 9200002  | The administrator application does not have permission to manage the device.   |
 | 9200012  | Parameter verification failed.                                                 |
+| 9200016  | Service timeout.                                                               |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
@@ -2668,6 +2740,386 @@ try {
   console.info(`Succeeded in getting unlock policy: ${policy}`);
 } catch(err) {
   console.error(`Failed to get unlock policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.setWeakPinEnable
+ 
+setWeakPinEnable(isEnable: boolean, fd?: number): void
+ 
+设置锁屏弱密码校验的弱密码库。设置弱密码库后，用户设置锁屏密码时，系统会根据弱密码库中的弱密码列表对用户设置的密码进行校验，如果密码存在于弱密码列表中，将拒绝设置该密码，防止用户设置过于简单的密码。适用于企业安全合规场景，如防止员工使用常见弱密码（如123456、000000等），提升设备安全防护能力。取消弱密码库后，用户设置锁屏密码时将不再进行弱密码校验。弱密码校验是在已有密码校验逻辑基础上的补充，不会替代已有的校验规则（如密码长度、复杂度等），设置和取消弱密码库，都不会影响已有的密码校验逻辑。
+ 
+**起始版本：** 26.0.1
+ 
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+ 
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**参数：**
+ 
+| 参数名   | 类型    | 必填 | 说明                                                         |
+| -------- | ------- | ---- | ------------------------------------------------------------ |
+| isEnable | boolean | 是   | 是否设置弱密码库。true表示设置，false表示取消。            |
+| fd       | number  | 否   | 弱密码库文件的文件描述符。设置弱密码库时必填，取消弱密码库时忽略。<br>弱密码库文件需要放置于应用沙箱路径（应用沙箱路径和真实路径的对应关系可参见：[应用沙箱路径和真实物理路径的对应关系](../../file-management/app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系)）等应用有权限访问的路径下。<br>文件每行对应一个弱密码。<br>文件大小不能超过16MB。 |
+ 
+**错误码**：
+ 
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+ 
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+ 
+**示例：**
+
+弱密码库文件示例（weak_pin.txt），每行对应一个弱密码：
+
+```txt
+123456
+000000
+111111
+888888
+666666
+```
+
+代码示例：
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+import { fileIo } from '@kit.CoreFileKit';
+ 
+// 需根据实际情况进行替换，弱密码文件需要放置在应用沙箱目录下
+// 弱密码文件格式：每行对应一个弱密码，如123456、000000等
+const filePath = '/data/storage/el1/base/weak_pin.txt';
+let fd: number = fileIo.openSync(filePath, fileIo.OpenMode.READ_ONLY).fd;
+try {
+  securityManager.setWeakPinEnable(true, fd);
+  console.info(`Succeeded in setting weak pin enable.`);
+} catch (err) {
+  console.error(`Failed to set weak pin enable. Code: ${err.code}, message: ${err.message}`);
+} finally {
+  fileIo.closeSync(fd);
+}
+```
+ 
+## securityManager.isWeakPinEnabled
+ 
+isWeakPinEnabled(): boolean
+ 
+查询锁屏弱密码库是否已设置。企业可通过此接口查询当前弱密码库的状态，用于策略审计和合规性检查。
+ 
+**起始版本：** 26.0.1
+ 
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+ 
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**返回值：**
+ 
+| 类型    | 说明                                                         |
+| ------- | ------------------------------------------------------------ |
+| boolean | 返回true表示弱密码库已设置，false表示未设置。              |
+ 
+**错误码**：
+ 
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+ 
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+ 
+**示例：**
+ 
+```ts
+import { securityManager } from '@kit.MDMKit';
+ 
+try {
+  let result: boolean = securityManager.isWeakPinEnabled();
+  console.info(`Succeeded in checking weak pin enabled, result: ${result}`);
+} catch (err) {
+  console.error(`Failed to check weak pin enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getPasswordLastChangedTime
+
+getPasswordLastChangedTime(accountId: number): number
+
+根据系统账号ID获取用户最近一次修改锁屏密码的时间，以同步方式返回。账号ID指系统账号ID（首用户为100，子用户依次递增），非三方应用账号；密码指设备锁屏密码（口令），不包含指纹、人脸等其他认证凭据。企业可以通过该接口查询最近一次修改密码的时间，用于密码策略审计和合规性检查。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型   | 必填 | 说明                                                         |
+| --------- | ------ | ---- | ------------------------------------------------------------ |
+| accountId | number | 是   | 用户ID，指定具体用户，取值范围：大于等于0。accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型   | 说明                               |
+| ------ | ---------------------------------- |
+| number | 最近一次修改密码的时间戳，单位为毫秒 (ms) 。返回值为Unix时间戳（自1970-01-01 00:00:00 UTC起算的毫秒数），应用需结合时区设置将其转换为本地时间。如果用户从未设置锁屏密码或已关闭锁屏密码，接口返回错误码9200016。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+try {
+  let result: number = securityManager.getPasswordLastChangedTime(accountId);
+  console.info(`Succeeded in getting password last changed time, result: ${result}`);
+  // result为Unix时间戳（毫秒），需结合时区设置转换为本地时间。
+  // 例如一个小时前修改的密码，当前UTC时间为2026-08-27 16:01:36，则返回值为1787842896000，表示UTC时间2026-08-27 15:01:36。
+  let date: Date = new Date(result);
+  console.info(`Password last changed time: ${date.toLocaleString()}`);
+} catch (err) {
+  console.error(`Failed to get password last changed time. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.setEnterpriseResetPolicy
+
+setEnterpriseResetPolicy(policy: EnterpriseResetPolicy): void
+
+设置企业设备复位策略，用于管控设备复位（恢复出厂设置）时的企业账号认证要求。策略设置后立即生效（热生效），可通过[getEnterpriseResetPolicy](#securitymanagergetenterpriseresetpolicy)查询当前策略，验证设置是否生效。
+
+> **说明：**
+>
+> 设置为ENTERPRISE_ACCOUNT_AUTH_ON后，用户通过“设置-系统-重置-恢复出厂设置-重置本机”菜单操作设备恢复出厂时需通过企业账号认证。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口仅在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型     | 必填 | 说明                                                         |
+| ------ | -------- | ---- | ------------------------------------------------------------ |
+| policy | [EnterpriseResetPolicy](#enterpriseresetpolicy) | 是   | 企业设备复位策略。取值及含义请参见[EnterpriseResetPolicy](#enterpriseresetpolicy)：建议先通过[getEnterpriseResetPolicy](#securitymanagergetenterpriseresetpolicy)查询设备当前策略，再按企业安全要求设置。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+try {
+  // 开启企业账号认证，设备复位前需通过企业账号认证
+  securityManager.setEnterpriseResetPolicy(securityManager.EnterpriseResetPolicy.ENTERPRISE_ACCOUNT_AUTH_ON);
+  console.info('Succeeded in setting enterprise reset policy');
+
+  // 查询设置后的策略，验证是否生效
+  let policy: securityManager.EnterpriseResetPolicy = securityManager.getEnterpriseResetPolicy();
+  console.info(`Current enterprise reset policy: ${policy}`);
+} catch (err) {
+  console.error(`Failed to set enterprise reset policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getEnterpriseResetPolicy
+
+getEnterpriseResetPolicy(): EnterpriseResetPolicy
+
+查询当前的企业设备复位策略，即设备恢复出厂设置时是否要求企业账号认证。策略取值见[EnterpriseResetPolicy](#enterpriseresetpolicy)。企业可通过本接口进行策略审计和合规性检查，并校验已下发的策略是否生效。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型     | 说明                                                         |
+| -------- | ------------------------------------------------------------ |
+| [EnterpriseResetPolicy](#enterpriseresetpolicy) | 当前企业设备复位策略。各取值的含义请参见[EnterpriseResetPolicy](#enterpriseresetpolicy)。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+try {
+  let policy: securityManager.EnterpriseResetPolicy = securityManager.getEnterpriseResetPolicy();
+  console.info(`Succeeded in getting enterprise reset policy, policy: ${policy}`);
+} catch (err) {
+  console.error(`Failed to get enterprise reset policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getCredentialId
+
+getCredentialId(authToken: Uint8Array, allowableDuration: number): Promise&lt;bigint&gt;
+
+解析认证令牌，并获取用户凭据ID（如人脸、指纹ID等）。企业可通过本接口获取用户凭据ID，用于企业设备安全审计、身份核验等场景。使用Promise异步回调。
+
+> **说明：**
+>
+> 本接口返回的用户凭据ID为系统用户认证框架签发的数字ID，与[getUserExtendCredential](#securitymanagergetuserextendcredential)返回的用户扩展凭据信息中的credentialId（Uint8Array类型）含义不同，请注意区分。
+>
+> 用户凭据ID涉及用户的敏感信息，请遵循隐私合规要求，在告知用户并获得授权后使用，并对用户凭据ID进行加密存储和安全传输，避免泄露。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| authToken | Uint8Array | 是 | 认证令牌，用户通过人脸、指纹等认证成功后由[用户认证](../apis-user-authentication-kit/js-apis-useriam-userauth.md)模块签发。最大长度为1024字节。 |
+| allowableDuration | number | 是 | 解析认证令牌的有效时长，单位为毫秒。取值需大于0且小于等于86400000。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;bigint&gt; | Promise对象，返回用户凭据ID。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+| 9201057  | Invalid authentication token. |
+| 9201058  | The authentication token parsing duration is out of the allowed range. |
+
+**示例：**
+
+```ts
+import { userAuth } from '@kit.UserAuthenticationKit';
+import { securityManager } from '@kit.MDMKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 先调用用户认证模块完成用户认证并获取authToken，再调用getCredentialId接口获取用户凭据ID。
+
+/**
+ * 步骤1：调用认证模块接口完成用户认证，获取authToken。
+ */
+function getAuthToken(): Promise<Uint8Array> {
+  return new Promise<Uint8Array>((resolve, reject) => {
+    try {
+      // 步骤1.1：设置认证参数。challenge为随机数，长度不超过32字节，用于防重放攻击。
+      const challenge: Uint8Array = cryptoFramework.createRandom().generateRandomSync(16).data;
+      const authParam: userAuth.AuthParam = {
+        challenge: challenge,
+        authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
+        authTrustLevel: userAuth.AuthTrustLevel.ATL3
+      };
+      // 步骤1.2：配置认证界面。
+      const widgetParam: userAuth.WidgetParam = {
+        title: '身份认证'
+      };
+      // 步骤1.3：获取认证对象。
+      const userAuthInstance: userAuth.UserAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
+      // 步骤1.4：订阅认证结果。
+      userAuthInstance.on('result', {
+        onResult: (result: userAuth.UserAuthResult) => {
+          userAuthInstance.off('result');
+          if (result.result === userAuth.UserAuthResultCode.SUCCESS && result.token !== undefined) {
+            resolve(result.token);
+          } else {
+            reject(new Error(`Authentication failed. result: ${result.result}`));
+          }
+        }
+      });
+      // 步骤1.5：启动认证。
+      userAuthInstance.start();
+    } catch (error) {
+      reject(error as BusinessError);
+    }
+  });
+}
+
+/**
+ * 步骤2：使用authToken调用getCredentialId获取用户凭据ID。
+ */
+async function queryCredentialId(): Promise<void> {
+  try {
+    // 步骤2.1：获取authToken。
+    const authToken: Uint8Array = await getAuthToken();
+    // 步骤2.2：设置allowableDuration并调用getCredentialId接口。allowableDuration单位为毫秒，取值范围(0, 86400000]。
+    const allowableDuration: number = 60000;
+    const credentialId: bigint = await securityManager.getCredentialId(authToken, allowableDuration);
+    // 步骤2.3：用户凭据ID涉及敏感信息，实际开发中请勿打印明文。
+    console.info('Succeeded in getting credentialId.');
+  } catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to get credentialId. Code: ${err.code}, message: ${err.message}`);
+  }
 }
 ```
 
@@ -2833,6 +3285,22 @@ try {
 | credentialId | Uint8Array | 否   | 否   | 指示凭据ID。       |
 | pluginInfo   | string     | 否   | 否   | 指示认证插件信息。 |
 
+## EnterpriseResetPolicy
+
+企业设备复位策略枚举。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称                      | 值 | 说明                                                         |
+| ------------------------- | -- | ------------------------------------------------------------ |
+| DEFAULT                   | 0  | 默认策略，使用系统默认的企业复位认证要求。                   |
+| ENTERPRISE_ACCOUNT_AUTH_ON | 1 | 企业账号认证开启，设备复位前需通过企业账号认证，未通过认证无法完成复位。 |
+| ENTERPRISE_ACCOUNT_AUTH_OFF | 2 | 企业账号认证关闭，设备复位时不要求通过企业账号认证。        |
+
 ## UnlockPolicy
 
 表示设备解锁策略。
@@ -2846,5 +3314,22 @@ try {
 | 名称                  | 值 | 说明                                       |
 | --------------------- | -- | ------------------------------------------ |
 | DEFAULT               | 0  | 系统内置认证方式单独解锁，使用系统内置的锁屏认证方式解锁设备。                         |
-| EXTENDED_AUTH_ONLY    | 1  | 三方自定义认证单独解锁，解锁设备时仅通过三方自定义认证方式进行身份验证，无需系统锁屏密码。                       |
-| EXTENDED_AUTH_REQUIRED | 2  | 三方自定义认证与系统内置认证融合解锁，解锁设备时需同时通过三方自定义认证方式和系统锁屏密码进行身份验证。           |
+| EXTENDED_AUTH_ONLY    | 1  | 三方自定义认证单独解锁，解锁设备时仅通过三方自定义认证方式进行身份验证，无需通过系统内置的锁屏认证方式。                       |
+| EXTENDED_AUTH_REQUIRED | 2  | 三方自定义认证与系统内置认证融合解锁，解锁设备时需同时通过三方自定义认证和系统内置认证进行身份验证。           |
+| EXTENDED_AUTH_OPTIONAL | 3  | 三方自定义认证与系统内置认证可选解锁，解锁设备时可选择通过三方自定义认证或系统内置认证其中一种方式进行身份验证。<br>**起始版本：** 26.1.0    |
+
+## ReSignatureCertificateInfo
+
+企业重签名证书信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 参数名              | 类型     | 必填 | 说明                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------ | -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| certificateAlias | string | 是  | 证书别名。                                                                                                                                                                                                                                                                                                                         |
+| enterpriseName   | string | 是  | 企业名称。                                                                                                                                                                                                                                                                                                                         |
+| expirationTime   | number | 是  | 过期时间，自1970-01-01 00:00:00 UTC到证书[notAfter](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/js-apis-certmanager#certinfo)的毫秒级时间戳。可通过certutil -dump <证书名称>命令查看证书的[notAfter](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/js-apis-certmanager#certinfo)字段，即为“年/月/日 时：分：秒”格式的过期时间。 |

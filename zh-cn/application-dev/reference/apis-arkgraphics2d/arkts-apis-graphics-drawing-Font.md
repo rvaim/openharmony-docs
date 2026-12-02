@@ -513,14 +513,6 @@ measureTextWithFallback(text: string, encoding: TextEncoding): number
 | --- | --- |
 | number | 返回包含回退字体的文本宽度，浮点数。单位为物理像素px。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[图形绘制与显示错误码](errorcode-drawing.md)。
-
-| 错误码ID | 错误信息 |
-| ------- | --------------------------------------------|
-| 25900001 | Parameter error. Possible causes: Incorrect parameter range. |
-
 **示例：**
 
 ```ts
@@ -1026,7 +1018,7 @@ getWidths(glyphs: Array\<number>): Array\<number>
 
 | 类型   | 说明             |
 | ------ | ---------------- |
-| Array\<number> | 返回字形宽度数组，浮点数。单位为物理像素px。 |
+| Array\<number> | 返回字形宽度数组，浮点数。单位为物理像素px。获取失败时返回undefined。 |
 
 **错误码：**
 
@@ -1045,9 +1037,9 @@ let font: drawing.Font = new drawing.Font();
 let text: string = 'hello world';
 let glyphs: number[] = font.textToGlyphs(text);
 let fontWidths: Array<number> = font.getWidths(glyphs);
-for (let index = 0; index < fontWidths.length; index++) {
-  console.info("get fontWidths[", index, "]:", fontWidths[index]);
-}
+fontWidths.forEach((fontWidth, index) => {
+  console.info("get fontWidths[", index, "]:", fontWidth);
+});
 ```
 
 ## textToGlyphs<sup>12+</sup>
@@ -1139,16 +1131,16 @@ class DrawingRenderNode extends RenderNode {
     let infos : Array<drawing.TypefaceFallbackInfo> = font.textToGlyphsWithFallback(text);
     console.info("drawing textToGlyphsWithFallback infos length = " + infos.length );
     let offset = 0;
-    for (let run of infos) {
+    infos.forEach((run) => {
       font.setTypeface(run.typeface);
       let positions: Array<common2D.Point> = [];
       let glyphWidths = font.getWidths(run.glyphIds);
-      for (let j = 0; j < run.glyphIds.length; j++) {
+      glyphWidths.forEach((glyphWidth) => {
         positions.push({x: offset, y: 80});
-        offset += glyphWidths[j];
-      }
+        offset += glyphWidth;
+      });
       canvas.drawGlyphs(run.glyphIds, 0, positions, 0, run.glyphIds.length, font);
-    }
+    });
   }
 }
 ```
@@ -1184,10 +1176,10 @@ let font: drawing.Font = new drawing.Font();
 let text: string = 'hello world';
 let glyphs: number[] = font.textToGlyphs(text);
 let fontBounds: Array<common2D.Rect> = font.getBounds(glyphs);
-for (let index = 0; index < fontBounds.length; index++) {
-  console.info("get fontBounds[", index, "] left:", fontBounds[index].left, " top:", fontBounds[index].top,
-    " right:", fontBounds[index].right, " bottom:", fontBounds[index].bottom);
-}
+fontBounds.forEach((fontBound, index) => {
+  console.info("get fontBounds[", index, "] left:", fontBound.left, " top:", fontBound.top,
+    " right:", fontBound.right, " bottom:", fontBound.bottom);
+});
 ```
 
 ## getTextPath<sup>18+</sup>
@@ -1313,7 +1305,7 @@ createPathForGlyph(index: number): Path
 
 | 类型   | 说明             |
 | ------ | ---------------- |
-| [Path](arkts-apis-graphics-drawing-Path.md) | 返回指定字形的路径轮廓。 |
+| [Path](arkts-apis-graphics-drawing-Path.md) | 返回指定字形的路径轮廓。获取失败时返回undefined。 |
 
 **示例：**
 
@@ -1328,10 +1320,10 @@ class DrawingRenderNode extends RenderNode {
     font.setSize(50);
     let text: string = '你好';
     let glyphs: number[] = font.textToGlyphs(text);
-    for (let index = 0; index < glyphs.length; index++) {
-      let path: drawing.Path = font.createPathForGlyph(glyphs[index]);
+    glyphs.forEach((glyph) => {
+      let path: drawing.Path = font.createPathForGlyph(glyph);
       canvas.drawPath(path);
-    }
+    });
   }
 }
 ```
@@ -1370,7 +1362,7 @@ font.setThemeFontFollowed(true);
 console.info("font is theme font followed: " + font.isThemeFontFollowed());
 ```
 
-## isThemeFontFollowed()<sup>15+</sup>
+## isThemeFontFollowed<sup>15+</sup>
 
 isThemeFontFollowed(): boolean
 

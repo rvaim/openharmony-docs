@@ -2922,6 +2922,8 @@ error: uninstall missing installed module.
 **处理步骤**
 
 使用[bm dump -n](#查询应用信息命令dump)命令查看应用配置，确认要卸载的模块已经安装。
+
+<!--Del-->
 ### 9568432 插件与应用之间的 pluginDistributionIDs 校验失败，导致安装失败
 **错误信息**
 
@@ -2964,6 +2966,7 @@ error: Failed to install the plugin because host application check permission fa
 1. 参考[权限申请指导](../security/AccessToken/declare-permissions.md)申请[ohos.permission.kernel.SUPPORT_PLUGIN权限](../security/AccessToken/restricted-permissions.md#ohospermissionkernelsupport_plugin)。<!--Del-->
 
 2. 该权限等级为system_basic，若[应用APL等级](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)低于system_basic，请[申请受限权限](../security/AccessToken/declare-permissions-in-acl.md)。<!--DelEnd-->
+<!--DelEnd-->
 
 
 ### 9568333 模块名称为空
@@ -3267,6 +3270,7 @@ error: Failed to install the plugin because they have different configuration in
 
 检查多HSP之间的包信息是否一致，包括[app.json5配置文件](../quick-start/app-configuration-file.md#配置文件标签)中bundleName、bundleType、versionCode、apiReleaseType字段。
 
+<!--Del-->
 ### 9568437 插件的 pluginDistributionIDs 解析失败
 **错误信息**
 
@@ -3290,6 +3294,7 @@ error: Failed to install the plugin because the plugin id failed to be parsed.
     }
 }
 ```
+<!--DelEnd-->
 
 ### 9568438 插件包名不存在
 **错误信息**
@@ -3472,6 +3477,27 @@ error: Failed to install because the bundle must be debug type.
 **处理步骤**
 
 使用debug类型证书对应用重新签名。
+
+### 9568463 去重so链接失败导致安装失败
+**错误信息**
+
+error: install failed due to dedup so link failed.
+
+**错误描述**
+
+安装开启了[SDK清单so去重](./packing-tool.md#sdk清单so去重)的应用包时，需要为应用包中被移除so建立指向系统预置so的软链接，如果软链接创建失败，则应用安装失败。
+
+**可能原因**
+
+1. 设备侧去重配置不可用：设备系统版本不支持SDK清单so去重，或设备未预置对应的系统so。
+2. 应用包中dedupfiles.json文件记录的被移除的so，无法在设备侧匹配到对应的系统预置so，或匹配到的系统预置so与被移除so的SHA-256值不一致，即版本不匹配。
+3. 系统内部错误，例如so解压路径无效、链接创建失败、installd服务异常等。
+
+**处理步骤**
+
+1. 确认设备系统版本支持SDK清单so去重，且已预置对应的系统so。
+2. 重新[打包应用](./packing-tool.md#app打包指令)：不设置--deduplist-sdk-path参数以保留包内so文件，或使用与设备系统版本匹配的deduplist_sdk.json开启[SDK清单so去重](./packing-tool.md#sdk清单so去重)，然后重新安装。
+3. 重启手机后再次尝试安装应用。
 
 <!--Del-->
 ## 常见问题

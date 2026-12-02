@@ -8,7 +8,7 @@
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 
-当前示例提供完整的拍照流程及其接口调用顺序的介绍。对于单个流程（如设备输入、会话管理、拍照）的介绍请参考[相机开发指导(Native)](native-camera-device-management.md)的具体章节。
+当前示例提供完整的拍照流程及其接口调用顺序的介绍。对于单个流程（如设备输入、会话管理、拍照）的介绍请参考[相机管理(C/C++)](native-camera-device-management.md)的具体章节。
 
 ## 开发流程
 
@@ -59,7 +59,7 @@
 
     void CaptureSessionOnError(Camera_CaptureSession* session, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "CaptureSessionOnError = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "CaptureSessionOnError = %{public}d", errorCode);
     }
 
     CaptureSession_Callbacks* GetCaptureSessionRegister(void)
@@ -83,7 +83,7 @@
 
     void PreviewOutputOnError(Camera_PreviewOutput* previewOutput, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "PreviewOutputOnError = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "PreviewOutputOnError = %{public}d", errorCode);
     }
 
     PreviewOutput_Callbacks* GetPreviewOutputListener(void)

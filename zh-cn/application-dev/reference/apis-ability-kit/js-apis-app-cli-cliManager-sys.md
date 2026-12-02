@@ -22,7 +22,7 @@ import { cliManager } from '@kit.AbilityKit';
 
 ## ExecOptions
 
-执行CLI工具的可选参数。可用于指定CLI工具后台运行、前台执行时长、超时时长。
+执行CLI工具的可选参数。可用于指定CLI工具后台运行、前台执行时长、超时时长、安全策略。
 
 **起始版本：** 26.0.0
 
@@ -37,6 +37,26 @@ import { cliManager } from '@kit.AbilityKit';
 | background | boolean | 否 | 表示任务是否后台执行。<br/>true：后台执行，false：前台执行。<br/>默认值：false。 |
 | yieldMs    | number | 否 | 任务前台执行时长。取值范围：0 ~ 1000 * timeout。默认值：0。单位：ms。 |
 | timeout    | number | 否 | 任务执行超时时长。取值范围：0 ~ 1800。默认值：1800。单位：s。 |
+| toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
+| dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
+| policy | string | 否 | 安全策略，参数格式为JSON字符串。该策略字符串由系统服务解析，用于对命令执行施加额外的安全约束。<br>**说明**：从API版本26.0.1开始支持。 |
+
+## ExecCmdOptions
+
+执行Shell命令的可选参数。在公开接口[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)的基础上，新增以下系统接口字段。
+
+**起始版本：** 26.0.1
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+| 名称 | 类型 | 必填 | 说明 |
+| ---------- | ---- | ---- | ------------------ |
+| toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
+| dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
 
 ## cliManager.queryToolSummaries
 
@@ -58,7 +78,7 @@ queryToolSummaries(): Promise\<Array\<ToolSummary>>
 
 | 类型                               | 说明                       |
 | ---------------------------------- | -------------------------- |
-| Promise\<Array\<[ToolSummary](js-apis-inner-application-ToolInfo-sys.md#toolsummary)>> | Promise对象，返回工具摘要信息列表。 |
+| Promise\<Array\<[ToolSummary](js-apis-inner-application-ToolInfo.md#toolsummary)>> | Promise对象，返回工具摘要信息列表。 |
 
 **错误码：**
 
@@ -66,8 +86,8 @@ queryToolSummaries(): Promise\<Array\<ToolSummary>>
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied, interface caller does not have permission "ohos.permission.QUERY_CLI_TOOL". |
-| 202      | Not system application. Interface caller is not a system app. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API.<br>适用版本：26.0.0 |
 | 35600050 | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 
 **示例：**
@@ -113,7 +133,7 @@ queryTools(): Promise\<Array\<ToolInfo\>\>
 
 | 类型                               | 说明                       |
 | ---------------------------------- | -------------------------- |
-| Promise\<Array\<[ToolInfo](js-apis-inner-application-ToolInfo-sys.md#toolinfo)\>\> | Promise对象，返回工具详细信息列表。 |
+| Promise\<Array\<[ToolInfo](js-apis-inner-application-ToolInfo.md#toolinfo)\>\> | Promise对象，返回工具详细信息列表。 |
 
 **错误码：**
 
@@ -121,8 +141,8 @@ queryTools(): Promise\<Array\<ToolInfo\>\>
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied, interface caller does not have permission "ohos.permission.QUERY_CLI_TOOL". |
-| 202      | Not system application. Interface caller is not a system app. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API.<br>适用版本：26.0.0 |
 | 35600050 | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 
 **示例：**
@@ -174,7 +194,7 @@ getToolInfoByName(toolName: string): Promise\<ToolInfo\>
 
 | 类型                                         | 说明                               |
 | -------------------------------------------- | ---------------------------------- |
-| Promise\<[ToolInfo](js-apis-inner-application-ToolInfo-sys.md#toolinfo)> | Promise对象，返回工具的详细信息。 |
+| Promise\<[ToolInfo](js-apis-inner-application-ToolInfo.md#toolinfo)> | Promise对象，返回工具的详细信息。 |
 
 **错误码：**
 
@@ -182,8 +202,8 @@ getToolInfoByName(toolName: string): Promise\<ToolInfo\>
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied, interface caller does not have permission "ohos.permission.QUERY_CLI_TOOL". |
-| 202      | Not system application. Interface caller is not a system app. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API.<br>适用版本：26.0.0 |
 | 35600030 | No tool with the specified name exists.                      |
 | 35600050 | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 
@@ -245,11 +265,11 @@ execTool(toolName: string, subCommand: string, args: Record\<string, Object\>, c
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 201 | Permission denied, interface caller does not have permission "ohos.permission.EXEC_CLI_TOOL". |
-| 202 | Not system application. Interface caller is not a system app. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 35600030 | No tool with the specified name exists. |
 | 35600031 | Maximum number of processes has been reached. |
-| 35600050  | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
+| 35600050  | System Error. 1. Connect to system service failed; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
 
@@ -349,6 +369,8 @@ Shell命令执行参数，用于拦截Hook。包含命令字符串和执行选�
 | 名称        | 类型 | 必填 | 说明 |
 | ----------- | ---- | --- | ------------------ |
 | execResult  | [ExecResult](js-apis-app-cli-cliManager.md#execresult) | 是 | 工具或命令的执行结果，包含退出码（exitCode）、标准输出（outputText）、标准错误输出（errorText）、终止信号（signalNumber）、是否超时（timeOut）和执行时长（executionTime），详见[ExecResult](js-apis-app-cli-cliManager.md#execresult)。在[onAfterCallTool()](#onaftercalltool)和[onAfterCallCmd()](#onaftercallcmd)回调中可读取该字段查看原始执行结果，修改后会将替换后的结果返回给调用方。 |
+| toolCallId  | string | 否 | 表示工具调用的唯一标识，从[ExecOptions](#execoptions)或[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)回传。仅当调用方传入该标识时存在。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
+| dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，从[ExecOptions](#execoptions)或[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)回传。仅当调用方传入该标识时存在。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 
 ## CliHook
 

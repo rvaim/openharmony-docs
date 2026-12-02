@@ -9,7 +9,7 @@
 
 本模块提供隐私保护的计算能力，包括隐私目标生成、隐私搜索、搜索结果检索等，可用于在不向对方透露原始数据与数据集内容的前提下完成数据比对与检索。
 
-一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult](#privacycomputationgetsearchresult)解密结果密文得到命中结果及响应端的原始附加值。
+一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到命中结果及响应端的原始附加值。
 
 **起始版本**：26.0.1
 
@@ -31,14 +31,14 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| NONE | 0 | 没有哈希算法。 |
-| SHA256 | 1 | SHA256哈希算法。未显式指定哈希算法时，默认使用此算法。 |
+| NONE | 0 | 没有哈希算法。未显式指定哈希算法时，默认为NONE。 |
+| SHA256 | 1 | SHA256哈希算法。 |
 | SHA384 | 2 | SHA384哈希算法。 |
 | SHA512 | 3 | SHA512哈希算法。 |
 
 ## DataSetSize
 
-枚举隐私协议支持的数据集大小。数据集大小定义单个结果密文可以包含的比较次数，生成的结果密文总数由elements.size÷dataSetSize决定。
+枚举隐私协议支持的数据集大小。数据集大小定义单个结果密文可以包含的比较次数，生成的结果密文总数由⌈elements.size/dataSetSize⌉决定。
 
 请根据隐私搜索中元素的数量与每个结果密文可接受的大小选择合适的取值。
 
@@ -56,7 +56,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 ## ProtocolType
 
-隐私协议类型的枚举，决定了隐私保护搜索的计算方法。
+隐私协议类型的枚举，决定了隐私保护搜索的算法。
 
 **起始版本**：26.0.1
 
@@ -97,8 +97,8 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| elemData | Uint8Array | 否 | 否 | 要搜索的目标元素的原始数据。 |
-| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对目标元素计算的哈希算法。未指定时默认使用SHA256。 |
+| elemData | Uint8Array | 否 | 否 | 要搜索的目标元素的原始数据。长度必须不大于1KB。 |
+| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对目标元素计算的哈希算法。未显式指定哈希算法时，默认为NONE。 |
 ## Element
 
 定义隐私搜索使用的数据集元素。每个元素包含一个用于匹配的键、可选的哈希算法，以及用于PIR协议检索的可选附加值。
@@ -111,8 +111,8 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| elemKey | Uint8Array | 否 | 否 | 数据集元素的键，用于与隐私目标进行匹配。 |
-| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对元素键计算的哈希算法。未指定时默认使用SHA256。 |
+| elemKey | Uint8Array | 否 | 否 | 数据集元素的键，用于与隐私目标进行匹配。长度必须不大于1KB。 |
+| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对元素键计算的哈希算法。未显式指定哈希算法时，默认为NONE。 |
 | elemValue | Uint8Array | 否 | 是 | 与元素键关联的附加值。<br>**说明：** <br>仅在PIR协议中使用，当找到匹配项时检索该附加值。<br>未指定时元素只支持键匹配，不支持值检索。 |
 
 ## PrivacySearchResult
@@ -127,7 +127,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult](#privacycomputationgetsearchresult)进行解密。 |
+| resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult()](#privacycomputationgetsearchresult)进行解密。 |
 | valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的值密文数组。这些密文包含与匹配元素相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
 
 ## SearchResult
@@ -150,6 +150,8 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 genPrivacyTarget(targetElement: TargetElement, privacyProtocol: PrivacyProtocol): Promise&lt;Uint8Array&gt;
 
 为给定元素生成隐私目标。隐私目标是搜索元素的加密表示，可用于隐私保护搜索而不泄露原始数据。使用Promise异步回调。
+
+<!--PR1><!--PR1End-->
 
 **起始版本**：26.0.1
 
@@ -208,6 +210,8 @@ privacySearch(privacyTarget: Uint8Array, elements: Element[], privacyProtocol: P
 
 执行隐私保护搜索。根据加密的隐私目标搜索给定的数据集元素，不向对方透露目标或数据集内容。使用Promise异步回调。
 
+<!--PR1><!--PR1End-->
+
 **起始版本**：26.0.1
 
 **原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
@@ -218,8 +222,8 @@ privacySearch(privacyTarget: Uint8Array, elements: Element[], privacyProtocol: P
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| privacyTarget | Uint8Array | 是 | 由[genPrivacyTarget](#privacycomputationgenprivacytarget)生成的加密隐私目标。 |
-| elements | Element[]| 是 | 要搜索的数据集元素。 |
+| privacyTarget | Uint8Array | 是 | 由[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成的加密隐私目标。 |
+| elements | [Element](#element)[] | 是 | 要搜索的数据集元素。 |
 | privacyProtocol | [PrivacyProtocol](#privacyprotocol) | 是 | 隐私协议配置，需与生成隐私目标时一致。 |
 
 **返回值**：
@@ -258,7 +262,7 @@ async function search(privacyTarget: Uint8Array) {
     }
   ];
   const privacyProtocol: privacyComputation.PrivacyProtocol = {
-    dataSetSize: privacyComputation.DataSetSize.SIZE_512,
+    dataSetSize: privacyComputation.DataSetSize.SIZE_256,
     protocolType: privacyComputation.ProtocolType.PIR_PROTOCOL
   };
 
@@ -272,7 +276,9 @@ async function search(privacyTarget: Uint8Array) {
 
 getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: PrivacyProtocol): Promise&lt;SearchResult&gt;
 
-获取隐私搜索结果与最终搜索结果。解密[privacySearch](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
+获取隐私搜索结果与最终搜索结果。解密[privacySearch()](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
+
+<!--PR1><!--PR1End-->
 
 **起始版本**：26.0.1
 
@@ -284,7 +290,7 @@ getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: Priva
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| privacySearchResult | [PrivacySearchResult](#privacysearchresult) | 是 | [privacySearch](#privacycomputationprivacysearch)返回的结果。 |
+| privacySearchResult | [PrivacySearchResult](#privacysearchresult) | 是 | [privacySearch()](#privacycomputationprivacysearch)返回的结果。 |
 | privacyProtocol | [PrivacyProtocol](#privacyprotocol) | 是 | 隐私协议配置，需与生成隐私目标时一致。 |
 
 **返回值**：
@@ -312,7 +318,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 async function getResult(searchResult: privacyComputation.PrivacySearchResult) {
   const privacyProtocol: privacyComputation.PrivacyProtocol = {
-    dataSetSize: privacyComputation.DataSetSize.SIZE_512,
+    dataSetSize: privacyComputation.DataSetSize.SIZE_256,
     protocolType: privacyComputation.ProtocolType.PIR_PROTOCOL
   };
 

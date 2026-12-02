@@ -29,7 +29,8 @@ import { InsightIntentContext } from '@kit.AbilityKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| instanceId<sup>23+</sup> | number | 否 | 否 | 意图实例唯一ID。用于通过[insightIntentProvider.sendExecuteResult接口](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendexecuteresult)和[insightIntentProvider.sendIntentResult接口](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendintentresult)返回指定意图的执行结果。|
+| instanceId<sup>23+</sup> | number | 否 | 否 | 意图实例唯一ID。用于通过[insightIntentProvider.sendExecuteResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendexecuteresult)和[insightIntentProvider.sendIntentResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendintentresult)返回指定意图的执行结果。|
+| insightIntentExecutionInfo | [insightIntent.InsightIntentExecutionInfo](./js-apis-app-ability-insightIntent.md#insightintentexecutioninfo) | 是 | 是 | 表示意图执行信息。<br>**起始版本：** 26.1.0 |
 
 **示例：**
 
@@ -54,15 +55,15 @@ import { InsightIntentContext } from '@kit.AbilityKit';
         // 通过意图实例唯一ID返回意图执行结果
         insightIntentProvider.sendExecuteResult(this.context.instanceId, result)
           .then(() => {
-            console.info('testTag setExecuteResult success');
+            console.info('testTag sendExecuteResult success');
           })
           .catch((error: BusinessError) => {
-            console.error(`Failed to setExecuteResult. Code: ${error.code}, message: ${error.message}`);
+            console.error(`Failed to sendExecuteResult. Code: ${error.code}, message: ${error.message}`);
           });
       } catch (e) {
         let code = (e as BusinessError).code;
         let msg = (e as BusinessError).message;
-        console.error(`testTag setExecuteResult fail2, error code: ${code}, error msg: ${msg}`);
+        console.error(`testTag sendExecuteResult fail2, error code: ${code}, error msg: ${msg}`);
       }
       return result;
     }

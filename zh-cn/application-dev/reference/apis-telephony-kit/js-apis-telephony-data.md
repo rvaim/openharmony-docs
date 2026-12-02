@@ -145,7 +145,9 @@ getCellularDataFlowType(): Promise\<DataFlowType\>
 
 获取蜂窝网络的数据流类型（对应信号栏旁边的上下行箭头），使用Promise方式作为异步方法。
 
-**需要权限**：ohos.permission.GET_NETWORK_INFO
+**需要权限**：
+- API版本22之前：N/A
+- API版本22+：ohos.permission.GET_NETWORK_INFO
 
 **系统能力**：SystemCapability.Telephony.CellularData
 
@@ -325,7 +327,7 @@ isCellularDataEnabled(): Promise\<boolean\>
 | 201      | Permission denied.                           |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Unknown error.                              |
+| 8300999  | Unknown error.                               |
 
 **示例：**
 
@@ -642,7 +644,7 @@ setPreferredApn(apnId: number): Promise\<boolean\>
 
 异步设置apnId对应的APN为首选APN。
 
-> 注意:
+> **注意：**
 >
 > 如果传入的apnId为无效的apnId，切回运营商默认配置的优选Apn。
 
