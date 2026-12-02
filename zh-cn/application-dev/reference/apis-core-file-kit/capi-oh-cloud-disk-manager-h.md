@@ -231,9 +231,9 @@ enum OH_CloudDisk_PlaceholderState
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE = 0 | 该文件不是占位符。<br>**起始版本：** 26.0.1 |
-| OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED = 1 | 占位符没有本地数据。<br>**起始版本：** 26.0.1 |
-| OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED = 2 | 占位符有部分本地数据。<br>**起始版本：** 26.0.1 |
-| OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED = 3 | 占位符有完整的本地数据。<br>**起始版本：** 26.0.1 |
+| OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED = 1 | 占位符处于未水合状态，没有本地数据。<br>**起始版本：** 26.0.1 |
+| OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED = 2 | 占位符处于部分水合状态，有部分本地数据。<br>**起始版本：** 26.0.1 |
+| OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED = 3 | 占位符处于完全水合状态，有完整的本地数据。<br>**起始版本：** 26.0.1 |
 
 ## 函数说明
 
