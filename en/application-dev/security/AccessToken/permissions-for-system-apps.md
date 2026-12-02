@@ -9976,7 +9976,7 @@ Allows an application to manage mouse cursor styles.
 
 **Since**: 26.1.0
 
-## ohohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
 
 Allows an application to use the ECG measurement subscription capability.
 

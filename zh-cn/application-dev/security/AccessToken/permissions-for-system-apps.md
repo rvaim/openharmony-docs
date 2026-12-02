@@ -10031,7 +10031,7 @@
 **起始版本**：26.1.0
 
 ## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
- 
+
 允许应用使用心电测量订阅能力。
  
 **权限级别**：system_basic
