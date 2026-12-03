@@ -1151,17 +1151,17 @@ telephonyManager.getSmsMessages(queryConfig).then((result) => {
 });
 ```
 
-## telephonyManager.addOutgoingSmsPolicyNumbers
+## telephonyManager.addSendSmsPolicyNumbers
 
-addOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
+addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 添加短信发送的允许或禁用名单，如果不添加名单，任意号码都可以发送短信，添加后只有名单内的号码允许或禁止发送短信。例如，企业可限制员工只能向客户服务热线等授权号码发送短信，或禁止向特定号码发送短信。
 
 以下情况下，通过本接口添加短信发送的允许或禁用名单，会报策略冲突：
 
 1.已经通过 [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口禁用了设备短信能力，再通过本接口添加短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信能力后，可解除冲突。
-2. 已经通过本接口设置了短信发送的禁用名单，再通过本接口添加短信发送允许名单，返回9200010错误码。通过[removeOutgoingSmsPolicyNumbers](#telephonymanagerremoveoutgoingsmspolicynumbers)接口将之前设置的短信发送禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了短信发送的允许名单，再通过本接口添加短信发送禁用名单，返回9200010错误码。通过[removeOutgoingSmsPolicyNumbers](#telephonymanagerremoveoutgoingsmspolicynumbers)接口将之前设置的短信发送允许名单移除后，可解除冲突。
+2. 已经通过本接口设置了短信发送的禁用名单，再通过本接口添加短信发送允许名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信发送的允许名单，再通过本接口添加短信发送禁用名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -1213,16 +1213,16 @@ try {
     '13112345678'
   ];
   // 添加短信发送禁用名单
-  telephonyManager.addOutgoingSmsPolicyNumbers(policy, numbers);
+  telephonyManager.addSendSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in adding outgoing SMS policy.');
 } catch (err) {
   console.error(`Failed to add outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
-## telephonyManager.removeOutgoingSmsPolicyNumbers
+## telephonyManager.removeSendSmsPolicyNumbers
 
-removeOutgoingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
+removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 移除短信发送的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信发送限制、恢复员工正常发送短信权限时使用。
 
@@ -1279,16 +1279,16 @@ try {
     '13112345678'
   ];
   // 移除短信发送禁用名单中的指定号码
-  telephonyManager.removeOutgoingSmsPolicyNumbers(policy, numbers);
+  telephonyManager.removeSendSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in removing outgoing SMS policy.');
 } catch (err) {
   console.error(`Failed to remove outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
-## telephonyManager.getOutgoingSmsPolicyNumbers
+## telephonyManager.getSendSmsPolicyNumbers
 
-getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
+getSendSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryPolicy): Array\<string>
 
 获取短信发送的允许或禁用名单。
 
@@ -1307,6 +1307,7 @@ getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+| queryPolicy | [common.QueryPolicy](js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的短信黑白名单。 |
 
 **返回值：**
 
@@ -1329,30 +1330,30 @@ getOutgoingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
 **示例：**
 
 ```ts
-import { adminManager, telephonyManager } from '@kit.MDMKit';
+import { adminManager, telephonyManager, common } from '@kit.MDMKit';
 
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
   // 获取短信发送禁用名单
-  let numbers: Array<string> = telephonyManager.getOutgoingSmsPolicyNumbers(policy);
+  let numbers: Array<string> = telephonyManager.getSendSmsPolicyNumbers(policy, common.QueryPolicy.SELF);
   console.info(`Succeeded in getting outgoing SMS policy. result: ${JSON.stringify(numbers)}`);
 } catch (err) {
   console.error(`Failed to get outgoing SMS policy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
-## telephonyManager.addIncomingSmsPolicyNumbers
+## telephonyManager.addReceiveSmsPolicyNumbers
 
-addIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
+addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 添加短信接收的允许或禁用名单，如果不添加名单，任意号码都可以接收短信，添加后只有名单内的号码允许或禁止接收短信。例如，企业可限制员工只能接收特定号码发来的短信，或禁止接收骚扰号码发来的短信。
 
 以下情况下，通过本接口添加短信接收的允许或禁用名单，会报策略冲突：
 
 1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口禁用了设备短信能力，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信能力后，可解除冲突。
-2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeIncomingSmsPolicyNumbers](#telephonymanagerremoveincomingsmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeIncomingSmsPolicyNumbers](#telephonymanagerremoveincomingsmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
+2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -1404,16 +1405,16 @@ try {
     '13112345678'
   ];
   // 添加短信接收禁用名单
-  telephonyManager.addIncomingSmsPolicyNumbers(policy, numbers);
+  telephonyManager.addReceiveSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in adding incoming SMS policy.');
 } catch (err) {
   console.error(`Failed to add incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
-## telephonyManager.removeIncomingSmsPolicyNumbers
+## telephonyManager.removeReceiveSmsPolicyNumbers
 
-removeIncomingSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
+removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
 移除短信接收的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信接收限制、恢复员工正常接收短信权限时使用。
 
@@ -1470,16 +1471,16 @@ try {
     '13112345678'
   ];
   // 移除短信接收禁用名单中的指定号码
-  telephonyManager.removeIncomingSmsPolicyNumbers(policy, numbers);
+  telephonyManager.removeReceiveSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in removing incoming SMS policy.');
 } catch (err) {
   console.error(`Failed to remove incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
-## telephonyManager.getIncomingSmsPolicyNumbers
+## telephonyManager.getReceiveSmsPolicyNumbers
 
-getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
+getReceiveSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryPolicy): Array\<string>
 
 获取短信接收的允许或禁用名单。
 
@@ -1498,6 +1499,7 @@ getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
+| queryPolicy | [common.QueryPolicy](js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的短信黑白名单。 |
 
 **返回值：**
 
@@ -1520,13 +1522,13 @@ getIncomingSmsPolicyNumbers(policy: adminManager.Policy): Array\<string>
 **示例：**
 
 ```ts
-import { adminManager, telephonyManager } from '@kit.MDMKit';
+import { adminManager, telephonyManager, common } from '@kit.MDMKit';
 
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
   // 获取短信接收禁用名单
-  let numbers: Array<string> = telephonyManager.getIncomingSmsPolicyNumbers(policy);
+  let numbers: Array<string> = telephonyManager.getReceiveSmsPolicyNumbers(policy, common.QueryPolicy.SELF);
   console.info(`Succeeded in getting incoming SMS policy. result: ${JSON.stringify(numbers)}`);
 } catch (err) {
   console.error(`Failed to get incoming SMS policy. Code: ${err.code}, message: ${err.message}`);
