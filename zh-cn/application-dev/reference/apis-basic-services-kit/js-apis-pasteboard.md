@@ -16,7 +16,7 @@
 
 本模块提供系统剪贴板管理能力。
 
-从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（**onRead**），无需生成完整文件即可完成复制；粘贴端通过[getDataWithProgress](#getdatawithprogress15)直接获取文件内容，或通过[getPrimaryUri](#getprimaryuri7)获取虚拟文件URI后使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
+从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（**onRead**），无需生成完整文件即可完成复制；粘贴端通过[getData](#getdata9)、[getDataSync](#getdatasync11)或[getDataWithProgress](#getdatawithprogress15)获取剪贴板数据后，从返回的PasteData中通过[getPrimaryUri](#getprimaryuri7)或PasteDataRecord的[getData](#getdata14)（type为[MIMETYPE_TEXT_URI](#常量)）获取虚拟文件URI，再使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取；使用getDataWithProgress时，也可通过设置目标路径直接将虚拟文件内容拷贝到本地。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
 
 ## 导入模块
 
@@ -173,6 +173,8 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 表示虚拟文件信息，用于流式文件复制。应用通过[createData](#pasteboardcreatedata9)（MIME类型须为[MIMETYPE_TEXT_URI](#常量)）、[createRecord](#pasteboardcreaterecord9)或[addEntry](#addentry14)传入VirtualFileInfo后调用setData，即可完成流式文件复制，无需将文件内容完整放入剪贴板。
 
+虚拟文件URI由系统在调用setData等复制接口将数据写入剪贴板时生成。通过createData等方式刚创建的PasteData对象中尚未生成虚拟文件URI，须通过[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中，才能获取到有效的虚拟文件URI。
+
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
@@ -213,7 +215,7 @@ let virtualFile: pasteboard.VirtualFileInfo = {
   onRead: (id: string, offset: number, length: number) => {
     return Promise.resolve(sourceData.slice(offset, offset + length));
   },
-  // 取消回调（可选）
+  // 取消回调（必选）
   onCancel: (idList: Array<string>) => {
     console.info('virtual file cancelled: ' + idList.join(','));
     return Promise.resolve();
@@ -1036,6 +1038,8 @@ getData(type: string): Promise&lt;ValueType&gt;
 
 从PasteDataRecord中获取指定MIME类型的自定义数据，使用Promise异步回调。
 
+从API version 26.1.0开始，当条目为通过[VirtualFileInfo](#virtualfileinfo)写入剪贴板的虚拟文件时，传入[MIMETYPE_TEXT_URI](#常量)可获取该条目的虚拟文件URI。虚拟文件URI由系统在setData等复制接口写入剪贴板时生成，因此须从[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中获取条目后调用本接口，才能得到有效的虚拟文件URI；通过createData等方式刚创建的PasteData中的条目尚未生成虚拟文件URI。
+
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **参数：**
@@ -1048,7 +1052,7 @@ getData(type: string): Promise&lt;ValueType&gt;
 
 | 类型                                      | 说明                                                                                                                   |
 |-----------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| Promise&lt;[ValueType](#valuetype9)&gt; | Promise对象，返回PasteDataRecord中指定MIME类型的自定义数据。<br/>PasteDataRecord中包含多个MIME类型数据时，非PasteDataRecord的默认MIME类型的数据只能通过本接口获取。 |
+| Promise&lt;[ValueType](#valuetype9)&gt; | Promise对象，返回PasteDataRecord中指定MIME类型的自定义数据。<br/>PasteDataRecord中包含多个MIME类型数据时，非PasteDataRecord的默认MIME类型的数据只能通过本接口获取。<br/>当type为[MIMETYPE_TEXT_URI](#常量)且条目为虚拟文件时，返回虚拟文件URI字符串。 |
 
 **错误码：**
 
