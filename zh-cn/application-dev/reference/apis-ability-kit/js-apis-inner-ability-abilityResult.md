@@ -6,7 +6,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-定义[UIAbility](../../application-models/ability-terminology.md#uiability)被拉起并退出后返回给调用方的结果码和数据。
+定义[UIAbility](../../application-models/ability-terminology.md#uiability带界面的应用组件)被拉起并退出后返回给调用方的结果码和数据。
 
 > **说明：**
 >
@@ -14,12 +14,12 @@
 
 ## 导入模块
 
-[Stage模型](../../application-models/ability-terminology.md#stage模型)下：
+[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)下：
 ```ts
 import { common } from '@kit.AbilityKit';
 ```
 
-[FA模型](../../application-models/ability-terminology.md#fa模型)下：
+[FA模型](../../application-models/ability-terminology.md#feature-ability-modelfa模型)下：
 ```ts
 import ability from '@ohos.ability.ability';
 ```

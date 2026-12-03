@@ -117,7 +117,7 @@ HCE(Host Card Emulation)，称为基于主机的卡模拟，表示不依赖安�
 >1. 声明"actions"字段的内容填写，必须包含"ohos.nfc.cardemulation.action.HOST_APDU_SERVICE"，不能更改。
 >2. 声明aid（参考ISO/IEC 7816-4规范）时，name必须为payment-aid或者other-aid。填写错误会造成解析失败。
 >3. 声明权限时"requestPermissions"中的"name"字段的内容填写，必须是"ohos.permission.NFC_CARD_EMULATION"，不能更改。
->4. 轻量级智能穿戴产品不同于其他设备，仅支持[FA模型](../../application-models/ability-terminology.md#fa模型)，属性配置和接口调用方式与其他设备有所区别，详见示例。
+>4. 轻量级智能穿戴产品不同于其他设备，仅支持[FA模型](../../application-models/ability-terminology.md#feature-ability-modelfa模型)，属性配置和接口调用方式与其他设备有所区别，详见示例。
 
 ## 导入模块
 

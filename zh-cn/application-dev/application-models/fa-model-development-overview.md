@@ -14,9 +14,9 @@
      
 随着系统的演进发展，先后提供了如下两种应用模型。
     
-- [FA模型](ability-terminology.md#fa模型)：从API 7开始支持的模型，已经不再主推。FA模型中每个应用组件独享一个ArkTS引擎实例，适用于简单应用的开发。
+- [FA模型](ability-terminology.md#feature-ability-modelfa模型)：从API 7开始支持的模型，已经不再主推。FA模型中每个应用组件独享一个ArkTS引擎实例，适用于简单应用的开发。
     
-- [Stage模型](ability-terminology.md#stage模型)：从API 9开始新增的模型，是目前主推且会长期演进的模型。Stage模型支持多个应用组件共享同一个ArkTS引擎实例，以及应用组件间的状态共享与对象调用，可以降低内存开销、提升开发效率，适用于复杂应用的开发。
+- [Stage模型](ability-terminology.md#stage-modelstage模型)：从API 9开始新增的模型，是目前主推且会长期演进的模型。Stage模型支持多个应用组件共享同一个ArkTS引擎实例，以及应用组件间的状态共享与对象调用，可以降低内存开销、提升开发效率，适用于复杂应用的开发。
     
 FA模型当前主要用于Lite Wearable设备。其他场景推荐使用Stage模型，详见[应用模型概述](stage-model-development-overview.md)。
 
@@ -56,7 +56,7 @@ FA模型当前主要用于Lite Wearable设备。其他场景推荐使用Stage模
 
  ## FA模型开发流程
 
-基于[FA模型](ability-terminology.md#fa模型)开发应用时，在应用模型部分主要涉及如下开发过程。
+基于[FA模型](ability-terminology.md#feature-ability-modelfa模型)开发应用时，在应用模型部分主要涉及如下开发过程。
 
 
   **表1** FA模型开发流程
