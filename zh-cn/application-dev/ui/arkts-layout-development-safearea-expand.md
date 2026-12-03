@@ -130,7 +130,7 @@
 
 > **说明：**
 >
-> - [Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)具备默认安全区域延伸能力，标题栏与底部工具栏接壤系统栏时背景默认延伸；显式调用expandSafeArea会覆盖默认行为。
+> - [Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)具备默认安全区域延伸能力，标题栏与底部工具栏接壤系统栏时背景默认延伸；显式调用expandSafeArea会覆盖默认行为。如需随路由页面自动联动状态栏样式与显隐、配置标题栏叠放或页面级旋转，可参见[Navigation沉浸式页面开发](arkts-navigation-page-level-config.md)。
 >
 > - [Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)具备默认安全区域延伸能力，底部TabBar接壤系统导航区域时背景默认延伸；从API版本26.1.0开始支持BarOverlapMode.SAFE_AREA_PADDING叠放模式。
 
@@ -408,7 +408,7 @@ struct AdjacentArea {
 
 本例使用Navigation和[toolbarConfiguration](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#toolbarconfiguration10)，让底部工具栏背景与系统导航区域默认衔接。
 
-通过Navigation管理标题栏和底部工具栏，并为两者配置背景色后，底部工具栏与系统导航区域接壤时，底部工具栏背景可默认延伸，收藏路线按钮仍位于安全区域内。若正文内容也需要向外延伸布局，需按[Navigation.ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#ignorelayoutsafearea12)的约束隐藏对应标题栏或工具栏，或将其设为[BarStyle.STACK](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#barstyle12枚举说明)。若对Navigation显式调用expandSafeArea，默认延伸行为将由显式参数覆盖。
+通过Navigation管理标题栏和底部工具栏，并为两者配置背景色后，底部工具栏与系统导航区域接壤时，底部工具栏背景可默认延伸，收藏路线按钮仍位于安全区域内。若正文内容也需要向外延伸布局，需按[Navigation.ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#ignorelayoutsafearea12)的约束隐藏对应标题栏或工具栏，或将其设为[BarStyle.STACK](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#barstyle12枚举说明)。若对Navigation显式调用expandSafeArea，默认延伸行为将由显式参数覆盖。如需在Navigation路由架构下进一步配置页面级状态栏样式与显隐联动、标题栏叠放（如BarStyle.SAFE_AREA_PADDING）及单页旋转，可参见[Navigation沉浸式页面开发](arkts-navigation-page-level-config.md)。
 
 <!-- @[safe_area_expand_navigation_bars](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/NavigationBars.ets) -->
 
