@@ -1092,4 +1092,4 @@ AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)
 
 | 类型 | 说明 |
 | -- | -- |
-| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>                AV_SESSION_ERR_INVALID_PARAMETER：(1) 参数avsession为nullptr。(2) 参数输出设备信息为nullptr。 |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>                AV_SESSION_ERR_INVALID_PARAMETER：<br>  1. 参数avsession为nullptr。<br> 2. 参数outputDeviceInfo为nullptr。 |

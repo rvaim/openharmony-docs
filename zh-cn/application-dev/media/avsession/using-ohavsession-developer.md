@@ -191,31 +191,6 @@ target_link_libraries(entry PUBLIC libohavsession.so)
    OH_AVSession_Destroy(avsession);
    ```
 
-## 多会话并发场景
-
-一个应用进程仅允许存在一个AVSession对象。当应用内多个模块需要复用同一会话时，可通过抢占机制实现会话对象复用。
-
-模块A创建会话后，调用[OH_AVSession_RegisterOccupiedLost](../../reference/apis-avsession-kit/capi-native-avsession-h.md#oh_avsession_registeroccupiedlost)注册抢占监听。模块B获取已有会话后，调用[OH_AVSession_Occupy](../../reference/apis-avsession-kit/capi-native-avsession-h.md#oh_avsession_occupy)抢占会话，模块A会收到抢占回调。
-
-> **说明：**
->
-> 抢占后的具体业务衔接需要各模块间协调保证，避免反复抢占。
-
-示例代码：
-
-``` C++
-// 模块A：注册抢占监听。
-OH_AVSessionCallback_SessionOccupiedLost occupiedCallback =
-    [](OH_AVSession* session, const char* moduleName) -> AVSessionCallback_Result {
-    // 模块A收到抢占通知，停止当前业务。
-    return AVSESSION_CALLBACK_RESULT_SUCCESS;
-};
-OH_AVSession_RegisterOccupiedLost(avsession, occupiedCallback);
-
-// 模块B：抢占会话。
-OH_AVSession_Occupy(avsession, "video_module");
-```
-
 ## 相关实例
 
 针对媒体会话提供方的NDK开发，有以下相关实例可供参考：
