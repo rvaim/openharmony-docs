@@ -6,23 +6,25 @@
 <!--Tester: @Brilliantry_Rui-->
 <!--Adviser: @Brilliantry_Rui-->
 
-构建沉浸式页面，需要同时处理好内容避让与边缘延伸。状态栏、底部导航区域和摄像头挖孔可能占用部分窗口空间，避开这些避让区域后可供排布内容的范围称为安全区域。正文、图标和交互控件需要避开这些位置，以免内容被遮挡或交互受到干扰。页面背景、封面图或滚动内容如果也只显示在安全区域内，屏幕边缘容易留下生硬的留白或色块断层。
+开发应用页面时，ArkUI默认将正文、图标和交互控件排布在安全区域内，自动避让状态栏、底部导航区域和摄像头挖孔等避让区域，防止内容被遮挡或干扰交互。当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。
 
-针对上述问题，提供了安全区域延伸和窗口级沉浸式两种互斥方案。常规页面开发优先使用ArkUI提供的安全区域延伸，易用性强，按需对局部组件声明即可保留默认避让并延伸背景或内容，无需接管整个窗口和手动计算避让区域；仅在业务需要隐藏系统栏、调整系统栏样式或全局自管理窗口避让时，再选用窗口级沉浸式方案。
+安全区域延伸是ArkUI提供的组件级沉浸式方案，建议常规页面优先选用：按需对组件声明即可生效，无需接管窗口，也不用监听避让区域并在回调中手动计算和调整样式。若需隐藏或定制系统栏，或全局自行管理窗口避让，则可选用窗口级的沉浸式方案。
 
-| 方案 | 适用场景 | 方案特点 |
+**如何选择**
+
+| 方案 | 适用场景 | 实现效果与特点 |
 | --- | --- | --- |
-| 安全区域延伸 | 页面正文与交互控件保留框架默认避让，不隐藏系统栏，仅需让背景、视频、工具栏、页签栏或滚动内容延伸至邻接的避让区域。 | 易用性强，直接对局部组件声明即可生效，无需接管窗口状态或手动维护各边避让区域。 |
-| [窗口沉浸式](../windowmanager/immersive-window-feature.md) | 业务属于游戏、全屏观影或需全局自管理避让的应用，需要隐藏状态栏或导航区域、调整系统栏样式或自行监听并计算窗口避让信息。 | 接管整个窗口的沉浸式状态与避让计算，适用于需要精细控制系统栏或全屏自管理避让的场景。 |
+| 安全区域延伸 | 常规页面不隐藏系统栏，仅需延伸页面背景、标题栏与底栏背景、视频或滚动内容。 | 局部组件按需延伸，其余内容保留默认避让；接入成本低，避让信息变化时框架自动重新布局。 |
+| [窗口沉浸式](../windowmanager/immersive-window-feature.md) | 游戏、全屏观影等，需隐藏或定制系统栏，或全局开发者自主管理避让。 | 内容铺满全窗口，窗口级控制自由度高；需自行监听避让信息并维护避让逻辑。 |
 
-本文覆盖的典型使用场景如下：
+本文介绍的典型场景如下：
 
-- 让背景或视频画面贴合窗口边缘，前景控件仍留在安全区域内，参见[延伸背景和视频画面](#延伸背景和视频画面)。
-- 在系统与多层组件级避让区域中延伸组件，连续邻接的避让区域可跨层累计，参见[多层避让区域中的组件延伸](#多层避让区域中的组件延伸)。
-- 让导航栏、页签栏或自定义底栏与系统栏衔接，参见[导航和页签衔接系统栏](#导航和页签衔接系统栏)。
-- 让滚动内容延伸至半透明标题栏、底部输入栏与系统栏下方，并在滚动至首尾时避让边缘操作区，参见[滚动内容的延伸与首尾避让](#滚动内容的延伸与首尾避让)。
-- 在多区域页面中局部延伸指定区域，其余区域保持避让，参见[多区域页面的局部延伸](#多区域页面的局部延伸)。
-- 在屏幕旋转与挖孔避让场景下保持延伸，随系统避让区域变化自动重算边界，参见[屏幕旋转时的延伸与挖孔避让](#屏幕旋转时的延伸与挖孔避让)。
+- [延伸背景和视频画面](#延伸背景和视频画面)：让纯色、图片背景或视频画面铺满系统栏，前景控件保持避让。
+- [多层避让区域中的组件延伸](#多层避让区域中的组件延伸)：跨越多层系统与组件级避让区域累计延伸，了解普通内边距的隔断效果。
+- [导航和页签衔接系统栏](#导航和页签衔接系统栏)：让Navigation、底部Tabs或自定义底栏背景自然衔接系统栏。
+- [滚动内容的延伸与首尾避让](#滚动内容的延伸与首尾避让)：让列表项从半透明标题栏、输入栏或动态操作区下方经过，首尾项准确停靠。
+- [多区域页面的局部延伸](#多区域页面的局部延伸)：在分栏或分区页面中仅延伸指定区域，其余区域保持避让。
+- [屏幕旋转时的延伸与挖孔避让](#屏幕旋转时的延伸与挖孔避让)：横竖屏切换或启用挖孔避让时，随窗口变化自动重算边界。
 
 ## 基本概念
 
@@ -100,6 +102,15 @@
   **图6** 布局安全区域延伸后的组件范围
 
   ![左侧正视图显示深蓝色布局边框和浅蓝色绘制填色同时扩大。右侧爆炸图中，绘制层在布局层后方。](figures/safearea-layout-extension.png)
+
+两种延伸方式的对比如下，开发时可按是否需要改变组件布局尺寸及子内容排布进行选择：
+
+| 对比维度 | 绘制安全区域延伸 | 布局安全区域延伸 |
+| --- | --- | --- |
+| 影响范围 | 仅扩大可见绘制或内容裁剪范围，不改变原布局尺寸与位置，不影响子节点和兄弟组件。 | 将邻接避让区域纳入布局约束，组件按延伸后范围重新布局，子内容随之调整。 |
+| 典型场景 | 纯色或图片背景铺满系统栏、半透明栏背景延伸、滚动内容在系统栏或操作区下方透出。 | 独立Video画面、横屏分栏局部图片，以及需要整棵子树按延伸范围重新布局的场景。 |
+| 常用接口 | background（ignoresLayoutSafeAreaEdges）、clipContent（ContentClipMode.SAFE_AREA）、expandSafeArea（存量维护）。 | ignoreLayoutSafeArea（常配合LayoutPolicy.matchParent使用）。 |
+| 关键约束 | 需留意父容器默认裁剪（如Swiper、Tabs及TabContent的clip）；滚动容器背景需单独配置延伸。 | 宽高与对齐仍受父容器约束；交互控件应作为兄弟组件留在安全区域内，避免落入系统避让区域。 |
 
 ## 接口说明
 
@@ -868,23 +879,29 @@ struct Strategy {
 | ![三列列表项统一在上下内容区边界处裁剪](figures/safe-area-guide-strategy-off.jpeg) | ![启用应用默认策略后，三列列表项均可显示到上下预留区域](figures/safe-area-guide-strategy-on.jpeg) |
 
 <!--RP1-->
-### 使用动态尺寸的边缘操作区
+### 使用动态尺寸的边缘操作区（系统应用）
 
-当底部操作区的高度随内容展开或收起动态变化时，可通过外层Stack叠放Scroll与底部操作区，并监听操作区的实际高度同步更新内层Stack的safeAreaPadding，使Scroll的停靠底边随操作区高度联动变化。本例使用Stack、safeAreaPadding、[onAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-area-change-event.md#onareachange)、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）。具体步骤如下：
+从API版本26.1.0开始，系统应用需要让底部操作区按自身内容高度动态占用避让空间时，可使用safeAreaInset。本例使用safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）；运行本示例需使用包含该接口的系统SDK构建，并以系统应用签名运行。具体步骤如下：
 
-1. 在外层Stack中底部对齐叠放操作区，并通过onAreaChange实时获取操作区高度写入状态变量barHeight。
-2. 在包裹Scroll的内层Stack上绑定safeAreaPadding({ bottom: this.barHeight })，将Scroll的裁剪模式设为ContentClipMode.SAFE_AREA。滚动时操作区保持固定，内容可以从半透明操作区下方经过。
-3. 收起操作区并滚到末项。展开路线详情后再次滚到底。操作区增高时，Scroll的布局底边随safeAreaPadding同步上移，末项的下沿停在新的布局底边处。
+1. 在宿主Stack上设置safeAreaInset({ bottom: ... })，由宿主Stack管理底部操作区，Scroll使用扣除操作区后的布局空间。
+2. 将Scroll的裁剪模式设为ContentClipMode.SAFE_AREA。滚动时操作区保持固定，内容可以从半透明操作区下方经过。
+3. 收起操作区并滚到末项。展开路线详情后再次滚到底。操作区增高时，Scroll的布局底边上移，末项的下沿停在新的布局底边处。
 
-<!-- @[safe_area_expand_dynamic_bar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/DynamicBar.ets) -->
+> **说明：**
+>
+> - 同一容器的同一物理边同时使用safeAreaPadding和safeAreaInset时的分配规则参见[延伸区域的判定规则](#延伸区域的判定规则)；跨容器时，连续邻接的避让区域仍可沿同一方向累计。
+>
+> - 非系统应用需要实现同等动态高度避让效果时，可在外层Stack中叠放底部操作区，通过[onAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-area-change-event.md#onareachange)监听操作区实际高度，并同步更新内层Stack的safeAreaPadding。
+
+<!-- @[safe_area_expand_inset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/inset/src/main/ets/scenes/Inset.ets) -->
 
 ```ts
-// 展开或收起底部操作区，通过实测高度更新safeAreaPadding，观察Scroll的布局和显示范围。
+// 展开或收起底部操作区，观察操作区占用的高度如何影响Scroll的布局和显示范围。
+// 系统应用示例，需使用包含safeAreaInset声明的系统SDK构建。
 @Entry
 @Component
-struct DynamicBar {
+struct Inset {
   @State showNote: boolean = false;
-  @State barHeight: number = 0;
   private rows: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
   @Builder
@@ -906,48 +923,33 @@ struct DynamicBar {
   }
 
   build() {
-    Stack({ alignContent: Alignment.Bottom }) {
-      Stack() {
-        Scroll() {
-          Column({ space: 10 }) {
-            ForEach(this.rows, (item: number) => {
-              Text($r('app.string.trail_number', item))
-                .width('100%')
-                .height(50)
-                .padding({ left: 16 })
-                .backgroundColor('#DDEBFF')
-            }, (item: number) => item.toString())
-          }
-          .width('100%')
+    Stack() {
+      Scroll() {
+        Column({ space: 10 }) {
+          ForEach(this.rows, (item: number) => {
+            Text($r('app.string.trail_number', item))
+              .width('100%')
+              .height(50)
+              .padding({ left: 16 })
+              .backgroundColor('#DDEBFF')
+          }, (item: number) => item.toString())
         }
-        .width(LayoutPolicy.matchParent)
-        .height(LayoutPolicy.matchParent)
-        .id('dynamic-scroll')
-        .clipContent(ContentClipMode.SAFE_AREA)
+        .width('100%')
       }
-      .width('100%')
-      .height('100%')
-      // 按底部操作区实测高度动态预留组件级避让区域。
-      .safeAreaPadding({ bottom: this.barHeight })
-
-      Column() {
-        this.actions()
-      }
-      .width('100%')
-      .onAreaChange((_, area) => {
-        const nextHeight = Number(area.height);
-        if (nextHeight >= 0 && nextHeight !== this.barHeight) {
-          this.barHeight = nextHeight;
-        }
-      })
+      .width(LayoutPolicy.matchParent)
+      .height(LayoutPolicy.matchParent)
+      .id('inset-scroll')
+      .clipContent(ContentClipMode.SAFE_AREA)
     }
     .width('100%')
     .height('100%')
+    // 按操作区实际占用的高度动态预留底部避让区域。
+    .safeAreaInset({ bottom: { content: () => { this.actions(); } } })
   }
 }
 ```
 
-两次都滚到底，对照末项和底部操作区上沿的位置。
+如图16所示，两次均滚动到底部对照末项与底部操作区上沿的位置：左图收起操作区时，末项停在按钮所在区域的上方；右图展开路线详情后，操作区增高，Scroll的布局底边随之抬高，末项下沿停在新的布局底边处。
 
 **图16** 动态边缘操作区收起与展开后滚到底的对照
 
