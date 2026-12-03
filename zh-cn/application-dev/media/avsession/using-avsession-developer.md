@@ -674,25 +674,9 @@ status: active
 >
 > 抢占后的具体业务衔接（如清空元数据、获取Controller防止对象销毁等）需要各模块间协调保证，避免反复抢占。
 
-示例代码：
+  示例代码如下所示：
 
-``` TypeScript
-import { avSession as AVSessionManager } from '@kit.AVSessionKit';
-
-// 模块A：创建会话并注册抢占监听。
-let context = getContext(this);
-let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
-session.onOccupiedLost((moduleName: string) => {
-  console.info(`Session is occupied by: ${moduleName}, stop current business.`);
-  // 模块A停止当前播放业务。
-});
-await session.activate();
-
-// 模块B：获取已有会话并抢占。
-let existingSession = await AVSessionManager.getAVSession(context);
-await existingSession.occupy('video_module');
-// 模块B设置新的元数据和播放状态。
-```
+  <!-- @[occupy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/Occupy.ets) -->
 
 ## 相关实例
 
