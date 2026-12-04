@@ -1636,4 +1636,6 @@ export struct SpringLoadingPage {
 
 ![drag spring loading sample gif](figures/spring-loading-record.gif)
 
+<!--RP2--><!--RP2End-->
+
 <!--RP1--><!--RP1End-->
