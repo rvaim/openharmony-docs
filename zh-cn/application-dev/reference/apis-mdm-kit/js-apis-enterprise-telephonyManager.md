@@ -1190,14 +1190,14 @@ addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): v
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200010  | A conflict policy has been configured.                       |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 203      | This function is prohibited by enterprise management policies. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
 
@@ -1257,13 +1257,13 @@ removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 203      | This function is prohibited by enterprise management policies. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
 
@@ -1321,11 +1321,11 @@ getSendSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryP
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200016  | Service timeout.                                             |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
 
@@ -1382,14 +1382,14 @@ addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200010  | A conflict policy has been configured.                       |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 203      | This function is prohibited by enterprise management policies. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
 
@@ -1449,13 +1449,13 @@ removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<strin
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 203      | This function is prohibited by enterprise management policies. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 203      | This function is prohibited by enterprise management policies. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
 
@@ -1513,11 +1513,11 @@ getReceiveSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.Que
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200016  | Service timeout.                                             |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
 
