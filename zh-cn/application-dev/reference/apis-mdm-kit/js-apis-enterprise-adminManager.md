@@ -900,6 +900,50 @@ try {
 }
 ```
 
+## adminManager.uninstallSelf
+
+uninstallSelf(): Promise\<void>
+
+解除激活并卸载当前设备管理应用。使用场景：企业不再需要该设备管理应用时，可通过该接口解除激活并卸载当前设备管理应用。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_DEACTIVATE_DEVICE_ADMIN
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200005  | Failed to deactivate the administrator application of the device. |
+| 9200016  | Service timeout. |
+| 9200027  | Failed to uninstall the device management application. |
+
+**示例**：
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+adminManager.uninstallSelf().catch((err: BusinessError) => {
+  console.error(`Failed to uninstall self. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## ManagedEvent
 
 可订阅的系统管理事件。
