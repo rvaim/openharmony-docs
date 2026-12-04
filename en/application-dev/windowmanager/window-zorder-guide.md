@@ -151,7 +151,8 @@ async function showDeleteConfirm(context: common.UIAbilityContext): Promise<void
     // Step 1: Create a modal window.
     let subWindow = await mainWindow.createSubWindowWithOptions('deleteConfirm', options);
     // Step 2: Load and display the confirmation dialog page.
-    subWindow.loadContent('pages/DeleteConfirm', (err: BusinessError) => {
+    let storage: LocalStorage = new LocalStorage();
+    subWindow.loadContent('pages/DeleteConfirm', storage, (err: BusinessError) => {
       if (err.code) {
         console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
