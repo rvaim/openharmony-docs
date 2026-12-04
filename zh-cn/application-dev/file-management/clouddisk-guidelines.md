@@ -710,7 +710,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 
 调用OH_CloudDisk_CreatePlaceholder()接口，应用创建一个本地的占位符文件来映射云侧的真实数据，以达到在端侧浏览云侧文件的目的。需已注册同步根，创建的占位符文件是后续水合/脱水的操作对象。
 
-创建时可通过customInfo参数可选写入自定义信息（如云侧文件标识）。不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符文件时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
+创建时可通过customInfo参数可选写入自定义信息（如文件在云侧的唯一标识符）。不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符文件时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
 
 <!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -732,10 +732,10 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
         napi_create_int32(env, CLOUD_DISK_INVALID_ARG, &result);
         return result;
     }
-    LOGI("HydratePlaceholder syncPath: %{public}s, relativePath: %{public}s.", syncPath, relativePath);
+    LOGI("CreatePlaceholderFile syncPath: %{public}s, relativePath: %{public}s.", syncPath, relativePath);
 
     // 解析时间与大小参数
-    uint64_t atimeMs = static_cast<uint64_t>(GetNumberParam(env, args[2]));  // 访问时间（毫秒时间戳，映射云侧文件访问时间）
+    uint64_t atimeMs = static_cast<uint64_t>(GetNumberParam(env, args[2]));  // 创建时间（毫秒时间戳，映射云侧文件创建时间）
     uint64_t mtimeMs = static_cast<uint64_t>(GetNumberParam(env, args[3]));  // 修改时间（毫秒时间戳，映射云侧文件修改时间）
     uint64_t logicalSize = static_cast<uint64_t>(GetNumberParam(env, args[4])); // 云侧文件逻辑大小（字节）
 
@@ -753,7 +753,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
 
     // 定义占位符文件信息
     OH_CloudDisk_PlaceholderInfo placeholderInfo = {};
-    placeholderInfo.atimeMs = atimeMs;       // 访问时间（毫秒）
+    placeholderInfo.atimeMs = atimeMs;       // 创建时间（毫秒）
     placeholderInfo.mtimeMs = mtimeMs;       // 修改时间（毫秒）
     placeholderInfo.logicalSize = logicalSize; // 逻辑大小（字节）
 
@@ -778,7 +778,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
 
 **更新占位符文件的元数据信息**
 
-云侧的数据有更新时，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、访问时间、修改时间等）。该接口仅支持占位符文件，不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
+云侧的数据有更新时，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、创建时间、修改时间等）。该接口仅支持占位符文件，不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
 
 <!-- @[update_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -818,7 +818,7 @@ static napi_value UpdatePlaceholder(napi_env env, napi_callback_info info)
 
     // 构造新的占位符元数据
     OH_CloudDisk_PlaceholderInfo placeholderInfo = {};
-    placeholderInfo.atimeMs = atimeMs;       // 访问时间（毫秒）
+    placeholderInfo.atimeMs = atimeMs;       // 创建时间（毫秒）
     placeholderInfo.mtimeMs = mtimeMs;       // 修改时间（毫秒）
     placeholderInfo.logicalSize = logicalSize; // 逻辑大小（字节）
 
@@ -903,7 +903,7 @@ static napi_value IsPlaceholderFile(napi_env env, napi_callback_info info)
 
 **查询占位符状态**
 
-应用需要了解文件的占位符状态（如展示水合进度、判断文件是否可脱水）时，可调用OH_CloudDisk_GetPlaceholderState()接口，查询结果通过出参state带出，取值包括：OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE（非占位符文件）、OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED（未水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED（部分水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED（完全水合）；占位符状态非法时返回错误码OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE。
+应用需要了解文件的占位符状态（如判断文件是否可脱水）时，可调用OH_CloudDisk_GetPlaceholderState()接口，查询结果通过出参state带出，取值包括：OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE（非占位符文件）、OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED（未水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED（部分水合）、OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED（完全水合）；占位符状态非法时返回错误码OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE。
 
 <!-- @[get_placeholder_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1415,7 +1415,7 @@ static napi_value Execute(napi_env env, napi_callback_info info)
     BuildCallbackResponse(rsp, fetchDataRsp, reqHead, ctx);
 
     // ...
-    // 执行回调响应，把内容回传给网盘SDK
+    // 执行回调响应，把内容回传给网盘服务
     auto ret = OH_CloudDisk_Execute(reqHead, reqContext, rsp);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_Execute failed, errorCode: %{public}d.", ret);
@@ -1437,7 +1437,7 @@ static napi_value Execute(napi_env env, napi_callback_info info)
 
 **触发水合与取消水合**
 
-应用需要获取占位符文件对应的云侧数据时（如用户请求打开文件、应用预取数据），可调用OH_CloudDisk_HydratePlaceholder()接口触发水合：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件（完全水合状态应用可正常读写，见[系统行为边界](#系统行为边界)）。不再需要取数时，可通过该接口取消水合，取消时已收到的部分数据保留在文件中。
+应用需要获取占位符文件对应的云侧数据时（如用户在文件管理器请求打开文件、应用预取数据），可调用OH_CloudDisk_HydratePlaceholder()接口触发水合：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件（完全水合状态应用可正常读写，见[系统行为边界](#系统行为边界)）。不再需要取数时，可通过该接口取消水合，取消时已收到的部分数据保留在文件中。
 
 > **注意：**
 >
@@ -1493,7 +1493,7 @@ static napi_value HydratePlaceholder(napi_env env, napi_callback_info info)
 
 **脱水**
 
-用户或应用需要释放本地存储空间、且文件内容仍保留在云侧时，可调用OH_CloudDisk_DehydrateFile()接口将完全或部分水合的占位符文件脱水为未水合状态，释放本地数据块；部分水合的占位符文件脱水时，已水合的数据将被丢弃。
+用户或应用需要释放本地存储空间、且文件内容仍保留在云侧时，可调用OH_CloudDisk_DehydrateFile()接口将完全或部分水合的占位符文件脱水为未水合状态，释放本地已水合的所有数据块。
 
 > **注意：**
 >
@@ -1546,14 +1546,11 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 
 ### 系统行为边界
 
-从API版本26.0.1开始，对处于占位符状态（未水合/部分水合/完全水合）的文件，系统按**占位符状态**实施差异化行为边界：
+从API版本26.0.1开始，对处于[占位符状态](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate)（未水合/部分水合/完全水合）的文件，系统按**占位符状态**实施差异化行为边界：
 
-- **应用**：网盘接入方应用及其他普通进程（系统服务之外的进程）。
-- 同步根内的普通文件（非占位符）不受下表限制，全部沿用标准文件语义。
+- 同步根内的普通文件（非占位符）不受下表限制。
 
 （"允许"表示不拦截、沿用标准语义；"拒绝"表示系统拒绝该操作）
-- 带O_TRUNC的open与truncate操作行为一致，均按截断规则拦截，各占位符状态均拒绝。
-- 完全水合状态应用可read/write/mmap：数据已本地完整，应用的写入经变更事件（CLOSE_MODIFY）回传网盘接入方应用同步。
 
 | 操作 | 未水合 | 部分水合 | 完全水合 |
 |---|:---:|:---:|:---:|
@@ -1579,8 +1576,8 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 **占位符预设大小与云侧文件实际大小不一致的影响**
 
 
-- 占位符预设大小（logicalSize）小于云侧文件实际大小：水合后文件被实际数据扩展至真实大小，水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据的一致性。
-- 占位符预设大小（logicalSize）大于云侧文件实际大小：水合完成后本地文件体积大于实际数据量，尾部区域无实际数据；按本地文件大小全量读取、拷贝、上传时，尾部区域会被当作真实数据处理，一旦被写入实际数据还会占用额外磁盘空间，造成磁盘占用与流量放大。
+- 占位符预设大小（logicalSize）小于云侧文件实际大小（totalSize）：取数写入后文件被实际数据扩展至真实大小，但完成判定以预设大小（logicalSize）为准，文件终态为部分水合，读写将被系统拦截；水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据。
+- 占位符预设大小（logicalSize）大于云侧文件实际大小（totalSize）：取数写入的数据量（totalSize）始终小于预设大小，水合无法达成完成判定，文件终态为部分水合，读写将被系统拦截，应用无法正常使用该文件。
 
 **示例代码**
 
