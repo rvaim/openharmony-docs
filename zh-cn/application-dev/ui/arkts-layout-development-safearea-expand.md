@@ -24,7 +24,7 @@
 - [导航和页签衔接系统栏](#导航和页签衔接系统栏)：让Navigation、底部Tabs或自定义底栏背景自然衔接系统栏。
 - [滚动内容的延伸与首尾避让](#滚动内容的延伸与首尾避让)：让列表项从半透明标题栏、输入栏或动态操作区下方经过，首尾项准确停靠。
 - [多区域页面的局部延伸](#多区域页面的局部延伸)：在分栏或分区页面中仅延伸指定区域，其余区域保持避让。
-- [屏幕旋转时的延伸与挖孔避让](#屏幕旋转时的延伸与挖孔避让)：横竖屏切换或启用挖孔避让时，随窗口变化自动重算边界。
+- [屏幕旋转时的延伸与挖孔避让](#屏幕旋转时的延伸与挖孔避让)：横竖屏切换或启用挖孔避让时，随窗口变化自动重新计算边界。
 
 ## 基本概念
 
@@ -109,7 +109,7 @@
 | --- | --- | --- |
 | 影响范围 | 仅扩大可见绘制或内容裁剪范围，不改变原布局尺寸与位置，不影响子节点和兄弟组件。 | 将邻接避让区域纳入布局约束，组件按延伸后范围重新布局，子内容随之调整。 |
 | 典型场景 | 纯色或图片背景铺满系统栏、半透明栏背景延伸、滚动内容在系统栏或操作区下方透出。 | 独立Video画面、横屏分栏局部图片，以及需要整棵子树按延伸范围重新布局的场景。 |
-| 常用接口 | background（ignoresLayoutSafeAreaEdges）、clipContent（ContentClipMode.SAFE_AREA）、expandSafeArea（存量维护）。 | ignoreLayoutSafeArea（常配合LayoutPolicy.matchParent使用）。 |
+| 常用接口 | [background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)（[ignoresLayoutSafeAreaEdges](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明)）、[clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14)（[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)）、[expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea)（存量维护）。 | [ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)（常配合[LayoutPolicy.matchParent](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#layoutpolicy15)使用）。 |
 | 关键约束 | 需留意父容器默认裁剪（如Swiper、Tabs及TabContent的clip）；滚动容器背景需单独配置延伸。 | 宽高与对齐仍受父容器约束；交互控件应作为兄弟组件留在安全区域内，避免落入系统避让区域。 |
 
 ## 接口说明
@@ -881,7 +881,9 @@ struct Strategy {
 <!--RP1-->
 ### 使用动态尺寸的边缘操作区（系统应用）
 
-从API版本26.1.0开始，系统应用需要让底部操作区按自身内容高度动态占用避让空间时，可使用safeAreaInset。本例使用safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）；运行本示例需使用包含该接口的系统SDK构建，并以系统应用签名运行。具体步骤如下：
+从API版本26.1.0开始，系统应用可以通过safeAreaInset实现底部操作区按自身内容高度动态占用避让空间。以下示例通过safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）实现了操作区展开或收起时，Scroll自动按其实际高度调整底部避让区域的效果。
+
+运行该示例需使用包含该接口的系统SDK构建，并以系统应用签名运行。具体步骤如下：
 
 1. 在宿主Stack上设置safeAreaInset({ bottom: ... })，由宿主Stack管理底部操作区，Scroll使用扣除操作区后的布局空间。
 2. 将Scroll的裁剪模式设为ContentClipMode.SAFE_AREA。滚动时操作区保持固定，内容可以从半透明操作区下方经过。
@@ -1048,7 +1050,7 @@ struct Columns {
 
 ## 屏幕旋转时的延伸与挖孔避让
 
-屏幕旋转、折叠展开或窗口形态切换都会改变窗口四周的系统避让区域与挖孔位置。只要组件已配置相应边的延伸，ArkUI会随避让区域变化自动重算布局与绘制边界，无需手动维护避让区域宽高。下面以横竖屏旋转与摄像头挖孔避让为例说明配置方式：启用旋转和挖孔避让后，背景Image继续向接壤的边延伸，路线卡片按新的安全区域重新布局并更新内容区宽高。本例复用上文的trail_map.svg，使用module.json5配置和background（LayoutSafeAreaEdge.ALL）。
+屏幕旋转、折叠展开或窗口形态切换都会改变窗口四周的系统避让区域与挖孔位置。只要组件已配置相应边的延伸，ArkUI会随避让区域变化自动重新计算布局与绘制边界，无需手动维护避让区域宽高。下面以横竖屏旋转与摄像头挖孔避让为例说明配置方式：启用旋转和挖孔避让后，背景Image继续向接壤的边延伸，路线卡片按新的安全区域重新布局并更新内容区宽高。本例复用上文的trail_map.svg，使用module.json5配置和background（LayoutSafeAreaEdge.ALL）。
 
 - 要允许窗口自动旋转，在module.json5的module.abilities中将对应UIAbility的orientation设为auto_rotation，具体取值参见[启动方向配置](../quick-start/module-configuration-file.md#abilities标签)。
 - 要启用挖孔避让，在module.metadata中加入{ "name": "avoid_cutout", "value": "true" }，配置规则参见[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)。
