@@ -93,7 +93,7 @@ static napi_value RegisterSyncFolder(napi_env env, napi_callback_info info)
     syncFolder.displayNameInfo.customAliasLength = strlen(displayName); // 自定义别名长度
 
     // ...
-    // 调用网盘SDK注册同步根
+    // 调用网盘服务注册同步根
     auto ret = OH_CloudDisk_RegisterSyncFolder(&syncFolder);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_RegisterSyncFolder failed, errorCode: %{public}d.", ret);
@@ -134,7 +134,7 @@ static napi_value UnregisterSyncFolder(napi_env env, napi_callback_info info)
     // 构造同步根路径信息
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
     // ...
-    // 调用网盘SDK取消注册同步根
+    // 调用网盘服务取消注册同步根
     auto ret = OH_CloudDisk_UnregisterSyncFolder(syncFolderPath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_UnregisterSyncFolder failed, errorCode: %{public}d.", ret);
@@ -169,7 +169,7 @@ static napi_value ActiveSyncFolder(napi_env env, napi_callback_info info)
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
     // ...
-    // 调用网盘SDK激活同步根
+    // 调用网盘服务激活同步根
     auto ret = OH_CloudDisk_ActiveSyncFolder(syncFolderPath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_ActiveSyncFolder failed, errorCode: %{public}d.", ret);
@@ -204,7 +204,7 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
     // ...
-    // 调用网盘SDK取消激活同步根
+    // 调用网盘服务取消激活同步根
     auto ret = OH_CloudDisk_DeactiveSyncFolder(syncFolderPath);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_DeactiveSyncFolder failed, errorCode: %{public}d.", ret);
@@ -291,7 +291,7 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
     // ...
-    // 调用网盘SDK更新别名（需要同时传入别名与长度）
+    // 调用网盘服务更新别名（需要同时传入别名与长度）
     auto ret = OH_CloudDisk_UpdateCustomAlias(syncFolderPath, alias, strlen(alias));
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_UpdateCustomAlias failed, errorCode: %{public}d.", ret);
