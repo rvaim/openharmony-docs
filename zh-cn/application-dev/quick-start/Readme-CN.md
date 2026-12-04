@@ -13,7 +13,8 @@
 <!--DelEnd-->
 <!--RP1-->
 <!--RP1End-->
-- 开发基础知识<!--development-fundamentals-->
+- 应用程序包<!--development-fundamentals-->
+  - [应用程序包指南配套示例代码](ability-kit-bundle-manager-samples.md)
   - 应用程序包基础知识<!--application-package-fundamentals-->
     - [应用程序包概述](application-package-overview.md)
     - [应用程序包结构](application-package-structure-stage.md)
@@ -71,5 +72,3 @@
     - [从Swift到ArkTS的迁移指导](getting-started-with-arkts-for-swift-programmers.md)
 <!--RP2-->
 <!--RP2End-->
-- CLI工具<!--cli-tools-->
-  - [ohos-fontManager CLI工具](font-manager-cli.md)<!--font-manager-cli-->
