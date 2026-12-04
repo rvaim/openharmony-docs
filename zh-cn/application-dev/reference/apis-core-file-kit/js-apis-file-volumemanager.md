@@ -6,7 +6,8 @@
 <!--Tester: @zsyztt; @fuwei-->
 <!--Adviser: @jinqiuheng-->
 
-该模块提供外置存储磁盘设备和卷设备信息查询的相关功能，包括获取外置存储物理磁盘信息和外置存储卷设备信息等。适用于外置存储设备管理、存储空间查询等场景，帮助开发者获取外置存储设备的磁盘和卷设备详情。
+该模块提供磁盘设备和卷设备信息查询的相关功能，包括获取外置存储物理磁盘信息、外置存储卷设备信息、本地磁盘硬件信息、磁盘启停次数和磁盘通电时长等。适用于外置存储设备管理、存储空间查询、磁盘硬件信息查询等场景，帮助开发者获取存储设备的磁盘和卷设备详情。
+
 
 **起始版本**：9
 
@@ -282,7 +283,7 @@ volumeManager.getDiskPowerOnHours(sysPath).then((hours: number) => {
 | state | number | 否 | 否 | 卷设备状态：<br>0：卸载状态。<br>1：检查状态。<br>2：挂载状态。<br>3：正在弹出状态。<br>值为整数。 |
 | totalSize | number | 否 | 否 | 卷设备总大小。单位：Byte。 |
 | freeSize | number | 否 | 否 | 卷设备可用大小。单位：Byte。 |
-| path | string | 否 | 否 | 卷设备的挂载地址，一般为/mnt/data/external/{uuid}。卷设备的格式化会改变挂载路径。 |
+| path | string | 否 | 否 | 卷设备的挂载路径，一般为/mnt/data/external/{uuid}。卷设备的格式化会改变挂载路径。 |
 | fsType | string | 否 | 否 | 文件系统类型。常见的文件系统有fat32、ntfs、exfat、ext4、udf和iso9660。 |
 
 ## LocalDiskInfo
