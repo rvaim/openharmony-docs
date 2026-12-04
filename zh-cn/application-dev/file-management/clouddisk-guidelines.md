@@ -1229,7 +1229,7 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
        // 保存深拷贝后的上下文
        g_lastReqContextMap[syncPathKey] = copiedContext;
    
-       // 手动模式：仅保存reqKey与上下文，由UI手动触发Execute。
+       // 手动模式：仅保存reqKey与上下文，由UI手动触发Execute
        if (reqHead.callbackType == OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA && reqContext.fetchData) {
            LOGI("OnCallbackTableCallback: FETCH_DATA stored for manual execute, "
                 "syncFolder: %{public}s, file: %{public}s.",
@@ -1237,7 +1237,7 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
        }
    
        // 自动水合：注册回调表时若填写了"水合数据文件"，回调到达后自动读取该文件
-       // 内容并分块Execute回传。g_fetchFilePath为空时不自动执行，走上方手动模式。
+       // 内容并分块Execute回传。g_fetchFilePath为空时不自动执行，走上方手动模式
        if (reqHead.callbackType == OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA && reqContext.fetchData) {
            OH_CloudDisk_CallbackReqHead *heapReqHead = DeepCopyReqHead(reqHead);
            OH_CloudDisk_CallbackContext *heapContext = DeepCopyFetchContext(copiedContext);
@@ -1465,7 +1465,7 @@ static napi_value HydratePlaceholder(napi_env env, napi_callback_info info)
         return result;
     }
 
-    // 回调类型：FETCH_DATA(取数据)/CANCEL_FETCH_DATA(取消取数据)/DEHYDRATE(脱水) 等
+    // 回调类型：FETCH_DATA(取数)/CANCEL_FETCH_DATA(取消取数)/DEHYDRATE(脱水) 等
     int64_t callbackType = GetNumberParam(env, args[2]);
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(syncPath);
