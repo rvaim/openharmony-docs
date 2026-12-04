@@ -80,6 +80,8 @@ strongAuthChanged | screenLockDisabledChanged | unlockPolicyChanged
 | AFTER_TIMEOUT | 0x00000002 | 表示超时强认证。 |
 | ACTIVE_REQUEST | 0x00000004 | 表示主动请求强认证。 |
 | POLICY_RESTRICTION | 0x00000008 | 表示策略限制请求强认证。 |
+| SECURITY_ENHANCEMENT | 0x00000010 | 表示安全增强请求强认证。<br> **起始版本：** 26.1.0 |
+| AFTER_CREDENTIAL_ADDED | 0x00000020 | 表示新增密码请求强认证。<br> **起始版本：** 26.1.0 |
 
 ## AuthState<sup>12+</sup>
 
@@ -98,6 +100,9 @@ strongAuthChanged | screenLockDisabledChanged | unlockPolicyChanged
 | AUTHED_BY_CREDENTIAL | 4 | 表示锁屏通过凭据认证。 |
 | AUTHED_BY_FINGERPRINT | 5 | 表示锁屏通过指纹认证。 |
 | AUTHED_BY_FACE | 6 | 表示锁屏通过人脸认证。 |
+| PRE_AUTHED_RESULT_BY_CREDENTIAL | 7 | 表示锁屏已预先通过凭据认证，并已获取到认证结果。<br> **起始版本：** 26.1.0 |
+| PRE_AUTHED_RESULT_BY_FINGERPRINT | 8 | 表示锁屏已预先通过指纹认证，并已获取到认证结果。<br> **起始版本：** 26.1.0 |
+| PRE_AUTHED_RESULT_BY_FACE | 9 | 表示锁屏已预先通过人脸认证，并已获取到认证结果。<br> **起始版本：** 26.1.0 |
 
 ## UnlockPolicy
 
@@ -116,6 +121,7 @@ strongAuthChanged | screenLockDisabledChanged | unlockPolicyChanged
 | DEFAULT | 0 | 表示使用默认系统认证方式解锁锁屏。 |
 | EXTENDED_AUTH_ONLY | 1 | 表示仅使用扩展认证方式解锁锁屏。 |
 | EXTENDED_AUTH_AND_SYSTEM | 2 | 表示使用扩展认证和系统认证方式解锁锁屏。 |
+| EXTENDED_AUTH_OR_SYSTEM | 3 | 表示使用扩展认证或系统认证方式解锁锁屏。<br> **起始版本：** 26.1.0 |
 
 ## screenLock.isLocked<sup>9+</sup>
 
