@@ -295,7 +295,7 @@ switch (params.spaceRenderMode) {
 
 ## 传统变声
 
-传统变声效果节点[EFFECT_NODE_TYPE_PURE_VOICE_CHANGE](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)通过指定性别、变声类型与音调实现传统变声效果。
+从API版本23开始，支持传统变声效果节点[EFFECT_NODE_TYPE_PURE_VOICE_CHANGE](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)通过指定性别、变声类型与音调实现传统变声效果。
 
 ### 配置说明
 
@@ -338,7 +338,7 @@ OH_AudioSuiteEngine_SetPureVoiceChangeOption(*node, option);
 
 ## 通用变声
 
-通用变声效果节点[EFFECT_NODE_TYPE_GENERAL_VOICE_CHANGE](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)提供多种风格化的变声效果，适用场景更丰富。
+从API版本23开始，支持通用变声效果节点[EFFECT_NODE_TYPE_GENERAL_VOICE_CHANGE](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)提供多种风格化的变声效果，适用场景更丰富。
 
 ### 变声类型
 
@@ -373,7 +373,7 @@ OH_AudioSuiteEngine_SetGeneralVoiceChangeType(
 
 ## 变速变调
 
-变速变调效果节点[EFFECT_NODE_TYPE_TEMPO_PITCH](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)用于独立或同时改变音频的播放速度与音调。
+从API版本23开始，支持变速变调效果节点[EFFECT_NODE_TYPE_TEMPO_PITCH](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)用于独立或同时改变音频的播放速度与音调。
 
 ### 配置说明
 
