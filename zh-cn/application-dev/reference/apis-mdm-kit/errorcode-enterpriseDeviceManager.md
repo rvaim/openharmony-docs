@@ -1844,3 +1844,22 @@ Failed to create the installation task.
 3. 版本不满足时，确认待安装应用的版本号高于设备上已安装的版本；确需安装低版本时，先卸载设备上已安装的应用再发起安装。
 4. 避免对同一应用并发发起多次安装调用，应待上一次安装结果回调返回后再提交下一次安装。
 
+## 9201080 网卡不存在
+
+**错误信息**
+
+The network interface does not exist.
+
+**错误描述**
+
+调用[networkManager.getNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagergetnetworkinterfacestate)或[networkManager.setNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)时，传入的网络接口名称不存在。
+
+**可能原因**
+
+1. 传入的网络接口名称有误。
+2. 设备上不存在对应的网络接口。
+
+**处理步骤**
+
+1. 确认传入的网络接口名称正确，可以通过get接口查询。
+2. 确认设备存在对应的网络接口。
