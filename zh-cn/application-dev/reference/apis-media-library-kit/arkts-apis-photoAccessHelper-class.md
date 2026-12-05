@@ -51,7 +51,7 @@
 | showDateOnScrollbar<sup>24+</sup>       | boolean | 否   | 是 | 是否在拖动滚动条时展示日期分组信息，true表示展示，false表示不展示，默认为false。 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | assetCompatibleCapability<sup>24+</sup>       | [AssetCompatibleCapability](arkts-apis-photoAccessHelper-i.md#assetcompatiblecapability24)  | 否   | 是 | 资产兼容性能力配置。 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | preferredCompatibleMode       | [PreferredCompatibleMode](arkts-apis-photoAccessHelper-e.md#preferredcompatiblemode)  | 否   | 是 | 资产兼容性模式配置。 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.0  |
-| textColor       | string | 否   | 是 | 图片选择器页面和搜索页面中显示的文本的字体颜色。<br>图片选择器页面中的推荐标签文字颜色，搜索中推荐的气泡内容、分类和时间标签等。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：'#FFFFFFFF'表示白色不透明；'#80FF0000'表示半透明红色。 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.1.0  |
+| textColor       | string | 否   | 是 | 图片选择器页面和搜索页面中显示的文本的字体颜色。<br>例如，图片选择器页面中的推荐标签文字颜色，搜索中推荐的气泡内容、分类和时间标签等。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：“#FFFFFFFF”表示白色不透明；“#80FF0000”表示半透明红色。 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.1.0  |
 
 ## PhotoSelectOptions
 
@@ -84,7 +84,7 @@
 | ----------------------- | ------------------- | ---- | ---- | -------------------------------- |
 | photoUris       | Array&lt;string&gt; | 否   | 否 | 返回图库选择后的媒体文件的URI数组。<br>此URI数组只能通过临时授权的方式调用[photoAccessHelper.getAssets](arkts-apis-photoAccessHelper-PhotoAccessHelper.md#getassets)接口去使用，具体使用方式请参考[媒体文件URI的使用方式](../../file-management/user-file-uri-intro.md#媒体文件uri的使用方式)。<br>**注意：**<br>当资源为连拍照片类型时，则返回该连拍组的所有资源，判断是否为连拍图的方式请参考[通过URI判断连拍图资源](../../media/medialibrary/medialibrary-faqs/medialibrary-asset-judgment-faq.md#通过uri判断连拍图资源)。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。     |
 | isOriginalPhoto       | boolean | 否   | 否 | 返回图库选择后的媒体文件是否为原图。true表示是原图，false表示不是原图，默认值是false。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。     |
-| contextRecoveryInfo<sup>21+</sup>         | [ContextRecoveryInfo](#contextrecoveryinfo21)    | 否   | 否 | 当用户完成选择时返回的PhotoSelectResult将包含退出图片选择器的上下文信息contextRecoveryInfo，支持应用下次启动图片选择器时设置给PhotoSelectOptions用于上次退出时现场的恢复。<br>**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。 |
+| contextRecoveryInfo<sup>21+</sup>         | [ContextRecoveryInfo](#contextrecoveryinfo21)    | 否   | 否 | 当用户完成选择时返回的photoSelectResult将包含退出图片选择器的上下文信息contextRecoveryInfo，支持应用下次启动图片选择器时设置给PhotoSelectOptions用于上次退出时现场的恢复。<br>**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。 |
 | movingPhotoBadgeStates<sup>22+</sup>         | Array\<[MovingPhotoBadgeStateType](arkts-apis-photoAccessHelper-e.md#movingphotobadgestatetype22)\>    | 否   | 否 | 返回图库选择的媒体文件动态照片状态数组。<br>当isMovingPhotoBadgeShown为true时，movingPhotoBadgeStates携带动态照片状态，反之为空。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 
 ## AutoPlayScene<sup>23+</sup>
