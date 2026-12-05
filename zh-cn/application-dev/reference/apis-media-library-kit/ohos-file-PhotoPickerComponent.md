@@ -28,7 +28,7 @@ import {
   ItemsDeletedCallback, ExceedMaxSelectedCallback, CurrentAlbumDeletedCallback, SingleLineConfig,
   BadgeConfig, PreselectedInfo, SaveMode, BadgeType, VideoPlayerState, ItemDisplayRatio
 } from '@kit.MediaLibraryKit';
-import type image from '@ohos.multimedia.image';
+import type image from '@kit.ImageKit';
 ```
 
 ## 属性
