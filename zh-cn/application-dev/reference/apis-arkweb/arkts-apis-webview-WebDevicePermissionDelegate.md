@@ -518,7 +518,7 @@ struct WebComponent {
 
 ArkWeb请求应用让用户选择设备时调用。
 
-onDeviceSelect(request: Callback<WebDevicePermissionRequst>): void
+onDeviceSelect(request: Callback<WebDevicePermissionRequest>): void
 
 **起始版本：** 26.1.0
 
