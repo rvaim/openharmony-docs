@@ -2626,13 +2626,15 @@ installFont(path: string): Promise&lt;void&gt;
 
 ```ts
 import { systemManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  await systemManager.installFont('fontPath');
+// 需根据实际情况进行替换
+let fontPath: string = 'font_path';
+systemManager.installFont(fontPath).then(() => {
   console.info('Succeeded installFont.');
-} catch (err) {
+}).catch((err: BusinessError) => {
   console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
-}
+});
 ```
 
 ## systemManager.uninstallFont
@@ -2679,13 +2681,15 @@ uninstallFont(fullName: string): Promise&lt;void&gt;
 
 ```ts
 import { systemManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  await systemManager.uninstallFont('fontName');
+// 需根据实际情况进行替换
+let fontName: string = 'font_name';
+systemManager.uninstallFont(fontName).then(() => {
   console.info('Succeeded uninstallFont.');
-} catch (err) {
+}).catch((err: BusinessError) => {
   console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
-}
+});
 ```
 
 ## SystemUpdateInfo
