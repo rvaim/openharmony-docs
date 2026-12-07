@@ -87,7 +87,7 @@ status: active
 | Surface共享 | 主/副编码器共享同一个Consumer Surface，仅需从`GetSurface`获取一次并绑定到数据源（Camera/XComponent）。 |
 | Window生命周期 | `OH_VideoEncoder_GetSurface`获取的window实例需由开发者负责释放，在所有编码器Destroy之后调用`OH_NativeWindow_DestroyNativeWindow(window)`销毁。 |
 | 前处理独立性 | 每个编码器可分别配置不同的降采样/裁剪/丢帧策略；但每个编码器内部降采样与裁剪仍然互斥。 |
-| 回调独立性 | 两路的onNewOutputBuffer()回调在不同线程中触发，需各自释放FreeOutputBuffer。 |
+| 回调独立性 | 两路的onNewOutputBuffer()回调在不同线程中触发，需各自调用FreeOutputBuffer释放输出buffer。 |
 
 
 ## 开发步骤
@@ -389,7 +389,7 @@ if (window != nullptr){
 
 **可能原因**：使用了副编码器句柄调用。
 
-**解决措施**：**只能通过主编码器句柄**调用GetSurface，两者返回的是同一个共享Surface。
+**解决措施**：**只能通过主编码器句柄**调用GetSurface，主/副编码器共享同一个Consumer Surface。
 
 ### Secondary无输出
 
