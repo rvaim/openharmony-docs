@@ -48,7 +48,7 @@
 
 ### setEventConfig接口说明
 
-从**API version 20**开始支持设置崩溃日志规格自定义设置。
+从**API version 20**开始支持崩溃日志规格自定义设置。
 
 系统提供通用的NativeCrash崩溃日志生成功能，同时给应用提供设置崩溃日志配置参数功能，以满足其对日志内容的个性化需求。
 
@@ -159,7 +159,7 @@ let policy: hiAppEvent.EventPolicy = {
     extendPcLrPrinting: true, // 使能扩展打印pc和lr寄存器附近的内存值。从API版本26.0.0开始支持该参数
     logFileCutoffSzBytes: 102400, // 截断崩溃日志到100KB。从API版本26.0.0开始支持该参数
     simplifyVmaPrinting: true, // 使能精简打印maps。从API版本26.0.0开始支持该参数
-    collectMinidump: true // native崩溃场景，使能minidump。从API版本26.0.0开始支持该参数
+    collectMinidump: true, // native崩溃场景，使能minidump。从API版本26.0.0开始支持该参数
     publishOnNextLaunch: true // 使能固定在重启后收到事件回调。从API版本26.1.0开始支持该参数
   }
 };
