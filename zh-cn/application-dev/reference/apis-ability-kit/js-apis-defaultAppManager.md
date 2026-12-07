@@ -35,6 +35,12 @@ import { defaultAppManager } from '@kit.AbilityKit';
 | EXCEL    | "Excel Viewer" | 默认EXCEL文档查看器。                    |
 | PPT      | "PPT Viewer" | 默认PPT文档查看器。                      |
 | EMAIL<sup>12+</sup>    | "Email" | 默认邮件。                      |
+| TEXT<sup>26.1.0+</sup>    | "Text Viewer" | 默认文本查看器。                      |
+| ARCHIVE<sup>26.1.0+</sup>    | "Archive Viewer" | 默认压缩文件查看器。                      |
+
+> **说明：**
+>
+> TEXT、ARCHIVE 仅可在Stage模型下使用。
 
 ## defaultAppManager.isDefaultApplication
 
