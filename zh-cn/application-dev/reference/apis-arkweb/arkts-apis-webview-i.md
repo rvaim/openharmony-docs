@@ -301,3 +301,168 @@ cookie的相关字段。
 | ---- | --- | ---- | ---- | ---- |
 | userAgent | string | 否 | 否 | 完整的User-Agent字符串。为空字符串时表示使用ArkWeb默认User-Agent。 |
 | viewportWidth | number | 否 | 否 | 视口宽度。<br>单位：px。为0时表示使用默认视口宽度。 |
+
+## WebDevicePermissionQuery
+ 
+[Array<WebDevicePermissionConfig>](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)返回完整的设备权限配置，全量覆盖现有配置。
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| reply | Array<WebDevicePermissionConfig> | 否 | 否 | 完整的设备权限配置。<br>数组最大长度与WebHardwareType的数量一致。 |
+| cancel | void | 否 | 否 | 取消本次配置查询。|
+ 
+## WebDevicePermissionConfig
+ 
+[Array<WebDevicePermissionConfig>](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)单个硬件类型的完整设备权限配置
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| hardwareType | WebhardwareType | 否 | 否 | 硬件设备类型。同一hardwareType只能出现一次；非法枚举值时该配置项被忽略。 |
+| permissionList | Array<WebDevicePermissionItem> | 否 | 否 | 该硬件列表下的授权记录列表。最大长度为1024。 |
+| guard | WebDeviceGuardConfig | 否 | 否 | 该硬件的防护策略配置。 |
+ 
+## WebDevicePermissionItem
+ 
+单个设备授权记录，表示一个网站和一个设备的授权关系。
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| vendorId | number | 否 | 否 | 设备厂商ID。取值应为[0,65535]内的整数；超出范围时该记录被忽略。 |
+| productId | number | 否 | 否 | 设备产品ID。取值应为[0,65535]内的整数；超出范围时该记录被忽略。 |
+| deviceKey | String | 否 | 否 | 设备的匿名化标识。由arkweb提供应用不应自行生成。最大长度256，非法或超长时该记录被忽略。 |
+| origin | String | 否 | 否 | 被授权的网站。须符合RFC 6454,最大长度512；非法或超长时该记录被忽略。 |
+| incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
+ 
+## WebDevicePermissionConfig
+ 
+单个硬件类型的防护策略配置
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| globalPolicy | WebDeviceGuardPolicy | 否 | 否 | 全局防护策略。只能取ASK或Block。 |
+| sitePolicies | Array<WebDeviceGuardPolicy> | 否 | 否 | 网站级策略覆盖列表。最大长度为256。 |
+ 
+## WebDevicePermissionPolicy
+ 
+网站级防护策略
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| origin | string | 否 | 否 | 网站。须符合RFC 6454，最大长度为512。 |
+| policy | WebDeviceGuardPolicy | 否 | 否 | 该网站的防护策略。 |
+| incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
+ 
+## WebDevicePermissionRequest
+ 
+表示来自ArkWeb的设备权限选择请求。
+应用程序可以调用此对象的方法，
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| getRequestInfo | WebDevicePermissionRequestInfo | 否 | 否 | 获取权限请求的基本信息 |
+| getRequestId | string | 否 | 否 | 获取用于匹配后续设备列表更新的唯一请求ID |
+| getDeviceList | boolean | 否 | 否 | 获取可选设备列表。 |
+| select | WebDeviceIdentifier | 否 | 否 | 选择设备进行授权。与cancel互斥，只能调用一次。 |
+| cancel | void | 否 | 否 | 取消授权请求。与select互斥，只能调用一次。 |
+ 
+## WebDevicePermissionRequestInfo
+ 
+设备权限请求的基本信息。
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| hardwareType | WebHardwareType | 否 | 否 | 请求的硬件设备类型 |
+| origin | string | 否 | 否 | 触发请求的顶层网站，须符合RFC 6454。 |
+| incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
+ 
+## WebDeviceIdentifer
+ 
+表示一个具体的硬件设备，其类型为WebHardwareType之一。
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| vendorId | number | 否 | 否 | 设备厂商ID。由ArkWeb提供，应用不应自行构造。 |
+| productId | number | 否 | 否 | 设备产品ID。由ArkWeb提供，应用不应自行构造。 |
+| deviceKey | String | 否 | 否 | 设备的匿名化标识。由ArkWeb提供，应用不应自行构造。 |
+| deviceName | String | 否 | 否 | 便于显示的设备名称。由设备自行上报，应用不应自行构造。 |
+ 
+## WebDevicePermissionRevokeEvent
+ 
+撤销设备权限时的事件数据。
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| hardwareType | WebHardwareType | 否 | 否 | 硬件设备类型 |
+| origin | string | 否 | 否 | 正在撤销的网站权限。 |
+| device | WebDeviceIdentifer | 否 | 否 | 被撤销权限的设备标识。 |
+| incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
+ 
+## WebDeviceListUpdateEvent
+ 
+在权限选择器选择期间，设备上下线导致设备列表变化后触发的时间数据。
+ 
+**起始版本：** 26.1.0
+ 
+**系统能力：** SystemCapability.Web.Webview.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | --- | ---- | ---- | ---- |
+| requstId | string | 否 | 否 | 与设备选择请求匹配的唯一请求id |
+| action | string | 否 | 否 | 更新类型。 |
+| devices | Array<WebDeviceIdentifer> | 否 | 否 | 本次变化的增量设备列表。 |
