@@ -304,7 +304,7 @@ cookie的相关字段。
 
 ## WebDevicePermissionQuery
  
-[Array<WebDevicePermissionConfig>](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)返回完整的设备权限配置，全量覆盖现有配置。
+Array<[WebDevicePermissionConfig](./arkts-apis-webview-i.md#WebDevicePermissionConfig)>返回完整的设备权限配置，全量覆盖现有配置。
  
 **起始版本：** 26.1.0
  
@@ -314,12 +314,12 @@ cookie的相关字段。
  
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| reply | Array<WebDevicePermissionConfig> | 否 | 否 | 完整的设备权限配置。<br>数组最大长度与WebHardwareType的数量一致。 |
+| reply | Array<[WebDevicePermissionConfig](./arkts-apis-webview-i.md#WebDevicePermissionConfig)> | 否 | 否 | 完整的设备权限配置。<br>数组最大长度与WebHardwareType的数量一致。 |
 | cancel | void | 否 | 否 | 取消本次配置查询。|
  
 ## WebDevicePermissionConfig
  
-[Array<WebDevicePermissionConfig>](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)单个硬件类型的完整设备权限配置
+单个硬件类型的完整设备权限配置
  
 **起始版本：** 26.1.0
  
@@ -330,7 +330,7 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | hardwareType | WebhardwareType | 否 | 否 | 硬件设备类型。同一hardwareType只能出现一次；非法枚举值时该配置项被忽略。 |
-| permissionList | Array<WebDevicePermissionItem> | 否 | 否 | 该硬件列表下的授权记录列表。最大长度为1024。 |
+| permissionList | Array<[WebDevicePermissionItem](./arkts-apis-webview-i.md#WebDevicePermissionItem)> | 否 | 否 | 该硬件列表下的授权记录列表。最大长度为1024。 |
 | guard | WebDeviceGuardConfig | 否 | 否 | 该硬件的防护策略配置。 |
  
 ## WebDevicePermissionItem
@@ -363,8 +363,8 @@ cookie的相关字段。
  
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| globalPolicy | WebDeviceGuardPolicy | 否 | 否 | 全局防护策略。只能取ASK或Block。 |
-| sitePolicies | Array<WebDeviceGuardPolicy> | 否 | 否 | 网站级策略覆盖列表。最大长度为256。 |
+| globalPolicy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#WebDeviceGuardPolicy) | 否 | 否 | 全局防护策略。只能取ASK或Block。 |
+| sitePolicies | Array<[WebDeviceGuardPolicy](./arkts-apis-webview-e.md#WebDeviceGuardPolicy)> | 否 | 否 | 网站级策略覆盖列表。最大长度为256。 |
  
 ## WebDevicePermissionPolicy
  
@@ -379,7 +379,7 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | origin | string | 否 | 否 | 网站。须符合RFC 6454，最大长度为512。 |
-| policy | WebDeviceGuardPolicy | 否 | 否 | 该网站的防护策略。 |
+| policy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#WebDeviceGuardPolicy) | 否 | 否 | 该网站的防护策略。 |
 | incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
  
 ## WebDevicePermissionRequest
@@ -395,10 +395,10 @@ cookie的相关字段。
  
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| getRequestInfo | WebDevicePermissionRequestInfo | 否 | 否 | 获取权限请求的基本信息 |
+| getRequestInfo | [WebDevicePermissionRequestInfo](./arkts-apis-webview-i.md#WebDevicePermissionRequestInfo) | 否 | 否 | 获取权限请求的基本信息 |
 | getRequestId | string | 否 | 否 | 获取用于匹配后续设备列表更新的唯一请求ID |
-| getDeviceList | boolean | 否 | 否 | 获取可选设备列表。 |
-| select | WebDeviceIdentifier | 否 | 否 | 选择设备进行授权。与cancel互斥，只能调用一次。 |
+| getDeviceList | Array<[WebDeviceIdentifier](./arkts-apis-webview-i.md#WebDeviceIdentifier)> | 否 | 否 | 获取可选设备列表。 |
+| select | [WebDeviceIdentifier](./arkts-apis-webview-i.md#WebDeviceIdentifier) | 否 | 否 | 选择设备进行授权。与cancel互斥，只能调用一次。 |
 | cancel | void | 否 | 否 | 取消授权请求。与select互斥，只能调用一次。 |
  
 ## WebDevicePermissionRequestInfo
@@ -413,7 +413,7 @@ cookie的相关字段。
  
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| hardwareType | WebHardwareType | 否 | 否 | 请求的硬件设备类型 |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#WebHardwareType) | 否 | 否 | 请求的硬件设备类型 |
 | origin | string | 否 | 否 | 触发请求的顶层网站，须符合RFC 6454。 |
 | incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
  
@@ -446,9 +446,9 @@ cookie的相关字段。
  
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| hardwareType | WebHardwareType | 否 | 否 | 硬件设备类型 |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#WebHardwareType) | 否 | 否 | 硬件设备类型 |
 | origin | string | 否 | 否 | 正在撤销的网站权限。 |
-| device | WebDeviceIdentifer | 否 | 否 | 被撤销权限的设备标识。 |
+| device | [WebDeviceIdentifier](./arkts-apis-webview-i.md#WebDeviceIdentifier) | 否 | 否 | 被撤销权限的设备标识。 |
 | incognito | boolean | 否 | 是 | 是否处于隐私模式。 |
  
 ## WebDeviceListUpdateEvent
@@ -465,4 +465,4 @@ cookie的相关字段。
 | ---- | --- | ---- | ---- | ---- |
 | requstId | string | 否 | 否 | 与设备选择请求匹配的唯一请求id |
 | action | string | 否 | 否 | 更新类型。 |
-| devices | Array<WebDeviceIdentifer> | 否 | 否 | 本次变化的增量设备列表。 |
+| devices | Array<[WebDeviceIdentifier](./arkts-apis-webview-i.md#WebDeviceIdentifier)> | 否 | 否 | 本次变化的增量设备列表。 |
