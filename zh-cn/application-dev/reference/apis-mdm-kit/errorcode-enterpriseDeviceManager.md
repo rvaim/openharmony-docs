@@ -1669,7 +1669,7 @@ The notification does not exist.
 
 **错误信息**
 
-Invalid Path.
+Invalid path.
 
 **错误描述**
 
@@ -1681,4 +1681,4 @@ Invalid Path.
 
 **处理步骤**
 
-请检查传入的路径是否符合规范，请更正后重试。
+请检查传入的路径是否符合规范，更正后重试。
