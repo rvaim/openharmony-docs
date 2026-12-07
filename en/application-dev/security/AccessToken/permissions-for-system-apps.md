@@ -8884,6 +8884,48 @@ Allows an application to trigger network self-inspection and self-healing.
 
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+Allows an application to obtain system version infomation.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+Allows an application to push OTA update status and progress to update the HMI interface.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+Allows an application to control the upgrade and installation of the application-layer device.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
 ## ohos.permission.vehicle.AUTO_OTA_PROXY
 
 Allows a system application to send OTA-related vehicle control and domain control commands.

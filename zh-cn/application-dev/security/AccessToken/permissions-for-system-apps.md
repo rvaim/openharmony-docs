@@ -8910,6 +8910,48 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+允许应用获取系统版本信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+允许应用推送OTA升级状态及进度以更新HMI界面。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+允许应用控制应用层设备的升级安装。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
 ## ohos.permission.vehicle.AUTO_OTA_PROXY
 
 允许系统应用发送OTA相关的车辆控制及域控制命令。
