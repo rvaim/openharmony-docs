@@ -1555,7 +1555,7 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 | 操作 | 未水合 | 部分水合 | 完全水合 |
 |---|:---:|:---:|:---:|
 | open（不带O_TRUNC） | 允许 | 允许 | 允许 |
-| open（带O_TRUNC） | 拒绝 | 拒绝 | 拒绝 |
+| open（带O_TRUNC） | 拒绝 | 拒绝 | 允许 |
 | truncate（ftruncate） | 拒绝 | 拒绝 | 允许 |
 | read（读取） | 拒绝 | 拒绝 | 允许 |
 | write（写入） | 拒绝 | 拒绝 | 允许 |
