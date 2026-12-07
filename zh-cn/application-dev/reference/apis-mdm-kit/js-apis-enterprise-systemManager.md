@@ -2597,7 +2597,7 @@ installFont(path: string): Promise&lt;void&gt;
 
 | 参数名   | 类型     | 必填   | 说明    |
 | ----- | ------ | ---- | ----- |
-| path | string | 是    | 待安装的字体文件路径，仅支持`.ttf`、`.ttc`和`.otf`格式的字体文件。 |
+| path | string | 是    | 待安装的字体文件路径，仅支持`.ttf`、`.ttc`和`.otf`格式的字体文件。字体文件路径为应用沙箱路径(应用沙箱路径和真实路径的对应关系可参见：[应用沙箱路径和真实物理路径的对应关系](../../file-management/app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系)) |
 
 **返回值：**
 
@@ -2620,6 +2620,7 @@ installFont(path: string): Promise&lt;void&gt;
 | 9201061  | Font not supported.|
 | 9201062  | Font already installed.|
 | 9201063  | Number of installed fonts exceeds the limit.|
+| 9201072  | Invalid path.|
 
 **示例：**
 
@@ -2638,7 +2639,8 @@ try {
 
 uninstallFont(fullName: string): Promise&lt;void&gt;
 
-根据字体名称从系统字体库中卸载已安装的字体文件。使用Promise异步回调。
+根据字体名称从系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取用户安装的字体列表数据。
 
 **起始版本：** 26.1.0
 
