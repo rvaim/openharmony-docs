@@ -24,6 +24,7 @@
   - [@ohos.enterprise.securityManager (Security Management)](js-apis-enterprise-securityManager.md)
   - [@ohos.enterprise.systemManager (System Management)](js-apis-enterprise-systemManager.md)
   - [@ohos.enterprise.usbManager (USB Management)](js-apis-enterprise-usbManager.md)
+  - [@ohos.enterprise.virtualManager (Virtual Device Management)](js-apis-enterprise-virtualManager.md)
   - [@ohos.enterprise.wifiManager (Wi-Fi Management)](js-apis-enterprise-wifiManager.md)
   - [@ohos.enterprise.EnterpriseAdminExtensionAbility (Enterprise Device Management Extension Ability)](js-apis-EnterpriseAdminExtensionAbility.md)
   - [@ohos.enterprise.telephonyManager (Telephony Management)](js-apis-enterprise-telephonyManager.md)
