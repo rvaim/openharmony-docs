@@ -1546,11 +1546,11 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 
 ### 系统行为边界
 
-从API版本26.0.1开始，对处于[占位符状态](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate)（未水合/部分水合/完全水合）的文件，系统按**占位符状态**实施差异化行为边界：
+从API版本26.0.1开始，占位符文件的部分文件操作会被系统拦截，是否拦截取决于文件当前的[占位符状态](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate)（未水合/部分水合/完全水合），具体如下表所示：
 
 - 同步根内的普通文件（非占位符）不受下表限制。
 
-（"允许"表示不拦截、沿用标准语义；"拒绝"表示系统拒绝该操作）
+- 表中"允许"表示该操作没有额外的权限拦截；"拒绝"表示该操作被系统权限拒绝。
 
 | 操作 | 未水合 | 部分水合 | 完全水合 |
 |---|:---:|:---:|:---:|
