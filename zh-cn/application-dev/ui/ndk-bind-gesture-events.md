@@ -14,7 +14,7 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 
 1. 创建一个Column节点，用于绑定手势。
-    <!-- @[create_column](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   <!-- @[create_column](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
     
     ``` C
     // 创建Column节点
@@ -35,7 +35,7 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 
 2. 创建一个单指长按1秒并持续响应的长按手势。
-    <!-- @[create_long_press_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   <!-- @[create_long_press_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
     
     ``` C
     // 获取手势Native接口集合
@@ -48,7 +48,7 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 
 3. 将创建的手势和步骤一中创建的Column节点绑定。
-    <!-- @[bind_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   <!-- @[bind_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
     
     ``` C
     auto onActionCallBack = [](ArkUI_GestureEvent *event, void *extraParam) {
@@ -650,7 +650,7 @@ ArkUI_NodeHandle SwipeAndPinchExclusiveGesture()
 
 
 1. 创建自定义手势判定回调。
-    <!-- @[create_custom_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   <!-- @[create_custom_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
     
     ``` C
     auto onInterruptCallback = [](ArkUI_GestureInterruptInfo *info) -> ArkUI_GestureInterruptResult {
@@ -677,7 +677,7 @@ ArkUI_NodeHandle SwipeAndPinchExclusiveGesture()
 
 
 2. 绑定手势判定和节点。
-    <!-- @[bind_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   <!-- @[bind_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
     
     ``` C
     gestureApi->setGestureInterrupterToNode(column, onInterruptCallback);

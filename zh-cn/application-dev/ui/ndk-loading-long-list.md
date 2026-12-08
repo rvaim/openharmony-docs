@@ -594,7 +594,7 @@ private:
    #endif // MYAPPLICATION_ARKUILISTITEMNODE_H
    ```
 2. 设置创建ListItem和复用ListItem的回调函数。当创建[ListItem](../reference/apis-arkui/arkui-ts/ts-container-listitem.md)时，创建ListItem的滑出组件，并绑定点击事件，在点击事件中执行删除数据源操作。ListItem复用时，更新滑出组件的绑定事件。
-    <!-- @[SetCallBack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NdkCreateList/entry/src/main/cpp/LazyTextListExample1.h) -->
+   <!-- @[SetCallBack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NdkCreateList/entry/src/main/cpp/LazyTextListExample1.h) -->
 
    ``` C
    // LazyTextListExample
