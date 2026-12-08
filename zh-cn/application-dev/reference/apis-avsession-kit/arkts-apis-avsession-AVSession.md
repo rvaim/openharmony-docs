@@ -2038,7 +2038,7 @@ occupy(moduleName?: string): Promise\<void>
 
 | 参数名 | 类型   | 必填 | 说明       |
 | ------ | ------ | ---- | ---------- |
-| moduleName | string | 否   | 抢占会话的模块名，用于通知被抢占者抢占来源。 |
+| moduleName | string | 否   | 抢占会话的模块名，用于通知被抢占者抢占来源。当传入为空时，moduleName为空字符串。 |
 
 **返回值：**
 
@@ -2060,6 +2060,7 @@ occupy(moduleName?: string): Promise\<void>
 currentAVSession.occupy('novel_module').then(() => {
   console.info('Succeeded in occupying session.');
 });
+```
 
 ## on('play')<sup>10+</sup>
 
@@ -4144,9 +4145,7 @@ currentAVSession.off('customDataChange');
 
 onOccupiedLost(callback: Callback\<string>): void
 
-设置当前AVSession被其他模块抢占的监听事件。当应用内多个模块复用会话时，需要注册此监听。
-
-当其他模块调用[occupy](#occupy)抢占会话时，已注册此监听的模块会收到回调，通知其会话已被抢占，参数为抢占来源的模块名。
+设置监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。
 
 **起始版本：** 26.1.0
 
@@ -4160,7 +4159,7 @@ onOccupiedLost(callback: Callback\<string>): void
 
 | 参数名   | 类型                 | 必填 | 说明     |
 | -------- | -------------------- | ---- | --------- |
-| callback | Callback\<string> | 是   | 回调函数。参数为抢占会话的模块名，标识抢占来源。 |
+| callback | Callback\<string> | 是   | 处理会话抢占事件的回调。 |
 
 **错误码：**
 
@@ -4182,7 +4181,7 @@ currentAVSession.onOccupiedLost((moduleName: string) => {
 
 offOccupiedLost(callback?: Callback\<string>): void
 
-取消当前AVSession被抢占的监听事件。
+取消监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。
 
 **起始版本：** 26.1.0
 
@@ -4196,7 +4195,7 @@ offOccupiedLost(callback?: Callback\<string>): void
 
 | 参数名   | 类型                 | 必填 | 说明     |
 | -------- | -------------------- | ---- | --------- |
-| callback | Callback\<string> | 否   | 需要取消的回调函数，与onOccupiedLost注册时的回调函数保持一致。如果不填写该参数，则取消所有已注册的回调。 |
+| callback | Callback\<string> | 否   | 处理会话抢占事件的回调。当传入有效值时，取消对应的抢占事件监听，当传入为空时，取消当前进程所有的抢占事件监听。|
 
 **错误码：**
 
