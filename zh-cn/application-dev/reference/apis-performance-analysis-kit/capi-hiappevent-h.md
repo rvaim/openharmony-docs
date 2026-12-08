@@ -13,7 +13,7 @@ HiAppEvent模块为应用开发者提供的事件订阅和事件打点函数定�
 
 > **注意**：
 >
-> 本模块的多数接口涉及I/O操作，调用耗时与设备I/O性能相关，在部分设备上可能耗时较长。为避免阻塞主线程、造成应用卡顿，建议在子线程中调用相关接口。
+> 本模块的部分接口涉及I/O操作，调用耗时与设备I/O性能相关，在部分设备上可能耗时较长。为避免阻塞主线程、造成应用卡顿，建议在子线程中调用相关接口。
 
 **引用文件：** &lt;hiappevent/hiappevent.h&gt;
 
@@ -73,10 +73,10 @@ HiAppEvent模块为应用开发者提供的事件订阅和事件打点函数定�
 | [ParamList OH_HiAppEvent_AddDoubleArrayParam(ParamList list, const char* name, const double* nums, int arrSize)](#oh_hiappevent_adddoublearrayparam) | - | 添加一个double数组参数到参数列表中。 |
 | [ParamList OH_HiAppEvent_AddStringParam(ParamList list, const char* name, const char* str)](#oh_hiappevent_addstringparam) | - | 添加一个字符串参数到参数列表中。 |
 | [ParamList OH_HiAppEvent_AddStringArrayParam(ParamList list, const char* name, const char * const *strs, int arrSize)](#oh_hiappevent_addstringarrayparam) | - | 添加一个字符串数组参数到参数列表中。 |
-| [int OH_HiAppEvent_Write(const char* domain, const char* name, enum EventType type, const ParamList list)](#oh_hiappevent_write) | - | 实现对参数为列表类型的应用事件打点。在应用事件打点前，该接口会先对该事件的参数进行校验。如果校验成功，则接口会将事件写入事件文件。<br>**注意**：该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。 |
-| [bool OH_HiAppEvent_Configure(const char* name, const char* value)](#oh_hiappevent_configure) | - | 实现应用事件打点的配置功能。应用事件打点配置接口，用于配置事件打点开关、事件文件目录存储配额大小等功能。<br>**注意**：该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。 |
+| [int OH_HiAppEvent_Write(const char* domain, const char* name, enum EventType type, const ParamList list)](#oh_hiappevent_write) | - | 实现对参数为列表类型的应用事件打点。在应用事件打点前，该接口会先对该事件的参数进行校验。如果校验成功，则接口会将事件写入事件文件。 |
+| [bool OH_HiAppEvent_Configure(const char* name, const char* value)](#oh_hiappevent_configure) | - | 实现应用事件打点的配置功能。应用事件打点配置接口，用于配置事件打点开关、事件文件目录存储配额大小等功能。 |
 | [HiAppEvent_Watcher* OH_HiAppEvent_CreateWatcher(const char* name)](#oh_hiappevent_createwatcher) | - | 创建一个用于监听应用事件的事件观察者。<br>**注意**：创建的事件观察者不再使用后，必须通过[OH_HiAppEvent_DestroyWatcher](#oh_hiappevent_destroywatcher)接口进行销毁。 |
-| [void OH_HiAppEvent_DestroyWatcher(HiAppEvent_Watcher* watcher)](#oh_hiappevent_destroywatcher) | - | 销毁已创建的事件观察者。注意：已创建的事件观察者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。 |
+| [void OH_HiAppEvent_DestroyWatcher(HiAppEvent_Watcher* watcher)](#oh_hiappevent_destroywatcher) | - | 销毁已创建的事件观察者。注意：已创建的事件观察者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。<br>**注意**：该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。 |
 | [int OH_HiAppEvent_SetTriggerCondition(HiAppEvent_Watcher* watcher, int row, int size, int timeOut)](#oh_hiappevent_settriggercondition) | - | 用于设置事件观察者[OH_HiAppEvent_OnTrigger](#oh_hiappevent_ontrigger)回调的触发条件。<br> 分别可以从事件观察者新接收事件数量、新接收事件大小、onTrigger触发超时时间，设置触发条件。调用方应至少保证从一个方面设置触发条件。 |
 | [int OH_HiAppEvent_SetAppEventFilter(HiAppEvent_Watcher* watcher, const char* domain, uint8_t eventTypes, const char* const *names, int namesLen)](#oh_hiappevent_setappeventfilter) | - | 用于设置事件观察者需要监听的事件的类型。该函数可以重复调用，可添加多个过滤规则，而非替换，事件观察者将收到满足任一过滤规则的事件的通知。 |
 | [int OH_HiAppEvent_SetWatcherOnTrigger(HiAppEvent_Watcher* watcher, OH_HiAppEvent_OnTrigger onTrigger)](#oh_hiappevent_setwatcherontrigger) | - | 用于设置事件观察者onTrigger回调的接口。<br> 如果未设置OnReceive回调或已将其设置为nullptr，则将保存观察者接收到的应用事件。当保存的应用事件满足onTrigger回调的触发条件时，将调用onTrigger回调。 |
@@ -103,7 +103,7 @@ HiAppEvent模块为应用开发者提供的事件订阅和事件打点函数定�
 | [int OH_HiAppEvent_SetEventConfig(const char* name, HiAppEvent_Config* config)](#oh_hiappevent_seteventconfig) | - | 事件相关的配置参数设置方法。<br> 不同的事件有不同的配置项，目前仅支持以下事件：<br> MAIN_THREAD_JANK（参数配置详见[主线程超时事件检测](../../dfx/hiappevent-watcher-mainthreadjank-events.md#oh_hiappevent_seteventconfig接口参数设置说明)）<br> MAIN_THREAD_JANK_V2（参数配置详见[主线程超时事件检测](../../dfx/hiappevent-watcher-mainthreadjank-events.md#oh_hiappevent_seteventconfig接口参数设置说明)）<br> EVENT_APP_CRASH（参数配置详见[崩溃事件介绍](../../dfx/hiappevent-watcher-crash-events.md#oh_hiappevent_seteventconfig接口参数设置说明)），从API version 24开始支持该事件。<br>**注意**：该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。 |
 | [int OH_HiAppEvent_ReportFrameworkMemAnomaly(enum OH_HiAppEvent_FrameworkType frameworkType, const char* frameworkVersion, const char* description)](#oh_hiappevent_reportframeworkmemanomaly) | - | 报告应用框架内存占用异常的信息。<br> 该接口的调用频率限制为：1分钟最多能成功调用1次，超过频率限制会返回错误码HIAPPEVENT_REPORT_FREQUENCY_EXCEEDED。<br> 当应用检测到应用框架内存占用异常，并且调用该接口返回操作成功时：<br> 1. 若开发者已经订阅了事件领域domain为“HIVIEWDFX”，且事件名称names为“FW_MEM_ANOMALY”的应用事件，则应用中将会收到应用框架内存占用异常信息的回调。<br> 2. 若开发者未订阅该应用事件，则应用中将不会收到应用框架内存占用异常信息的回调。<br>**注意**：该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。 |
 | [typedef void (\*OH_HiAppEvent_ExternalLogCapacityReachedCallback)(OH_HiAppEvent_ExternalLog* externalLogArr, uint32_t arrLen)](#oh_hiappevent_externallogcapacityreachedcallback) | OH_HiAppEvent_ExternalLogCapacityReachedCallback | external_log故障文件目录达到阈值后，将触发该回调，将事件内容传递给调用方。<br>**注意**：回调中的指针所指对象的生命周期仅限于该回调函数内，请勿在该回调函数外直接使用该指针，若需缓存该信息，请对指针指向的内容进行深拷贝。 |
-| [int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback)](#oh_hiappevent_regexternallogcapacityreachedcallback) | - | external_log日志管理者注册接口，确保故障日志沙箱目录容量达到阈值时通知应用清理删除external_log文件。<br>**注意**：该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。 |
+| [int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback)](#oh_hiappevent_regexternallogcapacityreachedcallback) | - | external_log日志管理者注册接口，确保故障日志沙箱目录容量达到阈值时通知应用清理删除external_log文件。 |
 
 ## 枚举类型说明
 
@@ -723,10 +723,6 @@ int OH_HiAppEvent_Write(const char* domain, const char* name, enum EventType typ
 
 实现对参数为列表类型的应用事件打点。在应用事件打点前，该接口会先对该事件的参数进行校验。如果校验成功，则接口会将事件写入事件文件。
 
-> **注意**：
->
-> 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
-
 **起始版本：** 8
 
 **参数：**
@@ -753,10 +749,6 @@ bool OH_HiAppEvent_Configure(const char* name, const char* value)
 **描述**
 
 实现应用事件打点的配置功能。应用事件打点配置接口，用于配置事件打点开关、事件文件目录存储配额大小等功能。
-
-> **注意**：
->
-> 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
 
 **起始版本：** 8
 
@@ -810,6 +802,10 @@ void OH_HiAppEvent_DestroyWatcher(HiAppEvent_Watcher* watcher)
 **描述**
 
 销毁已创建的事件观察者。注意：已创建的事件观察者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。
+
+> **注意**：
+>
+> 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
 
 **起始版本：** 12
 
@@ -1495,10 +1491,6 @@ int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLo
 **描述**
 
 external_log故障文件管理者注册接口。确保故障日志沙箱目录容量达到阈值时通知应用清理删除文件。
-
-> **注意**：
->
-> 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
 
 **起始版本：** 26.0.1
 
