@@ -1574,7 +1574,7 @@ Number of installed fonts exceeds the limit.
 
 请先卸载不需要的字体文件，再重试。
 
-## 9201064 卸载的字体文件不存在
+## 9201064 卸载的字体不存在
 
 **错误信息**
 
@@ -1582,7 +1582,7 @@ Font to uninstall does not exist.
 
 **错误描述**
 
-要卸载的字体文件不存在。
+要卸载的字体不存在。
 
 **可能原因**
 
