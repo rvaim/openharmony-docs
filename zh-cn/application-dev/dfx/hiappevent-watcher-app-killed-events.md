@@ -75,6 +75,8 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | signalExit                    | 应用进程通过exit()系统调用主动退出。<br>**说明**：从API版本26.0.1开始支持该参数。                    |
 | ThreadBlock6S                 | 应用主线程卡死超时。                       |
 | AppInputBlock                 | 用户输入响应超时。                        |
+| BusinessThreadBlock6S         | 应用业务线程卡死超时。                      |
+| BusinessInputBlock            | 应用业务线程输入响应超时。                     |
 | LifecycleTimeout              | 应用生命周期超时。                        |
 | JsError                       | js层程序崩溃。                        |
 | CppCrash                      | native层程序崩溃。                    |
@@ -110,7 +112,7 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | pid | string | 应用的进程ID。 |
 | process_name | string | 应用的进程名称。 |
 | process_state | string | 应用的进程状态。 |
-| pss | string | 进程实际使用的物理内存大小，单位KB。 |
-| rss | string | 进程实际占用内存大小，单位为KB。 |
+| pss | string | 进程实际使用的物理内存大小，单位KB。<br>**说明**：该字段的刷新时间一般为1-3分钟，存在信息不够及时的问题，只能用于大数据统计，不能用于具体问题定界。 |
+| rss | string | 进程实际占用内存大小，单位为KB。<br>**说明**：该字段的刷新时间一般为1-3分钟，存在信息不够及时的问题，只能用于大数据统计，不能用于具体问题定界。 |
 | timestamp | string | 故障发生时间戳。 |
 | uid | string | 应用的用户ID。 |
