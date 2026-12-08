@@ -6,16 +6,16 @@
 <!--Tester: @Brilliantry_Rui-->
 <!--Adviser: @Brilliantry_Rui-->
 
-开发应用页面时，ArkUI默认将正文、图标和交互控件排布在安全区域内，自动避让状态栏、底部导航区域和摄像头挖孔等避让区域，防止内容被遮挡或干扰交互。当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。
+开发应用页面时，ArkUI默认将正文、图标和交互控件排布在安全区域内，自动避让状态栏、底部导航区域等避让区域，防止内容被遮挡或交互受到干扰。当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。
 
-安全区域延伸是ArkUI提供的组件级沉浸式方案，建议常规页面优先选用：按需对组件声明即可生效，无需接管窗口，也不用监听避让区域并在回调中手动计算和调整样式。若需隐藏或定制系统栏，或全局自行管理窗口避让，则可选用窗口级的沉浸式方案。
+安全区域延伸是ArkUI提供的组件级沉浸式方案，建议常规页面优先选用：按需对组件声明即可生效，无需接管窗口，也不用监听避让区域并在回调中手动计算和调整样式。若需隐藏或定制系统栏，或全局自行管理页面避让，则可选用窗口级的沉浸式方案。
 
 **如何选择**
 
 | 方案 | 适用场景 | 实现效果与特点 |
 | --- | --- | --- |
 | 安全区域延伸 | 常规页面不隐藏系统栏，仅需延伸页面背景、标题栏与底栏背景、视频或滚动内容。 | 局部组件按需延伸，其余内容保留默认避让；接入成本低，避让信息变化时框架自动重新布局。 |
-| [窗口沉浸式](../windowmanager/immersive-window-feature.md) | 游戏、全屏观影等，需隐藏或定制系统栏，或全局开发者自主管理避让。 | 内容铺满全窗口，窗口级控制自由度高；需自行监听避让信息并维护避让逻辑。 |
+| [窗口沉浸式](../windowmanager/immersive-window-feature.md) | 游戏、全屏观影等，需隐藏或定制系统栏，或需全局自主管理页面避让。 | 内容铺满全窗口，窗口级控制自由度高；需自行监听避让信息并维护避让逻辑。 |
 
 本文介绍的典型场景如下：
 
@@ -124,7 +124,7 @@
 | [safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14) | 设置组件的安全区内边距。用于为容器子内容预留组件级避让区域。 |
 | [clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14) | 设置滚动容器的内容裁剪区域。用于配合[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)放宽单个滚动容器子项的可见裁剪范围至邻接避让区域。 |
 | [UIContext.applyDefaultImmersiveStrategy](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy) | 配置应用默认的安全区域沉浸式策略。用于传入[ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)数组，在应用首次布局前统一配置全局避让与默认延伸策略，从API版本26.1.0开始支持。 |
-| [expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) | 扩展组件绘制区域至系统避让区域。用于维护存量工程的系统避让区绘制延伸，新开发页面优先选用上述接口。 |
+| [expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) | 扩展组件绘制区域至系统避让区域。用于维护存量工程的系统避让区域绘制延伸，新开发页面优先选用上述接口。 |
 | [setKeyboardAvoidMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11) | 设置软键盘弹出时页面的避让模式。用于控制页面上抬、压缩或不避让。<!--Del--> |
 | [safeAreaInset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset)（系统接口） | 在容器边缘放置操作区并预留组件级避让区域。用于按操作区实际占用尺寸动态预留避让空间，从API版本26.1.0开始支持，仅系统应用可用。<!--DelEnd--> |
 
@@ -881,7 +881,7 @@ struct Strategy {
 <!--RP1-->
 ### 使用动态尺寸的边缘操作区（系统应用）
 
-从API版本26.1.0开始，系统应用可以通过safeAreaInset实现底部操作区按自身内容高度动态占用避让空间。以下示例通过safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）实现了操作区展开或收起时，Scroll自动按其实际高度调整底部避让区域的效果。
+从API版本26.1.0开始，系统应用可以通过safeAreaInset实现底部操作区按自身内容高度动态占用避让空间。以下示例通过safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）实现了操作区展开或收起时，Scroll自动按操作区实际高度调整底部避让区域的效果。
 
 运行该示例需使用包含该接口的系统SDK构建，并以系统应用签名运行。具体步骤如下：
 
