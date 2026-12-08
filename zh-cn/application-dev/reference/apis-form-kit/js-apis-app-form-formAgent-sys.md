@@ -437,7 +437,7 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;number&gt; | Promise对象，返回成功处理的卡片数量。 |
+| Promise&lt;number&gt; | Promise对象，返回删除成功的卡片数量。 |
 
 **错误码：**
 
@@ -445,7 +445,7 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | Possible cause IPC connection error. Such as the remote object does not exist. |
 | 16501000 | Possible cause internal functional error. |
 | 16501001 | Some Id of the forms to be operated does not exist. |
