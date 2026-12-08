@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ad4754b39ea804eeff70d3e1abea09f3987cefbe translatedAt=2026-09-03T04:10:53.697Z pushedAt=2026-09-09T07:45:58.369Z -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-07T11:53:12.870Z pushedAt=2026-12-08T06:27:29.672Z nl=1 -->
 
 As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-basic-components-containerspan.md) components, the **ImageSpan** is used to display inline images in text. It supports setting the image alignment mode, scale type, loading placeholder image, and color filter, and is suitable for scenarios where images need to be embedded in text paragraphs to implement image-text layout.
 
@@ -21,7 +21,7 @@ As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-bas
 Not supported
 
 
-## APIs
+## Interfaces
 
 ImageSpan(value: ResourceStr | PixelMap)
 
@@ -31,14 +31,14 @@ ImageSpan(value: ResourceStr | PixelMap)
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | -------- | -------- | -------- | -------- |
-| value | [ResourceStr](ts-types.md#resourcestr) \|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp; | Yes | Image data source, which supports local and network images.<br>When using a network image, you need to apply for the **ohos.permission.INTERNET** permission. For details about how to apply for the permission, see [Declaring Permissions](../../../security/AccessToken/declare-permissions.md).<br>When a relative path is used to reference an image resource, for example, `ImageSpan("common/test.jpg")`, cross-package or cross-module calling of the **ImageSpan** component is not supported. You are advised to use `$r` to manage image resources that need to be used globally.<br>\- The supported formats include PNG, JPG, BMP, SVG, GIF, WebP, and HEIF.<br>\- `Base64` strings are supported. The format is `data:image/[png\|jpeg\|bmp\|webp\|heif];base64,[base64 data]`, where `[base64 data]` is the `Base64` string data.<br>\- Strings with the **file://data/storage** path prefix are supported, which are used to read image resources in the **file** folder under the installation directory of the application. Ensure that the files under the application installation directory have read permission. |
+| value | [ResourceStr](ts-types.md#resourcestr) \|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp; | Yes | Image data source, which supports local images and network images.<br>When a network image is used, the ohos.permission.INTERNET permission is required. For details about how to apply for the permission, see [Declaring Permissions](../../../security/AccessToken/declare-permissions.md).<br>When a relative path is used to reference an image resource, for example, `ImageSpan("common/test.jpg")`, cross-package or cross-module invocation of the ImageSpan component is not supported. You are advised to use `$r` to manage image resources that need to be used globally.<br>\- The supported image formats include png, jpg, bmp, svg, gif, webp, and heif.<br>\- `Base64` strings are supported. The format is `data:image/[png\|jpeg\|bmp\|webp\|heif];base64,[base64 data]`, where `[base64 data]` is the `Base64` string data.<br>\- Strings with the file://data/storage path prefix are supported, which are used to read image resources in the file folder under the installation directory of the application. Ensure that the files in the application installation directory have read permission. |
 
 
 ## Attributes
 
-The attributes inherit from [BaseSpan](ts-basic-components-span.md#basespan). Among the universal attributes, [size](ts-universal-attributes-size.md), [background](ts-universal-attributes-background.md), and [border](ts-universal-attributes-border.md) are supported.
+The attributes inherit from [BaseSpan](ts-basic-components-span.md#basespan11). Among the universal attributes, [size](ts-universal-attributes-size.md), [background](ts-universal-attributes-background.md), and [border](ts-universal-attributes-border.md) are supported.
 
 ### verticalAlign
 
@@ -50,9 +50,9 @@ Sets the alignment mode of the image relative to the line height. It is suitable
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
-| Name| Type                                     | Mandatory| Description                                                        |
+| Name | Type                                      | Mandatory | Description                                                         |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
 | value  | [ImageSpanAlignment](ts-appendix-enums.md#imagespanalignment10) | Yes   | Alignment mode of the image relative to the line height. |
 
@@ -66,9 +66,9 @@ Sets the image scale type. It is suitable for controlling how the image is displ
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
-| Name| Type                                     | Mandatory| Description                                       |
+| Name | Type                                      | Mandatory | Description                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------- |
 | value  | [ImageFit](ts-appendix-enums.md#imagefit) | Yes   | Image scale type. |
 
@@ -82,9 +82,9 @@ Sets the placeholder image displayed during image loading. If this API is not us
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
-| Name| Type                                                    | Mandatory| Description                                                        |
+| Name | Type                                                     | Mandatory | Description                                                         |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | value  | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) | Yes   | Placeholder image displayed during image loading. The [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) type is supported. |
 
@@ -100,9 +100,9 @@ Sets the color filter for the image.
 
 **Parameters**
 
-| Name| Type                                   | Mandatory| Description                                                        |
+| Name | Type                                    | Mandatory | Description                                                         |
 | ------ | --------------------------------------- | ---- | ------------------------------------------------------------ |
-| filter  | [ColorFilter](ts-types.md#colorfilter9) \| [DrawingColorFilter](ts-basic-components-image.md#drawingcolorfilter12) | Yes   | 1. Color filter of the image. The input parameter is a 4 x 5 RGBA transformation matrix.<br>The first row of the matrix is used to calculate R' (the new red component), the second row to calculate G' (the new green component), the third row to calculate B' (the new blue component), and the fourth row to calculate A' (the new alpha component). The four rows represent different RGBA components.<br>When the diagonal values of the matrix are 1 and the other values are 0, the original colors of the image are retained.<br> **Calculation rule:**<br>If the input filter matrix is as follows:<br>![image-matrix-1](figures/image_matrix_1.png)<br>And the pixel point is [R, G, B, A] with color values in the [0, 255] range,<br>then the color after filtering is [R', G', B', A']<br>![image-matrix-2](figures/image_matrix_2.png)<br>2. The **ColorFilter** type of **@ohos.graphics.drawing** can be used as the input parameter.<br>**NOTE**<br>The **DrawingColorFilter** type in this API can be used in atomic services. The SVG image source takes effect only for the **stroke** attribute.|
+| filter  | [ColorFilter](ts-types.md#colorfilter9) \| [DrawingColorFilter](ts-basic-components-image.md#drawingcolorfilter12) | Yes   | 1. Sets a color filter effect for the image. The input parameter is a 4x5 RGBA conversion matrix.<br>The first row of the matrix is used to calculate R' (the new red component), the second row to calculate G' (the new green component), the third row to calculate B' (the new blue component), and the fourth row to calculate A' (the new alpha component). The four rows represent different RGBA components.<br>When the diagonal values of the matrix are 1 and the other values are 0, the original colors of the image are retained.<br> **Calculation rule:**<br>If the input filter matrix is:<br>![image-matrix-1](figures/image_matrix_1.png)<br>and the pixel is [R, G, B, A] with color values in the range [0, 255],<br>then the filtered color is [R', G', B', A']<br>![image-matrix-2](figures/image_matrix_2.png)<br>2. Supports the ColorFilter type of @ohos.graphics.drawing as the input parameter.<br>**Note:** <br>The DrawingColorFilter type in this API can be used in atomic services. For SVG image sources, it takes effect only on the stroke attribute.|
 
 ### supportSvg2<sup>22+</sup>
 
@@ -116,9 +116,9 @@ After the **ImageSpan** component is created, the value of this attribute cannot
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
-| Name| Type                                                    | Mandatory| Description                                                        |
+| Name | Type                                                     | Mandatory | Description                                                         |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | enable  | Optional\<boolean> | Yes   | Whether to enable [enhanced SVG tag parsing](ts-image-svg2-capabilities.md).<br>**true**: support the new SVG parsing capability; **false**: retain the original SVG parsing capability. |
 
@@ -130,7 +130,7 @@ Sets the resizable image options when the image is stretched. Stretching takes e
 
 When `top + bottom` is greater than the height of the original image or `left + right` is greater than the width of the original image, the [ResizableOptions](ts-basic-components-image.md#resizableoptions11) attribute does not take effect.
 
-When the parameter type of the component is an animated image, [AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12), or SVG, this attribute does not take effect.
+This attribute does not take effect when the image loaded by the component is an animated image, [AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12), or SVG.
 
 **Since**: 26.0.1
 
@@ -148,7 +148,7 @@ When the parameter type of the component is an animated image, [AnimatedDrawable
 
 ## Events
 
-Among all the universal events, only the [click event](ts-universal-attributes-click.md) is supported. The following events are also supported:
+Among all the universal events, only the [click event](ts-universal-attributes-click.md) is supported. The following events are also supported.
 
 ### onComplete<sup>12+</sup>
 
@@ -162,9 +162,9 @@ Triggered when the image is successfully loaded or decoded. The size of the load
 
 **Parameters**
 
-| Name  | Type                                      | Mandatory| Description                      |
+| Name | Type | Mandatory | Description |
 | -------- | ------------------------------------------ | ---- | -------------------------- |
-| callback | [ImageCompleteCallback](#imagecompletecallback12) | Yes  | Callback triggered when the image is successfully loaded or decoded.|
+| callback | [ImageCompleteCallback](#imagecompletecallback12) | Yes | Callback triggered when the image is successfully loaded or decoded. |
 
 ### onError<sup>12+</sup>
 
@@ -178,9 +178,9 @@ Triggered when an error occurs during image loading.
 
 **Parameters**
 
-| Name  | Type                                      | Mandatory| Description                      |
+| Name | Type | Mandatory | Description |
 | -------- | ------------------------------------------ | ---- | -------------------------- |
-| callback | [ImageErrorCallback](ts-basic-components-image.md#imageerrorcallback9) | Yes  | Callback triggered when an error occurs during image loading.|
+| callback | [ImageErrorCallback](ts-basic-components-image.md#imageerrorcallback9) | Yes | Callback triggered when an error occurs during image loading. |
 
 ## ImageCompleteCallback<sup>12+</sup>
 
@@ -194,19 +194,19 @@ Triggered when the image is successfully loaded and decoded.
 
 **Parameters**
 
-| Name| Type                      | Mandatory| Description                              |
+| Name | Type                       | Mandatory | Description                               |
 | ------ | -------------------------- | ---- | ---------------------------------- |
-| result  | [ImageLoadResult](#imageloadresult12) | Yes  | Object returned after the callback is triggered when an image is successfully loaded or decoded.|
+| result  | [ImageLoadResult](#imageloadresult12) | Yes   | Object returned after the callback is triggered when an image is successfully loaded or decoded. |
 
 ## ImageLoadResult<sup>12+</sup>
 
-Describes the object returned after the callback is triggered when an image is successfully loaded or decoded.
+Object returned after the callback is triggered when an image is successfully loaded or decoded.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                      | Type  | Read-Only| Optional| Description                                                        |
+| Name                       | Type   | Read-Only | Optional | Description                                                         |
 | ---------------------------- | ------ | ---- | ---- | ------------------------------------------------------------ |
 | width                        | number | No   | No | Width of the image.<br>Unit: [px](ts-pixel-units.md#basic-pixel-units)                                    |
 | height                       | number | No   | No   | Height of the image.<br>Unit: [px](ts-pixel-units.md#basic-pixel-units)                                    |
@@ -239,7 +239,7 @@ struct SpanExample {
       }.width('100%').textAlign(TextAlign.Center)
 
       Text() {
-        // Replace $r('app.media.app_icon') with the image resource file you use.
+        // Replace $r('app.media.app_icon') with the actual image resource file.
         ImageSpan($r('app.media.app_icon'))
           .width('200px')
           .height('200px')
@@ -287,7 +287,7 @@ struct Index {
     Row() {
       Column() {
         Text() {
-          // Replace $r('app.media.sky') with the image resource file you use.
+          // Replace $r('app.media.sky') with the actual image resource file.
           ImageSpan($r('app.media.sky'))
             .width('60vp')
             .height('60vp')
@@ -311,7 +311,7 @@ This example demonstrates how to add load success and load error events to the *
 @Entry
 @Component
 struct Index {
-  // Replace $r('app.media.app_icon') with the image resource file you use.
+  // Replace $r('app.media.app_icon') with the actual image resource file.
   @State src: ResourceStr = $r('app.media.app_icon');
 
   build() {
@@ -349,7 +349,7 @@ struct SpanExample {
       Column({ space: 10 }) {
         // Create a ColorFilter object to set a color filter for the image.
         Text() {
-          // Replace $r('app.media.sky') with the image resource file you use.
+          // Replace $r('app.media.sky') with the actual image resource file.
           ImageSpan($r('app.media.sky'))
             .width('60vp')
             .height('60vp')
@@ -358,7 +358,7 @@ struct SpanExample {
 
         // Set a color filter for the image through drawing.ColorFilter.
         Text() {
-          // Replace $r('app.media.sky') with the image resource file you use.
+          // Replace $r('app.media.sky') with the actual image resource file.
           ImageSpan($r('app.media.sky'))
             .width('60vp')
             .height('60vp')
@@ -380,7 +380,7 @@ struct SpanExample {
 
 This example demonstrates how to use the [alt](#alt12) attribute to display a placeholder image in the **ImageSpan** component while loading a network image, available since API version 12.
 
-When using a network image, you need to apply for the **ohos.permission.INTERNET** permission. For details about how to apply for the permission, see [Declaring Permissions](../../../security/AccessToken/declare-permissions.md).
+The **ohos.permission.INTERNET** permission is required for using network images. For details about how to apply for a permission, see [Declaring Permissions](../../../security/AccessToken/declare-permissions.md).
 
 ```ts
 // xxx.ets
@@ -394,7 +394,7 @@ struct SpanExample {
   @State imageAlt: PixelMap | undefined = undefined;
 
   httpRequest() {
-    // Enter an image URL.
+    // Directly load the network address. Fill in a specific network image address.
     http.createHttp().request('https://www.example.com/xxx.png', (error: BusinessError, data: http.HttpResponse) => {
       if (error) {
         console.error(`http request failed with. Code: ${error.code}, message: ${error.message}`);
@@ -409,13 +409,13 @@ struct SpanExample {
         }
 
         let option: Record<string, number | boolean | ImageSize> = {
-          'alphaType': 0, // Alpha type.
-          'editable': false, // Whether the image is editable.
+          'alphaType': 0, // Transparency.
+          'editable': false, // Whether editable.
           'pixelFormat': 3, // Pixel format.
-          'scaleMode': 1, // Scale mode.
+          'scaleMode': 1, // Scale value.
           'size': { height: 100, width: 100 }
         };
-        // Create a PixelMap object through ImageSource.
+        // Create a PixelMap through ImageSource.
         imageSource.createPixelMap(option).then((pixelMap: PixelMap) => {
           console.info('image createPixelMap success');
           this.imageAlt = pixelMap;
@@ -429,13 +429,13 @@ struct SpanExample {
 
   build() {
     Column() {
-      Button('Obtain Network Image')
+      Button('Get network image')
         .onClick(() => {
           this.httpRequest();
         })
 
       Text() {
-        // Enter an image URL to load the image.
+        // Directly load the network address. Fill in a specific network image address.
         ImageSpan('https://www.example.com/xxx.png')
           .alt(this.imageAlt)
           .width(300)
@@ -460,8 +460,8 @@ struct Index {
   build() {
     Row() {
       Column() {
-        Text('Styled string with supportSvg2: false')
-        // Replace $r('app.media.ice') with the image resource file you use.
+        Text('Attribute string does not support svg2')
+        // Replace $r('app.media.ice') with the actual image resource file.
         Text() {
           ImageSpan($r('app.media.ice'))
             .width(50)
@@ -469,8 +469,8 @@ struct Index {
             .colorFilter(drawing.ColorFilter.createBlendModeColorFilter(
               drawing.Tool.makeColorFromResourceColor(Color.Blue), drawing.BlendMode.SRC_IN))
         }
-        Text('Styled string with supportSvg2: true')
-        // Replace $r('app.media.ice') with the image resource file you use.
+        Text('Attribute string supports svg2')
+        // Replace $r('app.media.ice') with the actual image resource file.
         Text() {
           ImageSpan($r('app.media.ice'))
             .width(50)
@@ -491,36 +491,41 @@ struct Index {
 
 ### Example 7: Setting Image Stretching
 
-This example shows how to stretch the **ImageSpan** image in different directions using the slice option of the [resizable](#resizable) attribute.
+This example shows how to stretch the **ImageSpan** image using the slice and lattice options of the [resizable](#resizable) attribute.
 
 Since API version 26.0.1, the **resizable** attribute is added.
 
 ```ts
+import { drawing } from '@kit.ArkGraphics2D';
+
 @Entry
 @Component
 struct ImageSpanResizablePage {
+  private xDivs: Array<number> = [1, 2, 200];
+  private yDivs: Array<number> = [1, 2, 200];
+  private fXCount: number = 3;
+  private fYCount: number = 3;
+  private drawingLattice: DrawingLattice =
+    drawing.Lattice.createImageLattice(this.xDivs, this.yDivs, this.fXCount, this.fYCount);
+
   build() {
     Column({ space: 20 }) {
-      Text('ImageSpan resizable Demo')
-        .fontSize(28)
-        .fontWeight(FontWeight.Bold)
-
-      Text('Use Text + ImageSpan and set the slice attribute of resizable to implement nine-grid stretching:')
-        .fontSize(28)
+      Text('Use Text + ImageSpan and set the slice and lattice attributes of resizable respectively to stretch the image: ')
+        .fontSize(18)
         .fontColor('#666666')
         .width('90%')
 
       Text() {
         Span('Original image\n')
-          .fontSize(28)
+          .fontSize(25)
         ImageSpan($r('app.media.landscape'))
           .width(200)
           .height(200)
-        Span('\nAfter setting Resizable\n')
-          .fontSize(28)
+        Span('\nAfter setting slice\n')
+          .fontSize(25)
         ImageSpan($r('app.media.landscape'))
-          .width(260)
-          .height(260)
+          .width(200)
+          .height(200)
           .resizable({
             slice: {
               left: '200px',
@@ -529,10 +534,17 @@ struct ImageSpanResizablePage {
               bottom: '20px'
             }
           })
+        Span('\nAfter setting lattice\n')
+          .fontSize(25)
+        ImageSpan($r('app.media.landscape'))
+          .width(200)
+          .height(200)
+          .resizable({
+            lattice: this.drawingLattice
+          })
       }
       .width('90%')
       .textAlign(TextAlign.Center)
-      .margin({ top: 10 })
     }
     .width('100%')
     .height('100%')
@@ -542,6 +554,4 @@ struct ImageSpanResizablePage {
 }
 ```
 
-
-
-<!--no_check-->
+![resizable](figures/imagespan-resizable.png)

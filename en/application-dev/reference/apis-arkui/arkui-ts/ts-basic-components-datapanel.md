@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8aa8522c1582655206875d9c89c21656113a2dda translatedAt=2026-09-03T03:49:11.036Z pushedAt=2026-09-07T07:10:01.719Z -->
+<!-- md-trans-meta sourceCommit=8f4c66aafffb0b7278b0d9a0923ce6936d3c76ff translatedAt=2026-12-07T11:47:34.905Z pushedAt=2026-12-08T02:15:02.829Z nl=1 -->
 
 The **DataPanel** component is used to display the proportions of multiple data items in a chart. It supports two display types: circle and linear. You can customize visual effects such as the color, shadow, and background. It is applicable to data visualization scenarios such as storage capacity, task progress, and resource proportions, helping users intuitively understand data distribution.
 
@@ -33,7 +33,7 @@ Creates a data panel component.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -88,7 +88,7 @@ Sets whether to disable the rotation and shadow effects for the data proportion 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                  |
 | ------ | ------- | ---- | ------------------------------------------------------ |
@@ -106,7 +106,7 @@ Sets an array of data segment colors.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                       |
 | ------ | ------------------------------------------------------------ | ---- | ----------------------------------------------------------- |
@@ -124,7 +124,7 @@ Sets the background color.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -142,7 +142,7 @@ Sets the stroke width of the border. This attribute does not take effect when th
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
@@ -161,7 +161,7 @@ Sets the shadow style. If this attribute is set, the shadow effect is controlled
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                       | Mandatory| Description                                                 |
 | ------ | ----------------------------------------------------------- | ---- | ----------------------------------------------------- |
@@ -208,13 +208,15 @@ constructor(colorStops: ColorStop[])
 
 Describes the linear gradient.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type| Mandatory| Description|
 | ------------- | ------- | ---- | -------- |
@@ -224,6 +226,8 @@ Describes the linear gradient.
 ## ColorStop<sup>10+</sup>
 
 Describes the gradient color stop.
+
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
