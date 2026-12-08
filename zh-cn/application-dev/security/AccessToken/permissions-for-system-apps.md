@@ -8699,7 +8699,21 @@
 **支持设备**：Car
 
 **起始版本**：26.0.0
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+允许应用调用跨OS互通相关API。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**支持设备**：Phone | Tablet
+ 
+**起始版本**：26.0.0
 
+**变更信息**：从API版本26.0.1 开始，增加支持在平板上申请。
+ 
 ## ohos.permission.TV_ACCESSORY_MANAGE
 
 允许系统应用查询与设置智慧屏配件信息。
@@ -10097,6 +10111,20 @@
 允许系统应用管理daemon服务。
 
 获取该权限后，系统应用可查询daemon服务信息、设置使能状态。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1 | Tablet
+ 
+**起始版本**：26.1.0
+ 
+## ohos.permission.ALLOW_PROFESSION_UPGRADE
+ 
+允许应用升级到专业版。
  
 **权限级别**：system_basic
  
