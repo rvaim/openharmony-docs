@@ -279,32 +279,32 @@ CustomDialog是自定义弹出框，可用于广告、中奖、警告、软件�
     
 
    <!-- @[index_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/IndexNew.ets) -->
-    
-    ``` TypeScript
-    @Entry
-    @Component
-    struct IndexNew {
-      // 请将$r('app.string.click_and_return')替换为实际资源文件，在本示例中该资源文件的value值为"点击返回"
-      @State message: string = $r('app.string.click_and_return');
-    
-      build() {
-        NavDestination() {
-          Column() {
-            Button(this.message)
-              .type(ButtonType.Capsule)
-              .onClick(() => {
-                this.getUIContext().getRouter().back({
-                  url: 'pages/Index',
-                  params: {
-                    info: 'Hello World'
-                  }
-                });
-              })
-          }.width('100%').height('100%').margin({ top: 20 })
-        }
-      }
-    }
-    ```
+   
+   ``` TypeScript
+   @Entry
+   @Component
+   struct IndexNew {
+     // 请将$r('app.string.click_and_return')替换为实际资源文件，在本示例中该资源文件的value值为"点击返回"
+     @State message: string = $r('app.string.click_and_return');
+   
+     build() {
+       NavDestination() {
+         Column() {
+           Button(this.message)
+             .type(ButtonType.Capsule)
+             .onClick(() => {
+               this.getUIContext().getRouter().back({
+                 url: 'pages/Index',
+                 params: {
+                   info: 'Hello World'
+                 }
+               });
+             })
+         }.width('100%').height('100%').margin({ top: 20 })
+       }
+     }
+   }
+   ```
     
    
    ![DialogRouter](figures/DialogRouter.gif)
