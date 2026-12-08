@@ -106,7 +106,7 @@
 
 控件命令通过整数节点ID寻址目标组件，节点ID来自最新采集结果或节点查询接口，因此提交命令前需要先定位目标节点。打开示例工程，选择需要操作的组件。页面为当前目标设置统一的字符串标识commandTarget。提交时通过控件树查找该标识，读取真实整数节点ID，再使用同一个[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)提交命令。也可不采集控件树直接获取节点ID，见[不采集控件树时如何获取目标节点ID](#不采集控件树时如何获取目标节点id)。
 
-节点定位逻辑可以参考[采集控件树信息](ndk-ui-info-collect-tree.md#解析结果并从页面调用)中的解析与查找函数。页面变化后应重新定位，不缓存旧节点ID作为长期有效引用；上下文获取与复用仍需遵循[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)中的限制。
+节点定位逻辑可以参考[解析控件树采集结果](ndk-ui-info-collect-tree.md#解析控件树采集结果)中的解析与查找函数。页面变化后应重新定位，不缓存旧节点ID作为长期有效引用；上下文获取与复用仍需遵循[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)中的限制。
 
 ### 构造控件命令
 
@@ -119,7 +119,7 @@ Arguments、ReadNodeId、GetContext、AddPending、RejectSubmission及参数计�
 ``` C++
 napi_value InjectCommand(napi_env env, napi_callback_info info)
 {
-    napi_value args[3];
+    napi_value args[COMMAND_ARG_COUNT];
     if (!Arguments(env, info, COMMAND_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -182,7 +182,7 @@ void OnCommand(OH_ArkUI_NativeModule_UIEventInjection_ResultCode resultCode, voi
     if (napi_create_object(env, &result) == napi_ok && NumberProperty(env, result, "result", resultCode)) {
         napi_resolve_deferred(env, job->deferred, result);
     } else {
-        Reject(job, "command bridge", -1);
+        Reject(job, "command bridge", BRIDGE_ERROR);
     }
     napi_close_handle_scope(env, scope);
 }
@@ -198,7 +198,7 @@ void OnCommand(OH_ArkUI_NativeModule_UIEventInjection_ResultCode resultCode, voi
 export const injectCommand: (context: UIContext, nodeId: number, command: string) => Promise<CommandResult>;
 ```
 
-示例的submit方法从页面事件发起请求。collectTree、parseTree、requireNodeId及failure的导入和页面状态定义位于示例完整工程中，以下片段摘自该方法。
+示例的submit方法从页面事件发起请求。collectTree、injectCommand、parseTree、requireNodeId及failure的导入和页面状态定义位于示例完整工程中，以下片段摘自该方法。
 
 <!-- @[ui_command_submit_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/CommandPage.ets) -->
 
@@ -208,10 +208,10 @@ private async submit(): Promise<void> {
   this.busy = true;
   this.status = 'pending';
   try {
-    const context = this.getUIContext();
-    const tree = parseTree(nativeUi.collectTree(context, FULL_TREE));
-    const id = requireNodeId(tree, 'commandTarget');
-    const value = await nativeUi.injectCommand(context, id, this.command);
+    const context: UIContext = this.getUIContext();
+    const tree: TreeEnvelope = parseTree(collectTree(context, FULL_TREE));
+    const id: number = requireNodeId(tree, 'commandTarget');
+    const value: CommandResult = await injectCommand(context, id, this.command);
     if (this.active) { this.status = `result=${value.result}; node=${id}`; }
   } catch (error) {
     if (this.active) { this.status = failure(error); }

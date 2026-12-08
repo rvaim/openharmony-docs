@@ -129,7 +129,7 @@
 **约束与限制**
 
 - 完成回调返回成功不代表已满足后续复制条件。
-- copy命令不会自动选择全部文本，执行请先确认组件内文本选择区域符合预期后再提交copy命令。
+- copy命令不会自动选择全部文本，执行前请先确认组件内文本选择区域符合预期后再提交copy命令。
 - 文本选择区域指文本组件中一段起点小于终点的连续文本区间，可由用户长按或拖拽等选择操作、组件选区接口或[selectText](#selecttext)命令确认，组件将其呈现为高亮并显示手柄和选择菜单，copy命令默认复制该区间内的文本；Text组件选区的生效条件见[selection](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#selection11)属性。
 
 ### setText
@@ -406,7 +406,7 @@
   | fadingEdge                            | boolean         | 是否启用渐隐边缘。true表示启用，false表示未启用。                                 |
   | fadingEdgeLength                      | string          | 渐隐边缘长度，保留单位。                                       |
   | clipContent                           | string          | 裁剪模式：DEFAULT、CONTENT_ONLY、BOUNDARY、SAFE_AREA或CUSTOM。 |
-  | contentStartOffset / contentEndOffset | string / number | 公共滚动偏移配置，表示内容主轴起始和结束处的预留偏移。<br/>**说明：**Scroll组件该字段输出为带vp单位的字符串，List组件输出为px数值，解析时需按节点类型做类型兼容。 |
+  | contentStartOffset / contentEndOffset | string / number | 公共滚动偏移配置，表示内容主轴起始和结束处的预留偏移。<br/>**说明：** Scroll、Grid和WaterFlow组件该字段输出为带vp单位的字符串，List组件输出为px数值，解析时需按节点类型做类型兼容。 |
 
 - 内置滚动条字段
 
