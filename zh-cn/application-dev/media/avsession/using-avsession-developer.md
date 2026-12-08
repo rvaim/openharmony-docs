@@ -677,49 +677,6 @@ status: active
   示例代码如下所示：
 
   <!-- @[occupy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/Occupy.ets) -->
-  
-  ``` TypeScript
-  import { avSession as AVSessionManager } from '@kit.AVSessionKit';
-  // ...
-  
-  @Entry
-  @Component
-  struct Index {
-    @State message: string = 'hello world';
-    // ...
-  
-    build() {
-      Column() {
-        // ...
-        Text(this.message)
-          .onClick(async () => {
-            try {
-              let context = this.getUIContext().getHostContext() as Context;
-              // 模块A：创建会话并注册抢占监听。
-              let type: AVSessionManager.AVSessionType = 'audio';
-              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
-              session.onOccupiedLost((moduleName: string) => {
-                console.info(`Session is occupied by: ${moduleName}, stop current business.`);
-                // 模块A停止当前播放业务。
-              });
-              await session.activate();
-  
-              // 模块B：获取已有会话并抢占。
-              let existingSession = await AVSessionManager.getAVSession(context);
-              await existingSession.occupy('video_module');
-              // 模块B设置新的元数据和播放状态。
-              // ...
-            } catch (err) {
-              console.error(`AVSession occupy Error: Code: ${err.code}, message: ${err.message}`);
-              // ...
-            }
-          })
-      }
-      .width('100%')
-      .height('100%')
-    }
-  }
-  ```
 
 ## 相关实例
 
