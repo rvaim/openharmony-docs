@@ -1498,7 +1498,7 @@ Failed to set the state because dynamic USB control is not enabled.
 
 先通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
 
-## 9201060 文件不存在
+## 9201060 字体文件不存在
 
 **错误信息**
 
