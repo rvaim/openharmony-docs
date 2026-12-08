@@ -2642,6 +2642,7 @@ systemManager.installFont(fontPath).then(() => {
 uninstallFont(fullName: string): Promise&lt;void&gt;
 
 根据字体名称从系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
+
 可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取用户安装的字体列表数据。
 
 **起始版本：** 26.1.0
