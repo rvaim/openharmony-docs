@@ -22,11 +22,11 @@ XMP路径用于定位元数据中的具体标签。路径由以下语法构件�
 
 | 语法类别 | 说明 | 示例 |
 | --- | --- | --- |
-| 基本属性路径 | 使用`:`将命名空间前缀和标签名分隔开。 | `dc:title`表示Dublin Core命名空间中的title字段。 |
+| 基本属性路径 | 使用`:`将命名空间前缀和标签名分隔开。 | `dc:title`表示Dublin Core命名空间中的title标签。 |
 | 数组索引 | 使用`[]`配合从1起始的索引值定位元素，或使用`last()`访问最后一个元素。 | `dc:subject[2]`表示第二个元素；`dc:subject[last()]`表示最后一个元素。 |
-| 结构体成员 | 使用`/`指定结构体成员。 | `exif:Flash/exif:Fired`表示exif:Flash字段的Fired成员。 |
+| 结构体成员 | 使用`/`指定结构体成员。 | `exif:Flash/exif:Fired`表示exif:Flash标签的Fired成员。 |
 | 限定符访问 | 使用`/?`指定限定符。也常用于访问多语言文本数组中元素的语言属性。 | `dc:title/?book:lastUpdated`表示title的book:lastUpdated限定符；`dc:title[1]/?xml:lang`表示第一个多语言文本元素的语言限定符。 |
-| 命名空间前缀<br>（仅rootPath支持） | 仅指定命名空间前缀，遍历该命名空间下所有标签。 | `dc`遍历Dublin Core命名空间下的全部字段。 |
+| 命名空间前缀<br>（仅rootPath支持） | 仅指定命名空间前缀，遍历该命名空间下所有标签。 | `dc`遍历Dublin Core命名空间下的全部标签。 |
 
 ## registerXMPNamespace
 
@@ -58,7 +58,7 @@ registerXMPNamespace(xmpNamespace: XMPNamespace): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. Invalid namespace format. <br>2. The uri is already registered. <br>3. The prefix is already registered. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. Invalid namespace format. <br>2. The uri is already registered. <br>3. The prefix is already registered. |
 
 **示例：**
 
@@ -111,7 +111,7 @@ setValue(path: string, type: XMPTagType, value?: string): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. <br>3. The path does not match the type. <br>4. The value is invalid for the type. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. <br>3. The path does not match the type. <br>4. The value is invalid for the type. |
 
 **示例：**
 
@@ -162,7 +162,7 @@ getTag(path: string): Promise\<XMPTag | null>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
 
 **示例：**
 
@@ -213,7 +213,7 @@ removeTag(path: string): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
 
 **示例：**
 
@@ -261,7 +261,7 @@ enumerateTags(callback: (path: string, tag: XMPTag) => boolean, rootPath?: strin
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
 
 **示例：**
 
@@ -322,7 +322,7 @@ getTags(rootPath?: string, options?: XMPEnumerateOptions): Promise\<Record\<stri
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
 
 **示例：**
 
@@ -431,7 +431,7 @@ setBlob(buffer: ArrayBuffer): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid argument. Possible causes: <br>1. The buffer is empty or invalid. |
+| 7600206 | Invalid parameter. Possible causes: <br>1. The buffer is empty or invalid. |
 
 **示例：**
 
