@@ -353,7 +353,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 
 ### Frag Varying输入契约
 
-自定义frag搭配默认vert使用时，必须与引擎内置vert的输出（varying）保持一致。引擎vert向frag传递以下varying变量，自定义frag需按相同的location声明对应的输入：
+自定义frag搭配默认vert使用时，必须与引擎内置vert的输出保持一致。引擎vert向frag传递以下varying变量，自定义frag需按相同的location声明对应的输入：
 
 | location | 输入名 | 类型 | 限定符 | 说明 |
 | :------: | :----: | :--: | :----: | :--- |
@@ -376,7 +376,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 **Set 0 — 全局数据（相机、光照等）**
 
 | binding | uniform block名 | 结构体类型 | 说明 |
-| :------:| :-------------: | :-------: | :--- |
+| :------: | :-------------: | :-------: | :--- |
 | 0 | uCameraMatrices | DefaultCameraMatrixStruct[] | 相机矩阵（view/proj/viewProj及逆矩阵、上一帧矩阵、阴影矩阵等） |
 | 1 | uGeneralStructData | DefaultMaterialGeneralDataStruct | 通用数据（相机索引、视口尺寸、时间等） |
 | 2 | uEnvironmentStructData | DefaultMaterialEnvironmentStruct | 环境光照数据 |
@@ -387,7 +387,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 **Set 1 — 实例/材质数据**
 
 | binding | uniform block名 | 结构体类型 | 说明 |
-| :------:| :-------------: | :-------: | :--- |
+| :------: | :-------------: | :-------: | :--- |
 | 0 | uMeshStructData | DefaultMaterialMeshStruct | 网格变换矩阵（per-instance world/normalWorld/prevWorld） |
 | 1 | uObjectSkinStructData | DefaultMaterialSkinStruct | 蒙皮关节矩阵 |
 | 2 | uMaterialStructData | DefaultMaterialMaterialStruct | 材质因子数据 |
@@ -396,7 +396,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 
 #### Push Constant
 
-引擎向vert和frag共享同一push constant（8字节），自定义vert需声明占位：
+引擎向vert和frag共享同一Push Constant（8字节），自定义vert需声明占位：
 
 | 字段 | 类型 | 说明 |
 | :--- | :--- | :--- |
@@ -405,7 +405,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 
 #### 特化常量（Specialization Constants）
 
-引擎按draw call注入以下特化常量，自定义vert需声明对应项：
+引擎按DrawCall注入以下特化常量，自定义vert需声明对应项：
 
 | constant_id | 常量名 | 类型 | 默认值 | 说明 |
 | :---------: | :----: | :--: | :----: | :--- |
