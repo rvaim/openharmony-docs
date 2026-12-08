@@ -35,7 +35,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
    ```json
    "vert": "appshaders://yourDir/yourShader.vert.spv"
    ```
-    其中yourDir/yourShader.vert.spv是用户使用的shader文件在文件沙箱中的路径。
+   其中yourDir/yourShader.vert.spv是用户使用的shader文件在文件沙箱中的路径。
   - 路径前缀说明：vert和frag字段支持以下两种路径前缀：
     - `3dshaders://`：引擎内置着色器路径，只读，不可写入，存放core3d_dm_fw等内置着色器。使用默认vert或frag时使用此前缀。
     - `appshaders://`：应用自定义着色器路径，对应应用HAP包rawfile资源。自定义着色器文件需放在此前缀下，不能使用`3dshaders://`。
