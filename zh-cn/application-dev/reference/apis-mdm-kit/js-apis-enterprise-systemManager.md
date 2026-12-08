@@ -2581,6 +2581,7 @@ try {
 installFont(path: string): Promise&lt;void&gt;
 
 将指定路径下的字体文件安装到系统字体库中。使用Promise异步回调。
+
 > **说明：**
 > - 支持安装的字体文件最大数量为200，其中PC/2in1支持安装的字体文件最大数量为800。
 > - 支持安装的字体文件大小最大1G。
@@ -2603,7 +2604,7 @@ installFont(path: string): Promise&lt;void&gt;
 
 | 类型                    | 说明                     |
 | --------------------- | ---------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -2663,7 +2664,7 @@ uninstallFont(fullName: string): Promise&lt;void&gt;
 
 | 类型                    | 说明                     |
 | --------------------- | ---------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
