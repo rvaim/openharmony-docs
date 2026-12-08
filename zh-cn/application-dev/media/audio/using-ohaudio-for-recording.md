@@ -41,6 +41,7 @@ target_link_libraries(sample PUBLIC libohaudio.so)
 
 ``` C++
 #include <ohaudio/native_audiocapturer.h>
+#include <ohaudio/native_audio_stream_manager.h>
 #include <ohaudio/native_audiostreambuilder.h>
 ```
 
