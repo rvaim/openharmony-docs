@@ -1123,12 +1123,12 @@ hiAppEvent.configure(config2);
 | 名称       | 类型    | 只读 | 可选 | 说明                                         |
 | ---------- | ------- | ---- | ---- | ------------------------------------------ |
 | mainThreadJankPolicy | [MainThreadJankPolicy](#mainthreadjankpolicy22) | 否 | 是   | 主线程超时事件配置策略。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| scrollJankPolicy | [ScrollJankPolicy](#scrolljankpolicy2610) | 否 | 是   | 滑动丢帧事件配置策略。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | cpuUsageHighPolicy | [CpuUsageHighPolicy](#cpuusagehighpolicy22) | 否 | 是   | CPU高负载事件配置策略。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | appCrashPolicy<sup>24+</sup> | [AppCrashPolicy](#appcrashpolicy24) | 否 | 是   | 崩溃事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | appFreezePolicy<sup>24+</sup> | [AppFreezePolicy](#appfreezepolicy24) | 否 | 是   | 应用冻屏事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | resourceOverlimitPolicy<sup>24+</sup> | [ResourceOverlimitPolicy](#resourceoverlimitpolicy24) | 否 | 是   | 资源泄漏事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | addressSanitizerPolicy<sup>24+</sup> | [AddressSanitizerPolicy](#addresssanitizerpolicy24) | 否 | 是   | 地址越界事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
+| scrollJankPolicy | [ScrollJankPolicy](#scrolljankpolicy2610) | 否 | 是   | 滑动丢帧事件配置策略。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 
 ## MainThreadJankPolicy<sup>22+</sup>
@@ -1147,20 +1147,6 @@ hiAppEvent.configure(config2);
 | reportTimesPerApp | number | 否 | 是 | 同一个应用的PID一个生命周期内，主线程超时采样上报次数。一个生命周期内只能设置一次。<br>默认值：1，单位：次。<br>每分钟上报次数范围：[1, 3]。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | autoStopSampling | boolean | 否 | 是 | 主线程超时结束时，是否自动停止采样主线程堆栈。<br>true: 超时结束或达到设置的采样次数，停止采样。<br>false：达到设置的采样次数时停止采样。<br>默认值：false。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | enableEventHandlerDump | boolean | 否 | 是 | 主线程超时发生时，是否采集EventHandler任务队列信息。<br>true：使能采集EventHandler任务队列信息。<br>false：不使能采集EventHandler任务队列信息。<br>默认值：false。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
-
-## ScrollJankPolicy
-
-提供滑动丢帧事件配置策略的定义。
-
-**起始版本**：26.1.0
-
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
-
-| 名称       | 类型    | 只读 | 可选 | 说明                                         |
-| ---------- | ------- | ---- | ---- | ------------------------------------------ |
-| scrollJankThreshold | number | 否 | 是 | 滑动丢帧检测阈值。单位：毫秒，默认值：50，取值范围：[33, 500]。<br>当应用主线程或RenderService绘制流程的最大单帧耗时超过该阈值时，触发滑动丢帧事件上报。<br>若设置值在阈值范围外，系统将取用上次设置值，上次没有设置则为默认值50。 |
 
 ## CpuUsageHighPolicy<sup>22+</sup>
  
@@ -1234,6 +1220,20 @@ hiAppEvent.configure(config2);
 | 名称       | 类型    | 只读 | 可选 | 说明     |
 | ---------- | ------- | ---- | ---- | ------------- |
 | pageSwitchLogEnable    | boolean | 否 | 是   | 是否使能地址越界事件的页面切换日志。<br>true：使能地址越界事件的页面切换日志。<br>false：不使能地址越界事件的页面切换日志。<br>默认值：false。<br>**说明**：应用每次使能行为只在应用当前生命周期生效，在同一生命周期内，以最后一次成功调用的使能状态为准。应用重启后，需要重新设置使能状态。 |
+
+## ScrollJankPolicy
+
+提供滑动丢帧事件配置策略的定义。
+
+**起始版本**：26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
+
+| 名称       | 类型    | 只读 | 可选 | 说明                                         |
+| ---------- | ------- | ---- | ---- | ------------------------------------------ |
+| scrollJankThreshold | number | 否 | 是 | 滑动丢帧检测阈值。单位：毫秒，默认值：50，取值范围：[33, 500]。<br>当应用主线程或RenderService绘制流程的最大单帧耗时超过该阈值时，触发滑动丢帧事件上报。<br>若设置值在阈值范围外，系统将取用上次设置值，上次没有设置则为默认值50。 |
 
 ## Processor<sup>11+</sup>
 
