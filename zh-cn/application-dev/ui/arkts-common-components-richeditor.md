@@ -1,4 +1,4 @@
-# 富文本编辑（RichEditor）
+# 富文本编辑 (RichEditor)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @xiangyuan6-->

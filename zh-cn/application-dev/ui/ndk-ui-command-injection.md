@@ -110,7 +110,7 @@
 
 ### 构造控件命令
 
-示例的 `InjectCommand` 是自行定义的NAPI桥接函数。它读取 Context、节点 ID 和 JSON 字符串，创建 `JSONWrapper` 对象后调用公开接口，并在调用返回后销毁自建 `JSONWrapper` 对象。示例中 64 KiB 的命令大小限制仅为应用层示例约束，并非平台本身新增的规格限制。
+示例的`InjectCommand`是自行定义的NAPI桥接函数。它读取Context、节点ID和JSON字符串，创建`JSONWrapper`对象后调用公开接口，并在调用返回后销毁自建`JSONWrapper`对象。示例中64KiB的命令大小限制仅为应用层示例约束，并非平台本身新增的规格限制。
 
 Arguments、ReadNodeId、GetContext、AddPending、RejectSubmission及参数计数与下标常量等辅助定义均位于同一源文件中。它们分别处理桥接参数、上下文复用和Promise任务，不属于SDK新增接口。
 

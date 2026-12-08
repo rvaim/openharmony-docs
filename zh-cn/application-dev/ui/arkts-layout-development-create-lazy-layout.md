@@ -368,7 +368,7 @@ List({ space: 10 }) {
 
 ## 混合布局
 
-- 直接组合多种懒加载布局容器
+- 直接组合多种懒加载布局容器。
 
 通过将多种懒加载布局容器组合在同一个可滚动父组件中使用，可以灵活实现混合布局。
 
@@ -557,7 +557,7 @@ export struct ListNestedLazyLayout {
 
 ![list-nested-lazy-layout.gif](figures/list-nested-lazy-layout.gif)
 
-- 通过LazyColumnLayout嵌套组合多种懒加载布局容器
+- 通过LazyColumnLayout嵌套组合多种懒加载布局容器。
 
 利用LazyColumnLayout的嵌套能力，可以进一步实现更复杂的混合布局。例如，在一个页面中同时包含线性列表、网格和瀑布流三种排列方式的内容区域。
 

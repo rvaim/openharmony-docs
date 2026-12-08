@@ -1034,7 +1034,7 @@ export struct RequestFocusExample {
 
 ## 主动获焦/失焦
 
-- 使用FocusController中的方法
+- 使用FocusController中的方法。
 
   更推荐使用FocusController中的requestFocus主动获取焦点。优势如下：
   - 当前帧生效，避免被下一帧组件树变化影响。
@@ -1053,7 +1053,7 @@ export struct RequestFocusExample {
   ```
   清除焦点，将焦点强制转移到层级页面根容器节点，焦点链路上其他节点失焦。
 
-- 使用focusControl中的方法
+- 使用focusControl中的方法。
   ```ts
   requestFocus(value: string): boolean
   ```
