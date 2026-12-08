@@ -1045,6 +1045,151 @@ int main(void)
 }
 ```
 
+## getappuid
+
+`getappuid`是OpenHarmony扩展接口，用于返回调用进程的应用用户标识符（app uid），不属于POSIX标准接口。
+
+**引用文件：** `<unistd.h>`
+
+**函数原型：**
+
+```c
+uid_t getappuid(void);
+```
+
+接口返回当前进程的app uid。`musl_extended_function`是musl的编译期构建开关（对应宏`MUSL_EXTERNAL_FUNCTION`），由系统镜像构建配置决定，应用侧无法在运行时开启或关闭。默认关闭，关闭时`getappuid()`等价于`getuid()`。
+
+当`musl_extended_function`启用时，`getappuid()`通过access token框架查询当前为该进程维护的app uid，该值可由`setappuid()`修改。若`setappuid()`从未被调用，返回值为框架初始分配的app uid，其具体值取决于框架实现，调用者不应做假设。当`musl_extended_function`禁用时，`getappuid()`等价于`getuid()`，返回调用进程的用户ID，不修改`errno`。
+
+当`musl_extended_function`启用但access token框架查询失败（驱动不可用或ioctl失败）时，`getappuid()`回退为`getuid()`，返回调用进程的用户ID，并将`errno`设置为`ENOTSUP`，表示access token机制不可用，接口已回退为`getuid()`。
+
+在成功路径（access token查询成功）上，`getappuid()`保持调用前的`errno`值不变。由于成功路径不修改`errno`，若需通过`errno`判定是否走了回退路径，必须在调用前将`errno`置0；置0会清除此前调用遗留的错误状态，建议在独立的判定片段中使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| uid_t | 返回应用用户标识符。回退时返回进程用户ID并将`errno`设为`ENOTSUP`。 |
+
+**错误码：**
+
+| 错误码 | 原因 | 处理措施 |
+| --- | --- | --- |
+| ENOTSUP | `musl_extended_function`已启用，但access token驱动不可用或ioctl查询失败，`getappuid()`回退为`getuid()`，返回进程用户ID而非app uid。 | 检查access token驱动是否可用，或按进程用户ID处理。 |
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe | AS-Unsafe（请勿在信号处理函数中调用） |
+
+> **说明：**
+>
+> 返回值可能是进程用户ID而非app uid，且接口无失败返回值。需通过调用前清零`errno`、调用后检查`ENOTSUP`来判定是否走了回退路径。
+
+**示例：**
+
+```c
+#include <unistd.h>
+#include <stdio.h>
+#include <errno.h>
+
+int main(void)
+{
+    /* 成功路径保持调用前errno不变，故检测回退前需清errno */
+    errno = 0;
+    uid_t appuid = getappuid();
+    if (errno == ENOTSUP) {
+        printf("fallback to getuid, returned process user id: %u\n", appuid);
+    } else {
+        printf("getappuid returned: %u\n", appuid);
+    }
+    return 0;
+}
+```
+
+## setappuid
+
+`setappuid`是OpenHarmony扩展接口，用于设置调用进程的应用用户标识符（app uid），不属于POSIX标准接口。
+
+**引用文件：** `<unistd.h>`
+
+**函数原型：**
+
+```c
+int setappuid(uid_t uid);
+```
+
+接口将调用进程的应用用户标识符设置为`uid`指定的值。`musl_extended_function`是musl的编译期构建开关（对应宏`MUSL_EXTERNAL_FUNCTION`），由系统镜像构建配置决定，应用侧无法在运行时开启或关闭。默认关闭，关闭时`setappuid()`等价于`setuid(uid)`。
+
+当`musl_extended_function`启用时，`setappuid()`将app uid变更同步应用到进程的所有线程。当`musl_extended_function`禁用时，`setappuid()`等价于`setuid(uid)`，设置调用进程的用户ID，返回`setuid()`的结果（成功返回0，失败返回-1并设置`errno`），除`setuid()`本身的行为外不额外修改`errno`。
+
+当`musl_extended_function`启用但首个执行变更的线程打开驱动或ioctl失败时，`setappuid()`回退为`setuid(uid)`，`errno`设为`ENOTSUP`。回退路径依赖`setuid()`。`setuid()`在应用沙箱中可能受seccomp策略拦截导致进程终止。排查方式参见[NDK涉及的musl libc接口使用限制的说明](guidance-on-ndk-libc-interfaces-affected-by-permissions.md)。
+
+> **警告：**
+>
+> 多线程进程中调用`setappuid()`时，若已有线程变更成功而另一线程变更失败，进程会被`SIGKILL`立即终止，不可捕获且不可恢复。该风险在`musl_extended_function`启用与禁用（默认）时均存在——禁用时`setappuid()`等价于`setuid()`，其多线程同步实现同样会在部分线程失败时终止进程。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `uid` | 要设置的应用用户标识符。无效值可能导致`EINVAL`，详见错误码表。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| int | 成功时返回0；失败时返回-1，并设置`errno`指示错误。当多线程进程中已有线程成功变更而另一线程失败时，接口不返回，进程被`SIGKILL`终止。 |
+
+**错误码：**
+
+| 错误码 | 原因 | 处理措施 |
+| --- | --- | --- |
+| ENOTSUP | `musl_extended_function`已启用，但首个执行线程打开驱动或ioctl失败，`setappuid()`回退为`setuid()`。 | 检查access token驱动是否可用，或按`setuid()`的返回结果处理。 |
+| EPERM | 调用进程没有所需权限。由`setuid()`回退路径传播（`musl_extended_function`禁用或首个执行线程变更失败时）。 | 检查调用进程的权限。 |
+| EINVAL | `uid`参数无效。由`setuid()`回退路径传播。 | 检查`uid`参数的有效性。 |
+
+除上述错误码外，回退路径还会原样传递`setuid()`底层系统调用的`errno`，具体错误码取决于目标内核实现。
+
+由于成功路径不修改`errno`，若需通过`errno`判定是否走了回退路径，必须在调用前将`errno`置0；调用后`ret==0`且`errno==ENOTSUP`表示静默回退。
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe | AS-Unsafe（请勿在信号处理函数中调用） |
+
+> **说明：**
+>
+> 该接口专为`musl_extended_function`启用的场景设计。
+
+**示例：**
+
+```c
+#include <unistd.h>
+#include <stdio.h>
+#include <errno.h>
+#include <string.h>
+
+int main(void)
+{
+    uid_t uid = 180; /* 替换为实际需要设置的app uid */
+    /* ioctl成功路径不修改errno，故检测静默回退前需清errno */
+    errno = 0;
+    int ret = setappuid(uid);
+    if (ret == 0 && errno == ENOTSUP) {
+        printf("fallback to setuid, real uid changed (not app uid)\n");
+    } else if (ret == 0) {
+        printf("setappuid returned: %d, getappuid: %u\n", ret, getappuid());
+    } else {
+        printf("Failed to set app uid. ret = %d, errno = %d (%s)\n",
+               ret, errno, strerror(errno));
+    }
+    return 0;
+}
+```
+
 ## C23整数转换接口通用说明
 
 本节适用于`__isoc23_strtol`、`__isoc23_strtoul`、`__isoc23_strtoll`、`__isoc23_strtoull`、`__isoc23_strtoimax`、`__isoc23_strtoumax`、`__isoc23_wcstol`、`__isoc23_wcstoul`、`__isoc23_wcstoll`、`__isoc23_wcstoull`，以及带区域设置参数的`__isoc23_strtoll_l`、`__isoc23_strtoull_l`。
