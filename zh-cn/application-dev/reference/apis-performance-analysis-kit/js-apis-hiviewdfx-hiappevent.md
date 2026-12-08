@@ -1128,7 +1128,7 @@ hiAppEvent.configure(config2);
 | appFreezePolicy<sup>24+</sup> | [AppFreezePolicy](#appfreezepolicy24) | 否 | 是   | 应用冻屏事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | resourceOverlimitPolicy<sup>24+</sup> | [ResourceOverlimitPolicy](#resourceoverlimitpolicy24) | 否 | 是   | 资源泄漏事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
 | addressSanitizerPolicy<sup>24+</sup> | [AddressSanitizerPolicy](#addresssanitizerpolicy24) | 否 | 是   | 地址越界事件配置策略。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
-| scrollJankPolicy | [ScrollJankPolicy](#scrolljankpolicy2610) | 否 | 是   | 滑动丢帧事件配置策略。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| scrollJankPolicy | [ScrollJankPolicy](#scrolljankpolicy) | 否 | 是   | 滑动丢帧事件配置策略。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 
 ## MainThreadJankPolicy<sup>22+</sup>
@@ -1227,13 +1227,13 @@ hiAppEvent.configure(config2);
 
 **起始版本**：26.1.0
 
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.HiviewDFX.HiAppEvent
 
 | 名称       | 类型    | 只读 | 可选 | 说明                                         |
 | ---------- | ------- | ---- | ---- | ------------------------------------------ |
-| scrollJankThreshold | number | 否 | 是 | 滑动丢帧检测阈值。单位：毫秒，默认值：50，取值范围：[33, 500]。<br>当应用主线程或RenderService绘制流程的最大单帧耗时超过该阈值时，触发滑动丢帧事件上报。<br>若设置值在阈值范围外，系统将取用上次设置值，上次没有设置则为默认值50。 |
+| scrollJankThreshold | number | 否 | 是 | 滑动丢帧检测阈值。单位：毫秒，默认值：50，取值范围：[33, 500]。<br>当应用主线程最大单帧耗时超过该阈值时，触发滑动丢帧事件上报。<br>若设置值在阈值范围外，系统将取用上次设置值，上次没有设置则为默认值50。 |
 
 ## Processor<sup>11+</sup>
 
