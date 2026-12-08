@@ -224,7 +224,7 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_SessionOccupiedLost)(OH_
 
 **描述**
 
-会话被抢占的回调。当其他模块调用[OH_AVSession_Occupy](#oh_avsession_occupy)抢占会话时，已注册此回调的模块会收到通知。
+设置监听当前AVSession是否被抢占的回调。
 
 **起始版本：** 26.1.0
 
@@ -232,8 +232,8 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_SessionOccupiedLost)(OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | OH_AVSession实例指针。 |
-| const char* moduleName | 本次抢占会话的模块名。 |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
+| const char* moduleName | 本次抢占该会话的模块名。 |
 
 ### OH_AVSession_Create()
 
@@ -1027,7 +1027,7 @@ AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession* avsession, OH_
 
 **描述**
 
-注册监听当前AVSession是否被抢占的回调。
+设置监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。
 
 **起始版本：** 26.1.0
 
@@ -1036,7 +1036,7 @@ AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession* avsession, OH_
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
-| [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 需要被注册的回调。 |
+| [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 处理会话抢占事件的回调。 |
 
 **返回值：**
 
@@ -1052,7 +1052,7 @@ AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession* avsession, O
 
 **描述**
 
-取消监听当前AVSession是否被抢占的回调。
+取消监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。
 
 **起始版本：** 26.1.0
 
@@ -1061,7 +1061,7 @@ AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession* avsession, O
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
-| [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 需要被取消注册的回调。 |
+| [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 处理会话抢占事件的回调。当传入有效值时，取消对应的抢占事件监听，当传入为空时，取消当前进程所有的抢占事件监听。 |
 
 **返回值：**
 
@@ -1072,7 +1072,7 @@ AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession* avsession, O
 ### OH_AVSession_Occupy()
 
 ```c
-AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)
+AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, const char* moduleName)
 ```
 
 **描述**
@@ -1086,10 +1086,10 @@ AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
-| char* moduleName | 抢占会话的模块名，用于通知被抢占者抢占来源。可为nullptr。 |
+| const char* moduleName | 抢占会话的模块名，用于通知被抢占者抢占来源。当传入为空时，moduleName为空字符串。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>                AV_SESSION_ERR_INVALID_PARAMETER：<br>  1. 参数avsession为nullptr。<br> 2. 参数outputDeviceInfo为nullptr。 |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>                AV_SESSION_ERR_INVALID_PARAMETER：参数avsession为nullptr。<br> |
