@@ -60,6 +60,7 @@
 
    ```CMake
    # CMakeLists.txt中添加以下lib
+   libace_napi.z.so
    libudmf.so
    libpasteboard.so
    libhilog_ndk.z.so
