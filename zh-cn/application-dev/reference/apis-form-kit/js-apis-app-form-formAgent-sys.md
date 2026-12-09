@@ -417,7 +417,7 @@ try {
 
 requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 
-删除所属应用的已加桌的卡片，使用Promise异步回调。
+删除当前应用已添加到桌面的卡片，使用Promise异步回调。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
