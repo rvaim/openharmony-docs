@@ -32,6 +32,7 @@
     - [Class (WebDevicePermissionDelegate)](arkts-apis-webview-WebDownloadDelegate.md)
     - [Class (WebDevicePermissionQuery)](arkts-apis-webview-WebDevicePermissionQuery.md)
     - [Class (WebDevicePermissionRequest)](arkts-apis-webview-WebDevicePermissionRequest.md)
+    - [Class (WebDownloadDelegate)](arkts-apis-webview-WebDownloadDelegate.md)
     - [Class (WebDownloadItem)](arkts-apis-webview-WebDownloadItem.md)
     - [Class (WebDownloadManager)](arkts-apis-webview-WebDownloadManager.md)
     - [Class (WebHttpBodyStream)](arkts-apis-webview-WebHttpBodyStream.md)
