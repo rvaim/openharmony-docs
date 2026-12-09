@@ -9782,6 +9782,34 @@ Allows an application to subscribe to automotive cloud mobile service events.
 
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.CLUSTER_INFO_GET
+
+Allows an application to obtain cluster information from the vehicle.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.CLUSTER_INFO_SET
+
+Allows an application to send information to the vehicle cluster.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
 ## ohos.permission.vehicle.VEHICLE_POWER
 
 Allows a system application to subscribe to and query the vehicle cabin power status.
