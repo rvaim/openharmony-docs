@@ -369,7 +369,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 
 自定义vert需声明以下Uniform绑定布局、Push Constant和特化常量，引擎通过这些绑定注入相机矩阵、网格变换矩阵等数据。
 
-#### Uniform绑定布局
+**Uniform绑定布局**
 
 引擎通过以下两组描述符集（descriptor set）向vert注入数据：
 
@@ -394,7 +394,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 | 3 | uMaterialTransformStructData | DefaultMaterialTransformMaterialStruct | 材质变换数据 |
 | 4 | uMaterialUserStructData | DefaultMaterialUserMaterialStruct | 用户自定义材质数据 |
 
-#### Push Constant
+**Push Constant**
 
 引擎向vert和frag共享同一Push Constant（8字节），自定义vert需声明占位：
 
@@ -403,7 +403,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 | uLightProbeDataIndexData.lightProbeDataIndex | uint | 光探针数据索引 |
 | uViewMatrixIndex | uint | 视图矩阵索引（仅光探针烘焙vert使用） |
 
-#### 特化常量（Specialization Constants）
+**特化常量（Specialization Constants）**
 
 引擎按DrawCall注入以下特化常量，自定义vert需声明对应项：
 
@@ -414,11 +414,11 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 | 6 | CORE_SUBMESH_FLAGS | uint | 0 | 子网格标志位（蒙皮/速度/切线/顶点色/第二纹理坐标） |
 | 1 | CORE_MATERIAL_FLAGS | uint | 0 | 材质标志位（GPU实例化等） |
 
-#### 顶点变换输出
+**顶点变换输出**
 
 自定义vert完成顶点变换后，**必须使用`CORE_VERTEX_OUT`宏输出裁剪空间坐标**，不可直接赋值`gl_Position`。该宏会根据后端类型自动处理NDC Y轴翻转和Z轴范围映射（Vulkan: [0,1] → GL/GLES: [-1,1]），直接赋值`gl_Position`会导致GL/GLES后端画面翻转。变换链路为：通过`uMeshMatrix.mesh[instanceIdx].world`将顶点位置变换到世界空间，再通过`uCameras[cameraIdx].viewProj`变换到裁剪空间，最后传入`CORE_VERTEX_OUT`。其中`cameraIdx`通过`GetUnpackCameraIndex(uGeneralData)`获取。
 
-#### Varying输出契约
+**Varying输出契约**
 
 若自定义vert搭配默认frag使用，varying输出需使用以下location和类型：
 
