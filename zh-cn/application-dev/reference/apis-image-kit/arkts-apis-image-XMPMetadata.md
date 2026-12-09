@@ -58,7 +58,7 @@ registerXMPNamespace(xmpNamespace: XMPNamespace): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. Invalid namespace format. <br>2. The uri is already registered. <br>3. The prefix is already registered. |
+| 7600206 | Invalid argument. Possible causes: <br>1. Invalid namespace format. <br>2. The uri is already registered. <br>3. The prefix is already registered. |
 
 **示例：**
 
@@ -111,7 +111,7 @@ setValue(path: string, type: XMPTagType, value?: string): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. <br>3. The path does not match the type. <br>4. The value is invalid for the type. |
+| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. <br>3. The path does not match the type. <br>4. The value is invalid for the type. |
 
 **示例：**
 
@@ -162,7 +162,7 @@ getTag(path: string): Promise\<XMPTag | null>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
+| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
 
 **示例：**
 
@@ -213,7 +213,7 @@ removeTag(path: string): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
+| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The path syntax is invalid. |
 
 **示例：**
 
@@ -261,7 +261,7 @@ enumerateTags(callback: (path: string, tag: XMPTag) => boolean, rootPath?: strin
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
+| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
 
 **示例：**
 
@@ -322,7 +322,7 @@ getTags(rootPath?: string, options?: XMPEnumerateOptions): Promise\<Record\<stri
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
+| 7600206 | Invalid argument. Possible causes: <br>1. Namespace is not registered. <br>2. The rootPath syntax is invalid. |
 
 **示例：**
 
@@ -431,7 +431,7 @@ setBlob(buffer: ArrayBuffer): Promise\<void>
 
 | 错误码ID | 错误信息          |
 | ------- | ----------------- |
-| 7600206 | Invalid parameter. Possible causes: <br>1. The buffer is empty or invalid. |
+| 7600206 | Invalid argument. Possible causes: <br>1. The buffer is empty or invalid. |
 
 **示例：**
 
