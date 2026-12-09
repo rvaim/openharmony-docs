@@ -1,3 +1,19 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍Wi-Fi扫描的使用与管控规则，涵盖获取扫描结果、PNO低功耗扫描、周期扫描的触发条件以及扫描频次、设备温度等管控限制。"
+keywords:
+  - Wi-Fi扫描
+  - getScanInfoList
+  - wifiScanStateChange
+  - PNO扫描
+  - 周期扫描
+  - 扫描管控
+  - 扫描权限
+  - 扫描结果
+doctype: guide
+status: active
+---
+
 # Wi-Fi扫描开发指南
 
 <!--Kit: Connectivity Kit-->
