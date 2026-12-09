@@ -1,16 +1,7 @@
 ---
 kits: ["Connectivity Kit / 短距通信服务"]
 description: "介绍WLAN的基本概念、实现原理及三种工作模式：STA模式支持设备作为客户端接入路由网络，P2P模式实现设备间点对点直连，AP模式提供热点分享，帮助开发者理解WLAN能力边界并选择合适的开发模式。"
-keywords:
-  - WLAN
-  - Wi-Fi
-  - STA模式
-  - P2P
-  - Wi-Fi Direct
-  - AP模式
-  - 热点分享
-  - 802.11
-  - wifiManager
+keywords: [WLAN, Wi-Fi, STA模式, P2P, Wi-Fi Direct, AP模式, 热点分享, 802.11, wifiManager]
 doctype: guide
 status: active
 ---

@@ -1,16 +1,7 @@
 ---
 kits: ["Connectivity Kit / 短距通信服务"]
 description: "介绍设备以STA模式接入WLAN的开发方法，包括监听Wi-Fi开关状态、添加候选网络配置并连接指定网络、查询连接信息与信号强度的步骤与示例代码。"
-keywords:
-  - STA
-  - 候选网络
-  - addCandidateConfig
-  - connectToCandidateConfig
-  - wifiStateChange
-  - wifiConnectionChange
-  - getSignalLevel
-  - GET_WIFI_INFO权限
-  - 信号强度
+keywords: [STA, 候选网络, addCandidateConfig, connectToCandidateConfig, wifiStateChange, wifiConnectionChange, getSignalLevel, GET_WIFI_INFO权限, 信号强度]
 doctype: guide
 status: active
 ---

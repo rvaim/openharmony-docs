@@ -1,16 +1,7 @@
 ---
 kits: ["Connectivity Kit / 短距通信服务"]
 description: "汇总WLAN与Wi-Fi领域的常用术语，涵盖SSID、BSSID、WPA系列安全协议、SAE、MLO多链路操作、Captive Portal等概念定义，供开发者开发WLAN功能时查阅参考。"
-keywords:
-  - Wi-Fi术语
-  - SSID
-  - BSSID
-  - WPA3
-  - SAE
-  - MLO
-  - RSSI
-  - WAPI
-  - 强制门户
+keywords: [Wi-Fi术语, SSID, BSSID, WPA3, SAE, MLO, RSSI, WAPI, 强制门户]
 doctype: glossary
 status: active
 ---
