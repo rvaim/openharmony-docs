@@ -104,7 +104,7 @@ import {
   NodeSensitiveInputCallback,
   NodeSensitiveInputEventType,
   NodeSensitiveInputInfo
-} from '@kit.ArkUI';
+} from '@ohos.arkui.UIContext';
 
 @Entry
 @Component
