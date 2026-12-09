@@ -112,7 +112,7 @@ adaptToHandedness属性支持的组件范围如下。
 
 ## 与相关Kit的关系
 
-弹窗跟手中的智感握姿跟手能力，使用了多模态融合感知服务（Multimodal Awareness Kit）提供的握持手感知能力，并通过[@ohos.multimodalAwareness.motion (动作感知能力)](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md)模块向应用开放。该能力已内置于ArkUI弹窗组件，开发者设置跟手模式后即可直接使用。
+弹窗跟手中的智感握姿跟手能力内置于ArkUI弹窗组件，其使用的握持手感知能力由多模态融合感知服务（Multimodal Awareness Kit）提供；该服务对应用通过[@ohos.multimodalAwareness.motion (动作感知能力)](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md)模块开放。开发者设置跟手模式后即可直接使用。
 
 - 感知能力的提供方：智感握姿跟手使用的握持手状态由多模态融合感知服务提供（应用可通过motion模块的holdingHandChanged事件订阅同类状态，API version 20起），通过传感器数据结合识别算法输出；操作手状态来自ArkUI触摸事件中携带的操作手信息，不依赖感知服务。
 - 感知能力的消费方：智感握姿跟手场景下，ArkUI在弹窗弹出时自动查询握持手状态，并结合触摸事件记录的操作手状态确定偏移方向，应用无需自行订阅感知事件、无需编写偏移计算逻辑，仅声明ohos.permission.DETECT_GESTURE权限并设置adaptToHandedness属性即可。
