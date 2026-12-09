@@ -29,7 +29,6 @@
     - [AIPageResult](arkts-apis-webview-AIPageResult.md)
     - [Class (WebCookieManager)](arkts-apis-webview-WebCookieManager.md)
     - [Class (WebDataBase)](arkts-apis-webview-WebDataBase.md)
-    - [Class (WebDataBase)](arkts-apis-webview-WebDevicePermissionDelegate.md)
     - [Class (WebDevicePermissionDelegate)](arkts-apis-webview-WebDownloadDelegate.md)
     - [Class (WebDevicePermissionQuery)](arkts-apis-webview-WebDevicePermissionQuery.md)
     - [Class (WebDevicePermissionRequest)](arkts-apis-webview-WebDevicePermissionRequest.md)
