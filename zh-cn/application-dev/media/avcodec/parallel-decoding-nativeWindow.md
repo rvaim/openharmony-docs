@@ -77,41 +77,41 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 4. 注册NativeImage的回调函数。
 
-    注册OH_NativeImage的监听者OH_OnFrameAvailableListener，包括：
+   注册OH_NativeImage的监听者[OH_OnFrameAvailableListener](../../reference/apis-arkgraphics2d/capi-oh-nativeimage-oh-onframeavailablelistener.md)，包括：
 
-    - context 用户自定义的上下文信息；
-    - onFrameAvailable 有buffer可获取触发时的回调函数。
+   - context 用户自定义的上下文信息；
+   - onFrameAvailable 有buffer可获取触发时的回调函数。
 
-    ```c++
-    // onFrameAvailable实现。
-    static void onFrameAvailable()
-    {
-      OHNativeWindowBuffer *buffer = nullptr;
-      int fenceFd;
-      // 通过消费端的OH_NativeImage获取一个OHNativeWindowBuffer。
-      OH_NativeImage_AcquireNativeWindowBuffer(image, &buffer, &fenceFd);
-      // 通过OH_NativeImage实例将OHNativeWindowBuffer归还到buffer队列中。
-      OH_NativeImage_ReleaseNativeWindowBuffer(image, buffer, fenceFd);
-    }
-    
-    static void context()
-    {
-      // 开发者自定义的上下文信息。
-    }
+   ```c++
+   // onFrameAvailable实现。
+   static void OnFrameAvailable(void *context)
+   {
+       OH_NativeImage *image = static_cast<OH_NativeImage *>(context);
+       OHNativeWindowBuffer *buffer = nullptr;
+       int fenceFd = -1;
+       int32_t ret = OH_NativeImage_AcquireNativeWindowBuffer(image, &buffer, &fenceFd);
+       if (ret != NATIVE_ERROR_OK) {
+           return;
+       }
+       ret = OH_NativeImage_ReleaseNativeWindowBuffer(image, buffer, fenceFd);
+       if (ret != NATIVE_ERROR_OK) {
+           // 异常处理。
+       }
+   }
 
-    // 设置回调监听者。
-    OH_OnFrameAvailableListener listener = {&onFrameAvailable, &context};
-    // 设置帧可用回调。
-    ret = OH_NativeImage_SetOnFrameAvailableListener(image, listener);
-    if (ret != AV_ERR_OK) {
-        // 异常处理。
-    }
-    ```
+   // 设置回调监听者。
+   OH_OnFrameAvailableListener listener = {image, OnFrameAvailable};
+   // 设置帧可用回调。
+   ret = OH_NativeImage_SetOnFrameAvailableListener(image, listener);
+   if (ret != AV_ERR_OK) {
+       // 异常处理。
+   }
+   ```
 
-    > **说明：**
-    >
-    > 在此示例中，回调函数的实现仅仅是将buffer取出来并释放，开发者可以根据业务需求自行拓展。
-    >
+   > **说明：**
+   >
+   > 在此示例中，回调函数的实现仅仅是将buffer取出来并释放，开发者可以根据业务需求自行拓展。
+   >
 
 5. 配置解码器。
 
