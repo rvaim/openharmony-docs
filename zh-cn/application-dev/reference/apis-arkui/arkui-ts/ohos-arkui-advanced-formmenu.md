@@ -24,7 +24,7 @@
 >
 > 卡片具体开发指导请参考[卡片开发指南](../../../form/formkit-overview.md)。
 >
-> 从API version 18开始，建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)接口。
+> 从API版本26.1.0开始废弃，建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
 
 
 ## 导入模块
@@ -41,9 +41,11 @@ import { AddFormMenuItem } from '@kit.ArkUI';
 ## 属性
 不支持[通用属性](ts-component-general-attributes.md)。
 
-## AddFormMenuItem 
+## AddFormMenuItem<sup>(deprecated)</sup>
 
 AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
+
+> 从API版本12开始支持，从API版本26.1.0开始废弃。建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
 
 **装饰器类型：**@Builder
 
@@ -59,7 +61,9 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 | componentId    | string                          | 是   | 应用内功能组件ID，组件ID对应的界面与待添加的服务卡片界面相似。 |
 | options| [AddFormOptions](#addformoptions) | 否   | 添加卡片选项。                                                         |
 
-## AddFormOptions
+## AddFormOptions<sup>(deprecated)</sup>
+
+> 从API版本12开始支持，从API版本26.1.0开始废弃。建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -73,7 +77,9 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 | style           | [FormMenuItemStyle](#formmenuitemstyle)                                                                              | 否| 是  | 菜单自定义样式信息。|
 
 
-## FormMenuItemStyle
+## FormMenuItemStyle<sup>(deprecated)</sup>
+
+> 从API版本12开始支持，从API版本26.1.0开始废弃。建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
