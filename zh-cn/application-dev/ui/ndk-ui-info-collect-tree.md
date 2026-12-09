@@ -157,7 +157,7 @@
 
 ## 开发步骤
 
-以下步骤基于<!--PR1-->[UI信息采集和交互注入示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection)<!--PR1End-->，说明准备ArkUI_ContextHandle、创建并配置采集请求、执行同步或异步采集并解析结果的完整过程。示例工程由ArkTS侧页面事件发起采集，Native侧调用采集接口并把结果返回ArkTS侧解析；业务代码也可以完全位于Native侧，直接调用采集接口并解析结果。
+以下步骤基于<!--RP1-->[UI信息采集和交互注入示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection)<!--RP1End-->，说明准备ArkUI_ContextHandle、创建并配置采集请求、执行同步或异步采集并解析结果的完整过程。示例工程由ArkTS侧页面事件发起采集，Native侧调用采集接口并把结果返回ArkTS侧解析；业务代码也可以完全位于Native侧，直接调用采集接口并解析结果。
 
 示例工程实现控件树采集功能的整体架构如下图所示。
 
@@ -478,35 +478,35 @@ parseTree在解析后校验schemaVersion取值，拒绝不支持的协议版本�
 <!-- @[ui_tree_page_collect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/TreePage.ets) -->
 
 ```TypeScript
-private async collect(asynchronous: boolean): Promise<void> {
-  if (this.busy) { return; }
-  this.busy = true;
-  const options: TreeOptions = {
-    visibleOnly: this.visibleOnly, filterLayout: this.filterLayout,
-    filterOccluded: this.filterOccluded, occlusionThreshold: this.occlusionThreshold,
-    interaction: this.interaction, accessibility: this.accessibility,
-    visual: this.visual, functional: this.functional
-  };
-  try {
-    const context: UIContext = this.getUIContext();
-    const value: string = asynchronous ? await collectTreeAsync(context, options) : collectTree(context, options);
-    if (!this.active) { return; }
-    const tree: TreeEnvelope = parseTree(value);
-    const target: TreeNode | undefined = findNode(tree, 'treeTarget');
-    const hidden: TreeNode | undefined = findNode(tree, 'hiddenTarget');
-    const occluded: TreeNode | undefined = findNode(tree, 'occludedTarget');
-    const faint: TreeNode | undefined = findNode(tree, 'occludedFaintTarget');
-    this.status = `schema=${tree.schemaVersion}; target=${target !== undefined}; ` +
-      `hidden=${hidden !== undefined}; occluded=${occluded !== undefined}; ` +
-      `faint=${faint !== undefined}; nodes=${countNodes(tree)}`;
-    this.result = target === undefined ? value.slice(0, OUTPUT_LIMIT) :
-      JSON.stringify(target, null, 2).slice(0, OUTPUT_LIMIT);
-  } catch (error) {
-    if (this.active) { this.status = failure(error); }
-  } finally {
-    if (this.active) { this.busy = false; }
+  private async collect(asynchronous: boolean): Promise<void> {
+    if (this.busy) { return; }
+    this.busy = true;
+    const options: TreeOptions = {
+      visibleOnly: this.visibleOnly, filterLayout: this.filterLayout,
+      filterOccluded: this.filterOccluded, occlusionThreshold: this.occlusionThreshold,
+      interaction: this.interaction, accessibility: this.accessibility,
+      visual: this.visual, functional: this.functional
+    };
+    try {
+      const context: UIContext = this.getUIContext();
+      const value: string = asynchronous ? await collectTreeAsync(context, options) : collectTree(context, options);
+      if (!this.active) { return; }
+      const tree: TreeEnvelope = parseTree(value);
+      const target: TreeNode | undefined = findNode(tree, 'treeTarget');
+      const hidden: TreeNode | undefined = findNode(tree, 'hiddenTarget');
+      const occluded: TreeNode | undefined = findNode(tree, 'occludedTarget');
+      const faint: TreeNode | undefined = findNode(tree, 'occludedFaintTarget');
+      this.status = `schema=${tree.schemaVersion}; target=${target !== undefined}; ` +
+        `hidden=${hidden !== undefined}; occluded=${occluded !== undefined}; ` +
+        `faint=${faint !== undefined}; nodes=${countNodes(tree)}`;
+      this.result = target === undefined ? value.slice(0, OUTPUT_LIMIT) :
+        JSON.stringify(target, null, 2).slice(0, OUTPUT_LIMIT);
+    } catch (error) {
+      if (this.active) { this.status = failure(error); }
+    } finally {
+      if (this.active) { this.busy = false; }
+    }
   }
-}
 ```
 
 ## 常见问题
