@@ -150,8 +150,7 @@ async function showDeleteConfirm(context: common.UIAbilityContext): Promise<void
     // 步骤1：创建模态窗口
     let subWindow = await mainWindow.createSubWindowWithOptions('deleteConfirm', options);
     // 步骤2：加载确认弹窗页面并显示
-    let storage: LocalStorage = new LocalStorage();
-    subWindow.loadContent('pages/DeleteConfirm', storage, (err: BusinessError) => {
+    subWindow.loadContent('pages/DeleteConfirm', (err: BusinessError) => {
       if (err.code) {
         console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
