@@ -10,8 +10,8 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @Maxi_241437-->
-<!--Designer: @da_wei_li11-->
+<!--Owner: @liuyingying19-->
+<!--Designer: @liuyingying19-->
 <!--Tester: @chenhliang-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -59,7 +59,7 @@ lldb工具在SDK中的路径为`\ohos-sdk\[system]\native\llvm`，其中system�
 
 ```bash
 # 设置函数断点（支持模糊匹配）
-(lldb) breakpoint -f main.cpp -l 266
+(lldb) breakpoint set -f main.cpp -l 266
 # 设置条件断点（当x>100时触发）
 (lldb) breakpoint set -f main.cpp -l 20 -c '(x > 100)'
 # 列出所有断点
