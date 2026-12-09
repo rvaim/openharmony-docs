@@ -254,7 +254,6 @@ struct Index {
 ```
 
 ``` ts
-// index.d.ts
 // entry/src/main/cpp/types/libentry/Index.d.ts
 export const createNativeRoot: (content: Object) => void;
 export const destroyNativeRoot: () => void;
@@ -321,7 +320,7 @@ private:
 ```
 
 ``` cpp
-// CreateNode.h
+// NodeCreator.h
 #ifndef MYAPPLICATION_CREATENODE_H
 #define MYAPPLICATION_CREATENODE_H
 
@@ -375,7 +374,7 @@ napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info);
 ```
 
 ``` cpp
-// CreateNode.cpp
+// NodeCreator.cpp
 #include "CreateNode.h"
 
 #include <cstdint>
