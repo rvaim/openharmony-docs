@@ -42,8 +42,7 @@ Agent生成的事件包括系统Agent生成的事件，以及具有ohos.permissi
       {
         "name": "ohos.permission.CONTROL_COMPONENT"
       }
-    ],
-    // ···
+    ]
   }
 }
 ```
