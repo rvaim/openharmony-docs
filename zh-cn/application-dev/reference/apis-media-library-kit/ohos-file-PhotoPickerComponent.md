@@ -805,7 +805,8 @@ enterSearchPage(): Promise\<void>
 >
 > - 图片选择器组件已完成初始化，即[onPickerControllerReady](#photopickercomponent)回调已被触发。
 > - 图片选择器组件选项isSearchSupported设置为false，即搜索框由应用自绘。
-> 调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.SEARCH](#pickerstate)。
+
+调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.SEARCH](#pickerstate)。
 
 **起始版本：** 26.1.0
 
@@ -836,9 +837,11 @@ exitSearchPage(): Promise\<void>
 
 退出搜索页面，图片选择器组件返回首页宫格界面。
 
-> **前提条件：** 
+> **说明：** 
 >
-> 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br>调用成功后，图片选择器组件返回首页宫格界面，同时触发>[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
+> 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
+
+调用成功后，图片选择器组件返回首页宫格界面，同时触发>[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
 
 **起始版本：** 26.1.0
 
@@ -869,7 +872,7 @@ navigateBackInSearchPage(): Promise\<void>
 
 在搜索页面中返回上一级。等同于返回操作。
 
-> **前提条件：** 
+> **说明：** 
 >
 > 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
 
@@ -902,7 +905,7 @@ search(searchInfo: SearchInfo): Promise\<void>
 
 根据给定搜索信息触发图片选择器组件搜索，Picker内显示搜索结果页面。
 
-> **前提条件：**
+> **说明：**
 >
 > - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br>若图片选择器组件处于默认状态，需先调用[enterSearchPage](#entersearchpage)进入搜索状态。
 > - 搜索信息[searchInfo](#searchinfo)不为空。
@@ -1192,7 +1195,7 @@ Picker上次退出时现场的信息。
  
 | 名称 | 类型                                             | 只读 | 可选 | 说明      |
 | ---- | ------------------------------------------------ | ---- | ---- |---------|
-| smartEntity | [SmartEntity](#smartentity) | 否   | 是 | 标签关联的智能实体。可通过智能实体[id](#smartentity)执行关联搜索。 |
+| smartEntity | [SmartEntity](#smartentity) | 否   | 是 | 标签关联的智能实体。<br>可通过智能实体[id](#smartentity)执行关联搜索。 |
 
 ## DataType
 
