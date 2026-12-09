@@ -163,16 +163,18 @@
 
 表示音频采样格式的枚举。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称                                |  值    | 说明                       |
 | ---------------------------------- | ------ | -------------------------- |
-| SAMPLE_FORMAT_INVALID              | -1     | 无效格式。                 |
-| SAMPLE_FORMAT_U8                   | 0      | 无符号8位整数。            |
-| SAMPLE_FORMAT_S16LE                | 1      | 带符号的16位整数，小尾数。 |
-| SAMPLE_FORMAT_S24LE                | 2      | 带符号的24位整数，小尾数。 <br>由于系统限制，该采样格式仅部分设备支持，请根据实际情况使用。|
-| SAMPLE_FORMAT_S32LE                | 3      | 带符号的32位整数，小尾数。 <br>由于系统限制，该采样格式仅部分设备支持，请根据实际情况使用。|
-| SAMPLE_FORMAT_F32LE<sup>9+</sup>   | 4      | 带符号的32位浮点数，小尾数。 <br>由于系统限制，该采样格式仅部分设备支持，请根据实际情况使用。|
+| SAMPLE_FORMAT_INVALID              | -1     | 无效格式。                 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_FORMAT_U8                   | 0      | 无符号8位整数。            <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_FORMAT_S16LE                | 1      | 带符号的16位整数，小尾数。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_FORMAT_S24LE                | 2      | 带符号的24位整数，小尾数。 <br>由于系统限制，该采样格式仅部分设备支持，请根据实际情况使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_FORMAT_S32LE                | 3      | 带符号的32位整数，小尾数。 <br>由于系统限制，该采样格式仅部分设备支持，请根据实际情况使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_FORMAT_F32LE<sup>9+</sup>   | 4      | 带符号的32位浮点数，小尾数。 <br>由于系统限制，该采样格式仅部分设备支持，请根据实际情况使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## AudioErrors<sup>9+</sup>
 
@@ -197,47 +199,51 @@
 
 表示音频声道的枚举。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称      |  值       | 说明   |
 | --------- | -------- |------|
-| CHANNEL_1 | 1 | 单声道。 |
-| CHANNEL_2 | 2 | 双声道。 |
-| CHANNEL_3<sup>11+</sup> | 3 | 三声道。 |
-| CHANNEL_4<sup>11+</sup> | 4 | 四声道。 |
-| CHANNEL_5<sup>11+</sup> | 5 | 五声道。 |
-| CHANNEL_6<sup>11+</sup> | 6 | 六声道。 |
-| CHANNEL_7<sup>11+</sup> | 7 | 七声道。 |
-| CHANNEL_8<sup>11+</sup> | 8 | 八声道。 |
-| CHANNEL_9<sup>11+</sup> | 9 | 九声道。 |
-| CHANNEL_10<sup>11+</sup> | 10 | 十声道。 |
-| CHANNEL_12<sup>11+</sup> | 12 | 十二声道。 |
-| CHANNEL_14<sup>11+</sup> | 14 | 十四声道。 |
-| CHANNEL_16<sup>11+</sup> | 16 | 十六声道。 |
+| CHANNEL_1 | 1 | 单声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_2 | 2 | 双声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_3<sup>11+</sup> | 3 | 三声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_4<sup>11+</sup> | 4 | 四声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_5<sup>11+</sup> | 5 | 五声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_6<sup>11+</sup> | 6 | 六声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_7<sup>11+</sup> | 7 | 七声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_8<sup>11+</sup> | 8 | 八声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_9<sup>11+</sup> | 9 | 九声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_10<sup>11+</sup> | 10 | 十声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_12<sup>11+</sup> | 12 | 十二声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_14<sup>11+</sup> | 14 | 十四声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CHANNEL_16<sup>11+</sup> | 16 | 十六声道。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## AudioSamplingRate<sup>8+</sup>
 
 表示音频采样率的枚举（具体设备支持的采样率规格会存在差异）。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称              |  值    | 说明            |
 | ----------------- | ------ | --------------- |
-| SAMPLE_RATE_8000  | 8000   | 采样率为8000。单位为赫兹（Hz）。  |
-| SAMPLE_RATE_11025 | 11025  | 采样率为11025。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_12000 | 12000  | 采样率为12000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_16000 | 16000  | 采样率为16000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_22050 | 22050  | 采样率为22050。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_24000 | 24000  | 采样率为24000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_32000 | 32000  | 采样率为32000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_44100 | 44100  | 采样率为44100。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_48000 | 48000  | 采样率为48000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_64000 | 64000  | 采样率为64000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_88200<sup>12+</sup> | 88200  | 采样率为88200。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_96000 | 96000  | 采样率为96000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_176400<sup>12+</sup> | 176400  | 采样率为176400。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_192000<sup>12+</sup> | 192000  | 采样率为192000。单位为赫兹（Hz）。 |
-| SAMPLE_RATE_384000 | 384000  | 采样率为384000。单位为赫兹（Hz）<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| SAMPLE_RATE_8000  | 8000   | 采样率为8000。单位为赫兹（Hz）。  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_11025 | 11025  | 采样率为11025。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_12000 | 12000  | 采样率为12000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_16000 | 16000  | 采样率为16000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_22050 | 22050  | 采样率为22050。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_24000 | 24000  | 采样率为24000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_32000 | 32000  | 采样率为32000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_44100 | 44100  | 采样率为44100。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_48000 | 48000  | 采样率为48000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_64000 | 64000  | 采样率为64000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_88200<sup>12+</sup> | 88200  | 采样率为88200。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_96000 | 96000  | 采样率为96000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_176400<sup>12+</sup> | 176400  | 采样率为176400。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_192000<sup>12+</sup> | 192000  | 采样率为192000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_384000 | 384000  | 采样率为384000。单位为赫兹（Hz）<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## AudioEncodingType<sup>8+</sup>
 
@@ -270,59 +276,61 @@
 
 表示音频文件声道布局类型的枚举。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称                            |  值              | 说明                                          |
 | ------------------------------ | ---------------- | --------------------------------------------- |
-| CH_LAYOUT_UNKNOWN              | 0x0              | 未知声道布局。                                 |
-| CH_LAYOUT_MONO                 | 0x4              | 声道布局为MONO。                               |
-| CH_LAYOUT_STEREO               | 0x3              | 声道布局为STEREO。                             |
-| CH_LAYOUT_STEREO_DOWNMIX       | 0x60000000       | 声道布局为STEREO-DOWNMIX。                     |
-| CH_LAYOUT_2POINT1              | 0xB              | 声道布局为2.1。                                |
-| CH_LAYOUT_3POINT0              | 0x103            | 声道布局为3.0。                                |
-| CH_LAYOUT_SURROUND             | 0x7              | 声道布局为SURROUND。                           |
-| CH_LAYOUT_3POINT1              | 0xF              | 声道布局为3.1。                                |
-| CH_LAYOUT_4POINT0              | 0x107            | 声道布局为4.0。                                |
-| CH_LAYOUT_QUAD                 | 0x33             | 声道布局为QUAD。                               |
-| CH_LAYOUT_QUAD_SIDE            | 0x603            | 声道布局为QUAD-SIDE。                          |
-| CH_LAYOUT_2POINT0POINT2        | 0x3000000003     | 声道布局为2.0.2。                              |
-| CH_LAYOUT_AMB_ORDER1_ACN_N3D   | 0x100000000001   | 声道排序为ACN_N3D（根据ITU标准）的一阶FOA文件。  |
-| CH_LAYOUT_AMB_ORDER1_ACN_SN3D  | 0x100000001001   | 声道排序为ACN_SN3D（根据ITU标准）的一阶FOA文件。 |
-| CH_LAYOUT_AMB_ORDER1_FUMA      | 0x100000000101   | 声道排序为FUMA（根据ITU标准）的一阶FOA文件。     |
-| CH_LAYOUT_4POINT1              | 0x10F            | 声道布局为4.1。                                  |
-| CH_LAYOUT_5POINT0              | 0x607            | 声道布局为5.0。                                |
-| CH_LAYOUT_5POINT0_BACK         | 0x37             | 声道布局为5.0-BACK。                           |
-| CH_LAYOUT_2POINT1POINT2        | 0x300000000B     | 声道布局为2.1.2。                              |
-| CH_LAYOUT_3POINT0POINT2        | 0x3000000007     | 声道布局为3.0.2。                              |
-| CH_LAYOUT_5POINT1              | 0x60F            | 声道布局为5.1。                                |
-| CH_LAYOUT_5POINT1_BACK         | 0x3F             | 声道布局为5.1-BACK。                           |
-| CH_LAYOUT_6POINT0              | 0x707            | 声道布局为6.0。                                |
-| CH_LAYOUT_HEXAGONAL            | 0x137            | 声道布局为HEXAGONAL。                          |
-| CH_LAYOUT_3POINT1POINT2        | 0x500F           | 声道布局为3.1.2。                              |
-| CH_LAYOUT_6POINT0_FRONT        | 0x6C3            | 声道布局为6.0-FRONT。                          |
-| CH_LAYOUT_6POINT1              | 0x70F            | 声道布局为6.1。                                |
-| CH_LAYOUT_6POINT1_BACK         | 0x13F            | 声道布局为6.1-BACK。                           |
-| CH_LAYOUT_6POINT1_FRONT        | 0x6CB            | 声道布局为6.1-FRONT。                          |
-| CH_LAYOUT_7POINT0              | 0x637            | 声道布局为7.0。                                |
-| CH_LAYOUT_7POINT0_FRONT        | 0x6C7            | 声道布局为7.0-FRONT。                          |
-| CH_LAYOUT_7POINT1              | 0x63F            | 声道布局为7.1。                                |
-| CH_LAYOUT_OCTAGONAL            | 0x737            | 声道布局为OCTAGONAL。                          |
-| CH_LAYOUT_5POINT1POINT2        | 0x300000060F     | 声道布局为5.1.2。                              |
-| CH_LAYOUT_7POINT1_WIDE         | 0x6CF            | 声道布局为7.1-WIDE。                           |
-| CH_LAYOUT_7POINT1_WIDE_BACK    | 0xFF             | 声道布局为7.1-WIDE-BACK。                      |
-| CH_LAYOUT_AMB_ORDER2_ACN_N3D   | 0x100000000002   | 声道排序为ACN_N3D（根据ITU标准）的二阶HOA文件。  |
-| CH_LAYOUT_AMB_ORDER2_ACN_SN3D  | 0x100000001002   | 声道排序为ACN_SN3D（根据ITU标准）的二阶HOA文件。 |
-| CH_LAYOUT_AMB_ORDER2_FUMA      | 0x100000000102   | 声道排序为FUMA（根据ITU标准）的二阶HOA文件。     |
-| CH_LAYOUT_5POINT1POINT4        | 0x2D60F          | 声道布局为5.1.4。                              |
-| CH_LAYOUT_7POINT1POINT2        | 0x300000063F     | 声道布局为7.1.2。                              |
-| CH_LAYOUT_7POINT1POINT4        | 0x2D63F          | 声道布局为7.1.4。                              |
-| CH_LAYOUT_10POINT2             | 0x180005737      | 声道布局为10.2。                               |
-| CH_LAYOUT_9POINT1POINT4        | 0x18002D63F      | 声道布局为9.1.4。                              |
-| CH_LAYOUT_9POINT1POINT6        | 0x318002D63F     | 声道布局为9.1.6。                              |
-| CH_LAYOUT_HEXADECAGONAL        | 0x18003F737      | 声道布局为HEXADECAGONAL。                      |
-| CH_LAYOUT_AMB_ORDER3_ACN_N3D   | 0x100000000003   | 声道排序为ACN_N3D（根据ITU标准）的三阶HOA文件。  |
-| CH_LAYOUT_AMB_ORDER3_ACN_SN3D  | 0x100000001003   | 声道排序为ACN_SN3D（根据ITU标准）的三阶HOA文件。 |
-| CH_LAYOUT_AMB_ORDER3_FUMA      | 0x100000000103   | 声道排序为FUMA（根据ITU标准）的三阶HOA文件。     |
+| CH_LAYOUT_UNKNOWN              | 0x0              | 未知声道布局。                                 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_MONO                 | 0x4              | 声道布局为MONO。                               <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_STEREO               | 0x3              | 声道布局为STEREO。                             <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_STEREO_DOWNMIX       | 0x60000000       | 声道布局为STEREO-DOWNMIX。                     <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_2POINT1              | 0xB              | 声道布局为2.1。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_3POINT0              | 0x103            | 声道布局为3.0。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_SURROUND             | 0x7              | 声道布局为SURROUND。                           <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_3POINT1              | 0xF              | 声道布局为3.1。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_4POINT0              | 0x107            | 声道布局为4.0。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_QUAD                 | 0x33             | 声道布局为QUAD。                               <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_QUAD_SIDE            | 0x603            | 声道布局为QUAD-SIDE。                          <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_2POINT0POINT2        | 0x3000000003     | 声道布局为2.0.2。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER1_ACN_N3D   | 0x100000000001   | 声道排序为ACN_N3D（根据ITU标准）的一阶FOA文件。  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER1_ACN_SN3D  | 0x100000001001   | 声道排序为ACN_SN3D（根据ITU标准）的一阶FOA文件。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER1_FUMA      | 0x100000000101   | 声道排序为FUMA（根据ITU标准）的一阶FOA文件。     <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_4POINT1              | 0x10F            | 声道布局为4.1。                                  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_5POINT0              | 0x607            | 声道布局为5.0。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_5POINT0_BACK         | 0x37             | 声道布局为5.0-BACK。                           <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_2POINT1POINT2        | 0x300000000B     | 声道布局为2.1.2。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_3POINT0POINT2        | 0x3000000007     | 声道布局为3.0.2。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_5POINT1              | 0x60F            | 声道布局为5.1。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_5POINT1_BACK         | 0x3F             | 声道布局为5.1-BACK。                           <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_6POINT0              | 0x707            | 声道布局为6.0。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_HEXAGONAL            | 0x137            | 声道布局为HEXAGONAL。                          <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_3POINT1POINT2        | 0x500F           | 声道布局为3.1.2。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_6POINT0_FRONT        | 0x6C3            | 声道布局为6.0-FRONT。                          <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_6POINT1              | 0x70F            | 声道布局为6.1。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_6POINT1_BACK         | 0x13F            | 声道布局为6.1-BACK。                           <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_6POINT1_FRONT        | 0x6CB            | 声道布局为6.1-FRONT。                          <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT0              | 0x637            | 声道布局为7.0。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT0_FRONT        | 0x6C7            | 声道布局为7.0-FRONT。                          <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT1              | 0x63F            | 声道布局为7.1。                                <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_OCTAGONAL            | 0x737            | 声道布局为OCTAGONAL。                          <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_5POINT1POINT2        | 0x300000060F     | 声道布局为5.1.2。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT1_WIDE         | 0x6CF            | 声道布局为7.1-WIDE。                           <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT1_WIDE_BACK    | 0xFF             | 声道布局为7.1-WIDE-BACK。                      <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER2_ACN_N3D   | 0x100000000002   | 声道排序为ACN_N3D（根据ITU标准）的二阶HOA文件。  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER2_ACN_SN3D  | 0x100000001002   | 声道排序为ACN_SN3D（根据ITU标准）的二阶HOA文件。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER2_FUMA      | 0x100000000102   | 声道排序为FUMA（根据ITU标准）的二阶HOA文件。     <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_5POINT1POINT4        | 0x2D60F          | 声道布局为5.1.4。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT1POINT2        | 0x300000063F     | 声道布局为7.1.2。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_7POINT1POINT4        | 0x2D63F          | 声道布局为7.1.4。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_10POINT2             | 0x180005737      | 声道布局为10.2。                               <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_9POINT1POINT4        | 0x18002D63F      | 声道布局为9.1.4。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_9POINT1POINT6        | 0x318002D63F     | 声道布局为9.1.6。                              <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_HEXADECAGONAL        | 0x18003F737      | 声道布局为HEXADECAGONAL。                      <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER3_ACN_N3D   | 0x100000000003   | 声道排序为ACN_N3D（根据ITU标准）的三阶HOA文件。  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER3_ACN_SN3D  | 0x100000001003   | 声道排序为ACN_SN3D（根据ITU标准）的三阶HOA文件。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| CH_LAYOUT_AMB_ORDER3_FUMA      | 0x100000000103   | 声道排序为FUMA（根据ITU标准）的三阶HOA文件。     <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## StreamUsage
 
@@ -534,17 +542,19 @@
 
 表示录制音频流类型的枚举。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 | 名称                                         |  值     | 说明                   |
 | :------------------------------------------- | :----- | :--------------------- |
-| SOURCE_TYPE_INVALID                          | -1     | 无效的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  |
-| SOURCE_TYPE_MIC                              | 0      | Mic音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core |
-| SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup>   | 1      | 语音识别源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  |
+| SOURCE_TYPE_INVALID                          | -1     | 无效的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_MIC                              | 0      | Mic音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup>   | 1      | 语音识别源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 | SOURCE_TYPE_PLAYBACK_CAPTURE<sup>(deprecated)</sup>   | 2 | 播放音频流（内录）录制音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture <br/> 从API version 10开始支持，从API version 12开始废弃，建议使用[录屏接口AVScreenCapture](../apis-media-kit/capi-avscreencapture.md)替代。  |
-| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | 语音通话场景的音频源。<br/> 在API版本23之前，单独启动录制不会开启3A算法，需同时使用[StreamUsage](#streamusage).STREAM_USAGE_VOICE_COMMUNICATION或[StreamUsage](#streamusage).STREAM_USAGE_VIDEO_COMMUNICATION类型播放才会触发开启3A算法。在API版本23及更高的版本中，单独启动此类型的录制，也会开启3A算法。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  |
-| SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup>      | 10     | 短语音消息的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core |
-| SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | 录像的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core |
-| SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  麦克风纯净录音的音频源（系统不做任何算法处理）。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core |
-| SOURCE_TYPE_LIVE<sup>20+</sup>     | 17 |  直播场景的音频源，在支持的设备上会提供系统回声消除能力。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core |
+| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | 语音通话场景的音频源。<br/> 在API版本23之前，单独启动录制不会开启3A算法，需同时使用[StreamUsage](#streamusage).STREAM_USAGE_VOICE_COMMUNICATION或[StreamUsage](#streamusage).STREAM_USAGE_VIDEO_COMMUNICATION类型播放才会触发开启3A算法。在API版本23及更高的版本中，单独启动此类型的录制，也会开启3A算法。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup>      | 10     | 短语音消息的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | 录像的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  麦克风纯净录音的音频源（系统不做任何算法处理）。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_LIVE<sup>20+</sup>     | 17 |  直播场景的音频源，在支持的设备上会提供系统回声消除能力。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## AudioPlaybackCaptureMode
 

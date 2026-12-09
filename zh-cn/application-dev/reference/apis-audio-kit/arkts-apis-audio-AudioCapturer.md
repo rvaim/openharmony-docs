@@ -10,6 +10,8 @@
 
 在使用AudioCapturer的接口之前，需先通过[createAudioCapturer](arkts-apis-audio-f.md#audiocreateaudiocapturer8)获取AudioCapturer实例。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 > **说明：**
 >
 > - 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
@@ -307,6 +309,8 @@ start(callback: AsyncCallback<void\>): void
 
 启动音频采集器，开始获取音频数据。使用callback异步回调。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -335,6 +339,8 @@ audioCapturer.start((err: BusinessError) => {
 start(): Promise<void\>
 
 启动音频采集器，开始获取音频数据。使用Promise异步回调。
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -399,6 +405,8 @@ stop(callback: AsyncCallback<void\>): void
 
 停止音频采集器，停止输入音频流。使用callback异步回调。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -427,6 +435,8 @@ audioCapturer.stop((err: BusinessError) => {
 stop(): Promise<void\>
 
 停止音频采集器，停止输入音频流。使用Promise异步回调。
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -457,6 +467,8 @@ release(callback: AsyncCallback<void\>): void
 
 释放音频采集器。使用callback异步回调。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -485,6 +497,8 @@ audioCapturer.release((err: BusinessError) => {
 release(): Promise<void\>
 
 释放音频采集器。使用Promise异步回调。
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -1260,6 +1274,8 @@ on(type: 'readData', callback: Callback\<ArrayBuffer>): void
 
 为了消除麦克风硬件设计带来的上电杂音，通常会对录音启动后的前100ms数据进行静音。
 
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -1321,6 +1337,8 @@ audioCapturer.start((err: BusinessError) => {
 off(type: 'readData', callback?: Callback\<ArrayBuffer>): void
 
 取消监听音频数据读取回调事件。使用callback异步回调。
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
