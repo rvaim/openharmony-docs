@@ -1887,3 +1887,19 @@ Allows an application to access public functions.
 **Supported devices**: PCs/2-in-1 devices
 
 **Since**: 26.1.0
+
+## ohos.permission.MOUNT_HDCDEBUG_PATH
+
+Allows an application to mount hdc debugging paths.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Valid since**: 20
+
+**Changelog**: In API versions 20 to 26.0.0, this permission is available to system applications. From API version 26.0.1, it's also available to normal applications.

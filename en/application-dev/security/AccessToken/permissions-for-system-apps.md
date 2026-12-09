@@ -7060,20 +7060,6 @@ Allows the private space application to mount public directories from the main s
 
 **Valid since**: 20
 
-## ohos.permission.MOUNT_HDCDEBUG_PATH
-
-Allows an application to mount hdc debugging paths.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Valid since**: 20
-
 ## ohos.permission.ACCESS_CAMERA_SCENARIOS_CARD
 
 Allows an application to access the remote photography card services.
