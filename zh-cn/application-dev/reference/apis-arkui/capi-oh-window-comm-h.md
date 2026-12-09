@@ -34,6 +34,8 @@
 | [WindowManager_WindowSnapshotConfig](capi-windowmanager-windowmanager-windowsnapshotconfig.md) | WindowManager_WindowSnapshotConfig | 主窗口截图的配置项。 |
 | [OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) | OH_WindowManager_FrameMetrics | 帧率指标数据对象。 |
 | [OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md) | OH_WindowManager_DensityInfo | 窗口缩放系数相关信息，包括系统显示大小缩放系数、系统默认显示大小缩放系数、自定义显示大小缩放系数。 |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md) | OH_WindowManager_WindowInfoArray | 查询返回的窗口信息数组。 |
+| [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md) | OH_WindowManager_WindowInfo | 窗口信息数组中的单条窗口信息条目。 |
 
 
 ### 枚举
@@ -43,6 +45,8 @@
 | [WindowManager_ErrorCode](#windowmanager_errorcode) | WindowManager_ErrorCode | 窗口管理接口返回状态码枚举。 |
 | [WindowManager_AvoidAreaType](#windowmanager_avoidareatype) | WindowManager_AvoidAreaType | 避让区域枚举类型。 |
 | [WindowManager_WindowType](#windowmanager_windowtype) | WindowManager_WindowType | 窗口类型。 |
+| [OH_WindowManager_VisibilityState](#oh_windowmanager_visibilitystate) | OH_WindowManager_VisibilityState | 窗口的可见性状态。 |
+| [OH_WindowManager_WindowStatusType](#oh_windowmanager_windowstatustype) | OH_WindowManager_WindowStatusType | 窗口模式类型。 |
 
 ### 函数
 
@@ -82,6 +86,7 @@ enum WindowManager_ErrorCode
 | WINDOW_MANAGER_ERRORCODE_PIP_INTERNAL_ERROR = 1300014 | 画中画内部错误。可能原因：<br/>1.画中画依赖的窗口异常，可能窗口为空；2.画中画控制器异常。<br/>**起始版本：** 20 |
 | WINDOW_MANAGER_ERRORCODE_PIP_REPEATED_OPERATION = 1300015 | 画中画重复操作。<br/>**起始版本：** 20 |
 | WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM = 1300016 | 参数错误。 可能原因：<br/>1.参数取值范围非法；2.参数数量非法；3.参数类型非法。<br/>**起始版本：** 20 |
+| WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED = 1300036 | 截图不允许，例如窗口设置了隐私模式，或者跳过截图。<br/>**起始版本：** 26.1.0 |
 
 ### WindowManager_AvoidAreaType
 
@@ -121,6 +126,45 @@ enum WindowManager_WindowType
 | WINDOW_MANAGER_WINDOW_TYPE_MAIN = 1 | 主窗口。 |
 | WINDOW_MANAGER_WINDOW_TYPE_FLOAT = 8 | 全局悬浮窗口。 |
 | WINDOW_MANAGER_WINDOW_TYPE_DIALOG = 16 | 模态窗口。 |
+
+### OH_WindowManager_VisibilityState
+
+```c
+enum OH_WindowManager_VisibilityState
+```
+
+**描述**
+
+窗口的可见性状态。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_NO_OCCLUSION = 0 | 窗口不被遮挡，完全可见。 |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_PARTIALLY_OCCLUSION = 1 | 窗口被部分遮挡。 |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_TOTALLY_OCCLUSION = 2 | 窗口完全被遮挡。 |
+
+### OH_WindowManager_WindowStatusType
+
+```c
+enum OH_WindowManager_WindowStatusType
+```
+
+**描述**
+
+窗口模式类型。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_UNDEFINED = 0 | 窗口模式不是由应用程序定义的。 |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FULL_SCREEN = 1 | 应用全屏模式。自由窗口状态下，窗口铺满整个屏幕，默认无dock栏、标题栏和状态栏显示。非自由窗口状态下，窗口铺满整个屏幕，无标题栏和dock栏显示。 |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_MAXIMIZE = 2 | 应用窗口最大化模式。自由窗口状态下，窗口铺满整个屏幕，不需要悬停就可以显示dock栏、状态栏和标题栏。非自由窗口状态下，不存在该状态。 |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_MINIMIZE = 3 | 应用窗口最小化模式。 |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FLOATING = 4 | 应用自由悬浮窗口模式。窗口可以自由移动和缩放，适用于需要多窗口同时使用的场景。 |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_SPLIT_SCREEN = 5 | 应用分屏模式。屏幕同时显示两个应用窗口，每个窗口占据屏幕的一半空间，适用于多任务并行处理的场景。 |
 
 ## 函数说明
 
