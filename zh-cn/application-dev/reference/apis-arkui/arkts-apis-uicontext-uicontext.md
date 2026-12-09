@@ -4739,6 +4739,10 @@ static enableTouchPadEvent(enabled: boolean): void
 
 设置应用级是否上报原始触控板事件。未通过该接口设置时，默认不上报原始触控板事件。启用后，应用可通过[onTouchPadEvent](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent)接收触控板原始事件。
 
+> **说明：**
+>
+> 关闭触控板原始事件上报（enabled为false）后立刻生效，系统不承诺已上报事件的闭环处理。
+
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
