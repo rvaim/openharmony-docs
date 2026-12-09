@@ -373,7 +373,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 
 引擎通过以下两组描述符集（descriptor set）向vert注入数据：
 
-**Set 0 — 全局数据（相机、光照等）**
+Set 0 — 全局数据（相机、光照等）
 
 | binding | uniform block名 | 结构体类型 | 说明 |
 | :------: | :-------------: | :-------: | :--- |
@@ -384,7 +384,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 | 4 | uLightStructData | DefaultMaterialLightStruct | 光源数据 |
 | 5 | uPostProcessStructData | GlobalPostProcessStruct | 后处理数据 |
 
-**Set 1 — 实例/材质数据**
+Set 1 — 实例/材质数据
 
 | binding | uniform block名 | 结构体类型 | 说明 |
 | :------: | :-------------: | :-------: | :--- |
