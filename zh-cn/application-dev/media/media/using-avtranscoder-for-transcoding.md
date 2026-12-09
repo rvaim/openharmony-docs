@@ -52,7 +52,7 @@ export class AVTranscoderDemo {
 
 > **说明：**
 >
-> 如需对转码后的文件进行转发、上传、转存等处理，应用须收到complete事件后调用系统接口await avTranscoder.release()，以保证视频文件完整性。
+> 如需对转码后的文件进行转发、上传、转存等处理，应用须收到complete事件后调用await avTranscoder.release()接口，以保证视频文件完整性。
 
 ## 开发步骤及注意事项
 
