@@ -131,7 +131,7 @@ It is recommended to create a modal subwindow for key operations such as deletio
 2. Call [loadContent()](../reference/apis-arkui/arkts-apis-window-Window.md#loadcontent9) to load the confirmation dialog page, and call [showWindow()](../reference/apis-arkui/arkts-apis-window-Window.md#showwindow9-1) to display the subwindow.
 3. After the user confirms or cancels, call [destroyWindow()](../reference/apis-arkui/arkts-apis-window-Window.md#destroywindow9) to destroy the subwindow, and the occluded windows resume interaction.
 
-<!-- @[modal_sub_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowZOrder/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[modal_sub_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowZOrder/entry/src/main/ets/pages/Index.ets) --> 
 
 ```ts
 import { window } from '@kit.ArkUI';
@@ -151,8 +151,7 @@ async function showDeleteConfirm(context: common.UIAbilityContext): Promise<void
     // Step 1: Create a modal window.
     let subWindow = await mainWindow.createSubWindowWithOptions('deleteConfirm', options);
     // Step 2: Load and display the confirmation dialog page.
-    let storage: LocalStorage = new LocalStorage();
-    subWindow.loadContent('pages/DeleteConfirm', storage, (err: BusinessError) => {
+    subWindow.loadContent('pages/DeleteConfirm', (err: BusinessError) => {
       if (err.code) {
         console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
@@ -167,7 +166,7 @@ async function showDeleteConfirm(context: common.UIAbilityContext): Promise<void
 
 In step 3, the logic for destroying the modal window is located in the confirmation dialog page (DeleteConfirm.ets). After the user taps the **Cancel** or **Delete** button, the modal window is destroyed. The sample code is as follows:
 
-<!-- @[modal_sub_window_close](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowZOrder/entry/src/main/ets/pages/DeleteConfirm.ets) -->
+<!-- @[modal_sub_window_close](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowZOrder/entry/src/main/ets/pages/DeleteConfirm.ets) --> 
 
 ```ts
 @Entry
