@@ -27,7 +27,7 @@
 | 双手握持 | 左手操作 | 向左偏移 |
 | 双手握持 | 右手操作 | 向右偏移 |
 | 双手握持 | 未识别 | 默认布局 |
-| 未握持、未识别或感知服务查询失败 | 任意 | 默认布局 |
+| 未握持、未识别或握持手识别失败 | 任意 | 默认布局 |
 
 ## 使用场景
 
@@ -79,7 +79,7 @@
 - 窗口旋转场景、多指同时操作场景不支持。
 - 能力有效范围不包含距离屏幕边缘8mm内区域。
 
-当握持手状态为未识别、未握持，或感知服务查询失败时，弹窗保持默认布局。单手握持时操作手未识别，弹窗仍向握持手一侧偏移。
+当握持手状态为未识别、未握持，或握持手识别失败时，弹窗保持默认布局。单手握持时操作手未识别，弹窗仍向握持手一侧偏移。
 
 ### 权限要求
 
@@ -112,10 +112,10 @@ adaptToHandedness属性支持的组件范围如下。
 
 ## 与相关Kit的关系
 
-弹窗跟手中的智感握姿跟手能力内置于ArkUI弹窗组件，其使用的握持手感知能力由多模态融合感知服务（Multimodal Awareness Kit）提供；该服务对应用通过[@ohos.multimodalAwareness.motion (动作感知能力)](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md)模块开放。开发者设置跟手模式后即可直接使用。
+弹窗跟手中的智感握姿跟手能力由ArkUI内置提供，应用无需自行接入感知服务；其使用的握持手感知能力由多模态融合感知服务（Multimodal Awareness Kit）提供，该服务对应用通过[@ohos.multimodalAwareness.motion (动作感知能力)](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md)模块开放。开发者设置跟手模式后即可直接使用。
 
 - 感知能力的提供方：智感握姿跟手使用的握持手状态由多模态融合感知服务提供（应用可通过motion模块的holdingHandChanged事件订阅同类状态，API version 20起），通过传感器数据结合识别算法输出；操作手状态来自ArkUI触摸事件中携带的操作手信息，不依赖感知服务。
-- 感知能力的消费方：智感握姿跟手场景下，ArkUI在弹窗弹出时自动查询握持手状态，并结合触摸事件记录的操作手状态确定偏移方向，应用无需自行订阅感知事件、无需编写偏移计算逻辑，仅声明ohos.permission.DETECT_GESTURE权限并设置adaptToHandedness属性即可。
+- 感知能力的消费方：智感握姿跟手场景下，ArkUI在弹窗或半模态弹出时自动查询握持手状态，并结合触摸事件记录的操作手状态确定偏移方向，应用无需自行订阅感知事件、无需编写偏移计算逻辑，仅声明ohos.permission.DETECT_GESTURE权限并设置adaptToHandedness属性即可。
 - 自定义感知场景：若应用需要在弹窗以外的场景使用动作感知能力（如根据握持手调整页面布局、调整工具栏位置等），可自行调用motion模块接口订阅操作手或握持手状态，开发指导请参考[获取用户动作开发指导](../device/stationary/motion-guidelines.md)。
 
 ## 开发指导
