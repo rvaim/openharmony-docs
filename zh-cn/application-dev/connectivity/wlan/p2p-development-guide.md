@@ -1,16 +1,7 @@
 ---
 kits: ["Connectivity Kit / 短距通信服务"]
 description: "介绍基于wifiManager的P2P（Wi-Fi Direct）开发步骤，包括创建/删除P2P群组、发现对端设备、建立P2P连接及获取对端IP进行Socket通信的示例代码。"
-keywords:
-  - P2P
-  - Wi-Fi Direct
-  - 群组管理
-  - 设备发现
-  - p2pConnect
-  - createGroup
-  - startDiscoverDevices
-  - p2pConnectionChange
-  - Socket通信
+keywords: [P2P,Wi-Fi Direct,群组管理,设备发现,p2pConnect,createGroup,startDiscoverDevices,p2pConnectionChange,Socket通信]
 doctype: guide
 status: active
 ---
