@@ -86,7 +86,7 @@ enum WindowManager_ErrorCode
 | WINDOW_MANAGER_ERRORCODE_PIP_INTERNAL_ERROR = 1300014 | 画中画内部错误。可能原因：<br/>1.画中画依赖的窗口异常，可能窗口为空；2.画中画控制器异常。<br/>**起始版本：** 20 |
 | WINDOW_MANAGER_ERRORCODE_PIP_REPEATED_OPERATION = 1300015 | 画中画重复操作。<br/>**起始版本：** 20 |
 | WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM = 1300016 | 参数错误。 可能原因：<br/>1.参数取值范围非法；2.参数数量非法；3.参数类型非法。<br/>**起始版本：** 20 |
-| WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED = 1300036 | 截图不允许，例如窗口设置了隐私模式，或者跳过截图。<br/>**起始版本：** 26.1.0 |
+| WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED = 1300036 | 截图不允许，例如窗口不在前台、设置了隐私模式或者跳过截图。<br/>**起始版本：** 26.1.0 |
 
 ### WindowManager_AvoidAreaType
 
@@ -160,7 +160,7 @@ enum OH_WindowManager_WindowStatusType
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_UNDEFINED = 0 | 窗口模式不是由应用程序定义的。 |
-| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FULL_SCREEN = 1 | 应用全屏模式。自由窗口状态下，窗口铺满整个屏幕，默认无dock栏、标题栏和状态栏显示。非自由窗口状态下，窗口铺满整个屏幕，无标题栏和dock栏显示。 |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FULL_SCREEN = 1 | 应用全屏模式。自由窗口状态下，窗口铺满整个屏幕，默认不显示dock栏、标题栏和状态栏。非自由窗口状态下，窗口铺满整个屏幕，不显示标题栏和dock栏。 |
 | OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_MAXIMIZE = 2 | 应用窗口最大化模式。自由窗口状态下，窗口铺满整个屏幕，不需要悬停就可以显示dock栏、状态栏和标题栏。非自由窗口状态下，不存在该状态。 |
 | OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_MINIMIZE = 3 | 应用窗口最小化模式。 |
 | OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FLOATING = 4 | 应用自由悬浮窗口模式。窗口可以自由移动和缩放，适用于需要多窗口同时使用的场景。 |

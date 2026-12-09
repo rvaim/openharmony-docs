@@ -1135,9 +1135,9 @@ int32_t OH_WindowManager_GetAllWindowInfo(OH_WindowManager_WindowInfoArray** arr
 
 **描述**
 
-查询所有应用的所有窗口信息。窗口信息按窗口ID从小到大排序。
+查询所有应用的所有窗口信息。窗口信息按窗口ID从小到大排序。数组元素个数由count出参给出，二者必须成对使用。
 
-使用完建议使用[OH_WindowManager_ReleaseWindowInfoArray()](#oh_windowmanager_releasewindowinfoarray)接口释放对应内存，避免内存泄漏。
+调用方必须在使用完毕后调用[OH_WindowManager_ReleaseWindowInfoArray()](#oh_windowmanager_releasewindowinfoarray)接口释放该数组，否则会造成内存泄漏。
 
 **需要权限：** ohos.permission.WINDOW_CAPTURE
 
@@ -1147,14 +1147,14 @@ int32_t OH_WindowManager_GetAllWindowInfo(OH_WindowManager_WindowInfoArray** arr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)** array | 所有窗口信息的数组，作为出参使用。 |
-| int32_t* count | 所有窗口信息的数量，作为出参使用。 |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)** array | [out] 所有窗口信息的数组。 |
+| int32_t* count | [out] 所有窗口信息的数量。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 返回结果代码。<br>返回OK，表示函数调用成功。<br>返回WINDOW_MANAGER_ERRORCODE_NO_PERMISSION，表示权限校验失败。<br>返回WINDOW_MANAGER_ERRORCODE_INVALID_PARAM，表示参数错误。<br>返回WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL，表示窗口管理器服务异常。具体可见[WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode)。 |
+| int32_t | 返回结果代码。<br>返回WS_OK，表示函数调用成功。<br>返回WINDOW_MANAGER_ERRORCODE_NO_PERMISSION，表示权限校验失败。<br>返回WINDOW_MANAGER_ERRORCODE_INVALID_PARAM，表示参数错误。<br>返回WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL，表示窗口管理器服务异常。<br>具体可见[WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode)。 |
 
 ### OH_WindowManager_GetWindowInfoByIndex()
 
@@ -1164,7 +1164,7 @@ const OH_WindowManager_WindowInfo* OH_WindowManager_GetWindowInfoByIndex(OH_Wind
 
 **描述**
 
-从窗口信息数组中按索引获取单个窗口信息条目。
+从窗口信息数组中按索引获取单个窗口的信息条目。
 
 **起始版本：** 26.1.0
 
@@ -1172,14 +1172,14 @@ const OH_WindowManager_WindowInfo* OH_WindowManager_GetWindowInfoByIndex(OH_Wind
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | 窗口信息数组，通过[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)接口获取。 |
-| int32_t index | 要检索的窗口信息条目的索引。 |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | [in] 窗口信息数组，通过[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)接口获取。 |
+| int32_t index | [in] 要检索的窗口信息条目的索引，取值范围为[0, count)，其中count取自[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)的count出参，超出该范围时返回NULL。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* | 返回指向窗口信息条目的指针。如果索引超出范围，则返回NULL。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* | 返回指向窗口信息条目的指针，该指针由array持有，调用方不得单独释放，array被[OH_WindowManager_ReleaseWindowInfoArray()](#oh_windowmanager_releasewindowinfoarray)释放后该指针失效。如果索引超出范围，则返回NULL。 |
 
 ### OH_WindowManager_ReleaseWindowInfoArray()
 
@@ -1197,7 +1197,7 @@ void OH_WindowManager_ReleaseWindowInfoArray(OH_WindowManager_WindowInfoArray* a
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | 要释放的窗口信息数组，通过[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)接口获取。 |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | 要释放的窗口信息数组，通过[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)接口获取。该参数为NULL时接口不做任何操作；释放后数组及其条目指针全部失效，不得重复释放。|
 
 ### OH_WindowManager_WindowInfo_GetWindowId()
 
@@ -1215,8 +1215,8 @@ int32_t OH_WindowManager_WindowInfo_GetWindowId(const OH_WindowManager_WindowInf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| int32_t* windowId | 窗口ID，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| int32_t* windowId | [out] 窗口ID。 |
 
 **返回：**
 
@@ -1240,8 +1240,8 @@ int32_t OH_WindowManager_WindowInfo_GetPid(const OH_WindowManager_WindowInfo* in
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| int32_t* pid | 窗口归属的进程ID，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| int32_t* pid | [out] 窗口归属的进程ID。 |
 
 **返回：**
 
@@ -1265,8 +1265,8 @@ int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| [OH_WindowManager_VisibilityState](capi-oh-window-comm-h.md#oh_windowmanager_visibilitystate)* visibility | 窗口的可见性，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| [OH_WindowManager_VisibilityState](capi-oh-window-comm-h.md#oh_windowmanager_visibilitystate)* visibility | [out] 窗口的可见性。 |
 
 **返回：**
 
@@ -1290,8 +1290,8 @@ int32_t OH_WindowManager_WindowInfo_GetWindowType(const OH_WindowManager_WindowI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| [WindowManager_WindowType](capi-oh-window-comm-h.md#windowmanager_windowtype)* windowType | 窗口类型，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| [WindowManager_WindowType](capi-oh-window-comm-h.md#windowmanager_windowtype)* windowType | [out] 窗口类型。 |
 
 **返回：**
 
@@ -1315,8 +1315,8 @@ int32_t OH_WindowManager_WindowInfo_GetWindowStatusType(const OH_WindowManager_W
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| [OH_WindowManager_WindowStatusType](capi-oh-window-comm-h.md#oh_windowmanager_windowstatustype)* windowStatusType | 窗口模式类型，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| [OH_WindowManager_WindowStatusType](capi-oh-window-comm-h.md#oh_windowmanager_windowstatustype)* windowStatusType | [out] 窗口模式类型。 |
 
 **返回：**
 
@@ -1340,8 +1340,8 @@ int32_t OH_WindowManager_WindowInfo_GetZOrder(const OH_WindowManager_WindowInfo*
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| int32_t* zOrder | 窗口层级信息，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| int32_t* zOrder | [out] 窗口层级信息。 |
 
 **返回：**
 
@@ -1365,8 +1365,8 @@ int32_t OH_WindowManager_WindowInfo_GetParentId(const OH_WindowManager_WindowInf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| int32_t* parentId | 父窗口ID，值为-1表示没有父窗口。作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| int32_t* parentId | [out] 父窗口ID，值为-1表示没有父窗口。 |
 
 **返回：**
 
@@ -1390,8 +1390,8 @@ int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowIn
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| uint64_t* displayId | 窗口所在屏幕ID，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| uint64_t* displayId | [out] 窗口所在屏幕ID。 |
 
 **返回：**
 
@@ -1415,8 +1415,8 @@ int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| const char** title | 指向窗口标题字符串的指针，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const char** title | [out] 指向窗口标题字符串的指针。 |
 
 **返回：**
 
@@ -1440,8 +1440,8 @@ int32_t OH_WindowManager_WindowInfo_GetBundleName(const OH_WindowManager_WindowI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| const char** bundleName | 指向应用包名称字符串的指针，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const char** bundleName | [out] 指向应用包名称字符串的指针。 |
 
 **返回：**
 
@@ -1465,8 +1465,8 @@ int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* i
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| [WindowManager_Rect](capi-windowmanager-rect.md)* rect | 窗口矩形信息，作为出参使用。 |
+| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| [WindowManager_Rect](capi-windowmanager-rect.md)* rect | [out] 窗口矩形信息。 |
 
 **返回：**
 
@@ -1492,11 +1492,11 @@ int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t windowId | 目标窗口的窗口ID。 |
-| [OH_PixelmapNative](capi-struct.md)* pixelMap | 窗口快照的像素图，作为出参使用。 |
+| int32_t windowId | [in] 目标窗口的窗口ID。 |
+| [OH_PixelmapNative](capi-struct.md)* pixelMap | [out] 窗口快照的截图。该参数为单层指针，调用方须先创建像素图对象再传入，由接口将快照数据写入该对象；该对象由调用方使用完毕后调用[OH_PixelmapNative_Release](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release)释放。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 返回结果代码。<br>返回OK，表示函数调用成功。<br>返回WINDOW_MANAGER_ERRORCODE_NO_PERMISSION，表示权限校验失败。<br>返回WINDOW_MANAGER_ERRORCODE_INVALID_PARAM，表示参数错误。<br>返回WINDOW_MANAGER_ERRORCODE_STATE_ABNORMAL，表示窗口状态异常。<br>返回WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED，表示截图不允许。<br>返回WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL，表示窗口管理器服务异常。具体可见[WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode)。 |
+| int32_t | 返回结果代码。<br>返回OK，表示函数调用成功。<br>返回WINDOW_MANAGER_ERRORCODE_NO_PERMISSION，表示权限校验失败。<br>返回WINDOW_MANAGER_ERRORCODE_INVALID_PARAM，表示参数错误。<br>返回WINDOW_MANAGER_ERRORCODE_STATE_ABNORMAL，表示窗口状态异常。<br>返回WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED，表示截图不允许。<br>返回WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL，表示窗口管理器服务异常。<br>具体可见[WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode)。 |
