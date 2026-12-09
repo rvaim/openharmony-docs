@@ -16,7 +16,7 @@
 - [文件变更感知与同步状态管理开发指导](#文件变更感知与同步状态管理开发指导)：监听同步根下文件变更、查询历史操作记录、管理文件同步状态，依赖已注册的同步根。
 - [占位符文件操作开发指导](#占位符文件操作开发指导)：在同步根下创建、更新、识别占位符文件，查询占位符状态与读写自定义信息，是水合/脱水的操作对象，依赖已注册的同步根。
 - [按需水合与脱水开发指导](#按需水合与脱水开发指导)：注册回调表后触发水合/脱水，依赖已创建的占位符文件与已注册的同步根。
-- [占位符规则与约束开发指导](#占位符规则与约束开发指导)：说明占位符文件操作的行为边界（应用/服务×占位符状态×允许/拒绝）与占位符预设大小的一致性要求，依赖已创建的占位符文件。
+- [占位符规则与约束](#占位符规则与约束)：约束占位符文件的部分文件操作（读取、写入等），并要求占位符预设大小与云侧文件实际大小保持一致，依赖已创建的占位符文件。
 
 ## 约束与限制
 
@@ -27,7 +27,7 @@
 网盘服务底座各项能力对IDE与SDK版本的要求不同，请根据实际使用的能力选择对应的版本：
 
 - [同步根管理开发](#同步根管理开发指导)与[文件变更感知与同步状态管理开发](#文件变更感知与同步状态管理开发指导)：IDE为DevEco Studio 6.0.0 Release及以上版本，SDK为API版本21及以上。
-- [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符规则与约束开发指导](#占位符规则与约束开发指导)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
+- [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符规则与约束](#占位符规则与约束)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
 
 如需使用网盘服务底座的全部能力，请使用DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。IDE下载地址：[DevEco Studio官网](https://developer.huawei.com/consumer/cn/deveco-studio/)。
 
@@ -710,7 +710,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 
 调用OH_CloudDisk_CreatePlaceholder()接口，应用创建一个本地的占位符文件来映射云侧的真实数据，以达到在端侧浏览云侧文件的目的。需已注册同步根，创建的占位符文件是后续水合/脱水的操作对象。
 
-创建时可通过customInfo参数可选写入自定义信息（如文件在云侧的唯一标识符）。不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符文件时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
+创建时可通过customInfo参数可选写入自定义信息（如文件在云侧的唯一标识符）。不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符文件时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符元数据一致性](#占位符元数据一致性)。
 
 <!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -778,7 +778,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
 
 **更新占位符文件的元数据信息**
 
-云侧的数据有更新时，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、创建时间、修改时间等）。该接口仅支持占位符文件，不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
+云侧的数据有更新时，应用可调用OH_CloudDisk_UpdatePlaceholder()接口更新同步根下文件的元数据信息（逻辑大小、创建时间、修改时间等）。该接口仅支持占位符文件，不支持普通文件。customInfo参数传NULL时保留原有自定义信息，传入非NULL时更新。更新会清空本地已水合数据、占位符回到未水合状态，详见[占位符元数据一致性](#占位符元数据一致性)。
 
 <!-- @[update_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1365,8 +1365,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 >
 > - 数据分多次传输时，需重复调用直至fetchDataRsp.isComplete为true。
 > - 水合总量以首次调用OH_CloudDisk_Execute()回传的fetchDataRsp.totalSize为准，后续回传的totalSize必须与首次一致，否则返回CLOUD_DISK_INVALID_ARG。
-> - 占位符logicalSize即创建占位符文件时设置的预设大小，不参与水合总量控制；若预设大小与回传totalSize不一致，可能导致水合后文件体积异常，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
-> - 系统不保障水合后本地文件实际数据大小与占位符预设大小（logicalSize）的一致性。应用需通过OH_CloudDisk_UpdatePlaceholder()接口及时更新占位符文件元数据，使其与云侧文件的真实大小保持一致，详见[占位符规则与约束开发指导](#占位符元数据一致性)。
+> - 占位符logicalSize需与云侧文件实际大小保持一致，云侧大小变化后应用需通过OH_CloudDisk_UpdatePlaceholder()及时更新，详见[占位符元数据一致性](#占位符元数据一致性)。
 
 调用OH_CloudDisk_Execute()回传数据前，需了解网盘服务底座对占位符与水合任务的以下限制：
 
@@ -1499,7 +1498,7 @@ static napi_value HydratePlaceholder(napi_env env, napi_callback_info info)
 >
 > 目标须为完全或部分水合的占位符文件且未在水合中，否则返回错误码；对未水合的占位符文件调用直接返回成功，无实际动作。
 >
-> 脱水授权由应用确认：系统通过DEHYDRATE同步回调征求应用授权（应用填写allow，见"注册回调表"示例的脱水授权分支），应用拒绝时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED；系统侧不会根据同步状态拦截脱水请求（见[系统行为边界](#系统行为边界)）。
+> 脱水授权由应用确认：系统通过DEHYDRATE同步回调征求应用授权（应用填写allow，见"注册回调表"示例的脱水授权分支），应用拒绝时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED；系统侧不会根据同步状态拦截脱水请求。
 
 <!-- @[dehydrate_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1542,7 +1541,7 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 }
 ```
 
-## 占位符规则与约束开发指导
+## 占位符规则与约束
 
 ### 系统行为边界
 
