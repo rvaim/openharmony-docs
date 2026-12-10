@@ -4899,7 +4899,7 @@ getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Pr
 
 | 类型 | 说明 |
 | ----------------------------------- | ----------------------------------- |
-| Promise&lt;[AudioStreamInfo](arkts-apis-audio-i.md#audiostreaminfo8) \| null&gt; | Promise用于返回流信息。未查询到流信息时返回null（见上方说明）。 |
+| Promise&lt;[AudioStreamInfo](arkts-apis-audio-i.md#audiostreaminfo8) \| null&gt; | Promise对象，用于返回流信息，未查询到回流信息时返回null。 |
 
 **错误码：**
 
