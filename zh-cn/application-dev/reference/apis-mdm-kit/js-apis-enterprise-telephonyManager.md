@@ -231,7 +231,7 @@ addOutgoingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: 
 | --------- | ------------------------------------------------------- | ---- | -------------------------------------- |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20)    | 是   | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。   |
-| numbers | Array\<string>    | 是   | 通话号码列表，当前仅支持全号码匹配。数组总长度不能超过1000。例如，若当前允许名单数组中已有100个号码，则最多支持通过该接口再添加900个。  |
+| numbers | Array\<string>    | 是   | 通话号码列表，当前仅支持全号码匹配。在API 26.1.0之前，数组总长度不能超过1000。例如，若当前允许名单数组中已有100个号码，则最多支持通过该接口再添加900个。从API 26.1.0开始，数组总长度没有上限。  |
 
 **错误码**：
 
@@ -303,7 +303,7 @@ removeOutgoingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, number
 | ------ | ------------------------------------------------------- | ---- | -------------------------------------- |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20)    | 是   | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。   |
-| numbers | Array\<string>    | 是   | 待移除的通话号码数组。数组总长度不能超过1000。  |
+| numbers | Array\<string>    | 是   | 待移除的通话号码数组。在API 26.1.0之前，数组总长度不能超过1000。从API 26.1.0开始，数组总长度没有上限。  |
 
 
 **错误码**：
@@ -496,7 +496,7 @@ addIncomingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: 
 | --------- | ------------------------------------------------------- | ---- | -------------------------------------- |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20)    | 是   | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。   |
-| numbers | Array\<string>    | 是   | 通话号码列表，当前仅支持全号码匹配。数组总长度不能超过1000。例如，若当前允许名单数组中已有100个号码，则最多支持通过该接口再添加900个。  |
+| numbers | Array\<string>    | 是   | 通话号码列表，当前仅支持全号码匹配。在API 26.1.0之前，数组总长度不能超过1000。例如，若当前允许名单数组中已有100个号码，则最多支持通过该接口再添加900个。从API 26.1.0开始，数组总长度没有上限。  |
 
 **错误码**：
 
@@ -568,7 +568,7 @@ removeIncomingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, number
 | ------ | ------------------------------------------------------- | ---- | -------------------------------------- |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20)    | 是   | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。   |
-| numbers | Array\<string>    | 是   | 待移除的通话号码数组。数组总长度不能超过1000。   |
+| numbers | Array\<string>    | 是   | 待移除的通话号码数组。在API 26.1.0之前，数组总长度不能超过1000。从API 26.1.0开始，数组总长度没有上限。   |
 
 
 **错误码**：
