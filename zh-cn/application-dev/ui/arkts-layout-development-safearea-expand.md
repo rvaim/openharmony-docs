@@ -28,7 +28,7 @@
 
 避让区域是页面布局为系统元素、硬件遮挡或组件边缘内容预留的区域。安全区域是避让后可用于布局的区域。同一窗口内，容器也可以为其子内容预留组件级避让区域。
 
-- 系统避让区域：由窗口环境提供。如图1所示，主窗口全屏显示时，顶部为状态栏，底部为导航区域（可表现为导航条或三键导航）。启用挖孔避让后，摄像头挖孔所在的边也会参与避让。可通过[setKeyboardAvoidMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)设置软键盘弹出时页面的避让模式。
+- 系统避让区域：由窗口环境提供。如图1所示，主窗口全屏显示时，顶部为状态栏，底部为导航区域（可表现为导航条或三键导航）。启用挖孔避让后，摄像头挖孔所在的边也会参与避让。可通过[setKeyboardAvoidMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)设置软键盘弹出时页面的避让模式，配置示例参见[设置输入框避让](arkts-common-components-text-input.md#设置输入框避让)。
 - 组件级避让区域：由容器为子内容预留。使用[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)时，子内容默认避开相应边上的预留空间，支持安全区域延伸的子组件可利用该空间。若仅需普通布局留白，请使用[padding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#padding)。<!--Del-->从API版本26.1.0开始，系统应用可以使用[safeAreaInset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset)在容器边缘放置工具栏或操作区，按实际占用尺寸为主体内容预留组件级避让区域。<!--DelEnd-->
 - 累计延伸：多层嵌套容器连续预留组件级避让区域时，支持累计延伸的能力可沿对应方向跨层累加，直至遇到间隔或到达窗口边界；若最外层与系统避让区域邻接，系统避让区域同样参与累计。
 - 物理边与逻辑边：组件四边既可按物理方向指定（如上、下、左、右），也可通过[LayoutSafeAreaEdge](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#layoutsafeareaedge12)按逻辑边设置延伸方向。在RTL（从右到左）布局中，START和END会随布局方向映射到对应的物理边，TOP和BOTTOM仍分别对应顶部和底部，用于保持左右镜像界面的延伸语义一致。
@@ -130,7 +130,7 @@
 >
 > - [Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)具备默认安全区域延伸能力，标题栏与底部工具栏接壤系统栏时背景默认延伸；显式调用expandSafeArea会覆盖默认行为。如需随页面路由切换自动联动状态栏样式与显隐、配置标题栏叠放或页面级旋转，可参见[Navigation沉浸式页面开发](arkts-navigation-page-level-config.md)。
 >
-> - [Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)具备默认安全区域延伸能力，底部TabBar接壤系统导航区域时背景默认延伸；从API版本26.1.0开始支持BarOverlapMode.SAFE_AREA_PADDING叠放模式。
+> - [Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)具备默认安全区域延伸能力，底部TabBar（页签栏）接壤系统导航区域时背景默认延伸；从API版本26.1.0开始支持BarOverlapMode.SAFE_AREA_PADDING叠放模式。
 
 ## 延伸背景和视频画面
 
@@ -341,7 +341,7 @@ struct SystemArea {
 
 当页面需要为悬浮标题栏或工具栏预留组件级避让区域时，可在外层容器叠加safeAreaPadding；各层避让区域形成连续邻接时，延伸便可逐层累计。本例使用嵌套Stack、safeAreaPadding和ignoreLayoutSafeArea，对照避让区域连续邻接和被普通padding隔断时的延伸范围。具体步骤如下：
 
-1. 分别为外层和内层Stack的顶部设置36vp和32vp的safeAreaPadding，仅让内层蓝色装饰条向顶部延伸，文字和按钮保留默认避让。
+1. 分别为外层和内层Stack的顶部设置36vp和32vp的safeAreaPadding（[vp](../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)为屏幕密度相关像素），仅让内层蓝色装饰条向顶部延伸，文字和按钮保留默认避让。
 2. 初始状态下，两层组件级避让区域与顶部系统避让区域形成连续邻接，蓝色装饰条会依次穿过三段区域直达窗口顶边。
 3. 单击按钮为内层Stack增加24vp普通顶部padding后，连续邻接被隔断，蓝色装饰条止于内层避让区域上沿，外侧避让区域重新露出。
 
@@ -531,11 +531,11 @@ struct TabsArea {
 }
 ```
 
-如图12所示，底部TabBar的绿色背景已延伸到底部系统导航区域，页签文字保持在导航按键上方。
+如图12所示，底部TabBar的绿色背景已延伸到底部系统导航区域，TabBar文字保持在导航按键上方。
 
 **图12** 底部TabBar的背景延伸
 
-![路线页面的底部TabBar使用绿色背景，页签文字留在系统导航区域上方](figures/safe-area-guide-tabs.jpeg)
+![路线页面的底部TabBar使用绿色背景，TabBar文字留在系统导航区域上方](figures/safe-area-guide-tabs.jpeg)
 
 ### 自定义底部页签衔接系统栏
 
@@ -777,10 +777,10 @@ struct Rolling {
 
 ### 为多个List统一设置默认裁剪策略
 
-从API版本26.1.0开始，若应用内多个List需要统一采用安全区域裁剪，可在首次布局前调用UIContext.applyDefaultImmersiveStrategy统一配置默认策略。本例使用UIContext.applyDefaultImmersiveStrategy和ImmersiveStrategy.LIST_EXPAND_SAFE_AREA，为应用内多个List启用默认裁剪策略；单个List显式设置有效的clipContent时，以该List的设置为准。具体步骤如下：
+从API版本26.1.0开始，若应用内多个List需要统一采用安全区域裁剪，可在首次布局前调用UIContext.applyDefaultImmersiveStrategy统一配置默认策略。本例使用UIContext.applyDefaultImmersiveStrategy和ImmersiveStrategy.LIST_EXPAND_SAFE_AREA，为应用内多个List启用默认裁剪策略；单个List显式设置具体的clipContent时，以该List的设置为准。具体步骤如下：
 
 1. 在同一Row中横向排列三个纵向滚动的List。在包裹Row的Stack上设置上下safeAreaPadding，使组件级避让区域分别接壤顶部和底部的系统避让区域。三列List均使用应用的默认裁剪行为。
-2. 从示例首页打开“列表默认策略”。单击“重启并启用安全区域裁剪”时，示例通过[ApplicationContext.restartApp](../reference/apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12)重启应用并回到同一页。StrategyAbility读取启动参数，页面在aboutToAppear中应用策略。
+2. 从示例首页打开“列表默认策略”。单击“重启并启用安全区域裁剪”时，示例通过[ApplicationContext.restartApp](../reference/apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12)重启应用并拉起StrategyAbility。StrategyAbility位于示例工程的entry/src/main/ets/abilities/StrategyAbility.ets，需在module.json5的abilities中声明。其在onCreate中根据want.parameters的strategy参数向AppStorage的useImmersiveStrategy写入布尔值（为on时写入true），并在onWindowStageCreate中加载scenes/Strategy，页面据此在aboutToAppear中应用策略。
 3. 重新打开后，三列List从相同的初始滚动位置显示。比较图15中三列List在上下预留区域内的可见范围。单击“重启并恢复默认裁剪”可以回到原来的效果。
 
 <!-- @[safe_area_expand_strategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Strategy.ets) -->
