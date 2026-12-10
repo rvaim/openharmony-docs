@@ -435,7 +435,7 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ------ | ---- | -------|
-| formIds | Array&lt;string&gt; | 是 | 要删除的卡片id列表。 |
+| formIds | Array&lt;string&gt; | 是 | 要删除的卡片ID列表。 |
 
 **返回值：**
 
@@ -452,8 +452,8 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | Possible cause IPC connection error. Such as the remote object does not exist. |
 | 16501000 | Possible cause internal functional error. |
-| 16501001 | Some Id of the forms to be operated does not exist. |
-| 16501003 | Some form not belong to the current application. |
+| 16501001 | The ID of the form to be operated does not exist. |
+| 16501003 | The form cannot be operated by the current application. |
 
 **示例：**
 
@@ -464,7 +464,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let formIds: string[] = ['123456789']; // 卡片ID列表，请替换为实际要删除的卡片ID。
 try {
   formAgent.requestDeleteForms(formIds).then((data: number) => {
-    console.info(`formAgent requestDeleteForms success, notified count: ${data}`);
+    console.info(`formAgent requestDeleteForms success, deleted count: ${data}`);
   }).catch((error: BusinessError) => {
     console.error(`promise error, code: ${error.code}, message: ${error.message}`);
   });
