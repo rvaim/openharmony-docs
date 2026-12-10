@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use AudioRenderer in ArkTS to play PCM audio, including creating a renderer, writing data, and listening for state changes."
+keywords: [AudioRenderer, audio playback, audio rendering, audio data writing, StreamUsage, audio sampling rate]
+doctype: guide
+status: active
+---
 # Using AudioRenderer for Audio Playback (ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T03:44:55.089Z pushedAt=2026-09-18T10:21:31.300Z -->
+<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 The **AudioRenderer** is used to play Pulse Code Modulation (PCM) audio data. Unlike the [AVPlayer](../media/using-avplayer-for-playback.md), the **AudioRenderer** can perform data preprocessing before audio input. Therefore, it is more suitable if you have extensive audio development experience and want to implement more flexible playback features.
 
@@ -92,7 +99,7 @@ The following examples are code snippets. For the [complete sample](https://gitc
      ``` TypeScript
      import { audio } from '@kit.AudioKit';
      import { BusinessError } from '@kit.BasicServicesKit';
-     import { fileIo as fs } from '@kit.CoreFileKit';
+     import { fileIo } from '@kit.CoreFileKit';
      import { common } from '@kit.AbilityKit';
      // ...
      class Options {
@@ -111,7 +118,7 @@ The following examples are code snippets. For the [complete sample](https://gitc
            return audio.AudioDataCallbackResult.INVALID;
          }
          try {
-           let bufferLength = fs.readSync(file.fd, buffer, options);
+           let bufferLength = fileIo.readSync(file.fd, buffer, options);
            bufferSize += buffer.byteLength;
            // The system determines that the buffer is valid and plays it normally.
            // ...
@@ -140,24 +147,24 @@ The following examples are code snippets. For the [complete sample](https://gitc
 
      <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
 
-     ``` TypeScript	
-     import { BusinessError } from '@kit.BasicServicesKit';	
-     import { fileIo as fs } from '@kit.CoreFileKit';	
-     import { common } from '@kit.AbilityKit';	
-     // ...	
-     class Options {	
-       public offset?: number;	
-       public length?: number;	
-     }	
-     // ...	
-       let bufferSize: number = 0;	
+     ``` TypeScript
+     import { BusinessError } from '@kit.BasicServicesKit';
+     import { fileIo } from '@kit.CoreFileKit';
+     import { common } from '@kit.AbilityKit';
+     // ...
+     class Options {
+       public offset?: number;
+       public length?: number;
+     }
+     // ...
+       let bufferSize: number = 0;
        let file = await context.resourceManager.getRawFd('S16LE_2_48000.pcm');
-       writeDataCallback = (buffer: ArrayBuffer) => {	
-         let options: Options = {	
+       writeDataCallback = (buffer: ArrayBuffer) => {
+         let options: Options = {
            offset: bufferSize + file.offset,
-           length: buffer.byteLength	
-         };	
-         // ...	
+           length: buffer.byteLength
+         };
+         // ...
              audioRenderer.on('writeData', writeDataCallback);
      ```
 
@@ -219,6 +226,46 @@ The following examples are code snippets. For the [complete sample](https://gitc
        await context.resourceManager.closeRawFd('S16LE_2_48000.pcm');
    ```
 
+### Handling Waits for Audio Data
+
+During audio playback, an application may temporarily be unable to provide audio data, for example, while waiting for a network download. Starting from API version 26.1.0, the application can call [standby](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#standby) to put the audio stream into the standby state and suspend data callbacks to avoid idle processing. Buffered data already written to the system continues playing until it is exhausted. Data callbacks resume after the stream exits standby. Only playback streams of types **STREAM_USAGE_MUSIC**, **STREAM_USAGE_MOVIE**, **STREAM_USAGE_GAME**, and **STREAM_USAGE_AUDIOBOOK** support standby.
+
+**Entering standby:**
+
+<!-- @[render_standby_enter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+
+``` TypeScript
+async function enterStandby() {
+  if (audioRenderer !== undefined) {
+    // Enter standby. This API can be called only in STATE_RUNNING.
+    audioRenderer.standby(true).then(() => {
+      console.info('Succeeded in entering standby.');
+      // Data callbacks are suspended, and buffered data already written continues playing.
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to enter standby. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
+**Exiting standby:**
+
+<!-- @[render_standby_exit](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+
+``` TypeScript
+async function exitStandby() {
+  if (audioRenderer !== undefined) {
+    // Exit standby. This API can be called only in the standby state.
+    audioRenderer.standby(false).then(() => {
+      console.info('Succeeded in exiting standby.');
+      // Data callbacks resume.
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to exit standby. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
 ### Selecting the Correct Stream Usage
 
 When creating an AudioRenderer instance, you must specify the `StreamUsage` of the player based on the use case. Selecting the correct `StreamUsage` helps prevent unexpected behavior.
@@ -242,6 +289,20 @@ If the input audio sampling rate configured by **AudioRenderer** is different fr
 
 To minimize power consumption from resampling, it is best to use input audio with a sampling rate that matches the output sampling rate of the device. A sampling rate of 48 kHz is highly recommended.
 
+### Configuring the Audio Privacy Type
+
+The audio privacy type ([AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)) controls whether other apps can directly record audio played by your app (internal audio recording) and whether that audio is sent to a remote device during screen casting. The audio stream's intended use ([StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)) also affects this behavior. The following uses AudioRenderer playback as an example.
+
+With AudioRenderer, set the privacy type using the optional `privacyType` field in [AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8). The default is `PRIVACY_TYPE_PUBLIC`. Pass the field in `options` when calling [audio.createAudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8) to create an instance. For media audio, keep the default. To cast VoIP audio when livestreaming a game via screen casting, set the stream's privacy type to `PRIVACY_TYPE_SHARED`. Casting Voice over IP (VoIP) audio can expose personal information, such as call content. Obtain user authorization and protect user privacy as appropriate for your use case. Use `PRIVACY_TYPE_PRIVATE` to prevent other apps from recording the audio or to prevent it from being cast.
+
+The following table describes recording and screen casting behavior for each privacy type.
+
+| Privacy Type | Recording by Other Apps | Screen Casting | Description |
+| --- | --- | --- | --- |
+| PRIVACY_TYPE_PUBLIC | Yes | Yes | Default privacy type. Other apps can record media audio, and media audio can be cast. To protect privacy, apps cannot currently record VoIP streams from other apps (such as `STREAM_USAGE_VOICE_COMMUNICATION` and `STREAM_USAGE_VIDEO_COMMUNICATION`), and those VoIP streams are not cast. |
+| PRIVACY_TYPE_PRIVATE | No | No | Other apps cannot record the audio stream, and the stream cannot be cast. |
+| PRIVACY_TYPE_SHARED | Media audio: Yes<br>VoIP audio: No | Yes | Applies only when livestreaming a game via screen casting. Other apps can record media audio, and media audio can be cast. VoIP audio can be cast, but other apps cannot record it.<br>Supported since API version 21. |
+
 ### Complete Sample Code
 
 Refer to the sample code below to render an audio file using **AudioRenderer**.
@@ -251,7 +312,7 @@ Refer to the sample code below to render an audio file using **AudioRenderer**.
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { common } from '@kit.AbilityKit';
 // ...
 class Options {
@@ -291,7 +352,7 @@ async function initArguments(context: common.UIAbilityContext) {
       return audio.AudioDataCallbackResult.INVALID;
     }
     try {
-      let bufferLength = fs.readSync(file.fd, buffer, options);
+      let bufferLength = fileIo.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
       // The system determines that the buffer is valid and plays it back normally.
       if (bufferSize > file.length) {
