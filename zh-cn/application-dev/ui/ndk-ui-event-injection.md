@@ -50,8 +50,8 @@ type取值及对应说明如下。
 | click | auto（默认）、simulating、target | coordinates.x1、coordinates.y1（必填） | 点击指定坐标。 |
 | scroll | auto（默认）、simulating、target | coordinates.x1、coordinates.y1（必填）<br>coordinates.x2、coordinates.y2（可选，滚动终点）<br>direction（可选，取值forward、backward、left、right、up、down，默认forward）<br>distance（可选，非负物理像素值，默认为窗口高度的1/3） | 从起点向终点滚动。 |
 | content_switch | target（必填） | coordinates.pos.x、coordinates.pos.y（必填）；direction（可选，forward或backward，默认forward）；count（可选，正整数，默认1） | 在指定位置切换内容，例如翻页。 |
-| backpress | 不生效 | 不生效 | 执行返回操作，mode必填且只能为target |
-| key | 不生效 | code（必填，取值由[ArkUI_KeyCode](../reference/apis-arkui/capi-native-key-event-h.md#arkui_keycode)定义） | 注入按键事件，不使用mode，key传入mode时不影响执行 |
+| backpress | 不生效 | 不生效 | 执行返回操作，mode必填且只能为target。 |
+| key | 不生效 | code（必填，取值由[ArkUI_KeyCode](../reference/apis-arkui/capi-native-key-event-h.md#arkui_keycode)定义） | 注入按键事件，不使用mode，key传入mode时不影响执行。 |
 
 mode取值及含义如下。
 
