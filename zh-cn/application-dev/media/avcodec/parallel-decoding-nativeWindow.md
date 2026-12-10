@@ -70,7 +70,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     int32_t width = 800;
     int32_t height = 600;
     int32_t ret = OH_NativeWindow_NativeWindowHandleOpt(nativeImageWindow, code, width, height);
-    if (ret != AV_ERR_OK) {
+    if (ret != NATIVE_ERROR_OK) {
         // 异常处理。
     }
     ```
@@ -103,7 +103,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    OH_OnFrameAvailableListener listener = {image, OnFrameAvailable};
    // 设置帧可用回调。
    ret = OH_NativeImage_SetOnFrameAvailableListener(image, listener);
-   if (ret != AV_ERR_OK) {
+   if (ret != NATIVE_ERROR_OK) {
        // 异常处理。
    }
    ```
@@ -159,7 +159,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    ```c++
    // 取消帧可用回调监听。
    ret = OH_NativeImage_UnsetOnFrameAvailableListener(image);
-   if (ret != AV_ERR_OK) {
+   if (ret != NATIVE_ERROR_OK) {
       // 异常处理。
    }
 
