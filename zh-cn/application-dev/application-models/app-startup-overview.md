@@ -64,10 +64,18 @@ Deep Linking与App Linking均可以使用[openLink()](../reference/apis-ability-
 
 | 应用链接类型 | App Linking（推荐） | Deep Linking |
 | -------- | -------- |-------- |
-| appLinkingOnly为false且目标应用已安装 | 直接跳转打开目标应用。 | 跳转目标应用（如果有多个符合条件的应用时，展示应用选择弹框）。 |
+| appLinkingOnly为false且目标应用已安装 | 直接跳转打开目标应用。 | 跳转目标应用；若[隐式匹配](explicit-implicit-want-mappings.md#隐式want匹配原理)到多个应用，则展示应用选择框。 |
 | appLinkingOnly为false且目标应用未安装 | 跳转默认浏览器打开网页。 |返回失败，系统不跳转，由应用自行处理；当前会展示“链接无法打开”弹框。 |
 | appLinkingOnly为true且目标应用已安装 | 直接跳转打开目标应用。 |返回失败，系统不跳转，由应用自行处理。 |
 | appLinkingOnly为true且目标应用未安装 | 返回失败，系统不跳转由应用自行处理。 | 返回失败，系统不跳转，由应用自行处理。 |
+
+> **说明：**
+>
+> 仅当使用Deep Linking且appLinkingOnly为false时，系统才会拉起弹窗（无论是否匹配到目标应用）；其余场景均不会拉起弹窗，系统将直接完成应用跳转、跳转浏览器或静默返回失败。
+>
+> - appLinkingOnly为false的Deep Linking，且**仅隐式匹配到一个应用**时，展示“想要打开”确认弹框。
+> - appLinkingOnly为false的Deep Linking，且**隐式匹配到多个应用**时，展示应用选择框。
+> - appLinkingOnly为false的Deep Linking，且**目标应用未安装**时，展示“链接无法打开”弹框。
 
 通过App Linking方式拉起指定应用的示意图如下：
 
