@@ -283,7 +283,7 @@ volumeManager.getDiskPowerOnHours(sysPath).then((hours: number) => {
 | state | number | 否 | 否 | 卷设备状态：<br>0：卸载状态。<br>1：检查状态。<br>2：挂载状态。<br>3：正在弹出状态。<br>值为整数。 |
 | totalSize | number | 否 | 否 | 卷设备总大小。单位：Byte。 |
 | freeSize | number | 否 | 否 | 卷设备可用大小。单位：Byte。 |
-| path | string | 否 | 否 | 卷设备的挂载路径，一般为/mnt/data/external/{uuid}。卷设备的格式化会改变挂载路径。 |
+| path | string | 否 | 否 | 卷设备的挂载路径，一般为/mnt/data/external/{uuid}。格式化卷设备会改变其挂载路径。 |
 | fsType | string | 否 | 否 | 文件系统类型。常见的文件系统有fat32、ntfs、exfat、ext4、udf和iso9660。 |
 
 ## LocalDiskInfo
