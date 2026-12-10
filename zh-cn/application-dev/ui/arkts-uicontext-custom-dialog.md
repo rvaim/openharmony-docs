@@ -106,12 +106,12 @@ this.contentNode.update(new Params('update'))
 ``` TypeScript
 PromptActionClassNew.ctx.getPromptAction().updateCustomDialog(PromptActionClassNew.contentNode, options)
   .then(() => {
-    hilog.info(DOMAIN, 'testTag', 'testTag', 'UpdateCustomDialog complete.');
+    hilog.info(DOMAIN, 'testTag', 'UpdateCustomDialog complete.');
   })
   .catch((error: BusinessError) => {
     let message = (error as BusinessError).message;
     let code = (error as BusinessError).code;
-    hilog.error(DOMAIN, 'testTag', 'testTag', `UpdateCustomDialog args error code is ${code}, message is ${message}`);
+    hilog.error(DOMAIN, 'testTag', `UpdateCustomDialog args error code is ${code}, message is ${message}`);
   })
 ```
 
