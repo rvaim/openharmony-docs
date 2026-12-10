@@ -58,7 +58,7 @@ lldb工具在SDK中的路径为`\ohos-sdk\[system]\native\llvm`，其中system�
 - 断点管理
 
 ```bash
-# 设置函数断点（支持模糊匹配）
+# 设置行断点（指定源文件和行号）
 (lldb) breakpoint set -f main.cpp -l 266
 # 设置条件断点（当x>100时触发）
 (lldb) breakpoint set -f main.cpp -l 20 -c '(x > 100)'
