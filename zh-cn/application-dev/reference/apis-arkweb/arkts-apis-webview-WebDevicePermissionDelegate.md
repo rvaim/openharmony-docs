@@ -6,7 +6,7 @@
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-WebDevicePermissionDelegate是Web设备权限代理类，用于处理ArkWeb与应用之间的设备权限交互,应用需继承本类并按需重写一下回调，将自实例通过'setDevicePermissionDelegate'绑定到Web组件。通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)将代理绑定到WebviewController后，ArkWeb会调用本类的回调完成设备权限配置查询、设备选择、权限撤销通知和设备列表更新通知。注意：设备权限的持久化存储由应用负责，ArkWeb不存储设备权限，应用须自行保存用户的授权结果，并在绑定代理后通过onQueryDevicePermission返回完整配置。
+WebDevicePermissionDelegate是Web设备权限代理类，用于处理ArkWeb与应用之间的设备权限交互，应用需继承本类并按需重写以下回调，将自身实例通过'setDevicePermissionDelegate'绑定到Web组件。通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)将代理绑定到WebviewController后，ArkWeb会调用本类的回调完成设备权限配置查询、设备选择、权限撤销通知和设备列表更新通知。注意：设备权限的持久化存储由应用负责，ArkWeb不存储设备权限，应用须自行保存用户的授权结果，并在绑定代理后通过onQueryDevicePermission返回完整配置。
 
 > **说明：**
 >
