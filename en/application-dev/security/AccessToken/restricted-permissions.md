@@ -1892,6 +1892,8 @@ Allows an application to access public functions.
 
 Allows an application to mount hdc debugging paths.
 
+<!--RP118--><!--RP118End-->
+
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
