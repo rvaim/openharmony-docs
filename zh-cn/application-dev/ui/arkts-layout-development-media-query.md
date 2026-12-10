@@ -98,7 +98,7 @@ onPortrait(mediaQueryResult: mediaquery.MediaQueryResult) {
 
 ### 媒体逻辑操作（media-logic-operations）
 
-媒体逻辑操作符包括and、or、not、only，用于构成复杂媒体查询，也可以通过逗号，将其组合，详细解释说明如下表。
+媒体逻辑操作符包括and、or、not、only，用于构成复杂媒体查询，也可以通过逗号`,`将其组合，详细解释说明如下表。
 
   **表1** 媒体逻辑操作符
 
