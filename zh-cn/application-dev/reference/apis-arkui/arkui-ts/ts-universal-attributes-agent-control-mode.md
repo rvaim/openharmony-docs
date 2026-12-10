@@ -38,8 +38,6 @@ agentControlMode(value: AgentControlMode | undefined): T
 
 ## 示例
 
-### 示例1（切换组件的Agent输入管控级别）
-
 目标组件通过agentControlMode设置管控级别，按钮切换允许、阻止Agent输入以及传入undefined（不设置管控级别）三种状态。用户输入操作目标组件时，仍可触发其点击回调。
 
 ```ts
