@@ -9,7 +9,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIEventInjectCompositeCommand](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectcompositecommand)接口，向自身UI实例中的目标节点注入使用[OH_ArkUI_NativeModule_UIJsonWrapperCreate](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappercreate)创建的控件命令，实现文本设置（[setText](ndk-ui-appendix.md#settext)）、插入（[addText](ndk-ui-appendix.md#addtext)）、删除（[deleteText](ndk-ui-appendix.md#deletetext)）、选择（[selectText](ndk-ui-appendix.md#selecttext)）、复制（[copy](ndk-ui-appendix.md#copy)）以及页面/页签切换（[swiperSwitch](ndk-ui-appendix.md#swiperswitch)、[tabsSwitch](ndk-ui-appendix.md#tabsswitch)）等常见交互能力。
+从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIEventInjectCompositeCommand()](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectcompositecommand)接口，向自身UI实例中的目标节点注入使用[OH_ArkUI_NativeModule_UIJsonWrapperCreate()](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappercreate)创建的控件命令，实现文本设置（[setText](ndk-ui-appendix.md#settext)）、插入（[addText](ndk-ui-appendix.md#addtext)）、删除（[deleteText](ndk-ui-appendix.md#deletetext)）、选择（[selectText](ndk-ui-appendix.md#selecttext)）、复制（[copy](ndk-ui-appendix.md#copy)）以及页面/页签切换（[swiperSwitch](ndk-ui-appendix.md#swiperswitch)、[tabsSwitch](ndk-ui-appendix.md#tabsswitch)）等常见交互能力。
 
 本文提供注入控件命令的操作指导，支持注入的命令及对应规格请参考[控件命令参数与行为](ndk-ui-appendix.md#控件命令参数与行为)。
 
@@ -17,7 +17,7 @@
 
 调用前应确认目标UI实例、接口调用线程和节点有效性，并按下列要求管理请求及回调。通用约束见[UI信息采集和交互注入概述](ndk-ui-info-overview.md#约束与限制)。
 
-- 请在目标UI实例的UI线程调用注入接口。例如，从ArkTS页面事件（如[onClick](../reference/apis-arkui/arkui-ts/ts-universal-events-click.md#onclick)）中发起调用，页面事件回调在UI线程执行，提交示例见[开发步骤](#开发步骤)；非UI线程调用会终止进程，该错误无法通过返回值确认或补救，只能通过调用来源保证。
+- 请在目标UI实例的UI线程调用注入接口。例如，从ArkTS页面事件（如[onClick()](../reference/apis-arkui/arkui-ts/ts-universal-events-click.md#onclick)）中发起调用，页面事件回调在UI线程执行，提交示例见[开发步骤](#开发步骤)；非UI线程调用会终止进程，该错误无法通过返回值确认或补救，只能通过调用来源保证。
 - 请从当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)映射获得[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)，不跨实例缓存。UI实例失效时应重新获取有效UI实例的ArkUI_ContextHandle后再提交。详细的获取与复用限制见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
 - 同一进程内，前一条命令完成前请不要提交新请求。
 - 请不要阻塞UI线程等待完成回调。
@@ -154,10 +154,10 @@ export function requireNodeId(tree: TreeEnvelope, componentId: string): number {
 
 除采集控件树外，可通过以下途径获取目标整数节点ID。
 
-- **ArkTS侧直接查询**：页面代码已持有目标组件的[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)引用时，调用[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)()获取；获取FrameNode引用的方式参见[自定义组件节点 (FrameNode)](arkts-user-defined-arktsNode-frameNode.md#查找节点及获取基础信息)。
-- **Native侧直接查询**：已持有[ArkUI_NodeHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-node8h.md)时，调用[OH_ArkUI_NodeUtils_GetNodeUniqueId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodeuniqueid)()直接查询；反向可经[OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodehandlebyuniqueid)()由整数节点ID获取节点句柄。
-- **ArkTS侧监听回调解析**：经[getUIObserver()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getuiobserver11)取得[UIObserver](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md)并注册回调，可无感获取本进程内UI组件的行为变化信息。整数节点ID有两种来源：一种是回调携带事件源[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)（如[on('willClick')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onwillclick12)、[on('didClick')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#ondidclick12)），调用[getUniqueId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)()获取；另一种是监听信息自带uniqueId字段（如[NavDestinationInfo](../reference/apis-arkui/js-apis-arkui-observer.md#navdestinationinfo)、[ScrollEventInfo](../reference/apis-arkui/js-apis-arkui-observer.md#scrolleventinfo12)、[TextChangeEventInfo](../reference/apis-arkui/js-apis-arkui-observer.md#textchangeeventinfo22)、[TabContentInfo](../reference/apis-arkui/js-apis-arkui-observer.md#tabcontentinfo12)），直接读取。
-- **Native侧监听回调解析**：通过[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)()注册交互事件观察者，目标节点发生交互后，回调JSON中的id字段即事件源节点的整数节点ID，可直接取用，具体参见[交互事件说明](ndk-sense-gestures-and-events.md#交互事件说明)。
+- **ArkTS侧直接查询**：页面代码已持有目标组件的[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)引用时，调用[getUniqueId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)获取；获取FrameNode引用的方式参见[自定义组件节点 (FrameNode)](arkts-user-defined-arktsNode-frameNode.md#查找节点及获取基础信息)。
+- **Native侧直接查询**：已持有[ArkUI_NodeHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-node8h.md)时，调用[OH_ArkUI_NodeUtils_GetNodeUniqueId()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodeuniqueid)直接查询；反向可经[OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodehandlebyuniqueid)由整数节点ID获取节点句柄。
+- **ArkTS侧监听回调解析**：经[getUIObserver()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getuiobserver11)取得[UIObserver](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md)并注册回调，可无感获取本进程内UI组件的行为变化信息。整数节点ID有两种来源：一种是回调携带事件源[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)（如[on('willClick')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onwillclick12)、[on('didClick')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#ondidclick12)），调用[getUniqueId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)获取；另一种是监听信息自带uniqueId字段（如[NavDestinationInfo](../reference/apis-arkui/js-apis-arkui-observer.md#navdestinationinfo)、[ScrollEventInfo](../reference/apis-arkui/js-apis-arkui-observer.md#scrolleventinfo12)、[TextChangeEventInfo](../reference/apis-arkui/js-apis-arkui-observer.md#textchangeeventinfo22)、[TabContentInfo](../reference/apis-arkui/js-apis-arkui-observer.md#tabcontentinfo12)），直接读取。
+- **Native侧监听回调解析**：通过[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)注册交互事件观察者，目标节点发生交互后，回调JSON中的id字段即事件源节点的整数节点ID，可直接取用，具体参见[交互事件说明](ndk-sense-gestures-and-events.md#交互事件说明)。
 
 ### 封装控件命令注入接口
 
@@ -213,7 +213,7 @@ napi_value InjectCommand(napi_env env, napi_callback_info info)
 
 ### 构造控件命令完成回调
 
-示例Native桥接文件中的OnCommand接收[OH_ArkUI_NativeModule_UIEventInjectionCallback](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectioncallback)参数，把执行结果写入示例的CommandResult对象，并通过napi_resolve_deferred兑现injectCommand返回的Promise，ArkTS侧await的代码随即拿到执行结果。Promise与deferred的桥接机制见[使用Node-API接口处理异步操作](../napi/use-napi-about-promise.md)。回调收到的userData即提交时传入的任务编号，TakePending据此取出当前请求对应的示例业务任务，避免将晚到的回调结果交给已经退出的页面。注入接口的userData参数由调用方自定义，可为NULL；框架仅保存其指针值并在完成回调时原样传回，不访问、不复制、不接管其指向的数据。
+示例Native桥接文件中的OnCommand接收[OH_ArkUI_NativeModule_UIEventInjectionCallback](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectioncallback)参数，把执行结果写入示例的CommandResult对象，并通过napi_resolve_deferred()兑现injectCommand返回的Promise，ArkTS侧await的代码随即拿到执行结果。Promise与deferred的桥接机制见[使用Node-API接口处理异步操作](../napi/use-napi-about-promise.md)。回调收到的userData即提交时传入的任务编号，TakePending据此取出当前请求对应的示例业务任务，避免将晚到的回调结果交给已经退出的页面。注入接口的userData参数由调用方自定义，可为NULL；框架仅保存其指针值并在完成回调时原样传回，不访问、不复制、不接管其指向的数据。
 
 <!-- @[ui_command_completion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 

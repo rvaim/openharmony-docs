@@ -9,7 +9,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIAgentGetTreeJson](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejson)或[OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejsonasync)接口采集控件树信息，读取UI实例中的节点层级、整数节点ID和属性。采集范围分为全量树和可见树：全量树包含UI实例中的全部节点；可见树仅包含经过可见性、裁剪、离屏等过滤后的可见节点。应用可根据采集结果定位目标节点，或按需获取组件的交互信息、无障碍信息及高级属性。
+从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIAgentGetTreeJson()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejson)或[OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejsonasync)接口采集控件树信息，读取UI实例中的节点层级、整数节点ID和属性。采集范围分为全量树和可见树：全量树包含UI实例中的全部节点；可见树仅包含经过可见性、裁剪、离屏等过滤后的可见节点。应用可根据采集结果定位目标节点，或按需获取组件的交互信息、无障碍信息及高级属性。
 
 本文说明控件树采集从选择树类型、配置采集属性，到调用同步/异步接口采集并解析结果的完整流程，采集结果的字段含义见附录[控件树采集结果的字段解析](ndk-ui-appendix.md#控件树采集结果的字段解析)。
 
@@ -30,33 +30,33 @@
 
 | 接口名                                                                                                                                                  | 描述                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestCreate](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestcreate)   | 创建全量控件树或可见控件树采集请求。 |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestdestroy) | 销毁控件树采集请求的对象。           |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestCreate()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestcreate)   | 创建全量控件树或可见控件树采集请求。 |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestdestroy) | 销毁控件树采集请求的对象。           |
 
 ### 同步或异步采集控件树
 
 | 接口名                                                                                                                                              | 描述                                               |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| [OH_ArkUI_NativeModule_UIAgentGetTreeJson](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejson)           | 同步采集控件树，并以JSON格式返回。                   |
-| [OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejsonasync) | 发起异步控件树采集请求，并通过异步回调接收采集结果。 |
+| [OH_ArkUI_NativeModule_UIAgentGetTreeJson()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejson)           | 同步采集控件树，并以JSON格式返回。                   |
+| [OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejsonasync) | 发起异步控件树采集请求，并通过异步回调接收采集结果。 |
 
 ### 配置控件树采集请求
 
 | 接口名                                                                                                                                                                                                | 描述                           |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilterpurelayoutnodes)             | 设置是否从返回的UI树中过滤纯布局节点。判定规则见[纯布局节点判定](#纯布局节点判定)。       |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes)                 | 设置是否从返回的UI树中过滤被完全遮挡的节点。 |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)     | 设置节点作为遮挡方参与遮挡判断时，其最终不透明度必须达到的最小值。       |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)                         | 设置是否采集额外的交互信息。         |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)                     | 设置是否采集额外的无障碍信息。       |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)         | 设置是否采集高级视觉属性。     |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | 设置是否采集高级功能属性。     |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilterpurelayoutnodes)             | 设置是否从返回的UI树中过滤纯布局节点。判定规则见[纯布局节点判定](#纯布局节点判定)。       |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes)                 | 设置是否从返回的UI树中过滤被完全遮挡的节点。 |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)     | 设置节点作为遮挡方参与遮挡判断时，其最终不透明度必须达到的最小值。       |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)                         | 设置是否采集额外的交互信息。         |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)                     | 设置是否采集额外的无障碍信息。       |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)         | 设置是否采集高级视觉属性。     |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | 设置是否采集高级功能属性。     |
 
 上述接口功能相互独立，设置后不会自动开启其他属性组；属性开关对应的字段组明细见附录[控件树采集结果的字段解析](ndk-ui-appendix.md#控件树采集结果的字段解析)。采集只读取控件的配置和状态，不会因此触发快捷键、执行布局或调用事件回调。
 
 ### 纯布局节点判定
 
-通过[OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilterpurelayoutnodes)接口启用纯布局节点过滤后，框架先判断节点是否属于候选节点范围，再判断节点是否具有需要保留的语义、交互、状态或显示信息；仅当节点是候选类型且无任何保留信息时，才会从结果树中省略；采集根节点不受该规则约束，始终保留。
+通过[OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilterpurelayoutnodes)接口启用纯布局节点过滤后，框架先判断节点是否属于候选节点范围，再判断节点是否具有需要保留的语义、交互、状态或显示信息；仅当节点是候选类型且无任何保留信息时，才会从结果树中省略；采集根节点不受该规则约束，始终保留。
 
 过滤只改变返回的JSON树，不修改应用的真实控件树，也不新增表示过滤状态的字段。被省略节点下需保留的子节点，会按原有顺序直接挂载至最近一个未被省略的祖先节点的\$children数组中。
 
@@ -64,15 +64,15 @@
 
 候选节点命中下列任一条件即被保留，不会从结果树中省略。
 
-- **组件标识**：通过[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)设置非空标识的节点会保留，结果中通过compid表示该标识。
-- **无障碍语义**：设置非空的[accessibilityText](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitytext)、[accessibilityDescription](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitydescription)或[accessibilityRole](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityrole18)；设置[accessibilityGroup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitygroup)为true；设置有效的[accessibilityVirtualNode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityvirtualnode11)；或显式设置[accessibilitySelected](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityselected13)、[accessibilityChecked](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitychecked13)状态属性（设为false时同样保留）。
-- **交互与焦点**：配置[onClick](../reference/apis-arkui/arkui-ts/ts-universal-events-click.md#onclick)、[onTouch](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)、[onMouse](../reference/apis-arkui/arkui-ts/ts-universal-mouse-key.md#onmouse)、[手势](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md)、非空的[responseRegion](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregion)、非默认的[hitTestBehavior](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)、[focusable](../reference/apis-arkui/arkui-ts/ts-universal-attributes-focus.md#focusable)、[tabIndex](../reference/apis-arkui/arkui-ts/ts-universal-attributes-focus.md#tabindex9)或有效的[keyboardShortcut](../reference/apis-arkui/arkui-ts/ts-universal-events-keyboardshortcut.md#keyboardshortcut)中任一项的节点会保留。
-- **回调与状态**：配置[onDragStart](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)、[onAppear](../reference/apis-arkui/arkui-ts/ts-universal-events-show-hide.md#onappear)、[onAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-area-change-event.md#onareachange)、[onSizeChange](../reference/apis-arkui/arkui-ts/ts-universal-component-size-change-event.md#onsizechange)中任一回调，或通过[enabled](../reference/apis-arkui/arkui-ts/ts-universal-attributes-enable.md#enabled)显式禁用的节点会保留。
+- **组件标识**：通过[id()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)设置非空标识的节点会保留，结果中通过compid表示该标识。
+- **无障碍语义**：设置非空的[accessibilityText()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitytext)、[accessibilityDescription()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitydescription)或[accessibilityRole()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityrole18)；设置[accessibilityGroup()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitygroup)为true；设置有效的[accessibilityVirtualNode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityvirtualnode11)；或显式设置[accessibilitySelected()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityselected13)、[accessibilityChecked()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitychecked13)状态属性（设为false时同样保留）。
+- **交互与焦点**：配置[onClick()](../reference/apis-arkui/arkui-ts/ts-universal-events-click.md#onclick)、[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)、[onMouse()](../reference/apis-arkui/arkui-ts/ts-universal-mouse-key.md#onmouse)、[手势](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md)、非空的[responseRegion()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregion)、非默认的[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)、[focusable()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-focus.md#focusable)、[tabIndex()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-focus.md#tabindex9)或有效的[keyboardShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-events-keyboardshortcut.md#keyboardshortcut)中任一项的节点会保留。
+- **回调与状态**：配置[onDragStart()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)、[onAppear()](../reference/apis-arkui/arkui-ts/ts-universal-events-show-hide.md#onappear)、[onAreaChange()](../reference/apis-arkui/arkui-ts/ts-universal-component-area-change-event.md#onareachange)、[onSizeChange()](../reference/apis-arkui/arkui-ts/ts-universal-component-size-change-event.md#onsizechange)中任一回调，或通过[enabled()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-enable.md#enabled)显式禁用的节点会保留。
 - **显示与位置**：布局容器自身需要呈现外观或位置时同样会保留。配置非透明[背景](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md)、[边框](../reference/apis-arkui/arkui-ts/ts-universal-attributes-border.md)、[图像效果](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md)、[图形变换](../reference/apis-arkui/arkui-ts/ts-universal-attributes-transformation.md)、[形状裁剪](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md)、[前景色](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-color.md)或[前景属性](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-effect.md)中任一项的节点会保留。在位置方面，框架依据节点相对父节点的实际布局偏移（含历史产生过的非零偏移）判定节点是否保留，而非依据是否显式设置了位置或尺寸属性。
 
 显示与位置判定的典型场景如下：
 
-- 仅设置[width](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#width)、[height](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#height)等尺寸属性，或将[offset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#offset)、[position](../reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#position)设置为零偏移，且布局后相对父节点无偏移的节点，仍会作为纯布局容器被省略。
+- 仅设置[width()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#width)、[height()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#height)等尺寸属性，或将[offset()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#offset)、[position()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#position)设置为零偏移，且布局后相对父节点无偏移的节点，仍会作为纯布局容器被省略。
 - 未设置任何位置属性，但因父节点布局产生偏移的节点，不会被省略。
 - 当前位置为(0, 0)但历史上产生过非零偏移的节点，同样不会被省略。
 
@@ -88,16 +88,16 @@
 
   配置遮挡过滤的步骤如下，具体示例请参考[创建并配置控件树采集请求](#创建并配置控件树采集请求)。
 
-  1. 创建可见树请求：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestCreate](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestcreate)，树类型传[OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreetype)。
-  2. 开启遮挡过滤：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes)，enabled传true，表示从返回的UI树中过滤被完全遮挡的节点。
-  3. 设置阈值：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)，取值范围为[0.0, 1.0]。
+  1. 创建可见树请求：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestCreate()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestcreate)，树类型传[OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreetype)。
+  2. 开启遮挡过滤：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes)，enabled传true，表示从返回的UI树中过滤被完全遮挡的节点。
+  3. 设置阈值：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)，取值范围为[0.0, 1.0]。
 
   阈值调低后，更多半透明节点能作为遮挡方；目标仍需被完全覆盖才会从结果中省略。
 
 - 遮挡过滤判定规则。
 
   1. 按绘制顺序遍历可见树，记录每个节点的有效可见区域（节点相对窗口的矩形范围，遮挡方的区域还会按祖先裁剪和窗口边界收敛）和最终不透明度。
-  2. 最终不透明度达到阈值的节点才能作为遮挡方参与判断，该值由祖先不透明度逐层相乘的结果与自身[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)共同决定。
+  2. 最终不透明度达到阈值的节点才能作为遮挡方参与判断，该值由祖先不透明度逐层相乘的结果与自身[backgroundColor()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)共同决定。
   3. 自上而下累积遮挡区域，判定对象限于能确定完整填充的叶子节点，只有其有效可见区域被完全覆盖时才判定为被遮挡。
   4. 被遮挡的节点从结果树中省略。
 
@@ -126,7 +126,7 @@
   | 遮挡方与目标之间存在缝隙 | 覆盖判断不填充缝隙，目标被缝隙露出的部分仍需保留。 |
   | 目标带溢出内容、阴影或外发光 | 阴影和外发光会超出目标区域，无法确定实际覆盖范围。 |
   | 目标自身带旋转或透视变换 | 无法精确确定目标区域，通常会保留。 |
-  | 目标的绘制范围无法确定为自身边界 | 未通过[clip](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clip12)把绘制裁剪到边界内时，无法确定实际绘制范围；文本、图片和按钮这类节点即使被不透明蒙层完全覆盖，也会保留。 |
+  | 目标的绘制范围无法确定为自身边界 | 未通过[clip()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clip12)把绘制裁剪到边界内时，无法确定实际绘制范围；文本、图片和按钮这类节点即使被不透明蒙层完全覆盖，也会保留。 |
   | 覆盖关系仅体现为层级顺序或zIndex高低 | 覆盖判断只依据矩形区域，不按层级顺序或zIndex推算，目标保留。 |
 
   **不透明性无法确定**：遮挡方或目标的绘制内容无法确定为完整的不透明填充，不能作为遮挡方。
@@ -149,7 +149,7 @@
   | 其他窗口的弹层、子窗口、系统浮窗、软键盘 | 不在本次采集的窗口内，不参与遮挡过滤；本窗口内的弹层参与判定。 |
   | 弹窗组件：[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md) | 蒙层多为半透明、面板多为圆角且含子节点，无法判断目标是否一定被完全遮挡。 |
   | 菜单与提示组件：[Menu](../reference/apis-arkui/arkui-ts/ts-basic-components-menu.md)、[Toast](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showtoast) | 宿主窗口多带透明容器，无法判断目标是否一定被完全遮挡。 |
-  | 弹层接口：[bindPopup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)、[bindMenu](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)、[bindContextMenu](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindcontextmenu8)、[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)、[bindContentCover](../reference/apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover) | 蒙层或宿主容器为透明，无法判断目标是否一定被完全遮挡。 |
+  | 弹层接口：[bindPopup()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)、[bindMenu()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)、[bindContextMenu()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindcontextmenu8)、[bindSheet()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)、[bindContentCover()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover) | 蒙层或宿主容器为透明，无法判断目标是否一定被完全遮挡。 |
   | 无障碍焦点框、overlay或自定义绘制阶段 | 属于额外绘制阶段，不作为遮挡方。 |
   | 语法节点作为目标 | 不对应具体绘制，不具备可判定的区域。 |
   | 绘制顺序无法确定，或节点与实际绘制未同步 | 快照不完整，无法给出结论。 |
@@ -167,14 +167,14 @@
 
 分两步完成：
 
-1. ArkTS侧取得当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)对象（UIContext三种获取方式见该文档说明），并将其作为参数传给Native函数。示例工程中，ArkTS侧在页面事件内通过调用[getUIContext](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取UIContext对象并传给Native函数collectTree。
+1. ArkTS侧取得当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)对象（UIContext三种获取方式见该文档说明），并将其作为参数传给Native函数。示例工程中，ArkTS侧在页面事件内通过调用[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取UIContext对象并传给Native函数collectTree。
 
    ```TypeScript
    const context = this.getUIContext();
    const value = collectTree(context, options);
    ```
 
-2. Native侧调用[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。示例工程中，Native侧把传入的UIContext对象转换为ArkUI_ContextHandle并缓存，供同一UI实例复用。
+2. Native侧调用[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。示例工程中，Native侧把传入的UIContext对象转换为ArkUI_ContextHandle并缓存，供同一UI实例复用。
 
    ```C++
    // 示例假设单一UI实例，仅缓存一个ArkUI_ContextHandle；
@@ -287,7 +287,7 @@ Request CreateRequest(napi_env env, napi_value options)
 
 ### 同步采集控件树并读取结果
 
-示例的CollectTree函数先复用上文CreateRequest创建请求并获取ArkUI_ContextHandle，随后调用[OH_ArkUI_NativeModule_UIAgentGetTreeJson](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejson)同步采集控件树；采集成功后，通过辅助函数JsonString读取采集结果并复制为ArkTS字符串供后续解析流程使用。JsonString的实现见[读取JSONWrapper对象内容](ndk-ui-info-data-structure.md#读取jsonwrapper对象内容)。
+示例的CollectTree函数先复用上文CreateRequest创建请求并获取ArkUI_ContextHandle，随后调用[OH_ArkUI_NativeModule_UIAgentGetTreeJson()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejson)同步采集控件树；采集成功后，通过辅助函数JsonString读取采集结果并复制为ArkTS字符串供后续解析流程使用。JsonString的实现见[读取JSONWrapper对象内容](ndk-ui-info-data-structure.md#读取jsonwrapper对象内容)。
 
 <!-- @[ui_tree_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -320,7 +320,7 @@ napi_value CollectTree(napi_env env, napi_callback_info info)
 
 ### 异步采集控件树并清理结果
 
-以下示例通过[OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejsonasync)接口，实现异步请求提交与请求对象生命周期的解耦：请求对象仅承载本次采集配置，提交后即可销毁，不必保留到回调结束。
+以下示例通过[OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgettreejsonasync)接口，实现异步请求提交与请求对象生命周期的解耦：请求对象仅承载本次采集配置，提交后即可销毁，不必保留到回调结束。
 
 上述机制允许开发者将业务数据和结果对象分别管理。异步采集设置的回调可能在提交调用返回前发生，因此开发者应在提交前准备好回调所需业务数据；回调返回的是采集执行时的界面，不是提交请求时的界面。
 
