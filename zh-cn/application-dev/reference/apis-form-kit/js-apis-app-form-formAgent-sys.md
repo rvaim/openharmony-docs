@@ -452,8 +452,8 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | Possible cause IPC connection error. Such as the remote object does not exist. |
 | 16501000 | Possible cause internal functional error. |
-| 16501001 | The ID of the form to be operated does not exist. |
-| 16501003 | The form cannot be operated by the current application. |
+| 16501001 | Some Id of the forms to be operated does not exist. |
+| 16501003 | Some form not belong to the current application. |
 
 **示例：**
 
