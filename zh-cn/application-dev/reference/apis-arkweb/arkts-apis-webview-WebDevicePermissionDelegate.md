@@ -32,7 +32,7 @@ onQueryDevicePermission(query: Callback&lt;WebDevicePermissionQuery&gt;): void
 
 ArkWeb需要获取完整设备权限配置时调用。绑定代理后立即触发一次，应用须通过query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)返回完整配置。
 
-设备权限的持久化存储由应用负责：ArkWeb不存储设备权限，应用须自行保存授权结果，并在本次回调中通过reply完整返回。应用必须调用query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)或[cancel](./arkts-apis-webview-WebDevicePermissionQuery.md#cancel)之一结束本次查询；若均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
+设备权限的持久化存储由应用负责：ArkWeb不存储设备权限，应用须自行保存授权结果，并在本次回调中通过reply完整返回。应用必须快速调用query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)或[cancel](./arkts-apis-webview-WebDevicePermissionQuery.md#cancel)之一结束本次查询；若未及时响应，会影响ArkWeb启动流程。
 
 **起始版本：** 26.1.0
 
