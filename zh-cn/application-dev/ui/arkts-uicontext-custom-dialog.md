@@ -75,7 +75,7 @@
    ``` TypeScript
    PromptActionClassNew.ctx.getPromptAction().closeCustomDialog(PromptActionClassNew.contentNode)
      .then(() => {
-       hilog.info(DOMAIN, 'testTag', 'testTag', 'CloseCustomDialog complete.');
+       hilog.info(DOMAIN, 'testTag', 'CloseCustomDialog complete.');
        if (this.contentNode !== null) {
          this.contentNode.dispose();   // 释放contentNode
        }
@@ -83,7 +83,7 @@
      .catch((error: BusinessError) => {
        let message = (error as BusinessError).message;
        let code = (error as BusinessError).code;
-       hilog.error(DOMAIN, 'testTag', 'testTag', `CloseCustomDialog args error code is ${code}, message is ${message}`);
+       hilog.error(DOMAIN, 'testTag', `CloseCustomDialog args error code is ${code}, message is ${message}`);
      })
    ```
 
