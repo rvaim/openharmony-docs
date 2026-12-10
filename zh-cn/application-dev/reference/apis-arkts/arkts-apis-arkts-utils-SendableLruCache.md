@@ -15,7 +15,6 @@ SendableLruCache在缓存空间不足时，会用新数据替换近期最少使�
 > SendableLruCache首批接口从API version 18开始支持。
 >
 > 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
-> 
 
 **装饰器类型：**\@Sendable
 
