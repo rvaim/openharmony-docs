@@ -1548,7 +1548,7 @@ try {
 | RECENT_TASKS   | 58   | 最近任务。禁用后手机、平板设备无法通过导航条、悬浮导航、三键导航等方式打开最近任务，PC/2in1设备无法通过点击任务中心图标或快捷键组合（鸿蒙键+Tab）打开最近任务。<br>**起始版本：** 26.1.0 |
 | CONTROL_CENTER   | 59   | 控制中心。禁用后手机、平板设备无法通过屏幕右上方下滑手势打开控制中心，PC/2in1设备无法通过点击任务栏控制中心图标方式进入，也无法使用控制中心中的快捷开关（如Wi-Fi、蓝牙、音量、亮度调节等）功能。<br>**起始版本：** 26.1.0 |
 | NOTIFICATION_CENTER   | 60   | 通知中心。禁用后手机、平板设备无法通过屏幕左上方下滑手势打开通知中心，PC/2in1设备无法通过点击任务栏通知中心图标方式进入，也无法查看、清除通知中心的通知消息。<br>**起始版本：** 26.1.0 |
-| PARENT_CONTROL   | 61   | 健康使用设备能力。禁用后无法打开未成年人模式，设置-健康使用设备（点击后进入空白页），调用[addHiddenSettingsMenu](./js-apis-enterprise-deviceSettings.md#devicesettingsaddhiddensettingsmenu24)接口，传入[DIGITAL_BALANCE](./js-apis-enterprise-deviceSettings.md#settingsmenu24)参数，隐藏设置的“健康使用设备”入口。<br>**起始版本：** 26.1.0 |
+| PARENT_CONTROL   | 61   | 健康使用设备能力。1.点击设置-健康使用设备后效果为空白页；2.禁用后从桌面无法打开未成年人模式，调用[addHiddenSettingsMenu](./js-apis-enterprise-deviceSettings.md#devicesettingsaddhiddensettingsmenu24)接口，传入[DIGITAL_BALANCE](./js-apis-enterprise-deviceSettings.md#settingsmenu24)参数，隐藏设置的“健康使用设备”入口。<br>**起始版本：** 26.1.0 |
 | MULTI_WINDOW_DOCK   | 62   | 智慧多窗应用栏。禁用后无法通过屏幕侧边内滑停留手势打开智慧多窗应用栏。当前仅支持手机、平板设备使用。其他设备调用设置接口返回801错误码，调用查询接口返回默认值false。<br>**起始版本：** 26.1.0 |
 
 ## FeatureForAccount
