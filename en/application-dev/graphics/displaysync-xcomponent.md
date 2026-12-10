@@ -190,7 +190,7 @@ For details about the APIs, see [OH_NativeXComponent Native XComponent](../refer
    }
    ```
 
-5. Register and deregister the callback function for each frame at the ArkTS layer.
+5. Register and unregister the callback function for each frame at the ArkTS layer.
    <!-- @[display_sync_start_and_stop_per_frame_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/XComponentDisplaySync.ets) -->
    
    ``` TypeScript
