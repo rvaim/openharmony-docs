@@ -736,7 +736,7 @@ restoreAllPolicies(iccid: string): Promise\<void\>
 
 | 错误码 ID | 错误信息                                     |
 | --------- | -------------------------------------------- |
-| 201       | Permission verification failed. <br>The application does not have the permission required to call the API. [since 26.1.0]                           |
+| 201       | Permission verification failed. The application does not have the permission required to call the API. [since 26.1.0]                           |
 | 202       | Non-system applications use system APIs.     |
 | 2100002   | Failed to connect to the service.            |
 | 2100003   | System internal error.                       |
