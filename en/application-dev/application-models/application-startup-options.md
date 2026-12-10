@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / Program Framework Service"]
+description: "Describes how to control the startup behavior of a UIAbility through StartOptions, covering configurations such as window mode, window position, startup animation effect, and startup page style, to adapt to multi-device form scenarios."
+keywords: [StartOptions, window mode, startup settings, window position, startup animation effect, startup page, UIAbility startup, windowMode]
+doctype: guide
+status: active
+---
 # App Startup Settings
 
 <!--Kit: Ability Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=c95dea2f082a4b082b1b0c66d57d48fa739793e9 translatedAt=2026-11-02T13:47:23.737Z pushedAt=2026-11-03T04:23:51.125Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f49acaaaf0f7da143c1457f1d97cb765c93cb196 translatedAt=2026-12-09T07:40:47.412Z pushedAt=2026-12-10T08:58:39.849Z nl=1 -->
 
 
 In app development, starting an app (usually starting a UIAbility component) is a common task for developers. For example, you may need to jump from a shopping app to a payment app to make a payment, start a video app from a chat app to play a video, or specify a particular window mode when jumping between apps.
@@ -156,7 +163,7 @@ In certain scenarios, developers need to specify the window ratio allocation of 
 
 1. Before starting the UIAbility, import the related modules.
 2. Create a Want object to specify the UIAbility to start. For details about how to obtain the UIAbilityContext, see [Obtaining the Context of UIAbility](uiability-usage.md#obtaining-the-context-of-uiability).
-3. Starting from API version 26.0.0, you can set the window allocation ratio through the splitRatio field of StartOptions. For details about splitRatio, see [StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md) and [SplitRatioPreference](../reference/apis-arkui/arkts-apis-window-e.md#splitratiopreference).
+3. Starting from API version 26.0.0, the splitRatio field of StartOptions can be used to set the window allocation ratio, which must be used together with windowMode (WINDOW_MODE_SPLIT_PRIMARY or WINDOW_MODE_SPLIT_SECONDARY). splitRatio can be set to EQUAL (default), PRIMARY_DOMINANT, or SECONDARY_DOMINANT. For details about splitRatio, see [StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md) and [SplitRatioPreference](../reference/apis-arkui/arkts-apis-window-e.md#splitratiopreference).
 4. Call the startAbility() API to start the target UIAbility.
 
 <!-- @[startOptions_setSplitRatioAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/StartOptions/SetSplitRatioAbility/src/main/ets/pages/Index.ets) --> 
@@ -165,6 +172,7 @@ In certain scenarios, developers need to specify the window ratio allocation of 
 import { common, Want, StartOptions, AbilityConstant } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { window } from '@kit.ArkUI';
 
 const TAG: string = '[StartAbility]';
 const DOMAIN_NUMBER: number = 0xFF00;
@@ -184,15 +192,16 @@ struct SetSplitRatioAbility {
             let want: Want = {
               deviceId: '', // deviceId is empty, indicating the local device
               bundleName: 'com.example.startoptions',
-              abilityName: 'EntryAbility',
+              abilityName: 'SecondAbility',
               parameters: {
                 // Custom information
-                info: 'Started from EntryAbility'
+                info: 'Start SecondAbility from SetSplitRatioAbility'
               }
             };
 
             let options: StartOptions = {
               windowMode: AbilityConstant.WindowMode.WINDOW_MODE_SPLIT_SECONDARY, // Start in split-screen mode
+              splitRatio: window.SplitRatioPreference.SECONDARY_DOMINANT // Allocate a larger ratio to the secondary split-screen and a smaller ratio to the primary split-screen.
             };
 
             context.startAbility(want, options).then(() => {
@@ -212,10 +221,10 @@ struct SetSplitRatioAbility {
 
 ## Starting an App on a Specified Display
 
-On multi-screen devices (such as a tablet connected to an external display, a 2-in-1 device, and so on), developers may need to start a UIAbility on a specific screen. For example:
+On multi-screen devices (such as a tablet connected to an external display, a PC/2-in-1 device, and so on), developers may need to start a UIAbility on a specific screen. For example:
 
 - On a tablet, start the video playback feature on an external display.
-- On a 2-in-1 device, start the auxiliary feature on the secondary screen.
+- On a PC/2-in-1 device, start the auxiliary feature on the secondary screen.
 
 **The development steps are as follows:**
 
@@ -484,9 +493,10 @@ In some scenarios, developers need to start a UIAbility without immediately disp
 > **NOTE**
 >
 > When the target UIAbility is set to be invisible:
-> - The window of the target UIAbility is not displayed in the foreground.
-> - No icon is displayed in the Dock bar.
-> - The onForeground lifecycle of the target UIAbility is not invoked.
+> - The window of the target UIAbility will not be displayed in the foreground.
+> - No icon will appear in the Dock bar.
+> - The onForeground lifecycle of the target UIAbility will not be called.
+> - When processMode is set to NEW_PROCESS_ATTACH_TO_PARENT, this function takes effect only on PC/2-in-1 and Tablet devices. Calling it on other devices returns error code 801.
 
 <!-- @[startOptions_startupVisibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/StartOptions/HideStartedUIAbility/src/main/ets/hidestarteduiabilityability/HideStartedUIAbilityAbility.ets) --> 
 
@@ -837,5 +847,5 @@ export default class SetBackgroundColorAbility extends UIAbility {
   // ...
 }
 ```
-<!--no_check-->
+
 

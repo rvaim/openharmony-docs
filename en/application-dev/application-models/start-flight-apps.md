@@ -5,7 +5,8 @@
 <!--Owner: @liusu23-->
 <!--Designer: @xukeke-->
 <!--Tester: @lusq-->
-<!--Adviser: @huipeizi-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1ae1a09cda464a3c79f1a0bdf914de646c88037d translatedAt=2026-12-09T08:15:34.299Z pushedAt=2026-12-10T11:23:26.725Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of flight applications.
 
@@ -35,12 +36,12 @@ If the **type** field in **startAbilityByType** is set to **flight**, two intent
 
 ## Developing a Caller Application
 
-1. Import the module.
+1. Import the module. 
     ```ts
     import { common } from '@kit.AbilityKit';
     ```
     
-2. Construct parameters and call the **startAbilityByType** API.
+2. Construct parameters and call the **startAbilityByType** API. 
 
     ```ts
     @Entry
