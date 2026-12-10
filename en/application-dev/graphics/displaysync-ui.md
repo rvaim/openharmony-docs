@@ -74,7 +74,7 @@ The following example changes the font size of a text component at different fra
    <!-- @[display_sync_frame_rate_setting_and_subscription_function_registration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/CustomDrawDisplaySync.ets) -->
    
    ``` TypeScript
-   CreateDisplaySyncSlow() {
+   createDisplaySyncSlow() {
      let range: ExpectedFrameRateRange = {
        expected: 30,
        min: 0,
@@ -113,10 +113,10 @@ The following example changes the font size of a text component at different fra
      .fontColor(Color.White)
      .onClick((): void => {
        if (this.backDisplaySyncSlow == undefined) {
-         this.CreateDisplaySyncSlow();
+         this.createDisplaySyncSlow();
        }
        if (this.backDisplaySyncFast == undefined) {
-         this.CreateDisplaySyncFast();
+         this.createDisplaySyncFast();
        }
        if (this.backDisplaySyncSlow) {
          this.backDisplaySyncSlow.start();

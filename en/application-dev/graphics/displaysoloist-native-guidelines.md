@@ -265,7 +265,7 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libnative_drawing.so libnati
    <!-- @[display_soloist_napi_register_and_unregister](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/samples/sample_xcomponent.cpp) -->
    
    ``` C++
-   static std::unordered_map<std::string, OH_DisplaySoloist *> g_displaySync;
+   static std::unordered_map<std::string, OH_DisplaySoloist *> g_displaySoloist;
    
    // ...
    
@@ -273,10 +273,10 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libnative_drawing.so libnati
                               OH_NativeXComponent *nativeXComponent)
    {
        OH_DisplaySoloist *nativeDisplaySoloist = nullptr;
-       if (g_displaySync.find(id) == g_displaySync.end()) {
-           g_displaySync[id] = OH_DisplaySoloist_Create(useExclusiveThread);
+       if (g_displaySoloist.find(id) == g_displaySoloist.end()) {
+           g_displaySoloist[id] = OH_DisplaySoloist_Create(useExclusiveThread);
        }
-       nativeDisplaySoloist = g_displaySync[id];
+       nativeDisplaySoloist = g_displaySoloist[id];
        OH_DisplaySoloist_SetExpectedFrameRateRange(nativeDisplaySoloist, &range);
        OH_DisplaySoloist_Start(nativeDisplaySoloist, TestCallback, nativeXComponent);
    }
@@ -330,15 +330,15 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libnative_drawing.so libnati
    napi_value SampleXComponent::NapiUnregister(napi_env env, napi_callback_info info)
    {
        // ...
-           OH_DisplaySoloist_Stop(g_displaySync[id]);
+           OH_DisplaySoloist_Stop(g_displaySoloist[id]);
            // ...
    }
    
    napi_value SampleXComponent::NapiDestroy(napi_env env, napi_callback_info info)
    {
        // ...
-           OH_DisplaySoloist_Destroy(g_displaySync[id]);
-           g_displaySync.erase(id);
+           OH_DisplaySoloist_Destroy(g_displaySoloist[id]);
+           g_displaySoloist.erase(id);
            // ...
    }
    
