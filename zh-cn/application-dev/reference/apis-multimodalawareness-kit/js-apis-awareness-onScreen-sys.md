@@ -824,8 +824,8 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
        // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含执行动作和参数。
       "injectEvent": '{"action":"click","params":{}}',
       "compId": ["76bb84e194ba634a"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
-      "windowId": 1009,   // （可选）窗口ID：指定注入事件的目标窗口。
-      "displayId": 0     // （可选）显示设备ID：指定注入事件的目标显示设备，-1表示默认显示设备。
+      "windowId": 1009,   // （可选）窗口ID：指定注入事件的目标窗口，缺省自动补齐为-1。当compId为空或-1，且windowId为-1时走全局点击路径。
+      "displayId": 0     // （可选）显示设备ID：指定注入事件的目标显示设备，缺省自动补齐为-1。控件级和窗口级注入时，-1表示默认显示设备。
     }
   }
 }
