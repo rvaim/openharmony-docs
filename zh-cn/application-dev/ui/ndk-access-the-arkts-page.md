@@ -600,25 +600,25 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
    - 实现列表项组件。
    
       <!-- @[Cpp_ArkUIListItemNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIListItemNode.h) -->  
-    
-    ``` C
-    // ArkUIListItemNode.h
-    // 提供列表项的封装类。
-    #ifndef MYAPPLICATION_ARKUILISTITEMNODE_H
-    #define MYAPPLICATION_ARKUILISTITEMNODE_H
-    
-    #include "ArkUINode.h"
-    
-    namespace NativeModule {
-    class ArkUIListItemNode : public ArkUINode {
-    public:
-        ArkUIListItemNode()
-            : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_LIST_ITEM)) {}
-    };
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_ARKUILISTITEMNODE_H
-    ```
+      
+      ``` C
+      // ArkUIListItemNode.h
+      // 提供列表项的封装类。
+      #ifndef MYAPPLICATION_ARKUILISTITEMNODE_H
+      #define MYAPPLICATION_ARKUILISTITEMNODE_H
+      
+      #include "ArkUINode.h"
+      
+      namespace NativeModule {
+      class ArkUIListItemNode : public ArkUINode {
+      public:
+          ArkUIListItemNode()
+              : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_LIST_ITEM)) {}
+      };
+      } // namespace NativeModule
+      
+      #endif // MYAPPLICATION_ARKUILISTITEMNODE_H
+      ```
 
    - 实现文本组件。
    
