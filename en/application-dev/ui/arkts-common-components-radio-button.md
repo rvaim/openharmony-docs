@@ -1,11 +1,11 @@
 # Radio Button (Radio)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b673026310640a6967ec0e867b1ea6e08abe03e7 translatedAt=2026-09-21T02:41:37.806Z pushedAt=2026-09-21T10:02:11.919Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:30:50.041Z pushedAt=2026-12-10T08:41:35.364Z nl=1 -->
 
 
 The **Radio** component allows users to select from a set of mutually exclusive options. Only one radio button in a given group can be selected at the same time. For details, see [Radio](../reference/apis-arkui/arkui-ts/ts-basic-components-radio.md).

@@ -6,7 +6,7 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=084bf627297e60b1f406ce34f5b473174466f7b3 translatedAt=2026-07-15T02:43:06.422Z pushedAt=2026-07-15T03:47:21.407Z -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:00:15.645Z pushedAt=2026-12-10T02:05:51.827Z nl=1 -->
 
 ## A
 
@@ -22,7 +22,7 @@ A proof of user identity authentication issued by the unified user authenticatio
 
 ### Challenge
 
-A random value returned by the [preQuery](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequery) API for user authentication.
+A random value returned by the [preQuery()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequery) API for user authentication.
 
 ## I
 

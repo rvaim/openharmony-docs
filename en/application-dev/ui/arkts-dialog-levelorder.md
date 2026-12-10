@@ -1,11 +1,11 @@
 # Dialog Box Layer Management
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=2cc73d7d182d218c670a07a736f004753da3279f translatedAt=2026-11-03T08:29:05.942Z pushedAt=2026-11-03T08:44:47.314Z nl=2 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:35:00.350Z pushedAt=2026-12-10T09:29:20.797Z nl=2 -->
 
 By default, ArkUI dialog box nodes are directly mounted on the root node in ascending order of their levels. Under the root node, dialog box nodes with higher levels are displayed above those with lower levels. A newly created dialog box node is inserted at the position corresponding to its level, and dialog box nodes at the same level are mounted in the order of creation.
 

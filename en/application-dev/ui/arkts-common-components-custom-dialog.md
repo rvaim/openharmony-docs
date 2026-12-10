@@ -1,11 +1,11 @@
 # Basic Custom Dialog (CustomDialog)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=32ea5c5c24b66af78d60c8e7a60d96b0da268297 translatedAt=2026-11-03T08:16:31.070Z pushedAt=2026-11-03T08:28:07.462Z nl=2 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:31:13.359Z pushedAt=2026-12-10T08:41:09.939Z nl=2 -->
 
 CustomDialog is a custom dialog used for user interaction scenarios such as advertisements, prize notifications, warnings, and software updates. You can display a custom dialog through the **CustomDialogController** class. For details, see [Custom Dialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md).
 
@@ -175,11 +175,12 @@ A dialog can be used for data interaction to complete a series of user response 
 
 
 3. You can use buttons in a dialog to navigate to another page and obtain the parameters passed from that page to the current page.
-    <!-- @[dialog_interaction_use_button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/DialogInteractionUseButton.ets) -->
+    <!-- @[dialog_interaction_use_button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/DialogInteractionUseButton.ets) --> 
     
     ``` TypeScript
     @CustomDialog
     struct CustomDialogExample {
+      // Data listening only supports @Link or @Consume. Other methods such as @Prop and @ObjectLink are not applicable to this scenario.
       @Link textValue: string;
       controller?: CustomDialogController;
       cancel: () => void = () => {
