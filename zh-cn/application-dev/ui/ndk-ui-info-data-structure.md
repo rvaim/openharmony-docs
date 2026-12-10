@@ -131,6 +131,8 @@ napi_value InjectCommand(napi_env env, napi_callback_info info)
 
 JsonString是示例中的辅助函数，使用OH_ArkUI_NativeModule_UIJsonWrapperGetData()取得以空字符结尾的字符串，并通过std::strlen计算长度，将已有JSONWrapper内容复制为ArkTS字符串；辅助函数JsonString只读取参数内容，不负责销毁对象。
 
+<!-- @[ui_json_wrapper_read](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
+
 ```C++
 napi_value JsonString(napi_env env, const OH_ArkUI_NativeModule_UIJsonWrapper* json)
 {
@@ -158,19 +160,40 @@ napi_value JsonString(napi_env env, const OH_ArkUI_NativeModule_UIJsonWrapper* j
 
 业务协议指具体场景的业务字段定义：控件命令见[注入控件命令](ndk-ui-command-injection.md)，采集结果见[采集控件树信息](ndk-ui-info-collect-tree.md)。
 
-以下以控件树采集结果为例（value为ArkTS字符串形式的采集结果，完整解析与查找示例见[解析控件树采集结果](ndk-ui-info-collect-tree.md#解析控件树采集结果)）：
+以下以[解析控件树采集结果](ndk-ui-info-collect-tree.md#解析控件树采集结果)为例：
+
+<!-- @[ui_tree_parse_find](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/common/Collection.ets) -->
 
 ```TypeScript
-const parsed = JSON.parse(value);
-if (parsed.schemaVersion !== 1) {
-  // 协议版本不受支持，按业务约定拒绝或提示。
-  throw new Error(`Unsupported schema version: ${parsed.schemaVersion}`);
+export function parseTree(value: string): TreeEnvelope {
+  const tree: TreeEnvelope = JSON.parse(value) as TreeEnvelope;
+  if (tree.schemaVersion !== 1) {
+    throw new Error('Unsupported tree schema');
+  }
+  return tree;
 }
-if (parsed.treeInfo === null) {
-  // 无根节点，属于正常结果，按无根节点处理。
-  return;
+
+export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | undefined {
+  if (tree.treeInfo === null) {
+    return undefined;
+  }
+  const nodes: TreeNode[] = [tree.treeInfo];
+  while (nodes.length > 0) {
+    const node: TreeNode | undefined = nodes.pop();
+    if (node === undefined) {
+      continue;
+    }
+    if (node.compid === componentId) {
+      return node;
+    }
+    if (node.$children !== undefined) {
+      for (const child of node.$children) {
+        nodes.push(child);
+      }
+    }
+  }
+  return undefined;
 }
-// 继续按业务协议校验treeInfo字段的类型与可选性后使用。
 ```
 
 解析失败应由应用处理。[OH_ArkUI_NativeModule_UIJsonWrapperGetData()](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata)返回的指针指向对象内部数据、随对象销毁而失效，指针指向与销毁影响见[读取JSONWrapper对象内容](#读取jsonwrapper对象内容)；请勿把该指针保留到对象销毁之后，避免继续读取或写入悬空指针导致访问已释放内存、数据损坏或进程崩溃。

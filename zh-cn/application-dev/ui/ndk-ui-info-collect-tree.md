@@ -167,18 +167,13 @@
 
 分两步完成：
 
-1. ArkTS侧取得当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)对象（UIContext三种获取方式见该文档说明），并将其作为参数传给Native函数。示例工程中，ArkTS侧在页面事件内通过调用[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取UIContext对象并传给Native函数collectTree。
-
-   ```TypeScript
-   const context = this.getUIContext();
-   const value = collectTree(context, options);
-   ```
+1. ArkTS侧取得当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)对象（UIContext三种获取方式见该文档说明），并将其作为参数传给Native函数。示例工程中，ArkTS侧在页面事件内通过调用[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取UIContext对象并传给Native函数collectTree，真实调用代码见[解析控件树采集结果](#解析控件树采集结果)中collect()方法的开头。
 
 2. Native侧调用[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。示例工程中，Native侧把传入的UIContext对象转换为ArkUI_ContextHandle并缓存，供同一UI实例复用。
 
+   <!-- @[ui_change_event_context](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
+
    ```C++
-   // 示例假设单一UI实例，仅缓存一个ArkUI_ContextHandle；
-   // 多实例场景需按实例分别维护缓存，不跨实例混用。
    ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
    {
        std::lock_guard<std::mutex> lock(g_contextMutex);
