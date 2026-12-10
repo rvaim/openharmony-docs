@@ -1571,6 +1571,69 @@ try {
 }
 ```
 
+## bundleManager.installExistedApp
+
+installExistedApp(bundleName: string, accountId: number): Promise&lt;void&gt;
+
+将当前设备上已安装的应用安装到指定用户下，使用Promise异步回调。<br/>此接口只能安装分发类型为enterprise_mdm（MDM应用）、enterprise_normal（普通企业应用）和enterprise（企业应用）类型的应用，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。
+
+> **说明：**
+>
+> 当应用通过[addAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)接口设置了安装允许名单或者通过[addDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)接口设置了安装禁止名单时，调用此接口安装不允许安装的应用时会返回9201023错误码。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                    | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| bundleName  | string                                                  | 是   | 应用的包名。取值范围：不能为空字符串。                       |
+| accountId   | number                                                  | 是   | 用户ID。取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型                | 说明                                                    |
+| ------------------- | ------------------------------------------------------- |
+| Promise&lt;void&gt; | 无返回结果的Promise对象。当应用安装失败时抛出错误。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                               |
+| 9200012  | Parameter verification failed.                               |
+| 9201015  | The application is not installed.                            |
+| 9200016  | Service timeout.                                             |
+| 9201002  | Failed to install the application.                                             |
+| 9201023  | Failed to install the HAP because enterprise device management disallows the installation.                           |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 需根据实际情况进行替换
+let bundleName: string = 'com.example.myapplication';
+let accountId: number = 100;
+
+bundleManager.installExistedApp(bundleName, accountId).then(() => {
+  console.info('Succeeded in installing existed application.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to install existed application. Code is ${err.code}, message is ${err.message}`);
+});
+```
 
 ## InstallParam
 
