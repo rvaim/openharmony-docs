@@ -821,7 +821,7 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
   parameters: {
      // （必填字段）注入事件命令，用于向系统注入按键/操作事件，或进行控件级/窗口级指令注入。
     "InjectEvent": {
-       // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含组件类型、执行动作、参数。
+       // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含执行动作和参数。
       "injectEvent": '{"action":"click","params":{}}',
       "compId": ["76bb84e194ba634a"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
       "windowId": 1009,   // （可选）窗口ID：指定注入事件的目标窗口。
