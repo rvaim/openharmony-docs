@@ -16,6 +16,10 @@ WebDevicePermissionDelegate是Web设备权限代理类，用于处理ArkWeb与�
 >
 > - 本类的回调在UI线程同步执行，请及时响应，不要在回调中执行耗时操作。
 >
+> - 设备权限的持久化存储由应用负责：ArkWeb不存储设备权限，应用须自行保存用户的授权结果，并在绑定代理后通过onQueryDevicePermission返回完整配置。
+>
+> - 应用必须对每次查询调用reply或cancel之一、对每次选择请求调用select或cancel之一提交结果；若均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
+>
 > - 示例效果请以真机运行为准。
 
 ## 导入模块
@@ -29,6 +33,8 @@ import { webview } from '@kit.ArkWeb';
 onQueryDevicePermission(query: Callback&lt;WebDevicePermissionQuery&gt;): void
 
 ArkWeb需要获取完整设备权限配置时调用。绑定代理后立即触发一次，应用须通过query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)返回完整配置。
+
+设备权限的持久化存储由应用负责：ArkWeb不存储设备权限，应用须自行保存授权结果，并在本次回调中通过reply完整返回。应用必须调用query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)或[cancel](./arkts-apis-webview-WebDevicePermissionQuery.md#cancel)之一结束本次查询；若均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
 
 **起始版本：** 26.1.0
 
@@ -307,6 +313,8 @@ ArkWeb需要撤销设备权限时调用，例如网页执行USBDevice对象的fo
 onDeviceSelect(request: Callback&lt;WebDevicePermissionRequest&gt;): void
 
 ArkWeb请求应用让用户选择设备时调用，例如网页执行navigator.usb.requestDevice时。应用可通过request获取请求信息和设备列表，在用户选择后调用[select](./arkts-apis-webview-WebDevicePermissionRequest.md#select)授权设备，或调用[cancel](./arkts-apis-webview-WebDevicePermissionRequest.md#cancel)取消本次请求。
+
+应用必须调用request的[select](./arkts-apis-webview-WebDevicePermissionRequest.md#select)或[cancel](./arkts-apis-webview-WebDevicePermissionRequest.md#cancel)之一提交本次选择结果；若均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
 
 **起始版本：** 26.1.0
 
