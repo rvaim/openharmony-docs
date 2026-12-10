@@ -23,6 +23,7 @@ Data Protection Kit为应用提供了识别文件中是否存在敏感内容的�
     
     ``` TypeScript
     import { identifySensitiveContent } from '@kit.DataProtectionKit';
+    import { hilog } from '@kit.PerformanceAnalysisKit';
     ```
  
 2. 根据设置的策略，识别指定文件中的敏感内容。
