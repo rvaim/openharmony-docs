@@ -24,7 +24,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 **导出密钥**
 
-设备A、B导出非对称密钥对的公钥材料，具体请参考[密钥导出](huks-export-key-arkts.md)。
+设备A、B导出非对称密钥对的公钥材料，具体请参考[密钥导出](huks-export-key-ndk.md)。
 
 **密钥协商**
 

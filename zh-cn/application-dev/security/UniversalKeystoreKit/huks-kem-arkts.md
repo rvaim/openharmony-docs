@@ -31,6 +31,8 @@
 | 属性名称（Tag） | 属性内容（Value） | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | HUKS_TAG_ALGORITHM | 枚举值[HuksKeyAlg](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyalg)中的HUKS_ALG_ML_KEM。 | 是 | 密钥封装算法。 |
+| HUKS_TAG_KEY_SIZE | 枚举值[HuksKeySize](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeysize)中的HUKS_ML_KEM_KEY_PARAM_SET_768（ML-KEM-768）、HUKS_ML_KEM_KEY_PARAM_SET_1024（ML-KEM-1024）。 | 是 | ML-KEM安全参数集，需与生成密钥时设置的密钥大小一致。 |
+| HUKS_TAG_PURPOSE | 枚举值[HuksKeyPurpose](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeypurpose)中的HUKS_KEY_PURPOSE_WRAP。 | 是 | 密钥用途，封装操作的用途为HUKS_KEY_PURPOSE_WRAP。 |
 | HUKS_TAG_AUTH_STORAGE_LEVEL | 枚举值[HuksAuthStorageLevel](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksauthstoragelevel11)，取值为HUKS_AUTH_STORAGE_LEVEL_DE（开机后可访问）、HUKS_AUTH_STORAGE_LEVEL_CE（首次解锁后可访问）、HUKS_AUTH_STORAGE_LEVEL_ECE（解锁状态时可访问）。 | 否 | 密钥安全等级。 |
 
 **sharedKeyParams参数集（sharedKeyAlias非空时必选）：**
@@ -66,6 +68,8 @@
 | 属性名称（Tag） | 属性内容（Value） | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | HUKS_TAG_ALGORITHM | 枚举值[HuksKeyAlg](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyalg)中的HUKS_ALG_ML_KEM。 | 是 | 密钥解封装算法。 |
+| HUKS_TAG_KEY_SIZE | 枚举值[HuksKeySize](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeysize)中的HUKS_ML_KEM_KEY_PARAM_SET_768（ML-KEM-768）、HUKS_ML_KEM_KEY_PARAM_SET_1024（ML-KEM-1024）。 | 是 | ML-KEM安全参数集，需与生成密钥时设置的密钥大小一致。 |
+| HUKS_TAG_PURPOSE | 枚举值[HuksKeyPurpose](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeypurpose)中的HUKS_KEY_PURPOSE_UNWRAP。 | 是 | 密钥用途，解封装操作的用途为HUKS_KEY_PURPOSE_UNWRAP。 |
 | HUKS_TAG_AUTH_STORAGE_LEVEL | 枚举值[HuksAuthStorageLevel](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksauthstoragelevel11)，取值为HUKS_AUTH_STORAGE_LEVEL_DE（开机后可访问）、HUKS_AUTH_STORAGE_LEVEL_CE（首次解锁后可访问）、HUKS_AUTH_STORAGE_LEVEL_ECE（解锁状态时可访问）。 | 否 | 密钥安全等级。 |
 
 ### 封装返回结果
