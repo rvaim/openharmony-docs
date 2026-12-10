@@ -1348,7 +1348,7 @@ addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 
 以下情况下，通过本接口添加短信接收的允许或禁用名单，会报策略冲突：
 
-1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口禁用设备短信和彩信能力，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
 2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
 3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
 
