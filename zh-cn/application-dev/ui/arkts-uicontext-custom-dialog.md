@@ -56,12 +56,12 @@
    ``` TypeScript
    PromptActionClassNew.ctx.getPromptAction().openCustomDialog(PromptActionClassNew.contentNode, PromptActionClassNew.options)
      .then(() => {
-       hilog.info(DOMAIN, 'testTag', 'testTag', 'OpenCustomDialog complete.');
+       hilog.info(DOMAIN, 'testTag', 'OpenCustomDialog complete.');
      })
      .catch((error: BusinessError) => {
        let message = (error as BusinessError).message;
        let code = (error as BusinessError).code;
-       hilog.error(DOMAIN, 'testTag', 'testTag', `OpenCustomDialog args error code is ${code}, message is ${message}`);
+       hilog.error(DOMAIN, 'testTag', `OpenCustomDialog args error code is ${code}, message is ${message}`);
      })
    ```
 3. 关闭自定义弹出框。
