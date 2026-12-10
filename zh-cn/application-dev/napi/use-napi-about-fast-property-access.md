@@ -53,7 +53,7 @@ status: active
      napi_delete_callsite_info(env, get_info);
      napi_delete_callsite_info(env, set_info);
      ```
-- **缓存未命中**：如果缓存有效但没有命中，由于额外的检查和回退开销，性能相比普通属性访问接口降低10%-100%。
+- **缓存未命中**：如果缓存有效但没有命中，由于额外的检查和回退开销，性能相比普通属性访问接口降低10%~100%。
 
 **适用场景：**
 
