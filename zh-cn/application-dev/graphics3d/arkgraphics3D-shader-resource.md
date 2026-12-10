@@ -41,7 +41,6 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
     - `appshaders://`：应用自定义着色器路径，对应应用HAP包rawfile资源。自定义着色器文件需放在此前缀下，不能使用`3dshaders://`。
   - 约束：
     - `.vert.spv`和同名`.vert.spv.lsb`反射文件需一同放入应用沙箱。`.lsb`是编译`.spv`时自动生成的反射数据文件，无需手动编写，若缺失引擎将无法获取反射数据导致渲染异常。
-    - 自定义vert需匹配引擎的Uniform绑定布局和特化常量契约，详见[Vert Uniform契约](#vert-uniform契约)。不匹配该契约将导致几何变换失败，若无需自定义顶点变换逻辑，建议保持使用默认vert。
 
 ## frag
  - 类型：string
@@ -57,23 +56,10 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
    其中yourDir/yourShader.frag.spv是用户使用的shader文件在文件沙箱中的路径。
   - 约束：
     - `.frag.spv`和同名`.frag.spv.lsb`反射文件需一同放入应用沙箱。`.lsb`是编译`.spv`时自动生成的反射数据文件，无需手动编写，若缺失引擎将无法获取反射数据导致渲染异常。
-    - 自定义frag需匹配引擎的varying输入契约，详见[Frag Varying输入契约](#frag-varying输入契约)。
 
 ## vertexInputDeclaration
  - 类型：string
- - 说明：指定输入vertex数据中的attributes排布方式。当前默认布局包含以下顶点属性：
-
-   | location | 属性名 | 类型 | 说明 |
-   | :------: | :----: | :--: | :--- |
-   | 0 | inPosition | vec3 | 顶点位置 |
-   | 1 | inNormal | vec3 | 顶点法线 |
-   | 2 | inUv0 | vec2 | 第一套纹理坐标 |
-   | 3 | inUv1 | vec2 | 第二套纹理坐标 |
-   | 4 | inTangent | vec4 | 切线（.xyz方向，.w手性） |
-   | 5 | inIndex | uvec4 | 蒙皮关节索引 |
-   | 6 | inWeight | vec4 | 蒙皮关节权重 |
-   | 7 | inColor | vec4 | 顶点颜色 |
-
+ - 说明：指定输入vertex数据中的attributes排布方式。
  - 当前限制：渲染引擎暂不支持自定义attributes排布，保持默认值即可。
  - 默认值：
    ```json
@@ -346,90 +332,3 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
     ]
 }
 ```
-
-## 自定义Shader约束
-
-使用自定义Shader时需遵循以下引擎契约。
-
-### Frag Varying输入契约
-
-自定义frag搭配默认vert使用时，必须与引擎内置vert的输出保持一致。引擎vert向frag传递以下varying变量，自定义frag需按相同的location声明对应的输入：
-
-| location | 输入名 | 类型 | 限定符 | 说明 |
-| :------: | :----: | :--: | :----: | :--- |
-| 0 | inPos | vec3 | — | 世界空间顶点坐标 |
-| 1 | inNormal | vec3 | — | 世界空间法线 |
-| 2 | inTangentW | vec4 | — | 世界空间切线（.xyz方向，.w手性） |
-| 3 | inPrevPosI | vec4 | — | 上一帧世界空间坐标（用于运动模糊） |
-| 4 | inUv | vec4 | — | 纹理坐标（.xy=uv0，.zw=uv1） |
-| 5 | inColor | vec4 | — | 顶点颜色 |
-| 6 | inIndices | uint | flat | 打包的相机索引和实例索引 |
-
-### Vert Uniform契约
-
-自定义vert需声明以下Uniform绑定布局、Push Constant和特化常量，引擎通过这些绑定注入相机矩阵、网格变换矩阵等数据。
-
-**Uniform绑定布局**
-
-引擎通过以下两组描述符集（descriptor set）向vert注入数据：
-
-Set 0 — 全局数据（相机、光照等）
-
-| binding | uniform block名 | 结构体类型 | 说明 |
-| :------: | :-------------: | :-------: | :--- |
-| 0 | uCameraMatrices | DefaultCameraMatrixStruct[] | 相机矩阵（view/proj/viewProj及逆矩阵、上一帧矩阵、阴影矩阵等） |
-| 1 | uGeneralStructData | DefaultMaterialGeneralDataStruct | 通用数据（相机索引、视口尺寸、时间等） |
-| 2 | uEnvironmentStructData | DefaultMaterialEnvironmentStruct | 环境光照数据 |
-| 3 | uFogStructData | DefaultMaterialFogStruct | 雾效数据 |
-| 4 | uLightStructData | DefaultMaterialLightStruct | 光源数据 |
-| 5 | uPostProcessStructData | GlobalPostProcessStruct | 后处理数据 |
-
-Set 1 — 实例/材质数据
-
-| binding | uniform block名 | 结构体类型 | 说明 |
-| :------: | :-------------: | :-------: | :--- |
-| 0 | uMeshStructData | DefaultMaterialMeshStruct | 网格变换矩阵（per-instance world/normalWorld/prevWorld） |
-| 1 | uObjectSkinStructData | DefaultMaterialSkinStruct | 蒙皮关节矩阵 |
-| 2 | uMaterialStructData | DefaultMaterialMaterialStruct | 材质因子数据 |
-| 3 | uMaterialTransformStructData | DefaultMaterialTransformMaterialStruct | 材质变换数据 |
-| 4 | uMaterialUserStructData | DefaultMaterialUserMaterialStruct | 用户自定义材质数据 |
-
-**Push Constant**
-
-引擎向vert和frag共享同一Push Constant（8字节），自定义vert需声明占位：
-
-| 字段 | 类型 | 说明 |
-| :--- | :--- | :--- |
-| uLightProbeDataIndexData.lightProbeDataIndex | uint | 光探针数据索引 |
-| uViewMatrixIndex | uint | 视图矩阵索引（仅光探针烘焙vert使用） |
-
-**特化常量（Specialization Constants）**
-
-引擎按DrawCall注入以下特化常量，自定义vert需声明对应项：
-
-| constant_id | 常量名 | 类型 | 默认值 | 说明 |
-| :---------: | :----: | :--: | :----: | :--- |
-| 256 | CORE_BACKEND_TYPE | uint | 0 | 后端类型（0=Vulkan，1=GL/GLES） |
-| 257 | CORE_FLIP_NDC | float | 1.0 | NDC Y轴翻转（GL/GLES后端使用） |
-| 6 | CORE_SUBMESH_FLAGS | uint | 0 | 子网格标志位（蒙皮/速度/切线/顶点色/第二纹理坐标） |
-| 1 | CORE_MATERIAL_FLAGS | uint | 0 | 材质标志位（GPU实例化等） |
-
-**顶点变换输出**
-
-自定义vert完成顶点变换后，**必须使用`CORE_VERTEX_OUT`宏输出裁剪空间坐标**，不可直接赋值`gl_Position`。该宏会根据后端类型自动处理NDC Y轴翻转和Z轴范围映射（Vulkan: [0,1] → GL/GLES: [-1,1]），直接赋值`gl_Position`会导致GL/GLES后端画面翻转。变换链路为：通过`uMeshMatrix.mesh[instanceIdx].world`将顶点位置变换到世界空间，再通过`uCameras[cameraIdx].viewProj`变换到裁剪空间，最后传入`CORE_VERTEX_OUT`。其中`cameraIdx`通过`GetUnpackCameraIndex(uGeneralData)`获取。
-
-**Varying输出契约**
-
-若自定义vert搭配默认frag使用，varying输出需使用以下location和类型：
-
-| location | 输出名 | 类型 | 限定符 | 说明 |
-| :------: | :----: | :--: | :----: | :--- |
-| 0 | outPos | vec3 | — | 世界空间坐标 |
-| 1 | outNormal | vec3 | — | 世界空间法线 |
-| 2 | outTangentW | vec4 | — | 世界空间切线 |
-| 3 | outPrevPosI | vec4 | — | 上一帧世界空间坐标 |
-| 4 | outUv | vec4 | — | 纹理坐标（.xy=uv0，.zw=uv1） |
-| 5 | outColor | vec4 | — | 顶点颜色 |
-| 6 | outIndices | uint | flat | 打包的相机和实例索引 |
-
-若vert和frag均为自定义，varying契约由开发者自行约定。
