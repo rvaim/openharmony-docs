@@ -419,13 +419,17 @@ requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
 
 删除当前应用已添加到桌面的卡片，使用Promise异步回调。
 
-**模型约束：** 此接口仅可在Stage模型下使用。
+> **说明：**
+> 
+> 部分 formId 不存在或不属于当前应用时，将跳过对应卡片并正常 resolve，返回值为实际删除成功的卡片数量；仅当全部 formId 均处理失败时，Promise 被 reject 并返回最后遇到的错误码。
 
-**系统能力：** SystemCapability.Ability.Form
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统接口：** 此接口为系统接口。
 
-**起始版本：** 26.1.0
+**系统能力：** SystemCapability.Ability.Form
 
 **参数：**
 
