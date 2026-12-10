@@ -201,11 +201,7 @@ hdc can work together with other debugging tools. Commonly used tools are as fol
 | [power-shell](../tools/power-shell.md) | Device power state transition tool|
 | [rawheap-translator](../tools/rawheap-translator.md) | rawheap file parsing tool|
 | [uinput](./uinput.md) | Input simulation tool|
-| <!--DelRow-->[sqlite](../database/sqlite-database-debug-tool.md) | SQLite debugging guide|
-| <!--DelRow-->[wukong](../application-test/wukong-guidelines.md) | Wukong stability tool|
-| <!--DelRow-->[UItest](../application-test/uitest-guidelines.md) | UI test framework|
-| <!--DelRow-->[SmartPerf Device daemon](../application-test/smartperf-guidelines.md#smartperf-device-daemon) | SmartPerf Device-daemon command reference|
-<!--RP1--><!--RP1End-->
+<!--cn--><!--RP1--><!--RP1End--><!--cnEnd-->
 
 ### Obtaining the Help Information
 
