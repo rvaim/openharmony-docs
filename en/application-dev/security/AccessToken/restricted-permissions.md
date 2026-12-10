@@ -1896,10 +1896,8 @@ Allows an application to mount hdc debugging paths.
 
 **Authorization mode**: system_grant
 
-**Certificate-based authorization**: true
-
 **Supported devices**: PCs/2-in-1 devices
 
 **Valid since**: 20
 
-**Changelog**: In API versions 20 to 26.0.0, this permission is available to system applications. From API version 26.0.1, it's also available to normal applications.
+**Changelog**: This permission is available to system applications in API versions 20 to 26.0.0, and available to normal applications since API version 26.0.1.
