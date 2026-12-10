@@ -157,9 +157,9 @@
 
 ## 开发步骤
 
-以下步骤基于<!--RP1-->[UI信息采集和交互注入示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection)<!--RP1End-->，说明准备ArkUI_ContextHandle、创建并配置采集请求、执行同步或异步采集并解析结果的完整过程。示例工程由ArkTS侧页面事件发起采集，Native侧调用采集接口并把结果返回ArkTS侧解析；业务代码也可以完全位于Native侧，直接调用采集接口并解析结果。
+本节说明准备ArkUI_ContextHandle、创建并配置采集请求、执行同步或异步采集并解析结果的完整流程。采集可由ArkTS侧页面事件发起，Native侧调用采集接口并把采集结果返回ArkTS侧解析；业务代码也可以完全位于Native侧，直接调用采集接口并解析结果。
 
-示例工程实现控件树采集功能的整体架构如下图所示。
+控件树采集的整体架构如下图所示。
 
 ![控件树采集整体架构](figures/ndk-ui-info-collect-tree-architecture.png)
 
@@ -511,9 +511,9 @@ parseTree在解析后校验schemaVersion取值，拒绝不支持的协议版本�
 
 ## 常见问题
 
-以下问题覆盖采集结果结构、字段解析和错误处理的常见疑问，帮助区分过滤结果与调用失败。
+以下提供采集结果结构、字段解析和错误处理的常见问题的解决措施，帮助区分过滤结果与调用失败。
 
-### 1.采集结果中的节点数少于页面声明的组件数
+### 控件树采集结果中的节点数少于页面声明的组件数
 
 **问题现象**
 
@@ -533,7 +533,7 @@ parseTree在解析后校验schemaVersion取值，拒绝不支持的协议版本�
 - 逐项开启可见树、纯布局过滤、遮挡过滤等选项比较差异，定位被过滤的节点。
 - 内容边界组件的内部节点不采集属预期行为，按其承载机制单独获取内部信息。
 
-### 2.采集结果中未输出部分字段或advanced对象
+### 控件树采集结果未输出部分字段或advanced对象
 
 **问题现象**
 
