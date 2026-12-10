@@ -40,7 +40,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
     - `3dshaders://`：引擎内置着色器路径，只读，不可写入，存放core3d_dm_fw等内置着色器。使用默认vert或frag时使用此前缀。
     - `appshaders://`：应用自定义着色器路径，对应应用HAP包rawfile资源。自定义着色器文件需放在此前缀下，不能使用`3dshaders://`。
   - 约束：
-    - `.vert.spv`和同名`.vert.spv.lsb`反射文件需一同放入应用沙箱。`.lsb`是编译`.spv`时自动生成的反射数据文件，无需手动编写，若缺失引擎将无法获取反射数据导致渲染异常。
+    - `.vert.spv`和同名`.vert.spv.lsb`反射文件需一同放入应用HAP包rawfile的shaders目录下。`.lsb`是编译`.spv`时自动生成的反射数据文件，无需手动编写，若缺失引擎将无法获取反射数据导致渲染异常。
 
 ## frag
  - 类型：string
@@ -55,7 +55,7 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
    ```
    其中yourDir/yourShader.frag.spv是用户使用的shader文件在文件沙箱中的路径。
   - 约束：
-    - `.frag.spv`和同名`.frag.spv.lsb`反射文件需一同放入应用沙箱。`.lsb`是编译`.spv`时自动生成的反射数据文件，无需手动编写，若缺失引擎将无法获取反射数据导致渲染异常。
+    - `.frag.spv`和同名`.frag.spv.lsb`反射文件需一同放入应用HAP包rawfile的shaders目录下。`.lsb`是编译`.spv`时自动生成的反射数据文件，无需手动编写，若缺失引擎将无法获取反射数据导致渲染异常。
 
 ## vertexInputDeclaration
  - 类型：string
