@@ -1221,7 +1221,7 @@ triggerCloudCheck(userId: number, bundleName: string): Promise&lt;void&gt;
 
 | 参数名     | 类型   | 必填 | 说明           |
 | ---------- | ------ | ---- | -------------- |
-| userId     | number | 是   | 用户ID。<br>取值需与当前用户ID一致。 |
+| userId     | number | 是   | 用户ID。<br>取值需与当前用户 ID 一致。 |
 | bundleName | string | 是   | 应用包名。长度小于255字节。 |
 
 **返回值：**
