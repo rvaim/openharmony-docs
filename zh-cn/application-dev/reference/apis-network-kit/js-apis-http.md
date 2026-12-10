@@ -1092,6 +1092,70 @@ httpRequest.once("headersReceive", (header: Object) => {
 });
 ```
 
+### onMetadataReceive
+
+onMetadataReceive(callback: Callback\<HttpResponseMetadata\>): void
+
+订阅HTTP响应元数据事件。当客户端收到完整的响应头时触发，回调携带当前响应状态码和响应头，早于首个dataReceive事件。<br/>存在1xx响应（例如103 Early Hints）或自动重定向时，会按接收顺序分别通知各次响应的状态码和响应头。缓存命中时，仅通知缓存响应的状态码和响应头。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------------------ | ---- | ---------------------------- |
+| callback | Callback\<[HttpResponseMetadata](#httpresponsemetadata)\> | 是 | 回调函数，返回HTTP响应元数据。 |
+
+**示例：**
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+  console.info(`content-type: ${metadata.header['content-type']}`);
+});
+httpRequest.requestInStream("EXAMPLE_URL").then((data: number) => {
+  console.info(`requestInStream responseCode: ${data}`);
+  httpRequest.offMetadataReceive();
+});
+```
+
+### offMetadataReceive
+
+offMetadataReceive(callback?: Callback\<HttpResponseMetadata\>): void
+
+取消订阅HTTP响应元数据事件。传入[onMetadataReceive](#onmetadatareceive)中使用的callback时，取消该callback对应的订阅；未传入callback时，取消全部HTTP响应元数据事件订阅。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------------------ | ---- | -------------------------------------- |
+| callback | Callback\<[HttpResponseMetadata](#httpresponsemetadata)\> | 否 | 要取消的回调函数。不填时取消全部metadataReceive订阅。 |
+
+**示例：**
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+});
+httpRequest.offMetadataReceive();
+```
+
 ### on("dataReceive")<sup>10+</sup>
 
 on(type: "dataReceive", callback: Callback\<ArrayBuffer\>): void
@@ -1372,6 +1436,8 @@ httpRequest.off("dataSendProgress");
 | usingSocks5Proxy | [Socks5Proxy](#socks5proxy) | 否 | 是 | SOCKS5代理配置，该项不配置时不启动SOCKS5代理。<br />当该项被正确配置时，如果同时配置了usingProxy，usingProxy不生效。<br />**起始版本：** 26.0.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
 | enablePartialChain | boolean | 否 | 是 | 是否允许在证书链验证时使用信任库中的中间CA证书作为信任锚点。设置为false时，证书链必须逐级验证至受信任的根CA证书。设置为true时，若信任库中存在中间CA证书，则证书链验证到该中间CA时即可视为通过，无需继续追溯至根CA证书。当[SslType](#ssltype20)使用默认值或设置为TLS时，默认值为true；当[SslType](#ssltype20)设置为TLCP时，默认值为false。<br/>**起始版本：** 26.0.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
 | followRedirectPostToGet | boolean | 否 | 是 | 自动跟随301、302或303重定向时，是否将POST请求转换为GET请求。该参数仅对POST请求生效。<br/>- true：转换为GET请求并丢弃请求体。使用拦截器时，还会移除Content-Type和Content-Length请求头。<br/>- false：不转换请求方法，并保留请求体。<br/>- 默认值为false。<br/>- 收到307、308或其他3xx响应时，将保留原请求方法和请求体，不受该参数影响。<br/>- 该参数依据method字段判断请求是否为POST请求。使用customMethod字段自定义POST请求时，需同时将method字段设置为POST。<br/>- 该参数仅在自动跟随重定向时生效。当maxRedirects设置为0（关闭自动重定向），或重定向次数达到上限时，不会转换请求方法，并返回错误码2300047。<br/>**起始版本：** 26.1.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| lowSpeedLimit | number | 否 | 是 | 低速阈值。单位为字节/秒（byte/s），默认不设置该字段，此时不启用低速检测。需与lowSpeedTime同时设置为大于0的整数才生效。在一次HTTP传输中，若传输速率持续低于该值且持续时间超过lowSpeedTime，则中断本次请求，并返回2300028（Operation timeout）错误码。<br/> 该检测使用整段传输的平均速率（上传与下载合并计算），不按方向独立判定；平均速率恢复到阈值以上后，低速计时重置。该超时与readTimeout相互独立，任一条件满足时即触发超时。<br/> 取值范围：[1, 2147483647]，传入0、负数、非整数、NaN、Infinity或大于2147483647的值时不生效。<br/>**起始版本：** 26.1.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
+| lowSpeedTime | number | 否 | 是 | 低速持续时间阈值。单位为毫秒（ms），默认不设置该字段，此时不启用低速检测。需与lowSpeedLimit同时设置为大于0的整数才生效。底层按秒向上取整，例如1~1000ms按1秒处理，1001~2000ms按2秒处理，依此类推。传输速率持续低于lowSpeedLimit且持续时间超过该值后，中断本次请求，并返回2300028（Operation timeout）错误码。该超时与readTimeout相互独立，任一条件满足时即触发超时。<br/> 取值范围：[1, 2147483647]，传入0、负数、非整数、NaN、Infinity或大于2147483647的值时不生效。<br/>**起始版本：** 26.1.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## RequestMethod
 
@@ -1435,6 +1501,21 @@ HTTP 请求方法。
 | UNAVAILABLE       | 503  | 由于超载或系统维护，服务器暂时无法处理客户端的请求。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。       |
 | GATEWAY_TIMEOUT   | 504  | 充当网关或代理的服务器，未及时从远端服务器获取请求。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。         |
 | VERSION           | 505  | 服务器不支持客户端请求中使用的HTTP协议版本。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                                 |
+
+## HttpResponseMetadata
+
+HTTP响应元数据，包含响应状态码和响应头，不包含响应体。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | ------------------------------ | ---- | ---- | ---------------------- |
+| responseCode | [ResponseCode](#responsecode) \| number | 否 | 否 | 当前响应状态码。 |
+| header | Record\<string, string\> | 否 | 否 | 当前完整响应头。响应头名称均为小写；多个Set-Cookie使用`\r\n`拼接为一个字符串；解析后值为空的响应头字段不返回。 |
 
 ## HttpResponse
 
@@ -1505,6 +1586,8 @@ HTTP请求交互的详细信息。
 | isProxyConnection   | boolean                       | 否   | 否   | request请求过程中是否使用代理。true表示使用代理，false表示未使用代理。 |
 | isCacheHit          | boolean                       | 否   | 否   | request请求过程中是否命中本地缓存。true表示命中本地缓存，false表示未命中本地缓存。 |
 | redirectCount       | number                        | 否   | 否   | request请求过程中的重定向次数。                              |
+| sentTotalBytes | number | 否 | 是 | request请求过程中实际发送的总字节数，包括请求行、请求头和请求体。仅统计本次请求（重定向各跳合并计算为一次请求），不含连接复用期间其他请求的数据量。<br>取值范围：[0, 9223372036854775807]，单位为Byte。<br>在重定向场景下为各跳请求字节数之和。<br>当未发生实际网络传输（如缓存命中、拦截器短路）或无法获取时，返回0。<br>**起始版本：** 26.1.0 |
+| receivedTotalBytes | number | 否 | 是 | request请求过程中实际接收的总字节数，包括状态行、响应头和响应体。仅统计本次请求（重定向各跳合并计算为一次请求），不含连接复用期间其他请求的数据量。<br>取值范围：[0, 9223372036854775807]，单位为Byte。<br>其中响应体按实际传输字节统计：压缩传输时为压缩后的字节数，不按解压后的响应体大小统计；分块传输时为去除分块编码开销后的响应体字节数。<br>在重定向场景下为各跳响应头字节数之和加最后一跳响应体字节数。<br>当未发生实际网络传输（如缓存命中、拦截器短路）或无法获取时，返回0。<br>**起始版本：** 26.1.0 |
 
 ## DataReceiveProgressInfo<sup>11+</sup>
 
