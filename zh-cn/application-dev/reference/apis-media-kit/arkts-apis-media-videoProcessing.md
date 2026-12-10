@@ -33,7 +33,7 @@ import { videoProcessing } from '@kit.MediaKit';
 
 createVideoProcessor(): VideoProcessor
 
-创建视频处理实例。如果操作成功，返回VideoProcessor实例，否则返回null。
+创建视频处理器。如果操作成功，返回VideoProcessor实例，否则返回null。
 
 **起始版本：** 26.0.0
 
@@ -43,7 +43,7 @@ createVideoProcessor(): VideoProcessor
 
 |  类型 | 说明  |
 | ------------ | ------------ |
-|  [VideoProcessor](#videoprocessor) | 视频处理实例。 |
+|  [VideoProcessor](#videoprocessor) | 视频处理器。如果操作成功，返回VideoProcessor实例，否则返回null。 |
 
 **错误码：**
 
@@ -75,7 +75,7 @@ function createVideoProcessor() {
 
 getStatus(): Promise\<VideoProcessorStatus | undefined\>
 
-获取视频处理实例功能的当前状态。使用Promise异步回调。
+获取视频处理器功能的当前状态。使用Promise异步回调。
 
 **起始版本：** 26.0.0
 
@@ -113,7 +113,7 @@ async function getStatus() {
 
 onStatusChange(callback: VideoProcessorStatusCallback): void
 
-注册视频处理实例状态变更的监听。使用callback异步回调。
+注册视频处理器状态变更的监听。使用callback异步回调。
 
 **起始版本：** 26.0.0
 
@@ -154,7 +154,7 @@ function onStatusChange() {
 
 offStatusChange(callback?: VideoProcessorStatusCallback): void
 
-注销视频处理实例状态变更的监听。
+注销视频处理器状态变更的监听。
 
 **起始版本：** 26.0.0
 
@@ -189,7 +189,7 @@ function offStatusChange() {
 
 ## VideoProcessorStatus
 
-视频处理实例的统一状态。
+视频处理器的统一状态。
 
 **起始版本：** 26.0.0
 
@@ -215,7 +215,7 @@ AI-HDR增强功能的状态。
 
 type VideoProcessorStatusCallback = (status: VideoProcessorStatus) => void
 
-视频处理实例状态变更的回调类型。
+视频处理器状态变更的回调类型。
 
 **起始版本：** 26.0.0
 
@@ -225,5 +225,5 @@ type VideoProcessorStatusCallback = (status: VideoProcessorStatus) => void
 
 | 参数名   | 类型   | 必填 | 说明                                                         |
 | ------ | ------ | ------ | ---------------------------------------------------------- |
-| status | [VideoProcessorStatus](#videoprocessorstatus) | 是 | 变更后的视频处理实例状态。 |
+| status | [VideoProcessorStatus](#videoprocessorstatus) | 是 | 变更后的视频处理器状态。 |
 
