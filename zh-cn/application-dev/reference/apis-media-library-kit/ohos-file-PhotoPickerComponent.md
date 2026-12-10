@@ -492,7 +492,7 @@ type PickerStateChangedCallback = (pickerState: PickerState) => void
  
 | 参数名 | 类型                            | 必填 | 说明 |
 | ----- |-------------------------------| ----- |----------------------------------------------|
-| PickerState  | [PickerState](#pickerstate) | 是 | 切换后的图片选择器组件状态。 |
+| pickerState  | [PickerState](#pickerstate) | 是 | 切换后的图片选择器组件状态。 |
 
 ## RecommendedLabelClickedCallback 
  
@@ -839,9 +839,7 @@ exitSearchPage(): Promise\<void>
 
 > **说明：** 
 >
-> 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
-
-调用成功后，图片选择器组件返回首页宫格界面，同时触发>[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
+> 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br> 调用成功后，图片选择器组件返回首页宫格界面，同时触发>[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
 
 **起始版本：** 26.1.0
 
@@ -1179,7 +1177,7 @@ Picker上次退出时现场的信息。
 | ---- | ------------------------------------------------ | ---- | ---- |---------|
 | id | number | 否   | 否 | 推荐的智能实体唯一ID，仅在当前图片选择器组件会话生命周期内有效。 |
 | name | string  | 否   | 是 | 智能实体名称。|
-| thumbnail | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)  | 是   | 是 | 智能实体对应的缩略图，例如人物头像。|
+| thumbnail | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)  | 否   | 是 | 智能实体对应的缩略图，例如人物头像。|
 
 ## RecommendedLabel
  
