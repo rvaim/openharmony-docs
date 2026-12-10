@@ -18,6 +18,8 @@ status: active
 
 使用JSVM-API接口进行class相关开发，处理JavaScript中的类，例如定义类、构造实例等。
 
+从API版本18开始，支持通过[OH_JSVM_DefineClassWithOptions](../reference/common/capi-jsvm-h.md#oh_jsvm_defineclasswithoptions)定义带选项的JavaScript类。
+
 ## 基本概念
 
 在使用JSVM-API接口进行class相关开发时，需要理解以下基本概念：

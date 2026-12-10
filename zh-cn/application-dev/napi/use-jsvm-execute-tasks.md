@@ -18,6 +18,8 @@ status: active
 
 在虚拟机内启动任务队列，检查队列中是否有待处理的微任务。任务队列可由外部事件循环执行。
 
+从API版本18开始，支持通过[OH_JSVM_SetMicrotaskPolicy](../reference/common/capi-jsvm-h.md#oh_jsvm_setmicrotaskpolicy)设置虚拟机实例的微任务执行策略。
+
 ## 基本概念
 
 - **任务队列**：用于管理异步任务的调度和执行，确保任务按顺序处理。
