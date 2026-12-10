@@ -21,7 +21,7 @@ Data Protection Kit provides applications with the capability to identify whethe
 ## Development Procedure
  
 1. Import the module. 
-    <!-- @[dlp_include_identifySensitiveContent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/IdentifySensitiveContent.ets) -->
+    <!-- @[dlp_include_identifySensitiveContent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
     import { identifySensitiveContent } from '@kit.DataProtectionKit';
@@ -33,7 +33,7 @@ Data Protection Kit provides applications with the capability to identify whethe
  
     2.2 Set the physical path of the file to be identified and the policy array used to identify sensitive content.
  
-    2.3 Call [identifySensitiveContent.scanFile()]../../reference/apis-data-protection-kit/js-apis-identifySensitiveContent.md#identifysensitivecontentscanfile), which identifies sensitive content in the specified file based on the configured policies and returns an array of identification results, including the matched sensitive labels, matched content, and match counts.
+    2.3 Call [identifySensitiveContent.scanFile](../../reference/apis-data-protection-kit/js-apis-identifySensitiveContent.md#identifysensitivecontentscanfile), which identifies sensitive content in the specified file based on the configured policies and returns an array of identification results, including the matched sensitive labels, matched content, and match counts.
  
     <!-- @[dlp_scanSensitiveInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -68,7 +68,7 @@ Data Protection Kit provides applications with the capability to identify whethe
 ## FAQs
  
 ### Sensitive Content Scan Failure
-**Symptom**: An error is reported when calling `scanFile()` to scan sensitive content.
+**Symptom**: An error is reported when calling `scanFile` to scan sensitive content.
  
 **Solution**:
 - Confirm whether the file path is correct, for example, whether the path exists and whether the path is a physical path.
