@@ -124,7 +124,7 @@ OH_Drawing_ErrorCode OH_Drawing_TextBlobCreateFromTextWithFallback(const void *t
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示参数text、font、textBlobs、textBlobsCount任意一个为空，或者byteLength为0。<br>返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE，表示textEncoding不在枚举范围内。<br>返回OH_DRAWING_ERROR_ALLOCATION_FAILED，表示数组内存分配失败。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数text、font、textBlobs、textBlobsCount任意一个为空，或者byteLength为0时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当textEncoding不在枚举范围内时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。<br>当数组内存分配失败时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
 
 ### OH_Drawing_TextBlobCreateFromPosText()
 
@@ -185,7 +185,7 @@ OH_Drawing_ErrorCode OH_Drawing_TextBlobCreateFromPosTextWithFallback(const void
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示参数text、point2D、font、textBlobs、textBlobsCount任意一个为空，或者byteLength为0。<br>返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE，表示textEncoding不在枚举范围内。<br>返回OH_DRAWING_ERROR_ALLOCATION_FAILED，表示数组内存分配失败。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数text、point2D、font、textBlobs、textBlobsCount任意一个为空，或者byteLength为0时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当textEncoding不在枚举范围内时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。<br>当数组内存分配失败时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
 
 ### OH_Drawing_TextBlobCreateFromString()
 
@@ -242,7 +242,7 @@ OH_Drawing_ErrorCode OH_Drawing_TextBlobCreateFromStringWithFallback(const char 
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示参数str、font、textBlobs、textBlobsCount任意一个为空。<br>返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE，表示textEncoding不在枚举范围内。<br>返回OH_DRAWING_ERROR_ALLOCATION_FAILED，表示数组内存分配失败。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数str、font、textBlobs、textBlobsCount任意一个为空时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当textEncoding不在枚举范围内时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。<br>当数组内存分配失败时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
 
 ### OH_Drawing_TextBlobGetBounds()
 
@@ -416,4 +416,4 @@ OH_Drawing_ErrorCode OH_Drawing_TextBlobsArrayDestroy(OH_Drawing_TextBlob** text
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示textBlobs为空或者count为0。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 操作成功时，返回OH_DRAWING_SUCCESS。<br>当textBlobs为空或者count为0时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
