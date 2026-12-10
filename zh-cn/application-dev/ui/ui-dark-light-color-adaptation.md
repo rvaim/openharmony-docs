@@ -292,19 +292,16 @@ onCreate(): void {
 
     开启深浅色切换优化选项后，可以采用AbilityStage的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate)或Ability的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)方式，主动监听系统深浅色模式变化，更新对应文本的文字颜色，示例代码如下：
 
+      <!-- @[update_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/entryability/EntryAbility.ets) -->
+ 
       ```ts
-      // EntryAbility.ets
-      import { Configuration, UIAbility } from '@kit.AbilityKit';
-
-      export default class EntryAbility extends UIAbility {
-
-        onConfigurationUpdate(newConfig: Configuration): void {
-          AppStorage.setOrCreate('colorMode', newConfig.colorMode);
-        }
+      onConfigurationUpdate(newConfig: Configuration): void {
+        AppStorage.setOrCreate('colorMode', newConfig.colorMode);
       }
       ```
+      <!-- @[text_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/TextColorAdaptation.ets) -->
+
       ```ts
-      // Index.ets
       import { ConfigurationConstant } from '@kit.AbilityKit';
 
       @Entry
@@ -334,8 +331,9 @@ onCreate(): void {
 
     开启深浅色切换优化选项后，需要将Text中文本内容和文本颜色与状态变量进行绑定，在接收到深浅色切换事件后通过状态变量更新实现组件属性的更新，示例代码如下：
 
+      <!-- @[resource_theme](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceTheme.ets) -->
+
       ```ts
-      // ResourceTheme.ets
       export enum ThemeMode {
         mode1 = 0,
         mode2
@@ -360,8 +358,9 @@ onCreate(): void {
         }
       }
       ```
+      <!-- @[resource_theme_adaption](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceThemeAdaptation.ets) -->
+
       ```ts
-      // Index.ets
       import { ConfigurationConstant } from '@kit.AbilityKit';
       import { ResourceTheme, ThemeMode } from './ResourceTheme';
 
@@ -396,8 +395,9 @@ onCreate(): void {
 
     开启深浅色切换优化选项后，需要将文本文字颜色属性与状态变量绑定。在深浅色切换时通过回调函数更新状态变量，从而实现仅在下一次深浅色切换时发生属性更新的效果，示例代码如下：
 
+      <!-- @[member_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/MemberColorAdaptation.ets) -->
+
       ```ts
-      // Index.ets
       import { ConfigurationConstant } from '@kit.AbilityKit';
 
       @Entry
