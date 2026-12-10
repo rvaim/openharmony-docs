@@ -1182,7 +1182,7 @@ addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): v
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度不能超过10000。 |
+| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1249,7 +1249,7 @@ removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度不能超过10000。 |
+| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1371,7 +1371,7 @@ addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度不能超过10000。 |
+| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1438,7 +1438,7 @@ removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<strin
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度不能超过10000。 |
+| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度没有上限。 |
 
 **错误码**：
 
