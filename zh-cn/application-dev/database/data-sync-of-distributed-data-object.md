@@ -143,12 +143,12 @@ dataObject['parents']['mom'] = "amy"; // 不支持的修改
 | save(deviceId: string, callback: AsyncCallback&lt;SaveSuccessResponse&gt;): void | 保存分布式数据对象。 |
 | revokeSave(callback: AsyncCallback&lt;RevokeSaveSuccessResponse&gt;): void | 撤回保存的分布式数据对象。 |
 | bindAssetStore(assetKey: string, bindInfo: BindInfo, callback: AsyncCallback&lt;void&gt;): void | 绑定融合资产。 |
-| setAsset(assetKey: string, uri: string): void | 设置单个资产。 |
-| setAssets(assetKey: string, uris: Array&lt;string&gt;): void | 设置资产数组。 |
-| on(type: 'change', callback: DataObserver&lt;void&gt;): void | 监听分布式数据对象的数据变更。 |
-| off(type: 'change', callback?: DataObserver&lt;void&gt;): void |  删除分布式数据对象数据变更监听的回调实例。 |
-| on(type: 'status', callback: StatusObserver&lt;void&gt;): void | 监听分布式数据对象的状态变更。 |
-| off(type: 'status', callback?: StatusObserver&lt;void&gt;): void | 删除分布式数据对象状态变更监听的回调实例。 |
+| setAsset(assetKey: string, uri: string): Promise&lt;void&gt; | 设置单个资产。 |
+| setAssets(assetsKey: string, uris: Array&lt;string&gt;): Promise&lt;void&gt; | 设置资产数组。 |
+| on(type: 'change', callback: DataObserver): void | 监听分布式数据对象的数据变更。 |
+| off(type: 'change', callback?: DataObserver): void |  删除分布式数据对象数据变更监听的回调实例。 |
+| on(type: 'status', callback: StatusObserver): void | 监听分布式数据对象的状态变更。 |
+| off(type: 'status', callback?: StatusObserver): void | 删除分布式数据对象状态变更监听的回调实例。 |
 
 
 ## 开发步骤
@@ -189,7 +189,7 @@ dataObject['parents']['mom'] = "amy"; // 不支持的修改
 >
 > - 目前仅支持迁移分布式文件目录下的文件，非分布式文件目录下的文件可以复制或移动到分布式文件目录下再进行迁移。文件的操作和URI的获取详见[文件管理](../reference/apis-core-file-kit/js-apis-file-fs.md)和[文件URI](../reference/apis-core-file-kit/js-apis-file-fileuri.md)。
 
-<!-- @[data_sync_on_distributed_data_object_cross_device_migration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/DataObject/CrossDeviceMigration/entry/src/main/ets/entrybackupability/EntryBackupAbility.ets)-->
+<!--@[data_sync_on_distributed_data_object_cross_device_migration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/DataObject/CrossDeviceMigration/entry/src/main/ets/entrybackupability/EntryBackupAbility.ets)-->
 
 ``` TypeScript
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -338,7 +338,7 @@ export default class EntryAbility extends UIAbility {
       hilog.info(DOMAIN, TAG, `status change, sessionId:  ${sessionId}`);
       hilog.info(DOMAIN, TAG, `status change, networkId:  ${networkId}`);
       if (status === 'restored') { // 收到'restored'的状态通知表示已恢复发起端保存的数据
-        hilog.info(DOMAIN, TAG, `title: ${dataObject['title']}, text: ${dataObject['text']}`);
+        hilog.info(DOMAIN, TAG, `object restored`);
         AppStorage.setOrCreate('mainTitle', dataObject['mainTitle']);
         AppStorage.setOrCreate('textContent', dataObject['textContent']);
         AppStorage.setOrCreate('imageUriArray', dataObject['imageUriArray']);

@@ -527,13 +527,13 @@ avRecorder.setWatermark(watermark, watermarkConfig).then(() => {
 
 ## AVRecorderProfile<sup>9+</sup>
 
-音视频录制的配置文件。
+音视频录制配置参数。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVRecorder
 
 | 名称             | 类型                                         | 只读 | 可选 | 说明                                                         |
 | ---------------- | -------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| enableStableQualityMode<sup>18+</sup>            | boolean                        | 否   | 是   | 视频录制是否选择稳定质量模式，选择视频录制时选填，enableStableQualityMode默认为false。设置为true时，启用视频编码策略以实现质量稳定的编码。<br>**系统接口：** 该接口为系统接口。|
+| enableRoi        | boolean                                      | 否   | 是   | 视频录制场景，是否启用ROI编码，仅在输入buffer携带随帧ROI信息时才生效。<br>1. true/不赋值：启用ROI编码，编码器会使用buffer内的ROI信息做码率优化。<br>2. false：关闭ROI编码，即使输入Buffer携带ROI信息，编码器也忽略该ROI数据，按普通策略编码。<br>默认值：true<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
 
 ## VideoRecorder<sup>9+</sup>
 
@@ -1497,6 +1497,7 @@ screenCaptureMonitor.off('systemScreenRecorder');
 | ------------------------ | --------------- | ------------------------------------------------------------ |
 | SCREENCAPTURE_STARTED       | 0   | 表示系统录屏应用开始录屏。                       |
 | SCREENCAPTURE_STOPPED        | 1    | 表示系统录屏应用停止录屏。 |
+| SCREENCAPTURE_DIED<sup>23+</sup>           | 2    | 表示录屏框架服务进程终止。 |
 
 ## enableDeviceLevelCapture<sup>20+</sup>
 

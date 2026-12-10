@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Implement audio input device routing switches, including recording with Bluetooth or NearLink devices, selecting any recording device, and switching on PCs/2-in-1 devices; query switching capabilities and switch devices."
+keywords: [input device switching, Bluetooth recording, NearLink recording, AudioSessionManager, setBluetoothAndNearlinkPreferredRecordCategory, selectMediaInputDevice, AudioDeviceEnhanceManager, PC/2in1, application level, audio stream level, switching microphones]
+doctype: guide
+status: active
+---
 # Switching Audio Input Devices
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=25745d7412ef752a0bb67958c6e2fba8ee28c6e9 translatedAt=2026-09-18T01:52:18.724Z pushedAt=2026-09-18T06:47:14.504Z -->
+<!-- md-trans-meta sourceCommit=abdddb89a28a71f6d33328cb2509a43082149ff8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 21, support for switching audio input device routes is available.
 
@@ -52,7 +59,7 @@ Applications can use [selectMediaInputDevice](../../reference/apis-audio-kit/ark
 >
 > In call scenarios, the input device follows the current output device, and other concurrent recording streams also follows the call input device.
 
-<!-- @[selectMediaInputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioInputDeviceSwitcher.ets) -->  
+<!-- @[selectMediaInputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioInputDeviceSwitcher.ets) -->
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
@@ -312,8 +319,8 @@ C/C++ example:
 
 - **Audio stream level:** Use [OH_AudioDeviceEnhanceManager_SelectInputDeviceForAudioCapturer](../../reference/apis-audio-kit/capi-native-audio-device-enhance-manager-h.md#oh_audiodeviceenhancemanager_selectinputdeviceforaudiocapturer) to select an input device for a specified audio recording stream.
 
-  <!-- @[select_InputDeviceForAudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioEnhanceDeviceSampleC/entry/src/main/cpp/EnhancedDeviceRouting.cpp) -->
-
+  <!-- @[select_InputDeviceForAudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioEnhanceDeviceSampleC/entry/src/main/cpp/EnhancedDeviceRouting.cpp) -->  
+  
   ``` C++
   // Obtain the audio device enhancement manager.
   static OH_AudioDeviceEnhanceManager *GetEnhanceManager(std::string &errorMsg)
@@ -385,7 +392,7 @@ C/C++ example:
   }
   
   // ...
-  // Set the preferred input device for the specified audio playback stream.
+  // Set the preferred input device for the specified audio recording stream.
   napi_value SelectInputDeviceForAudioCapturer(napi_env env, napi_callback_info info)
   {
       int32_t deviceId = 0;
@@ -403,3 +410,9 @@ C/C++ example:
       // ...
   }
   ```
+
+## Related Topics
+
+- [Querying and Listening for Audio Input Devices](audio-input-device-management.md)
+- [Switching Audio Output Devices](audio-output-device-switcher.md)
+- [Troubleshooting Silent Recording Issues](audio-recording-no-audio-troubleshooting.md)

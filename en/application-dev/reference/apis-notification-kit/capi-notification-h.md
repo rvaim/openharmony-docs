@@ -2,9 +2,10 @@
 <!--Kit: Notification Kit-->
 <!--Subsystem: Notification-->
 <!--Owner: @HuYueRong-->
-<!--Designer: @dongqingran-->
+<!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=85780b9ffede03cc60d994bfdcc496f5cde7b63f translatedAt=2026-11-26T12:01:07.506Z pushedAt=2026-11-27T09:24:32.917Z nl=1 -->
 
 ## Overview
 
@@ -46,4 +47,6 @@ Checks whether the notification of the specified application is enabled.
 
 | Type| Description|
 | -- | -- |
-| bool | **true** - Notification is enabled for the specified application.<br>         **false** - Notification is not enabled for the specified application.|
+| bool | **true** - Notification is enabled for the specified application.<br>         **false** - Notification is not enabled for the specified application. |
+
+

@@ -1,12 +1,11 @@
 # Application Freeze Event Overview
-
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
 <!--Owner: @Chenyufan466765692-->
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=85aa562299b7054dce3d0e6b2f6a7c9f2482e25f translatedAt=2026-07-30T09:20:53.474Z pushedAt=2026-07-30T12:32:10.712Z -->
+<!-- md-trans-meta sourceCommit=dae07bc72ee4ef27b045faec3285bdaeab66aab3 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 ## Overview
 
@@ -46,19 +45,27 @@ You can enable page transition log collection for app freeze events by setting p
 
 **Parameter Setting Example**
 
-```ts
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog, hiAppEvent } from '@kit.PerformanceAnalysisKit';
+Import the required modules.
 
+<!-- @[AppfreezeConfig_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
+```
+
+<!-- @[SetAppfreeze_Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
 let policy: hiAppEvent.EventPolicy = {
-    "appFreezePolicy" : {
-      "pageSwitchLogEnable": true // Enable page transition log.
+    'appFreezePolicy' : {
+        'pageSwitchLogEnable': true // Enable page switch logging.
     }
 };
 hiAppEvent.configEventPolicy(policy).then(() => {
-    hilog.info(0x0000, 'hiAppEvent', `Set crash config policy successfully.`);
+    hilog.info(0x0000, 'testTag', `Set appfreeze config policy successfully.`);
 }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'hiAppEvent', `Failed to set crash config policy. code: ${err.code}, message: ${err.message}`);
+    hilog.error(0x0000, 'testTag', `Failed to set appfreeze config policy. code: ${err.code}, message: ${err.message}`);
 });
 ```
 

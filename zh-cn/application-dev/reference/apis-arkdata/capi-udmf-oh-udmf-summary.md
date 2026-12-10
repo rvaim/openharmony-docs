@@ -2,7 +2,7 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
 
@@ -12,7 +12,7 @@ typedef struct OH_UDMF_Summary OH_UDMF_Summary
 
 ## 概述
 
-描述统一数据对象的汇总信息。
+描述统一数据对象的数据摘要，包括数据类型和大小。
 
 **起始版本：** 26.0.1
 

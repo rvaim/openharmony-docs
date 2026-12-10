@@ -1,8 +1,16 @@
+---
+kits: ["Media Kit / 媒体服务"]
+description: "从API版本11开始介绍如何使用AVPlayer的C/C++接口实现流媒体播放，涵盖HLS、DASH、HTTP-FLV等协议的流媒体端到端播放全流程，适用于Native层网络流媒体播放。"
+keywords: [AVPlayer, 流媒体播放, HLS, DASH, HTTP, 缓冲状态, 切换码率]
+doctype: guide
+status: active
+---
+
 # 使用AVPlayer播放流媒体(C/C++)
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia--> 
 <!--Owner: @chennotfound-->
-<!--Designer: @dongyu_dy-->
+<!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -12,7 +20,7 @@
 
 在进行应用开发的过程中，开发者可以通过AVPlayer的信息监听回调函数[OH_AVPlayerOnInfoCallback](../../reference/apis-media-kit/capi-avplayer-base-h.md#oh_avplayeroninfocallback)和错误监听回调函数[OH_AVPlayerOnErrorCallback](../../reference/apis-media-kit/capi-avplayer-base-h.md#oh_avplayeronerrorcallback)主动获取播放过程信息。如果应用在视频播放器处于错误状态时执行操作，系统会抛出异常或生成其他未定义的行为。
 
-状态的详细说明请参考[AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)。当播放处于prepared/playing/paused/completed状态时，播放引擎处于工作状态，这需要占用系统较多的运行内存。当客户端暂时不使用播放器时，调用reset()或release()回收内存资源，合理利用资源。
+状态的详细说明请参考[AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)。当播放处于AV_PREPARED/AV_PLAYING/AV_PAUSED/AV_COMPLETED状态时，播放引擎处于工作状态，这需要占用系统较多的运行内存。当客户端暂时不使用播放器时，调用OH_AVPlayer_Reset()或OH_AVPlayer_Release()回收内存资源，合理利用资源。
 
 **播放状态变化示意图：**
 ![Playback status change](figures/playback-status-change-ndk.png)
@@ -28,29 +36,29 @@
 
 ## 开发步骤及注意事项
 
-- 在CMake脚本中链接动态库。
+在CMake脚本中链接如下动态库：
 
-  ```C++
-  target_link_libraries(sample PUBLIC libavplayer.so)
-  ```
+<!-- @[target_link_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/CMakeLists.txt) -->
+   
+``` Text
+target_link_libraries(entry PUBLIC 
+    libavplayer.so 
+    libnative_media_core.so 
+    libhilog_ndk.z.so
+)
+```
 
-- 使用[OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback)、[OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback)接口设置信息监听回调函数和错误监听回调函数，需要在CMake脚本中链接如下动态库。
+使用[OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback)、[OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback)接口设置信息监听回调函数和错误监听回调函数，需要在CMake脚本中链接libnative_media_core.so动态库。
 
-  ```C++
-  target_link_libraries(sample PUBLIC libnative_media_core.so)
-  ```
+开发者使用系统日志能力时，需引入如下头文件。
 
-- 开发者使用系统日志能力时，需引入如下头文件。
+<!-- @[hilog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
+   
+``` C++
+#include <hilog/log.h>
+```
 
-  ```C++
-  #include <hilog/log.h>
-  ```
-
-  并需要在CMake脚本中链接如下动态库。
-
-  ```C++
-  target_link_libraries(sample PUBLIC libhilog_ndk.z.so)
-  ```
+并需要在CMake脚本中链接libhilog_ndk.z.so动态库。
 
 开发者通过引入[avplayer.h](../../reference/apis-media-kit/capi-avplayer-h.md)、[avplayer_base.h](../../reference/apis-media-kit/capi-avplayer-base-h.md)和[native_averrors.h](../../reference/apis-avcodec-kit/capi-native-averrors-h.md)头文件，使用流媒体播放相关API。
 
@@ -66,7 +74,7 @@
 
 2. 设置回调监听函数：使用[OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback)和[OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback)接口设置信息监听回调函数和错误监听回调函数，配合全流程场景使用。获取更多信息的同时还可以通过设置userData区分不同播放实例。
 
-   支持的监听事件如下所示：
+   支持的监听回调函数如下所示：
  
    | 事件类型 | 说明 |
    | -------- | -------- |
@@ -92,7 +100,7 @@
 
 3. 设置资源：调用[OH_AVPlayer_SetURLSource()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_seturlsource)，设置属性URL（支持点播和直播源），AVPlayer进入[AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate).AV_INITIALIZED（初始化）状态。
 
-   <!-- @[OH_AVPlayer_SetURLSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->  
+   <!-- @[OH_AVPlayer_SetURLSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->     
    
    ``` C++
    LOG("player %{public}s >> URL source", url);

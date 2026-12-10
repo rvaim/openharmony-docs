@@ -6,7 +6,7 @@
 <!--Designer: @selina_jiang; @RainbowLLL-->
 <!--Tester: @zheng1368-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=51a4d474cf496c221e08074148023a74c0addf3b translatedAt=2026-08-26T04:30:17.258Z pushedAt=2026-08-28T03:23:36.878Z -->
+<!-- md-trans-meta sourceCommit=5ee66a71578e0f3a6cdc7708710a434bb5eae8d0 translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
 
 ## When to Use
 
@@ -14,7 +14,7 @@ Starting from API version 26.0.0, streaming compression and decompression is sup
 
 - Performing streaming compression on log data as it is generated, enabling on-the-fly compression.
 - Performing real-time compression or decompression on network data streams to reduce the amount of data transmitted.
-- Processes large volumes of data in chunks, eliminating the need to load all data into memory at once.
+- Processing large volumes of data in chunks to avoid loading all the data into memory at once.
 
 ## Available APIs
 
@@ -22,7 +22,7 @@ For detailed API descriptions, see [oh_archive.h](../reference/apis-core-file-ki
 
 ### Streaming Compression and Decompression APIs
 
-| API | Description |
+| Name | Description |
 | -------- | ---- |
 | OH_Archive_StreamWrite_Create(OH_Archive_Stream_Config config) | Creates a streaming compression writer. |
 | OH_Archive_StreamWrite_Start(OH_Archive_StreamWrite_Ctx ctx, OH_Archive_Stream_OutputHandler outputHandler, void *userData) | Starts streaming compression. |
@@ -43,13 +43,17 @@ For detailed API descriptions, see [oh_archive.h](../reference/apis-core-file-ki
 
 Add the following library to **CMakeLists.txt**.
 
-```txt
-target_link_libraries(sample PUBLIC liboharchive.so)
+<!--@[archive_cmake_link_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/CMakeLists.txt)-->
+
+``` Text
+target_link_libraries(entry PUBLIC liboharchive.so)
 ```
 
 **Adding the Header File**
 
-```c++
+<!--@[archive_include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
+
+``` C++
 #include <filemanagement/archive/oh_archive.h>
 ```
 

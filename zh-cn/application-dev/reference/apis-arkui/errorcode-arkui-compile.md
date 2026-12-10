@@ -21,7 +21,7 @@
 在struct内定义了@Watch装饰器装饰的变量，但没有定义对应的@Watch回调函数。
 
 **处理步骤**<br>
-在struct内定义对应名称的监听函数即可。
+在struct内定义对应名称的回调函数即可。
 
 ## 10905101 @BuilderParam初始化异常
 **错误信息**<br>
@@ -93,7 +93,7 @@ The property \'xxx\' must specify a type.
 \'@ObjectLink\' cannot be used with this type. Apply it only to classes decorated by \'@Observed\' or initialized using the return value of \'makeV1Observed\'.
 
 **错误描述**<br>
-@ObjectLink装饰的变量类型需要是在ets文件中定义的被@Observed装饰的类或者联合类型。
+@ObjectLink装饰的变量类型需要是被@Observed装饰的类或者通过makeV1Observed初始化的类。
 
 **可能原因**<br>
 用未被@Observed装饰的类或其他类型初始化@ObjectLink装饰的变量导致报错。
@@ -158,10 +158,10 @@ Regular variable \'xxx\' can not be decorated with \'@Watch\'.
 The inner decorator \'xxx\' cannot be used together with custom decorator.
 
 **错误描述**<br>
-@State等内置组件装饰器不能和自定义装饰器一起使用。
+@State等状态变量装饰器不能和自定义装饰器一起使用。
 
 **可能原因**<br>
-自定义装饰器与@State等内置组件装饰器一起装饰变量导致报错。
+自定义装饰器与@State等状态变量装饰器一起装饰变量导致报错。
 
 **处理步骤**<br>
 避免使用状态变量装饰器和自定义装饰器装饰同一变量。
@@ -467,7 +467,7 @@ V2组件不可使用可选符号传入子组件定义的@Param装饰的变量。
 
 ## 10905321 @Prop和@BuilderParam装饰变量初始化校验异常
 **错误信息**<br>
-\'@Required\' decorated \'xxx\' must be initialized through the component constructor.
+\'@Require\' decorated \'xxx\' must be initialized through the component constructor.
 
 **错误描述**<br>
 @Prop和@BuilderParam装饰变量初始化校验错误。
@@ -522,13 +522,13 @@ The \'xxx\' property \'yyy\' in the custom component \'zzz\' cannot be initializ
 In a struct decorated with \'@ComponentV2\', \'@Require\' can only be used with \'@Param\'.
 
 **错误描述**<br>
-V2组件中，@Require只能与特定装饰器一起使用。
+V2组件中，@Require只能与@Param装饰器一起使用。
 
 **可能原因**<br>
 开发者在V2场景下使用@Require装饰器搭配了@Param以外的V2装饰器一起使用导致报错。
 
 **处理步骤**<br>
-添加特定装饰器与@Require一起搭配使用即可。
+添加@Param装饰器与@Require一起搭配使用即可。
 
 ## 10905326 V2场景@Once校验异常
 **错误信息**<br>
@@ -1000,7 +1000,7 @@ The \'xxx\' decorator can decorate only member variables of a class.
 
 ## 10905117 方法装饰器混用校验异常
 **错误信息**<br>
-A function can only be decorated by one of the \'@AnimatedExtend\', \'@Builder\', \'@Extend\', \'@Styles\', \'@Concurrent\' and \'@Sendable\''.
+A function can only be decorated by one of the \'@AnimatedExtend\', \'@Builder\', \'@Extend\', \'@Styles\', \'@Concurrent\' and \'@Sendable\'.
 
 **错误描述**<br>
 两个不同方法装饰器定义在同一个方法上。
@@ -1309,6 +1309,58 @@ A property decorated by \'xxx\' cannot define a set method.
 
 **处理步骤**<br>
 按照@Computed规范正确使用，只能装饰get方法。
+
+## 10905131 @Builder装饰器使用位置校验异常
+**错误信息**<br>
+Only global functions decorated with @Builder support parameter passing.
+
+**错误描述**<br>
+携带实参的@Builder装饰器仅支持装饰全局函数。
+
+**可能原因**<br>
+开发者在自定义组件的成员方法或成员变量上使用携带实参的@Builder装饰器导致报错。
+
+**处理步骤**<br>
+将携带实参的@Builder装饰器用于装饰全局函数，或去除装饰器实参改为不携带实参的@Builder。
+
+## 10905132 @Builder装饰器实参校验异常
+**错误信息**<br>
+The @Builder decorator supports passing only object literals.
+
+**错误描述**<br>
+@Builder装饰器仅支持传入单个对象字面量实参。
+
+**可能原因**<br>
+开发者为全局@Builder装饰器传入的实参不是单个对象字面量导致报错。
+
+**处理步骤**<br>
+为全局@Builder装饰器传入单个对象字面量实参。
+
+## 10905133 @Builder配置项isPlaceholder校验异常
+**错误信息**<br>
+The \'isPlaceholder\' option of the @Builder decorator only supports passing boolean literal.
+
+**错误描述**<br>
+@Builder装饰器配置项中的isPlaceholder属性仅支持取值true或false。
+
+**可能原因**<br>
+开发者传入的对象字面量中isPlaceholder键缺失、拼写错误，或取值不是显式的布尔字面量（如变量、枚举值、undefined、null）导致报错。
+
+**处理步骤**<br>
+将isPlaceholder的取值改为显式布尔字面量true或false，并检查键名拼写是否正确。
+
+## 10905134 占位构建函数参数校验异常
+**错误信息**<br>
+An @Builder function with placeholder capabilities does not support parameter passing.
+
+**错误描述**<br>
+@Builder函数作为占位构建函数时不能声明参数。
+
+**可能原因**<br>
+开发者使用isPlaceholder为true的@Builder装饰器声明占位构建函数时，为函数声明了参数导致报错。
+
+**处理步骤**<br>
+去除占位构建函数的参数，或将isPlaceholder改为false后按普通@Builder使用。
 
 ## 10905358 !!语法校验异常
 **错误信息**<br>

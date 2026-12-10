@@ -8,7 +8,7 @@
 
 ## 概述
 
-OH_UsbManager是OpenHarmony提供的USB设备管理C接口模块，支持开发者在C/C++层完成USB Host侧的设备枚举、权限管理、设备连接和底层通信等操作。该接口与ArkTS层的@ohos.usbManager接口功能对应，适用于需要使用C/C++进行原生USB设备管理的开发场景。
+OH_UsbManager是OpenHarmony提供的USB设备管理C接口模块，从API版本26开始支持，支持开发者在C/C++层完成USB Host侧的设备枚举、权限管理、设备连接和底层通信等操作。该接口与ArkTS层的@ohos.usbManager接口功能对应，适用于需要使用C/C++进行原生USB设备管理的开发场景。
 
 **系统能力**：SystemCapability.USB.USBManager
 
@@ -307,7 +307,7 @@ if (code != OH_USBMANAGER_SUCCESS) {
 
 > **重要：**<br>资源释放顺序为先关闭管道，再释放设备数组。确保异常退出路径上也执行释放操作，避免资源泄漏。
 
-<!-- @[CApiClosePipe](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/USB/USBManagerCApiSample/entry/src/main/cpp/napi_init.cpp) -->  
+<!-- @[CApiClosePipe](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/USB/USBManagerCApiSample/entry/src/main/cpp/napi_init.cpp) --> 
 
 ``` C++
 (void)info;

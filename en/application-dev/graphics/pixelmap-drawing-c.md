@@ -3,9 +3,10 @@
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
 <!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=5f3541cae27f7d070ab4e5dde766c37dec841a84 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 A pixel map is a data structure used to store and represent images in memory. It is an uncompressed collection of pixels. Images in formats such as JPEG or PNG are compressed, which are different from pixel maps. If you need to draw JPEG or PNG images on the screen, decode them into the pixel map format first. For details about image decoding, see [Introduction to Image Kit](../media/image/image-overview.md).
 
@@ -62,7 +63,7 @@ You can create a **PixelMap** instance using multiple APIs. The following uses *
            pixels[i * RGBA_SIZE + 2] = 0xFF; // Assign a value to the blue channel while keeping other channels at 0. The color is displayed in blue.
        }
    }
-   // Set the pixel map format (length, width, color type, and alpha type).
+   // Set the pixel map format (width, height, color type, and alpha type).
    OH_Pixelmap_InitializationOptions *createOps = nullptr;
    OH_PixelmapInitializationOptions_Create(&createOps);
    OH_PixelmapInitializationOptions_SetWidth(createOps, width);
@@ -90,6 +91,10 @@ You can create a **PixelMap** instance using multiple APIs. The following uses *
 
    The sampling option object (**OH_Drawing_SamplingOptions**) indicates the specific method of sampling from the original pixel data (that is, the pixel map) to generate new pixel values. For details, see [drawing_sampling_options.h](../reference/apis-arkgraphics2d/capi-drawing-sampling-options-h.md).
 
+   > **NOTE**
+   >
+   > When drawing a PixelMap using Canvas APIs, only PixelMaps in the following pixel formats are supported: **PIXEL_FORMAT_RGB_565**, **PIXEL_FORMAT_RGBA_8888**, **PIXEL_FORMAT_BGRA_8888**, **PIXEL_FORMAT_ALPHA_8**, **PIXEL_FORMAT_RGBA_F16**, and **PIXEL_FORMAT_RGBA_1010102**.
+
    <!-- @[ndk_graphics_draw_image_to_canvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
    
    ``` C++
@@ -99,7 +104,7 @@ You can create a **PixelMap** instance using multiple APIs. The following uses *
    OH_Drawing_Rect *dst = OH_Drawing_RectCreate(value200_, value200_, value800_, value600_);
    // Sampling option object.
    OH_Drawing_SamplingOptions* samplingOptions = OH_Drawing_SamplingOptionsCreate(
-       OH_Drawing_FilterMode::FILTER_MODE_LINEAR, OH_Drawing_MipmapMode::MIPMAP_MODE_LINEAR);
+       FILTER_MODE_LINEAR, MIPMAP_MODE_LINEAR);
    // Draw the pixel map.
    OH_Drawing_CanvasDrawPixelMapRect(canvas, pixelMap, src, dst, samplingOptions);
    ```
@@ -110,6 +115,11 @@ You can create a **PixelMap** instance using multiple APIs. The following uses *
    
    ``` C++
    OH_PixelmapNative_Release(pixelMapNative);
+   OH_PixelmapInitializationOptions_Release(createOps);
+   OH_Drawing_PixelMapDissolve(pixelMap);
+   OH_Drawing_RectDestroy(src);
+   OH_Drawing_RectDestroy(dst);
+   OH_Drawing_SamplingOptionsDestroy(samplingOptions);
    delete[] pixels;
    ```
 

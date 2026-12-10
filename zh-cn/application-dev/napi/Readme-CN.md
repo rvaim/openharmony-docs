@@ -6,6 +6,7 @@
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
 - [NDK开发导读](ndk-development-overview.md)
+- [NDK开发配套示例代码](napi-samples.md)
 - [创建NDK工程](create-with-ndk.md)
 - 构建NDK工程<!--build-with-ndk-->
   - [NDK工程构建概述](build-with-ndk-overview.md)
@@ -17,6 +18,7 @@
   - C/C++标准库<!--c-cpp-->
     - [C/C++标准库机制概述](c-cpp-overview.md)
     - [fdsan使用指导](fdsan.md)
+    - [使用thread_local管理线程私有数据](thread-private-data.md)
   - 使用Node-API实现ArkTS/JS与C/C++语言交互<!--using-napi-interaction-with-cpp-->
     - [Node-API简介](napi-introduction.md)
     - [Node-API接口返回状态码介绍](napi-status-introduction.md)
@@ -49,6 +51,7 @@
       - [使用Node-API接口进行线程安全开发](use-napi-thread-safety.md)
       - [Native与ArkTS对象绑定](use-napi-object-wrap.md)
       - [Native与Sendable ArkTS对象绑定](use-sendable-napi.md)
+      - [使用Node-API实现多Worker/TaskPool共享NAPI模块](use-napi-shared-module.md)
       - [使用Node-API接口创建ArkTS运行时环境](use-napi-ark-runtime.md)
       - [使用Node-API接口在主线程中进行模块加载](use-napi-load-module.md)
       - [使用扩展的Node-API接口在异步线程中运行和停止事件循环](use-napi-event-loop.md)
@@ -57,6 +60,7 @@
       - [使用扩展的Node-API接口在当前线程中创建、切换和销毁上下文环境](use-napi-about-context.md)
       - [使用扩展的Node-API接口创建对ArkTS对象的强引用](use-napi-about-strong-reference.md)
       - [使用扩展的Node-API接口创建和销毁临界区作用域及访问字符串内容](use-napi-about-critical.md)
+      - [使用扩展的Node-API接口限制微任务的执行](use-napi-about-microtask.md)
       - [使用Node-API接口产生的异常日志/崩溃分析](use-napi-about-crash.md)
       - [使用Node-API调用返回值为promise的ArkTS方法](use-napi-method-promise.md)
       - [使用扩展的Node-API接口创建对ArkTS对象的Sendable强引用](use-napi-about-sendable-reference.md)

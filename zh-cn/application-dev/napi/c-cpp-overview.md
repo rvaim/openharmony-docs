@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍OpenHarmony中C/C++标准库的核心机制，涵盖C++兼容性（libc++.so与libc++_shared.so隔离）、musl libc动态链接器命名空间隔离、rpath机制、信号使用规则及全球化支持等内容，帮助开发者在NDK开发中避免ABI兼容性和库加载等问题。"
+keywords: [C/C++标准库, musl libc, 动态链接器, 命名空间隔离, rpath, C++兼容性, libc++_shared.so, ABI兼容性, symbol-version]
+doctype: guide
+status: active
+---
+
 # C/C++标准库机制概述
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
@@ -38,7 +46,7 @@ OpenHarmony中动态库加载namespace配置的情况
 
 - ndk ns：动态链接器启动时默认创建的ns，它可以搜索`/system/lib{abi}/ndk`目录下的so，主要是暴露了NDK接口的so。
 
-- app ns: 应用启动时创建的ns，它的搜索路径一般是应用的安装路径(可能为沙箱路径)，即可加载应用的so。
+- app ns：应用启动时创建的ns，它的搜索路径一般是应用的安装路径（可能为沙箱路径），即可加载应用的so。
 
 当前的命名空间机制主要限制了应用native库和系统native库之间的调用，规则如图所示：
 
@@ -122,3 +130,9 @@ symbol-version是libc在**动态链接-符号重定位**阶段的符号检索机
 | 21   | SIGTTIN   |  后台读终端       | 44   | MUSL_SIGNAL_MEMCHECK (SIGRTMIN + 9)         | 系统自留                  |
 | 22   | SIGTTOU   |  后台写终端       | 45   | MUSL_SIGNAL_FDTRACK (SIGRTMIN + 10)         | 系统自留                  |
 | 23   | SIGURG    |  套接字有紧急数据  |   -  |                          -                  |                 -        |
+
+## 线程私有数据
+
+原生C++模块可以使用musl libc提供的`pthread_key_create()`创建线程私有数据键（key），通过同一个key为不同线程关联独立的计数器、缓存或上下文。
+
+对于用途固定、由模块管理的每线程状态，可评估使用C++ `thread_local`，减少业务显式申请的key。适用条件、迁移步骤和调测验证方法见[使用thread_local管理线程私有数据](./thread-private-data.md)。

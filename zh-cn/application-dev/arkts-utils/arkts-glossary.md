@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "ArkTS术语表汇总并解释ArkTS开发中的核心术语，包括方舟字节码（abc产物）、ArkGuard代码混淆器、ASON序列化工具、es2abc编译器及Sendable可共享对象机制等概念定义，帮助开发者准确理解ArkTS技术体系中各关键名词的内涵与用途。"
+keywords: [ArkTS术语, 方舟字节码, ArkGuard, ASON, es2abc, Sendable, 代码混淆, 序列化反序列化, 并发共享对象]
+doctype: glossary
+status: active
+---
+
 # ArkTS术语
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
@@ -24,7 +32,7 @@ ArkTS提供的Sendable对象序列化与反序列化工具，功能类似于JSON
 
 ### es2abc
 
-ArkTS源码到ArkTS字节码（abc文件）的编译器。负责将ArkTS源代码编译生成方舟字节码，是ArkCompiler编译工具链的核心组件之一。
+ArkTS源码到方舟字节码（abc文件）的编译器。负责将ArkTS源代码编译生成方舟字节码，是ArkCompiler编译工具链的核心组件之一。
 
 ## S
 

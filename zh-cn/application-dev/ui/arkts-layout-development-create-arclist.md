@@ -33,7 +33,7 @@ ArcList({
 
 >**说明：**
 >
->[ArcList](../reference/apis-arkui/arkui-ts/ts-container-arclist.md)仅支持[ArcListItem](../reference/apis-arkui/arkui-ts/ts-container-arclistitem.md)和自定义组件作为子组件。ArcListItem必须配合ArcList来使用。使用自定义组件时，请使用ArcListItem作为自定义组件的顶层组件，请勿直接给自定义组件设置属性和事件方法，因为ArcList通过ArcListItem管理子组件的布局和事件处理，直接设置可能导致部分功能无法正常生效。
+>[ArcList](../reference/apis-arkui/arkui-ts/ts-container-arclist.md)仅支持[ArcListItem](../reference/apis-arkui/arkui-ts/ts-container-arclistitem.md)和[自定义组件](state-management/arkts-create-custom-components.md)作为子组件。ArcListItem必须配合ArcList来使用。使用自定义组件时，请使用ArcListItem作为自定义组件的顶层组件，请勿直接给自定义组件设置属性和事件方法，因为ArcList通过ArcListItem管理子组件的布局和事件处理，直接设置可能导致部分功能无法正常生效。
 
 ## 在弧形列表中显示数据
 
@@ -292,7 +292,7 @@ export struct ArcListContents {
 
 ### 设置弧形列表项间距
 
-在初始化列表时，若需在列表项之间添加间距，可以通过[space](../reference/apis-arkui/arkui-ts/ts-container-arclist.md#space)属性实现。例如，为在每个列表项的垂直方向上增加30px的间距。
+在初始化列表时，若需在列表项之间添加间距，可以通过[space](../reference/apis-arkui/arkui-ts/ts-container-arclist.md#space)属性实现。例如，在每个列表项的垂直方向上增加30px的间距。
 
 <!-- @[arcListSpace_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/arcList/ArcListStyles.ets) -->
 

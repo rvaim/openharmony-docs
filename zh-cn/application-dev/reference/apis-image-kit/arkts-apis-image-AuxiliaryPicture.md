@@ -253,6 +253,106 @@ async function GetAuxPictureObjMetadata(auxPictureObj: image.AuxiliaryPicture) {
 }
 ```
 
+## getXMPMetadata
+
+getXMPMetadata(): Promise\<XMPMetadata | undefined>
+
+获取辅助图的XMP（Extensible Metadata Platform）元数据对象。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**返回值：**
+
+| 类型           | 说明                     |
+| -------------- | ----------------------- |
+| Promise\<[XMPMetadata](arkts-apis-image-XMPMetadata.md) \| undefined> | Promise对象，返回XMPMetadata对象；若XMP元数据不存在，则返回undefined。 |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function getAuxiliaryPictureXMPMetadata(picture: image.Picture) {
+  try {
+    // 获取Picture对象中的视差图。
+    let auxPicture: image.AuxiliaryPicture | null =
+      picture.getAuxiliaryPicture(image.AuxiliaryPictureType.DISPARITY_MAP);
+    if (auxPicture === null) {
+      console.error('No disparity auxiliary picture.');
+      return;
+    }
+    // 获取视差图中的XMP元数据。
+    let xmpMetadata: image.XMPMetadata | undefined = await auxPicture.getXMPMetadata();
+    if (xmpMetadata === undefined) {
+      console.info('The auxiliary picture has no XMP metadata.');
+      return;
+    }
+  } catch (error) {
+    let err: BusinessError = error as BusinessError;
+    console.error(`Failed to get auxiliary picture XMP metadata! code is ${err.code}, message is ${err.message}`);
+  }
+}
+```
+
+## setXMPMetadata
+
+setXMPMetadata(xmpMetadata: XMPMetadata): Promise\<void>
+
+设置辅助图的XMP元数据对象。使用Promise异步回调。
+
+若要将XMP元数据编码封装到输出文件中，请在编码时将[PackingOption.needsPackXMP](arkts-apis-image-i.md#packingoption)设置为true。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**参数：**
+
+| 参数名      | 类型                                            | 必填 | 说明                       |
+| ----------- | ----------------------------------------------- | ---- | -------------------------- |
+| xmpMetadata | [XMPMetadata](arkts-apis-image-XMPMetadata.md)  | 是   | 表示要设置的XMP元数据对象。 |
+
+**返回值：**
+
+| 类型           | 说明                     |
+| -------------- | ----------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function setAuxiliaryPictureXMPMetadata(picture: image.Picture) {
+  try {
+    // 获取Picture对象中的视差图。
+    let auxPicture: image.AuxiliaryPicture | null =
+      picture.getAuxiliaryPicture(image.AuxiliaryPictureType.DISPARITY_MAP);
+    if (auxPicture === null) {
+      console.error('No disparity auxiliary picture.');
+      return;
+    }
+    // 创建一个空的XMP元数据实例。
+    let xmpMetadata: image.XMPMetadata = image.XMPMetadata.createInstance();
+    await xmpMetadata.setValue(`${image.XMP_BASIC.prefix}:title`, image.XMPTagType.STRING, 'Aux Title');
+    // 设置XMP元数据到auxPicture对象中，为后续编码准备数据。
+    await auxPicture.setXMPMetadata(xmpMetadata);
+    console.info('Succeeded in setting auxiliary picture XMP metadata.');
+  } catch (error) {
+    let err: BusinessError = error as BusinessError;
+    console.error(`Failed to set auxiliary picture XMP metadata! code is ${err.code}, message is ${err.message}`);
+  }
+}
+```
+
 ## getAuxiliaryPictureInfo<sup>13+</sup>
 
 getAuxiliaryPictureInfo(): AuxiliaryPictureInfo
@@ -321,6 +421,54 @@ async function SetAuxiliaryPictureInfo(auxPictureObj: image.AuxiliaryPicture) {
       colorSpace: colorSpaceManager.create(colorSpaceName),
     };
     auxPictureObj.setAuxiliaryPictureInfo(info);
+  }
+}
+```
+
+## acquirePixelmap
+
+acquirePixelmap(): PixelMap | null
+
+获取辅助图的像素图（PixelMap）。返回的PixelMap与该辅助图共享同一份底层内存，获取过程不发生像素拷贝。
+
+返回的PixelMap生命周期独立于该AuxiliaryPicture对象，使用完成后应调用PixelMap的release方法及时释放。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [PixelMap](arkts-apis-image-PixelMap.md) \| null | 得到的PixelMap对象。当辅助图没有包含PixelMap数据时返回null。 |
+
+**示例：**
+
+```ts
+async function AcquirePixelmap(context: Context) {
+  const resourceMgr = context.resourceManager;
+  // 需要一张含增益图（gainmap）的HDR图片。
+  const rawFile = await resourceMgr.getRawFileContent("picture.jpg");
+  let imageSource: image.ImageSource = image.createImageSource(rawFile.buffer as ArrayBuffer);
+  // 使用createPicture解码。
+  let pictureObj: image.Picture = await imageSource.createPicture();
+  // 获取增益图辅助图。
+  let auxPictureObj: image.AuxiliaryPicture | null =
+    pictureObj.getAuxiliaryPicture(image.AuxiliaryPictureType.GAINMAP);
+  if (auxPictureObj != null) {
+    let auxPixelmap: image.PixelMap | null = auxPictureObj.acquirePixelmap();
+    if (auxPixelmap != null) {
+      console.info('Succeeded in acquiring pixelmap.');
+      // 使用完毕后单独释放PixelMap。
+      auxPixelmap.release();
+    } else {
+      console.error('Auxiliary picture contains no pixelmap.');
+    }
+  } else {
+    console.error('AuxPictureObj is null.');
   }
 }
 ```

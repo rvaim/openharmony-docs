@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "指导在DevEco Studio中开启ArkGuard源码混淆并配置obfuscation-rules.txt规则，介绍场景适配、效果查看与报错栈还原方法。"
+keywords: [混淆, 源码混淆, 开启混淆, ArkGuard, obfuscation-rules.txt, 混淆规则, 查看混淆效果, 报错栈还原, DevEco Studio]
+doctype: guide
+status: active
+---
+
 # ArkGuard混淆开启指南
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
@@ -105,7 +113,7 @@
     },
     ```
 
-  > **说明**：
+  > **说明：**
   >
   > 如果在`consumer-rules.txt`文件中配置了[ArkGuard混淆配置选项](./source-obfuscation-rule-options.md)，可能会对依赖了HAR或HSP的主模块产生影响。因此，建议仅在该文件中配置[ArkGuard混淆保留选项](./source-obfuscation-keep-options.md)。
 
@@ -113,7 +121,7 @@
 
     不同于以上两种开发者可自行修改的配置文件，`obfuscation.txt`是在编译构建HAR或HSP时根据`consumer-rules.txt`和依赖模块的混淆规则文件自动生成的文件，它作为一种编译产物存在于发布的HAR或HSP包中。在其他应用依赖该发布包时，会合并其中的混淆规则应用于当前编译流程。`obfuscation.txt`内容的生成及合并逻辑请参考[混淆规则合并策略](./source-obfuscation.md#混淆规则合并策略)。
 
-  > **说明**：
+  > **说明：**
   >
   > 针对三方库中`obfuscation.txt`文件，只有在模块的`oh-package.json5`文件中依赖三方库时，三方库中的`obfuscation.txt`文件才会生效。如果在工程的`oh-package.json5`文件中进行依赖，则三方库的`obfuscation.txt`文件不会生效。
 

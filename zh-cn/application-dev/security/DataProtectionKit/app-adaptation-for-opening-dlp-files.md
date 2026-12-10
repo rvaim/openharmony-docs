@@ -48,7 +48,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 为了支撑用户顺利完成上述流程，应用应满足以下要求：
 
-- 配置DocumentSelectOptions参数，在文件picker底部显示“加密分享”按钮。
+- 配置DocumentSelectOptions参数，在文件Picker底部显示“加密分享”按钮。
 
 - 通过DocumentViewPicker获取文件URI。
 
@@ -104,7 +104,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 2. 应用内支持打开选定的DLP文件。
 
-    使用该接口的前置条件：链接DLP凭据服务器。
+    使用该接口的前置条件：连接DLP凭据服务器。
 
     应用可以支持从最近打开列表、文件选择器中选择DLP文件，打开DLP文件的场景，按如下流程适配：
 
@@ -112,7 +112,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     2.2 获取[UIAbilityContext](../../reference/apis-ability-kit/js-apis-app-ability-common.md#uiabilitycontext)的context。
 
-    2.3 调用context的[startAbility](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)方法传入want参数，打开dlp文件。
+    2.3 调用context的[startAbility](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)方法传入want参数，打开DLP文件。
 
     <!-- @[dlp_prepareForOpenDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -195,9 +195,9 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
   
 3. 应用内支持对DLP文件权限设置。
 
-    使用该接口的前置条件：链接DLP凭据服务器。
+    使用该接口的前置条件：连接DLP凭据服务器。
    
-    应用内可以集成权限设置按钮，当已打开一个普通文件后，点击权限设置按钮，拉起DLP管理应用的模态设置权限页面，生成DLP文件。也可以在DLP沙箱分身中查看当前正在打开的DLP文件的操作权限。
+    应用内可以集成权限设置按钮，当已打开一个普通文件后，点击权限设置按钮，拉起DLP权限管理应用的模态设置权限页面，生成DLP文件。也可以在DLP沙箱分身中查看当前正在打开的DLP文件的操作权限。
 
     该功能云端对接模块当前需要开发者自行搭建，并且该功能需要配置域账号环境。
 
@@ -205,7 +205,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     3.1.1 首先要有一个DLP权限应用有读写权限的（比如文件管理的文档目录下）。
 
-    3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的filepicker中选择DLP文件的保存路径，保存DLP文件。
+    3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的文件Picker中选择DLP文件的保存路径，保存DLP文件。
 
     <!-- @[dlp_generateDlpFiles](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -241,9 +241,9 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     
     3.2. DLP沙箱分身内权限修改，查看和解除。
     
-    使用该接口的前置条件：链接DLP凭据服务器。
+    使用该接口的前置条件：连接DLP凭据服务器。
 
-    3.2.1 如果当前的账号是DLP文档的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文档权限还原为普通文件的能力，调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文档只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
+    3.2.1 如果当前的账号是DLP文档的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文档权限还原为普通文件的能力，调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文档只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
 
     <!-- @[dlp_startDLPManagerForResult](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -335,9 +335,9 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     getDLPSupportedFileTypes() {
       if (canIUse('SystemCapability.Security.DataLossPrevention')) {
         dlpPermission.getDLPSupportedFileTypes((err, result) => {
-          console.info('getDLPSupportedFileTypes: ' + JSON.stringify(err));
+          console.error('getDLPSupportedFileTypes: ' + JSON.stringify(err));
           console.info('getDLPSupportedFileTypes: ' + JSON.stringify(result));
-          hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'getDLPSupportedFileTypes: ' + JSON.stringify(err));
+          hilog.error(HILOG_DLP_DOMAIN, HILOG_TAG, 'getDLPSupportedFileTypes: ' + JSON.stringify(err));
           hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'getDLPSupportedFileTypes: ' + JSON.stringify(result));
           this.result = 'getDLPSupportedFileTypes result: ' + JSON.stringify(result);
         });
@@ -347,7 +347,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 7. 判断当前打开文件是否是DLP文件。
 
-    使用该接口的前置条件：需要dlp文件进行判断。
+    使用该接口的前置条件：需要DLP文件进行判断。
 
     [isDLPFile](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionisdlpfile)用于判断当前打开文件是否是DLP文件。
 
@@ -365,7 +365,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
           if (res.valueOf()) {
             this.result = 'isDLPFile result: ' + JSON.stringify(res);
           } else {
-            this.result = '请打开一个dlp文件! ';
+            this.result = getResourceString(this.context, $r('app.string.open_dlp_file_prompt'));
           }
           console.info('res', res);
           hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'res' + res);
@@ -463,7 +463,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
   
     设置保留沙箱接口，只有当再次调用取消保留沙箱接口并关闭DLP沙箱分身才会触发沙箱的卸载。
 
-    9.1 调用接口[setRetentionState](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetretentionstate)设置保留沙箱，传入参数为本沙箱内打开的dlp文件的URI列表，该接口只允许在沙箱中调用。
+    9.1 调用接口[setRetentionState](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetretentionstate)设置保留沙箱，传入参数为本沙箱内打开的DLP文件的URI列表，该接口只允许在沙箱中调用。
 
     <!-- @[dlp_setRetentionState](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -534,7 +534,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     DLP沙箱分身是普通应用的分身，所有数据都是全新的，如果二者之间有些数据需要实现共享，可以通过DLP框架提供的应用与DLP沙箱分身数据共享机制实现。一种典型的使用场景是原应用与DLP沙箱分身之间共用是否已经弹出过隐私声明弹框的配置信息。
 
-    一般包括下面四种读写配置信息前后顺序组合：
+    一般包括下面两种读写配置信息前后顺序组合：
 
     - 原应用写配置，原应用读配置。
 
@@ -624,7 +624,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 11. 查询当前系统是否提供DLP特性。
 
-    使用该接口的前置条件：链接DLP凭据服务器。
+    使用该接口的前置条件：连接DLP凭据服务器。
 
     [isDLPFeatureProvided](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionisdlpfeatureprovided12)用于查询当前系统是否提供DLP特性。
     
@@ -726,7 +726,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     }
     
     function bufferToString(buffer: ArrayBuffer): string {
-      let textDecoder = new util.TextDecoder('utf-8', {
+      let textDecoder = util.TextDecoder.create('utf-8', {
         ignoreBOM: true
       });
       return textDecoder.decodeToString(new Uint8Array(buffer), {
@@ -762,9 +762,9 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     }
     ```
 
-13. 获取dlp文件原始名。
+13. 获取DLP文件原始名。
 
-    [getOriginalFileName](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetoriginalfilename)用于获取dlp文件原始名。
+    [getOriginalFileName](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetoriginalfilename)用于获取DLP文件原始名。
 
     <!-- @[dlp_getOriginalFileName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -784,9 +784,9 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     }
     ```
 
-14. 获取dlp文件的后缀名。
+14. 获取DLP文件的后缀名。
 
-    [getDLPSuffix](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetdlpsuffix)用于获取dlp文件的后缀名。
+    [getDLPSuffix](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetdlpsuffix)用于获取DLP文件的后缀名。
 
     <!-- @[dlp_getDLPSuffix](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     

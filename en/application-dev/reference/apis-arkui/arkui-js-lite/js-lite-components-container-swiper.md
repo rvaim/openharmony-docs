@@ -1,12 +1,11 @@
 # swiper
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @Hu_ZeQi-->
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @Giacinta-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=214e29279f37b00be7bd8f1096b2e4dc3af96177 translatedAt=2026-07-31T01:13:14.757Z pushedAt=2026-07-31T12:04:26.584Z -->
+<!-- md-trans-meta sourceCommit=214e29279f37b00be7bd8f1096b2e4dc3af96177 translatedAt=2026-11-30T12:27:54.244Z pushedAt=2026-12-02T10:11:38.249Z nl=1 -->
 
 The **\<swiper>** component provides a container that allows users to switch among child components using swipe gestures.
 
@@ -14,9 +13,11 @@ The **\<swiper>** component provides a container that allows users to switch amo
 >
 > This component is supported since API version 4. Updates will be marked with a superscript to indicate their earliest API version.
 
+
 ## Child Components
 
 All child components except **\<list>** are supported.
+
 
 ## Attributes
 
@@ -24,12 +25,13 @@ All child components except **\<list>** are supported.
 | -------- | -------- | -------- | -------- | -------- |
 | index | number | 0 | No| Index of the child component currently displayed in the container.|
 | loop | boolean | true | No| Whether to enable looping. The value **true** means to enable looping, and **false** means the opposite.|
-| duration | number | - | No| Duration of the autoplay for child component switching.|
-| vertical | boolean | false | No| Whether the swipe gesture is performed vertically. A vertical swipe uses the vertical indicator. The value **true** means vertical swiping, and **false** means horizontal swiping.<br>The value cannot be dynamically updated.|
+| duration | number | - | No| Duration of the animation for child component switching.|
+| vertical | boolean | false | No| Whether vertical swiping is used. Use a vertical indicator for vertical swiping. The value **true** means vertical swiping, and **false** means horizontal swiping.<br>The value cannot be dynamically updated.|
 | id | string | - | No| Unique ID of the component.|
 | style | string | - | No| Style declaration of the component.|
 | class | string | - | No| Style class of the component, which is used to refer to a style table.|
 | ref | string | - | No| Reference information of child elements, which is registered with the parent component on **$refs**.|
+
 
 ## Events
 
@@ -39,6 +41,7 @@ All child components except **\<list>** are supported.
 | click | - | Triggered when the component is clicked.|
 | longpress | - | Triggered when the component is long pressed.|
 | swipe<sup>5+</sup> | [SwipeEvent](js-lite-common-events.md#swipeevent) | Triggered when a user quickly swipes on the component.|
+
 
 ## Styles
 
@@ -66,6 +69,7 @@ All child components except **\<list>** are supported.
 
 ## Example
 
+
 ```html
 <!-- xxx.hml -->
 <swiper class="container" index="{{index}}" ref="swiperObj">
@@ -80,6 +84,7 @@ All child components except **\<list>** are supported.
     </div>
 </swiper>
 ```
+
 
 ```css
 /* xxx.css */
@@ -105,6 +110,7 @@ All child components except **\<list>** are supported.
   background-color: #41ba41;
 }
 ```
+
 
 ```js
 /* xxx.js */

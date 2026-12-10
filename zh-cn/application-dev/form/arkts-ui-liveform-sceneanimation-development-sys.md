@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-场景动效类型互动卡片基础开发指导，可以参考文档[场景动效类型互动卡片开发指导](arkts-ui-liveform-sceneanimation-development.md)。针对系统应用，场景动效类型互动卡片提供了**手势禁用配置**和**卡片长时间保持激活态**两个扩展能力。
+从API版本20开始支持场景动效类型互动卡片，可以参考文档[场景动效类型互动卡片开发指导](arkts-ui-liveform-sceneanimation-development.md)。针对系统应用，场景动效类型互动卡片提供了**手势禁用配置**和**卡片长时间保持激活态**两个扩展能力。
 
 ## 手势禁用配置
 针对[场景动效类型互动卡片](arkts-ui-liveform-sceneanimation-development.md)，若用户在桌面的长按、拖拽等操作会打断当前动效，卡片重新变成非激活态。系统应用可通过form_config.json中[disabledDesktopBehaviors](arkts-ui-widget-configuration.md#sceneanimationparams标签)字段进行配置取消该限制，确保用户在激活态卡片交互热区内操作时，不打断当前卡片动效。不配置时，默认不拦截桌面的任何有效手势操作。手势操作被拦截后，对应的手势事件由LiveFormExtensionAbility响应。
@@ -113,7 +113,7 @@
           // 卡片提供方需在激活态页面准备就绪时，通过session发送信息告知卡片使用方
           session.sendData({['isFormReady']: true});
         } catch (e) {
-          console.info(`sth wrong when load content ${e.code}, ${e.message}`);
+          console.error(`sth wrong when load content ${e.code}, ${e.message}`);
         }
       }
     
@@ -194,7 +194,7 @@
           console.info(`data: ${JSON.stringify(data)}, status: ${status}`);
           await that.handleFormStatus(status);
         } catch (e) {
-          console.info(`sth wrong when handleMessage, code: ${e.code}, message: ${e.message}`);
+          console.error(`sth wrong when handleMessage, code: ${e.code}, message: ${e.message}`);
         }
       }
 
@@ -474,11 +474,11 @@
           formProvider.activateSceneAnimation(formId).then(() => {
             console.info('activateSceneAnimation succeed');
           }).catch((error: BusinessError) => {
-            console.info(`activateSceneAnimation catch error` +
+            console.error(`activateSceneAnimation catch error` +
               `, code: ${error.code}, message: ${error.message}`);
           })
         } catch (e) {
-          console.info(`activateSceneAnimation call requestOverflow catch error` +
+          console.error(`activateSceneAnimation call catch error` +
             `, code: ${e.code}, message: ${e.message}`);
         }
       }

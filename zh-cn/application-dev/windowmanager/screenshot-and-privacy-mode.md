@@ -4,7 +4,7 @@
 <!--Subsystem: Window-->
 <!--Owner: @fei_1007-->
 <!--Designer: @gcw_sPCsris4-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
 
 ## 场景介绍
@@ -47,7 +47,7 @@
 
 ## 窗口截图
 
-窗口截图主要提供单窗口截图、多窗口截图。通过对应监听能力可以在窗口截图时，接收到截图监听回调。
+窗口截图主要提供单窗口截图、多窗口截图。通过[on('screenshot')](../reference/apis-arkui/arkts-apis-window-Window.md#onscreenshot9)接口能力可以在窗口截图时，接收到截图监听回调。
 
 ### 单窗口截图
 可通过调用[snapshot()](../reference/apis-arkui/arkts-apis-window-Window.md#snapshot9-1)/[snapshotSync()](../reference/apis-arkui/arkts-apis-window-Window.md#snapshotsync20)接口对当前窗口进行截图。  

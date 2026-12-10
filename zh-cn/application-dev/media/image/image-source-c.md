@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API创建ImageSource并完成图片解码，获取PixelMap及图像宽高信息，支持JPEG、PNG、HEIF及专业相机格式，适用于Native层图片处理开发。"
+keywords: [Image_NativeModule, C API图片解码, ImageSourceNative, PixelMap, JPEG, PNG, HEIF, 专业相机格式, CR2]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成图片解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -239,7 +247,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
 
    - 读取、编辑Exif信息。
 
-     <!-- @[editExif_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->      
+     <!-- @[editExif_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->  
      
      ``` C++
      // 获取指定property的value值。
@@ -252,7 +260,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
              OH_LOG_ERROR(LOG_APP, "GetImageProperty napi_get_cb_info failed!");
              return GetJsResult(env, IMAGE_BAD_PARAMETER);
          }
-         // 修改指定属性键的值。
+         // 获取指定属性键的值。
          char key[MAX_STRING_LENGTH] = {0};
          size_t keySize = 0;
          if (napi_get_value_string_utf8(env, argValue[0], key, sizeof(key), &keySize) != napi_ok) {

@@ -1,11 +1,19 @@
+---
+kits: ["Audio Kit"]
+description: "Use OH_MIDI in C/C++ to interact with external MIDI devices, including creating clients, enumerating and opening USB or Bluetooth devices, managing input and output ports, and sending and receiving MIDI messages in UMP format."
+keywords: [OH_MIDI, MIDI application development, MIDI device enumeration, MIDI port management, UMP format, MIDI message sending and receiving, SysEx message sending, Bluetooth MIDI device connection, OH_MIDIClient_Create, OH_MIDIDevice_Send, troubleshooting Bluetooth MIDI connection failures]
+doctype: guide
+status: active
+---
+
 # Using OH_MIDI for MIDI Development (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0d5bc9298f401d2d43e377f0c6777e605efaeed7 translatedAt=2026-09-18T04:05:45.363Z pushedAt=2026-09-18T10:24:26.383Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 ## When to Use
 
@@ -46,7 +54,7 @@ Before using **OH_MIDI** APIs, you need to complete the following preparations:
 - Link dynamic libraries in the CMake script.
 
   <!-- @[ohmidi_cmake](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/Midi/entry/src/main/cpp/CMakeLists.txt) -->
-
+  
   ``` Text
   target_link_libraries(entry PUBLIC
       libace_napi.z.so
@@ -96,7 +104,7 @@ The system has defined the [OH_MIDICallbacks](../../reference/apis-audio-kit/cap
 - **onDeviceChange**: Automatically called by the system when a MIDI device is connected or disconnected. You can handle device connection and removal logic in this callback.
 - onError: Called when an error occurs in the MIDI service. The developer handles error logging and exception recovery logic in this callback, such as recreating the client.
 
-Create a MIDI client instance by calling the [OH_MIDIClient_Create](../../reference/apis-audio-kit/capi-native-midi-h.md#oh_midiclient_create) API, passing in the callback structure and user data.
+Create a MIDI client instance by calling the [OH_MIDIClient_Create](../../reference/apis-audio-kit/capi-native-midi-h.md#oh_midiclient_create) API, passing in the callback structure and user data. Starting the MIDI service through this API can be time-consuming, so run it on a non-main thread.
 
 <!-- @[create_midi_client](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/Midi/entry/src/main/cpp/napi_init.cpp) -->  
 
@@ -561,14 +569,8 @@ static napi_value SendMIDI(napi_env env, napi_callback_info info)
 
     uint32_t eventsWritten = 0;
     OH_MIDIStatusCode status = OH_MIDIDevice_Send(it->second, portIndex, events.data(), eventCount, &eventsWritten);
-    napi_create_object(env, &result);
-    napi_value statusValue;
-    napi_create_int32(env, static_cast<int32_t>(status), &statusValue);
-    napi_set_named_property(env, result, "status", statusValue);
-    napi_value writtenValue;
-    napi_create_uint32(env, eventsWritten, &writtenValue);
-    napi_set_named_property(env, result, "eventsWritten", writtenValue);
-    return result;
+    // ...
+}
 ```
 
 **UMP Format Description**
@@ -883,21 +885,6 @@ static void OnMIDIReceived(void *userData, const OH_MIDIEvent *events, size_t ev
     }
 }
 ```
-
-## Complete Example
-
-You can access the complete sample code in the sample project:
-- Sample project: `https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/Midi`.
-
-The sample project demonstrates:
-- Creating and destroying a MIDI client
-- Device enumeration and device change callbacks
-- Opening/Closing devices (USB and BLE)
-- Obtaining port information
-- Opening/Closing input and output ports
-- Sending MIDI messages (including Note On/Off and SysEx)
-- Receiving MIDI message callbacks
-- Using `userData` to pass context data
 
 ## References
 

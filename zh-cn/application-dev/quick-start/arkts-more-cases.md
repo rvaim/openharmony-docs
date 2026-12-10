@@ -1,9 +1,17 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "按ArkTS语法规则分类，通过具体应用场景案例展示TS代码适配为ArkTS代码的前后对比与修改建议，帮助开发者掌握语法适配方法。"
+keywords: [ArkTS, 适配案例, TS适配, 语法规则, arkts-no-any-unknown, 代码重构, 对象字面量]
+doctype: guide
+status: active
+---
+
 # 适配指导案例
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -849,13 +857,13 @@ declare namespace Test {
 export default Test;
 ```
 
-<!-- @[ts_namespace_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/app.ets) -->  
+<!-- @[obtaining_the_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/pages/ArkTsNoUntypedObjLiterals.ets) -->
 
 ``` TypeScript
 // app.ets
 import test from './test';
 
-let option = { id: '', type: 0 };
+let option: test.I = { id: '', type: 0 };
 test.foo('', option);
 ```
 
@@ -1893,7 +1901,7 @@ a?.bar();
 
   ​ 方式(ii) `prop?: A`
 
-  ​ 方式三(iii) `prop: A | undefined = undefined`
+  ​ 方式(iii) `prop: A | undefined = undefined`
 
 - 从性能角度看，`null`类型仅用于编译期的类型检查，不会影响虚拟机性能。而`undefined | A`被视为联合类型，运行时可能产生额外开销。
 - 从代码可读性、简洁性的角度来说，`prop?:A`是`prop: A | undefined = undefined`的语法糖，**推荐使用可选属性的写法**。

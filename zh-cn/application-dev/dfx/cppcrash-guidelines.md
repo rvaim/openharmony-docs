@@ -8,7 +8,7 @@
 
 ## 简介
 
-进程发生崩溃后，系统首先感知到崩溃，然后抓取崩溃相关的信息，最后生成崩溃日志并上报崩溃事件，为开发者提供详细的维测日志以辅助故障定位。本文分为基本概念、实现原理、约束与限制、日志获取、日志规格五个小节介绍系统提供的CppCrash检测方法。开发者如果想进一步了解如何分析CppCrash问题，请参见[CppCrash类问题分析方法](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-app-crash-cpp-way)。
+进程发生崩溃后，系统首先感知到崩溃，然后抓取崩溃相关的信息，最后生成崩溃日志并上报崩溃事件，为开发者提供详细的维测日志以辅助故障定位。本文分为基本概念、实现原理、约束与限制、日志获取、日志规格、CppCrash聚类、不同采集方式下日志规格差异、常见问题八个小节介绍系统提供的CppCrash检测方法。开发者如果想进一步了解如何分析CppCrash问题，请参见[CppCrash类问题分析方法](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-app-crash-cpp-way)。
 
 ## 基本概念
 
@@ -157,7 +157,7 @@ SIGSEGV是一种信号，它表示进程试图访问一个不属于它的内存�
 
 - “/data/log/faultlog/faultlogger”目录下同一进程/应用最多保存10份cppcrash日志，日志数量超限时会从最早生成该进程/应用的cppcrash日志开始删除直至数量不超限。建议开发者在开发调试阶段及时查看cppcrash日志，避免因cppcrash日志被删除而无法获取崩溃信息。
 
-- 上述崩溃信号和35、38、42信号已经被系统注册信号处理函数，建议应用不要对这些信号注册信号处理函数，如果应用注册了可能会造成系统检测能力失效。
+- 上述崩溃信号以及35、38、42信号已被系统注册使用，应用注册这些信号可能会造成系统检测能力失效，不建议应用注册使用这些信号。
 
 - 异步线程栈跟踪维测功能默认仅在ARM 64位系统中开启。对于**API version 22**之前版本，**三方和系统应用**通过[libuv](../reference/native-lib/libuv.md)和[ffrt](../reference/apis-ffrt-kit/capi-ffrt.md)提交异步任务仅debug版本默认开启。对于**API version 22**及之后版本，**三方应用**通过libuv提交异步任务debug和release版本均默认开启，**三方和系统应用**通过ffrt提交异步任务仅debug版本默认开启。崩溃日志规格请参见[异步线程栈跟踪故障场景日志规格](#异步线程栈跟踪故障场景日志规格)。
 
@@ -225,7 +225,7 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 >
 > 从**API version 20**开始，<!--Del-->arm32架构故障现场寄存器中新增状态寄存器cpsr，aarch64架构<!--DelEnd-->故障现场寄存器中新增状态寄存器pstate和esr。
 
-不同的故障场景中日志规格略有不同，分以下七个场景的日志规格，示例如下：
+不同的故障场景中日志规格略有不同，分以下九个场景的日志规格，示例如下：
 
 - [一般故障场景日志规格](#一般故障场景日志规格)
 
@@ -237,9 +237,13 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 
 - [异步线程栈跟踪故障场景日志规格](#异步线程栈跟踪故障场景日志规格)
 
+- [Promise异步嵌套调用故障场景日志规格](#promise异步嵌套调用故障场景日志规格)
+
 - [应用通过HiAppEvent设置崩溃日志配置参数场景日志规格](#应用通过hiappevent设置崩溃日志配置参数场景日志规格)
 
 - [有页面切换轨迹的故障场景日志规格](#有页面切换轨迹的故障场景日志规格)
+
+- [包含额外内存信息的故障场景日志规格](#包含额外内存信息的故障场景日志规格)
 
 > **说明：**
 >
@@ -495,6 +499,8 @@ cpsr:208f0030          <-  状态寄存器值（arm32架构为cpsr，aarch64架�
 - 在信号栈中使用超过系统限制的栈内存。
 
 以递归调用时未设置递归终止条件导致栈内存耗尽为例，示例代码如下：
+
+<!-- @[CppCrash_Stack_Overflow_C++](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
 
 ```c++
 static void *DoStackOverflow(void * inputArg) __attribute__((optnone))
@@ -1074,24 +1080,27 @@ SIGPIPE异常退出时关键日志如下所示：
 
   在HILOG中使用关键字`C02D11`过滤日志，根据筛选日志能够获取异常发生所在行相应信息，则表示调用栈功能成功开启。
 
-  以通过testSIGPIPE()函数来实现SIGPIPE的异常场景为例：
+  以通过TestSigpipe()函数来实现SIGPIPE的异常场景为例：
+
+  <!-- @[CppCrash_Sigpipe_Test_C++](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
 
   ```c++
   #include <unistd.h>
-  #include <signal.h>
+  #include <csignal>
 
-  int testSIGPIPE()
+  int TestSigpipe()
   {
-      sigset_t set, oldset;
+      sigset_t set;
+      sigset_t oldset;
       // 初始化信号集，加入要临时解除阻塞的信号
       sigemptyset(&set);
       sigaddset(&set, SIGPIPE);
       // 先保存当前的信号屏蔽集
-      if (sigprocmask(SIG_SETMASK, NULL, &oldset) != 0) {
+      if (sigprocmask(SIG_SETMASK, nullptr, &oldset) != 0) {
           return -1;
       }
       // 临时解除阻塞
-      if (sigprocmask(SIG_UNBLOCK, &set, NULL) != 0) {
+      if (sigprocmask(SIG_UNBLOCK, &set, nullptr) != 0) {
           return -1;
       }
       // 创建pipe后，先关闭读端pipe，然后写端继续写，构建SIGPIPE的异常场景
@@ -1103,16 +1112,16 @@ SIGPIPE异常退出时关键日志如下所示：
       int src = 1;
       write(pipe[1], reinterpret_cast<const void*>(&src), sizeof(int));
       close(pipe[1]);
-    
+
       // 最后恢复原来的屏蔽集
-      if (sigprocmask(SIG_SETMASK, &oldset, NULL) != 0) {
+      if (sigprocmask(SIG_SETMASK, &oldset, nullptr) != 0) {
           return -1;
       }
       return 0;
   }
   ```
 
-  过滤日志信息，根据调用栈信息，成功定位到异常发生在testSIGPIPE()函数中，表示功能开启成功。
+  过滤日志信息，根据调用栈信息，成功定位到异常发生在TestSigpipe()函数中，表示功能开启成功。
 
   ```text
   ...
@@ -1126,9 +1135,65 @@ SIGPIPE异常退出时关键日志如下所示：
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     Fault thread info:
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     Tid:19787, Name:e.myapplication
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #00 pc 00000000001e8150 /system/lib/ld-musl-aarch64.so.1(write+68)(90776dcdb3f38042fc78b97d93138bde)
-  03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #01 pc 0000000000001cf8 /data/storage/el1/bundle/libs/arm64/libentry.so(testSIGPIPE()+228)(d6af99a8111f4c2761800cb1432bea140f5176e4)
+  03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #01 pc 0000000000001cf8 /data/storage/el1/bundle/libs/arm64/libentry.so(TestSigpipe()+228)(d6af99a8111f4c2761800cb1432bea140f5176e4)
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #02 pc 0000000000001e34 /data/storage/el1/bundle/libs/arm64/libentry.so(d6af99a8111f4c2761800cb1432bea140f5176e4)
   ...
+  ```
+
+### 应用主动退出缺失崩溃日志
+
+为解决应用调用`exit()`、`_exit()`等函数主动退出时因缺失调用栈而难以定位的问题，从API版本26.1.0开始，系统支持“退出捕获”功能。该功能默认关闭且仅限于[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)的开发调试，开启后会将符合条件的主动退出转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志。
+
+开发者可通过hdc工具设置系统参数`hilog.exit.catch.abort`，该参数控制退出捕获功能的开启和关闭。由于该参数在应用进程启动时读取，修改后必须重启目标应用进程才能生效。
+
+`hilog.exit.catch.abort`参数的取值说明如下。
+
+| 参数值 | 处理方式 |
+| --- | --- |
+| `true` | 开启功能。 |
+| `false` | 关闭功能。 |
+| 未设置、空字符串或其他值 | 保持原有功能状态。 |
+
+`true`、`false`必须使用小写完整字符串，`0`、`1`、`TRUE`等不属于支持的取值。
+
+- **开启功能**
+
+  在电脑终端执行以下命令，确认参数读回值为`true`后，结束旧应用进程并重新启动应用。
+
+  ```shell
+  hdc shell param set hilog.exit.catch.abort true
+  hdc shell param get hilog.exit.catch.abort
+  ```
+
+- **获取并分析日志**
+
+  在应用中重新触发调用`exit()`的业务操作。对于`_exit()`、`exit_group`或第三方库内部调用`exit()`的场景，同样触发对应的业务路径。
+
+  日志获取方式参见[日志获取](#日志获取)。根据本次退出的时间、进程ID和进程名，在日志目录中定位对应的CppCrash日志文件。
+
+  经本功能转换生成的日志，其`Reason`预期为`SIGABRT(SI_USER)`。在`Fault thread info`中沿调用栈查找退出函数及其调用方；第三方库退出场景还需关注栈中的动态库名称。
+
+  以下是`_exit()`退出日志的节选，具体地址和符号以实际日志为准。
+
+  ```text
+  Reason:Signal:SIGABRT(SI_USER)@0x01317c0100005c7a from:23674:20020225
+  Fault thread info:
+  Tid:23674, Name:e.exitcatchdemo
+  #00 pc 000000000016c9b8 /system/lib/ld-musl-aarch64.so.1(_Exit+60)(951a5903172d64d042a1ddca18a46e4b)
+  #01 pc 00000000001ee76c /system/lib/ld-musl-aarch64.so.1(_exit+12)(951a5903172d64d042a1ddca18a46e4b)
+  #02 pc 0000000000002628 /data/storage/el1/bundle/libs/arm64/libentry.so(DfxExitDemoImmediateExit24+24)(1e3581c0417480e1)
+  #03 pc 000000000000295c /data/storage/el1/bundle/libs/arm64/libentry.so(1e3581c0417480e1)
+  ```
+
+  其中`#00`、`#01`为系统退出函数，`#02`、`#03`为应用动态库中的栈帧。
+
+- **关闭功能**
+
+  执行以下命令，确认参数读回值为`false`后，重新启动应用使配置生效。
+
+  ```shell
+  hdc shell param set hilog.exit.catch.abort false
+  hdc shell param get hilog.exit.catch.abort
   ```
 
 <!--RP10-->

@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "汇总ArkGuard混淆配置选项的功能与起始版本，涵盖属性混淆、顶层作用域混淆、文件名混淆、注释删除、namecache缓存等选项的配置方法。"
+keywords: [混淆, 混淆配置选项, -enable-property-obfuscation, -enable-toplevel-obfuscation, -enable-filename-obfuscation, -remove-comments, namecache, -remove-log]
+doctype: guide
+status: active
+---
+
 # ArkGuard混淆配置选项
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
@@ -24,8 +32,8 @@
 | 名称缓存输出 | [`-print-namecache`](#-print-namecache) | 10 |
 | 名称缓存复用 | [`-apply-namecache`](#-apply-namecache) | 10 |
 | 输出未混淆名单 | [`-print-kept-names`](#-print-kept-names) | 18 |
-| 缩减语言预置白名单 | [`-extra-options strip-language-default`](#-extra-options-strip-language-default) | 18 |
-| 缩减系统预置白名单 | [`-extra-options strip-system-api-args`](#-extra-options-strip-system-api-args) | 18 |
+| 缩减预置语言白名单 | [`-extra-options strip-language-default`](#-extra-options-strip-language-default) | 18 |
+| 缩减预置系统白名单 | [`-extra-options strip-system-api-args`](#-extra-options-strip-system-api-args) | 18 |
 | 不保留未参与编译模块名称 | [`-extra-options strip-not-compiled-module-name`](#-extra-options-strip-not-compiled-module-name) | 22 |
 | 保留声明文件参数 | [`-keep-parameter-names`](#-keep-parameter-names) | 18 |
 | 合并依赖模块选项 | [`-enable-lib-obfuscation-options`](#-enable-lib-obfuscation-options) | 18 |
@@ -41,7 +49,7 @@
 
 ## -enable-property-obfuscation
 
-> **说明**：
+> **说明：**
 >
 > 开启该选项后，在需要[手动配置白名单的场景中](./source-obfuscation-keep-options.md#-keep-property-name)，请将对应的属性名配置到白名单中。
 
@@ -92,6 +100,15 @@
     }
   }
   ```
+
+* 从API版本26.1.0开始，支持自动将`@Monitor`、`@SyncMonitor`装饰器中以下监听路径涉及的属性名加入白名单，这些属性名不会被混淆，无需手动配置：
+
+  * 普通属性和多层属性：例如，`@Monitor('person.name')`会保留`person`和`name`。
+  * 数组下标：例如，`@Monitor('items.0.name')`会保留`items`和`name`，数字`0`作为数组下标处理，不加入属性白名单。
+  * 路径末尾的通配符：从API版本26.0.0开始，`@Monitor`支持通过配置项开启通配符监听。例如，`@Monitor({ enableWildcard: true }, 'person.address.*')`会保留`person`和`address`，不会因此保留`address`对象的全部属性。从API版本23开始，`@SyncMonitor`支持直接使用此类通配符路径，例如`@SyncMonitor('person.address.*')`。上述路径属性名的自动加白能力均从API版本26.1.0开始支持。
+  * 字面量表达式：支持纯字符串拼接，例如`'person' + '.name'`；支持仅包含字符串、数字、布尔值或`null`字面量替换项的模板字符串，例如`` `items.${0}.name` ``。
+
+  变量引用（包括`const`常量）、枚举、函数调用等表达式不支持自动收集，需要使用[-keep-property-name](./source-obfuscation-keep-options.md#-keep-property-name)保留实际监听路径中的属性名。仅保留用于存放监听路径的变量名，不能保护路径中的属性名。通配符仅支持路径末尾的独立`*`，不支持`person.*.name`或`person.na*`等写法。
 
 * 被保留选项[-keep-property-name](./source-obfuscation-keep-options.md#-keep-property-name)指定的属性名不会被混淆。
 * SDK API列表中的属性名不会被混淆。SDK API列表是构建时从SDK中自动提取出来的一个名称列表。其缓存文件为systemApiCache.json，路径为工程目录/build/default/cache/{...}/release/obfuscation。
@@ -146,7 +163,7 @@
 
   ``` TypeScript
   // 混淆后：
-  // example.ts
+  // ArkGuardAbility.ts
   let person = {"a": "abc"};
   person["b"] = 22;
   ```
@@ -176,7 +193,7 @@
 
 ## -enable-toplevel-obfuscation
 
-> **说明**：
+> **说明：**
 >
 > 开启该选项后，在需要[手动配置白名单的场景中](./source-obfuscation-keep-options.md#-keep-global-name)，请将对应的顶层作用域名称配置到白名单中。
 
@@ -229,7 +246,7 @@
 
 ## -enable-filename-obfuscation
 
-> **说明**：
+> **说明：**
 >
 > 开启该选项后，在需要[手动配置白名单的场景中](./source-obfuscation-keep-options.md#-keep-file-name)，请将对应的文件夹/文件名称配置到白名单中。
 
@@ -279,7 +296,7 @@
 * 非ECMAScript模块引用方式（例如：`const module = require('./module')`）。
 * 非路径引用方式，例如`import module from 'json5'`中的`json5`不会被混淆。
 
->**说明**：
+> **说明：**
 >
 >由于系统会在应用运行时加载某些指定的文件，针对这类文件，开发者需要手动在[-keep-file-name](./source-obfuscation-keep-options.md#-keep-file-name)选项中配置相应的白名单，防止指定文件被混淆，导致运行失败。
 >
@@ -306,7 +323,7 @@
   class TestA { static prop1: number = 0; } TestA.prop1;
   ```
 
->**说明**：
+> **说明：**
 >
 >release模式构建的应用堆栈信息仅包含代码行号，不包含列号，因此-compact功能开启后无法依据报错堆栈中的行号精确定位到源码中的具体语句位置。
 >
@@ -333,7 +350,7 @@
 
 使用[`-keep-comments`](./source-obfuscation-keep-options.md#-keep-comments)配置保留声明文件中的JSDoc注释。
 
->**说明**：
+> **说明：**
 >
 >编译生成的源码文件中的注释默认全部删除，不支持保留配置。
 
@@ -415,7 +432,7 @@
 ./customCache/nameCache.json
 ```
 
->**说明**：
+> **说明：**
 >
 >每次全量构建工程都会生成新的nameCache.json文件，因此发布新版本时需保存该文件的副本。
 
@@ -446,7 +463,7 @@
 
 一次全量编译流程中收集到的白名单分为以下七种：
 
-(1)'sdk'：表示系统api。
+(1)'sdk'：表示系统API。
 
 (2)'lang'：表示语言中的关键字。
 
@@ -477,7 +494,7 @@
    }
    ```
     
-    enum白名单内容为['member1', 'member2']。这是由于历史版本的har模块的编译中间产物为js文件，在js文件中enum类型会转换为一个立即执行函数，而enum成员会被转化为一个字符串属性和一个字符串常量。因此，为了保证开启属性混淆的情况下功能正常，需要将enum成员名称收集为白名单。在编译新版字节码har模块时，此特性仍然被保留。
+    enum白名单内容为['member1', 'member2']。这是由于历史版本的HAR模块的编译中间产物为JS文件，在JS文件中enum类型会转换为一个立即执行函数，而enum成员会被转化为一个字符串属性和一个字符串常量。因此，为了保证开启属性混淆的情况下功能正常，需要将enum成员名称收集为白名单。在编译新版字节码HAR模块时，此特性仍然被保留。
 
 2. 在编译HAP/HSP/字节码HAR模块且开启属性混淆的情况下，当enum的成员被初始化时，'enum'白名单会收集初始化表达式中包含的变量名称。
 
@@ -516,9 +533,9 @@
 
 系统API白名单文件（systemApiCache.json）的ReservedLocalNames、ReservedPropertyNames和ReservedGlobalNames字段可以查看系统API白名单的具体内容。系统API白名单文件位于模块目录下build/default/cache/{...}/release/obfuscation路径中，记录了SDK中的接口与属性名称，与其重名的源码不会被混淆。
 
-开发者可通过以下方式确定系统白名单减少的具体范围：
+开发者可通过以下方式确定系统API白名单减少的具体范围：
 
-通过对比开启和关闭`-extra-options strip-system-api-args`选项时系统API白名单文件（systemApiCache.json）中ReservedLocalNames和ReservedPropertyNames字段的内容差异，该差异即为系统白名单的具体减少范围，ReservedGlobalNames字段的内容不会产生变化。
+通过对比开启和关闭`-extra-options strip-system-api-args`选项时系统API白名单文件（systemApiCache.json）中ReservedLocalNames和ReservedPropertyNames字段的内容差异，该差异即为系统API白名单的具体减少范围，ReservedGlobalNames字段的内容不会产生变化。
 
 ## -extra-options strip-not-compiled-module-name
 
@@ -528,7 +545,7 @@
 
 从API version 22开始，支持此选项。
 
-开启该选项后，仅编译的模块及其直接和间接依赖的本地源码Har模块名称加入混淆白名单，其余模块名称不会被保留。
+开启该选项后，仅编译的模块及其直接和间接依赖的本地源码HAR模块名称加入混淆白名单，其余模块名称不会被保留。
 
 **使用-extra-options选项的方法如下**：
 
@@ -600,7 +617,7 @@
 
 `// @KeepAsConsumer`：用来标记需要保留的名称，通常写在代码上一行，表示该名称在编译时不会被混淆。在HAR/HSP模块中，被@KeepAsConsumer标记的名称还会生成在obfuscation.txt中；在HAP模块中，@KeepAsConsumer和@KeepSymbol的效果相同。
 
-> **说明**：
+> **说明：**
 >
 > 以上两种标记均为注释，不可去除"//"。
 
@@ -687,7 +704,7 @@
       BLUE01
     }
     
-    // 保留枚举名指定的枚举成员名
+    // 保留枚举名和指定的枚举成员名
     enum Color02 {
       RED02,
       // @KeepSymbol
@@ -814,7 +831,7 @@ enum MyEnum {
 
 - 同时开启属性混淆（-enable-property-obfuscation）和字符串属性混淆（-enable-string-property-obfuscation）时，配置保留对象字面量（-keep-object-props）选项后，对象字面量中的属性名称和字符串属性名称会被收集到白名单中，不会被混淆。  
 
->**说明**：
+> **说明：**
 >
 > 在开启属性混淆或者同时开启属性混淆和字符串属性混淆的情况下，-keep-object-props选项才会生效，否则该选项无效。
 
@@ -840,7 +857,7 @@ const stringPropertyObj = {
 
 1. 开启属性混淆时，如果配置了-keep-object-props选项，对于对象字面量中的属性名称，将不会被混淆。
 
-   混淆配置选项文件obfuscation-rules.txt如下：
+   混淆配置文件obfuscation-rules.txt如下：
    ```text
    -keep-object-props
    -enable-property-obfuscation
@@ -850,7 +867,7 @@ const stringPropertyObj = {
 
 2. 开启属性混淆和字符串属性混淆时，如果配置了-keep-object-props选项，对于对象字面量中的属性名称和字符串属性名称，将不会被混淆。
 
-   混淆配置选项文件obfuscation-rules.txt如下：
+   混淆配置文件obfuscation-rules.txt如下：
    ```text
    -keep-object-props
    -enable-property-obfuscation
@@ -875,7 +892,7 @@ interface TypeLiteralDemo {
   'typeLiteral5': string
 }
 
-// -keep-object-props不生效场景：Symbol.iterator、dynamic、Property均为复杂的计算属性，在开启属性混淆或者开启属性混淆和字符串属性混淆的前提下，开启-keep-object-props选项前后均不会被混淆。
+// -keep-object-props不生效场景：Symbol.iterator 及 "dynamic" + "Property" 均为复杂的计算属性，在开启属性混淆或者开启属性混淆和字符串属性混淆的前提下，开启-keep-object-props选项前后均不会被混淆。
 const complexComputedPropertyObj = {
   [Symbol.iterator]: 'value',
   ["dynamic" + "Property"]: 'value'
@@ -914,7 +931,9 @@ const complexComputedPropertyObj = {
        console.info(message);
      }
    }
+   ```
 
+   ``` TypeScript
    // b.ts
    import { MyLog as Log } from './a'
 

@@ -188,9 +188,11 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 4. 编辑“CMakeLists.txt”文件，添加库依赖：
 
-   ```cmake
+   <!-- @[TestHidebugNdk_CMakeLists](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` Text
    # 新增动态库依赖libohhidebug.so和libhilog_ndk.z.so（日志输出）
-   add_library(entry SHARED napi_init.cpp test_backtrace.cpp)
+   add_library(entry SHARED napi_init.cpp test_backtrace.cpp test_async_context.cpp)
    target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libohhidebug.so)
    ```
 
@@ -203,6 +205,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
    #include "hidebug/hidebug.h"
    #include "hilog/log.h"
    #include "test_backtrace.h"
+   #include "test_async_context.h"
    
    #undef LOG_TAG
    #define LOG_TAG "testTag"
@@ -230,7 +233,13 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
                "GetAppThreadCpuUsage: threadId %{public}d, cpuUsage: %{public}f", cpuUsage->threadId, cpuUsage->cpuUsage);
            cpuUsage = cpuUsage->next; // 获取下一个线程的cpu使用率对象指针。
        }
-       OH_HiDebug_FreeThreadCpuUsage(&cpuUsage); // 释放内存，防止内存泄露。
+       OH_HiDebug_FreeThreadCpuUsage(&cpuUsage); // 释放内存，防止内存泄漏。
+       return nullptr;
+   }
+   
+   napi_value TestAsyncContext(napi_env env, napi_callback_info info)
+   {
+       TestAsyncContextChain();
        return nullptr;
    }
    ```
@@ -243,15 +252,18 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
    napi_property_descriptor desc[] = {
        { "testGetThreadCpuUsage", nullptr, TestGetThreadCpuUsage, nullptr, nullptr, nullptr, napi_default, nullptr },
        { "testBackTrace", nullptr, TestBackTrace, nullptr, nullptr, nullptr, napi_default, nullptr },
+       { "testAsyncContext", nullptr, TestAsyncContext, nullptr, nullptr, nullptr, napi_default, nullptr },
    };
    ```
 
 6. 编辑“index.d.ts”文件，声明ArkTS接口：
+
    <!-- @[TestHidebugNdk](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/cpp/types/libentry/Index.d.ts) -->
    
    ``` TypeScript
    export const testGetThreadCpuUsage: () => void;
    export const testBackTrace: () => void;
+   export const testAsyncContext: () => void;
    ```
 
 7. 编辑“Index.ets”文件，添加触发接口调用的按钮，示例代码如下：
@@ -263,7 +275,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
    import testNapi from 'libentry.so';
    ```
    定义测试方法：
-   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    function testBackTraceJsFrame(i : number) : void {
@@ -273,16 +285,20 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
    function testGetThreadCpuUsage() : void {
      testNapi.testGetThreadCpuUsage();
    }
+   
+   function testAsyncContext() : void {
+     testNapi.testAsyncContext();
+   }
    ```
    添加按钮以触发接口调用：
-   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    Button('testGetThreadCpuUsage')
@@ -305,7 +321,18 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      .width('60%')
      .height('5%')
      // 添加点击事件
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
+   
+   Button('testAsyncContext')
+     .type(ButtonType.Capsule)
+     .margin({
+       top: 20
+     })
+     .backgroundColor('#0D9FFB')
+     .width('60%')
+     .height('5%')
+     // 添加点击事件
+     .onClick(testAsyncContext);
    ```
 
 步骤二：运行工程
@@ -349,7 +376,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 > **注意：**
 >
-> 该功能仅支持ARM64架构，且仅可在debug版本应用中使用，需配合[hiprofiler](hiprofiler.md#async_type参数介绍)调优组件追踪完整的异步调用栈。
+> 该功能仅支持ARM64架构，且仅可在debug版本应用中使用，需配合[hiprofiler](hiprofiler.md#async_type参数介绍)调优组件并参考[步骤二运行工程](#步骤二运行工程)中使能配置参数才能追踪完整的异步调用栈。
 
 ### 步骤一：新增异步上下文管理接口示例代码
 
@@ -518,7 +545,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 7. 编辑“Index.ets”文件，定义测试方法：
 
-   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    function testBackTraceJsFrame(i : number) : void {
@@ -528,7 +555,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -543,7 +570,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 8. 编辑“Index.ets”文件，添加按钮以触发接口调用：
 
-   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    Button('testGetThreadCpuUsage')
@@ -566,7 +593,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      .width('60%')
      .height('5%')
      // 添加点击事件
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
    
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
@@ -582,7 +609,13 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 ### 步骤二：运行工程
 
-1. 启动hiprofiler采集任务，使能异步上下文追踪。
+1. 使能配置参数
+
+   ```shell
+   hdc shell param set hilog.debug.async_stack.enable_developer_stack true
+   ```
+
+2. 启动hiprofiler采集任务，使能异步上下文追踪。
 
    ```shell
    hdc shell
@@ -614,6 +647,6 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
    CONFIG
    ```
 
-2. 点击DevEco Studio界面中的运行按钮，然后单击应用界面上的“testAsyncContext”按钮。
+3. 点击DevEco Studio界面中的运行按钮，然后单击应用界面上的“testAsyncContext”按钮。
 
-3. 在DevEco Studio底部切换到“Log”窗口，设置日志过滤条件为“testTag”，即可查看异步调用链日志。
+4. 在DevEco Studio底部切换到“Log”窗口，设置日志过滤条件为“testTag”，即可查看异步调用链日志。

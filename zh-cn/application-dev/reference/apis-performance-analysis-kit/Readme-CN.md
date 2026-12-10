@@ -10,7 +10,7 @@
 - ArkTS API<!--performance-analysis-arkts-->
   - [@ohos.hichecker (检测模式)](js-apis-hichecker.md)
   - [@ohos.hidebug (Debug调试)](js-apis-hidebug.md)
-  - [@ohos.hilog (HiLog日志打印)](js-apis-hilog.md)
+  - [@ohos.hilog (hilog日志打印)](js-apis-hilog.md)
   - [@ohos.hiTraceChain (分布式跟踪)](js-apis-hitracechain.md)
   - [@ohos.hiTraceMeter (性能打点)](js-apis-hitracemeter.md)
   - [@ohos.hiviewdfx.FaultLogExtensionAbility (故障延迟通知)](js-apis-hiviewdfx-FaultLogExtensionAbility.md)
@@ -31,7 +31,7 @@
     - [HiAppEvent](capi-hiappevent.md)
     - [HiCollie](capi-hicollie.md)
     - [HiDebug](capi-hidebug.md)
-    - [HiLog](capi-hilog.md)
+    - [hilog](capi-hilog.md)
     - [HiTrace](capi-hitrace.md)
   - 头文件<!--performance-analysis-headerfile-->
     - [hiappevent.h](capi-hiappevent-h.md)
@@ -50,6 +50,7 @@
     - [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md)
     - [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md)
     - [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md)
+    - [OH_HiAppEvent_ExternalLog](capi-hiappevent-hiappevent-externallog.md)
     - [HiCollie_DetectionParam](capi-hicollie-hicollie-detectionparam.md)
     - [HiCollie_SetTimerParam](capi-hicollie-hicollie-settimerparam.md)
     - [HiDebug_ThreadCpuUsage](capi-hidebug-hidebug-threadcpuusage.md)
@@ -74,6 +75,7 @@
   - [HiDebug错误码](errorcode-hiviewdfx-hidebug.md)
   - [HiDebug CpuUsage错误码](errorcode-hiviewdfx-hidebug-cpuusage.md)
   - [HiDebug Trace错误码](errorcode-hiviewdfx-hidebug-trace.md)
+  - [HiDebug SharedHeapObjectUsedSize错误码](errorcode-hiviewdfx-hidebug-sharedheapobjectusedsize.md)
   - [HiCollie错误码](errorcode-hiviewdfx-hicollie.md)
   - [JsLeakWatcher错误码](errorcode-jsleakwatcher.md)
   - [应用灰度错误码](errorcode-hiviewdfx-hiretrieval.md)

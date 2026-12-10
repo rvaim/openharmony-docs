@@ -93,6 +93,33 @@ async function GetReceivingSurfaceId(receiver : image.ImageReceiver) {
 }
 ```
 
+## getReceivingSurfaceIdSync
+
+getReceivingSurfaceIdSync(): string
+
+用于获取一个Surface ID供Camera或其他组件使用。同步返回结果。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
+
+**返回值：**
+
+| 类型   | 说明                 |
+| ------ | -------------------- |
+| string | 返回Surface ID字符串。 |
+
+**示例：**
+
+```ts
+function GetReceivingSurfaceIdSync(receiver : image.ImageReceiver) {
+  let surfaceId: string = receiver.getReceivingSurfaceIdSync();
+  console.info(`Succeeded in getting the ReceivingSurfaceId: ${surfaceId}.`);
+}
+```
+
 ## readLatestImage<sup>9+</sup>
 
 readLatestImage(callback: AsyncCallback\<Image>): void
@@ -435,7 +462,7 @@ setMemoryName(name: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 7900201  | Invalid parameter. Possible causes:<br>Name is empty.<br>Name contains no visible characters after filtering.<br>The length of name exceeds 256 bytes.<br>Ensure the name parameter contains visible ASCII characters. |
+| 7900201  | Invalid parameter. Possible causes:<br>Name is empty.<br>Name contains no visible characters after filtering.<br>The length of name exceeds 255 bytes.<br>Ensure the name parameter contains visible ASCII characters. |
 
 **示例：**
 
@@ -447,8 +474,8 @@ function setMemoryNameSync(receiver: image.ImageReceiver) {
     // 建议在注册imageArrival回调并读取图片前设置内存标识符。
     receiver.setMemoryName('ImageReceiverNameTest');
     console.info('Succeeded in setting memory name.');
-  } catch (e) {
-    const err = e as BusinessError;
+  } catch (error) {
+    const err = error as BusinessError;
     console.error(`Failed to set memory name. Code: ${err.code}, message: ${err.message}`);
     return;
   }

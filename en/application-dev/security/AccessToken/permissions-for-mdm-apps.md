@@ -893,6 +893,34 @@ Allows an MDM application to add widgets to the home screen.
 
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.GET_DRIVING_HABIT
+ 
+Allows an application to obtain the driving habits of the driver under the current login account.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+ 
+## ohos.permission.vehicle.MANAGE_DRIVING_HABIT
+ 
+Allows an application to manage the driving habits of the driver under the current login account.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+
 ## ohos.permission.ENTERPRISE_ENCRYPT_BLOCK_DEVICE
 
 Allows an MDM application to mount and unmount the encrypted partition and swap partition of encrypted USB drives.
@@ -909,3 +937,209 @@ Allows an MDM application to mount and unmount the encrypted partition and swap 
 **Supported devices**: PCs/2-in-1 devices
 
 **Since**: 26.0.1
+ 
+## ohos.permission.kernel.ACCESS_DISK_USERDATA
+ 
+Allows a device management application to read user disk sectors.
+
+With this permission, the application can read user disk sectors, including the data disk and the userdata partition on the system disk.
+ 
+<!--RP1--><!--RP1End-->
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+ 
+**Supported devices**: PCs/2-in-1 devices
+
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_EXTERNAL_READ
+
+Allows an MDM application to copy large files from USB drives during the OOBE phase.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Since**: 26.0.1
+
+## ohos.permission.ENTERPRISE_ATTEST_KEY
+
+Allows a device management application to use the non-anonymous key attestation capability and use device certificates to issue key attestation certificate chains.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.MANAGE_DATA_ENCRYPTION_POLICY
+
+Allows an enterprise application to configure data encryption policies for ToB devices.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_CONTROL_DEVICE
+ 
+Allows a device management application to control user behavior.
+
+<!--RP1--><!--RP1End-->
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+ 
+**Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+Allows a device management application to manage notifications.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+Allows a device management application to manage virtual machine services.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE
+ 
+Allows an MDM application to register and unregister daemon services.
+ 
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+ 
+**Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_READ_MESSAGES
+ 
+Allows a device management application to read text messages.
+
+<!--RP1--><!--RP1End-->
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_RECEIVE_SMS
+ 
+Allows a device management application to receive SMS broadcasts.
+
+<!--RP1--><!--RP1End-->
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_READ_CALL_LOG
+
+Allows a device management application to read call logs.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED
+
+Allows an MDM application to integrate with AppServiceExtension.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0

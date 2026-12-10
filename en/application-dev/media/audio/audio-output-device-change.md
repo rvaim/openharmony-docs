@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Pause playback appropriately when an audio stream output device changes; monitor output device change events to obtain the reason and adapt playback for headset disconnection and device switching using the samples."
+keywords: [output device change, outputDeviceChangeWithInfo, currentOutputDeviceChanged, AudioStreamDeviceChangeReason, headset disconnection, Bluetooth disconnection, device unavailable, playback pause, music interruption]
+doctype: guide
+status: active
+---
 # Handling Output Device Changes Gracefully
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=957fe960dd067e00360d4d1248fbe8db177fc19c translatedAt=2026-09-18T01:56:27.605Z pushedAt=2026-09-18T06:48:50.486Z -->
+<!-- md-trans-meta sourceCommit=8c8af514331f54a28834a342645982d5390c6b7e translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 You can listen for audio output device changes and implement appropriate responses. For example, if the output device disconnects during music playback, the application should pause playback immediately to avoid disrupting the user.
 
@@ -19,7 +26,7 @@ The audio device change information returned by [on('outputDeviceChangeWithInfo'
 
 > **NOTE**
 > 
-> The system sends [AudioStreamDeviceChangeReason](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiostreamdevicechangereason11) to the application in any of the following cases:
+> The reason for a device change is provided by [AudioStreamDeviceChangeReason](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiostreamdevicechangereason11). Handle services according to the reason in the callback; do not treat every device connection or disconnection as a change to the current output device. See the API reference for the supported version of each enum value.
 
 - **REASON_NEW_DEVICE_AVAILABLE**: A new device is available.
 
@@ -42,6 +49,10 @@ The audio device change information returned by [on('outputDeviceChangeWithInfo'
   - Music scenario: Pause audio playback.
   - Video scenario: Pause audio playback.
 
+  > **NOTE**
+  > 
+  > If the application has activated an audio session, pause playback and then call [deactivateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12) to deactivate it. Otherwise, playback in other applications may be affected.
+
 - **REASON_OVERRODE**: The user forcibly selects a device.
 
   **Trigger conditions**:
@@ -50,36 +61,44 @@ The audio device change information returned by [on('outputDeviceChangeWithInfo'
 
 - **REASON_UNKNOWN**: Unknown reason.
 
+  Check for other conditions and handle them according to the service state. Avoid unconditionally starting or resuming playback.
+
 ## Example
 
 The following examples are code snippets. You can get the [complete sample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample) via the link at the bottom right of the sample code.
 
 ### AudioRenderer Sample
 
-  <!-- @[onOutputDeviceChangeWithInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceChange.ets) --> 
+Use this approach when the application plays audio directly through AudioRenderer and needs to handle device changes, such as headset disconnection, for that stream. Register the listener on the specific AudioRenderer instance. Use the device information and change reason in the callback to handle the stream associated with that instance.
 
-  ``` TypeScript	
-  import { audio } from '@kit.AudioKit';	
-  import { BusinessError } from '@kit.BasicServicesKit';	
+> **NOTE**
+> 
+> The example omits audio data writing, playback startup, and UI updates. Set `usage` to match the actual service. For example, use the appropriate media usage for music playback. Do not change the stream usage just to listen for device changes.
+
+  <!-- @[onOutputDeviceChangeWithInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceChange.ets) -->  
+  
+  ``` TypeScript
+  import { audio } from '@kit.AudioKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   // ...
   
-  let audioRenderer: audio.AudioRenderer | undefined = undefined;	
-  let audioStreamInfo: audio.AudioStreamInfo = {	
+  let audioRenderer: audio.AudioRenderer | undefined = undefined;
+  let audioStreamInfo: audio.AudioStreamInfo = {
     samplingRate: audio.AudioSamplingRate.SAMPLE_RATE_48000, // Sampling rate.
     channels: audio.AudioChannel.CHANNEL_2, // Channel.
     sampleFormat: audio.AudioSampleFormat.SAMPLE_FORMAT_S16LE, // Sampling format.
     encodingType: audio.AudioEncodingType.ENCODING_TYPE_RAW // Encoding format.
-  };	
-  let audioRendererInfo: audio.AudioRendererInfo = {	
+  };
+  let audioRendererInfo: audio.AudioRendererInfo = {
     usage: audio.StreamUsage.STREAM_USAGE_VOICE_COMMUNICATION, // Audio stream usage type: voice communication. Configure it based on the service scenario. For details, see StreamUsage.
     rendererFlags: 0 // AudioRenderer flag.
-  };	
-  let audioRendererOptions: audio.AudioRendererOptions = {	
-    streamInfo: audioStreamInfo,	
-    rendererInfo: audioRendererInfo	
+  };
+  let audioRendererOptions: audio.AudioRendererOptions = {
+    streamInfo: audioStreamInfo,
+    rendererInfo: audioRendererInfo
   };
   // ...
-
+  
     // Create an AudioRenderer instance.
     audio.createAudioRenderer(audioRendererOptions, (err, renderer) => {
       if (!err) {
@@ -88,7 +107,7 @@ The following examples are code snippets. You can get the [complete sample](http
         audioRenderer = renderer;
         // ...
       } else {
-        console.info(`Failed to create audio renderer. Code: ${err.code}, message: ${err.message}`);
+        console.error(`Failed to create audio renderer. Code: ${err.code}, message: ${err.message}`);
         // ...
       }
     });
@@ -98,33 +117,39 @@ The following examples are code snippets. You can get the [complete sample](http
       audioRenderer?.on('outputDeviceChangeWithInfo', (deviceChangeInfo: audio.AudioStreamDeviceChangeInfo) => {
         console.info(`Succeeded in using on function. AudioStreamDeviceChangeInfo: ${JSON.stringify(deviceChangeInfo)}`);
         // ...
-        switch (deviceChangeInfo.changeReason) {	
-          case audio.AudioStreamDeviceChangeReason.REASON_OLD_DEVICE_UNAVAILABLE:	
+        switch (deviceChangeInfo.changeReason) {
+          case audio.AudioStreamDeviceChangeReason.REASON_OLD_DEVICE_UNAVAILABLE:
             // Respond to the device unavailable event. If the application is playing, pause playback and update the UX.
             audioRenderer?.pause();
-            break;	
-          case audio.AudioStreamDeviceChangeReason.REASON_NEW_DEVICE_AVAILABLE:	
+            break;
+          case audio.AudioStreamDeviceChangeReason.REASON_NEW_DEVICE_AVAILABLE:
             // The application responds to the device availability event based on the service status.
-            break;	
-          case audio.AudioStreamDeviceChangeReason.REASON_OVERRODE:	
+            break;
+          case audio.AudioStreamDeviceChangeReason.REASON_OVERRODE:
             // The application responds to the forcible device selection event based on the service status.
-            break;	
-          case audio.AudioStreamDeviceChangeReason.REASON_UNKNOWN:	
+            break;
+          case audio.AudioStreamDeviceChangeReason.REASON_UNKNOWN:
             // The application responds to the unknown reason event based on the service status.
-            break;	
+            break;
         }
       });
     } catch (err) {
       let error = err as BusinessError;
       console.error(`Failed to use on function. Code: ${error.code}, message: ${error.message}`);
       // ...
-    }	
+    }
   ```
 
 ### AudioSessionManager Sample
 
-  <!-- @[onCurrentOutputDeviceChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceChange.ets) --> 
+Use this approach when the application manages audio focus through AudioSession and needs to adjust playback when the current output device changes. Unlike the AudioRenderer example, the listener is registered on AudioSessionManager. Applications that use a player SDK without holding an AudioRenderer object can also use this approach.
 
+> **NOTE**
+> 
+> The following example uses AudioRenderer as the playback object that performs the pause. AudioSessionManager provides device change notifications; it does not pause the player. Update the UI after playback is successfully paused, and maintain the existing playback state when a notification recommends continuing playback. To unsubscribe from this service, pass `off` the same callback function used to register with `on`.
+
+  <!-- @[onCurrentOutputDeviceChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceChange.ets) -->  
+  
   ``` TypeScript
   import { audio } from '@kit.AudioKit';
   import { BusinessError } from '@kit.BasicServicesKit';
@@ -157,7 +182,7 @@ The following examples are code snippets. You can get the [complete sample](http
         audioRenderer = renderer;
         // ...
       } else {
-        console.info(`Failed to create audio renderer. Code: ${err.code}, message: ${err.message}`);
+        console.error(`Failed to create audio renderer. Code: ${err.code}, message: ${err.message}`);
         // ...
       }
     });
@@ -206,3 +231,9 @@ The following examples are code snippets. You can get the [complete sample](http
       // ...
     }
   ```
+
+## Related Topics
+
+- [Querying and Listening for Audio Output Devices](audio-output-device-management.md)
+- [Switching Audio Output Devices](audio-output-device-switcher.md)
+- [Troubleshooting Silent Playback Issues](audio-playback-no-sound-troubleshooting.md)

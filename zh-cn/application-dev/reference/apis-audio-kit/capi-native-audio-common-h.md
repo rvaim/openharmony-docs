@@ -57,6 +57,9 @@ enum OH_AudioCommon_Result
 | AUDIOCOMMON_RESULT_ERROR_FRAME_LENGTH_MISMATCH = 6800106 | 输入音频数据与所需帧长度不匹配。<br>**起始版本：** 26.0.0 |
 | AUDIOCOMMON_RESULT_ERROR_STREAM_LIMIT = 6800201 | 达到系统可支持的最大数量。 |
 | AUDIOCOMMON_RESULT_ERROR_SYSTEM = 6800301 | 系统通用错误。 |
+| AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED = 6800302 | 系统服务进程终止。<br>**起始版本：** 26.0.1 |
+| AUDIOCOMMON_RESULT_ERROR_NETWORK_CONDITION_NOT_MET = 6800501 | 网络条件不满足。<br>**起始版本：** 26.0.1 |
+| AUDIOCOMMON_RESULT_ERROR_STORAGE_NOT_ENOUGH = 6800502 | 存储空间不足。<br>**起始版本：** 26.0.1 |
 
 ### OH_AudioScene
 
@@ -114,5 +117,25 @@ enum OH_AudioNoiseReductionMode
 | AUDIO_NOISE_REDUCTION_MODE_FIDELITY = 0 | 保真模式，不进行降噪。 |
 | AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS = 1 | 纯人声模式，强降噪。 |
 | AUDIO_NOISE_REDUCTION_MODE_STANDARD = 2 | 标准模式，弱降噪。 |
+
+### OH_Audio_NoiseReductionModeChangeReason
+
+```c
+enum OH_Audio_NoiseReductionModeChangeReason
+```
+
+**描述**
+
+定义录音流降噪模式的变更原因。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0 | 用户通过系统录音控制面板手动切换降噪模式，导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1 | 应用调用OH_AudioCapturer_SetNoiseReductionMode接口设置降噪模式，导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2 | 音频输入设备变更导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3 | 并发录音流冲突导致降噪模式变化。 |
+
 
 

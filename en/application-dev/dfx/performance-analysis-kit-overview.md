@@ -6,7 +6,7 @@
 <!--Designer: @liyueric-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=e5488cc1ee0054ec83eb97239c70dbc7f34a2781 translatedAt=2026-07-30T03:07:19.054Z pushedAt=2026-07-30T09:13:41.728Z -->
+<!-- md-trans-meta sourceCommit=e5362b1266ecccffa018cfcecb410c821d966158 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 Performance Analysis Kit provides the event, log, and tracing analysis tools to help you check the running status of your application for further behavior, fault, security, and statistical analysis.
 
@@ -21,6 +21,7 @@ Performance Analysis Kit provides a collection of capabilities for improving app
 - Online monitoring: provides log, event, and tracing APIs to help you record and analyze the running status of your application.
 
 - Grayscale collection: works with the cloud side to enable full fault log collection on a small number of selected devices and upload the logs to the cloud, providing more detailed fault information to help you better locate faults.
+
 
 ## Available Capabilities
 
@@ -46,7 +47,8 @@ Performance Analysis Kit provides a collection of capabilities for improving app
 
 - [App grayscale collection](hiretrieval-intro.md): provides the app grayscale collection capability, allowing you to enable full log collection on a small number of selected devices to obtain more detailed fault logs and better locate faults.
 
-- Command line tools for debugging the system and applications: [hdc](hdc.md), [HiLog](hilog.md), [HiDumper](hidumper.md), [HiTrace](hitrace.md) and [HiPerf](hiperf.md) .
+- Command line tools for debugging the system and applications: [hdc](hdc.md), [HiLog](hilog.md), [HiDumper](hidumper.md), [HiTrace](hitrace.md), [HiPerf](hiperf.md), and [hiprofiler](hiprofiler.md).
+
 
 ## Features
 
@@ -75,3 +77,5 @@ Performance Analysis Kit provides a collection of capabilities for improving app
 - Traces process tracks for performance analysis.
 
 <!--RP1--><!--RP1End-->
+
+<!--RP2--><!--RP2End-->

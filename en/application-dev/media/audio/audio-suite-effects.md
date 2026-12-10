@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Details parameter specifications, preset effects, and configuration methods for OHAudioSuite effect nodes such as equalizers, noise reduction, source separation, mixing, voice changing, and speed and pitch adjustment in offline editing and real-time preview pipelines."
+keywords: [OHAudioSuite, audio effects, equalizer, noise reduction, source separation, mixing, voice changing, speed and pitch adjustment, preset effects]
+doctype: guide
+status: active
+---
+
 # Audio Effects (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=bfb534f7ef7aee7bc4a0cc1282b3267eac00ff8c translatedAt=2026-09-18T02:59:05.267Z pushedAt=2026-09-20T03:53:08.403Z -->
+<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Since API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides various audio effect nodes. You can select appropriate effect nodes to process audio based on your service requirements.
 
@@ -204,7 +212,7 @@ Refer to [Mixing and Cascading](audio-suite-manual-rendering.md#mixing-and-casca
 
 ## Spatial Rendering
 
-The spatial rendering effect node [EFFECT_NODE_TYPE_SPACE_RENDER](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type) is used to implement the positioning and rendering of 3D spatial audio. It adopts a left-handed coordinate system (the thumb points to the positive X-axis direction, the index finger points to the positive Y-axis direction, and the remaining fingers point to the positive Z-axis direction). For details, see [Spatial Rendering (C/C++)](audio-suite-space-render.md).
+The spatial rendering effect node [EFFECT_NODE_TYPE_SPACE_RENDER](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type) is used to implement the positioning and rendering of 3D spatial audio. It adopts a left-handed coordinate system (the thumb points to the positive X-axis direction, the index finger points to the positive Y-axis direction, and the remaining fingers point to the positive Z-axis direction). For details, see [Spatial Audio Rendering (C/C++)](audio-suite-space-render.md).
 
 ### Rendering Mode
 

@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "介绍播放音量管理能力，分别说明系统音量、应用音量与音频流音量的获取、调节与监听方法，并介绍音量面板调节、根据UID调节应用音量及监听活跃流变化等能力。"
+keywords: [系统音量, 应用音量, 音频流音量, 媒体音量, 通话音量, AudioVolumeManager, getVolumeByStream, setAppVolumePercentage, 音量面板, 音量键, 静音]
+doctype: guide
+status: active
+---
 # 播放音量管理
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -141,6 +148,37 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 系统提供了ArkTS组件AVVolumePanel（音量面板），应用可以创建该组件，具体样例和介绍请查看参考文档：[avVolumePanel](../../reference/apis-audio-kit/ohos-multimedia-avvolumepanel.md)。
 
+### PC/2in1设备形态的系统音量映射
+
+同为PC/2in1设备，不同设备形态采用的系统音量策略存在差异：
+
+| 设备形态 | 设备范围 | 音量管理策略 |
+| -------- | -------- | -------- |
+| 传统PC设备 | 笔记本电脑、台式机 | 媒体（音乐、视频、游戏）、来电、闹钟、通话等音量统一归为播放音量。<br>系统提示音和通知音统一归为提示音量。 |
+| 二合一设备 | MateBook Edge等 | 同手机、平板保持一致，不同流类型拥有独立的系统音量，包括媒体（音乐、视频、游戏）、来电、通知、闹钟、通话等音量。 |
+
+应用通过[getVolumeByStream](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)查询音量时，不同流类型在传统PC设备形态下的映射关系如下：
+
+| 流类型（StreamUsage） | 传统PC设备上对应的系统音量类型 |
+| -------- | -------- |
+| STREAM_USAGE_MUSIC<br>STREAM_USAGE_MOVIE<br>STREAM_USAGE_GAME<br>STREAM_USAGE_AUDIOBOOK<br>STREAM_USAGE_VOICE_COMMUNICATION<br>STREAM_USAGE_VIDEO_COMMUNICATION<br>STREAM_USAGE_VOICE_MESSAGE<br>STREAM_USAGE_RINGTONE<br>STREAM_USAGE_ALARM<br>STREAM_USAGE_VOICE_ASSISTANT<br>STREAM_USAGE_ACCESSIBILITY | 播放音量 |
+| STREAM_USAGE_NOTIFICATION | 提示音量 |
+
+与手机等形态相比，传统PC设备形态的系统音量映射存在以下差异：
+
+- **通话音量与媒体音量合并**：VoIP通话、视频通话、语音消息在传统PC设备上统一使用播放音量，不再有独立的通话音量。
+- **来电/闹钟音量合并到播放音量**：来电、闹钟在传统PC设备上使用播放音量，不提供单独的来电、闹钟音量调节入口。
+- **通知音量合并到提示音量**：传统PC设备上没有独立的通知音量，系统提示音与通知音统一由提示音量控制。
+- **不提供独立的声音模式调节入口**：传统PC设备上来电已合并到播放音量，设置界面不提供独立的声音模式（静音/振动）调节入口。
+- **播放静音联动提示音量**：传统PC设备的播放音量静音时，提示音量会跟随一起静音，从而实现整机静音的效果。
+
+> **说明：**
+>
+> 传统PC设备形态对系统音量类型进行收敛，主要基于以下原因：
+> - 传统PC设备没有蜂窝通话能力，通话类音频（VoIP、语音消息）与媒体播放共用一套音量更符合桌面使用习惯，也无需维护与听筒强绑定的通话音量。
+> - 传统PC设备作为办公/生产力设备，通知和系统提示音不强调响铃属性，统一归入提示音量即可满足提示需求。
+> - 收敛音量类型可简化用户的音量调节入口，与常见桌面操作系统的音量交互方式保持一致。
+
 ## 应用音量
 
 管理应用音量的接口由AudioVolumeManager提供，在使用之前，需要使用[getVolumeManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getvolumemanager9)获取AudioVolumeManager实例。
@@ -201,7 +239,7 @@ let appVolumeChangeCallback = (volumeEvent: audio.VolumeEvent) => {
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 
-let uid: number = 20010041; // 应用ID。
+let uid: number = 20010041; // 应用UID。
 let audioManager = audio.getAudioManager();
 let audioVolumeManager = audioManager.getVolumeManager();
 
@@ -293,3 +331,10 @@ audioVolumeManager.off('activeVolumeTypeChange', activeVolumeTypeChangeCallback)
 audioVolumeManager.off('activeVolumeTypeChange');
 ```
 <!--DelEnd-->
+
+## 相关资源
+
+- [音频播放开发概述](audio-playback-overview.md)
+- [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)
+- [音量变化回调类问题定位指导](audio-stream-volume-callback-debugging.md)

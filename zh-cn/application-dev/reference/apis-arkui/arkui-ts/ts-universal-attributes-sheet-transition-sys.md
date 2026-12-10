@@ -31,6 +31,7 @@
 | blurSnapshot | [BlurSnapshotOptions](#blursnapshotoptions) | 否 | 是 | 半模态模糊快照优化选项，用于降低模糊渲染的计算开销。当使用blurStyle或systemMaterial设置模糊或材质效果时发现功耗明显增加时，可开启模糊优化。开启后，若半模态配置了blurStyle或systemMaterial，其模糊效果将使用快照渲染以降低计算开销；若未设置blurStyle或systemMaterial，则开启enableBlurSnapshot不产生模糊优化效果。该属性在半模态展示后不支持和undefined之间的动态切换，若在展示后尝试切换则设置不生效。半模态的POPUP类型不支持模糊优化，若在POPUP类型上设置enableBlurSnapshot=true则该设置不生效。<br>默认值：undefined，关闭模糊优化<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。|
 | titleBarBackgroundBlur | [SheetTitleBarBackgroundBlurOptions](#sheettitlebarbackgroundbluroptions) | 否 | 是 | 标题栏背景模糊效果，支持自定义模糊参数。仅当标题栏存在时生效。<br>默认值：undefined，表示不设置标题栏背景模糊效果。<br>**说明：**<br>全屏模态样式（CONTENT_COVER）下不支持标题栏背景模糊，该属性设置无效。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。|
 | closeButtonMaterial | [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) | 否 | 是 | 关闭按钮的系统材质效果。<br>默认值：undefined，表示不设置系统材质。<br>从API版本26.0.1开始，当该属性未设置时，使用半模态的[systemMaterial](ts-universal-attributes-sheet-transition.md#sheetoptions)接口设置材质会赋予关闭按钮一种系统内置的材质效果。<br>通过该接口设置的材质效果会覆盖由半模态的systemMaterial接口带来的关闭按钮的内置材质效果。<br>**说明：**<br>全屏模态样式（CONTENT_COVER）下不支持关闭按钮系统材质，该属性设置无效。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。|
+| titleBarVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 标题栏内容的提亮压暗模式，通过对标题栏内容与背景进行混合，在通透材质背景下兼顾内容可读性与背景融合效果，具体效果由VibrancyMode的取值决定。<br>该模式作用于主标题、副标题和关闭按钮，其中主标题、副标题仅对[SheetTitleOptions](./ts-universal-attributes-sheet-transition.md#sheettitleoptions11)形式的系统标题生效，对[CustomBuilder](ts-types.md#custombuilder8)自定义标题不生效。<br>该属性仅对高算力和中算力设备生效，设备算力等级可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取。<br>默认值：undefined，表示不启用该效果。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。|
 
 ## BlurSnapshotOptions
 
@@ -80,9 +81,9 @@
 | 名称              | 类型                                       | 只读   | 可选   | 说明            |
 | --------------- | ---------------------------------------- | ---- | ---- | ------------- |
 | blurStyle | [SheetTitleBarBackgroundBlur](#sheettitlebarbackgroundblur) | 否    | 是    | 模糊效果层的模糊样式，设置为GRADIENT启用渐变模糊效果。<br>默认值：SheetTitleBarBackgroundBlur.NONE。 |
-| maskExtraHeight | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否    | 是    | 模糊效果层的额外高度，以标题栏高度为基础的额外效果高度。<br>默认值：32vp。<br>当取值为0vp时，模糊效果层下边沿与标题栏等高。<br>**起始版本：** 26.2.0 |
-| maskColor | [ResourceColor](ts-types.md#resourcecolor) | 否    | 是    | 模糊效果层的渐变基色，作为渐变顶部的最大颜色值，系统应用内置透明度曲线从顶部到底部逐渐将其淡化。<br>未设置时：浅色模式使用半透明白色效果，深色模式使用半透明黑色效果。<br>**起始版本：** 26.2.0 |
-| effectiveDistance | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否    | 是    | 模糊效果从完全隐藏到完全可见所需的滑动距离。<br>取值范围：大于等于0，小于0的值按0处理。<br>默认值：8vp。<br>**起始版本：** 26.2.0 |
+| maskExtraHeight | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否    | 是    | 模糊效果层的额外高度，以标题栏高度为基础的额外效果高度。<br>默认值：32vp。<br>当取值为0vp时，模糊效果层下边沿与标题栏等高。<br>**起始版本：** 26.1.0 |
+| maskColor | [ResourceColor](ts-types.md#resourcecolor) | 否    | 是    | 模糊效果层的渐变基色，作为渐变顶部的最大颜色值，系统应用内置透明度曲线从顶部到底部逐渐将其淡化。<br>未设置时：浅色模式使用半透明白色效果，深色模式使用半透明黑色效果。<br>**起始版本：** 26.1.0 |
+| effectiveDistance | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否    | 是    | 模糊效果从完全隐藏到完全可见所需的滑动距离。<br>取值范围：大于等于0，小于0的值按0处理。<br>默认值：8vp。<br>**起始版本：** 26.1.0 |
 
 ## 示例
 

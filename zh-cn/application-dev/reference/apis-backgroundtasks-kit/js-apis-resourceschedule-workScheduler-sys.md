@@ -42,7 +42,7 @@ setExecFrequency(info: FrequencyInfo): void
 
 设置应用所在活跃分组的执行频率。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -64,8 +64,8 @@ setExecFrequency(info: FrequencyInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9700003 | System service operation failed. |
 | 9700006 | Failed to check the execution frequency parameters. |
 
@@ -94,7 +94,7 @@ resetExecFrequency(uid: number): void
 
 重置应用所在活跃分组的执行频率。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -116,8 +116,8 @@ resetExecFrequency(uid: number): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9700003 | System service operation failed. |
 | 9700006 | Failed to check the execution frequency parameters. |
 
@@ -142,7 +142,7 @@ try {
 
 FrequencyInfo作为参数设置时，uid、workId、interval为必填项。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

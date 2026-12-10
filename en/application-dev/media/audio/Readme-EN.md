@@ -5,9 +5,10 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8478ec4698910b30203efbe7815bce1603fa5a99 translatedAt=2026-09-18T03:36:44.297Z pushedAt=2026-09-20T04:30:04.818Z -->
+<!-- md-trans-meta sourceCommit=c205bfa18f3157d65613975d0191164fda7f21e2 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
 
 - [About This Kit](audio-kit-intro.md)
+- [Samples for Audio Kit Guides](audio-kit-samples.md)
 - Audio Focus and Audio Session Management<!--audio-session-->
   - [Audio Focus and Audio Session Overview](audio-playback-concurrency-audio-session-overview.md)
   - [Introduction to Audio Focus](audio-playback-concurrency.md)
@@ -17,6 +18,7 @@
   - [Audio Playback Development](audio-playback-overview.md)
   - [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)
   - [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)
+  - [Handling Audio Timestamps (C/C++)](using-ohaudio-for-audio-timestamp.md)
   - [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)
   <!--Del-->
   - [Using TonePlayer for Audio Playback (for System Applications Only)](using-toneplayer-for-playback-sys.md)
@@ -70,7 +72,7 @@
   - [Offline Editing (C/C++)](audio-suite-manual-rendering.md)
   - [Real-Time Preview (C/C++)](audio-suite-real-time-rendering.md)
   - [Audio Format Conversion (C/C++)](audio-suite-format-converter.md)
-  - [Spatial Rendering (C/C++)](audio-suite-space-render.md)
+  - [Spatial Audio Rendering (C/C++)](audio-suite-space-render.md)
   - [Audio Effects (C/C++)](audio-suite-effects.md)
 - MIDI Device Communication<!--midi-->
   - [OH_MIDI Overview (C/C++)](midi-overview.md)

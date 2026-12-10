@@ -5,7 +5,7 @@
 <!--Owner: @lidongrui-->
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Adviser: @HelloCrease-->
 
 Ability assistant（Ability助手，简称为aa），是用于启动应用和启动测试用例的工具，为开发者提供基本的应用调试和测试能力，例如启动应用组件、强制停止进程、打印应用组件相关信息等。
 
@@ -37,7 +37,7 @@ hdc shell "aa process -b com.example.myapplication -a EntryAbility -p perf-cmd"
 | detach | 退出调试模式命令。通过bundleName使指定应用退出调试模式。|
 | appdebug | 等待调试命令。用于设置、取消设置应用等待调试状态，以及获取处于等待调试状态的应用包名和持久化信息。等待调试状态只对debug类型应用生效。appdebug的设置命令只对单个应用生效，当重复设置时，应用包名与持久化状态会替换成最新设置内容。|
 | process | 应用调试/调优命令。对应用进行调试或调优，IDE用该命令集成调试和调优工具。|
-| send-memory-level | onMemoryLevel回调命令。指定进程的pid和内存使用级别来触发该进程的onMemoryLevel生命周期回调。|
+| send-memory-level | onMemoryLevel()回调命令。指定进程的pid和内存使用级别来触发该进程的onMemoryLevel()生命周期回调。|
 | pre-start | 应用预启动命令。用于在后台预先启动应用到生命周期特定阶段，以提升用户点击应用的启动速度。|
 
 ## 帮助命令（help）
@@ -52,7 +52,7 @@ aa help
 启动一个应用组件，目标组件可以是FA模型的PageAbility和ServiceAbility组件，也可以是Stage模型的UIAbility和ServiceExtensionAbility组件，且目标组件相应配置文件中的exported标签不能配置为false。
 
 ```bash
-# 显示启动Ability。
+# 显式启动Ability。
 # 如果需要启动分身应用，可以使用[--pi ohos.extra.param.key.appCloneIndex <unsigned integer-value>]来指定分身应用的索引。
 aa start [-d <deviceId>] [-a <abilityName> -b <bundleName>] [-m <moduleName>] [-u <userId>] [-c] [-E] [-D] [-R] [-S] [-W] [--pi <key> <unsigned integer-value>] [--pb <key> <bool-value: true/false/t/f大小写不敏感] [--ps <key> <value>] [--psn <key>] [--wl <windowLeft>] [--wt <windowTop>] [--wh <windowHeight>] [--ww <windowWidth>] [-p <perf-cmd>]
 
@@ -293,7 +293,7 @@ aa dump -a
 通过bundleName强制停止一个进程。
 
 ```bash
-aa force-stop <bundle-name> [-p pid] [-r kill-reason]
+aa force-stop <bundle-name> [-p pid] [-r kill-reason] [-u userId]
 ```
 
   **强制停止进程命令参数列表**
@@ -302,6 +302,7 @@ aa force-stop <bundle-name> [-p pid] [-r kill-reason]
   | -------- |-------------------|
   | -p | 指定pid，需要与-r配合使用，两者共同设置指定pid的进程退出原因。 |
   | -r | 指定进程退出原因，需要与-p配合使用，两者共同设置指定pid的进程退出原因。 |
+  | -u | 可选参数，userId表示要终止进程对应的用户ID。在多用户场景下，用于区分同一设备上不同用户账号下的应用，进而终止指定用户的进程。<br>**说明：** 从API版本26.1.0开始支持该参数。 |
 
   **返回值**：
 
@@ -351,6 +352,7 @@ aa test -b <bundleName> [-m <module-name>] [-p <package-name>] [-s class <test-c
   | -s \<any-key> | 可选参数，任意键值对。 |
   | -w | 可选参数，指定测试运行时间（单位ms）。 |
   | -D | 可选参数，调试模式。 |
+  | -u | 可选参数，userId，表示用户ID，指定要执行的测试套或测试用例所在的用户。<br>**说明：** 从API版本26.0.0开始，支持该参数。|
 
   **返回值**：
 
@@ -364,6 +366,7 @@ aa test -b <bundleName> [-m <module-name>] [-p <package-name>] [-s class <test-c
   | 10105001 | Failed to connect to the ability service. |
   | 10106002 | The aa start command's window option or the aa test command does not support app with release signature. |
   | 10108501 | An internal error occurs during the execution of the aa test command. |
+  | 10104005 | The userId specified by the aa test command is not currently a foreground user. |
 
   **示例**：
 
@@ -374,6 +377,8 @@ aa test -b <bundleName> [-m <module-name>] [-p <package-name>] [-s class <test-c
   aa test -b com.example.myapplication -m entry_test -s unittest ActsAbilityTest
   # 启动测试框架并指定超时时间
   aa test -b com.example.myapplication -m entry_test -s timeout 10000 -s unittest ActsAbilityTest
+  # 启动测试框架并指定所在用户
+  aa test -b com.example.myapplication -m entry_test -s timeout 10000 -s unittest ActsAbilityTest -u 100
   ```
 
 ## 进入调试模式命令（attach）
@@ -535,12 +540,12 @@ aa process -b <bundleName> -a <abilityName> [-m <moduleName>] [-p <perf-cmd>] [-
   aa process -b com.example.myapplication -a EntryAbility -p perf-cmd [-S]
   ```
 
-## onMemoryLevel回调命令（send-memory-level）
+## onMemoryLevel()回调命令（send-memory-level）
 
-从API version 13开始，开发者可以通过该命令来调试应用的[onMemoryLevel](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onmemorylevel)生命周期。通过在参数中指定进程的pid和内存使用级别来触发该进程的onMemoryLevel生命周期回调。该命令只提供基本的应用调试能力，不能完全模拟真实的内存加压测试场景。
+从API version 13开始，开发者可以通过该命令来调试应用的[onMemoryLevel](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onmemorylevel)生命周期。通过在参数中指定进程的pid和内存使用级别来触发该进程的onMemoryLevel()生命周期回调。该命令只提供基本的应用调试能力，不能完全模拟真实的内存加压测试场景。
 
 ```bash
-# 触发onMemoryLevel回调
+# 触发onMemoryLevel()回调
 aa send-memory-level -p <processId> -l <memoryLevel>
 ```
 
@@ -564,7 +569,7 @@ aa send-memory-level -p <processId> -l <memoryLevel>
 **示例**：
 
 ```bash
-# 触发进程号为6066应用的onMemoryLevel回调，此时回调的level为0
+# 触发进程号为6066应用的onMemoryLevel()回调，此时回调的level为0
 aa send-memory-level -p 6066 -l 0
 ```
 
@@ -950,17 +955,15 @@ The target application is under control.
 
 - 目标应用疑似存在恶意行为，受到应用市场管控不允许启动。
 - 目标应用是系统预装应用，并且使用本地编译的版本进行覆盖安装。
-- 目标应用开发证书过期，拉起时被系统管控拦截，此时会有系统弹框提示“应用已过期”。
 - 目标应用刚完成应用克隆，处于数据恢复中，此时会有系统弹框提示“数据恢复中，请稍后再试”。
-- [创建试用调试Profile](https://developer.huawei.com/consumer/cn/doc/app/agc-help-apply-acl-0000002394212138#section1443958124819)的5天有效期已过期，导致应用拉起时被系统管控拦截。
+<!--RP3--><!--RP3End-->
 
 **处理步骤**
 
 - 针对可能原因1，建议卸载该应用。
 - 针对可能原因2，需要先卸载该应用，再使用本地编译的版本进行安装。
-- 针对可能原因3，需要[更换证书](https://developer.huawei.com/consumer/cn/doc/app/agc-help-cert-faq-0000002329508280#section11365113515519)。
-- 针对可能原因4，需要等待数据恢复完成后再尝试启动。
-- 针对可能原因5，需要重新[创建试用调试Profile](https://developer.huawei.com/consumer/cn/doc/app/agc-help-apply-acl-0000002394212138#section1443958124819)。
+- 针对可能原因3，需要等待数据恢复完成后再尝试启动。
+<!--RP4--><!--RP4End-->
 
 ### 10106106 目标应用被EDM管控
 
@@ -1098,7 +1101,7 @@ Failed to terminate the process.
     ```
 2. 尝试重启设备。
 
-### 10106402 常驻进程无法被杀死
+### 10106402 常驻进程无法被关闭
 
 **错误信息**
 
@@ -1106,7 +1109,7 @@ Persistent processes cannot be terminated.
 
 **错误描述**
 
-常驻进程无法被杀死。
+常驻进程无法被关闭。
 
 **可能原因**
 
@@ -1114,11 +1117,8 @@ aa force-stop命令指定的bundleName是常驻进程。
 
 **处理步骤**
 
-检查目标应用是否为常驻进程，常驻进程无法通过命令杀死。
-
-**处理步骤**
-
-关闭目标应用的多实例之后重新尝试。
+1. 检查目标应用是否为常驻进程，常驻进程无法通过命令关闭。
+2. 关闭目标应用的多实例之后重新尝试。
 
 ### 10108501 aa test命令内部错误
 
@@ -1197,3 +1197,21 @@ Cannot debug applications using a release certificate.
 使用Debug签名证书重新签名，安装新签名出的HAP后，再尝试执行该命令。
 
 签名工具及签名证书的生成方式可以参考：[签名工具指导](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing)。
+
+### 10104005 指定的userId不是前台用户
+
+**错误信息**
+
+The specified userId is not a foreground user.
+
+**错误描述**
+
+指定的userId不是前台用户。
+
+**可能原因**
+
+指定的userId用户当前不在前台。
+
+**处理步骤**
+
+检查指定userId用户是否在前台
