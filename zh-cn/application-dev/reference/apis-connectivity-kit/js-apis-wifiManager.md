@@ -3675,7 +3675,7 @@ addDnsSdLocalP2pService(instanceName: string, serviceType: string, txtRecord: Ma
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -3687,7 +3687,7 @@ addDnsSdLocalP2pService(instanceName: string, serviceType: string, txtRecord: Ma
 | -------- | -------- | -------- | -------- |
 | instanceName | string | 是 | 实例名，用于对端服务发现，最大长度为63字符。 |
 | serviceType | string | 是 | 服务类型，用于对端服务发现，最大长度为63字符。不能为空字符串，可自定义，推荐格式为"_&lt;ServiceName&gt;._&lt;Protocol&gt;"，例如"_http._tcp"。 |
-| txtRecord | Map&lt;string, string&gt; | 是 | 包含键值对的TXT记录。键不能包含等号（=），单条记录长度（key.length + value.length）必须小于255字节。建议所有键和值序列化后的总大小保持在200–400字节以内，超出单个mDNS数据包的限制会导致数据无法正确广播或被对端忽略。键值对数量无限制。定义格式见[draft-cheshire-dnsext-dns-sd-11.txt](http://files.dns-sd.org/draft-cheshire-dnsext-dns-sd.txt)。 |
+| txtRecord | Map&lt;string, string&gt; | 是 | 包含键值对的TXT记录。键不能包含等号（=），单条记录长度（key.length + value.length）必须小于255字节。建议所有键和值序列化后的总大小保持在200–400字节以内，超出单个mDNS数据包的限制会导致数据无法正确广播或被对端忽略。键值对数量不得超过64。定义格式见[draft-cheshire-dnsext-dns-sd-11.txt](http://files.dns-sd.org/draft-cheshire-dnsext-dns-sd.txt)。 |
 | serviceName | string | 是 | 用于标识本地服务对象的服务名称，最大长度为63字符。 |
 
 **错误码：**
@@ -3722,7 +3722,7 @@ addUpnpLocalP2pService(uuid: string, device: string, services: Array&lt;string&g
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -3734,7 +3734,7 @@ addUpnpLocalP2pService(uuid: string, device: string, services: Array&lt;string&g
 | -------- | -------- | -------- | -------- |
 | uuid | string | 是 | 该UUID的字符串表示形式，格式参见[RFC 4122](http://www.ietf.org/rfc/rfc4122.txt)。标准固定长度为36个字符，不允许包含空格，例如"6859dede-8574-59ab-9332-123456789012"。 |
 | device | string | 是 | UPnP设备类型，字符串表示形式，格式参见[UPnP Device Architecture 1.1](http://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf)。长度取决于标准定义，不允许包含空格，通常为几十个字符，建议保持在255字节以内，例如"urn:schemas-upnp-org:device:MediaServer:1"。 |
-| services | Array&lt;string&gt; | 是 | UPnP服务类型列表，字符串表示形式，格式参见[UPnP Device Architecture 1.1](http://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf)。每个服务的长度不得超过512字节，建议Array中的元素数量不宜过多，例如"urn:schemas-upnp-org:service:ContentDirectory:1"。 |
+| services | Array&lt;string&gt; | 是 | UPnP服务类型列表，字符串表示形式，格式参见[UPnP Device Architecture 1.1](http://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf)。每个服务的长度不得超过512字节，Array中的元素数量不得超过64，例如"urn:schemas-upnp-org:service:ContentDirectory:1"。 |
 | serviceName | string | 是 | 用于标识本地服务对象的服务名称，最大长度为63字符。 |
 
 **错误码：**
@@ -3770,7 +3770,7 @@ removeLocalP2pService(srvInfo: WifiP2pServiceInfo): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -3817,7 +3817,7 @@ getLocalP2pServices(): Promise&lt;Array&lt;WifiP2pServiceInfo&gt;&gt;
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.GET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -3838,6 +3838,7 @@ getLocalP2pServices(): Promise&lt;Array&lt;WifiP2pServiceInfo&gt;&gt;
 | 201 | Permission denied. |
 | 801 | Capability not supported. |
 | 2801000 | Operation failed. |
+| 2801001 | Wi-Fi STA disabled. |
 
 **示例：**
 ```ts
@@ -3879,7 +3880,7 @@ wifiManager.getLocalP2pServices().then((data: wifiManager.WifiP2pServiceInfo[]) 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | instanceName | string | 否 | 否 | 已发现Bonjour（零配置网络发现协议）服务的实例名。 |
-| registrationType | string | 否 | 否 | 已发现Bonjour服务的注册类型。取值前缀与[addDnsSdLocalP2pService](#wifimanageradddnssdlocalp2pservice)的serviceType入参相同，并在末尾追加".local"。例如serviceType为"_http._tcp"时，取值为"_http._tcp.local"。 |
+| registrationType | string | 否 | 否 | 已发现Bonjour服务的注册类型。取值前缀与[addDnsSdLocalP2pService](#wifimanageradddnssdlocalp2pservice)的serviceType入参相同，并在末尾追加".local."。例如serviceType为"_http._tcp"时，取值为"_http._tcp.local."。 |
 | device | [WifiP2pDevice](#wifip2pdevice) | 否 | 否 | 返回该服务响应的对端设备。 |
 
 ## P2pDnsSdTxtInfo
@@ -3894,7 +3895,7 @@ wifiManager.getLocalP2pServices().then((data: wifiManager.WifiP2pServiceInfo[]) 
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| wholeDomainName | string | 否 | 否 | TXT记录的完整域名。格式为instanceName + "." + serviceType + ".local"。例如instanceName为"instanceName"、serviceType为"_http._tcp"时，取值为"instanceName._http._tcp.local"。 |
+| wholeDomainName | string | 否 | 否 | TXT记录的完整域名。格式为instanceName + "." + serviceType + ".local."。例如instanceName为"instanceName"、serviceType为"_http._tcp"时，取值为"instanceName._http._tcp.local."。 |
 | txtRecord | Map&lt;string, string&gt; | 否 | 否 | 包含键值对的TXT记录。 |
 | device | [WifiP2pDevice](#wifip2pdevice) | 否 | 否 | 返回该TXT记录的对端设备。 |
 
@@ -3956,7 +3957,7 @@ addDnsSdServiceRequest(serviceType?: string, instanceName?: string): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -3999,7 +4000,7 @@ addUpnpServiceRequest(searchTarget?: string): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -4041,7 +4042,7 @@ getP2pServiceRequest(): Promise&lt;Array&lt;WifiP2pServiceRequest&gt;&gt;
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.GET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -4084,7 +4085,7 @@ removeP2pServiceRequest(request: WifiP2pServiceRequest): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -4129,7 +4130,7 @@ removeAllP2pServiceRequests(): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_INFO_INTERNAL
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -4165,7 +4166,7 @@ discoverServices(): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.GET_WIFI_PEERS_MAC
+**需要权限：** ohos.permission.SET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -4212,7 +4213,7 @@ onP2pServiceDiscovery(callback: Callback&lt;P2pServiceDiscoveryInfo&gt;): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| callback | Callback&lt;[P2pServiceDiscoveryInfo](#p2pservicediscoveryinfo)&gt; | 是 | 从对端设备收到服务发现响应时调用的回调。 |
+| callback | Callback&lt;[P2pServiceDiscoveryInfo](#p2pservicediscoveryinfo)&gt; | 是 | 从对端设备收到服务发现响应时调用的回调。如果应用申请了ohos.permission.GET_WIFI_PEERS_MAC权限，则回调中WifiP2pDevice的deviceAddress为真实设备地址，否则替换为00:00:00:00:00:00。 |
 
 **错误码：**
 
