@@ -158,7 +158,7 @@ void InjectClickCommand(ArkUI_ContextHandle uiContext, double x, double y)
 
 ## 常见问题
 
-### 注入交互命令后界面未及时变化、注入交互命令后界面未及时响应
+### 注入交互命令后界面未及时变化或响应
 
 [OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口返回[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)只表示命令已入队。回调表示命令处理完成，不等待组件的延迟效果、动画或渲染完成；请通过业务状态或组件回调确认最终效果。
 
