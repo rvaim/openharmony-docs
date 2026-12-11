@@ -2301,18 +2301,6 @@
 
 **起始版本**：18
 
-## ohos.permission.CLOUD_ROM_UPDATE
-
-允许系统应用调用升级接口下载、更新和卸载云ROM特性。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**起始版本**：6.0.0(20)
-
 ## ohos.permission.RECEIVE_UPDATE_MESSAGE
 
 允许应用、服务监听系统升级流程中的关键事件。
@@ -7187,6 +7175,20 @@
 允许应用模拟用户操作。
 
 **权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：20
+
+## ohos.permission.CLOUD_ROM_UPDATE
+
+允许系统应用调用升级接口下载、更新和卸载云ROM特性。
+
+**权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
 
