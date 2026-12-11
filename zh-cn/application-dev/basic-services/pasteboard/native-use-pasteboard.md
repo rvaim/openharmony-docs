@@ -52,7 +52,7 @@
 
 1. 添加动态链接库。
 
-    <!-- @[pasteboard_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/pasteboard/pasteboard_NDK_sample/entry/src/main/cpp/CMakeLists.txt) -->
+    <!-- @[pasteboard_native1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/pasteboard/pasteboard_NDK_sample/entry/src/main/cpp/CMakeLists.txt) -->
     
    ```CMake
    # CMakeLists.txt中添加以下lib
