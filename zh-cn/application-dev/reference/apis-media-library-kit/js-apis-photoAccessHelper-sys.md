@@ -4883,7 +4883,8 @@ phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-a
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   try {
     let bundleName = "com.test.example";
-    let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
+let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
+    console.info(`getLivePhoto4dCapability isGlobalActive: ${capability.isGlobalActive}, supportedLivePhoto4d: ${capability.supportedLivePhoto4d}`);
   } catch (error) {
     console.error('failed to getLivePhoto4dCapability err', error);
   }
