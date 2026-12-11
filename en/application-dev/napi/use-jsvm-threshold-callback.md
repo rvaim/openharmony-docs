@@ -13,7 +13,7 @@ status: active
 <!--Designer: @pennyatmosphere-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=39939efe2e949d3606fd16d95fe815b28ebeb7c1 translatedAt=2026-11-09T08:52:17.356Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 ## Overview
 

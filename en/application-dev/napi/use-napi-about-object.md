@@ -1,7 +1,7 @@
 ---
 kits: ["ArkTS Kit"]
 description: "Describes object operations using Node-API, including creating objects, obtaining prototypes, and freezing and sealing objects to manage ArkTS objects in Node-API modules."
-keywords: [Node-API, object, object operations, napi_get_prototype, napi_freeze, napi_seal, prototypes, object management, frozen objects]
+keywords: [Node-API, object, object operations, napi_get_prototype, napi_object_freeze, napi_object_seal, prototypes, object management, frozen objects]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=cafe730c03f95c1273b115a81e96d29ade5b9ef8 translatedAt=2026-11-09T08:52:17.378Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fdcc9e9b64ae4e19060acced0f35758565f11352 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Overview
 
@@ -21,7 +21,7 @@ Node-API provides APIs for basic object operations, including creating an object
 
 ## Basic Concepts
 
-You may need to define and operate objects when using Node-API in development. For example, define an API with an object as an input parameter, perform operations on the object, and have a result object returned. In this process, you need to ensure that the API definition is clear and compatible with the properties and methods of the object.
+When working with Node-API, you often need to define and manipulate objects. For example, an API can take an object as input, operate on it, and return a result object. Make sure that the API has a clear, consistent definition and is compatible with the object's properties and methods.
 
 - API: defines the interaction protocol between components. An API includes input parameters, output result, and possible error handling. By calling APIs, components can interact and exchange data with each other without knowing the internal implementation details.
 - Object: a composite data type that allows values of different types in an independent entity in ArkTS. An object is a collection of properties and methods. A property is a value associated with an object, and a method is an operation that the object can perform.
@@ -177,7 +177,7 @@ CPP code:
 // napi_object_freeze
 static napi_value ObjectFreeze(napi_env env, napi_callback_info info)
 {
-    // Obtain the object passed from ArkTS.
+    // Accept an object passed from ArkTS.
     size_t argc = 1;
     napi_value argv[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
@@ -240,7 +240,7 @@ CPP code:
 // napi_object_seal
 static napi_value ObjectSeal(napi_env env, napi_callback_info info)
 {
-    // Obtain the object passed from ArkTS.
+    // Accept an object passed from ArkTS.
     size_t argc = 1;
     napi_value argv[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
@@ -323,7 +323,7 @@ CPP code:
 // napi_typeof
 static napi_value NapiTypeOf(napi_env env, napi_callback_info info)
 {
-    // Obtain the parameter.
+    // Obtain the parameter passed in.
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
@@ -433,7 +433,7 @@ CPP code:
 // napi_instanceof
 static napi_value NapiInstanceOf(napi_env env, napi_callback_info info)
 {
-    // Obtain the two parameters passed from ArkTS.
+    // Receive two input parameters.
     size_t argc = 2;
     napi_value args[2] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);

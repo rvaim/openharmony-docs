@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=1bcf41641a10f17d0f56bfc82362dc9488eaf7eb translatedAt=2026-11-09T08:52:17.291Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Data Types
 
@@ -2576,3 +2576,26 @@ Background deserialization allows asynchronous deserialization of code cache in 
 | -------- | -------- |
 | OH_JSVM_BackgroundDeserialize | Deserializes *JSVM_CodeCache* in a thread pool. You can release *JSVM_DeserializeResult* through the *OH_JSVM_ReleaseDeserializeResult* API. |
 | OH_JSVM_ReleaseDeserializeResult | Releases *JSVM_DeserializeResult* when it is no longer in use. |
+
+### Shared Memory
+
+**When to Use**
+
+SharedArrayBuffer represents a shareable, fixed-length buffer of raw binary data. Its underlying memory can be referenced by multiple threads or by multiple JSVM instances in the same process. Native code can use a *JSVM_BackingStore* handle to keep an independent reference to the shared memory, which remains valid after the VM is destroyed. This allows memory to be shared across VMs.
+
+**Available APIs**
+
+| API | Description |
+| -------- | -------- |
+| OH_JSVM_CreateSharedArrayBuffer | Creates a SharedArrayBuffer of the specified size. |
+| OH_JSVM_IsSharedArrayBuffer | Checks whether an object is a SharedArrayBuffer. |
+| OH_JSVM_GetSharedArrayBufferInfo | Obtains the backing data pointer and length of a SharedArrayBuffer. |
+| OH_JSVM_GetSharedArrayBufferBackingStore | Obtains a JSVM_BackingStore handle to the SharedArrayBuffer's shared memory. |
+| OH_JSVM_RetainBackingStore | Duplicates a JSVM_BackingStore handle so that the new handle holds an independent reference. |
+| OH_JSVM_ReleaseBackingStore | Releases the reference held by a JSVM_BackingStore handle. |
+| OH_JSVM_GetBackingStoreInfo | Obtains the backing data pointer, length, and shared and growable properties of a JSVM_BackingStore handle. |
+| OH_JSVM_CreateSharedArrayBufferFromBackingStore | Creates a SharedArrayBuffer in the current environment from an existing JSVM_BackingStore handle. |
+
+Example:
+
+[Working with ArrayBuffer Using JSVM-API](use-jsvm-about-arraybuffer.md)

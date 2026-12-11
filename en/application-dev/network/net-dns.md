@@ -5,6 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=4f57fbb88637ce9588b4bed724614d34665e954e translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## Scenario Overview
 
@@ -15,7 +16,7 @@ The following features are supported:
 | Feature              | Description                                       | Available Since|
 | :--------------------- | :---------------------------------------------- | :------------- |
 | Conversion between Unicode and ASCII    | Conversion between Chinese domain names and ASCII codes.          | API version 23  |
-| Obtaining all IP addresses of a host name| Obtains all IP addresses of the default network by resolving the host name.         | API version 23  |
+| Obtaining all IP addresses of a host name| Resolves the host name over the default network and returns all its IP addresses. The API does not return `0.0.0.0` as a valid address.         | API version 23  |
 | Resolving the host name by specifying the IP address type  | Resolves the host name by specifying the IP address type (IPv4/IPv6) using the default network.| API version 23  |
 | Resolving the host name by specifying the network connection| Resolves the host name by using a specific network connection [NetHandle](../reference/apis-network-kit/js-apis-net-connection.md#nethandle).        | API version 23  |
 
@@ -87,6 +88,8 @@ For the complete sample code, please refer to [DNS_case](https://gitcode.com/ope
            this.ipResult = JSON.stringify(data);
            hilog.info(0x0000, 'testTag', `Succeeded to get data: ${JSON.stringify(data)}`);
          });
+     }).catch((error: BusinessError) => {
+       hilog.error(0x0000, 'testTag', `getDefaultNet error: ${JSON.stringify(error)}`);
      });
    }
    ```

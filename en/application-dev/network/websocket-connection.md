@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b2eb70cf91d797120a5fd0400d4bed34d73cbf59 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b85bf756fccf804c024ff342fb15642a59e6484 translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## When to Use
 
@@ -238,6 +238,8 @@ On the WebSocket server: Use the [createWebSocketServer()](../reference/apis-net
        hilog.error(0x0000, 'testTag', 'server stop service failed');
        // ...
      }
+   }).catch((err: BusinessError) => {
+     hilog.error(0x0000, 'testTag', 'errCode: ' + err.code + 'errMessage: ' + err.message);
    });
    ```
 

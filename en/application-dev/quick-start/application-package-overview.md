@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Provides an overview of the HarmonyOS application package and multi-module design. Compares HAP, HAR, and HSP, their use cases and specifications, and when to choose each type."
+keywords: [application packages, module types, HAP, HAR, HSP, multiple modules, package type comparison]
+doctype: guide
+status: active
+---
 # Application Package Overview
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=3a7b8d1fce741c2abccde7cccac39375139c4568 translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 
 Before developing an app, you need to understand the basic knowledge such as the app design mechanism and application package structure.
@@ -79,4 +86,3 @@ You can select a package type for development based on application requirements.
 > - If the HAR supports the declaration of the **pages** tag, when the HAR is packaged into the HAP or HSP, the relative paths of **pages** existing in the HAR and HAP/HSP may be duplicated, disabling the specific routing page from being identified. Therefore, the configuration file of a HAR does not support declaration of the **pages** tag. Still, it can include pages, which can be redirected through [navigation](../ui/arkts-navigation-jump.md#routing-operations).
 > - As the HSP supports only intra-application sharing, a HAR that depends on any HSP can be shared only within the same application. Do not release such a HAR to a second-party or third-party library for other applications to use: Using it in other applications will result in build failures.
 > - HAR and HSP do not support cyclic dependency or dependency transfer. For details, see the constraints in [HAR](har-package.md#constraints) and [HSP](in-app-hsp.md#constraints).
-

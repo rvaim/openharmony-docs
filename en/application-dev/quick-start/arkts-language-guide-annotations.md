@@ -10,16 +10,16 @@ status: active
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @jokerxd-liu-->
-<!--Designer: @jokerxd-liu; @cy917474985-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.219Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Annotation is a language feature of ArkTS that attaches structured metadata to declarations such as classes and methods. This chapter describes the declaration, usage, import and export, and source-state annotations.
 
-## Basic Concepts of Annotations
+## Definition and Purpose of Annotations
 
-### Definition and Purpose of Annotations
+<a id="basic-concepts-of-annotations"></a>
 
 Annotations are declared with `@interface` and used with the `@` prefix to add metadata to declarations such as classes and methods.
 
@@ -27,9 +27,11 @@ Metadata describes code but is not part of program logic. Annotations do not cha
 
 - Description and governance: attach information such as authors, versions, and reviewers to classes and methods (as with `ClassAuthor` in the following example). This information can be retained in compilation output and .d.ets declaration files for cross-team collaboration.
 - Tool-based identification and processing: tools can identify and process groups of declarations by their annotations. For example, annotations can mark methods for interception through aspect-oriented programming (AOP) instrumentation to provide centralized logging, performance monitoring, and permission checks without modifying the business code.
-- Lifecycle control: source-state annotations are a special form of annotation that exists only during compilation and does not affect compilation output. Since API version 24, you can use the `Retention` API provided by ArkTS to construct custom source-state annotations. For details, see [Source-State Annotation](#source-state-annotation).
+- Lifecycle control: Source-state annotations exist only at compile time and do not affect the build output. Starting from API version 24, use the ArkTS `Retention` API to create custom source-state annotations. For details, see [Source-State Annotation](#source-state-annotation).
 
-### Declaring and Using Annotations
+Annotations are an ArkTS extension and can be declared and used only in `.ets` and `.d.ets` files, not in `.ts` files. Annotations are not types and cannot be used as types or given type aliases; doing so causes a compilation error.
+
+## Declaring and Using Annotations
 
 Annotations are declared with the `@interface` keyword and used with the `@` prefix.
 
@@ -83,6 +85,161 @@ class MyClass1 {
 >
 > If you need to build a HAR package containing annotations in release mode with obfuscation enabled, you can build a [bytecode HAR](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-build-har#section16598338112415).
 
+The annotation declarations and uses in the preceding examples are in `.ets` source files. Annotations can also appear in `.d.ets` declaration files, where they are declared through ambient declarations.
+
+``` TypeScript
+ambientAnnotationDeclaration:
+  'declare' userDefinedAnnotationDeclaration
+  ;
+```
+
+<!-- @[annotation_export_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
+
+``` TypeScript
+// NameAnno.d.ets
+export declare @interface ClassAuthor3 {}
+```
+
+In the preceding declaration:
+- It does not introduce a new annotation definition; instead, it provides the type information of the annotation.
+- The annotation must be defined in another source code file.
+- The ambient declaration and implementation of an annotation must be exactly the same, including the types and default values of fields.
+
+<!-- @[annotation_name](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
+
+``` TypeScript
+// NameAnno.d.ets
+export declare @interface NameAnno {name: string = ""}
+```
+
+<!-- @[annotation_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
+
+``` TypeScript
+// MyAnno.ets
+export @interface NameAnno {name: string = ""} // ok
+```
+
+Similar to a `class`, an annotation in an ambient declaration can also be imported and used.
+
+<!-- @[annotation_anno](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
+
+``` TypeScript
+// NameAnno.d.ets
+export declare @interface MyAnno {}
+```
+
+<!-- @[annotation_class](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/ImportMyAnno.ets) -->
+
+``` TypeScript
+// ImportMyAnno.ets
+import { MyAnno } from './NameAnno';
+
+@MyAnno
+class C {
+  // ...
+}
+```
+
+**Compiler-Generated `.d.ets` Files**
+
+When the compiler automatically generates `.d.ets` files from `.ets` code, the following two cases apply.
+
+1. If an annotation definition is exported, it is retained in the `.d.ets` file.
+
+   <!-- @[annotation_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
+
+   ``` TypeScript
+   // MyAnno.ets
+   export @interface ClassAuthor5 {}
+
+   @interface MethodAnno { // Not exported.
+     data: number;
+   }
+   ```
+
+   <!-- @[annotation_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
+
+   ``` TypeScript
+   // NameAnno.d.ets
+   export declare @interface ClassAuthor5 {}
+   // Note: the unexported @interface MethodAnno does not appear in the generated .d.ets file.
+   ```
+
+2. An annotation instance on a source-code entity is retained in the `.d.ets` file when all the following conditions hold.
+
+   - The annotation definition is exported (imported annotations also count as exported).
+   - If the entity is a class, the class is exported.
+   - If the entity is a method, its class is exported and the method is not private.
+
+   <!-- @[annotation_export_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
+
+   ``` TypeScript
+   // MyAnno.ets
+   import { ClassAuthor4 } from './Author';
+
+   export @interface MethodAnno4 {
+     data: number = 0;
+   }
+
+   @ClassAuthor4
+   export class MyClass {
+     @MethodAnno4({data: 123})
+     foo() {}
+
+     @MethodAnno4({data: 456})
+     private bar() {}
+   }
+   ```
+
+   <!-- @[annotation_export_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
+
+   ``` TypeScript
+   // NameAnno.d.ets: declaration file generated by the compiler.
+   import { ClassAuthor4 } from './Author';
+
+   export declare @interface MethodAnno4 {
+     data: number = 0;
+   }
+
+   @ClassAuthor4
+   export declare class MyClass {
+     @MethodAnno4({ data: 123 })
+     foo(): void;
+
+     private bar; // Private methods retain no annotations and export no signatures; generated as private bar;
+   }
+   ```
+
+**User-Generated `.d.ets` Files**
+
+Annotation information in user-generated `.d.ets` files is not automatically applied to the implementation source code.
+
+<!-- @[annotation_developerGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
+
+``` TypeScript
+// NameAnno.d.ets Developer-generated declaration file
+@interface ClassAuthor6 {}
+
+@ClassAuthor6 // The declaration file contains an annotation.
+class C {
+  // ...
+}
+```
+
+<!-- @[annotation_developerGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
+
+``` TypeScript
+// MyAnno.ets Source code of the developer's implementation of the declaration file
+@interface ClassAuthor6 {}
+
+// No annotation in the implementation file.
+class C {
+  // ...
+}
+```
+
+In the final compilation output, `class` C has no annotation.
+
 ## User-defined Annotations
 
 **Since API version 20, user-defined annotations are supported.**
@@ -117,24 +274,16 @@ The default value of an annotation field must be specified using a constant expr
 > A compilation error occurs if the value of an enum cannot be determined at compile time.
 
 ``` TypeScript
-// a.ts
-export enum X {
-  x = foo(); // x is not a constant that can be determined at compile time.
+function foo(): number {
+  return 1;
 }
 
-// b.ets
-import {X} from './a';
-
 @interface Position {
-  data: number = X.x; // Compilation error: the default value of an annotation field must use a constant expression.
+  data: number = foo(); // Compilation error: the default value of an annotation field must use a constant expression.
 }
 ```
 
-An annotation must be defined in the top-level scope, otherwise a compilation error occurs.
-
-The name of an annotation must not be the same as the name of any other entity visible in the scope where the annotation is defined, otherwise a compilation error occurs.
-
-Annotations do not support merging in TypeScript; otherwise, a compilation error occurs.
+An annotation must be defined in the top-level scope, and its name must not match any other entity name visible in that scope; otherwise, a compilation error occurs.
 
 ``` TypeScript
 namespace ns {
@@ -192,7 +341,7 @@ class MyClass {
 
 ### Using Annotations
 
-Currently, annotations can be used only on `class declarations` and `method declarations`. The same annotation can be used on both a class and a method.
+Currently, annotations can be used only on `class declarations` and `method declarations`. The same annotation can be used on both a class and a method. Annotations cannot be added to class getter or setter methods; doing so causes a compilation error.
 
 <!-- @[annotation_usages_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/Annotation.ets) -->
 
@@ -201,7 +350,6 @@ Currently, annotations can be used only on `class declarations` and `method decl
 class C1 {
   // ...
 }
-
 
 @ClassPreamble({authorName: "Bob"}) // The default value of revision is 1.
 class C2 {
@@ -234,10 +382,16 @@ The order of fields in an annotation does not affect its use.
 <!-- @[annotation_field_order](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/Annotation.ets) -->
 
 ``` TypeScript
+@interface ClassPreamble1 {
+  authorName: string;
+  revision: number = 1;
+}
+
 @ClassPreamble1({authorName: "John", revision: 2})
-// ...
-// the same as:
+class C5 {}
+// Equivalent to:
 @ClassPreamble1({revision: 2, authorName: "John"})
+class C6 {}
 ```
 
 When using an annotation, you must assign values to all fields that have no default values; otherwise, a compilation error occurs.
@@ -247,7 +401,7 @@ When using an annotation, you must assign values to all fields that have no defa
 > The assigned value must match the type declared in the annotation. Like the default value of an annotation field, the assigned value can only be a constant expression.
 
 ``` TypeScript
-@ClassPreamble() // Compilation error: the authorName field is not defined
+@ClassPreamble() // Compilation error: no value is assigned to the authorName field.
 class C1 {
   // ...
 }
@@ -290,14 +444,6 @@ class C4 {
 
 Annotations can also be imported and exported. For exporting, only exporting at the time of definition is currently supported, that is, in the form of `export @interface`.
 
-<!-- @[annotation_export](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/Annotation.ets) -->
-
-``` TypeScript
-export @interface MyAnno1 {}
-```
-
-For importing, only `import {}` and `import * as` are currently supported.
-
 <!-- @[annotation_export_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
 
 ``` TypeScript
@@ -305,6 +451,11 @@ For importing, only `import {}` and `import * as` are currently supported.
 export @interface MyAnno2 {}
 export @interface ClassAuthor2 {}
 ```
+
+Only the following two import forms are currently supported:
+
+- `import {}`: named imports.
+- `import * as`: namespace imports.
 
 <!-- @[annotation_export_example_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/Annotation.ets) -->
 
@@ -320,21 +471,23 @@ class C {
 }
 ```
 
+Imports and exports have the following constraints:
+
 - Annotations cannot be renamed in `import` statements.
 
-``` TypeScript
-import { MyAnno as Anno } from './a'; // Compilation error: renaming an annotation in an import is not allowed.
-```
-
-Any other form of `import`/`export` for annotations is not allowed and causes a compilation error.
+  ``` TypeScript
+  import { MyAnno as Anno } from './a'; // Compilation error: renaming an annotation in an import is not allowed.
+  ```
 
 - Because annotations are not types, importing and exporting them with the `type` symbol is not allowed.
 
-``` TypeScript
-import type { MyAnno } from './a'; // Compilation error: annotations cannot be imported or exported with the 'type' symbol
-```
+  ``` TypeScript
+  import type { MyAnno } from './a'; // Compilation error: annotations cannot be imported or exported with the 'type' symbol
+  ```
 
-- If only annotations are imported from a module, the module's side effects are not triggered.
+- Any other form of `import`/`export` for annotations is not allowed and causes a compilation error.
+
+In addition, importing only annotations from a module does not trigger the module's side effects:
 
 <!-- @[annotation_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
 
@@ -351,177 +504,19 @@ console.info('hello');
 
 ``` TypeScript
 // Annotation.ets
-import { MyAnno2 } from './MyAnno';
-import * as ns from './MyAnno';
-// Only the Anno annotation is referenced, so the console.info in MyAnno.ets is not executed
-class X {
-  // ...
-}
+import { Anno } from './MyAnno';
+// Referencing only the Anno annotation does not execute console.info in MyAnno.ets.
 ```
-
-## Annotations in .d.ets Files
-
-Annotations can appear in .d.ets files. You can declare an annotation in a .d.ets file using an ambient declaration.
-
-``` TypeScript
-ambientAnnotationDeclaration:
-  'declare' userDefinedAnnotationDeclaration
-  ;
-```
-
-<!-- @[annotation_export_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
-
-``` TypeScript
-// NameAnno.d.ets
-export declare @interface ClassAuthor3 {}
-```
-
-In the preceding declaration:
-- It does not introduce a new annotation definition; instead, it provides the type information of the annotation.
-- The annotation must be defined in another source code file.
-- The ambient declaration and implementation of an annotation must be exactly the same, including the types and default values of fields.
-
-<!-- @[annotation_name](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
-
-``` TypeScript
-// NameAnno.d.ets
-export declare @interface NameAnno{name: string = ""}
-```
-
-<!-- @[annotation_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
-
-``` TypeScript
-// MyAnno.ets
-export @interface NameAnno{name: string = ""} // ok
-```
-
-Similar to a `class`, an annotation in an ambient declaration can also be imported and used.
-
-<!-- @[annotation_anno](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
-
-``` TypeScript
-// NameAnno.d.ets
-export declare @interface MyAnno {}
-```
-
-<!-- @[annotation_class](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/ImportMyAnno.ets) -->
-
-``` TypeScript
-// ImportMyAnno.ets
-import { MyAnno } from './NameAnno';
-
-@MyAnno
-class C {
-  // ...
-}
-```
-
-### Compiler-Generated .d.ets Files
-
-When the compiler automatically generates a .d.ets file based on the ets code, the following two cases exist.
-
-1. When the annotation definition is exported, the annotation definition in the source code is retained in the .d.ets file.
-
-   <!-- @[annotation_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
-
-   ``` TypeScript
-   // MyAnno.ets
-   export @interface ClassAuthor5 {}
-
-   @interface MethodAnno { // Not exported.
-     data: number;
-   }
-   ```
-
-   <!-- @[annotation_export_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
-
-   ``` TypeScript
-   // NameAnno.d.ets
-   export declare @interface ClassAuthor3 {}
-   ```
-
-2. When all of the following conditions are met, the annotation instances of entities in the source code are retained in the .d.ets file.
-
-  - 2.1 The definition of the annotation is exported (annotations that are `import`ed are also considered exported).
-  - 2.2 If the entity is a class, the class is exported.
-  - 2.3 If the entity is a method, the class is exported and the method is not a private method.
-
-   <!-- @[annotation_export_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
-
-   ``` TypeScript
-   // MyAnno.ets
-   import { ClassAuthor4 } from './Author';
-
-   export @interface MethodAnno4 {
-     data: number = 0;
-   }
-
-   @ClassAuthor4
-   class MyClass {
-     @MethodAnno4({data: 123})
-     foo() {}
-
-     @MethodAnno4({data: 456})
-     private bar() {}
-   }
-   ```
-
-   <!-- @[annotation_export_autoGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
-
-   ``` TypeScript
-   // NameAnno.d.ets: declaration file generated by the compiler.
-   import { ClassAuthor4 } from './Author';
-
-   export declare @interface MethodAnno4 {
-     data: number = 0;
-   }
-
-   @ClassAuthor4
-   export declare class MyClass {
-     @MethodAnno4({data: 123})
-     foo(): void;
-
-     bar; // Annotations are not retained for private methods.
-   }
-   ```
-
-### Developer-Generated .d.ets Files
-
-Annotation information in developer-generated .d.ets files is not automatically applied to the source code of the implementation.
-
-<!-- @[annotation_developerGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/NameAnno.d.ets) -->
-
-``` TypeScript
-// NameAnno.d.ets Developer-generated declaration file
-@interface ClassAuthor6 {}
-
-@ClassAuthor6 // The declaration file contains an annotation.
-class C {
-  // ...
-}
-```
-
-<!-- @[annotation_developerGenerate_dts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/MyAnno.ets) -->
-
-``` TypeScript
-// MyAnno.ets Source code of the developer's implementation of the declaration file
-@interface ClassAuthor6 {}
-
-// No annotation in the implementation file.
-class C {
-  // ...
-}
-```
-
-In the final compilation output, `class` C has no annotation.
 
 ## Duplicate Annotations and Inheritance
 
 The same annotation cannot be applied repeatedly to the same entity; otherwise, a compilation error occurs.
 
 ``` TypeScript
-@MyAnno({name: "123", value: 456})
-@MyAnno({name: "321", value: 654}) // Compilation error: duplicate annotations are not allowed.
+@interface MyAnno3 { name: string; value: number }
+
+@MyAnno3({name: "123", value: 456})
+@MyAnno3({name: "321", value: 654}) // Compilation error: duplicate annotations are not allowed.
 class C {
   // ...
 }
@@ -534,9 +529,9 @@ A child class does not inherit the annotations of its base class, nor the annota
 Using annotations on abstract classes or abstract methods is not supported; otherwise, a compilation error occurs.
 
 ``` TypeScript
-@MyAnno // Compilation error: annotations are not allowed on abstract classes and abstract methods.
+@MyAnno3 // Compilation error: annotations are not allowed on abstract classes and abstract methods.
 abstract class C {
-  @MyAnno
+  @MyAnno3
   abstract foo(): void; // Compilation error: annotations are not allowed on abstract classes and abstract methods.
 }
 ```
@@ -545,9 +540,9 @@ abstract class C {
 
 Starting from API version 24, you can define custom source-state annotations.
 
-A source-state annotation is a special form of annotation. Its lifecycle exists only during compilation and does not affect the compilation output.
+Source-state annotations are a special kind of annotation that exists only at compile time and does not affect the build output.
 
-You can use the [Retention](../reference/apis-arkts/js-apis-arkts-lang.md#retention24) API provided by ArkTS to construct a custom source-state annotation. A source-state annotation has a broader scope of use and can be applied to the following declarations:
+Use the ArkTS [Retention](../reference/apis-arkts/js-apis-arkts-lang.md#retention24) API to create custom source-state annotations. These annotations can be used with a wider range of declarations, including the following:
 
 - Classes
 - Class members (except constructors)
@@ -594,7 +589,7 @@ interface I {
 @interface Anno {}
 // A source-state annotation can be used on functions.
 @SourceAnnotation
-function func () {}
+function func() {}
 // A source-state annotation can be used on a namespace.
 @SourceAnnotation
 namespace ns {}
@@ -605,31 +600,5 @@ type A = number;
 @SourceAnnotation
 enum ColorSet { RED, GREEN, BLUE }
 ```
-
-## ArkTS Constraints
-
-### Annotations Are Available Only in .ets/.d.ets Files
-
-Annotations are not a TypeScript feature and can be used only in `.ets/.d.ets` files. They cannot be declared or used in `.ts` files.
-
-### Annotations Are Not Types
-
-Annotations cannot be used as types, and type aliases cannot be applied to annotations. Otherwise, a compilation error occurs.
-
-### Annotations Are Not Supported on Getters and Setters
-
-Annotations cannot be added to getter and setter methods of a class. Adding an annotation causes a compilation error.
-
-### Repeated Annotations Are Not Allowed
-
-The same annotation cannot be applied repeatedly to the same entity; otherwise, a compilation error occurs.
-
-### Annotations Cannot Be Used on Abstract Classes and Abstract Methods
-
-Using annotations on abstract classes or abstract methods is not supported; otherwise, a compilation error occurs.
-
-### Child Classes Do Not Inherit Annotations
-
-A child class does not inherit the annotations of its base class, nor the annotations of the base class methods.
 
 <!--no_check-->

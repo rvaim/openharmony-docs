@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.418Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Interfaces are an important way to define object structures in ArkTS. An interface defines a contract consisting of properties and methods to constrain object structures, enabling code decoupling and reuse.
 
@@ -78,87 +78,87 @@ Interface members include properties, methods, and accessors.
 
 Interface properties include required properties, optional properties (`?`), and readonly properties (`readonly`).
 
-<!-- @[ts_interface_property_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Interfaces.ts) -->
+<!-- @[interface_property_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
 
 ``` TypeScript
-interface Product {
-    // Required property
+interface ProductInfo {
+  // Required properties
   id: number;
   name: string;
   price: number;
 
-  // Optional property (use ?)
+  // Optional properties (using ?)
   description?: string;
   stock?: number;
 
-  // Readonly property (use readonly)
+  // Read-only properties (using readonly)
   readonly createdAt: Date;
 }
 
-let product: Product = {
+let productInfo: ProductInfo = {
   id: 1,
   name: 'Laptop',
   price: 999,
   createdAt: new Date()
 };
 
-// Access the optional property.
-if (product.description) {
-    console.info(`${product.description}`);
+// Access an optional property.
+if (productInfo.description) {
+  console.info(`${productInfo.description}`);
 }
 
-// The readonly property cannot be modified.
-product.createdAt = new Date(); // Compilation error.
+// Read-only properties cannot be modified.
+// productInfo.createdAt = new Date(); // Compilation error
 ```
 
 **Method declaration**
 
 Interface methods include required and optional methods (`?`). Classes implement interface methods with `implements`.
 
-<!-- @[interface_method_declaration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Interfaces.ts) -->
+<!-- @[interface_method_members](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
 
 ``` TypeScript
-interface Calculator {
+interface ArithmeticOperations {
   reset(): void;
   add(a: number, b: number): number;
   subtract(a: number, b: number): number;
 
-  // Optional method (using ?).
-  logResult?(): void;
+  // Optional method (using ?)
+  printResult?(): void;
 }
 
-class BasicCalculator implements Calculator {
+class ArithmeticCalculator implements ArithmeticOperations {
   private result: number = 0;
-  
+
   public reset(): void {
     this.result = 0;
     console.info('Calculator reset');
   }
-  
+
   public add(a: number, b: number): number {
     this.result = a + b;
     return this.result;
   }
-  
+
   public subtract(a: number, b: number): number {
     this.result = a - b;
     return this.result;
   }
-  
-  // Optional methods can be omitted. To implement one, use the following example.
-  public logResult(): void {
+
+  // An optional method can be omitted. Implement it as follows if needed.
+  public printResult(): void {
     console.info(`Result: ${this.result}`);
   }
 }
 
-let calculator: BasicCalculator = new BasicCalculator();
-let sum: number = calculator.add(10, 5);
-console.info(`${sum}`); // 15
+let arithCalculator: ArithmeticCalculator = new ArithmeticCalculator();
+let arithSum: number = arithCalculator.add(10, 5);
+console.info(`${arithSum}`); // 15
 ```
 
 **Accessors (Getters/Setters)**
 
-An interface can declare `get`/`set` accessors, requiring the implementing class to provide getters and setters with the same names. Their usage is the same as computed properties in classes. For details, see [Computed Properties](arkts-language-guide-classes.md#computed-properties).
+An interface can declare `get`/`set` accessors. An implementing class must provide matching accessors with the same names. If both `get` and `set` are declared, both the getter and setter are required. Usage is the same as for computed class properties; see [Computed Properties](arkts-language-guide-classes.md#computed-properties).
 
 <!-- @[interface_accessors](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
 
@@ -197,7 +197,7 @@ console.info(`${person.fullName}`); // 'Bob Brown'
 
 ### Implementing an Interface with a Class
 
-A class implements an interface with the `implements` keyword and must provide concrete implementations of all required members. Different classes can implement the same interface to provide different behaviors.
+A class implements an interface with the `implements` keyword and must provide implementations of all required members. Different classes can implement the same interface to provide different behaviors. For more ways to combine classes and interfaces, see [Combining Interfaces with Classes](#combining-interfaces-with-classes).
 
 <!-- @[class_implements_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
 
@@ -218,7 +218,7 @@ class ConsoleLogger implements Logger {
   }
   
   public warn(message: string): void {
-    console.info(`[WARN] ${message}`);
+    console.warn(`[WARN] ${message}`);
   }
 }
 
@@ -456,68 +456,6 @@ function useOptionalInterface(obj: OptionalInterface): void {
 }
 ```
 
-### Alternative: Use Interface Extension to Implement Optional Members
-
-By extending a base interface and adding optional members, implementing classes can decide whether to provide optional capabilities as needed.
-
-<!-- @[extending_interface_with_optionals](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
-
-``` TypeScript
-// Base interface (required members)
-interface BaseInterface {
-  requiredMethod(): void;
-  requiredProperty: string;
-}
-
-// Extended interface (with optional members)
-interface ExtendedInterface extends BaseInterface {
-    optionalMethod?(): void;
-    optionalProperty?: number;
-}
-
-class BaseInterfaceImpl implements BaseInterface {
-  public requiredProperty: string = 'Required value';
-
-  public requiredMethod(): void {
-    console.info('Required method');
-  }
-}
-
-class ExtendedInterfaceImpl implements ExtendedInterface {
-  public requiredProperty: string = 'Required value';
-  public optionalProperty: number = 42;
-
-  public requiredMethod(): void {
-    console.info('Required method');
-  }
-
-  public optionalMethod(): void {
-    console.info('Optional method');
-  }
-}
-
-// Use the base interface
-let baseObj: BaseInterface = new BaseInterfaceImpl();
-
-// Use the extended interface (you can choose whether to provide the optional member).
-let extendedObj: ExtendedInterface = new ExtendedInterfaceImpl();
-
-// Make the extended interface inherit the base interface.
-function processObject(obj: BaseInterface): void {
-  obj.requiredMethod();
-  console.info(`${obj.requiredProperty}`);
-  
-  // If an extended interface object is passed in, cast it to the extended interface first and then check the optional member.
-  let extended: ExtendedInterface = obj as ExtendedInterface;
-  if (extended.optionalMethod !== undefined) {
-    extended.optionalMethod();
-  }
-}
-
-processObject(baseObj);
-processObject(extendedObj);
-```
-
 ## Generic Interfaces
 
 Generic interfaces introduce type parameters with `<T>`, allowing one interface to accommodate multiple data types.
@@ -571,38 +509,71 @@ console.info(`${numContainer.getValue().toString()}`); // 42
 console.info(`${strContainer.getValue()}`); // 'Hello'
 ```
 
+### Interfaces as Type Constraints for Classes
+
+An interface can constrain a type parameter, for example, `<T extends EquatableComparable<T>>`. The type argument must implement the specified interface, so generic code can safely call its members.
+
+<!-- @[comparable_equatable_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
+
+``` TypeScript
+interface EquatableComparable<T> {
+  compareTo(other: T): number;
+}
+
+interface Equatable<T> {
+  equals(other: T): boolean;
+}
+
+class NumericValue implements EquatableComparable<NumericValue>, Equatable<NumericValue> {
+  public value: number;
+  
+  constructor(value: number) {
+    this.value = value;
+  }
+  
+  public compareTo(other: NumericValue): number {
+    return this.value - other.value;
+  }
+  
+  public equals(other: NumericValue): boolean {
+    return this.value === other.value;
+  }
+}
+
+let num1 = new NumericValue(10);
+let num2 = new NumericValue(20);
+let num3 = new NumericValue(10);
+
+console.info(`${num1.compareTo(num2)}`); // -10
+console.info(`${num1.equals(num2)}`);    // false
+console.info(`${num1.equals(num3)}`);    // true
+
+// Use an interface type as a constraint.
+function findMax<T extends EquatableComparable<T>>(items: T[]): T | null {
+  if (items.length === 0) {
+    return null;
+  }
+  
+  let max: T = items[0];
+  for (let i = 1; i < items.length; i++) {
+    let current: T = items[i];
+    if (current.compareTo(max) > 0) {
+      max = current;
+    }
+  }
+  return max;
+}
+
+let values: NumericValue[] = [new NumericValue(5), new NumericValue(15), new NumericValue(10)];
+let maxValue = findMax(values);
+console.info(`${maxValue ? maxValue.value : 0}`); // 15
+```
+
 For details about generics (type constraints, generic classes, generic functions, and more), see [Generics](arkts-language-guide-generics.md).
 
 ## Combining Interfaces with Classes
 
-A class implements an interface with `implements`: the interface defines the contract, and the class provides the implementation.
-
-### Implementing a Single Interface
-
-A class uses the `implements` keyword to implement a single interface and must provide concrete implementations of all required members.
-
-<!-- @[single_interface_implementation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
-
-``` TypeScript
-interface Drawable {
-  draw(): void;
-}
-
-class Circle implements Drawable {
-  private radius: number;
-  
-  constructor(radius: number) {
-    this.radius = radius;
-  }
-  
-  public draw(): void {
-    console.info(`Drawing a circle with radius ${this.radius}`);
-  }
-}
-
-let circle = new Circle(5);
-circle.draw(); // Drawing a circle with radius 5
-```
+Classes implement interfaces through `implements`: an interface defines a contract, and the class provides the implementation. For a single class implementation, see [Implementing an Interface with a Class](#implementing-an-interface-with-a-class). This section describes implementing multiple interfaces and inheriting a class while implementing interfaces.
 
 ### Implementing Multiple Interfaces
 
@@ -716,73 +687,13 @@ interfaceUser.activate();
 interfaceUser.deactivate();
 ```
 
-### Interfaces as Type Constraints for Classes
-
-An interface can be used as a constraint on a generic parameter (for example, `<T extends Comparable<T>>`), restricting the type parameter to types that implement the specified interface, so that interface members can be safely called in generic code.
-
-<!-- @[comparable_equatable_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
-
-``` TypeScript
-interface EquatableComparable<T> {
-  compareTo(other: T): number;
-}
-
-interface Equatable<T> {
-  equals(other: T): boolean;
-}
-
-class NumericValue implements EquatableComparable<NumericValue>, Equatable<NumericValue> {
-  public value: number;
-  
-  constructor(value: number) {
-    this.value = value;
-  }
-  
-  public compareTo(other: NumericValue): number {
-    return this.value - other.value;
-  }
-  
-  public equals(other: NumericValue): boolean {
-    return this.value === other.value;
-  }
-}
-
-let num1 = new NumericValue(10);
-let num2 = new NumericValue(20);
-let num3 = new NumericValue(10);
-
-console.info(`${num1.compareTo(num2)}`); // -10
-console.info(`${num1.equals(num2)}`);    // false
-console.info(`${num1.equals(num3)}`);    // true
-
-// Use an interface type as a constraint.
-function findMax<T extends EquatableComparable<T>>(items: T[]): T | null {
-  if (items.length === 0) {
-    return null;
-  }
-  
-  let max: T = items[0] as T;
-  for (let i = 1; i < items.length; i++) {
-    let current: T = items[i] as T;
-    if (current.compareTo(max) > 0) {
-      max = current;
-    }
-  }
-  return max;
-}
-
-let values: NumericValue[] = [new NumericValue(5), new NumericValue(15), new NumericValue(10)];
-let maxValue = findMax(values);
-console.info(`${maxValue ? maxValue.value : 0}`); // 15
-```
-
 ## Using Interfaces as Types
 
-An interface can be used as a type annotation for a variable to constrain the structure of an object.
+An interface can serve as a variable type annotation to constrain the object structure.
 
 ### Interface as a Variable Type
 
-An interface name can be used directly as a type annotation for a variable. During assignment, the object literal must contain all required members with matching types, and excess properties are rejected by the compiler.
+Use an interface name directly as a variable type annotation. An object literal assigned to it must contain all required members with matching types; the compiler rejects extra properties. ArkTS requires explicit type annotations (classes or interfaces) for object literals. Assigning an object literal to an interface type is a special initialization rule in ArkTS. Assignment between named types still requires an explicit `implements`/`extends` relationship; structural type compatibility is not supported.
 
 <!-- @[interface_object_literal_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
 
@@ -910,7 +821,7 @@ makeAnimalSpeak(cow); // 'Daisy moos: Moo!'
 let animals: PolyAnimal[] = [dog, cat, cow];
 
 animals.forEach(animal => {
-    animal.speak();
+  animal.speak();
 });
 ```
 

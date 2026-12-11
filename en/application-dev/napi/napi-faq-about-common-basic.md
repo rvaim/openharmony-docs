@@ -1,11 +1,19 @@
+---
+kits: ["ArkTS Kit"]
+description: "Covers common Node-API issues, including module loading failures, async task ordering, ArkTS callbacks, data type mapping, multithreaded napi_env use, and errors when using thread-safe functions."
+keywords: [Node-API, module loading failures, thread-safe functions, napi_call_threadsafe_function, async task ordering, napi_env, ArkTS callbacks, napi_get_uv_event_loop]
+doctype: faq
+status: active
+---
+
 # FAQs About Basic Functionalities
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
 <!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=109033c0acb370467c9e5ce9361bc7fc91427ae9 translatedAt=2026-11-09T08:52:17.305Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## What should I do if the module fails to be loaded and the error message "Error message: is not callable" is displayed?
 
@@ -77,12 +85,6 @@ References
 [Communication Between Native Subthread and UI Main Thread](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/native_subthread-to-uimain) 
 
 [Asynchronous Task Development Using Node-API](use-napi-asynchronous-task.md)   
-
-## How do I call back the ArkTS method in C++ code?
-
-- References  
-
-[How do I invoke a function transferred from ArkTS in a C++ subthread?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-26)    
 
 ## How to ensure the correct mapping of data types and the security of memory management
 
@@ -217,11 +219,11 @@ The execution sequence of **napi_call_threadsafe_function** does not meet the ex
 
 Expected: a -> b -> c  
 
-posttask(a);  
-
-posttask(b);  
-
-posttask(c);  
+```cpp
+posttask(a);
+posttask(b);
+posttask(c);
+```
 
 However, the actual execution sequence is b -> a -> c.  
 

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @liyiming13-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=235c2cef2c01aded2d0dcd8f4c12337fcc18fc53 translatedAt=2026-11-09T08:52:17.287Z nl=1 -->
+<!-- md-trans-meta sourceCommit=38c7ea3ab71dba30f0622beb0ae85261b42154fa translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## 1. Introduction
 
@@ -76,12 +76,12 @@ uint64_t fdsan_create_owner_tag(enum fdsan_owner_type type, uint64_t tag);
 
 | Value                      | Description                                                        |
 | -------------------------- | ------------------------------------------------------------ |
-| `FDSAN_OWNER_TYPE_DEFAULT` | Default type.    |
+| `FDSAN_OWNER_TYPE_DEFAULT` | Default type for unused file descriptors.    |
 | `FDSAN_OWNER_TYPE_MAX` | Default type for invalid file descriptors.|
 | `FDSAN_OWNER_TYPE_FILE` | Type for a file, which can be opened by using **fopen()** or **fdopen()**.|
 | `FDSAN_OWNER_TYPE_DIRECTORY` | Type for a directory, which can be opened by using **opendir** or **fdopendir**.|
 | `FDSAN_OWNER_TYPE_UNIQUE_FD` | Type for **unique_fd**. This value is reserved.|
-| `FDSAN_OWNER_TYPE_ZIPARCHIVE` | Type for a .zip file. This value is reserved.|
+| `FDSAN_OWNER_TYPE_ZIP_ARCHIVE` | Type for a .zip file. This value is reserved.|
 
 **Return value**<br>Created tag, which can be used as an input of **fdsan_exchange_owner_tag**.
 
@@ -200,7 +200,7 @@ void bad_close()
     int fd = open("/dev/null", O_RDONLY);
     close(fd);
     sleep(2);
-    // This close is expected to be detected by fdsan.
+    // fdsan is expected to detect this close call.
     close(fd);
 }
 
@@ -240,7 +240,7 @@ The **fopen**, **fdopen**, **opendir**, and **fdopendir** APIs in libc have inte
 
 void good_write()
 {
-    // fopen is protected by fdsan. Use fopen to replace open.
+    // Use fopen instead of open because fopen is protected by fdsan.
     // int fd = open(TEMP_FILE, O_RDWR);
     FILE *f = fopen(TEMP_FILE, "w+");
     if (f == NULL) {
@@ -322,7 +322,7 @@ The `LastFatalMessage` may be one of the following:
 | `failed to exchange ownership of file descriptor: fd <fd> is unowned, was expected to be owned by <owner>` | The fd no longer has an owner during exchange. | `fdsan_exchange_owner_tag` is called with the original owner tag after the fd has already been closed. This is a use-after-close scenario. |
 | `failed to exchange ownership of file descriptor: fd <fd>, was owned by <owner1>, was expected to be owned by <owner2>` | The owner does not match during exchange. | Ownership of the fd has been taken over by another object, and `fdsan_exchange_owner_tag` is called again with the original owner tag. |
 
-**OpenFiles** lists all opened files.
+**OpenFiles** lists all open files.
 
 **Field description**:
 
@@ -431,7 +431,7 @@ struct fdsan_fd {
         if (move.fd_ != -1) {
             fd_ = move.fd_;
             move.fd_ = -1;
-            // Acquire ownership from the moved-from object.
+            // Take ownership from the object being moved.
             exchange_tag(fd_, move.tag(), tag());
         }
         return *this;
@@ -450,7 +450,7 @@ struct fdsan_fd {
         }
         if (new_fd != -1) {
             fd_ = new_fd;
-            // Acquire ownership of the presumably unowned fd.
+            // Take ownership of an fd assumed to have no owner.
             exchange_tag(fd_, 0, tag());
         }
     }
@@ -458,7 +458,7 @@ struct fdsan_fd {
   private:
     int fd_ = -1;
 
-    // Use the address of object as the file tag
+    // Use the object's address as the file tag.
     uint64_t tag()
     {
         return reinterpret_cast<uint64_t>(this);
@@ -519,4 +519,3 @@ When using fdsan in a multithreaded environment, because the allocation and recy
 In the POSIX standard, the **close** function is defined as an async-signal-safe function, which can be safely called in the signal handler. However, in the system implementation integrated with the File Descriptor Sanitizer (fdsan) mechanism, the **close** function is no longer signal-safe.
 
 This is because the implementation of fdsan depends on the mmap system call, which is not a signal-safe function. Therefore, instead of using **close()** in the signal handler, you can use the system call to implement the same functionality.
-

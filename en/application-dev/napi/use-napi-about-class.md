@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.363Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -127,6 +127,8 @@ Call **napi_wrap** to wrap a native instance in an ArkTS object.
 >
 > If **js_object** is not of the object or function type, **napi_object_expected** will be returned.
 
+The example in the **napi_remove_wrap** section shows how to use **napi_wrap**, **napi_unwrap**, and **napi_remove_wrap** on the same ArkTS object. Call **napi_wrap** first to associate the objects before calling **napi_unwrap** or **napi_remove_wrap**.
+
 ### napi_unwrap
 
 Call **napi_unwrap** to obtain the data pointer wrapped in an object.
@@ -134,6 +136,8 @@ Call **napi_unwrap** to obtain the data pointer wrapped in an object.
 > **NOTE**
 >
 > If **js_object** is not of the object or function type, **napi_object_expected** will be returned.
+
+For an example of **napi_unwrap**, see the **napi_remove_wrap** section below.
 
 ### napi_remove_wrap
 
@@ -143,6 +147,8 @@ Call **napi_remove_wrap** to remove the wrapping after a native instance is unwr
 >
 > If **js_object** is not of the object or function type, **napi_object_expected** will be returned.
 > If a finalize callback is associated with the wrapping, this API calls it before removing the wrapping.
+
+The following example uses **napi_wrap** to bind a native object to an ArkTS object, **napi_unwrap** to retrieve the bound object, and **napi_remove_wrap** to retrieve it and remove the binding.
 
 CPP code:
 
