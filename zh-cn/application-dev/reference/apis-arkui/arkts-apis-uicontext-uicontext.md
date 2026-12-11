@@ -4741,7 +4741,7 @@ static enableTouchPadEvent(enabled: boolean): void
 
 > **说明：**
 >
-> 关闭触控板原始事件上报（enabled为false）后立刻生效。触控板事件正常序列为begin -> move -> end/cancel，若在begin -> move已上报后关闭上报，系统不会再补发end/cancel事件，即不承诺事件序列闭环。
+> 关闭触控板原始事件上报（enabled为false）后立即生效。触控板事件的正常序列为 begin -> move -> end/cancel，若在序列未结束时关闭上报（例如已上报 begin、move，尚未上报 end/cancel），系统不会补发后续的 end/cancel 事件，不保证事件序列闭环。
 
 **起始版本：** 26.1.0
 
