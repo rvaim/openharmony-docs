@@ -162,10 +162,3 @@ void InjectClickCommand(ArkUI_ContextHandle uiContext, double x, double y)
 
 [OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口返回[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)只表示命令已入队。回调表示命令处理完成，不等待组件的延迟效果、动画或渲染完成；请通过业务状态或组件回调确认最终效果。
 
-### 调用返回后可以立即释放命令对象吗
-
-可以。[OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口返回前会校验并复制JSON，返回后可以调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放命令对象。已受理请求的callback和userData仍需保持有效，直到回调返回。
-
-### 目标UI实例失效时如何处理
-
-命令已受理后目标实例失效，回调可能返回[TARGET_NOT_FOUND](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)。应用应重新获取有效的UI实例和坐标，再决定是否提交新命令。
