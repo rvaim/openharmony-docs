@@ -15036,7 +15036,7 @@ async function example(context: Context) {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | assetCompatible | boolean | 否 | 否 |  生成转码兼容文件时HEIF是否需要转码的配置。true表示需要转码，false表示无需转码。 |
-| supportedLivePhoto4d | boolean | 否 | 否 | 生成转码兼容文件时视频部分超过4s的动态照片的转码配置。true表示需要转码，false表示无需转码。 |
+| supportedLivePhoto4d | boolean | 否 | 否 | 生成转码兼容文件时视频部分超过4s的动态照片的转码配置。true表示需要转码（即应用不支持该能力），false表示无需转码。 |
 
 ## Progress
 
