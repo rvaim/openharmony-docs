@@ -132,15 +132,15 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 7. 启动解码器。
 
-    具体开发指导请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)“步骤-8：调用OH_VideoDecoder_Start()启动解码器”。
+   具体开发指导请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)“步骤-8：调用OH_VideoDecoder_Start()启动解码器”。
 
 8. 切换为业务实际surface。
 
    在应用业务真正的surface消费端创建成功后，可以调用OH_VideoDecoder_SetSurface接口，将解码输出重定向到新的surface上。
 
    本例中的nativeWindow，有两种方式获取：
-    1. 如果解码后直接显示，则从XComponent组件获取，获取方式请参考[XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)；
-    2. 如果解码后接OpenGL后处理，则从NativeImage获取，获取方式请参考[NativeImage](../../graphics/native-image-guidelines.md)。
+   1. 如果解码后直接显示，则从XComponent组件获取，获取方式请参考[XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)；
+   2. 如果解码后接OpenGL后处理，则从NativeImage获取，获取方式请参考[NativeImage](../../graphics/native-image-guidelines.md)。
 
    ```c++
    ret = OH_VideoDecoder_SetSurface(videoDec, nativeWindow);
@@ -157,7 +157,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    // 取消帧可用回调监听。
    ret = OH_NativeImage_UnsetOnFrameAvailableListener(image);
    if (ret != AV_ERR_OK) {
-      // 异常处理。
+       // 异常处理。
    }
 
    // 销毁OH_NativeImage实例。
