@@ -797,7 +797,7 @@ requestSync(url: string, options?: HttpRequestOptions): HttpResponse
  >(2) 如需传入cookies，请开发者自行在参数options中添加。<br>
  >(3) 若URL包含中文或其他语言，需先调用encodeURL(URL)编码，再发起请求。<br>
  >(4) 此接口为同步接口，会阻塞当前线程直到返回HTTP请求响应结果或错误码。<br>
->(5) 本接口从API版本26.0.0开始支持。若开发者自行实现或重写了HttpRequest，在升级SDK后需要补充实现本接口，否则会出现编译报错。
+ >(5) 本接口从API版本26.0.0开始支持。若开发者自行实现或重写了HttpRequest，在升级SDK后需要补充实现本接口，否则会出现编译报错。
 
 **起始版本：** 26.0.0
 
