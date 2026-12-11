@@ -2301,6 +2301,18 @@ Allows a system application or system service to call the update APIs to downloa
 
 **Since**: 18
 
+## ohos.permission.CLOUD_ROM_UPDATE
+
+Allows a system application to call the upgrade methods to download, update, and uninstall the cloud ROM features.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Since**: 6.0.0(20)
+
 ## ohos.permission.RECEIVE_UPDATE_MESSAGE
 
 Allows a system application or system service to listen for the key events occurred in the system update process.
