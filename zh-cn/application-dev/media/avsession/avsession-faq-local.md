@@ -84,7 +84,7 @@ status: active
 
 1. 参考后台播放中的[接入AVSession](avsession-background-scene.md#接入avsession)完成AVSession接入。
 2. 申请AUDIO_PLAYBACK类型[长时任务(ArkTS)](../../task-management/continuous-task.md)。
-3. 使用类成员变量保存session实例，并在应用进程结束或退出播放业务时再释放。
+3. 使用类成员变量保存AVSession实例，并在应用进程结束或退出播放业务时再释放。
 4. 参考[创建AVSession失败](#创建avsession失败)中的相关原因逐一排查，确保应用持有有效会话。
 5. 应用退至后台前通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式（[BackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-e.md#backgroundplaymode24)），告知系统应用退至后台时是否继续播放：
 
