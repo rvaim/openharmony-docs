@@ -930,12 +930,12 @@ try {
 | displayId | number | 否   | 显示设备ID：指定注入事件的目标显示设备，-1表示默认显示设备。 |
 
 **窗口级支持的 action 一览**：
-| action | 能力  | 关键参数 |
-| --- | --- | --- |
-| click | 鼠标点击（左/中/右/前进/后退键）、click count、modifier key | coordinates、button、click_count、modifier |
-| press_key | 单键 / 组合键、按下时长 | key、hold_ms |
-| wheel_scroll | 滚轮滚动格数（引擎换算角度）、modifier key state | delta、modifier、coordinates |
-| press_and_move | 从 (x, y) 移动到 (x1, y1)，窗口内坐标，触控/鼠标方式 | from、to、input_type |
+| 字段名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| click | string | 是 | 鼠标点击（左/中/右/前进/后退键）、click count、modifier key；关键参数：coordinates、button、click_count、modifier |
+| press_key | string | 是 | 单键 / 组合键、按下时长；关键参数：key、hold_ms |
+| wheel_scroll | string | 是 | 滚轮滚动格数（引擎换算角度）、modifier；关键参数：delta、modifier、coordinates |
+| press_and_move | string | 是 | 从 (x, y) 移动到 (x1, y1)，窗口内坐标，触控/鼠标方式；关键参数：from、to、input_type |
 
 **窗口级ts示例**：
 ```ts
