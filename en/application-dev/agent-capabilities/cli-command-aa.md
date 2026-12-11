@@ -336,3 +336,5 @@ The following example shows how to run the `start` command within an application
 Install and start the sample application, then click "Start target application (ohos-aa)" to launch the target application through ohos-aa. A return value of 0 indicates success. A nonzero value indicates failure.
 
 ![ohos-aa-pc-guide](figures/ohos-aa-pc.gif)
+
+<!--no_check-->
