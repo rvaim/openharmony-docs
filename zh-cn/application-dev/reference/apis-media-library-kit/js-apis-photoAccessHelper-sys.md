@@ -15023,7 +15023,7 @@ async function example(context: Context) {
 
 ## TemporaryCompatibleConfig
 
-生成转码兼容文件时的配置。
+生成兼容副本时的配置。
 
 **起始版本：** 26.1.0
 
