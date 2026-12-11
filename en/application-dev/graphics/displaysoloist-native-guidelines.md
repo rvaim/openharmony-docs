@@ -1,425 +1,274 @@
----
-kits: ["ArkGraphics 2D"]
-description: "Describes how to control the frame rate with DisplaySoloist on an independent native thread and drive graphics drawing through VSync callbacks."
-keywords: [NativeDisplaySoloist, DisplaySoloist, frame rate control, per-frame callback, variable frame rate, expected frame rate]
-doctype: guide
-status: active
----
-
-# Native DisplaySoloist Development (C/C++)
+# @ohos.graphics.displaySync (可变帧率)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
 <!--Owner: @wh_qwe-->
 <!--Designer: @wh_qwe-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=263f6d28c3a62b89d47845e6da97eea2212aedc9 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+
+可变帧率支持让开发者以指定帧率来运行UI业务，一般用于开发者自绘制UI，并且对于帧率有特定需求的场景，系统会根据设置的期望帧率、最小帧率和最大帧率来调整绘制频率，以满足不同场景的需求。
+
+> **说明：**
+>
+> 本模块首批接口和数据定义从API version 11开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 
-To develop a native service that controls the frame rate in an independent thread, you use **DisplaySoloist** to implement the services, such as gaming and self-drawing UI framework interconnection.
+## 导入模块
 
-A **DisplaySoloist** instance can exclusively occupy a thread or share a thread with others.
-
-## Available APIs
-
-| Name                                                    | Description                                                 |
-| ------------------------------------------------------------ | ----------------------------------------------------- |
-| OH_DisplaySoloist* OH_DisplaySoloist_Create (bool useExclusiveThread) | Creates an **OH_DisplaySoloist** instance.                      |
-| OH_DisplaySoloist_Destroy (OH_DisplaySoloist * displaySoloist) | Destroys an **OH_DisplaySoloist** instance.                      |
-| OH_DisplaySoloist_Start (OH_DisplaySoloist * displaySoloist, OH_DisplaySoloist_FrameCallback callback, void * data ) | Starts the per-frame callback, sets the callback function `callback`, and invokes the callback each time a VSync signal arrives. |
-| OH_DisplaySoloist_Stop (OH_DisplaySoloist * displaySoloist)  | Stops requesting the next VSync signal and triggering the callback function.|
-| OH_DisplaySoloist_SetExpectedFrameRateRange (OH_DisplaySoloist* displaySoloist, DisplaySoloist_ExpectedRateRange* range) | Sets the expected frame rate range.                                   |
-
-For details, see [NativeDisplaySoloist](../reference/apis-arkgraphics2d/capi-nativedisplaysoloist.md).
-
-## How to Develop
-
-   In this example, a graphic is drawn using the native Drawing module. Specifically, an expected frame rate is set through the asynchronous thread, and the graphic is drawn based on the frame rate and displayed on the native window. For details about graphics drawing, see [Using Drawing to Draw and Display Graphics (C/C++)](graphic-drawing-overview.md).
-
-### Adding Dependencies
-
-**Adding Dynamic Link Libraries**
-
-Add the following libraries to **CMakeLists.txt**.
-<!-- @[display_soloist_add_lib](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/CMakeLists.txt) -->
-
-``` Text
-target_link_libraries(entry PUBLIC libace_napi.z.so libnative_drawing.so libnative_window.so libace_ndk.z.so libnative_display_soloist.so)
+```ts
+import { displaySync } from '@kit.ArkGraphics2D';
 ```
 
-**Including Header Files**
-<!-- @[display_soloist_import_module_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/samples/sample_xcomponent.h) -->
+## displaySync.create
+create(): DisplaySync
 
-``` C
-#include <ace/xcomponent/native_interface_xcomponent.h>
-#include <arpa/nameser.h>
-#include <bits/alltypes.h>
-#include <native_window/external_window.h>
-#include <native_drawing/drawing_bitmap.h>
-#include <native_drawing/drawing_color.h>
-#include <native_drawing/drawing_canvas.h>
-#include <native_drawing/drawing_pen.h>
-#include <native_drawing/drawing_brush.h>
-#include <native_drawing/drawing_path.h>
-#include <cstdint>
-#include <map>
-#include <sys/mman.h>
-#include <string>
-#include "napi/native_api.h"
+创建DisplaySync对象，通过此对象设置UI自绘制内容帧率。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------ | ------ |
+| [DisplaySync](#displaysync) | 返回DisplaySync对象实例，用于设置帧率范围、注册帧回调函数以及控制回调的启动和停止。 |
+
+**示例：**
+
+```ts
+// 创建DisplaySync对象
+let backDisplaySync: displaySync.DisplaySync = displaySync.create();
 ```
-<!-- @[display_soloist_import_module_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/samples/sample_xcomponent.cpp) -->
+## IntervalInfo
 
-``` C++
-#include <native_display_soloist/native_display_soloist.h>
+开发者可以从回调函数中获取帧绘制的时间戳信息，包含当前帧到达的时间timestamp和下一帧预期到达的时间targetTimestamp。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ------ | ------ | ----- | ------ | ------ |
+| timestamp | number | 否 | 否 | 当前帧到达的时间（单位：纳秒）。系统启动以来的单调递增时间。 |
+| targetTimestamp | number | 否   | 否 | 下一帧预期到达的时间（单位：纳秒）。系统启动以来的单调递增时间，值应大于timestamp。 |
+
+## DisplaySync
+
+期望帧率和回调函数设置实例。用于设置期望帧率范围、注册帧回调函数，以及启动和停止帧回调。下列API示例中都需先使用[displaySync.create()](#displaysynccreate)方法获取到DisplaySync实例，再通过此实例调用对应方法。
+
+### setExpectedFrameRateRange
+
+setExpectedFrameRateRange(rateRange: ExpectedFrameRateRange): void
+
+设置期望的帧率范围。设置的期望帧率范围将作为系统调度的参考，系统会尽量在此范围内调整绘制帧率。未调用该方法或传入ExpectedFrameRateRange(0, 0, 0)时将跟随应用当前运行的帧率。建议在调用[start](#start)前设置，以便立即生效；调用[start](#start)之后设置也可生效但可能存在延迟。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ------ | ------ |
+| rateRange | [ExpectedFrameRateRange](../apis-arkui/arkui-ts/ts-explicit-animation.md#expectedframeraterange11) | 是 | 设置DisplaySync期望的帧率范围，包含expected、min和max三个字段，单位为帧/秒（fps），字段需为非负整数，取值范围为[0, 设备最大帧率]，且满足min <= expected <= max。超出有效范围时会抛出401错误码。 |
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------ | ------ |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2.Incorrect parameters types. 3. Parameter verification failed. or check if ExpectedFrameRateRange is valid. |
+
+**示例：**
+
+```ts
+// 定义期望帧率范围
+let range: ExpectedFrameRateRange = {
+  expected: 10, // 期望帧率
+  min: 0, // 最小帧率
+  max: 120 // 最大帧率
+};
+
+// 设置DisplaySync期望帧率范围
+backDisplaySync?.setExpectedFrameRateRange(range)
+
+// 生效期望帧率范围
+backDisplaySync?.start()
 ```
 
-### How to Develop
+### on('frame')
 
-1. Define an ArkTS API file and name it **XComponentContext.ts**, which is used to connect to the native layer.
-   <!-- @[display_soloist_export_interface_xcomponent_context](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/ets/interface/XComponentContext.ts) -->
-   
-   ``` TypeScript
-   export default interface XComponentContext {
-     register(): void;
-   
-     unregister(): void;
-   
-     destroy(): void;
-   };
-   ```
+on(type: 'frame', callback: Callback\<IntervalInfo\>): void
 
-2. Define a demo page, which contains two **XComponents**.
-   <!-- @[display_soloist_create_xcomponent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/ets/pages/Index.ets) -->
-   
-   ``` TypeScript
-   import XComponentContext from '../interface/XComponentContext';
-   // ...
-   
-   @Entry
-   @Component
-   struct Index {
-     private xComponentContext1: XComponentContext | undefined = undefined;
-     private xComponentContext2: XComponentContext | undefined = undefined;
-   
-     // ...
-   
-     build() {
-       Column() {
-         Row() {
-           // ...
-   
-           XComponent({
-             id: 'xcomponentId_30',
-             type: XComponentType.SURFACE,
-             libraryname: 'entry'
-           })
-             .onLoad((xComponentContext) => {
-               this.xComponentContext1 = xComponentContext as XComponentContext;
-             }).width('640px')
-             // ...
-         }.height('40%')
-   
-         Row() {
-           // ...
-   
-           XComponent({
-             id: 'xcomponentId_120',
-             type: XComponentType.SURFACE,
-             libraryname: 'entry'
-           })
-             .onLoad((xComponentContext) => {
-               this.xComponentContext2 = xComponentContext as XComponentContext;
-             }).width('640px')
-             // ...
-         }.height('40%')
-   
-         // ...
-       }
-     }
-   }
-   ```
+订阅每一帧的变化。注册回调函数后，还需调用[start](#start)方法启动DisplaySync，系统才会在每一帧触发该回调。和[off('frame')](#offframe)方法配对使用，用于取消注册回调函数。回调函数在UI主线程执行。回调频率受[setExpectedFrameRateRange](#setexpectedframeraterange)设置的帧率范围影响。若回调执行耗时过长，可能导致卡顿，建议回调中只进行轻量业务逻辑。
 
-3. Obtain the native **XComponent** at the C++ layer. You are advised to save the **XComponent** in a singleton. This step must be performed during napi_init.
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
-    Create a PluginManager singleton class to manage the NativeXComponent.
-   <!-- @[display_soloist_create_plugin_manager](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/plugin/plugin_manager.h) -->
-   
-   ``` C
-   class PluginManager {
-   public:
-       ~PluginManager();
-   
-       static PluginManager *GetInstance();
-   
-       void SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent);
-       SampleXComponent *GetRender(std::string &id);
-       void Export(napi_env env, napi_value exports);
-   
-   private:
-       std::unordered_map<std::string, OH_NativeXComponent *> nativeXComponentMap_;
-       std::unordered_map<std::string, SampleXComponent *> pluginRenderMap_;
-   };
-   ```
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-   The **SampleXComponent** class will be created in the step of drawing the graphic.
-   <!-- @[display_soloist_export_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/plugin/plugin_manager.cpp) -->
-   
-   ``` C++
-   void PluginManager::Export(napi_env env, napi_value exports)
-   {
-       nativeXComponentMap_.clear();
-       pluginRenderMap_.clear();
-       if ((env == nullptr) || (exports == nullptr)) {
-           SAMPLE_LOGE("Export: env or exports is null");
-           return;
-       }
-   
-       napi_value exportInstance = nullptr;
-       if (napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance) != napi_ok) {
-           SAMPLE_LOGE("Export: napi_get_named_property fail");
-           return;
-       }
-   
-       OH_NativeXComponent *nativeXComponent = nullptr;
-       if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
-           SAMPLE_LOGE("Export: napi_unwrap fail");
-           return;
-       }
-   
-       char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
-       uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-       if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-           SAMPLE_LOGE("Export: OH_NativeXComponent_GetXComponentId fail");
-           return;
-       }
-   
-       std::string id(idStr);
-       auto context = PluginManager::GetInstance();
-       if ((context != nullptr) && (nativeXComponent != nullptr)) {
-           context->SetNativeXComponent(id, nativeXComponent);
-           auto render = context->GetRender(id);
-           if (render != nullptr) {
-               render->RegisterCallback(nativeXComponent);
-               render->Export(env, exports);
-           } else {
-               SAMPLE_LOGE("render is nullptr");
-           }
-       }
-   }
-   ```
+**参数：**
 
-4. Configure the frame rate and register the callback function at the native layer.
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ------ | ------ |
+| type | 'frame' | 是 | 设置回调的类型（只能是'frame'类型）。 |
+| callback | Callback<[IntervalInfo](#intervalinfo)> | 是 | 订阅帧变化的回调函数。[IntervalInfo](#intervalinfo)包含timestamp（当前帧到达时间）和targetTimestamp（下一帧预期到达时间）两个属性，单位均为纳秒。 |
 
-   Define the callback function for each frame.
-   <!-- @[display_soloist_frame_rate_setting_and_subscription_function_registration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/samples/sample_xcomponent.cpp) -->
-   
-   ``` C++
-   static void TestCallback(long long timestamp, long long targetTimestamp, void *data)
-   {
-       // ...
-       OH_NativeXComponent *component = nullptr;
-       component = static_cast<OH_NativeXComponent *>(data);
-       if (component == nullptr) {
-           SAMPLE_LOGE("TestCallback: component is null");
-           return;
-       }
-   
-       char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
-       uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-       if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-           SAMPLE_LOGE("TestCallback: Unable to get XComponent id");
-           return;
-       }
-   
-       std::string id(idStr);
-       auto render = SampleXComponent::GetInstance(id);
-       if (render != nullptr) {
-           OHNativeWindow *nativeWindow = render->GetNativeWindow();
-           uint64_t width;
-           uint64_t height;
-   
-           int32_t xSize = OH_NativeXComponent_GetXComponentSize(component, nativeWindow, &width, &height);
-           if (xSize == OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-               render->Prepare();
-               render->Create();
-               if (id == "xcomponentId_30") {
-                   int offset = 16;
-                   render->ConstructPath(offset, offset, render->defaultOffsetY);
-               }
-               if (id == "xcomponentId_120") {
-                   int offset = 4;
-                   render->ConstructPath(offset, offset, render->defaultOffsetY);
-               }
-               // ...
-           }
-       }
-   }
-   ```
 
-   Call the **DisplaySoloist** APIs to configure the frame rate and register the callback function for each frame. If the input parameter **useExclusiveThread** is set to **true** when **OH_DisplaySoloist_Create** is called to create a **DisplaySoloist** instance, **OH_DisplaySoloist_FrameCallback** is executed in exclusive thread mode. Otherwise, **OH_DisplaySoloist_FrameCallback** is executed in shared thread mode.
+**示例：**
 
-   > **NOTE**
-   >
-   > - After the instance calls **NapiRegister**, it must call **NapiUnregister** when it no longer needs to control the frame rate, so as to avoid memory leakage.
-   > - During page redirection, both **NapiUnregister** and **NapiDestroy** must be called to avoid memory leakage.
-   <!-- @[display_soloist_napi_register_and_unregister](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/cpp/samples/sample_xcomponent.cpp) -->
-   
-   ``` C++
-   static std::unordered_map<std::string, OH_DisplaySoloist *> g_displaySoloist;
-   
-   // ...
-   
-   void ExecuteDisplaySoloist(std::string id, DisplaySoloist_ExpectedRateRange range, bool useExclusiveThread,
-                              OH_NativeXComponent *nativeXComponent)
-   {
-       OH_DisplaySoloist *nativeDisplaySoloist = nullptr;
-       if (g_displaySoloist.find(id) == g_displaySoloist.end()) {
-           g_displaySoloist[id] = OH_DisplaySoloist_Create(useExclusiveThread);
-       }
-       nativeDisplaySoloist = g_displaySoloist[id];
-       OH_DisplaySoloist_SetExpectedFrameRateRange(nativeDisplaySoloist, &range);
-       OH_DisplaySoloist_Start(nativeDisplaySoloist, TestCallback, nativeXComponent);
-   }
-   
-   napi_value SampleXComponent::NapiRegister(napi_env env, napi_callback_info info)
-   {
-       // ...
-   
-       napi_value thisArg;
-       if (napi_get_cb_info(env, info, nullptr, nullptr, &thisArg, nullptr) != napi_ok) {
-           SAMPLE_LOGE("NapiRegister: napi_get_cb_info fail");
-           return nullptr;
-       }
-   
-       napi_value exportInstance;
-       if (napi_get_named_property(env, thisArg, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance) != napi_ok) {
-           SAMPLE_LOGE("NapiRegister: napi_get_named_property fail");
-           return nullptr;
-       }
-   
-       OH_NativeXComponent *nativeXComponent = nullptr;
-       if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
-           SAMPLE_LOGE("NapiRegister: napi_unwrap fail");
-           return nullptr;
-       }
-   
-       char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
-       uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-       if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-           SAMPLE_LOGE("NapiRegister: Unable to get XComponent id");
-           return nullptr;
-       }
-       SAMPLE_LOGI("RegisterID = %{public}s", idStr);
-       std::string id(idStr);
-       SampleXComponent *render = SampleXComponent::GetInstance(id);
-       if (render != nullptr) {
-           DisplaySoloist_ExpectedRateRange range;
-           bool useExclusiveThread = false;
-           if (id == "xcomponentId_30") {
-               range = {30, 120, 30};
-           }
-   
-           if (id == "xcomponentId_120") {
-               range = {30, 120, 120};
-           }
-           ExecuteDisplaySoloist(id, range, useExclusiveThread, nativeXComponent);
-       }
-       return nullptr;
-   }
-   
-   napi_value SampleXComponent::NapiUnregister(napi_env env, napi_callback_info info)
-   {
-       // ...
-           OH_DisplaySoloist_Stop(g_displaySoloist[id]);
-           // ...
-   }
-   
-   napi_value SampleXComponent::NapiDestroy(napi_env env, napi_callback_info info)
-   {
-       // ...
-           OH_DisplaySoloist_Destroy(g_displaySoloist[id]);
-           g_displaySoloist.erase(id);
-           // ...
-   }
-   
-   // ...
-   
-   void SampleXComponent::Export(napi_env env, napi_value exports)
-   {
-       if ((env == nullptr) || (exports == nullptr)) {
-           SAMPLE_LOGE("Export: env or exports is null");
-           return;
-       }
-       napi_property_descriptor desc[] = {
-           {"register", nullptr, SampleXComponent::NapiRegister, nullptr, nullptr, nullptr, napi_default, nullptr},
-           {"unregister", nullptr, SampleXComponent::NapiUnregister, nullptr, nullptr, nullptr, napi_default, nullptr},
-           {"destroy", nullptr, SampleXComponent::NapiDestroy, nullptr, nullptr, nullptr, napi_default, nullptr}};
-   
-       if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
-           SAMPLE_LOGE("Export: napi_define_properties failed");
-       }
-   }
-   ```
+```ts
+// 定义回调函数
+let callback = (frameInfo: displaySync.IntervalInfo) => {
+    console.info("DisplaySync", 'TimeStamp:' + frameInfo.timestamp + ' TargetTimeStamp: ' + frameInfo.targetTimestamp);
+}
 
-5. Register and deregister the callback function for each frame at the TS layer, and destroy the OH_DisplaySoloist instance.
-   <!-- @[display_soloist_disappear](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySoloist/entry/src/main/ets/pages/Index.ets) -->
-   
-   ``` TypeScript
-   aboutToDisappear(): void {
-     // ...
-     if (this.xComponentContext1) {
-       this.xComponentContext1.unregister();
-       this.xComponentContext1.destroy();
-     }
-     if (this.xComponentContext2) {
-       this.xComponentContext2.unregister();
-       this.xComponentContext2.destroy();
-     }
-   }
-   
-   // ...
-   
-       Row() {
-         Button('Start')
-           .id('Start')
-           .fontSize(14)
-           .fontWeight(500)
-           .margin({ bottom: 20, right: 6, left: 6 })
-           .onClick(() => {
-             if (this.xComponentContext1) {
-               this.xComponentContext1.register();
-             }
-             if (this.xComponentContext2) {
-               this.xComponentContext2.register();
-             }
-           })
-           .width('30%')
-           .height(40)
-           .shadow(ShadowStyle.OUTER_DEFAULT_LG)
-   
-         Button('Stop')
-           .id('Stop')
-           .fontSize(14)
-           .fontWeight(500)
-           .margin({ bottom: 20, left: 6 })
-           .onClick(() => {
-             if (this.xComponentContext1) {
-               this.xComponentContext1.unregister();
-             }
-             if (this.xComponentContext2) {
-               this.xComponentContext2.unregister();
-             }
-           })
-           .width('30%')
-           .height(40)
-           .shadow(ShadowStyle.OUTER_DEFAULT_LG)
-       }
-   ```
+// 注册回调函数
+backDisplaySync?.on("frame", callback)
 
-<!--RP1-->
-## Samples
+// 生效回调函数
+backDisplaySync?.start()
+```
 
-The following sample is provided to help you better understand how to develop the frame rate feature:
+### off('frame')
 
-- [DisplaySoloist Hierarchical Control (API Version 14)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkGraphics2D/DisplaySoloist)
-<!--RP1End-->
+off(type: 'frame', callback\?: Callback\<IntervalInfo\>): void
+
+取消订阅每一帧的变化。与[on('frame')](#onframe)方法配对使用。取消成功后，将不再触发回调函数。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ------ | ------ |
+| type | 'frame' | 是 | 设置回调的类型（只能是'frame'类型）。 |
+| callback | Callback<[IntervalInfo](#intervalinfo)> | 否 | 传入调用[on('frame')](#onframe)时注册的回调函数，用于取消订阅该回调函数。必须在已通过[on('frame')](#onframe)注册回调后使用。 |
+
+
+**示例：**
+
+```ts
+// 定义回调函数
+let callback = (frameInfo: displaySync.IntervalInfo) => {
+    console.info("DisplaySync", 'TimeStamp:' + frameInfo.timestamp + ' TargetTimeStamp: ' + frameInfo.targetTimestamp);
+}
+
+// 注册回调函数
+backDisplaySync?.on("frame", callback)
+
+// 取消回调函数
+backDisplaySync?.off("frame", callback)
+```
+
+### start
+
+start(): void
+
+使通过[setExpectedFrameRateRange](#setexpectedframeraterange)设置的期望帧率范围生效；如果通过[on('frame')](#onframe)注册了回调函数，则开始请求VSync信号，触发已注册的回调，每帧执行一次。和[stop](#stop)方法配对使用。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**示例：**
+
+```ts
+// 定义期望帧率范围
+let range: ExpectedFrameRateRange = {
+  expected: 10, // 期望帧率
+  min: 0, // 最小帧率
+  max: 120 // 最大帧率
+};
+// 设置DisplaySync期望帧率范围
+backDisplaySync?.setExpectedFrameRateRange(range)
+
+// 定义回调函数
+let callback = (frameInfo: displaySync.IntervalInfo) => {
+    console.info("DisplaySync", 'TimeStamp:' + frameInfo.timestamp + ' TargetTimeStamp: ' + frameInfo.targetTimestamp);
+}
+
+// 注册回调函数
+backDisplaySync?.on("frame", callback)
+
+// 生效期望帧率范围并且开始每帧回调
+backDisplaySync?.start()
+```
+
+> **说明：**
+>
+> start接口会将DisplaySync关联到UI上下文和窗口。若在非UI页面或异步回调中调用[start](#start)，可能获取到错误的UI上下文，导致[start](#start)功能异常，进而导致回调函数无法执行以及期望帧率范围无法生效。
+> 此时可使用[runScopedTask](../apis-arkui/arkts-apis-uicontext-uicontext.md#runscopedtask)接口指定UI上下文，确保[start](#start)在正确的上下文中执行。
+
+**示例：**
+
+```ts
+import { displaySync } from '@kit.ArkGraphics2D';
+import { UIContext } from '@kit.ArkUI';
+
+// xxx.ets
+@Entry
+@Component
+struct Index {
+  // 创建DisplaySync实例
+  backDisplaySync: displaySync.DisplaySync = displaySync.create();
+
+  aboutToAppear() {
+    // 获取UIContext实例
+    let uiContext: UIContext = this.getUIContext();
+    // 在当前UI上下文中执行DisplaySync的start接口
+    uiContext?.runScopedTask(() => {
+      this.backDisplaySync?.start();
+    })
+  }
+
+  build() {
+    // ...
+  }
+}
+
+```
+
+### stop
+
+stop(): void
+
+关闭期望帧率范围并且停止每帧回调。需在调用[start](#start)后使用，停止后DisplaySync的配置（如期望帧率范围、回调函数）仍然保留，可随时通过[start](#start)重新启动。[stop](#stop)方法会解除DisplaySync与UI上下文和窗口的关联，通常无需特定的UI上下文。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+
+**示例：**
+
+```ts
+// 定义期望帧率范围
+let range: ExpectedFrameRateRange = {
+  expected: 10, // 期望帧率
+  min: 0, // 最小帧率
+  max: 120 // 最大帧率
+};
+
+// 设置DisplaySync期望帧率范围
+backDisplaySync?.setExpectedFrameRateRange(range)
+
+// 定义回调函数
+let callback = (frameInfo: displaySync.IntervalInfo) => {
+    console.info("DisplaySync", 'TimeStamp:' + frameInfo.timestamp + ' TargetTimeStamp: ' + frameInfo.targetTimestamp);
+}
+
+// 注册回调函数
+backDisplaySync?.on("frame", callback)
+
+// 生效期望帧率范围并且开始每帧回调
+backDisplaySync?.start()
+
+// ...
+
+// 停止生效期望帧率范围并且停止每帧回调
+backDisplaySync?.stop()
+```
