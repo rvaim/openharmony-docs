@@ -4862,7 +4862,7 @@ getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
 
 | 类型                                    | 说明              |
 | --------------------------------------- | ----------------- |
-| Promise&lt;[LivePhoto4dCapability](#LivePhoto4dCapability)&gt; | Promise对象，返回指定的资产兼容功能。 |
+| Promise&lt;[LivePhoto4dCapability](#livephoto4dcapability)&gt; | Promise对象，返回指定的资产兼容功能。 |
 
 **错误码：**
 
@@ -7016,7 +7016,7 @@ createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig):
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| compatibleConfig | [TemporaryCompatibleConfig](#TemporaryCompatibleConfig) | 是    | 创建兼容副本时的配置信息。 |
+| compatibleConfig | [TemporaryCompatibleConfig](#temporarycompatibleconfig) | 是    | 创建兼容副本时的配置信息。 |
 
 **返回值：**
 
