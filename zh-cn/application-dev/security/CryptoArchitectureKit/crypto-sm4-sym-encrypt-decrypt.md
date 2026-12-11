@@ -586,7 +586,7 @@ SM4（GCM模式）解密失败返回错误码17630001可参考[使用SM4-GCM算�
 
 6. 读取[GcmParamsSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#gcmparamsspec).authTag作为解密的认证信息。
    
-   在GCM模式下，一次加密流程中，将每次update和最后doFinal的结果拼接起来，会得到“密文 + authTag”，authTag为末尾的16字节，其余部分均为密文。如果doFinal的data参数传入null，则doFinal的结果就是authTag，作为解密时初始化的认证消息。
+   在GCM模式下，一次加密流程中，将每次update和最后doFinal的结果拼接起来，会得到“密文 + authTag”，authTag为末尾的16字节，其余部分均为密文。如果doFinal的data参数传入null，则doFinal的结果就是authTag，作为解密时初始化的认证信息。
 
 **解密**
 
