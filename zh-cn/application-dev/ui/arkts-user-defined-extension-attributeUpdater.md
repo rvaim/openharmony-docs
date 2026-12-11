@@ -28,6 +28,8 @@ export declare class AttributeUpdater<T, C = Initializer<T>> implements Attribut
   get attribute(): T | undefined;
 
   public updateConstructorParams: C;
+
+  onComponentChanged(component: T): void
 }
 ```
 
