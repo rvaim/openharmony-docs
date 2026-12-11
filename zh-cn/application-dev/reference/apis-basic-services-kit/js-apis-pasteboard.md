@@ -16,7 +16,7 @@
 
 本模块提供系统剪贴板管理能力。
 
-从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（**onRead**），无需生成完整文件即可完成复制；粘贴端通过[getDataWithProgress](#getdatawithprogress15)直接获取文件内容，或通过[getPrimaryUri](#getprimaryuri7)获取虚拟文件URI后使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
+从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（**onRead**），无需生成完整文件即可完成复制；粘贴端通过[getData](#getdata9)、[getDataSync](#getdatasync11)或[getDataWithProgress](#getdatawithprogress15)获取剪贴板数据后，从返回的PasteData中通过[getPrimaryUri](#getprimaryuri7)或PasteDataRecord的[getData](#getdata14)（type为[MIMETYPE_TEXT_URI](#常量)）获取虚拟文件URI，再使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取；使用getDataWithProgress时，也可通过设置目标路径直接将虚拟文件内容拷贝到本地。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
 
 ## 导入模块
 
@@ -173,6 +173,8 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 表示虚拟文件信息，用于流式文件复制。应用通过[createData](#pasteboardcreatedata9)（MIME类型须为[MIMETYPE_TEXT_URI](#常量)）、[createRecord](#pasteboardcreaterecord9)或[addEntry](#addentry14)传入VirtualFileInfo后调用setData，即可完成流式文件复制，无需将文件内容完整放入剪贴板。
 
+虚拟文件URI由系统在调用setData等复制接口将数据写入剪贴板时生成。通过createData等方式刚创建的PasteData对象中尚未生成虚拟文件URI，须通过[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中，才能获取到有效的虚拟文件URI。
+
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
@@ -213,7 +215,7 @@ let virtualFile: pasteboard.VirtualFileInfo = {
   onRead: (id: string, offset: number, length: number) => {
     return Promise.resolve(sourceData.slice(offset, offset + length));
   },
-  // 取消回调（可选）
+  // 取消回调（必选）
   onCancel: (idList: Array<string>) => {
     console.info('virtual file cancelled: ' + idList.join(','));
     return Promise.resolve();
@@ -282,7 +284,7 @@ systemPasteboard.setData(data);
 
 type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 
-用于表示允许的数据字段类型。
+用于表示允许的数据字段类型。向剪贴板写入[VirtualFileInfo](#virtualfileinfo)后，在UI线程调用同步接口（如fs.readSync）会直接失败以避免线程自锁，建议使用对应的异步接口。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -294,7 +296,7 @@ type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 | image.PixelMap | 表示[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)的类型。 |
 | Want | 表示[Want](../apis-ability-kit/js-apis-app-ability-want.md)的类型。 |
 | ArrayBuffer | 表示ArrayBuffer的类型。 |
-| [VirtualFileInfo](#virtualfileinfo)<sup>26.1.0+</sup> | 表示[VirtualFileInfo](#virtualfileinfo)的类型。从API version 26.1.0开始，可在[createData](#pasteboardcreatedata9)、[createRecord](#pasteboardcreaterecord9)和[addEntry](#addentry14)中传入该类型的值（MIME类型须为[MIMETYPE_TEXT_URI](#常量)），实现流式文件复制。 |
+| [VirtualFileInfo](#virtualfileinfo)<sup>26.1.0+</sup> | 表示[VirtualFileInfo](#virtualfileinfo)的类型。从API version 26.1.0开始，可在[createData](#pasteboardcreatedata9)、[createRecord](#pasteboardcreaterecord9)、[addRecord](#addrecord9)和[addEntry](#addentry14)中传入该类型的值（MIME类型须为[MIMETYPE_TEXT_URI](#常量)），实现流式文件复制。 |
 
 ## pasteboard.createData<sup>9+</sup>
 
@@ -1255,7 +1257,7 @@ systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
 
 getPrimaryUri(): string
 
-获取第一条的URI内容。从API version 26.1.0开始，若剪贴板内容为流式文件复制的数据，此接口返回虚拟文件URI，粘贴端可使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的接口（如openSync、readSync、listFileSync）基于该URI按需读取文件内容或目录结构。
+获取第一条的URI内容。从API version 26.1.0开始，若剪贴板内容为流式文件复制的数据，此接口返回虚拟文件URI，粘贴端可使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的接口（如open、read、listFile）基于该URI按需读取文件内容或目录结构。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1351,7 +1353,7 @@ pasteData.addRecord(htmlRecord);
 
 addRecord(mimeType: string, value: ValueType): void
 
-向当前剪贴板内容中添加一条数据内容条目，同时也会将数据类型添加到[PasteDataProperty](#pastedataproperty7)的mimeTypes中。入参均不能为空，否则添加失败。当剪贴板内容需要包含多种类型的数据（如同时包含纯文本和HTML）时，使用此方法向已有的PasteData对象添加额外的数据条目。
+向当前剪贴板内容中添加一条数据内容条目，同时也会将数据类型添加到[PasteDataProperty](#pastedataproperty7)的mimeTypes中。入参均不能为空，否则添加失败。当剪贴板内容需要包含多种类型的数据（如同时包含纯文本和HTML）时，使用此方法向已有的PasteData对象添加额外的数据条目。从API version 26.1.0开始，支持添加URI类型（MIME类型为[MIMETYPE_TEXT_URI](#常量)）且值为[VirtualFileInfo](#virtualfileinfo)的数据内容条目。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -3387,7 +3389,7 @@ systemPasteboard.getMimeTypes().then((data: Array<string>) => {
 
 getDataWithProgress(params: GetDataParams): Promise&lt;PasteData&gt;
 
-获取剪贴板的内容和进度，使用Promise异步回调，不支持对文件夹的拷贝。对于大文件拷贝操作，建议设置进度监听以跟踪拷贝进度，避免在UI线程长时间等待；建议合理设置目标路径以确保有足够的存储空间。适用于大文件粘贴场景。在此场景下，可通过此回调显示拷贝进度，或监听拷贝过程以便在必要时取消操作。从API version 26.1.0开始，若剪贴板内容为流式文件复制的数据，此接口会从复制端按需获取文件内容并写入destUri指定的目标路径。
+获取剪贴板的内容和进度，使用Promise异步回调，不支持对文件夹的拷贝。对于大文件拷贝操作，建议设置进度监听以跟踪拷贝进度，避免在UI线程长时间等待；建议合理设置目标路径以确保有足够的存储空间。适用于大文件粘贴场景。在此场景下，可通过此回调显示拷贝进度，或监听拷贝过程以便在必要时取消操作。
 
 应用使用自定义控件访问剪贴板内容需[申请访问剪贴板权限](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md)。应用[使用粘贴控件](../../security/AccessToken/pastebutton.md)访问剪贴板内容，无需申请权限。
 
