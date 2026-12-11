@@ -53,11 +53,11 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // 完整的明文被拆分为input1和input2
   let input1: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from('This is Sign test plan1', 'utf-8').buffer) };
   let input2: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from('This is Sign test plan2', 'utf-8').buffer) };
-  
+
   async function signMessagePromise(priKey: cryptoFramework.PriKey) {
     let signAlg = 'RSA1024|PKCS1|SHA256';
     let signer = cryptoFramework.createSign(signAlg);
@@ -66,7 +66,7 @@
     let signData = await signer.sign(input2);
     return signData;
   }
-  
+
   async function verifyMessagePromise(signMessageBlob: cryptoFramework.DataBlob, pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA1024|PKCS1|SHA256';
     let verifier = cryptoFramework.createVerify(verifyAlg);
@@ -76,7 +76,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   async function main() {
     try {
       let keyGenAlg = 'RSA1024';
@@ -106,11 +106,11 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // 完整的明文被拆分为input1和input2
   let input1: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from('This is Sign test plan1', 'utf-8').buffer) };
   let input2: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from('This is Sign test plan2', 'utf-8').buffer) };
-  
+
   function signMessageSync(priKey: cryptoFramework.PriKey) {
     let signAlg = 'RSA1024|PKCS1|SHA256';
     let signer = cryptoFramework.createSign(signAlg);
@@ -119,7 +119,7 @@
     let signData = signer.signSync(input2);
     return signData;
   }
-  
+
   function verifyMessageSync(signMessageBlob: cryptoFramework.DataBlob, pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA1024|PKCS1|SHA256';
     let verifier = cryptoFramework.createVerify(verifyAlg);
@@ -129,7 +129,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   function main() {
     try {
       let keyGenAlg = 'RSA1024';
@@ -189,7 +189,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   async function signMessagePromise(priKey: cryptoFramework.PriKey, digestBlob: cryptoFramework.DataBlob) {
     let signAlg = 'RSA1024|PKCS1|SHA256|OnlySign';
     let signer = cryptoFramework.createSign(signAlg);
@@ -197,7 +197,7 @@
     let signData = await signer.sign(digestBlob);
     return signData;
   }
-  
+
   async function verifyMessagePromise(digestBlob: cryptoFramework.DataBlob, signMessageBlob: cryptoFramework.DataBlob,
     pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA1024|PKCS1|SHA256|OnlyVerify';
@@ -207,7 +207,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   async function main() {
     try {
       let messageData: cryptoFramework.DataBlob =
@@ -243,7 +243,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function signMessageSync(priKey: cryptoFramework.PriKey, digestBlob: cryptoFramework.DataBlob) {
     let signAlg = 'RSA1024|PKCS1|SHA256|OnlySign';
     let signer = cryptoFramework.createSign(signAlg);
@@ -251,7 +251,7 @@
     let signData = signer.signSync(digestBlob);
     return signData;
   }
-  
+
   function verifyMessageSync(digestBlob: cryptoFramework.DataBlob, signMessageBlob: cryptoFramework.DataBlob,
     pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA1024|PKCS1|SHA256|OnlyVerify';
@@ -261,7 +261,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   function main() {
     try {
       let messageData: cryptoFramework.DataBlob =
@@ -319,10 +319,9 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
-  // 完整的明文被拆分为input1和input2
+
   let input1: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from('This is Sign test plan1', 'utf-8').buffer) };
-  
+
   async function signMessagePromise(priKey: cryptoFramework.PriKey) {
     let signAlg = 'RSA1024|PKCS1|NoHash|OnlySign';
     let signer = cryptoFramework.createSign(signAlg);
@@ -330,7 +329,7 @@
     let signData = await signer.sign(input1);
     return signData;
   }
-  
+
   async function verifyMessagePromise(signMessageBlob: cryptoFramework.DataBlob, pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA1024|PKCS1|NoHash|Recover';
     let verifier = cryptoFramework.createVerify(verifyAlg);
@@ -338,7 +337,7 @@
     let rawSignData = await verifier.recover(signMessageBlob);
     return rawSignData;
   }
-  
+
   async function main() {
     try {
       let keyGenAlg = 'RSA1024';
@@ -368,10 +367,9 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
-  // 完整的明文被拆分为input1和input2
+
   let input1: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from('This is Sign test plan1', 'utf-8').buffer) };
-  
+
   function signMessageSync(priKey: cryptoFramework.PriKey) {
     let signAlg = 'RSA1024|PKCS1|NoHash|OnlySign';
     let signer = cryptoFramework.createSign(signAlg);
@@ -379,7 +377,7 @@
     let signData = signer.signSync(input1);
     return signData;
   }
-  
+
   function verifyMessageSync(signMessageBlob: cryptoFramework.DataBlob, pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA1024|PKCS1|NoHash|Recover';
     let verifier = cryptoFramework.createVerify(verifyAlg);
@@ -387,7 +385,7 @@
     let rawSignData = verifier.recoverSync(signMessageBlob);
     return rawSignData;
   }
-  
+
   function main() {
     try {
       let keyGenAlg = 'RSA1024';
@@ -443,7 +441,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   async function signMessageBySegment(priKey: cryptoFramework.PriKey, plainText: Uint8Array) {
     let signAlg = 'RSA1024|PKCS1|SHA256';
     let signer = cryptoFramework.createSign(signAlg);
@@ -459,7 +457,7 @@
     let signData = await signer.sign(null);
     return signData;
   }
-  
+
   async function verifyMessageBySegment(pubKey: cryptoFramework.PubKey, plainText: Uint8Array,
     signMessageBlob: cryptoFramework.DataBlob) {
     let verifyAlg = 'RSA1024|PKCS1|SHA256';
@@ -477,7 +475,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   async function rsaSignatureBySegment() {
     try {
       let message = 'This is a long plainText! This is a long plainText! This is a long plainText!' +
@@ -516,7 +514,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function signMessageBySegment(priKey: cryptoFramework.PriKey, plainText: Uint8Array) {
     let signAlg = 'RSA1024|PKCS1|SHA256';
     let signer = cryptoFramework.createSign(signAlg);
@@ -532,7 +530,7 @@
     let signData = signer.signSync(null);
     return signData;
   }
-  
+
   function verifyMessageBySegment(pubKey: cryptoFramework.PubKey, plainText: Uint8Array,
     signMessageBlob: cryptoFramework.DataBlob) {
     let verifyAlg = 'RSA1024|PKCS1|SHA256';
@@ -550,7 +548,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   function rsaSignatureBySegment() {
     try {
       let message = 'This is a long plainText! This is a long plainText! This is a long plainText!' +
@@ -621,7 +619,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // 根据密钥参数属性构造RSA非对称密钥对密钥参数
   function genRsaKeyPairSpec(nIn: bigint, eIn: bigint, dIn: bigint) {
     let rsaCommSpec: cryptoFramework.RSACommonParamsSpec = {
@@ -638,7 +636,7 @@
     };
     return rsaKeyPairSpec;
   }
-  
+
   // 生成RSA2048密钥对参数
   function genRsa2048KeyPairSpec(): cryptoFramework.RSAKeyPairSpec {
     let nIn =
@@ -656,7 +654,7 @@
         '26b3738695e2dd1a0a98a14247c65d8a7ee79432a092cb0721a12df798e44f7cfce0c498147a9b1');
     return genRsaKeyPairSpec(nIn, eIn, dIn);
   }
-  
+
   async function verifyMessagePSS() {
     try {
       // 完整的明文被拆分为input1和input2
@@ -724,7 +722,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // 根据密钥参数属性构造RSA非对称密钥对密钥参数
   function genRsaKeyPairSpec(nIn: bigint, eIn: bigint, dIn: bigint) {
     let rsaCommSpec: cryptoFramework.RSACommonParamsSpec = {
@@ -741,7 +739,7 @@
     };
     return rsaKeyPairSpec;
   }
-  
+
   // 生成RSA2048密钥对参数
   function genRsa2048KeyPairSpec(): cryptoFramework.RSAKeyPairSpec {
     let nIn =
@@ -759,7 +757,7 @@
         'e72126b3738695e2dd1a0a98a14247c65d8a7ee79432a092cb0721a12df798e44f7cfce0c498147a9b1');
     return genRsaKeyPairSpec(nIn, eIn, dIn);
   }
-  
+
   function verifyMessagePSSSync() {
     try {
       // 完整的明文被拆分为input1和input2
@@ -857,7 +855,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   async function signMessagePromise(priKey: cryptoFramework.PriKey, digestBlob: cryptoFramework.DataBlob) {
     let signAlg = 'RSA|PSS|SHA256|MGF1_SHA256|OnlySign';
     let signer = cryptoFramework.createSign(signAlg);
@@ -865,7 +863,7 @@
     let signData = await signer.sign(digestBlob);
     return signData;
   }
-  
+
   async function verifyMessagePromise(digestBlob: cryptoFramework.DataBlob, signMessageBlob: cryptoFramework.DataBlob,
     pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA|PSS|SHA256|MGF1_SHA256|OnlyVerify';
@@ -875,7 +873,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   async function main() {
     try {
       let messageData: cryptoFramework.DataBlob =
@@ -911,7 +909,7 @@
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function signMessageSync(priKey: cryptoFramework.PriKey, digestBlob: cryptoFramework.DataBlob) {
     let signAlg = 'RSA|PSS|SHA256|MGF1_SHA256|OnlySign';
     let signer = cryptoFramework.createSign(signAlg);
@@ -919,7 +917,7 @@
     let signData = signer.signSync(digestBlob);
     return signData;
   }
-  
+
   function verifyMessageSync(digestBlob: cryptoFramework.DataBlob, signMessageBlob: cryptoFramework.DataBlob,
     pubKey: cryptoFramework.PubKey) {
     let verifyAlg = 'RSA|PSS|SHA256|MGF1_SHA256|OnlyVerify';
@@ -929,7 +927,7 @@
     console.info('verify result: ' + res);
     return res;
   }
-  
+
   function main() {
     try {
       let messageData: cryptoFramework.DataBlob =

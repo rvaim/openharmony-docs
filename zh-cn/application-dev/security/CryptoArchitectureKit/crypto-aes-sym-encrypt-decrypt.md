@@ -486,7 +486,7 @@ AES（CCM模式）解密失败返回错误码17630001可参考[使用AES-CCM算�
     return aeadParamsSpec;
   }
 
-    let aeadParams = genCcmAeadParamsSpec();
+  let aeadParams = genCcmAeadParamsSpec();
 
   // 加密消息
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
@@ -557,7 +557,7 @@ AES（CCM模式）解密失败返回错误码17630001可参考[使用AES-CCM算�
     return aeadParamsSpec;
   }
 
-    let aeadParams = genCcmAeadParamsSpec();
+  let aeadParams = genCcmAeadParamsSpec();
 
   // 加密消息
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
@@ -1261,8 +1261,8 @@ AES（GCM模式）解密失败返回错误码17630001可参考[使用AES-GCM算�
 
   export async function aesXTS() : Promise<string> {
     try {
-      let symGenerator = cryptoFramework.createSymKeyGenerator('AES256')
-      let symKey = await symGenerator.generateSymKey()
+      let symGenerator = cryptoFramework.createSymKeyGenerator('AES256');
+      let symKey = await symGenerator.generateSymKey();
       let message = 'This is a xts encrypt decrypt test';
       let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
       let encryptText = await encryptMessagePromise(symKey, plainText);
@@ -1326,8 +1326,8 @@ AES（GCM模式）解密失败返回错误码17630001可参考[使用AES-GCM算�
 
   export function aesXTS() : string {
     try {
-      let symGenerator = cryptoFramework.createSymKeyGenerator('AES256')
-      let symKey = symGenerator.generateSymKeySync()
+      let symGenerator = cryptoFramework.createSymKeyGenerator('AES256');
+      let symKey = symGenerator.generateSymKeySync();
       let message = 'This is a xts encrypt decrypt test';
       let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
       let encryptText = encryptMessage(symKey, plainText);
