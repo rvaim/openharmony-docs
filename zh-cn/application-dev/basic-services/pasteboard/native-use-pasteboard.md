@@ -54,10 +54,10 @@
 
     <!-- @[pasteboard_native1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/pasteboard/pasteboard_NDK_sample/entry/src/main/cpp/CMakeLists.txt) -->
     
-   ```CMake
+   ```Text
    # CMakeLists.txt中添加以下lib
-   libudmf.so
-   libpasteboard.so
+   target_link_libraries(entry PUBLIC libudmf.so
+       PUBLIC libpasteboard.so)
    ```
 
 2. 引用头文件。
