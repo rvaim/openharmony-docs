@@ -5,11 +5,11 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c258a89968283d0dae7e40620fcbe92153aed300 translatedAt=2026-10-30T03:21:54.377Z pushedAt=2026-10-30T03:21:54.377Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Introduction
 
-MDM Kit provides capabilities for [MDM apps](./mdm-kit-term.md#mdm-app), including enterprise device management and event listening, application management, feature restriction management, security management, device settings, device control, device information acquisition, hardware peripheral management, system management, and network management. For details about the APIs, see <!--RP7--> the API reference<!--RP7End-->.
+MDM Kit provides capabilities for [MDM apps](./mdm-kit-term.md#mdm-app), including enterprise device management and event listening, application management, feature restriction management, security management, device settings, device control, device information acquisition, hardware peripheral management, system management, and network management.
 
 A device administrator application is an application with the [EnterpriseAdminExtensionAbility](./mdm-kit-admin.md).
 

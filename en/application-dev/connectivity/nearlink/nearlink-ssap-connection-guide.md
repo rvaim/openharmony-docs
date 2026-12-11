@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Service management and interaction between NearLink devices are implemented based on the SparkLink Service Access Protocol (SSAP). This protocol defines the structure, discovery, and access process of services, as well as the signaling used in the process, enabling NearLink devices to interconnect at the service layer. An application can participate as a server or a client:
 
@@ -247,7 +247,7 @@ The following table lists the APIs for SSAP client connection. For the complete 
     }
     ```
 
-4. Subscribe to connection state change events.
+4. Subscribe to connection state change events. When you no longer need the events, call [offConnectionStateChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offconnectionstatechange) to unsubscribe.
 
     <!-- @[ssap_client_on_conn_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/SsapClientPage.ets) -->
     
@@ -263,7 +263,7 @@ The following table lists the APIs for SSAP client connection. For the complete 
     }
     ```
 
-5. Subscribe to property change events. When you no longer need to subscribe to events, call [offConnectionStateChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offconnectionstatechange) and [offPropertyChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offpropertychange) to unsubscribe.
+5. Subscribe to property change events. When you no longer need the events, call [offPropertyChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offpropertychange) to unsubscribe.
 
     <!-- @[ssap_client_on_property_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/SsapClientPage.ets) -->
     

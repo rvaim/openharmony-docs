@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=2ea9b709bed00179a945d11bf51301e80dee138a translatedAt=2026-12-03T08:02:41.002Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
 
 ## Delegable Policy List
 For administrator permission management, you can delegate device policy configuration to other applications. The following policies can be delegated.

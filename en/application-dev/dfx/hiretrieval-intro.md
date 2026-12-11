@@ -6,7 +6,7 @@
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=93660783cda81c6a66669c7bc215e6da819f14ee translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a5d20de232550369ffec4367b2c6284d8cdde255 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 

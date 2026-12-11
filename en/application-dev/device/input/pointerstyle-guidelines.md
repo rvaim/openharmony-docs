@@ -1,4 +1,4 @@
-# Mouse Pointer Development
+# Setting the Mouse Pointer
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -6,7 +6,7 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=f50c3a1f18c0c8b36cdad0ca51157de162b9d5ab translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=d80230af964c5bba2ce513835d7401f385ae970b translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## When to Use
 

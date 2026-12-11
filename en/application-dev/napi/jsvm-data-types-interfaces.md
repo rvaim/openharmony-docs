@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
+<!-- md-trans-meta sourceCommit=710906ad8228d7043d4cd44be5401aef33ed925d translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
 ## Data Types
 
@@ -25,32 +25,32 @@ Each time a JSVM-API function is called, a value of **JSVM_Status** is returned 
 
 ```c++
     typedef enum {
-        JSVM_OK,                              /* Successful. */
-        JSVM_INVALID_ARG,                     /* Invalid parameter status. */
-        JSVM_OBJECT_EXPECTED,                 /* An object is expected. */
-        JSVM_STRING_EXPECTED,                 /* A string is expected. */
-        JSVM_NAME_EXPECTED,                   /* A name is expected. */
-        JSVM_FUNCTION_EXPECTED,               /* A function is expected. */
-        JSVM_NUMBER_EXPECTED,                 /* A number is expected. */
-        JSVM_BOOL_EXPECTED,                   /* A Boolean value is expected. */
-        JSVM_ARRAY_EXPECTED,                  /* An array is expected. */
-        JSVM_GENERIC_FAILURE,                 /* General failure status. */
-        JSVM_PENDING_EXCEPTION,               /* Pending exception. */
-        JSVM_CANCELLED,                       /* Canceled */
-        JSVM_ESCAPE_CALLED_TWICE,             /* Escape is called twice. */
-        JSVM_HANDLE_SCOPE_MISMATCH,           /* Handle scope does not match. */
-        JSVM_CALLBACK_SCOPE_MISMATCH,         /* Callback scope does not match. */
+        JSVM_OK,                              /* The operation succeeded. */
+        JSVM_INVALID_ARG,                     /* Invalid argument. */
+        JSVM_OBJECT_EXPECTED,                 /* An object was expected. */
+        JSVM_STRING_EXPECTED,                 /* A string was expected. */
+        JSVM_NAME_EXPECTED,                   /* A name was expected. */
+        JSVM_FUNCTION_EXPECTED,               /* A function was expected. */
+        JSVM_NUMBER_EXPECTED,                 /* A number was expected. */
+        JSVM_BOOLEAN_EXPECTED,                /* A Boolean was expected. */
+        JSVM_ARRAY_EXPECTED,                  /* An array was expected. */
+        JSVM_GENERIC_FAILURE,                 /* A generic failure occurred. */
+        JSVM_PENDING_EXCEPTION,               /* An exception is pending. */
+        JSVM_CANCELLED,                       /* The operation was canceled. */
+        JSVM_ESCAPE_CALLED_TWICE,             /* Escape was called twice. */
+        JSVM_HANDLE_SCOPE_MISMATCH,           /* The handle scope does not match. */
+        JSVM_CALLBACK_SCOPE_MISMATCH,         /* The callback scope does not match. */
         JSVM_QUEUE_FULL,                      /* The queue is full. */
-        JSVM_CLOSING,                         /* Closing. */
-        JSVM_BIGINT_EXPECTED,                 /* Expected to pass in a BigInt type. */
-        JSVM_DATE_EXPECTED,                   /* A date is expected. */
-        JSVM_ARRAYBUFFER_EXPECTED,            /* An ArrayBuffer is expected. */
-        JSVM_DETACHABLE_ARRAYBUFFER_EXPECTED, /* A detachable ArrayBuffer is expected. */
+        JSVM_CLOSING,                         /* The environment is closing. */
+        JSVM_BIGINT_EXPECTED,                 /* A BigInt was expected. */
+        JSVM_DATE_EXPECTED,                   /* A Date was expected. */
+        JSVM_ARRAYBUFFER_EXPECTED,            /* An ArrayBuffer was expected. */
+        JSVM_DETACHABLE_ARRAYBUFFER_EXPECTED, /* A detachable ArrayBuffer was expected. */
         JSVM_WOULD_DEADLOCK,                  /* The operation would cause a deadlock. */
         JSVM_NO_EXTERNAL_BUFFERS_ALLOWED,     /* External buffers are not allowed. */
-        JSVM_CANNOT_RUN_JS,                   /* JS cannot be executed. */
+        JSVM_CANNOT_RUN_JS,                   /* JavaScript cannot be executed. */
         JSVM_INVALID_TYPE,                    /* Invalid type. */
-        JSVM_JIT_MODE_EXPECTED,                /* JIT mode is expected. */
+        JSVM_JIT_MODE_EXPECTED,                /* JIT mode was expected. */
     } JSVM_Status;
 ```
 

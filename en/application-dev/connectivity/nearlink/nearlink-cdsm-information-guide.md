@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Overview
 
@@ -27,7 +27,7 @@ The following describes how to obtain CDS information, actively query informatio
 
 | API | Description |
 | -------- | -------- |
-| createCdsmClient(address: string): CdsmClient | Creates a CDS client instance. |
+| createCdsmClient(address: string): CdsmClient | Creates a CDSM client instance. |
 | getCdsmInfo(): CdsmInfo | Actively queries the information of all member devices in the CDS. |
 | onCdsmInfoChange(callback: Callback&lt;CdsmInfo&gt;): void | Subscribes to the CDS information change event of a remote device. This API uses an asynchronous callback. |
 | offCdsmInfoChange(callback?: Callback&lt;CdsmInfo&gt;): void | Unsubscribes from the CDS information change event of a remote device. This API uses an asynchronous callback. |
@@ -53,7 +53,7 @@ The following describes how to obtain CDS information, actively query informatio
     let deviceAddress: string;
     ```
 
-3. Create a CDS client instance.
+3. Create a CDSM client instance.
 
     <!-- @[cdsm_create_client](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/CdsmPage.ets) -->
     

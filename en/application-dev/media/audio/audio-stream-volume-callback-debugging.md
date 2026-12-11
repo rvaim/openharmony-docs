@@ -12,7 +12,7 @@ status: active
 <!--Designer: @songshenke-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=abdddb89a28a71f6d33328cb2509a43082149ff8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 When implementing volume change listening, you may encounter issues such as errors when registering a callback, the callback never being triggered, or the callback continuing to trigger after it is canceled. This document describes common issues related to the [on('streamVolumeChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#onstreamvolumechange20)/[off('streamVolumeChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#offstreamvolumechange20) callback APIs, including the relevant background knowledge, issue symptoms, and locating methods, and provides a directly comparable locating process to help you quickly troubleshoot and resolve issues.
 
@@ -62,7 +62,7 @@ Troubleshoot the issue in the following order. At each step, first check the obs
 
 2. Confirm whether the callback reference is actually saved.
 
-   If the `on` call does not report an error but the callback never triggers, check in the following order: registration log → `off` log → callback list status.
+   If the `on` call does not report an error but the callback never triggers, check in the following order: registration log → `on` call log → callback list status.
 
    The check items are as follows:
 
@@ -112,7 +112,7 @@ Troubleshoot the issue in the following order. At each step, first check the obs
    - Instance consistency of `on`/`off`: If `on` is registered on instance A and `off` is called on instance B, the cancellation does not take effect and the callback still triggers. During troubleshooting, confirm whether the instance references saved by the service are consistent.
    - Multiple-instance scenario: If multiple `AudioVolumeManager` instances are created in the same application, ensure that each instance manages its callbacks independently and avoid mixing `on` and `off` across instances.
 
-## Related Topics
+## Related Resources
 
 - [Audio Playback Development](audio-playback-overview.md)
 - [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)

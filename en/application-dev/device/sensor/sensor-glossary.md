@@ -1,38 +1,37 @@
 # Glossary
-
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=dbd6beaf49d9b240df66ac948d42843eb0eb17b4 translatedAt=2026-11-03T07:23:49.028Z pushedAt=2026-11-03T07:23:49.028Z -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=8c75259d212592fcf009846edc623807b82243fd translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## C
 
-### continuous
+### Continuous Vibration (Continuous)
 
 One of the vibration event types in a custom vibration configuration file. It is capable of outputting strong, powerful vibration for a long duration, and you can configure the vibration curve through `Curve` to adjust the intensity and frequency.
 
 ## D
 
-### Dynamic Vibrator
-
-Multiple vibrators that are external to the device and support independent control. They can be flexibly managed based on information such as the device connection status and vibrator status, and are commonly used in external devices such as gamepads, remote controls, and external vibrators.
-
 ### Dynamic Sensor
 
 An external sensor that supports dynamic connection. Its module capabilities allow fine-grained control of each dynamic sensor.
 
+### Dynamic Vibrator
+
+Multiple vibrators that are external to the device and support independent control. They can be flexibly managed based on information such as the device connection status and vibrator status, and are commonly used in external devices such as gamepads, remote controls, and external vibrators.
+
 ## L
-
-### Local Vibrator
-
-A vibrator built into the device, such as a rotor vibrator or linear vibrator.
 
 ### Local Sensor
 
 A sensor built into the device, such as an accelerometer, gyroscope, or temperature sensor.
+
+### Local Vibrator
+
+A vibrator built into the device, such as a rotor vibrator or linear vibrator.
 
 ## P
 
@@ -42,6 +41,6 @@ A vibration effect triggered by a built-in system `EffectId`, suitable for speci
 
 ## T
 
-### transient
+### Transient Vibration (Transient)
 
 One of the vibration event types in a custom vibration configuration file. The vibration is crisp and forceful, with a short duration.

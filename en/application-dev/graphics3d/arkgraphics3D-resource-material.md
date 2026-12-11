@@ -13,8 +13,7 @@ status: active
 <!--Designer: @zdustc-->
 <!--Tester: @dongchao01-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=99d9dfdb15c27a9f11b4d4ea5d78e8d33f4eb115 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
-
+<!-- md-trans-meta sourceCommit=9d18ae618fcd8486cf69dd4c4373b8915998ecbc translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Materials are essential resources that define the visual appearance of an object's surface. They determine how an object interacts with light, thereby affecting its final rendering result, such as color, metallic appearance, and roughness.
 
@@ -29,11 +28,15 @@ ArkGraphics 3D allows you to create custom shaders. By customizing shaders, you 
 Shaders are typically used with **MaterialType.SHADER** materials and are an important means of achieving customized rendering. They require a name and sandbox path for creation. Once created, they can be bound to materials to replace the default rendering behavior.
 
 ## Material Types
-Material types in ArkGraphics 3D are specified using the enum [MaterialType](../reference/apis-arkgraphics3d/js-apis-inner-scene-resources.md#materialtype). Currently, the following two types are supported:
+Material types in ArkGraphics 3D are specified using the enum [MaterialType](../reference/apis-arkgraphics3d/js-apis-inner-scene-resources.md#materialtype). Currently, the following four types are supported:
 
 - **MaterialType.SHADER**: This material type is based on shaders and supports binding custom shaders. You can use custom rendering programs to achieve personalized visual effects. It is suitable for advanced graphics rendering needs.
 
 - **MaterialType.METALLIC_ROUGHNESS**: This is a standard PBR material type based on the metallic-roughness model. It conforms to the glTF material specification and is suitable for quickly building realistic rendering effects. It supports setting common properties such as base color, metallic appearance, roughness, and normal mapping.
+
+- **MaterialType.UNLIT**: A material type unaffected by lighting, supported since API version 23. Parameters such as the base color directly determine the final color. The material does not participate in scene lighting calculations. Use it for UI elements, self-illuminating signs, solid-color backgrounds, and other objects that do not need a lighting response.
+
+- **MaterialType.OCCLUSION**: An occlusion material type supported since API version 23. It can occlude other objects in the scene, but it does not occlude the environment or affect environment visibility. Use it for effects such as masking, culling, and hiding regions.
 
 Materials are created by calling [SceneResourceFactory.createMaterial()](../reference/apis-arkgraphics3d/js-apis-inner-scene.md#creatematerial), which requires specifying the material name and type. Different material types support different parameter configurations. You can choose as needed to achieve the desired rendering effect.
 
@@ -76,7 +79,7 @@ All materials have the following basic properties (such as **materialType**, **s
   Use case: Render a 3D object's mesh in wireframe mode to inspect its modeling structure.
 
 ### PBR Material Properties
-The metallic-roughness material based on PBR rendering, which conforms to the glTF standard, is implemented by setting [MetallicRoughnessMaterial](../reference/apis-arkgraphics3d/js-apis-inner-scene-resources.md#metallicroughnessmaterial20). Each property is encapsulated using the [MaterialProperty](../reference/apis-arkgraphics3d/js-apis-inner-scene-resources.md#materialproperty20) type, supporting binding textures and setting factor values. Specific properties include:
+Since API version 20, you can configure PBR material properties. Use [MetallicRoughnessMaterial](../reference/apis-arkgraphics3d/js-apis-inner-scene-resources.md#metallicroughnessmaterial20) to configure a glTF-compliant, physically based metallic-roughness material. Each property uses [MaterialProperty](../reference/apis-arkgraphics3d/js-apis-inner-scene-resources.md#materialproperty20) and supports binding a texture and setting a factor value. The available properties are as follows:
 
 - **baseColor**: base color and transparency, including texture and corresponding factor, used to define the main color of the material surface.
 

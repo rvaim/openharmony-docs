@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=17e174502c598422c01a3c341642fded9a75c0a2 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=e969f8bcef4f485ddfab41a0d8743f9d142088bd translatedAt=2026-12-11T06:24:18.361Z nl=2 -->
 
 Starting from API version 10, low-latency audio playback is available.
 
@@ -100,7 +100,7 @@ Currently, OHAudio supports three modes: normal mode (**AUDIOSTREAM_LATENCY_MODE
 
 4. Query the actual operating status of low-latency mode.
 
-    After creating and starting the stream, call [OH_AudioRenderer_GetFastStatus()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_getfaststatus) to check whether the playback stream is operating in low-latency mode. The returned **OH_AudioStream_FastStatus** value is **AUDIOSTREAM_FASTSTATUS_NORMAL** for normal mode, **AUDIOSTREAM_FASTSTATUS_FAST** for low-latency mode, or **AUDIOSTREAM_FASTSTATUS_ULTRA_FAST** for ultra-low-latency mode (available as a return value since API version 26.1.0).
+    After creating and starting the stream, call [OH_AudioRenderer_GetFastStatus()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_getfaststatus) to check whether the playback stream is operating in low-latency mode. The output parameter `fastStatus` returns an **OH_AudioStream_FastStatus** value: **AUDIOSTREAM_FASTSTATUS_NORMAL** for normal mode, **AUDIOSTREAM_FASTSTATUS_FAST** for low-latency mode, or **AUDIOSTREAM_FASTSTATUS_ULTRA_FAST** for ultra-low-latency mode (available since API version 26.1.0).
     <!-- @[Render_GetFastStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleC/entry/src/main/cpp/renderer.cpp) -->
 
     ``` C++
@@ -154,7 +154,7 @@ Currently, OHAudio supports three modes: normal mode (**AUDIOSTREAM_LATENCY_MODE
 
 5. Query the actual operating status of ultra-low-latency mode.
 
-    After creating and starting the stream, call [OH_AudioRenderer_GetFastStatus()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_getfaststatus) to check whether the playback stream is operating in ultra-low-latency mode. The returned **OH_AudioStream_FastStatus** value is **AUDIOSTREAM_FASTSTATUS_NORMAL** for normal mode, **AUDIOSTREAM_FASTSTATUS_FAST** for low-latency mode, or **AUDIOSTREAM_FASTSTATUS_ULTRA_FAST** for ultra-low-latency mode (available as a return value since API version 26.1.0).
+    After creating and starting the stream, call [OH_AudioRenderer_GetFastStatus()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_getfaststatus) to check whether the playback stream is operating in ultra-low-latency mode. The output parameter `fastStatus` returns an **OH_AudioStream_FastStatus** value: **AUDIOSTREAM_FASTSTATUS_NORMAL** for normal mode, **AUDIOSTREAM_FASTSTATUS_FAST** for low-latency mode, or **AUDIOSTREAM_FASTSTATUS_ULTRA_FAST** for ultra-low-latency mode (available since API version 26.1.0).
     <!-- @[Render_GetUltraFastStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleC/entry/src/main/cpp/renderer.cpp) -->
 
     ``` C++
@@ -228,3 +228,8 @@ static OH_AudioData_Callback_Result MyOnWriteData_New(
     >
     > The execution of audio stream control APIs is time-consuming (for example, a single execution of **OH_AudioRenderer_Stop** generally takes more than 50 ms as it needs to play through the cache). Direct calls to these APIs on the main thread should be avoided to prevent interface display freezes.
 
+
+## Related Resources
+
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)
+- [Low-Latency Audio Recording (C/C++)](audio-fast-recording.md)

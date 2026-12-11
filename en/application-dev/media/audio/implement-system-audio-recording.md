@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6d3563b7e135ee0700f2755ca6b80af75a7fc910 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3644ebef14bfd118d066a940438deba3a1245137 translatedAt=2026-12-11T06:54:38.897Z nl=1 -->
 
 Starting from API version 26.0.0, Audio Kit supports recording system audio using AudioCapturer (ArkTS) or OH_AudioCapturer (C/C++). This topic describes how to implement this feature.
 
@@ -23,7 +23,7 @@ When creating an AudioCapturer, configure the internal recording mode through `p
 
 After configuring the internal recording mode, start it through `requestPlaybackCaptureStart()` or `OH_AudioCapturer_RequestPlaybackCaptureStart()` respectively. Starting through `start()` or `OH_AudioCapturer_Start()` is not supported.
 
-If you need to record the screen and system audio at the same time, see [Using AVScreenCapture in Basic Scenarios](../media/avscreencapture-c-basic-process.md).
+If you need to record the screen and system audio at the same time, see [Basic AVScreenCapture Recording Workflow (C/C++)](../media/avscreencapture-c-basic-process.md).
 
 ## How to Develop
 
@@ -73,8 +73,8 @@ The following ArkTS example contains code snippets. Based on your actual service
    | -------- | -------- |
    | `MODE_DEFAULT` | Default mode, which records most audio streams, excluding tone streams and privacy streams. |
    | `MODE_MEDIA` | Media mode, which records media, voice message, and unknown-type audio streams. |
-   | `MODE_EXCLUDING_SELF` | Exclude-self mode, which records audio streams other than those played by the app itself. |
-   | `MODE_MEDIA \| MODE_EXCLUDING_SELF` | Records media audio while excluding the audio played by the app itself. |
+   | `MODE_EXCLUDING_SELF` | Exclude-self mode. Does not capture audio played by the process that starts internal recording. |
+   | `MODE_MEDIA \| MODE_EXCLUDING_SELF` | Records only media audio and excludes audio played by the process that starts internal recording. |
 
    > **NOTE**
    >
@@ -82,27 +82,8 @@ The following ArkTS example contains code snippets. Based on your actual service
 
    <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) -->
    ``` TypeScript
-   let audioStreamInfo: audio.AudioStreamInfo = {
-     samplingRate: audio.AudioSamplingRate.SAMPLE_RATE_48000,
-     channels: audio.AudioChannel.CHANNEL_2,
-     sampleFormat: audio.AudioSampleFormat.SAMPLE_FORMAT_S16LE,
-     encodingType: audio.AudioEncodingType.ENCODING_TYPE_RAW
-   };
-
-   let audioCapturerInfo: audio.AudioCapturerInfo = {
-     source: audio.SourceType.SOURCE_TYPE_MIC,
-     capturerFlags: 0
-   };
-
-   let audioCapturerOptions: audio.AudioCapturerOptions = {
-     streamInfo: audioStreamInfo,
-     capturerInfo: audioCapturerInfo,
-     playbackCaptureMode: audio.AudioPlaybackCaptureMode.MODE_MEDIA |
-       audio.AudioPlaybackCaptureMode.MODE_EXCLUDING_SELF
-   };
-
-   let audioCapturer: audio.AudioCapturer | undefined =
-     await audio.createAudioCapturer(audioCapturerOptions);
+   playbackCaptureMode: audio.AudioPlaybackCaptureMode.MODE_MEDIA |
+     audio.AudioPlaybackCaptureMode.MODE_EXCLUDING_SELF
    ```
 
 3. Call [on('readData')](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#onreaddata11) to subscribe to the audio data read callback.
@@ -120,12 +101,10 @@ The following ArkTS example contains code snippets. Based on your actual service
 
    <!-- @[PlaybackCaptureReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) -->
    ``` TypeScript
-     private readDataCallback: Callback<ArrayBuffer> = (buffer: ArrayBuffer): void => {
-       readBytes += buffer.byteLength;
-       this.bytes = readBytes;
-     };
-
-   audioCapturer.on('readData', this.readDataCallback);
+   private readDataCallback: Callback<ArrayBuffer> = (buffer: ArrayBuffer): void => {
+     readBytes += buffer.byteLength;
+     this.bytes = readBytes;
+   };
    ```
 
    > **NOTE**
@@ -144,12 +123,6 @@ The following ArkTS example contains code snippets. Based on your actual service
 
    <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) -->
    ``` TypeScript
-   if (audioCapturer === undefined) {
-     return;
-   }
-   // Assign a unique ID to each asynchronous start request to prevent callbacks of old requests from modifying the current state.
-   const requestId: number = ++playbackCaptureRequestId;
-   const capturer: audio.AudioCapturer = audioCapturer;
    capturer.requestPlaybackCaptureStart((state: audio.PlaybackCaptureStartState): void => {
      if (audioCapturer !== capturer || playbackCaptureRequestId !== requestId) {
        return;
@@ -158,10 +131,10 @@ The following ArkTS example contains code snippets. Based on your actual service
      const stateText: string = playbackCaptureStateToText(state);
      if (state === audio.PlaybackCaptureStartState.STATE_SUCCESS) {
        isPlaybackCaptureStarted = true;
-       this.message = `Current status: ${stateText}`;
+       this.message = `Current state: ${stateText}`;
        return;
      }
-     this.message = `Current status: ${stateText}`;
+     this.message = `Current state: ${stateText}`;
      this.releasePlaybackCapture().catch((error: BusinessError): void => {
        console.error(`Release playback capture failed, code is ${error.code}, message is ${error.message}`);
      });
@@ -206,6 +179,7 @@ The following C/C++ examples are code snippets that demonstrate the complete lif
    <!-- @[header_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
    ``` C++
    #include <ohaudio/native_audiocapturer.h>
+   #include <ohaudio/native_audio_stream_manager.h>
    #include <ohaudio/native_audiostreambuilder.h>
    ```
 
@@ -283,103 +257,16 @@ The following C/C++ examples are code snippets that demonstrate the complete lif
    | Internal Recording Mode | Recording Range |
    | -------- | -------- |
    | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_DEFAULT` | Default mode, which records most audio streams, excluding tone streams and privacy streams. |
-   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA` | Media mode, which records media, voice messages, and unknown streams. |
-   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | Exclude-self mode, which records audio streams other than those played by the app itself. |
-   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA \| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | Records media audio while excluding the audio played by the app itself. |
+   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA` | Media mode, which records media, voice messages, and streams of an unknown type. |
+   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | Exclude-self mode. Does not capture audio played by the process that starts internal recording. |
+   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA \| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | Records only media audio and excludes audio played by the process that starts internal recording. |
 
-   When the exclude-self mode is used alone, most audio streams that are allowed to be captured are recorded, excluding the audio played by the app itself. When it is combined with the media mode, only media audio is recorded, excluding the audio played by the app itself.
+   Combining exclude-self mode with media mode narrows capture from most eligible streams to media streams only. The process that starts internal recording remains excluded.
 
    <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
    ``` C++
-   bool ConfigurePlaybackCaptureBuilder(OH_AudioStreamBuilder* builder)
-   {
-       OH_AudioStreamBuilder_SetSamplingRate(builder, PLAYBACK_CAPTURE_SAMPLE_RATE);
-       OH_AudioStreamBuilder_SetChannelCount(builder, PLAYBACK_CAPTURE_CHANNEL_COUNT);
-       OH_AudioStreamBuilder_SetSampleFormat(builder, AUDIOSTREAM_SAMPLE_S16LE);
-       OH_AudioStreamBuilder_SetEncodingType(builder, AUDIOSTREAM_ENCODING_TYPE_RAW);
-       OH_AudioStreamBuilder_SetCapturerReadDataCallback(builder, MyOnPlaybackCaptureReadData, nullptr);
-
-       OH_AudioStream_Result result =
-           OH_AudioStreamBuilder_SetPlaybackCaptureMode(builder, PLAYBACK_CAPTURE_MODE);
-       return result == AUDIOSTREAM_SUCCESS;
-   }
-
-   OH_AudioCapturer* CreatePlaybackCapture()
-   {
-       OH_AudioStreamBuilder* builder = nullptr;
-       OH_AudioStream_Result result =
-           OH_AudioStreamBuilder_Create(&builder, AUDIOSTREAM_TYPE_CAPTURER);
-       if (result != AUDIOSTREAM_SUCCESS || builder == nullptr) {
-           return nullptr;
-       }
-       if (!ConfigurePlaybackCaptureBuilder(builder)) {
-           OH_AudioStreamBuilder_Destroy(builder);
-           return nullptr;
-       }
-
-       OH_AudioCapturer* audioCapturer = nullptr;
-       result = OH_AudioStreamBuilder_GenerateCapturer(builder, &audioCapturer);
-       OH_AudioStreamBuilder_Destroy(builder);
-       if (result != AUDIOSTREAM_SUCCESS || audioCapturer == nullptr) {
-           return nullptr;
-       }
-       return audioCapturer;
-   }
-
-   bool StorePlaybackCapture(OH_AudioCapturer* audioCapturer)
-   {
-       std::lock_guard<std::mutex> lock(g_playbackCaptureMutex);
-       if (g_playbackCaptureCapturer != nullptr) {
-           return false;
-       }
-       g_playbackCaptureCapturer = audioCapturer;
-       g_playbackCaptureStartState.store(-1);
-       g_playbackCaptureReadBytes.store(0);
-       return true;
-   }
-
-   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
-   bool RequestPlaybackCaptureStart(OH_AudioCapturer* audioCapturer)
-   {
-       OH_AudioStream_Result result = OH_AudioCapturer_RequestPlaybackCaptureStart(
-           audioCapturer, MyOnPlaybackCaptureStart, nullptr);
-       if (result == AUDIOSTREAM_SUCCESS) {
-           return true;
-       }
-
-       bool shouldRelease = false;
-       {
-           std::lock_guard<std::mutex> lock(g_playbackCaptureMutex);
-           if (g_playbackCaptureCapturer == audioCapturer) {
-               g_playbackCaptureCapturer = nullptr;
-               shouldRelease = true;
-           }
-       }
-       if (shouldRelease) {
-           OH_AudioCapturer_Release(audioCapturer);
-       }
-       return false;
-   }
-
-   void StartPlaybackCapture()
-   {
-       {
-           std::lock_guard<std::mutex> lock(g_playbackCaptureMutex);
-           if (g_playbackCaptureCapturer != nullptr) {
-               return;
-           }
-       }
-
-       OH_AudioCapturer* audioCapturer = CreatePlaybackCapture();
-       if (audioCapturer == nullptr) {
-           return;
-       }
-       if (!StorePlaybackCapture(audioCapturer)) {
-           OH_AudioCapturer_Release(audioCapturer);
-           return;
-       }
-       RequestPlaybackCaptureStart(audioCapturer);
-   }
+   OH_AudioStream_Result playbackCaptureModeResult =
+       OH_AudioStreamBuilder_SetPlaybackCaptureMode(builder, PLAYBACK_CAPTURE_MODE);
    ```
 
    After `OH_AudioCapturer` is created, the builder is no longer used. Call `OH_AudioStreamBuilder_Destroy()` immediately to release the builder resources. If setting the internal recording mode fails, destroy the builder as well.
@@ -389,7 +276,18 @@ The following C/C++ examples are code snippets that demonstrate the complete lif
    > - `OH_AudioCapturer_RequestPlaybackCaptureStart()` returning `AUDIOSTREAM_SUCCESS` only indicates that the start request is submitted successfully. The internal recording start is successful only when the asynchronous callback returns `AUDIOSTREAM_PLAYBACKCAPTURE_START_STATE_SUCCESS`.
    > - If the user rejects the authorization or the system fails to display the authorization dialog box, the callback returns `AUDIOSTREAM_PLAYBACKCAPTURE_START_STATE_NOT_AUTHORIZED`.
    
-4. Stop and release the internal recording capturer.
+4. Call [OH_AudioCapturer_RequestPlaybackCaptureStart()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_requestplaybackcapturestart) to request the start of internal recording.
+
+   After submitting the request, receive the result through the `MyOnPlaybackCaptureStart` callback.
+
+   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
+
+   ``` C++
+   OH_AudioStream_Result result = OH_AudioCapturer_RequestPlaybackCaptureStart(
+       audioCapturer, MyOnPlaybackCaptureStart, nullptr);
+   ```
+
+5. Stop and release the internal recording capturer.
 
    After the service ends, call [OH_AudioCapturer_Stop()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_stop) to stop capture, and call [OH_AudioCapturer_Release()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_release) to release resources.
 

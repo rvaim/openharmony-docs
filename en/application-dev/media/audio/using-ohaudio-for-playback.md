@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b71426355e60644e174f8bafebdb62c7e63195d6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 OHAudio is a set of C APIs introduced in API version 10. These APIs are normalized in design and support both common and low-latency audio channels. They support the PCM format only and are suitable for applications that implement audio output at the native layer.
 
@@ -428,3 +428,8 @@ Starting from API version 12, using [OH_AudioRenderer_Callbacks](../../reference
 
 <!--RP1-->
 <!--RP1End-->
+
+## Related Resources
+
+- [Low-Latency Audio Playback (C/C++)](audio-fast-playback.md)
+- [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)
