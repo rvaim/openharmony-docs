@@ -54,7 +54,6 @@ BitVector的构造函数。
 let bitVector: collections.BitVector = new collections.BitVector(0); // 初始化BitVector的长度为0
 ```
 
-
 ## push
 
 push(element: number): boolean

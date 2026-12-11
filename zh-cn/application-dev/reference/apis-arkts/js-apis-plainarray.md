@@ -101,7 +101,6 @@ let result = plainArray.isEmpty();
 console.info("result:", result); // result: true
 ```
 
-
 ### has
 
 has(key: number): boolean
@@ -140,7 +139,6 @@ plainArray.add(1, "squirrel");
 let result = plainArray.has(1);
 console.info("result:", result); // result: true
 ```
-
 
 ### get
 
@@ -223,7 +221,6 @@ let result = plainArray.getIndexOfKey(2);
 console.info("result:", result); // result: 1
 ```
 
-
 ### getIndexOfValue
 
 getIndexOfValue(value: T): number
@@ -263,7 +260,6 @@ plainArray.add(2, "sparrow");
 let result = plainArray.getIndexOfValue("squirrel");
 console.info("result:", result);  // result: 0
 ```
-
 
 ### getKeyAt
 
@@ -380,7 +376,6 @@ let newPlainArray = plainArray.clone();
 console.info("result:", newPlainArray.get(1));  // result: squirrel
 ```
 
-
 ### add
 
 add(key: number, value: T): void
@@ -413,7 +408,6 @@ let plainArray = new PlainArray<string>();
 plainArray.add(1, "squirrel");
 console.info("result:", plainArray.get(1));  // result: squirrel
 ```
-
 
 ### remove
 
@@ -454,7 +448,6 @@ plainArray.add(2, "sparrow");
 let result = plainArray.remove(2);
 console.info("result:", result);  // result: sparrow
 ```
-
 
 ### removeAt
 
@@ -540,7 +533,6 @@ let result = plainArray.removeRangeFrom(1, 3);
 console.info("result:", result);  // result: 1
 ```
 
-
 ### setValueAt
 
 setValueAt(index: number, value: T): void
@@ -580,7 +572,6 @@ let result = plainArray.getValueAt(1);
 console.info("result:", result);  // result: 3546
 ```
 
-
 ### toString
 
 toString(): String
@@ -615,7 +606,6 @@ let result = plainArray.toString();
 console.info("result:", result);  // result: 1:squirrel,2:sparrow
 ```
 
-
 ### clear
 
 clear(): void
@@ -644,7 +634,6 @@ plainArray.clear();
 let result = plainArray.isEmpty();
 console.info("result:", result);  // result: true
 ```
-
 
 ### forEach
 
