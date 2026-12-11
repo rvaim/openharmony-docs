@@ -1871,7 +1871,7 @@ OH_Drawing_ErrorCode OH_Drawing_CanvasDrawPixelMapMesh(OH_Drawing_Canvas* cCanva
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当出现cCanvas、pixelMap、vertices等参数为空或传参不符合取值规则的情况时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当顶点或颜色数据拷贝失败时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当出现cCanvas、pixelMap、vertices等参数为空或传参不符合取值规则的情况时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
 
 ### OH_Drawing_CanvasIsOpaque()
 

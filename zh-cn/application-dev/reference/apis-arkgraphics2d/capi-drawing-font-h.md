@@ -772,7 +772,7 @@ OH_Drawing_ErrorCode OH_Drawing_FontTextToGlyphsWithFallback(const OH_Drawing_Fo
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数font、text、typefaceFallbackInfo、infosCount任意一个为空，或者byteLength为0时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当encoding不在枚举范围内时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。<br>当数组内存分配失败时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数font、text、typefaceFallbackInfo、infosCount任意一个为空，或者byteLength为0时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当encoding不在枚举范围内时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。 |
 
 ### OH_Drawing_FontGetWidths()
 
