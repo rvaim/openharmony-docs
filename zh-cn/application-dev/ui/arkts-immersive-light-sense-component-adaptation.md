@@ -66,7 +66,7 @@ Toast支持通过应用级开启、组件级开启方式开启沉浸光感。
 
 组件级开启：Toast支持通过[ShowToastOptions](../reference/apis-arkui/js-apis-promptAction.md#showtoastoptions)中的systemMaterial字段设置沉浸光感效果；未设置systemMaterial字段时，Toast的沉浸式系统材质样式默认取值为THICK。
 
-组件开启沉浸光感的效果请参见[showToast](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showtoast)。
+组件开启沉浸光感的效果请参见[showToast()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showtoast)。
 
 ### 气泡提示（Popup和Tips）
 
