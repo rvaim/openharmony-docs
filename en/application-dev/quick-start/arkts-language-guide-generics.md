@@ -196,7 +196,6 @@ console.info(`${uppercased.join(', ')}`); // 'A, B, C'
 ```
 
 ## Generic Classes and Generic Interfaces
-<a id="generic-classes"></a>
 
 Generic classes create type-safe classes that support multiple data types. Generic interfaces introduce type parameters into contract definitions, allowing one interface to accommodate multiple data types. They are commonly used for abstractions such as callbacks and repositories.
 
