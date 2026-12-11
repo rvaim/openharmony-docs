@@ -455,7 +455,7 @@ Allows a system service or application to connect with embodied robotics kits (M
 
 **Certificate-based authorization**: true
 
-**Since**: 20
+**Valid since**: 20
 
 ## ohos.permission.FORCE_FACTORY_RESET
 
