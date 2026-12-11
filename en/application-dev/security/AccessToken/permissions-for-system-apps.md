@@ -451,7 +451,7 @@ Allows a system service or application to connect with embodied robotics kits (M
 
 **Authorization mode**：system_grant
 
-**Supported devices**：Phone | Tablet
+**Supported devices**：phones | tablets
 
 **Certificate-based authorization**：true
 
