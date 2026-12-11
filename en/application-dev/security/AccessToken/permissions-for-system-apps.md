@@ -447,15 +447,15 @@ Allows an application to call the API for restoring factory settings.
 
 Allows a system service or application to connect with embodied robotics kits (MechanicKit).
 
-**Permission level**：system_basic
+**Permission level**: system_basic
 
-**Authorization mode**：system_grant
+**Authorization mode**: system_grant
 
-**Supported devices**：phones | tablets
+**Supported devices**: phones | tablets
 
-**Certificate-based authorization**：true
+**Certificate-based authorization**: true
 
-**Since**：20
+**Since**: 20
 
 ## ohos.permission.FORCE_FACTORY_RESET
 

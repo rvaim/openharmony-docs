@@ -447,15 +447,15 @@
 
 允许系统服务或系统应用发起与具身机械的连接。
 
-**权限级别**：system_basic
+**权限级别**: system_basic
 
-**授权方式**：系统授权（system_grant）
+**授权方式**: 系统授权（system_grant）
 
-**支持设备**：Phone | Tablet
+**支持设备**: phones | tablets
 
-**是否支持证书授权**：true
+**是否支持证书授权**: true
 
-**起始版本**：20
+**起始版本**: 20
 
 ## ohos.permission.FORCE_FACTORY_RESET
 
