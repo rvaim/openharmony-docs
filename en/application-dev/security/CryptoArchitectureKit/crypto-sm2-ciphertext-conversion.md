@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:37:11.211Z pushedAt=2026-11-23T08:04:48.587Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T03:08:00.030Z pushedAt=2026-12-10T08:34:11.531Z nl=1 -->
 
 The currently supported SM2 ciphertext format is the ASN.1 format defined by the Chinese cryptographic standard, where the parameters are combined in C1C3C2 order. For details about the parameters, see [SM2](crypto-encryption-decryption.md#sm2) in the asymmetric key encryption/decryption algorithm specification.
 
@@ -16,7 +16,7 @@ You can convert the SM2 ciphertext into ASN.1 format based on the SM2 parameters
 
 1. Create an [SM2CipherTextSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sm2ciphertextspec12) instance to specify SM2 ciphertext parameters. If the ciphertext is not in ASN.1 format, you need to obtain the required parameters.
 
-2. Use [genCipherTextBySpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#genciphertextbyspec12) with the **SM2CipherTextSpec** instance to generate the SM2 ciphertext in ASN.1 format.
+2. Call [genCipherTextBySpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#genciphertextbyspec12) with the **SM2CipherTextSpec** instance to generate the SM2 ciphertext in ASN.1 format compliant with the national cryptographic standard.
 
 3. Decrypt the SM2 ciphertext using the **cryptoFramework** APIs.
 
@@ -52,7 +52,7 @@ function testGenCipherTextBySpec() {
 
 1. Check that the SM2 ciphertext is in ASN.1 format.
 
-2. Call [getCipherTextSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getciphertextspec12) to obtain the specific SM2 ciphertext parameters from the standard ciphertext.
+2. Call [getCipherTextSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getciphertextspec12) to obtain the specific SM2 ciphertext parameters from the standard ciphertext.
 
 3. You can combine SM2 parameters based on service requirements to generate SM2 ciphertext in other formats.
 
