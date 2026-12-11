@@ -41,7 +41,7 @@
 | pid | number | 应用的进程ID。 |
 | uid | number | 应用的用户ID。 |
 | exception | object | 异常信息，详见[exception字段说明](#exception字段说明)。 |
-| hilog | string[] | 日志信息。当生成应用无响应事件日志时，从hilog缓冲区中获取最多1000行故障进程日志信息。 |
+| hilog | string[] | 日志信息。当生成应用冻屏告警事件时，从hilog缓冲区中获取最多1000行故障进程日志信息。 |
 | event_handler | string[] | 主线程未处理消息。 |
 | peer_binder | string[] | binder调用信息。 |
 | threads | object[] | 全量线程调用栈，详见[thread字段说明](#thread字段说明)。 |
@@ -84,7 +84,7 @@
 
 详细说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
 
-**Js帧frames字段说明**
+**JS帧frames字段说明**
 
 | 名称 | 类型 | 说明 |
 | -------- | -------- | -------- |
