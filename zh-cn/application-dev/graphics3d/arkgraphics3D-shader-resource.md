@@ -40,8 +40,10 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
      ```
      其中yourDir/yourShader.vert.spv是用户使用的shader文件在应用HAP包rawfile/shaders目录下的路径。
  - 其他约束：
-    - `.vert.spv`和同名`.vert.spv.lsb`反射文件必须放在同一路径下。
-    - `.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过[ArkGraphics Editor](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkgraphics-editor)编译获取。若缺失`.lsb`文件，引擎将无法获取反射数据，导致创建shader module失败，进而引发渲染异常。
+
+   `.vert.spv`和同名`.vert.spv.lsb`反射文件必须放在同一路径下。
+
+   `.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过[ArkGraphics Editor](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkgraphics-editor)编译获取。若缺失`.lsb`文件，引擎将无法获取反射数据，导致创建shader module失败，进而引发渲染异常。
 
 ## frag
  - 类型：string
@@ -59,8 +61,10 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
      ```
      其中yourDir/yourShader.frag.spv是用户使用的shader文件在应用HAP包rawfile/shaders目录下的路径。
  - 其他约束：
-    - `.frag.spv`和同名`.frag.spv.lsb`反射文件必须放在同一路径下。
-    - `.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过[ArkGraphics Editor](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkgraphics-editor)编译获取。若缺失`.lsb`文件，引擎将无法获取反射数据，导致创建shader module失败，进而引发渲染异常。
+
+   `.frag.spv`和同名`.frag.spv.lsb`反射文件必须放在同一路径下。
+
+   `.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过[ArkGraphics Editor](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkgraphics-editor)编译获取。若缺失`.lsb`文件，引擎将无法获取反射数据，导致创建shader module失败，进而引发渲染异常。
 
 ## vertexInputDeclaration
  - 类型：string
