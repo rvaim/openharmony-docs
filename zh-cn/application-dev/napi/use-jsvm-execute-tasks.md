@@ -55,7 +55,7 @@ cpp部分代码：
 // 待执行的js代码
 static const char *STR_TASK = R"JS(
     // wasm 字节码 (以add 模块为例)
-    // 以下 wasmBuffer 对应的 wasm 字节码文本格式如下所示，只包含了一个函数 add
+    // 以下 wasmBytes 对应的 wasm 字节码文本格式如下所示，只包含了一个函数 add
     // (module
     //   (func $add (param $lhs i32) (param $rhs i32) (result i32)
     //     local.get $lhs
