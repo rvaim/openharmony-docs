@@ -4866,7 +4866,7 @@ getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
 
 | 类型                                    | 说明              |
 | --------------------------------------- | ----------------- |
-| Promise&lt;[LivePhoto4dCapability](#livephoto4dcapability)&gt; | Promise对象，返回指定应用对视频部分超过4s的动态照片的适配情况，可通过 isGlobalActive 与 supportedLivePhoto4d 字段读取。 |
+| Promise&lt;[LivePhoto4dCapability](#livephoto4dcapability)&gt; | Promise对象，返回指定应用对视频部分超过4s的动态照片的适配情况，可通过`isGlobalActive`与`supportedLivePhoto4d`字段读取。 |
 
 **错误码：**
 
