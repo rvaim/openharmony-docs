@@ -125,12 +125,12 @@ import { dialog } from '@kit.ArkUI';
 | immersiveMode           | [ImmersiveMode](js-apis-promptAction.md#immersivemode15) | 否   | 是   | 页面级弹出框蒙层效果。<br/>默认值：ImmersiveMode.DEFAULT<br/>**说明：** 该参数仅在levelMode为LevelMode.EMBEDDED时生效。<br/>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。 |
 | levelOrder              | [LevelOrder](js-apis-promptAction.md#levelorder18)           | 否   | 是   | 弹出框的显示顺序。<br/>默认值：`LevelOrder.clamp(0)`返回的值。<br/>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。 |
 | systemMaterial          | [SystemUiMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemuimaterial) | 否   | 是   | 为弹出框设置系统材质，不同的材质有不同的效果，会影响背景色、边框、阴影和弹出框的其他视觉属性。<br/>**说明：**<br/>- 默认值：[ImmersiveOptions](arkts-apis-uimaterial.md#immersiveoptions)的style为ImmersiveStyle.ULTRA_THICK的[ImmersiveMaterial](arkts-apis-uimaterial.md#immersivematerial)对象。设置undefined时与默认值保持一致。<br/>- 该参数影响背景色[backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、背景模糊[backgroundBlurStyle](arkui-ts/ts-universal-attributes-background.md#backgroundblurstyle9)、背景效果[backgroundEffect](arkui-ts/ts-universal-attributes-background.md#backgroundeffect11)、边框颜色[borderColor](arkui-ts/ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)、阴影[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)，当设置系统材质时，上述属性不生效。<br/>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。 |
-| adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | 否 | 是 | 弹出框是否以及如何适配握持习惯。<br>默认值：HandednessFollowMode.NONE<br>**说明：**<br>当[customStyle](#dialogcustomoptions)为true，或者alignment不为DialogBaseAlignment.DEFAULT，或者offset值不为0时，该接口不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | 否 | 是 | 设置弹出框的跟手模式，决定弹出框弹出时是否以及如何向触发组件或握持手一侧偏移显示。<br>默认值：HandednessFollowMode.NONE<br>**说明：**<br>当[customStyle](#dialogcustomoptions)为true，或者alignment不为DialogBaseAlignment.DEFAULT，或者offset值不为0时，该接口不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | colorFilterEffect | [ColorFilter](arkui-ts/ts-types.md#colorfilter9) | 否 | 是 | 为弹出框添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。<br>**说明：**<br>未设置或设置为undefined时，不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 **示例：**
 
-该示例通过[DialogBaseOptions](#dialogbaseoptions)中的adaptToHandedness属性设置弹出框适配握持习惯，使弹出框跟随触发它的组件的位置偏移。
+该示例通过[DialogBaseOptions](#dialogbaseoptions)中的adaptToHandedness属性设置弹出框跟手，使弹出框跟随触发它的组件的位置偏移。
 
 从API版本26.1.0开始，在[DialogBaseOptions](#dialogbaseoptions)中新增了adaptToHandedness属性。
 
@@ -180,7 +180,7 @@ struct Index {
 }
 ```
 
-![设置弹出框适配握持习惯](arkui-ts/figures/presentdialoghandedness.gif)
+![设置弹出框跟手](arkui-ts/figures/presentdialoghandedness.gif)
 
 ## DialogMessage
 
@@ -453,7 +453,7 @@ Dialog状态的枚举。
 
 ## HandednessFollowMode
 
-弹出框适配握持习惯的模式的枚举。
+弹出框跟手模式的枚举。
 
 **起始版本：** 26.1.0
 
@@ -465,6 +465,6 @@ Dialog状态的枚举。
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| NONE | 0 | 不适配。弹出框保持当前布局。 |
-| FOLLOW_ANCHOR | 1 | 弹出框跟随触发它的组件（最近交互的组件）的位置。 |
-| FOLLOW_GRIP_HAND | 2 | 弹出框跟随握持手（持握设备的手，区别于与屏幕交互的操作手）。 |
+| NONE | 0 | 不跟手。弹出框保持当前布局。 |
+| FOLLOW_ANCHOR | 1 | 指向性跟手。弹出框跟随触发它的组件（最近交互的组件）的位置偏移。 |
+| FOLLOW_GRIP_HAND | 2 | 智感握姿跟手。综合握持手状态与操作手状态确定偏移方向：单手握持（操作手为同侧手或未识别）时向握持手一侧偏移，双手握持时向操作手一侧偏移，其余情况（对侧手操作、操作手未识别、握持手未识别或未握持）保持默认布局。 |

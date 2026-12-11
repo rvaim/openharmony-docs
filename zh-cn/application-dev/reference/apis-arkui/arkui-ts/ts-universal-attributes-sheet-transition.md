@@ -107,7 +107,7 @@ bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T
 | systemMaterial |  [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) | 否 | 是  |设置组件的系统材质。<br>默认值：undefined，会清除由该接口设置的材质效果。 <br>**说明：** <br> - 不同系统材质对应不同的属性影响效果，该接口影响背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)，不建议与上述接口一起使用。使用示例请参考[示例10（半模态设置系统材质）](#示例10半模态设置系统材质)。<br> - 使用该接口设置材质会赋予关闭按钮一种系统内置的材质效果。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | titleBarHoverMode | [SheetTitleBarHoverMode](#sheettitlebarhovermode) | 否 | 是 |标题栏悬浮模式。仅当标题栏存在时生效。<br>默认值：SheetTitleBarHoverMode.STANDARD<br>**起始版本：** 26.0.1<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | scrollBarState | [BarState](ts-appendix-enums.md#barstate) | 否 | 是 |半模态内容区Scroll滚动条的显示状态。<br>默认值：BarState.Off<br>**起始版本：** 26.0.1<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | 否 | 是 |半模态如何适配握持习惯。<br>默认值：HandednessFollowMode.NONE，不适配握持习惯。<br>**说明：**<br>该属性仅在[preferType](#sheetoptions)设置为[SheetType.CENTER](#sheettype11枚举说明)（居中弹窗）时生效，其他弹窗样式下该属性不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | 否 | 是 |设置半模态的跟手模式，决定半模态弹出时是否以及如何向触发组件或握持手一侧偏移显示。<br>默认值：HandednessFollowMode.NONE，不跟手。<br>**说明：**<br>该属性仅在[preferType](#sheetoptions)设置为[SheetType.CENTER](#sheettype11枚举说明)（居中弹窗）时生效，其他弹窗样式下该属性不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | colorFilterEffect | [ColorFilter](ts-types.md#colorfilter9) | 否 | 是 |为半模态页面添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。<br>**说明：**<br>未设置或设置为undefined时，不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## SheetSize枚举说明
@@ -433,7 +433,7 @@ struct CenterLargeExample {
 
 type HandednessFollowMode = import('../api/@ohos.arkui.dialog').HandednessFollowMode
 
-握持习惯跟随模式的枚举。
+跟手模式的枚举。
 
 **起始版本：** 26.1.0
 
@@ -445,7 +445,7 @@ type HandednessFollowMode = import('../api/@ohos.arkui.dialog').HandednessFollow
 
 | 类型 | 说明 |
 | --- | --- |
-| import('../api/@ohos.arkui.dialog').[HandednessFollowMode](../js-apis-dialog.md#handednessfollowmode) | 握持习惯跟随模式的枚举。 |
+| import('../api/@ohos.arkui.dialog').[HandednessFollowMode](../js-apis-dialog.md#handednessfollowmode) | 跟手模式的枚举。 |
 
 ## 示例
 ### 示例1（不同高度的半模态弹窗）
@@ -1324,9 +1324,9 @@ struct SheetMaterialExample {
 
 ![zh-cn_sheet](figures/sheet14-scroll.gif)
 
-### 示例13（半模态适配握持习惯）
+### 示例13（半模态跟手）
 
-该示例通过[SheetOptions](#sheetoptions)中的adaptToHandedness属性设置半模态适配握持习惯，使半模态跟随触发它的组件的位置偏移。
+该示例通过[SheetOptions](#sheetoptions)中的adaptToHandedness属性设置半模态跟手，使半模态跟随触发它的组件的位置偏移。
 
 从API版本26.1.0开始，在[SheetOptions](#sheetoptions)中新增了adaptToHandedness属性。
 
