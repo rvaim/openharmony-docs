@@ -824,8 +824,8 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
        // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含执行动作和参数。
       "injectEvent": '{"action":"click","params":{}}',
       "compId": ["76bb84e194ba634a"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
-      "windowId": 1009,   // （可选）窗口ID：指定注入事件的目标窗口，缺省自动补齐为-1。当compId为空或-1，且windowId为-1时走全局点击路径。
-      "displayId": 0     // （可选）显示设备ID：指定注入事件的目标显示设备，缺省自动补齐为-1。控件级和窗口级注入时，-1表示默认显示设备。
+      "windowId": 1009,   // （可选）窗口ID：指定注入事件的目标窗口。
+      "displayId": -1     // （可选）显示设备ID：指定注入事件的目标显示设备。
     }
   }
 }
@@ -836,6 +836,7 @@ try {
 } catch (err) {
   console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
 }
+
 ```
 **SmartAutoFill 示例**：
 
@@ -918,6 +919,81 @@ try {
   console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
 }
 ```
+**InjectEvent 示例字段说明**：
+
+当 `capList` 包含 `InjectEvent` 时，`parameters` 中 `"InjectEvent"` 对象用于向系统注入按键/点击/滚轮/移动等屏幕事件。该对象必须包含 `injectEvent` 字段（JSON 字符串格式，描述具体动作），其余字段用于指定注入目标。
+
+| 字段名 | 类型  | 必填  | 说明  |
+| --- | --- | --- | --- |
+| injectEvent | string | 是   | 注入事件的具体内容：JSON 字符串格式，包含 action、params。 |
+| compId | string[] | 否   | 目标组件 ID 数组：控件级为控件 Id，窗口级事件是 `["-1"]`。 |
+| windowId | number | 否   | 窗口 ID：指定注入事件的目标窗口。 |
+| displayId | number | 否   | 显示设备ID：指定注入事件的目标显示设备，-1表示默认显示设备。 |
+
+**窗口级支持的 action 一览**：
+| action | 能力  | 关键参数 |
+| --- | --- | --- |
+| click | 鼠标点击（左/中/右/前进/后退键）、click count、modifier key | coordinates、button、click_count、modifier |
+| press_key | 单键 / 组合键、按下时长 | key、hold_ms |
+| wheel_scroll | 滚轮滚动格数（引擎换算角度）、modifier key state | delta、modifier、coordinates |
+| press_and_move | 从 (x, y) 移动到 (x1, y1)，窗口内坐标，触控/鼠标方式 | from、to、input_type |
+
+**窗口级ts示例**：
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  capList: [
+    'InjectEvent',  
+  ]
+};
+let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "InjectEvent": {
+      "injectEvent": '{"action":"click","params":{"action_info":{"mode":"auto","coordinates":{"x1":640,"y1":360},"button":"left","click_count":1,"modifier":["ctrl","alt"]}}}',
+      "compId": ["-1"],    
+      "windowId":1009,     
+      "displayId": -1 
+    }
+  }
+};
+try {
+  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.interact(onscreenAwarenessCap, onscreenAwarenessOptions);
+  console.info(`interact resultCode: ${info[0].resultCode}`);
+} catch (err) {
+  console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+**控件级ts示例**：
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  capList: [
+    'InjectEvent',   
+  ]
+};
+let options: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "InjectEvent": {
+      "injectEvent": '{"action":"click","params":{}}',
+      "compId": ["76bb84e194ba634a"],
+      "windowId": 1009, 
+      "displayId": -1
+    }
+  }
+};
+try {
+  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.interact(onscreenAwarenessCap, onscreenAwarenessOptions);
+  console.info(`interact resultCode: ${info[0].resultCode}`);
+} catch (err) {
+  console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+当 capList 包含 InjectEvent 时，parameters 中 "InjectEvent" 对象用于向系统注入按键/点击/滚轮/移动等屏幕事件。该对象必须包含 injectEvent 字段（JSON 字符串格式，描述具体动作），其余字段用于指定注入目标。
+
 ## onScreen.apperceive<sup>23+</sup>
 
 apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): Promise&lt;OnscreenAwarenessInfo[]&gt;
