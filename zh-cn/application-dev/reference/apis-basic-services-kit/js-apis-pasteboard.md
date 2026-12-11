@@ -284,7 +284,7 @@ systemPasteboard.setData(data);
 
 type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 
-用于表示允许的数据字段类型。
+用于表示允许的数据字段类型。向剪贴板写入[VirtualFileInfo](#virtualfileinfo)后，在UI线程调用同步接口（如fs.readSync）会直接失败以避免线程自锁，建议使用对应的异步接口。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -296,7 +296,7 @@ type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 | image.PixelMap | 表示[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)的类型。 |
 | Want | 表示[Want](../apis-ability-kit/js-apis-app-ability-want.md)的类型。 |
 | ArrayBuffer | 表示ArrayBuffer的类型。 |
-| [VirtualFileInfo](#virtualfileinfo)<sup>26.1.0+</sup> | 表示[VirtualFileInfo](#virtualfileinfo)的类型。从API version 26.1.0开始，可在[createData](#pasteboardcreatedata9)、[createRecord](#pasteboardcreaterecord9)和[addEntry](#addentry14)中传入该类型的值（MIME类型须为[MIMETYPE_TEXT_URI](#常量)），实现流式文件复制。 |
+| [VirtualFileInfo](#virtualfileinfo)<sup>26.1.0+</sup> | 表示[VirtualFileInfo](#virtualfileinfo)的类型。从API version 26.1.0开始，可在[createData](#pasteboardcreatedata9)、[createRecord](#pasteboardcreaterecord9)、[addRecord](#addrecord9)和[addEntry](#addentry14)中传入该类型的值（MIME类型须为[MIMETYPE_TEXT_URI](#常量)），实现流式文件复制。 |
 
 ## pasteboard.createData<sup>9+</sup>
 
@@ -1038,8 +1038,6 @@ getData(type: string): Promise&lt;ValueType&gt;
 
 从PasteDataRecord中获取指定MIME类型的自定义数据，使用Promise异步回调。
 
-从API version 26.1.0开始，当条目为通过[VirtualFileInfo](#virtualfileinfo)写入剪贴板的虚拟文件时，传入[MIMETYPE_TEXT_URI](#常量)可获取该条目的虚拟文件URI。虚拟文件URI由系统在setData等复制接口写入剪贴板时生成，因此须从[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中获取条目后调用本接口，才能得到有效的虚拟文件URI；通过createData等方式刚创建的PasteData中的条目尚未生成虚拟文件URI。
-
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **参数：**
@@ -1052,7 +1050,7 @@ getData(type: string): Promise&lt;ValueType&gt;
 
 | 类型                                      | 说明                                                                                                                   |
 |-----------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| Promise&lt;[ValueType](#valuetype9)&gt; | Promise对象，返回PasteDataRecord中指定MIME类型的自定义数据。<br/>PasteDataRecord中包含多个MIME类型数据时，非PasteDataRecord的默认MIME类型的数据只能通过本接口获取。<br/>当type为[MIMETYPE_TEXT_URI](#常量)且条目为虚拟文件时，返回虚拟文件URI字符串。 |
+| Promise&lt;[ValueType](#valuetype9)&gt; | Promise对象，返回PasteDataRecord中指定MIME类型的自定义数据。<br/>PasteDataRecord中包含多个MIME类型数据时，非PasteDataRecord的默认MIME类型的数据只能通过本接口获取。 |
 
 **错误码：**
 
@@ -1259,7 +1257,7 @@ systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
 
 getPrimaryUri(): string
 
-获取第一条的URI内容。从API version 26.1.0开始，若剪贴板内容为流式文件复制的数据，此接口返回虚拟文件URI，粘贴端可使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的接口（如openSync、readSync、listFileSync）基于该URI按需读取文件内容或目录结构。
+获取第一条的URI内容。从API version 26.1.0开始，若剪贴板内容为流式文件复制的数据，此接口返回虚拟文件URI，粘贴端可使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的接口（如open、read、listFile）基于该URI按需读取文件内容或目录结构。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1355,7 +1353,7 @@ pasteData.addRecord(htmlRecord);
 
 addRecord(mimeType: string, value: ValueType): void
 
-向当前剪贴板内容中添加一条数据内容条目，同时也会将数据类型添加到[PasteDataProperty](#pastedataproperty7)的mimeTypes中。入参均不能为空，否则添加失败。当剪贴板内容需要包含多种类型的数据（如同时包含纯文本和HTML）时，使用此方法向已有的PasteData对象添加额外的数据条目。
+向当前剪贴板内容中添加一条数据内容条目，同时也会将数据类型添加到[PasteDataProperty](#pastedataproperty7)的mimeTypes中。入参均不能为空，否则添加失败。当剪贴板内容需要包含多种类型的数据（如同时包含纯文本和HTML）时，使用此方法向已有的PasteData对象添加额外的数据条目。从API version 26.1.0开始，支持添加URI类型（MIME类型为[MIMETYPE_TEXT_URI](#常量)）且值为[VirtualFileInfo](#virtualfileinfo)的数据内容条目。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -3392,7 +3390,7 @@ systemPasteboard.getMimeTypes().then((data: Array<string>) => {
 
 getDataWithProgress(params: GetDataParams): Promise&lt;PasteData&gt;
 
-获取剪贴板的内容和进度，使用Promise异步回调，不支持对文件夹的拷贝。对于大文件拷贝操作，建议设置进度监听以跟踪拷贝进度，避免在UI线程长时间等待；建议合理设置目标路径以确保有足够的存储空间。适用于大文件粘贴场景。在此场景下，可通过此回调显示拷贝进度，或监听拷贝过程以便在必要时取消操作。从API version 26.1.0开始，若剪贴板内容为流式文件复制的数据，此接口会从复制端按需获取文件内容并写入destUri指定的目标路径。
+获取剪贴板的内容和进度，使用Promise异步回调，不支持对文件夹的拷贝。对于大文件拷贝操作，建议设置进度监听以跟踪拷贝进度，避免在UI线程长时间等待；建议合理设置目标路径以确保有足够的存储空间。适用于大文件粘贴场景。在此场景下，可通过此回调显示拷贝进度，或监听拷贝过程以便在必要时取消操作。
 
 应用使用自定义控件访问剪贴板内容需[申请访问剪贴板权限](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md)。应用[使用粘贴控件](../../security/AccessToken/pastebutton.md)访问剪贴板内容，无需申请权限。
 
