@@ -451,7 +451,7 @@
 
 **授权方式**：系统授权（system_grant）
 
-**支持设备**：phones | tablets
+**支持设备**：Phone | Tablet 
 
 **是否支持证书授权**：true
 
