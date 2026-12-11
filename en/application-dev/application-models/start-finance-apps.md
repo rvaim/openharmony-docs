@@ -1,4 +1,4 @@
-# Using startAbilityByType to Start a Financial Application
+# Launching Finance Apps (startAbilityByType)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
@@ -6,7 +6,7 @@
 <!--Designer: @xukeke-->
 <!--Tester: @hid12719688-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=ece90ed9dc06c38e9bc9bbe4ab084809da89e1fb translatedAt=2026-12-09T08:13:57.257Z pushedAt=2026-12-10T11:23:17.706Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ece90ed9dc06c38e9bc9bbe4ab084809da89e1fb translatedAt=2026-12-09T08:13:57.257Z pushedAt=2026-12-11T01:43:31.345Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of financial applications.
 

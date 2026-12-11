@@ -1,4 +1,4 @@
-# Using startAbilityByType to Start an Express Delivery Application
+# Launching Express Apps (startAbilityByType)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
@@ -6,7 +6,7 @@
 <!--Designer: @xukeke-->
 <!--Tester: @hid12719688-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=9a6617c3fc156b9beffa460782e3c403f41a1bdd translatedAt=2026-12-09T08:12:50.064Z pushedAt=2026-12-10T11:23:09.885Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9a6617c3fc156b9beffa460782e3c403f41a1bdd translatedAt=2026-12-09T08:12:50.064Z pushedAt=2026-12-11T01:42:26.115Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of express delivery applications.
 
