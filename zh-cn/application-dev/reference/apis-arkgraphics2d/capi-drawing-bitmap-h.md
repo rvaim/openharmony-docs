@@ -222,7 +222,7 @@ OH_Drawing_ErrorCode OH_Drawing_BitmapGetRowBytes(OH_Drawing_Bitmap* bitmap, uin
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数bitmap或bytes为NULL时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数bitmap或bytes为NULL时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
 
 ### OH_Drawing_BitmapGetColorFormat()
 
