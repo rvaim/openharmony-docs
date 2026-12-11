@@ -241,7 +241,7 @@ void OnCommand(OH_ArkUI_NativeModule_UIEventInjection_ResultCode resultCode, voi
 
 ### 发起控件命令注入请求
 
-示例的injectCommand返回Promise<CommandResult>，其中result字段承载完成回调报告的命令执行结果码，而非注入接口的同步返回值。CommandResult和UIContext的定义及导入见示例文件。
+示例的injectCommand返回Promise&lt;CommandResult&gt;，其中result字段承载完成回调报告的命令执行结果码，而非注入接口的同步返回值。CommandResult和UIContext的定义及导入见示例文件。
 
 <!-- @[ui_command_bridge_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/types/libentry/Index.d.ts) -->
 
