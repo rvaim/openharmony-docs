@@ -270,8 +270,8 @@ execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| cmd | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。 |
-| execCmdOptions | [ExecCmdOptions](#execcmdoptions) | 否 | 执行命令的可选参数。默认值：详见[ExecCmdOptions](#execcmdoptions)的具体属性默认值。 |
+| cmd | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。<br/>取值约束：当execCmdOptions.isShellCommand为true时，execCmd的cmd参数不限制长度；当isShellCommand为false时，cmd参数最大长度为8192字节。 |
+| execCmdOptions | [ExecCmdOptions](#execcmdoptions) | 否 | 执行命令的可选参数。<br/>默认值：详见[ExecCmdOptions](#execcmdoptions)的具体属性。 |
 
 **返回值：**
 
@@ -287,7 +287,7 @@ execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 801 | Capability not supported. Possible causes: Failed to call the API due to limited device capabilities. |
-| 35600031 | Maximum number of processes has been reached. |
+| 35600031 | The maximum number of concurrent tool processes has been reached. |
 | 35600050  | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
