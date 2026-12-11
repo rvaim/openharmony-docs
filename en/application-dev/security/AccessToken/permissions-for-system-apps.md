@@ -10024,6 +10024,20 @@ Allows an application to manage mouse cursor styles.
 
 **Since**: 26.1.0
 
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+Allows an application to use the ECG measurement subscription capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
+
+**Since**: 26.1.0
+
 ## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
 
 Allows a system application to promote the priority of a background process.
