@@ -181,14 +181,13 @@ status: active
 <!-- @[SetCapturerReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
 
 ``` C++
-int32_t MyOnReadData_Legacy(
+void MyOnReadData_NewAPI(
     OH_AudioCapturer* capturer,
     void* userData,
-    void* buffer,
-    int32_t length)
+    void* audioData,
+    int32_t audioDataSize)
 {
-    // 从buffer中取出length长度的录音数据。
-    return 0;
+    // 从audioData中取出audioDataSize字节的录音数据。
 }
 // ...
     // 配置读入音频数据回调函数。
