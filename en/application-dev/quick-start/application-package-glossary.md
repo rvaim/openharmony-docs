@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Defines application package terminology in alphabetical order, including App Pack, Bundle, HAP, HAR, HSP, Module, and integrated HSP."
+keywords: [App Pack, Bundle, HAP, HAR, HSP, Module, integrated HSP, bm]
+doctype: glossary
+status: active
+---
 # Application Package Glossary
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,15 +12,19 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a7d51ef0abd839b7c37f5201782624f20b7d154b translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 ## A
 
-### App
+### Application Package (App Pack)
 
-When an app is released to the AppGallery, it must be packaged into a file with the .app file extension for release. This .app file is called an App Pack (Application Package), which contains all HAP and HSP files of the app as well as the pack.info description file, and serves as the basic unit for release.
+When an app is released to the AppGallery, it must be packaged into a file with the .app file extension for release. This .app file is called an Application Package (App Pack), which contains all HAP and HSP files of the app as well as the pack.info description file, and serves as the basic unit for release.
 
 ## B
+
+### Boot on Pseudo Data (BOPD)
+
+An abnormal device mode used to create a virtual data partition for emergency backup and data recovery when the device cannot start normally.
 
 ### Bundle
 
@@ -57,13 +68,13 @@ A part of an app. Each module has an independent module.json5 configuration file
 
 ## S
 
-### Static Library
-
-A Library-type module that generates a HAR file after compilation. Its code and resources are compiled along with the consumer and reused in the compilation state.
-
 ### Shared Library
 
-A Library-type module that generates an HSP file after compilation. Its code and resources can be compiled independently and reused by multiple modules while the app is running. <!--Del-->
+A Library-type module that builds into an HSP file. Its code and resources can be compiled independently and reused by multiple modules at runtime.
+
+### Static Library
+
+A Library-type module that builds into a HAR file. Its code and resources are compiled together with the consuming module and reused at build time.<!--Del-->
 
 ### System-level HSP
 

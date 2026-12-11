@@ -14,8 +14,9 @@
   - [申请CLI访问权限](cli-permission-guide.md)
   - [实现CLI调用](cli-invocation-guide.md)
   - 预置CLI命令<!--cli-preset-commands-->
-    - [启动应用命令（start）](cli-command-start.md)
+    - [Ability管理工具（ohos-aa）](cli-command-aa.md)
     - [查询应用信息命令（public-dump）](cli-public-dump.md)
     - [剪贴板工具（ohos-pasteboard）](cli-command-pasteboard.md)
     - [字体管理命令（ohos-fontManager）](cli-command-font-manager.md)
     - [窗口管理命令（ohos-window）](cli-command-window.md)
+    - [输入法框架命令（ohos-imf）](cli-command-imf.md)

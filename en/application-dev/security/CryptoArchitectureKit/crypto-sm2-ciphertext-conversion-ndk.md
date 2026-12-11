@@ -6,7 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T04:02:37.339Z pushedAt=2026-10-30T07:31:41.251Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:06:04.488Z pushedAt=2026-12-10T08:33:58.472Z nl=1 -->
+
+Starting from API version 20, SM2 ciphertext format conversion is supported.
 
 The currently supported SM2 ciphertext format is the ASN.1 format defined by the national cryptographic standard, where the parameters are arranged in the order of C1C3C2. For details about the parameters, see [SM2](crypto-encryption-decryption.md#sm2) in the asymmetric key encryption and decryption algorithm specifications.
 
@@ -19,20 +21,20 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 **Generating Ciphertext in ASN.1 Format**
 
-1. Call [OH_CryptoSm2CiphertextSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_create) to create an empty SM2 ciphertext specification object.
+1. Call [OH_CryptoSm2CiphertextSpec_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_create) to create an empty SM2 ciphertext specification object.
 
-2. Call [OH_CryptoSm2CiphertextSpec_SetItem](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_setitem) to set the ciphertext parameters (**C1.x**, **C1.y**, **C2**, and **C3**).
+2. Call [OH_CryptoSm2CiphertextSpec_SetItem()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_setitem) to set the ciphertext parameters (**C1.x**, **C1.y**, **C2**, and **C3**).
 
-3. Call [OH_CryptoSm2CiphertextSpec_Encode](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_encode) to generate ciphertext in ASN.1 format. (Currently, only SM3 ciphertext can be converted. During implementation, only whether the hash length is 32 bytes is verified.)
+3. Call [OH_CryptoSm2CiphertextSpec_Encode()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_encode) to generate ciphertext in ASN.1 format. (Currently, only SM3 ciphertext can be converted. During implementation, the hash length of 32 bytes is verified only.)
 
-4. Call [OH_CryptoSm2CiphertextSpec_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_destroy) to destroy the SM2 ciphertext specification object.
+4. Call [OH_CryptoSm2CiphertextSpec_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_destroy) to destroy the SM2 ciphertext specification object.
 
 <!-- @[create_asn1_ciphertext](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceCpp/entry/src/main/cpp/types/project/sm2/CreateASN1Ciphertext.cpp) -->
 
 ``` C++
 #include "CryptoArchitectureKit/crypto_architecture_kit.h"
 
-OH_Crypto_ErrCode doTestGenCipherTextBySpec()
+OH_Crypto_ErrCode DoTestGenCipherTextBySpec()
 {
     // Prepare SM2 ciphertext parameters.
     uint8_t c1x[] = {45, 153, 88, 82, 104, 221, 226, 43, 174, 21, 122, 248, 5, 232, 105, 41, 92, 95, 102, 224,
@@ -94,11 +96,11 @@ OH_Crypto_ErrCode doTestGenCipherTextBySpec()
 
 **Obtaining Parameters from Ciphertext in ASN.1 Format**
 
-1. Call [OH_CryptoSm2CiphertextSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_create) to create an SM2 ciphertext specification object from the ASN.1 ciphertext.
+1. Call [OH_CryptoSm2CiphertextSpec_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_create) to create an SM2 ciphertext specification object from the ASN.1 ciphertext.
 
-2. Call [OH_CryptoSm2CiphertextSpec_GetItem](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_getitem) to obtain the ciphertext parameters (**C1.x**, **C1.y**, **C2**, and **C3**).
+2. Call [OH_CryptoSm2CiphertextSpec_GetItem()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_getitem) to obtain the ciphertext parameters (**C1.x**, **C1.y**, **C2**, and **C3**).
 
-3. Call [OH_CryptoSm2CiphertextSpec_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_destroy) to destroy the SM2 ciphertext specification object.
+3. Call [OH_CryptoSm2CiphertextSpec_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptosm2ciphertextspec_destroy) to destroy the SM2 ciphertext specification object.
 
 <!-- @[obtain_cipher_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceCpp/entry/src/main/cpp/types/project/sm2/ObtainCiphertext.cpp) -->
 
@@ -106,7 +108,7 @@ OH_Crypto_ErrCode doTestGenCipherTextBySpec()
 
 #include "CryptoArchitectureKit/crypto_architecture_kit.h"
 
-OH_Crypto_ErrCode doTestGetCipherTextSpec()
+OH_Crypto_ErrCode DoTestGetCipherTextSpec()
 {
     // Prepare the standard ASN.1 ciphertext.
     uint8_t cipherTextArray[] = {

@@ -43,7 +43,7 @@ status: active
 
 1. 应用申请受限开放权限[ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC](../../security/AccessToken/restricted-permissions.md#ohospermissionmanage_media_resources_for_public)。当前仅少量符合特殊场景的应用可在通过审批后，使用受限权限，其申请方式请参考：[申请使用受限权限](../../security/AccessToken/declare-permissions-in-acl.md)。
 
-2. 监听媒体会话的创建、销毁以及当前最新播放的媒体会话变更，并创建媒体会话对应的AVSessionController，从而对系统中的音视频应用进行统一的播放控制。
+2. 监听媒体会话的创建、销毁以及置顶会话变更，并创建媒体会话对应的AVSessionController，从而对系统中的音视频应用进行统一的播放控制。
 
    <!-- @[getAVSessionDescriptorsInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionController/entry/src/main/ets/feature/MediaController.ets) --> 
    
@@ -257,7 +257,7 @@ status: active
 
 7. 媒体会话退出时，媒体会话控制方应及时取消监听，并释放资源。
 
-   <!-- @[listenAVSessionDestroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionController/entry/src/main/ets/feature/MediaController.ets) --> 
+   <!-- @[listenAVSessionDestroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionController/entry/src/main/ets/feature/MediaController.ets) -->   
    
    ``` TypeScript
    async listenAVSessionDestroy(): Promise<void> {
@@ -278,8 +278,10 @@ status: active
    
    stopControl() {
      Log.info(TAG, 'stopControl');
+     this.currentController?.off('sessionDestroy');
      avSession.offSessionCreate();
      avSession.offTopSessionChange();
+     avSession.offSessionDestroy();
      Log.info(TAG, 'stopControl done');
    }
    ```

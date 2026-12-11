@@ -6,11 +6,11 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=878a214020b090430fbfc011fb9e9d5b26ec4594 translatedAt=2026-10-31T06:41:31.576Z pushedAt=2026-10-31T08:34:27.828Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:00:21.361Z pushedAt=2026-12-10T02:07:48.766Z nl=1 -->
 
 ## Available APIs
 
-Since version 26.0.0, the system provides the asynchronous API [batchAdd](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchadd) for you to add assets in batches.
+Since version 26.0.0, the system provides the asynchronous API [batchAdd()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchadd) for developers to batch add assets.
 
 The following table describes the attributes of **AssetMap** for adding assets in batches.
 
@@ -116,5 +116,3 @@ Add two assets in batches. Their passwords are demo_pwd1 and demo_pwd2, and alia
      console.error(`Failed to batch add Asset. Code is ${err.code}, message is ${err.message}`);
    }
    ```
-
-   <!--no_check-->

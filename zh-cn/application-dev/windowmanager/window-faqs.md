@@ -317,9 +317,9 @@ struct OrientationTestView {
   private windowClass = (this.context as common.UIAbilityContext).windowStage.getMainWindowSync();
   setOrientation(orientation: number) {
     this.windowClass.setPreferredOrientation(orientation).then(() => {
-      console.info('setWindowOrientation: ' + orientation + ' Succeeded.');
+      console.info('setPreferredOrientation: ' + orientation + ' Succeeded.');
     }).catch((err: BusinessError) => {
-      console.error('setWindowOrientation: ' + orientation + ' Failed. Cause: ' + JSON.stringify(err));
+      console.error('setPreferredOrientation: ' + orientation + ' Failed. Cause: ' + JSON.stringify(err));
     })
   }
   build() {

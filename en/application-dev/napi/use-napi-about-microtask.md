@@ -8,13 +8,13 @@ status: active
 
 # Deferring Microtask Execution Using Node-API Extensions
 
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
 <!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e1179fcf9f901221cede77c428024df1bad69e0a translatedAt=2026-11-09T08:52:17.377Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3c06847f05c6154f9d2766df2050031a219b3d6e translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 The Node-API extension `napi_open_microtask_scope` opens a microtask scope, and `napi_close_microtask_scope` closes it.
 

@@ -91,7 +91,7 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
 
 ## 设置后台播放模式
 
-应用在退至后台前，可以通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式，告知系统当应用退至后台时是否具有播放行为。针对音视频类型应用设置后台播放模式，系统会根据应用设置的值来决定应用退后台时是否展示系统实况窗。
+从API版本24开始，应用在退至后台前，可以通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式，告知系统当应用退至后台时是否具有播放行为。针对音视频类型应用设置后台播放模式，系统会根据应用设置的值来决定应用退后台时是否展示系统实况窗。从API版本26.0.1开始支持Car设备设置后台播放模式。
 
 ### 播放模式说明
 

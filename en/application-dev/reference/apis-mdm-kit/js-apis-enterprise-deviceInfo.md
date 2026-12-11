@@ -5,9 +5,9 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=716304dd0f214493c61a62f4ca83a3f10fd2771c translatedAt=2026-11-03T05:12:02.476Z pushedAt=2026-11-03T12:08:25.536Z nl=1 -->
+<!-- md-trans-meta sourceCommit=68a9bd462cad3e2f54a7cd651cbde71f232ba906 translatedAt=2026-12-09T01:32:54.175Z pushedAt=2026-12-11T01:56:03.642Z nl=1 -->
 
-This module provides APIs for enterprise device information management, including obtaining device serial numbers, device names, and SIM card information. Enterprise administrators can use this module to query device details, enabling unified management and tracking of device assets.
+This module provides enterprise device information management capabilities and supports obtaining the device serial number, device name, SIM card information, patch information, and more. Enterprise administrators can query detailed device information through this module to implement unified management and tracking of device assets.
 
 **Use cases:**
 - Device asset management and tracking
@@ -86,3 +86,94 @@ try {
   console.error(`Failed to get device name. Code: ${err.code}, message: ${err.message}`);
 }
 ```
+
+## deviceInfo.getPatchInfo
+
+getPatchInfo(): Promise&lt;Array&lt;PatchInfo&gt;&gt;
+
+Obtains device patch information. After this API is called, the system returns a list of information about the patches installed on the device, including the patch name, the device system account used for patch installation, the patch installation time, and the patch description. If no patch is installed on the device, an empty array is returned. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Requires permission:** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Promise&lt;Array&lt;[PatchInfo](#patchinfo)&gt;&gt; | Promise used to return the array of device patch information. |
+
+**Error code**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { deviceInfo } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+deviceInfo.getPatchInfo().then((data: Array<deviceInfo.PatchInfo>) => {
+  console.info(`Succeeded in getting patch info, result : ${JSON.stringify(data)}`);
+}).catch((err: BusinessError) => {
+  console.error(`Failed to get patch info. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## PatchInfo
+
+Describes the device patch information.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name        | Type                                     | Read-Only | Optional | Description       |
+| ----------- | ---------------------------------------- | ---- | ---- | ---------- |
+| name        | string                                   | No   | No   | Patch name. |
+| accountName | string                                   | No   | No   | Username of the device system account used by the patch installation program. The naming format is subject to the account that actually exists on the device. |
+| installTime | number                                   | No   | No   | Patch installation timestamp (Unix timestamp), which indicates the number of milliseconds elapsed since 1970-01-01 00:00:00 UTC, in milliseconds. |
+| description | [PatchDescription](#patchdescription) | No   | No   | Patch description. |
+
+## PatchDescription
+
+Describes the patch information.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name    | Type                                                    | Read-Only | Optional | Description         |
+| ------- | ------------------------------------------------------- | --------- | -------- | ------------------- |
+| headers | Array&lt;string&gt;                                     | No        | No       | Headers. |
+| bodies  | Array&lt;[PatchDescriptionBody](#patchdescriptionbody)&gt; | No        | No       | Body items. |
+
+## PatchDescriptionBody
+
+Defines the patch description body item.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name     | Type          | Read-Only | Optional | Description           |
+| -------- | ------------- | ---- | ---- | -------------- |
+| title    | string        | No   | No   | Title of the description body. |
+| contents | Array&lt;string&gt; | No   | No   | Content of the description body. |

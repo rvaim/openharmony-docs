@@ -6,11 +6,11 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:44:51.872Z pushedAt=2026-10-31T08:43:13.013Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:03:01.345Z pushedAt=2026-12-10T02:13:38.557Z nl=1 -->
 
 ## Available APIs
 
-You can use [query(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquery) (asynchronous API) or [querySync(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysync12) (synchronous API) to query assets.
+You can refer to the API documentation for details about the asset query APIs: [query()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquery) (asynchronous API) and [querySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysync12) (synchronous API).
 
 The following table describes the attributes of **AssetMap** for querying an asset.
 > **NOTE**
@@ -34,10 +34,10 @@ The following table describes the attributes of **AssetMap** for querying an ass
 | DATA_LABEL_NORMAL_2   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
 | DATA_LABEL_NORMAL_3   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
 | DATA_LABEL_NORMAL_4   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
-| DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-| DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-| DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-| DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
+| DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+| DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+| DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+| DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
 | RETURN_TYPE           | Type: number<br>Value range: see [ReturnType](../../reference/apis-asset-store-kit/js-apis-asset.md#returntype)| No    | Type of the asset query result to return.            |
 | RETURN_LIMIT          | Type: number                                                | No    | Maximum number of asset records returned.                                        |
 | RETURN_OFFSET         | Type: number<br>Value range: 1-65536                             | No    | Offset of the asset query result.<br>**Note**: This parameter specifies the starting asset record to return in batch asset query.                                |

@@ -1,4 +1,4 @@
-# Signing and Signature Verification Using ML-DSA Key Pairs (ArkTS)
+# Signing and Signature Verification with an ML-DSA Key Pair (ArkTS)
 
 <!--Kit: Crypto Architecture Kit-->
 <!--Subsystem: Security-->
@@ -6,40 +6,40 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=084bf627297e60b1f406ce34f5b473174466f7b3 translatedAt=2026-07-15T02:43:48.997Z pushedAt=2026-07-15T09:52:44.538Z -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:57:45.615Z pushedAt=2026-12-10T06:51:02.958Z nl=1 -->
 
 Starting from API version 26.0.0, the signing and signature verification operations support the ML-DSA algorithm. For algorithm specifications, see [Signature Verification Algorithm Specifications: ML-DSA](crypto-sign-sig-verify-overview.md#ml-dsa).
 
 **Signing**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate a key pair (**KeyPair**) with the asymmetric key algorithm ML-DSA.
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate a key pair (**KeyPair**) with the asymmetric key algorithm ML-DSA.
 
-2. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) with the string parameter **ML-DSA** to create a **Sign** instance of the ML-DSA asymmetric key type for performing signing operations.
+2. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) with the string parameter **ML-DSA** to create a **Sign** instance of the ML-DSA asymmetric key type for performing signing operations.
 
-3. (Optional) Call [Sign.setSignSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setsignspec) to set ML-DSA signature parameters, such as deterministic signature (**ML_DSA_DETERMINISTIC_BOOL**), external μ hash mode (**ML_DSA_MU_BOOL**), or context string (**ML_DSA_CONTEXT_UINT8ARR**). When the external μ hash mode (**ML_DSA_MU_BOOL**) is set to **true**, the context string (**ML_DSA_CONTEXT_UINT8ARR**) is invalid.
+3. (Optional) Call [Sign.setSignSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setsignspec) to set ML-DSA signature parameters, such as deterministic signature (**ML_DSA_DETERMINISTIC_BOOL**), external μ hash mode (**ML_DSA_MU_BOOL**), or context string (**ML_DSA_CONTEXT_UINT8ARR**). When the external μ hash mode (**ML_DSA_MU_BOOL**) is set to **true**, the context string (**ML_DSA_CONTEXT_UINT8ARR**) is invalid.
 
-4. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
+4. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
 
    The ML-DSA signature algorithm does not support the update API.
 
-5. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
+5. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature.
 
 **Signature Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) with the string parameter **'ML-DSA'** to create a **Verify** instance of the ML-DSA asymmetric key type for signature verification.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) with the string parameter **'ML-DSA'** to create a **Verify** instance of the ML-DSA asymmetric key type for signature verification.
 
-2. (Optional) Call [Verify.setVerifySpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setverifyspec) to set ML-DSA verification parameters, such as the external μ hash mode (**ML_DSA_MU_BOOL**) or the context string (**ML_DSA_CONTEXT_UINT8ARR**). The verification parameters must be consistent with the signing parameters. The deterministic signature parameter (**ML_DSA_DETERMINISTIC_BOOL**) is not required during verification.
+2. (Optional) Call [Verify.setVerifySpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setverifyspec) to set ML-DSA verification parameters, such as the external μ hash mode (**ML_DSA_MU_BOOL**) or the context string (**ML_DSA_CONTEXT_UINT8ARR**). The verification parameters must be consistent with the signing parameters. The deterministic signature parameter (**ML_DSA_DETERMINISTIC_BOOL**) is not required during verification.
 
-3. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the **Verify** instance with the public key (**PubKey**).
+3. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the **Verify** instance using the public key (**PubKey**).
 
    The ML-DSA verification algorithm does not support the **update** API.
 
-4. Call [Verify.verify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the signature of the data.
+4. Call [Verify.verify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the data signature.
 
 - Asynchronous method example:
 
   <!-- @[signature_verification_with_ml_dsa_key_pair_ark_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerificationArkTs/entry/src/main/ets/pages/ml_dsa_signature_verification/ml_dsa_signature_verification_asynchronous.ets) -->
-
+  
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
@@ -90,7 +90,7 @@ Starting from API version 26.0.0, the signing and signature verification operati
 - Synchronous method example:
 
   <!-- @[signature_verification_with_ml_dsa_key_pair_ark_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerificationArkTs/entry/src/main/ets/pages/ml_dsa_signature_verification/ml_dsa_signature_verification_synchronous.ets) -->
-
+  
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
@@ -137,5 +137,3 @@ Starting from API version 26.0.0, the signing and signature verification operati
     }
   }
   ```
-
-  <!--no_check-->

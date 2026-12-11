@@ -1,7 +1,7 @@
 ---
 kits: ["ArkTS Kit"]
-description: "Explains ArkTS basic operators, including assignment, arithmetic, comparison, logical, and ternary conditional operators, and operator precedence rules."
-keywords: ["ArkTS", "basic operators", "assignment operators", "arithmetic operators", "comparison operators", "logical operators", "ternary conditional operator", "operator precedence"]
+description: "Explains the concepts and usage of basic ArkTS operators, including assignment, arithmetic, comparison, logical, and ternary conditional operators."
+keywords: [ArkTS, basic operators, assignment operators, arithmetic operators, comparison operators, logical operators, ternary conditional operator]
 doctype: guide
 status: active
 ---
@@ -13,17 +13,17 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.246Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
-ArkTS provides a rich set of operators for data operations, logical judgment, and assignment operations.
+ArkTS provides a rich set of operators for data operations, logical judgment, and assignment operations. Compound assignment and logical assignment operators, as well as operator precedence and associativity, are covered in [Advanced Operators](arkts-language-guide-advanced-operators.md).
 
 ## Assignment Operators
 
-The assignment operator (=) assigns the value on the right to the variable on the left, and supports chained assignment and compound assignment (+=, -=, and so on).
+The assignment operator (`=`) assigns the value on the right to the variable on the left.
 
 ### Simple Assignment (=)
 
-Use `=` to assign the value on the right to the variable on the left. Assignment follows reference semantics: after assigning an object-type variable, the old and new variables point to the same object, and modifying one affects the other.
+Use `=` to assign the value on the right to the variable on the left. For object types, assignment follows reference semantics: the old and new variables point to the same object, and modifying one affects the other. Assignment of primitive types (such as `number`, `boolean`, and `string`) follows value semantics.
 
 <!-- @[basic_variable_assignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -36,8 +36,6 @@ let active: boolean = true;
 value = 20;
 name = 'Bob';
 ```
-
-### Return Value of an Assignment Expression
 
 An assignment expression returns the assigned value. Chained assignment such as `a = b = 10` is syntactically supported, but it is **not recommended**. Assign values separately to improve readability.
 
@@ -77,7 +75,7 @@ another.x = 30;    // point.x also becomes 30
 
 ## Arithmetic Operators
 
-Arithmetic operators include addition (+), subtraction (-), multiplication (*), division (/), remainder (%), and increment/decrement (++/--).
+Arithmetic operators include addition (`+`), subtraction (`-`), multiplication (`*`), division (`/`), remainder (`%`), unary negation (`-`), exponentiation (`**`), increment (`++`), and decrement (`--`).
 
 ### Addition Operator (+)
 
@@ -168,7 +166,7 @@ let isOdd: boolean = (modA % 2) !== 0;
 
 ### Unary Negation Operator (-)
 
-The unary negation operator (-) negates a numeric value, turning a positive value into a negative one and vice versa.
+The unary negation operator (`-`) reverses the sign of a number.
 
 <!-- @[unary_negation_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -179,7 +177,6 @@ let negNegative: number = -negA;  // -5
 let negB: number = -10;
 let positive: number = -negB;  // 10
 ```
-
 
 ### Exponentiation Operator (**)
 
@@ -197,75 +194,26 @@ let square: number = 5 ** 2;   // 25
 let cube: number = 3 ** 3;     // 27
 ```
 
-## Compound Assignment Operators
+### Increment and Decrement Operators (++/--)
 
-Compound assignment operators combine an operation and an assignment to simplify code.
+Increment (`++`) adds 1, and decrement (`--`) subtracts 1. The prefix form changes the value before it is used, and the postfix form uses the value before changing it.
 
-<!-- @[compound_assignment_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-// Addition assignment
-let total: number = 100;
-total += 50;  // 150
-
-// String concatenation assignment
-let compoundMessage: string = 'Hello';
-compoundMessage += ' World';  // 'Hello World'
-
-// Subtraction assignment
-let balance: number = 1000;
-balance -= 200;  // 800
-
-// multiplication assignment
-let price: number = 10;
-price *= 2;  // 20
-
-// division assignment
-let amount: number = 100;
-amount /= 4;  // 25
-
-// modulo assignment
-let compoundValue: number = 17;
-compoundValue %= 5;  // 2
-
-// exponentiation assignment
-let compoundBase: number = 2;
-compoundBase **= 4;  // 16
-```
-
-### Logical Assignment Operators (??=, ||=, &&=)
-
-Logical assignment operators (??=, ||=, &&=) combine logical operations with assignment. Their semantics match `??`, `||`, and `&&`, respectively, including short-circuiting: the right-hand expression is evaluated only when assignment is needed. Evaluation follows JavaScript's truthy/falsy concepts: `false`, `0`, `-0`, `NaN`, `''` (the empty string), `null`, and `undefined` are falsy in a Boolean context; all other values are truthy. The logical and nullish coalescing operators described later use the same concepts.
-
-- `a ??= b`: assigns `b` to `a` only if `a` is `null` or `undefined`.
-- `a ||= b`: assigns `b` to `a` only if `a` is falsy.
-- `a &&= b`: assigns `b` to `a` only if `a` is truthy.
-
-<!-- @[logical_assignment_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
+<!-- @[increment_decrement_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
-// ??= assigns only if the left-hand value is null or undefined.
-let configValue: string | null = null;
-configValue ??= 'default';  // "default" (the original value is null, so assignment occurs)
+let decrCount: number = 5;
 
-let timeout: number | null = 0;
-timeout ??= 3000;  // 0 (0 is a valid value, so no assignment occurs)
+// Pre-increment: increment first, then use.
+let preInc: number = ++decrCount;  // decrCount=6, preInc=6
 
-// ||= assigns only if the left-hand value is falsy.
-let label: string = '';
-label ||= 'unnamed';  // "unnamed" ('' is falsy, so assignment occurs)
+// Post-increment: use first, then increment.
+let postInc: number = decrCount++; // decrCount=7, postInc=6
 
-// &&= assigns only if the left-hand value is truthy.
-let logicalCount: number = 10;
-logicalCount &&= logicalCount * 2;  // 20 (10 is truthy, so assignment occurs)
+// Pre-decrement
+let preDec: number = --decrCount;  // decrCount=6, preDec=6
 
-// Short-circuiting: the right-hand expression is not evaluated if the left-hand condition is not met.
-let cache: string | null = 'cached';
-function loadFromDisk(): string {
-  console.info('Reading from disk');
-  return 'loaded';
-}
-cache ??= loadFromDisk();  // "cached" (not null, so loadFromDisk is not called)
+// Postfix decrement.
+let postDec: number = decrCount--; // decrCount=5, postDec=6
 ```
 
 ## Comparison Operators
@@ -368,12 +316,12 @@ Greater than (>) returns `true` when the left-hand value is greater than the rig
 let gtA: number = 10;
 let gtB: number = 5;
 
-console.info(`${gtA > gtB}`);   // true
-console.info(`${gtB > gtA}`);   // false
-console.info(`${gtA > gtA}`);   // false
+console.info(`${gtA > gtB}`);     // true
+console.info(`${gtB > gtA}`);     // false
+console.info(`${gtA > gtA}`);     // false
 
 // Compare strings by Unicode code points.
-console.info(`${'gtB' > 'gtA'}`);     // true
+console.info(`${'b' > 'a'}`);     // true
 console.info(`${'abc' > 'abb'}`); // true
 ```
 
@@ -401,10 +349,10 @@ Greater than or equal to (>=) returns `true` when the left-hand value is greater
 ``` TypeScript
 let gteA: number = 10;
 let gteB: number = 5;
-let c: number = 10;
+let gteC: number = 10;
 
 console.info(`${gteA >= gteB}`);  // true
-console.info(`${gteA >= c}`);  // true
+console.info(`${gteA >= gteC}`);  // true
 console.info(`${gteB >= gteA}`);  // false
 ```
 
@@ -462,7 +410,7 @@ let role: string = isAdmin ? 'admin' : 'user';
 
 The nullish coalescing operator (??) provides a default value, returning the right-hand value only when the left-hand value is `null` or `undefined`.
 
-`??` and logical OR `||` differ in how they handle [falsy values](#logical-assignment-operators---): `||` returns the right-hand value whenever the left-hand value is falsy, potentially replacing valid values such as `0`, `''`, and `false`. `??` returns the right-hand value only for `null` or `undefined` (a subset of falsy values), preserving other valid values.
+`??` and logical OR `||` differ in how they handle [falsy values](arkts-language-guide-advanced-operators.md#logical-assignment-operators): `||` returns the right-hand value whenever the left-hand value is falsy, potentially replacing valid values such as `0`, `''`, and `false`. `??` returns the right-hand value only for `null` or `undefined` (a subset of falsy values), preserving other valid values.
 
 <!-- @[nullish_coalescing_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -498,11 +446,11 @@ console.info(`${result3}`);  // 'default'
 
 ## Logical Operators
 
-Logical operators include NOT (!), AND (&&), and OR (||). They perform logical operations on Boolean values and support short-circuit evaluation.
+The logical NOT (`!`), AND (`&&`), and OR (`||`) operators work with Boolean values. AND and OR support short-circuit evaluation.
 
 ### Logical NOT Operator (!)
 
-Logical NOT (!) converts `true` to `false` and `false` to `true`.
+Logical NOT (`!`) changes `true` to `false` and `false` to `true`.
 
 <!-- @[logical_not_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -520,7 +468,7 @@ console.info(`${!!notValue}`);  // true (equivalent to Boolean(notValue))
 
 ### Logical AND Operator (&&)
 
-Logical AND (&&) returns `true` only when both operands are `true`. If the left-hand operand is `false`, evaluation short-circuits and skips the right-hand operand.
+Logical AND (`&&`) returns `true` only if both operands are `true`. If the left operand is `false`, the right operand is not evaluated.
 
 <!-- @[logical_and_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -548,7 +496,7 @@ let canDrive: boolean = andAge >= 18 && hasLicense && hasInsurance;
 
 ### Logical OR Operator (||)
 
-Logical OR (||) returns `true` when either operand is `true`. If the left-hand operand is `true`, evaluation short-circuits and skips the right-hand operand.
+Logical OR (`||`) returns `true` if either operand is `true`. If the left operand is `true`, the right operand is not evaluated.
 
 <!-- @[logical_or_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -575,7 +523,7 @@ let canAccess: boolean = orRole === 'admin' || hasPermission;
 
 ### Short-Circuit Evaluation
 
-The logical AND (&&) and logical OR (||) operators skip the evaluation of the right-hand side when the left-hand side already determines the result.
+Logical AND (`&&`) and OR (`||`) skip the right operand if the left operand determines the result.
 
 <!-- @[short_circuit_evaluation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -604,68 +552,8 @@ function expensiveDefault(): string {
   return 'default';
 }
 
-let provided: string = 'text';
+let provided: string | null = 'text';
 let circuitResult2: string = provided ?? expensiveDefault();  // expensiveDefault is not executed.
-```
-
-## Operator Precedence and Associativity
-
-Operator precedence determines the evaluation order of different operators. Associativity determines the evaluation direction (left to right or right to left) for operators of the same precedence. The following table lists the operators in this chapter from highest to lowest precedence:
-
-| Precedence | Operator | Description | Associativity |
-| ------ | ------ | ---- | ------ |
-| 1 | `()` | Parenthesized grouping | - |
-| 2 | `?.` | Optional chaining | Left to right |
-| 3 | `++`, `--` (postfix), `!` (postfix) | Postfix increment, postfix decrement, non-null assertion | - |
-| 4 | `**` | Exponentiation | Right to left |
-| 5 | `!`, `+`, `-` (unary), `++`, `--` (prefix) | Unary operators | Right to left |
-| 6 | `*`, `/`, `%` | Multiplication, division, remainder | Left to right |
-| 7 | `+`, `-` | Addition, subtraction | Left to right |
-| 8 | `<`, `<=`, `>`, `>=` | Relational comparison | Left to right |
-| 9 | `===`, `!==`, `==`, `!=` | Equality comparison | Left to right |
-| 10 | `&&` | Logical AND | Left to right |
-| 11 | `\|\|`, `??` | Logical OR, nullish coalescing | Left to right |
-| 12 | `?:` | Ternary conditional | Right to left |
-| 13 | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `**=`, `??=`, `\|\|=`, `&&=` | Assignment, compound assignment | Right to left |
-
-For the precedence and associativity of advanced operators such as bitwise and shift operators, see [Advanced Operators](arkts-language-guide-advanced-operators.md#precedence-and-associativity-of-advanced-operators).
-
-`??` cannot be mixed directly with `&&` or `||`; use parentheses to group expressions. In practice, explicitly mark precedence with parentheses to avoid ambiguity from relying on default rules:
-
-<!-- @[parentheses_for_precedence](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-let precA: number = 5;
-let precB: number = 3;
-let precC: number = 10;
-let precD: number = 2;
-let precInput: string | null = 'hello';
-// Use parentheses to clarify the precedence.
-let precResult: number = (precA + precB) * (precC - precD);
-let valid: boolean = (precA > precB) && (precC < precD);
-let precValue: string = (precInput ?? 'default') + ' suffix';
-```
-
-## Increment and Decrement Operators
-
-The increment (++) and decrement (--) operators add 1 to or subtract 1 from a numeric value. The prefix form changes the value before use, while the postfix form uses the value before changing it.
-
-<!-- @[increment_decrement_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-let decrCount: number = 5;
-
-// Pre-increment: increment first, then use.
-let preInc: number = ++decrCount;  // decrCount=6, preInc=6
-
-// Post-increment: use first, then increment.
-let postInc: number = decrCount++; // decrCount=7, postInc=6
-
-// Pre-decrement
-let preDec: number = --decrCount;  // decrCount=6, preDec=6
-
-// Postfix decrement.
-let postDec: number = decrCount--; // decrCount=5, postDec=6
 ```
 
 ## Optional Chaining Operator
@@ -695,6 +583,34 @@ printScores(null);  // Output: Score count: undefined, Has passing score: undefi
 
 // Test the array case.
 printScores([80, 95]);  // Output: Score count: 2, Has passing score: false, Safe count: 2
+```
+
+Besides optional chaining, you can explicitly check for nullish values before using a value. After the check passes, the compiler narrows the value to a non-nullish type, allowing direct access within the branch. For optional properties nested at multiple levels, use optional chaining to access each level safely without repeated null checks:
+
+<!-- @[null_safety](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
+
+``` TypeScript
+interface NullableSub {
+  sub?: string;
+}
+
+interface NullableObj {
+  prop?: NullableSub;
+}
+
+let optionalValue: string | null = 'hello';
+
+// Explicitly handle nullish values.
+if (optionalValue !== null) {
+  console.info(`${optionalValue.length}`);
+}
+
+// Use optional chaining.
+let obj: NullableObj = {};
+let sub: string | undefined = obj?.prop?.sub;
+if (sub !== undefined) {
+  console.info(`${sub}`);
+}
 ```
 
 ## Non-Null Assertion Operator

@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ca6c5b50811f72fbe27e52df37c0258469448b2c translatedAt=2026-10-30T03:50:45.728Z pushedAt=2026-10-30T07:28:37.607Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-10T02:57:40.412Z pushedAt=2026-12-10T06:50:54.277Z nl=1 -->
 
 Key generation is frequently required in the following scenarios:
 
@@ -20,7 +20,7 @@ Key generation is frequently required in the following scenarios:
 
 5. For asymmetric keys, obtain the parameter attributes of a key object for storage or transmission.
 
-The key object Key includes the symmetric key SymKey and asymmetric keys (the public key PubKey and the private key PriKey), where the public key and the private key form a key pair KeyPair.
+The key object `Key` includes the symmetric key `SymKey` and the asymmetric key (public key `PubKey` and private key `PriKey`), where the public key and private key form a key pair `KeyPair`.
 
 ## Symmetric Key Generation and Conversion Specifications
 
@@ -411,12 +411,6 @@ Starting from API version 11, you can use a curve name to generate ECC public ke
 DSA (Digital Signature Algorithm) is a public-key cryptographic algorithm based on modular arithmetic and the discrete logarithm problem over integer finite fields. It is commonly used for digital signing and signature verification, and cannot be used for encryption or decryption.
 
 Currently, DSA keys can be generated using either string parameters or key parameters.
-
-**Constraints**
-
-Using a synchronous API to generate DSA2048 or DSA3072 asymmetric keys, or processing plaintext longer than 2048 bits, increases the time consumed.
-
-The system imposes a time limit on the main thread, and a long-running operation may fail. When generating large-bit keys, use an asynchronous API or [use multi-thread concurrency](../../arkts-utils/multi-thread-concurrency-overview.md).
 
 **Generation Using String Parameters**
 

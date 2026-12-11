@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Explains how to convert a HAP project to a HAR project to export APIs or ArkUI components by updating module.json5, hvigorfile.ts, oh-package.json5, and build-profile.json5."
+keywords: [HAP to HAR, module.json5, type, hvigorfile.ts, harTasks, Index.ets, oh-package.json5, build-profile, component export]
+doctype: guide
+status: active
+---
 # Converting HAP to HAR
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 HAR allows you to export APIs or ArkUI components from a module and share the module as a second-party or third-party library with other modules or applications, while HAP does not. This topic will walk you through how to convert a HAP project to a HAR project by modifying configuration items.
 

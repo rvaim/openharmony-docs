@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Describes consistency checks for signing certificates and configuration files when a multi-module application is installed or updated, including the rules for appId, appIdentifier, bundleName, versionCode, and moduleType."
+keywords: [consistency verification, signing certificate, appId, appIdentifier, bundleName, versionCode, moduleType, apiReleaseType]
+doctype: guide
+status: active
+---
 # Consistency Verification for Application Installation and Update
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=e5b78af6b5bbb1a9a38bb4bd5c5ed13eb9c1e2bf translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 As applications become more and more complex, they are split into multiple modules for development and maintenance. Different teams are responsible for one or more modules. During application installation and update, consistency verification is performed on different fields to ensure application security and validity. This topic describes the consistency verification rules for signing certificates and configuration files during multi-module installation or update.
 
@@ -43,4 +50,3 @@ As applications become more and more complex, they are split into multiple modul
 |installationFree|Identifies whether installation-free is supported. This field comes from the installationFree field in the [module.json5 configuration file](./module-configuration-file.md).|Yes|Yes|
 |debug|Identifies whether the application is debuggable. This field comes from the debug field in the [app.json5 configuration file](./app-configuration-file.md).|Yes|No|
 |moduleType|Identifies the type of the module. This field comes from the type field in the [module.json5 configuration file](./module-configuration-file.md).|Yes. The moduleName of the entry type cannot be modified within the same version.|Yes|
-
