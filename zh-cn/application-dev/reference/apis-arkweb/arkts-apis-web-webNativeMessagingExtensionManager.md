@@ -43,8 +43,8 @@ Native Messaging的错误列表。
 | 名称          | 值 | 说明                                      |
 | ------------- | -- |----------------------------------------- |
 | PERMISSION_DENY | 17100203 | 由于缺少ohos.permission.WEB_NATIVE_MESSAGING，权限被拒绝。 |
-| WANT_CONTENT_ERROR | 17100202 | Want内容无效。 |
-| INNER_ERROR | 17100201 | 表示有内部错误发生。 |
+| WANT_CONTENT_ERROR | 17100202 | 所需内容无效。 |
+| INNER_ERROR | 17100201 | 原生消息的内部错误。 |
 
 ## WebExtensionConnectionCallback
 

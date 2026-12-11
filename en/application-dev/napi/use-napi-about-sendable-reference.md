@@ -14,9 +14,9 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.383Z nl=1 -->
+<!-- md-trans-meta sourceCommit=508123797379e708350bf4130ec92faf79be5749 translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
-OpenHarmony APIs provide the capability of sharing strong references across ArkTS threads in the same process. Unlike **napi_ref**, **napi_sendable_ref** supports operations across ArkTS threads, but also has some restrictions.
+Since API version 22, OpenHarmony APIs provide the capability of sharing strong references across ArkTS threads in the same process. Unlike **napi_ref**, **napi_sendable_ref** supports operations across ArkTS threads, but also has some restrictions.
 
 ## When to Use
 
@@ -202,7 +202,7 @@ You can use the [napi_create_strong_sendable_reference](../reference/native-lib/
    // index.ets
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import testNapi from 'libentry.so';
-   import { MessageEvents, taskpool, worker} from '@kit.ArkTS'
+   import { MessageEvents, taskpool, worker } from '@kit.ArkTS';
 
    const DOMAIN = 0x0000;
 

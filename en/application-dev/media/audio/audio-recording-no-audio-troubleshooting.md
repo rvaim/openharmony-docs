@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=aac6fd5b3eacde257a8ff906d9107759a55769e2 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=8a6f7570dda84e295c9ffa5ea2f2ef1665d55b9f translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 When implementing audio recording, you may encounter issues such as recording startup failure, no recording data callback, or silent recording files. This document describes common symptoms of the silent recording issue, relevant background knowledge, and troubleshooting methods, along with reference code examples and a troubleshooting process.
 
@@ -237,7 +237,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
 
    If the absence of sound is related to calls, other recording tasks, Bluetooth headsets, wired headsets, or USB sound cards, you can check the recording stream change and input device information to confirm whether the current recording stream, `SourceType`, and input device meet expectations.
 
-   <!-- @[audioStreamManager_on](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioStreamManager.ets) -->  
+   <!-- @[audioStreamManager_on](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioStreamManager.ets) -->
 
    ``` TypeScript
    audioStreamManager.on('audioCapturerChange', (audioCapturerChangeInfoArray: audio.AudioCapturerChangeInfoArray) =>  {
@@ -251,7 +251,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
        // ...
    
        let devDescriptor: audio.AudioDeviceDescriptors = audioCapturerChangeInfoArray[i].deviceDescriptors;
-       for (let j = 0; j < audioCapturerChangeInfoArray[i].deviceDescriptors.length; j++) {
+       for (let j = 0; j < devDescriptor.length; j++) {
          console.info(`Id: ${i} : ${audioCapturerChangeInfoArray[i].deviceDescriptors[j].id}`);
          console.info(`Type: ${i} : ${audioCapturerChangeInfoArray[i].deviceDescriptors[j].deviceType}`);
          console.info(`Role: ${i} : ${audioCapturerChangeInfoArray[i].deviceDescriptors[j].deviceRole}`);

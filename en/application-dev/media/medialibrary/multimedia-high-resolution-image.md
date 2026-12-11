@@ -13,7 +13,7 @@ status: active
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e12a2776f79e38d2122b9a7ce7b953fb2db2d313 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 ## Overview
 
@@ -183,11 +183,15 @@ Resolve the issue of incorrect image format detection by obtaining the actual MI
 
 Add `libimage_source.so` and `libimage_common.so` to the `target_link_libraries` dependency.
 
-```cmake
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
 target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 ```
 
-```cpp
+<!-- @[napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
 #include <cstdlib>
 #include <cstring>
 #include <multimedia/image_framework/image/image_source_native.h>
@@ -242,7 +246,7 @@ static char* GetImageMimeType(int32_t fd)
         return nullptr;
     }
 
-    memcpy(result, mime.data, mime.size);
+    memcpy_s(result, mime.size + 1, mime.data, mime.size);
     result[mime.size] = '\0';
 
     OH_ImageSourceInfo_Release(info);
@@ -288,11 +292,15 @@ function isHighPixelImage(fd: number): boolean {
 
 Add `libimage_source.so` to the `target_link_libraries` dependency.
 
-```cmake
-target_link_libraries(entry PUBLIC libimage_source.so)
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
+target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 ```
 
-```cpp
+<!-- @[check_high_resolution_image.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp) -->
+
+``` C++
 #include <cstdint>
 #include <multimedia/image_framework/image/image_common.h>
 #include <multimedia/image_framework/image/image_source_native.h>

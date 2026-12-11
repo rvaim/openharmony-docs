@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:38:25.432Z pushedAt=2026-11-20T06:09:48.213Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T08:01:19.163Z pushedAt=2026-12-11T08:12:40.905Z nl=1 -->
 
 A certificate chain is an ordered list of certificates, in which each certificate is signed by the entity identified by the next certificate in the chain.
 
@@ -23,13 +23,13 @@ You can refer to the following example to construct a certificate chain from mul
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. Call [cert.createCertChainValidator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator) to create a certificate chain validator object.
+2. Call [cert.createCertChainValidator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator) to create a certificate chain validator object.
 
 3. Create a [CertChainData](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchaindata) object.
    
    The certificate framework provides the **CertChainValidator** object to validate the root of the trust chain. This object must comply with the data structure definition [CertChainData](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchaindata).
 
-4. Use [CertChainValidator.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate) to validate the certificate chain data.
+4. Use [CertChainValidator.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate) to validate the certificate chain data.
 
 <!-- @[certificate_chain_validator_object_creation_and_validation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateVerifyCerchainvalidatorObject.ets) -->
 

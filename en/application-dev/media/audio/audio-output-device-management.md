@@ -12,7 +12,7 @@ status: active
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8f0c96a861e00761140bb92cd3573276e0fe09e1 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Applications can query and listen for audio output devices in either of the following ways:
 - Generally, applications can [query and listen for audio output devices using AudioRoutingManager](#querying-and-listening-for-audio-output-devices-using-audioroutingmanager).
@@ -424,7 +424,7 @@ async function getActiveOutputDeviceDescriptors() {
 ```
 <!--DelEnd-->
 
-## Related Topics
+## Related Resources
 
 - [Switching Audio Output Devices](audio-output-device-switcher.md)
 - [Querying and Listening for Audio Input Devices](audio-input-device-management.md)

@@ -12,7 +12,7 @@ status: active
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=abdddb89a28a71f6d33328cb2509a43082149ff8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 You can use APIs to manage audio input devices, including querying audio input device information and listening for device connection state changes. For details about the APIs, see [AudioRoutingManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md).
 
@@ -130,7 +130,7 @@ async function getRoutingManager() {
 ```
 <!--DelEnd-->
 
-## Related Topics
+## Related Resources
 
 - [Switching Audio Input Devices](audio-input-device-switcher.md)
 - [Querying and Listening for Audio Output Devices](audio-output-device-management.md)

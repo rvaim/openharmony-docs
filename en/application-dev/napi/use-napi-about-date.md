@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.369Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Overview
 
@@ -155,7 +155,7 @@ CPP code:
 // napi_is_date
 static napi_value IsDate(napi_env env, napi_callback_info info)
 {
-    // Obtain the parameter.
+    // Obtain the parameter passed in.
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);

@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the basic concepts of XML (Extensible Markup Language): a document structure composed of elements, attributes, and content, supporting features such as XML Schema and DTD structure validation, namespaces, and entity references, and outlines the basic class library capabilities for XML generation, parsing, and conversion."
 keywords: [XML overview, markup language, element, attribute, namespace, DTD, XML generation, XML parsing, XML conversion]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:54:53.120Z pushedAt=2026-11-09T09:10:11.797Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:15:31.781Z pushedAt=2026-12-10T11:42:15.006Z nl=1 -->
 
 
 Extensible Markup Language (XML) is a markup language used to describe data, providing a universal method for data transmission and storage. Unlike predefined languages, XML offers greater flexibility, making it suitable for a wide range of applications.

@@ -5,11 +5,11 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=7d7c71898185063fadbefd7341f5f93062e652bb translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3563b89c4bd38647bf7e151b860e45b7f07fb5cf translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
-On large-screen devices, such as unfolded foldable devices and tablets, a conventional keyboard fixed at the bottom of the screen does not provide a comfortable typing experience when users hold both sides of the device. A detached keyboard (`FLAG_DETACHED`) splits the soft keyboard into left and right halves with an open area in the middle. This layout lets users rest their hands naturally on the keyboard halves while displaying more application content in the middle.
+Since API version 26.1.0, input method apps can support detached keyboards. On large-screen devices, such as unfolded foldable devices and tablets, a conventional keyboard fixed at the bottom of the screen does not provide a comfortable typing experience when users hold both sides of the device. A detached keyboard (`FLAG_DETACHED`) splits the soft keyboard into left and right halves with an open area in the middle. This layout lets users rest their hands naturally on the keyboard halves while displaying more application content in the middle.
 
 This topic assumes that you have implemented an input method application. It describes how to adapt the application to a detached keyboard, including switching the panel to the detached state, configuring its UI layout and hot zones, dragging the detached keyboard, and switching back to the fixed state.
 
@@ -19,9 +19,9 @@ Detached keyboards are supported since API version 26.1.0. After an input method
 
 ## Working Principles
 
-- An input method application can call [changeFlag](../reference/apis-ime-kit/js-apis-inputmethodengine.md#changeflag10) or updatePanelRectSync to switch the panel to the detached state.
+- An input method application can call [changeFlag](../reference/apis-ime-kit/js-apis-inputmethodengine.md#changeflag10) or [updatePanelRectSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updatepanelrectsync) to switch the panel to the detached state.
 - In the detached state, the panel width is forced to match the screen width, and the panel can move only vertically (only `y` takes effect in [moveTo](../reference/apis-ime-kit/js-apis-inputmethodengine.md#moveto10)). The panel supports dragging through [startMoving](../reference/apis-ime-kit/js-apis-inputmethodengine.md#startmoving15).
-- Call updatePanelRect or updatePanelRectSync to set the position and height of the detached panel. The width parameter is silently ignored.
+- Call [updatePanelRect](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updatepanelrect) or [updatePanelRectSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updatepanelrectsync) to set the position and height of the detached panel. The width parameter is silently ignored.
 - Call [updateRegion](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updateregion15) to set the left and right areas as hot zones. The open area in the middle does not receive touch events; these events pass through to the application underneath.
 
 ## Prerequisites
@@ -35,7 +35,7 @@ Before adapting your application to a detached keyboard, ensure that you have:
 
 ### Switching the Panel to the Detached State
 
-After implementing an input method application and creating a panel of the `SOFT_KEYBOARD` type, call [changeFlag](../reference/apis-ime-kit/js-apis-inputmethodengine.md#changeflag10) or updatePanelRectSync to switch the panel to the detached state. After the switch succeeds, the panel width automatically matches the screen width, with no manual configuration required. You are advised to use `updatePanelRectSync` to change `PanelFlag` and set the keyboard window height in a single call.
+After implementing an input method application and creating a panel of the `SOFT_KEYBOARD` type, call [changeFlag](../reference/apis-ime-kit/js-apis-inputmethodengine.md#changeflag10) or [updatePanelRectSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updatepanelrectsync) to switch the panel to the detached state. After the switch succeeds, the panel width automatically matches the screen width, with no manual configuration required. You are advised to use `updatePanelRectSync` to change `PanelFlag` and set the keyboard window height in a single call.
 
 <!-- @[input_case_detached_switchToDetachedPanel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/DetachedKeyboard/entry/src/main/ets/InputMethodExtensionAbility/model/KeyboardController.ets) -->
 

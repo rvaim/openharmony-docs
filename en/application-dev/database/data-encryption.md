@@ -5,8 +5,7 @@
 <!--Designer: @widecode; @htt1997; @dboy190-->
 <!--Tester: @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=8172efdc94c065e1de022814d66012668129fd88 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
-
+<!-- md-trans-meta sourceCommit=66eb8608b63c912e77ebe7eeb1612cc32157f960 translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
 
 ## When to Use
 
@@ -45,7 +44,7 @@ For details about the APIs, see [Distributed KV Store](../reference/apis-arkdata
    <!-- @[kv_store1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
 
    ``` TypeScript
-   public CreateKvManager = (() => {
+   public createKvManager = (() => {
      Logger.info('CreateKvManager start');
      if (typeof (kvManager) === 'undefined') {
        const kvManagerConfig: distributedKVStore.KVManagerConfig = {
@@ -64,10 +63,11 @@ For details about the APIs, see [Distributed KV Store](../reference/apis-arkdata
      }
    })
    ```
+
    <!-- @[kv_store3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
 
    ``` TypeScript
-   public GetKvStore = (() => {
+   public getKvStore = (() => {
      Logger.info('GetKvStore start');
      if (kvManager === undefined) {
        Logger.info('KvManager not initialized');

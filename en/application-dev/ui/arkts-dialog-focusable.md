@@ -1,12 +1,11 @@
 # Dialog Box Focus Policy
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b8421fa94775fa4bceb1b522857b705478302935 translatedAt=2026-07-30T11:31:25.130Z pushedAt=2026-07-30T12:15:42.846Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:34:50.910Z pushedAt=2026-12-10T09:29:18.866Z nl=2 -->
 
 The focus strategy of ArkUI dialog boxes can be configured to determine whether to interrupt the user's current operation and shift focus to the newly opened dialog box. If the dialog box is set not to acquire focus, it will not interrupt the user's current operation when it appears. For example, when a user is entering text in a text box, a newly opened dialog box will not close the soft keyboard, and focus will remain on the text box.
 
@@ -29,7 +28,7 @@ The [openCustomDialog](arkts-uicontext-custom-dialog.md) and [CustomDialog](arkt
 1. Initialize a dialog box content area containing a **Text** component.
 
     <!-- @[dialog_focus_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/dialogboxfocuspolicy/DialogFocusStrategy.ets) -->
-
+    
     ``` TypeScript
     @State dialogIdIndex: number = 0;
     // Configure the resource whose name is 'dialog_message' and value is a non-empty string in the resources\base\element\string.json file.
@@ -64,10 +63,13 @@ The [openCustomDialog](arkts-uicontext-custom-dialog.md) and [CustomDialog](arkt
     }
     ```
 
+
+
+
 2. Create a **TextInput** component. In its **onChange** event function, obtain the [PromptAction](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md) object by calling the [getPromptAction](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getpromptaction) API of [UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md). Then, use this object to call the [openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12) API and set the [focusable](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11) parameter to **false** to create the dialog box.
 
     <!-- @[dialog_focus_text_input](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/dialogboxfocuspolicy/DialogFocusStrategy.ets) -->
-
+    
     ``` TypeScript
     TextInput()
       .onChange(() => {
@@ -108,7 +110,6 @@ The [openCustomDialog](arkts-uicontext-custom-dialog.md) and [CustomDialog](arkt
 ## Example
 
 This example demonstrates how to achieve the following effect: When the user is entering text in the text box, the newly opened dialog box will not close the soft keyboard, and focus will remain on the text box.
-
 <!-- @[dialog_focus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/dialogboxfocuspolicy/DialogFocusStrategy.ets) -->
 
 ``` TypeScript

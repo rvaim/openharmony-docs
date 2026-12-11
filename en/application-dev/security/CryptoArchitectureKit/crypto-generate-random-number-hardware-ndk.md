@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:57:00.825Z pushedAt=2026-11-28T01:22:20.273Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:47:38.993Z pushedAt=2026-12-10T03:37:30.013Z nl=1 -->
 
 Starting from API version 21, you can choose to use a hardware entropy source to generate secure random numbers.
 
@@ -52,15 +52,15 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 ## How to Develop
 
-1. Call [OH_CryptoRand_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_create) to create a random number generator.
+1. Call [OH_CryptoRand_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_create) to create a random number generator.
 
-2. Call [OH_CryptoRand_EnableHardwareEntropy](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_enablehardwareentropy) to enable the hardware entropy source.
+2. Call [OH_CryptoRand_EnableHardwareEntropy()](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_enablehardwareentropy) to enable the hardware entropy source.
 
-3. (Optional) Call [OH_CryptoRand_SetSeed](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_setseed) to set a seed for the random number generator.
+3. (Optional) Call [OH_CryptoRand_SetSeed()](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_setseed) to set a seed for the random number generator.
 
-4. Call [OH_CryptoRand_GenerateRandom](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_generaterandom) to generate a secure random number of the given length. The length of the random number to generate ranges from **1** to **INT_MAX**, in bytes.
+4. Call [OH_CryptoRand_GenerateRandom()](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_generaterandom) to generate a secure random number of the given length. The length of the random number to generate ranges from **1** to **INT_MAX**, in bytes.
 
-5. Call [OH_CryptoRand_GetAlgoName](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_getalgoname) to obtain the algorithm name used by the random number generator.
+5. Call [OH_CryptoRand_GetAlgoName()](../../reference/apis-crypto-architecture-kit/capi-crypto-rand-h.md#oh_cryptorand_getalgoname) to obtain the algorithm name used by the random number generator.
 
 <!-- @[rand_test_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SecureHardWareRandomNumberGeneration/entry/src/main/cpp/types/project/rand_test.cpp) -->
 
@@ -69,7 +69,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <cstdio>
 #include "file.h"
 
-OH_Crypto_ErrCode doTestHardwareRandomNumber()
+OH_Crypto_ErrCode DoTestHardwareRandomNumber()
 {
     // Create a random number generator.
     OH_CryptoRand *rand = nullptr;

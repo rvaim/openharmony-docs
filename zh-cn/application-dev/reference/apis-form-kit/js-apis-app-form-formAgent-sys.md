@@ -6,7 +6,7 @@
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
 
-FormAgent模块提供了卡片代理相关接口的能力，目前仅包括请求发布卡片。适用于系统应用需要将卡片发布到使用方（如桌面）的场景，能够帮助系统应用便捷地请求发布卡片，简化卡片发布流程。
+FormAgent模块提供了卡片代理相关接口的能力，包括请求发布卡片、跨应用更新卡片、请求删除已添加的卡片等。适用于系统应用需要将卡片发布到使用方（如桌面）、删除已添加卡片的场景，能够帮助系统应用便捷地管理卡片，简化卡片管理流程。
 
 > **说明：**
 >
@@ -405,6 +405,66 @@ try {
   formAgent.getVisibleFormRect(formId).then((data: formInfo.Rect) => {
     console.info(`formAgent getVisibleFormRect success, left: ${data.left}, top: ${data.top},` +
       `width: ${data.width}, height: ${data.height}`);
+  }).catch((error: BusinessError) => {
+    console.error(`promise error, code: ${error.code}, message: ${error.message}`);
+  });
+} catch (error) {
+  console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+}
+```
+
+## formAgent.requestDeleteForms
+
+requestDeleteForms(formIds: Array&lt;string&gt;): Promise&lt;number&gt;
+
+删除当前应用已添加到使用方的卡片，使用Promise异步回调。
+
+> **说明：**
+> 
+> 部分 formId 不存在或不属于当前应用时，将跳过对应卡片并正常 resolve，返回值为实际删除成功的卡片数量；仅当全部 formId 均处理失败时，Promise 被 reject 并返回最后遇到的错误码。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Ability.Form
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ---- | -------|
+| formIds | Array&lt;string&gt; | 是 | 要删除的卡片ID列表。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;number&gt; | Promise对象，返回删除成功的卡片数量。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[卡片错误码](errorcode-form.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 16500050 | Possible cause IPC connection error. Such as the remote object does not exist. |
+| 16501000 | Possible cause internal functional error. |
+| 16501001 | Some Id of the forms to be operated does not exist. |
+| 16501003 | Some form not belong to the current application. |
+
+**示例：**
+
+```ts
+import { formAgent } from '@kit.FormKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let formIds: string[] = ['123456789']; // 卡片ID列表，请替换为实际要删除的卡片ID。
+try {
+  formAgent.requestDeleteForms(formIds).then((data: number) => {
+    console.info(`formAgent requestDeleteForms success, deleted count: ${data}`);
   }).catch((error: BusinessError) => {
     console.error(`promise error, code: ${error.code}, message: ${error.message}`);
   });

@@ -6,14 +6,13 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ee3aff3c192b61804c6eafd655527edff9eb980a translatedAt=2026-08-07T03:32:47.620Z pushedAt=2026-08-10T09:35:00.725Z -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:58:02.307Z pushedAt=2026-12-10T03:37:57.380Z nl=1 -->
 
 Starting from API version 23, the Crypto Architecture Kit supports obtaining a public key object from a private key object.
 
 The following uses RSA as an example to describe how to obtain a public key based on a private key.
 
 ## Linking the Dynamic Library in the CMake Script
-
 ```txt
 target_link_libraries(entry PUBLIC libohcrypto.so)
 ```
@@ -22,13 +21,13 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
 
 ## How to Develop
 
-1. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'RSA1024|PRIMES_2'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) for a 1024-bit RSA key with two primes.
+1. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'RSA1024|PRIMES_2'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) for a 1024-bit RSA key with two primes.
 
-2. Call [OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) with the private key data to generate an asymmetric key object (**OH_CryptoKeyPair**).
+2. Call [OH_CryptoAsymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) with the private key data to generate an asymmetric key object (**OH_CryptoKeyPair**).
 
-3. Call [OH_CryptoKeyPair_GetPubKey](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptokeypair_getpubkey) to obtain the public key object (**OH_CryptoPubKey**).
+3. Call [OH_CryptoKeyPair_GetPubKey()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptokeypair_getpubkey) to obtain the public key object (**OH_CryptoPubKey**).
 
-4. Call [OH_CryptoPubKey_Encode](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptopubkey_encode) to obtain the binary data of the public key object.
+4. Call [OH_CryptoPubKey_Encode()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptopubkey_encode) to obtain the binary data of the public key object.
 
 5. Check whether the public key data is as expected.
 
@@ -72,7 +71,7 @@ static OH_Crypto_ErrCode ConvertPrikeyToKeyPair(OH_CryptoAsymKeyGenerator *ctx, 
     return ret;
 }
 
-OH_Crypto_ErrCode doTestGetPubkeyFromPrikey()
+OH_Crypto_ErrCode DoTestGetPubkeyFromPrikey()
 {
     OH_CryptoAsymKeyGenerator *ctx = nullptr;
     OH_CryptoKeyPair *keyPair = nullptr;
@@ -121,4 +120,3 @@ OH_Crypto_ErrCode doTestGetPubkeyFromPrikey()
 }
 ```
 
-<!--no_check-->

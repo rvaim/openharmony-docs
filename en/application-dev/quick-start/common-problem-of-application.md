@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Answers common questions about application package development, including how to obtain signing fingerprints, what appId and appIdentifier mean and how to obtain them, and debug signing."
+keywords: [FAQ, signing fingerprint, appId, appIdentifier, bundleManager, getBundleInfoForSelf, bm, certificate, debug signing]
+doctype: faq
+status: active
+---
 # FAQs About Application Packages
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=4750934e9334e8b31ba514b4028301ceb9a20ce3 translatedAt=2026-10-30T03:51:02.613Z pushedAt=2026-10-30T03:51:02.613Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 ## How Do I Obtain the Fingerprint in the Signature Information?
 

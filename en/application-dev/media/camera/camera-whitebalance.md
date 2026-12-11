@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8c5cdf4e0078347c4cbdba68722394665c4d024f translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c3fde5b07667b3ecfe102da83a6713c46ebf4933 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Starting from API version 20, white balance effects are supported. White balance is a camera color correction technique that produces different effects in photos by adjusting the white balance settings. Currently, white balance effects are supported for photo capture ([PhotoSession](../../reference/apis-camera-kit/arkts-apis-camera-PhotoSession.md)), video recording ([VideoSession](../../reference/apis-camera-kit/arkts-apis-camera-VideoSession.md)), and secure camera mode ([SecureSession](../../reference/apis-camera-kit/arkts-apis-camera-SecureSession.md)).
 
@@ -27,7 +27,7 @@ Read [Camera](../../reference/apis-camera-kit/arkts-apis-camera.md) for the API 
      <!-- @[camera_isWhiteBalanceModeSupported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
       
      ``` TypeScript
-     isWhiteBalanceModeSupported(session: camera.PhotoSession | camera.VideoSession): boolean {
+     isWhiteBalanceModeSupported(session: camera.PhotoSession | camera.VideoSession | camera.SecureSession): boolean {
        let status: boolean = false;
        let whiteBalanceMode: camera.WhiteBalanceMode | undefined = undefined;
        try {
@@ -50,7 +50,7 @@ Read [Camera](../../reference/apis-camera-kit/arkts-apis-camera.md) for the API 
      <!-- @[camera_setWhiteBalance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
      
      ``` TypeScript
-     getWhiteBalanceRange(session: camera.PhotoSession | camera.VideoSession): number[] {
+     getWhiteBalanceRange(session: camera.PhotoSession | camera.VideoSession | camera.SecureSession): number[] {
        let range: number[] = [];
        try {
          range = session.getWhiteBalanceRange();

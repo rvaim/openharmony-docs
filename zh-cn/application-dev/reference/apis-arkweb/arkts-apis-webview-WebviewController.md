@@ -8874,7 +8874,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct WebComponent {
-  controller: WebviewController = new webview.WebviewController();
+  controller: webview.WebviewController = new webview.WebviewController();
   uiContext: UIContext = this.getUIContext();
 
   build() {
@@ -10490,7 +10490,7 @@ export default class EntryAbility extends UIAbility {
 
 ## setWebDestroyMode<sup>20+</sup>
 
-setWebDestroyMode(mode: WebDestroyMode): void
+static setWebDestroyMode(mode: WebDestroyMode): void
 
 设置Web组件的销毁模式。当Web组件销毁时，销毁模式会影响Web内核资源释放的时机，例如JavaScript运行上下文、渲染上下文等。默认值：[WebDestroyMode.NORMAL_MODE](./arkts-apis-webview-e.md#webdestroymode20)（普通模式），由系统决定销毁时机。应用可设置[WebDestroyMode.FAST_MODE](./arkts-apis-webview-e.md#webdestroymode20)（快速模式），以立即销毁资源，从而提升特定场景的性能。
 
@@ -10800,7 +10800,7 @@ struct WebComponent {
 ```
 ## setSiteIsolationMode<sup>21+</sup>
 
-setSiteIsolationMode(mode: SiteIsolationMode): void
+static setSiteIsolationMode(mode: SiteIsolationMode): void
 
 设置站点隔离模式。站点隔离机制将不同源的网站隔离在不同的渲染进程中，减少跨域攻击面。例如：PC等设备上，在未启用站点隔离模式时，原有进程模型是每一个Tab对应一个渲染进程，开启站点隔离后，一个Tab下不同源的Iframe可在独立的渲染进程中运行。
 
@@ -12502,3 +12502,417 @@ function PostMsgToEts(data) {
 </script>
 </html>
 ```
+
+## setDevicePermissionDelegate
+
+setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void
+
+为当前Web组件设置[WebDevicePermissionDelegate](./arkts-apis-webview-WebDevicePermissionDelegate.md)，重复调用会替换之前已注册的delegate。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| delegate | [WebDevicePermissionDelegate](./arkts-apis-webview-WebDevicePermissionDelegate.md) | 是 | 用于接收设备权限事件的代理。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a web component. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct DeviceApiSetDelegate {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column({ space: 12 }) {
+      Button('setDevicePermissionDelegate')
+        .onClick(() => {
+          try {
+            const delegate: webview.WebDevicePermissionDelegate = new webview.WebDevicePermissionDelegate();
+            // 握手回调：绑定成功后立即触发，通过reply返回全量配置（此处返回空数组表示清空授权并使用默认ASK策略）
+            delegate.onQueryDevicePermission((query: webview.WebDevicePermissionQuery) => {
+              try {
+                query.reply([]);
+              } catch (e) {
+                query.cancel();
+              }
+            });
+            this.controller.setDevicePermissionDelegate(delegate);
+            console.info('setDevicePermissionDelegate 成功，delegate 已绑定（重复调用可替换）');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, ` +
+              `message: ${(error as BusinessError).message}（17100001=未关联Web组件）`);
+          }
+        })
+
+      Web({ src: 'www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## revokeDevicePermissions
+
+revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void
+
+撤销指定硬件类型下所有网站、所有设备的权限。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
+| incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct DeviceApiRevokeByType {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column({ space: 12 }) {
+      Button('revoke(USB)')
+        .onClick(() => {
+          try {
+            this.controller.revokeDevicePermissions(webview.WebHardwareType.USB);
+            console.info('revokeDevicePermissions(USB) 全量撤销成功');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Web({ src: 'www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## revokeDevicePermissions
+
+revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void
+
+撤销指定硬件类型下指定网站的所有设备权限。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100011 | Invalid origin. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct DeviceApiRevokeByOrigin {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column({ space: 12 }) {
+      Button('revoke(USB, origin)')
+        .onClick(() => {
+          try {
+            this.controller.revokeDevicePermissions(webview.WebHardwareType.USB, 'https://www.example.com/');
+            console.info('revokeDevicePermissions(USB, origin) 按源撤销成功');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Web({ src: 'www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## revokeDevicePermissions
+
+revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void
+
+撤销指定硬件类型下指定网站的指定设备权限。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| device | [WebDeviceIdentifier](./arkts-apis-webview-i.md#webdeviceidentifier) | 是 | 被撤销权限的设备标识。 |
+| incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100011 | Invalid origin. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct DeviceApiRevokeByDevice {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column({ space: 12 }) {
+      Button('revoke(USB, origin, device)')
+        .onClick(() => {
+          try {
+            const device: webview.WebDeviceIdentifier = {
+              vendorId: 4826,
+              productId: 100,
+              deviceKey: 'demo-device-key-0001',
+              deviceName: 'DemoDevice'
+            };
+            this.controller.revokeDevicePermissions(webview.WebHardwareType.USB, 'https://www.example.com/', device);
+            console.info('revokeDevicePermissions(USB, origin, device) 按设备撤销成功');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Web({ src: 'www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## setDeviceGuardPolicy
+
+setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void
+
+设置指定硬件类型的设备访问防护策略。未指定origin时设置全局策略，指定origin时设置该网站的策略。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
+| policy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 是 | 防护策略。指定origin时可取ASK、BLOCK或DEFAULT；未指定origin（即设置全局策略）时仅可取ASK或BLOCK，取DEFAULT时按ASK处理。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时设置全局策略，非法或超长时抛出17100011。 |
+| incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100011 | Invalid origin. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct DeviceApiSetDeviceGuardPolicy {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column({ space: 12 }) {
+      Button('setDeviceGuardPolicy(全局 ASK)')
+        .onClick(() => {
+          try {
+            this.controller.setDeviceGuardPolicy(webview.WebHardwareType.USB,
+              webview.WebDeviceGuardPolicy.ASK, undefined, false);
+            console.info('setDeviceGuardPolicy(USB, ASK, 全局, false) 成功');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Button('setDeviceGuardPolicy(全局 BLOCK)')
+        .onClick(() => {
+          try {
+            this.controller.setDeviceGuardPolicy(webview.WebHardwareType.USB,
+              webview.WebDeviceGuardPolicy.BLOCK, undefined, false);
+            console.info('setDeviceGuardPolicy(USB, BLOCK, 全局, false) 成功');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Button('setDeviceGuardPolicy(指定 origin BLOCK)')
+        .onClick(() => {
+          try {
+            this.controller.setDeviceGuardPolicy(webview.WebHardwareType.USB,
+              webview.WebDeviceGuardPolicy.BLOCK, 'https://www.example.com/', false);
+            console.info('setDeviceGuardPolicy(USB, BLOCK, https://www.example.com/, false) 成功');
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Web({ src: 'www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## getDeviceGuardPolicy
+
+getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy
+
+查询指定硬件类型、指定网站的当前设备访问防护策略。未指定origin时查询全局策略。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时查询全局策略，非法或超长时抛出17100011。 |
+| incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 当前防护策略。网站级可返回ASK、BLOCK或DEFAULT；全局仅返回ASK或BLOCK。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100011 | Invalid origin. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct DeviceApiGetDeviceGuardPolicy {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column({ space: 12 }) {
+      Button('getDeviceGuardPolicy(全局)')
+        .onClick(() => {
+          try {
+            const policy: webview.WebDeviceGuardPolicy =
+              this.controller.getDeviceGuardPolicy(webview.WebHardwareType.USB, undefined, false);
+            console.info(`getDeviceGuardPolicy(USB, undefined, false) = ${policy}`);
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Button('getDeviceGuardPolicy(指定 origin)')
+        .onClick(() => {
+          try {
+            const policy: webview.WebDeviceGuardPolicy =
+              this.controller.getDeviceGuardPolicy(webview.WebHardwareType.USB, 'https://www.example.com/', false);
+            console.info(`getDeviceGuardPolicy(USB, https://www.example.com/, false) = ${policy}`);
+          } catch (error) {
+            console.error(`失败 code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      Web({ src: 'www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+

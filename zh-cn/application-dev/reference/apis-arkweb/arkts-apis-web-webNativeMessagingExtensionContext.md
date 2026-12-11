@@ -188,8 +188,8 @@ export class MyWebNativeMessagingExtension extends WebNativeMessagingExtensionAb
           console.info(`Result data: ${JSON.stringify(result.want)}`);
         }
       }).catch((err: BusinessError) => {
-        console.error(`Failed to start ability. Code: ${err.code},
-        Message:${err.message}`);
+        console.error(`Failed to start ability. Code: ${(err as BusinessError).code},
+        Message: ${(err as BusinessError).message}`);
       });
     } catch (err) {
       console.error(`Failed to start ability. Code: ${(err as BusinessError).code},

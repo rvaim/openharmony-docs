@@ -6,11 +6,11 @@
 <!--Designer: @gcw_nDnzjzHO;@wei-guoning-->
 <!--Tester: @sd_yinjian-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=e863b6185d8fad0ca45d057aafd2cca91c2b0c1c translatedAt=2026-11-30T08:45:48.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=003e1881dfe5c40953c08ea318cae8141ef457be translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
-The [OH_ContentEmbed](../reference/apis-content-embed-kit/capi-contentembed.md) content embedding module provides an object editing framework and technology for inter-application document embedding and collaborative editing.
+Since API version 24, Content Embed Kit provides an object editing framework for embedding documents and editing them collaboratively across apps.
 
 An OE server application uses the APIs provided by [content_embed_extension.h](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md) to provide client applications with embedding and editing capabilities for documents in specific formats.
 

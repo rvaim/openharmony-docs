@@ -20,6 +20,6 @@
   - [Identifying Sensitive Content](sensitive-file-identification.md)
 - Privacy Computing<!--privacy-computation-->
   - [Privacy Computing Overview](privacy-computation-guidelines.md)
-  - [Use the PSI Protocol for Private Set Intersection](privacy-computation-psi.md)
-  - [Use the PIR Protocol for Private Information Retrieval](privacy-computation-pir.md)
+  - [Using the PSI Protocol for Private Set Intersection](privacy-computation-psi.md)
+  - [Using the PIR Protocol for Private Information Retrieval](privacy-computation-pir.md)
 - [Glossary](dlp-glossary.md)

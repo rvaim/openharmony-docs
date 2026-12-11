@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the freezing capability of Sendable objects: use Object.freeze to freeze an object into a read-only state, so that no locking is required when multiple concurrent instances access it. Since .ets files do not support directly calling this API, the example demonstrates how to encapsulate the freeze method in a ts file."
 keywords: [Sendable freezing, Object.freeze, read-only object, lock-free access, concurrent instances, ts file encapsulation]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:42:35.912Z pushedAt=2026-11-09T09:09:17.634Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:01:27.860Z pushedAt=2026-12-11T09:17:14.225Z nl=1 -->
 
 Sendable objects can be frozen, making them read-only and preventing any modifications to their properties. Once frozen, these objects can be safely accessed across multiple concurrent instances without the need for locks. This is achieved using the [Object.freeze](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze) method.
 

@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=97a53376e7997fa914982b39d3ea6b92f9108018 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
+<!-- md-trans-meta sourceCommit=70c532d0cc717cf9149c03690ffba44034406b83 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 ## Overview
 
@@ -264,19 +264,11 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
    
    ``` TypeScript
    capture(captureLocation?: camera.Location): void {
-     let captureLocationDefault: camera.Location = {
-       latitude: 0,
-       longitude: 0,
-       altitude: 0
-     };
-     if (captureLocation != undefined) {
-       captureLocationDefault = captureLocation;
-     }
      let settings: camera.PhotoCaptureSetting = {
        quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,  // Set the image quality to high.
        // Set the image rotation angle. The value of camera.ImageRotation.ROTATION_0 is obtained from the getPhotoRotation method described in the instructions.
        rotation: camera.ImageRotation.ROTATION_0,
-       location: captureLocation,  // Set the image location.
+       location: captureLocation,  // Set the photo location only if one is provided.
        mirror: false  // Set the mirror switch (disabled by default).
      };
      try {
@@ -423,7 +415,7 @@ The specific calling timing is as follows:
 
 During camera application development, you can listen for the status of the photo output stream, including the start of the photo stream, the start and end of the photo frame, and the errors of the photo output stream.
 
-- Register the **'captureStart'** event to listen for photo capture start events. This event can be registered when a PhotoOutput instance is created and is triggered when the camera device starts photo capture. The capture ID is returned.
+- Register the `captureStartWithInfo` callback to receive capture start events. You can register the callback as soon as the PhotoOutput instance is created. The event is triggered when the camera is ready to start the capture and returns [CaptureStartInfo](../../reference/apis-camera-kit/arkts-apis-camera-i.md#capturestartinfo11).
 
   <!-- @[capture_start_with_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
   

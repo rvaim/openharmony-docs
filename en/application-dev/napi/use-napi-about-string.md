@@ -1,7 +1,7 @@
 ---
 kits: ["ArkTS Kit"]
 description: "Describes how to create and obtain string values using Node-API with multiple character encodings (ASCII, UTF-8, UTF-16, and Latin-1) for string interaction between Node-API modules and ArkTS."
-keywords: [Node-API, string, strings, napi_create_string, UTF-8, UTF-16, ASCII, character encoding, string conversion]
+keywords: [Node-API, string, strings, napi_create_string_utf8, napi_create_string_utf16, napi_create_string_latin1, UTF-8, UTF-16, ASCII, character encoding, string conversion]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.384Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fdcc9e9b64ae4e19060acced0f35758565f11352 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -351,7 +351,7 @@ static void StringFinalizerUTF16(void* data, void* hint)
     // Since the callback is executed on a non-registered thread, ensure that the callback is thread-safe.
 }
 
-static napi_value CreateExternalStringUtf16(napi_env env, napi_callback_info info)
+static napi_value createExternalStringUtf16(napi_env env, napi_callback_info info)
 {
     const char16_t source[] = u"Hello, World!, successes to create UTF-16 string! 111";
     napi_value result = nullptr;
@@ -385,7 +385,7 @@ API declaration:
 <!-- @[napi_create_external_string_utf16_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIString/entry/src/main/cpp/types/libentry/Index.d.ts) -->
 
 ``` TypeScript
-export const CreateExternalStringUtf16: () => string | undefined;
+export const createExternalStringUtf16: () => string | undefined;
 ```
 
 ArkTS code:
@@ -394,7 +394,7 @@ ArkTS code:
 
 ``` TypeScript
 hilog.info(0x0000, 'testTag', 'Test Node-API  napi_create_external_string_utf16:%{public}s',
-  testNapi.CreateExternalStringUtf16());
+  testNapi.createExternalStringUtf16());
 ```
 The ArkTS string object created by **napi_create_external_string_utf16** is managed by GC. When the lifecycle of the ArkTS string object ends, GC reclaims the object and triggers the **StringFinalizerUTF16** function to reclaim the native resources referenced by it.
 
@@ -417,7 +417,7 @@ static void StringFinalizerASCII(void* data, void* hint)
     // Since the callback is executed on a non-registered thread, ensure that the callback is thread-safe.
 }
 
-static napi_value CreateExternalStringAscii(napi_env env, napi_callback_info info)
+static napi_value createExternalStringAscii(napi_env env, napi_callback_info info)
 {
     const char source[] = "hello, World!, successes to create ASCII string! 111";
     napi_value result = nullptr;
@@ -452,7 +452,7 @@ API declaration:
 <!-- @[napi_create_external_string_ascii_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIString/entry/src/main/cpp/types/libentry/Index.d.ts) -->
 
 ``` TypeScript
-export const CreateExternalStringAscii: () => string | undefined;
+export const createExternalStringAscii: () => string | undefined;
 ```
 
 ArkTS code:
@@ -461,7 +461,7 @@ ArkTS code:
 
 ``` TypeScript
 hilog.info(0x0000, 'testTag', 'Test Node-API  napi_create_external_string_ascii:%{public}s',
-  testNapi.CreateExternalStringAscii());
+  testNapi.createExternalStringAscii());
 ```
 The ArkTS string object created by **napi_create_external_string_ascii** is managed by GC. When the lifecycle of the ArkTS string object ends, GC reclaims the object and triggers the **StringFinalizerASCII** function to reclaim the native resources referenced by it.
 

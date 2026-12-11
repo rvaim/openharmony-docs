@@ -14,7 +14,7 @@ status: active
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
+<!-- md-trans-meta sourceCommit=b7fba018ff7aca97b4fda1249147ffaa08f279f2 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 You can use a brush or a pen to implement complex drawing effects in addition to the basic fill color, stroke color, and style settings. The following lists some major effects:
 

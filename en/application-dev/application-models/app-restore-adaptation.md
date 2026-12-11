@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / Program Framework Service"]
+description: "For Navigation, router, and third-party routing frameworks, this guide details the complete adaptation solution for page stack restoration, covering three configuration items, empty parameter degradation, deep stack filling, and oversized data offloading."
+keywords: [backup restoration, page stack restoration, Navigation, recoverable, NavDestination, router, deep stack filling, parameter degradation, oversized data offloading]
+doctype: guide
+status: active
+---
+
 # UIAbility Backup Restore Adaptation Guide
 
 <!--Kit: Ability Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @wendel-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=49800d1a4c8d44f51418a6c913e7bf98f425e6ae translatedAt=2026-11-23T07:51:32.341Z pushedAt=2026-11-24T08:51:34.644Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a4c0c0d88f5af4167236810a1cdd831f76f03b5c translatedAt=2026-12-09T07:34:20.591Z pushedAt=2026-12-10T08:38:50.807Z nl=1 -->
 
 ## Overview
 

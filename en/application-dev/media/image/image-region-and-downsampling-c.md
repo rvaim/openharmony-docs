@@ -13,7 +13,7 @@ status: active
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2b59e2cbb03fb8fe62624662bcd8c86a709c64b7 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 When processing large images, directly decoding the entire image may cause excessive memory usage and long decoding time for an app. Region decoding and downsampling can effectively optimize these scenarios:
 
@@ -93,7 +93,7 @@ For parameter details, see [OH_DecodingOptions](../../reference/apis-image-kit/c
 
 ### How to Develop
 
-1. Create an `OH_ImageSourceNative` instance by referring to [Using Image_NativeModule to Decode Images](image-source-c.md).
+1. Refer to [Using Image_NativeModule to Decode Images](image-source-c.md) to create an `OH_ImageSourceNative` instance.
 
 2. Set the `desiredSize` parameter to perform downsampling.
 
@@ -147,7 +147,7 @@ For details about the parameter, see [Image_CropAndScaleStrategy](../../referenc
 
 ### How to Develop
 
-1. Create an `OH_ImageSourceNative` instance by referring to [Using Image_NativeModule to Decode Images](image-source-c.md).
+1. Refer to [Using Image_NativeModule to Decode Images](image-source-c.md) to create an `OH_ImageSourceNative` instance.
 
 2. Set the `cropRegion`, `desiredSize`, and `cropAndScaleStrategy` parameters.
 
@@ -195,5 +195,5 @@ For details about the parameter, see [Image_CropAndScaleStrategy](../../referenc
 
 ## Notes
 
-- When setting both `cropRegion` and `desiredSize`, you are advised to set `cropAndScaleStrategy` to `IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST` to ensure consistent decoding results.
+- If you set both `cropRegion` and `desiredSize`, you must also set `cropAndScaleStrategy`. Use `IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST` for consistent decoding results.
 - For images whose raw pixel memory exceeds 2 GB, you are advised to use downsampling to avoid memory overflow.

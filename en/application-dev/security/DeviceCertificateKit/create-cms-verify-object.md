@@ -6,9 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:35:54.882Z pushedAt=2026-11-20T06:02:18.774Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:57:10.999Z pushedAt=2026-12-11T08:12:37.908Z nl=1 -->
 
-Certificate signature verification with CMS is supported since API version 22.
+Starting from API version 22, certificate CMS signature verification is supported.
 
 PKCS #7 is a standard syntax for storing signed or encrypted data. CMS (Cryptographic Message Syntax), as an extension of PKCS #7, supports the following data types: data, signature data, encapsulated data, signed and encapsulated data, digest data, and encrypted data. This standard is commonly used to protect data integrity and confidentiality.
 
@@ -23,11 +23,11 @@ Currently, only CMS signature data and encapsulated data are supported.
    ```
 2. For signature development steps, see [CMS Signature](../../security/DeviceCertificateKit/create-cms-sign-object.md).
 
-3. Call [cert.createCmsParser](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecmsparser22) to create a **CmsParser** object.
+3. Call [cert.createCmsParser()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecmsparser22) to create a **CmsParser** object.
 
-4. Call [cmsParser.setRawData](../../reference/apis-device-certificate-kit/js-apis-cert.md#setrawdata22) to set CMS data.
+4. Call [cmsParser.setRawData()](../../reference/apis-device-certificate-kit/js-apis-cert.md#setrawdata22) to set CMS data.
 
-5. Call [cmsParser.verifySignedData](../../reference/apis-device-certificate-kit/js-apis-cert.md#verifysigneddata22) to verify the signature.
+5. Call [cmsParser.verifySignedData()](../../reference/apis-device-certificate-kit/js-apis-cert.md#verifysigneddata22) to verify the signature.
 
 Signature verification example:
 

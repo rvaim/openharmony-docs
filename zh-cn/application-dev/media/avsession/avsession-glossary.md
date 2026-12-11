@@ -64,7 +64,7 @@ status: active
 
 ### ProtocolType；协议类型
 
-远端设备支持的协议类型枚举，包括TYPE_LOCAL（本地设备）、TYPE_CAST_PLUS_STREAM（Cast+ Stream模式）、TYPE_DLNA（DLNA协议）、TYPE_CAST_PLUS_AUDIO（PCM模式）等协议类型。用于标识投播设备支持的通信协议。
+远端设备支持的协议类型枚举，包括TYPE_LOCAL（本地设备）、TYPE_CAST_PLUS_STREAM（Cast+ Stream模式）、TYPE_DLNA（DLNA协议）、TYPE_CAST_PLUS_AUDIO（PCM模式）等协议类型。用于标识设备支持的通信协议。
 
 ## T
 

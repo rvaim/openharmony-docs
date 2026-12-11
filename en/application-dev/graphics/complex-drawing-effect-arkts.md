@@ -14,7 +14,7 @@ status: active
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
+<!-- md-trans-meta sourceCommit=b7fba018ff7aca97b4fda1249147ffaa08f279f2 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 You can use a brush or a pen to implement complex drawing effects in addition to the basic fill color, stroke color, and style settings. For example:
 
@@ -346,7 +346,7 @@ Currently, only the following two types of image filters are supported:
 
 - Image filter with a given blur effect
 
-  You can use the **createBlurImageFilter()** API to implement this type of image filter. This API takes four parameters: **sigmaX**, **sigmaY**, **cTileMode**, and **imageFilter**. **sigmaX** and **sigmaY** are the standard deviations of the blur, **cTileMode** is the tiling mode, and **imageFilter** is the input image filter.
+  You can use the **createBlurImageFilter()** API to implement this type of image filter. This API takes four parameters: **sigmaX**, **sigmaY**, **tileMode**, and **imageFilter**. **sigmaX** and **sigmaY** are the standard deviations of the blur, **tileMode** is the tiling mode, and **imageFilter** is the input image filter.
 
   The final effect is to blur the input image filter **imageFilter**. That is, the filter effect can be superimposed. **imageFilter** can be empty, which means that only the blur effect is added.
 

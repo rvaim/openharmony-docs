@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Describes how to use the loadNativeModule API to synchronously and dynamically load Native modules. It supports loading system libraries and in-app Native modules, and is applicable to scenarios where .so libraries are loaded on demand."
-keywords: [ArkTS, loadNativeModule, dynamic loading, Native module, synchronous loading, .so library, system library, on-demand loading]
+kits: ["ArkTS Kit"]
+description: "Describes the use of the loadNativeModule interface for synchronous dynamic loading of Native modules. It supports loading system libraries and in-app Native modules, and is applicable to the scenario of on-demand loading of so libraries."
+keywords: [ArkTS, loadNativeModule, dynamic loading, Native module, synchronous loading, so library, system library, on-demand loading]
 doctype: guide
 status: active
 ---
@@ -10,10 +10,10 @@ status: active
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @shilei123-->
-<!--Designer: @yao_dashuai-->
+<!--Designer: @li-jiangfeng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=da641289f51d20c4f9fd6f0614d722cdc941f200 translatedAt=2026-11-06T10:36:04.563Z pushedAt=2026-11-12T06:48:42.289Z nl=1 -->
+<!-- md-trans-meta sourceCommit=49ad885ed21be0c8eadab4966eea1878c9642c6f translatedAt=2026-12-09T08:52:21.174Z pushedAt=2026-12-11T08:01:09.484Z nl=1 -->
 
 [loadNativeModule (synchronous dynamic loading system library API)](../reference/common/js-apis-common-load-native-module.md) is used to synchronously dynamically load Native modules, with the purpose of loading the required modules on demand.
 

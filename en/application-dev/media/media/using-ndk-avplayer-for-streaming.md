@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=f6b4ab80d0588df34c4acbf4ea8aad2e45da5bfe translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=67c9f49bf734ff206aa6d8b13859032049fa81e1 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Starting from API version 11, [AVPlayer](../../reference/apis-media-kit/capi-avplayer.md) supports end-to-end playback of streaming media resources. This guide walks you through the complete playback of a streaming media example, covering AVPlayer streaming media playback features.
 
@@ -21,16 +21,15 @@ The complete playback process includes the following steps: creating an AVPlayer
 
 During app development, you can proactively obtain playback process information through AVPlayer's information callback function [OH_AVPlayerOnInfoCallback](../../reference/apis-media-kit/capi-avplayer-base-h.md#oh_avplayeroninfocallback) and error callback function [OH_AVPlayerOnErrorCallback](../../reference/apis-media-kit/capi-avplayer-base-h.md#oh_avplayeronerrorcallback). If the app performs operations when the video player is in an error state, the system may throw exceptions or generate other undefined behaviors.
 
-For detailed state descriptions, see [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate). When playback is in the prepared/playing/paused/completed state, the playback engine is in working state, which consumes a significant amount of system memory. If the client does not use the player temporarily, you can call `reset()` or `release()` to reclaim memory resources and use resources properly.
+For details about the states, see [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate). The playback engine is active in the `AV_PREPARED`, `AV_PLAYING`, `AV_PAUSED`, and `AV_COMPLETED` states and uses a significant amount of memory. When the client does not need the player for a while, call `OH_AVPlayer_Reset()` or `OH_AVPlayer_Release()` to free memory.
 
 **Playback state changes:**
 ![Schematic diagram of playback state changes](figures/playback-status-change-ndk.png)
 
 ## Development Suggestions
 
-This guide only describes how to implement streaming media resource playback. To play local resources, see [Using AVPlayer to Play Videos (C/C++)](using-ndk-avplayer-for-video-playback.md). If your app development involves background playback, playback conflicts, or similar scenarios, refer to the following instructions as needed.
- 
-Avoid forced interruption of playback by the system. This feature is only available for ArkTS APIs. To use this feature, see [Using AVPlayer to Play Videos (ArkTS)](video-playback.md).
+This guide covers only streaming media playback. To play local resources, see [Using AVPlayer to Play Videos (C/C++)](using-ndk-avplayer-for-video-playback.md). For background playback conflicts or playback errors, refer to the following recommendations as needed.
+
 - During playback, if the media data being played involves audio, the playback may be interrupted by other apps according to the system audio management policy (see [Handling Audio Focus Changes](../audio/audio-playback-concurrency.md#handling-audio-focus-changes)). You are advised to use [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) to proactively listen for the audio interruption event [AVPlayerOnInfoType](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayeroninfotype)`.AV_INFO_TYPE_INTERRUPT_EVENT`, and handle it accordingly based on the specific information to avoid inconsistencies between the app state and the expected behavior.
 - When the device is connected to multiple audio output devices simultaneously, it is recommended to use [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) to proactively listen for the audio output device change event [AVPlayerOnInfoType](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayeroninfotype)`.AV_INFO_TYPE_AUDIO_OUTPUT_DEVICE_CHANGE` and handle it accordingly.
 - During playback, the app may encounter exceptions due to internal system issues such as network data download failures or abnormal termination of media services. You are advised to set an error listener callback function through the [OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback) API, and handle different error types accordingly to prevent playback exceptions.
@@ -75,7 +74,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 
 2. Call [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) and [OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback) to set the information listener callback and error listener callback for use in full-process scenarios. While obtaining more information, you can also differentiate playback instances by setting `userData`.
 
-   The following table lists supported listener events.
+   The following table lists the supported listener callbacks.
  
    | Event Type | Description |
    | -------- | -------- |
@@ -107,7 +106,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
    LOG("player %{public}s >> URL source", url);
    LOG("call %{public}s", "OH_AVPlayer_SetURLSource");
    ret = OH_AVPlayer_SetURLSource(player, url);
-   LOG("OH_AVPlayer_SetUrlSource ret:%{public}d", ret);
+   LOG("OH_AVPlayer_SetURLSource ret:%{public}d", ret);
    ```
 
 4. (Optional) In live streaming scenarios, call [OH_AVPlayer_SetPlaybackStrategy()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setplaybackstrategy) to enable smart frame catching for the AVPlayer.

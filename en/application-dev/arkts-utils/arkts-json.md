@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / ArkTS programming language"]
-description: "Introduces ArkTS extensions to JSON capabilities: the enhanced features and usage of the parse, stringify, has, and remove interfaces, along with examples of typical scenarios such as parsing nested quotes, parsing large integers, and serializing BigInt objects and floating-point numbers."
-keywords: [JSON extension library, JSON parsing, JSON serialization, large integer parsing, BigInt serialization, floating-point serialization, nested quote parsing, has and remove interfaces]
+kits: ["ArkTS Kit"]
+description: "Introduces the ArkTS extension of JSON capabilities: the enhanced functionality and usage of the parse, stringify, has, and remove interfaces, with examples of typical scenarios such as parsing nested quotes, parsing big integers, and serializing BigInt objects and floating-point numbers."
+keywords: [JSON extension library, JSON parsing, JSON serialization, big integer parsing, BigInt serialization, floating-point number serialization, nested quote parsing, has and remove interfaces]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:18:56.045Z pushedAt=2026-11-09T09:03:14.379Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fcfc7f5eb706fab9f4cb7d7f02f59b56a8f515df translatedAt=2026-12-09T08:32:45.117Z pushedAt=2026-12-11T03:26:50.685Z nl=1 -->
 
 ## When to Use
 
@@ -136,10 +136,16 @@ interface TestStr {
    * to `{"info": {"name": "zhangsan", "age": 18}}`.
    * */
   let jsonStr = `{"info": {"name": "zhangsan", "age": 18}}`;
-  let obj1  = JSON.parse(jsonStr) as TestObj;
-  console.info(JSON.stringify(obj1));    // {"info":{"name":"zhangsan","age":18}}
-  // Obtain the name property in the JSON string.
-  console.info(obj1.info.name); // zhangsan
+  try {
+    let obj1  = JSON.parse(jsonStr) as TestObj;
+    console.info(JSON.stringify(obj1));    // {"info":{"name":"zhangsan","age":18}}
+    // Obtain the name information in the JSON string.
+    console.info(obj1.info.name); // zhangsan
+    // ...
+  } catch(err) {
+    console.error('Parsing1 error:', err);
+    // ...
+  }
 ```
 
 Method 2: Escape the nested quotation marks in the JSON string to restore the proper JSON structure.
@@ -167,11 +173,17 @@ interface TestStr {
    * Modify it to `{"info": "{\\"name\\": \\"zhangsan\\", \\"age\\": 18}"}`
    * */
   let jsonStr = `{"info": "{\\"name\\": \\"zhangsan\\", \\"age\\": 18}"}`;
-  let obj2 = JSON.parse(jsonStr) as TestStr;
-  console.info(JSON.stringify(obj2));    // {"info":"{\"name\": \"zhangsan\", \"age\": 18}"}
-  // Obtain the name property in the JSON string.
-  let obj3 = JSON.parse(obj2.info) as Info;
-  console.info(obj3.name); // zhangsan
+  try {
+    let obj2 = JSON.parse(jsonStr) as TestStr;
+    console.info(JSON.stringify(obj2));    // {"info":"{\"name\": \"zhangsan\", \"age\": 18}"}
+    // Obtain the name information in the JSON string.
+    let obj3 = JSON.parse(obj2.info) as Info;
+    console.info(obj3.name); // zhangsan
+    // ...
+  } catch(err) {
+    console.error('Parsing2 error:', err);
+    // ...
+  }
 ```
 
 ### Parsing JSON Strings Containing BigInts
@@ -184,22 +196,27 @@ If the JSON string contains an integer less than -(2^53-1) or greater than (2^53
 import { JSON } from '@kit.ArkTS';
   // ...
   let numberText = '{"number": 10, "largeNumber": 112233445566778899}';
+  try {
+    let numberObj1 = JSON.parse(numberText) as Object;
+    console.info((numberObj1 as object)?.['largeNumber']);    // 112233445566778900
 
-  let numberObj1 = JSON.parse(numberText) as Object;
-  console.info((numberObj1 as object)?.['largeNumber']);    // 112233445566778900
+    // Use the BigInt mode of PARSE_AS_BIGINT for parsing to avoid big integer parsing errors.
+    let options: JSON.ParseOptions = {
+      bigIntMode: JSON.BigIntMode.PARSE_AS_BIGINT,
+    }
 
-  // Use the BigInt mode of PARSE_AS_BIGINT for parsing to avoid large integer parsing errors.
-  let options: JSON.ParseOptions = {
-    bigIntMode: JSON.BigIntMode.PARSE_AS_BIGINT,
+    let numberObj2 = JSON.parse(numberText, null, options) as Object;
+
+    console.info(typeof (numberObj2 as object)?.['number']);   // number
+    console.info((numberObj2 as object)?.['number']);    // 10
+
+    console.info(typeof (numberObj2 as object)?.['largeNumber']);    // bigint
+    console.info((numberObj2 as object)?.['largeNumber']);    // 112233445566778899
+    // ...
+  } catch(err) {
+    console.error('ParsingContainingBigInts error:', err);
+    // ...
   }
-
-  let numberObj2 = JSON.parse(numberText, null, options) as Object;
-
-  console.info(typeof (numberObj2 as object)?.['number']);   // number
-  console.info((numberObj2 as object)?.['number']);    // 10
-
-  console.info(typeof (numberObj2 as object)?.['largeNumber']);    // bigint
-  console.info((numberObj2 as object)?.['largeNumber']);    // 112233445566778899
 ```
 
 ### Serializing BigInt Objects

@@ -1,11 +1,11 @@
 # Fixed-Style Dialog Box
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=1df0084f62f831231c783942b6a94e81f3c93a30 translatedAt=2026-11-03T08:30:55.567Z pushedAt=2026-11-03T08:59:35.395Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:37:32.555Z pushedAt=2026-12-10T11:21:30.309Z nl=1 -->
 
 The fixed-style dialog box uses a predefined layout format, allowing you to focus on providing the required text content without worrying about specific display layout details. This simplifies usage and improves convenience.
 
@@ -42,7 +42,7 @@ In **showActionMenu**, the maximum font scale factor for **title** is 2.
 
 After an action menu is created and displayed, the index of the selected button in the **buttons** array will be returned asynchronously as the response result.
 
-<!-- @[fixed_style_pop_up_box](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/fixedstyledialog/ShowActionMenu.ets) -->
+<!-- @[fixed_style_pop_up_box](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/fixedstyledialog/ShowActionMenu.ets) --> 
 
 ``` TypeScript
 import { PromptAction } from '@kit.ArkUI';
@@ -81,7 +81,6 @@ export struct ShowActionMenuExample {
                     console.error('showActionMenu error: ' + err);
                   })
               } catch (error) {
-                console.error('showActionMenu catch error: ' + error);
               }
             })
         }.width('100%')

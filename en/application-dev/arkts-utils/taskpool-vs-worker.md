@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit"]
 description: "Compares TaskPool and Worker from two dimensions, implementation characteristics and applicable scenarios: covers differences in memory model, parameter passing mechanism, lifecycle management, thread count limit, and task execution duration limit, and provides scenarios where Worker and TaskPool are respectively recommended."
 keywords: [TaskPool vs. Worker comparison, implementation characteristics, applicable scenarios, concurrency selection, memory model, parameter passing, lifecycle management, thread count limit, multithreading]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=3621e01243307de1ff4f06e11dd17a074cf484af translatedAt=2026-11-06T10:49:30.268Z pushedAt=2026-11-12T13:33:20.816Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:11:03.335Z pushedAt=2026-12-11T09:19:31.385Z nl=1 -->
 
 
 <!--RP1-->

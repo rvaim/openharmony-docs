@@ -11,7 +11,7 @@
 
 本附录集中列出控件命令的支持组件、参数、边界规则和组件行为。完整JSON结构、命令提交方式及返回码说明见[注入控件命令](ndk-ui-command-injection.md)，下文示例仅展示cmd对象。
 
-通用参数约定见[命令使用建议](ndk-ui-command-injection.md#命令使用建议)。下文仅补充各命令的组件差异、边界行为和结果处理规则。文中的L表示操作时的有效内容长度，N表示组件当前子项数量，范围[start, end)包含起点，不包含终点。
+通用参数约定见[使用建议](ndk-ui-command-injection.md#使用建议)。下文仅补充各命令的组件差异、边界行为和结果处理规则。文中的L表示操作时的有效内容长度，N表示组件当前子项数量，范围[start, end)包含起点，不包含终点。
 
 ### addText
 
@@ -94,7 +94,7 @@
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md) | 负起点按0处理，负终点按L处理；超出范围的端点收敛到有效范围；起点大于终点时交换端点；相等端点形成空选区；组件须处于可选择状态并具有有效布局，禁用、遮挡或不支持选择时命令仍返回成功，但选区不生效。 |
 | TextInput、TextArea | 负起点按0处理，负终点按L处理；超出范围的端点收敛到有效范围；起点大于终点时交换端点；相等端点形成空选区。 |
-| RichEditor | 组件无焦点或处于[enablePreviewText](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#enablepreviewtext12)（预上屏）输入期间时，忽略选择请求；两个端点均为-1时选择全部；其他情况下端点分别限制到`[0, L]`，限制后起点大于或等于终点时清除选区，不交换端点。 |
+| RichEditor | 组件无焦点或处于[enablePreviewText()](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#enablepreviewtext12)开启后的预上屏输入期间时，忽略选择请求；两个端点均为-1时选择全部；其他情况下端点分别限制到`[0, L]`，限制后起点大于或等于终点时清除选区，不交换端点。 |
 
 **参数**
 
@@ -119,8 +119,8 @@
 | 组件 | 行为 |
 | ---- | ---- |
 | Text | 对当前文本选择区域执行默认复制；组件须处于可选择、可复制状态且已有被选中文本，处于不支持选择或复制的状态时不执行默认复制。 |
-| TextInput、TextArea | 对当前文本选择区域执行默认复制；密码模式（[type](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#type)为[InputType.Password](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#inputtype枚举说明)时）或[copyOption](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#copyoption9)为[None](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#copyoptions9)时拒绝复制；没有被选中文本、文本选择区域为空时，不执行默认复制。 |
-| RichEditor | 对当前被选中文本执行默认复制；复制能力被禁用、受到限制或被业务[onCopy](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#oncopy12)回调阻止时，不执行默认复制。 |
+| TextInput、TextArea | 对当前文本选择区域执行默认复制；密码模式（[type()](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#type)为[InputType.Password](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#inputtype枚举说明)时）或[copyOption()](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#copyoption9)为[None](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#copyoptions9)时拒绝复制；没有被选中文本、文本选择区域为空时，不执行默认复制。 |
+| RichEditor | 对当前被选中文本执行默认复制；复制能力被禁用、受到限制或被业务[onCopy()](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#oncopy12)回调阻止时，不执行默认复制。 |
 
 **参数**
 
@@ -129,8 +129,8 @@
 **约束与限制**
 
 - 完成回调返回成功不代表已满足后续复制条件。
-- copy命令不会自动选择全部文本，执行请先确认组件内文本选择区域符合预期后再提交copy命令。
-- 文本选择区域指文本组件中一段起点小于终点的连续文本区间，可由用户长按或拖拽等选择操作、组件选区接口或[selectText](#selecttext)命令确认，组件将其呈现为高亮并显示手柄和选择菜单，copy命令默认复制该区间内的文本；Text组件选区的生效条件见[selection](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#selection11)属性。
+- copy命令不会自动选择全部文本，执行前请先确认组件内文本选择区域符合预期后再提交copy命令。
+- 文本选择区域指文本组件中一段起点小于终点的连续文本区间，可由用户长按或拖拽等选择操作、组件选区接口或[selectText](#selecttext)命令确认，组件将其呈现为高亮并显示手柄和选择菜单，copy命令默认复制该区间内的文本；Text组件选区的生效条件见[selection()](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#selection11)属性。
 
 ### setText
 
@@ -150,7 +150,7 @@
 | 组件                                                                                       | 行为                                                                                                                       |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | [TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md) | 替换当前文本。                                                                                                              |
-| [RichEditor](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md)           | 在同一次命令执行内先删除全部现有内容，再插入新的文本Span；删除遵循[deleteText](#deletetext)处理规则，插入遵循[addText](#addtext)处理规则，删除和插入均触发（[onWillChange](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#onwillchange12)和[onDidChange](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#ondidchange12)）回调；原有富文本样式和非文本Span不会保留。 |
+| [RichEditor](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md)           | 在同一次命令执行内先删除全部现有内容，再插入新的文本Span；删除遵循[deleteText](#deletetext)处理规则，插入遵循[addText](#addtext)处理规则，删除和插入均触发（[onWillChange()](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#onwillchange12)和[onDidChange()](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#ondidchange12)）回调；原有富文本样式和非文本Span不会保留。 |
 
 **参数**
 
@@ -176,7 +176,7 @@
 
 | 组件                                                             | 行为                                                                                                                                                         |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md) | forward和backward分别请求切换到下一项或上一项内容；启用[swipeByGroup](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)时按[displayCount](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)分组切换，否则按单项切换；`0 <= index < N`时请求切换到指定项。 |
+| [Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md) | forward和backward分别请求切换到下一项或上一项内容；启用[swipeByGroup()](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)时按[displayCount()](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)分组切换，否则按单项切换；`0 <= index < N`时请求切换到指定项。 |
 
 **参数**
 
@@ -279,7 +279,7 @@
 
 ### 交互信息字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)为true后，可以采集交互信息，交互信息字段及对应含义如下。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)为true后，可以采集交互信息，交互信息字段及对应含义如下。
 
 - 基础交互信息字段
 
@@ -311,7 +311,7 @@
 
 ### 无障碍信息字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)为true后，可以采集无障碍信息，无障碍信息字段及对应含义如下。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)为true后，可以采集无障碍信息，无障碍信息字段及对应含义如下。
 
 | 字段                  | 值类型 | 说明                 |
 | ---------------------- | -------- | ---------------------- |
@@ -319,7 +319,7 @@
 
 ### 高级视觉字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)为true后，可以采集高级视觉信息，高级视觉字段及对应含义如下。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)为true后，可以采集高级视觉信息，高级视觉字段及对应含义如下。
 
 > **说明：**
 >
@@ -406,7 +406,7 @@
   | fadingEdge                            | boolean         | 是否启用渐隐边缘。true表示启用，false表示未启用。                                 |
   | fadingEdgeLength                      | string          | 渐隐边缘长度，保留单位。                                       |
   | clipContent                           | string          | 裁剪模式：DEFAULT、CONTENT_ONLY、BOUNDARY、SAFE_AREA或CUSTOM。 |
-  | contentStartOffset / contentEndOffset | string / number | 公共滚动偏移配置，表示内容主轴起始和结束处的预留偏移。<br/>**说明：**Scroll组件该字段输出为带vp单位的字符串，List组件输出为px数值，解析时需按节点类型做类型兼容。 |
+  | contentStartOffset / contentEndOffset | string / number | 公共滚动偏移配置，表示内容主轴起始和结束处的预留偏移。<br/>**说明：** Scroll、Grid和WaterFlow组件该字段输出为带vp单位的字符串，List组件输出为px数值，解析时需按节点类型做类型兼容。 |
 
 - 内置滚动条字段
 
@@ -551,7 +551,7 @@
 
 ### 高级功能字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties)为true后，可以采集高级功能信息，高级功能字段及对应含义如下。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties)为true后，可以采集高级功能信息，高级功能字段及对应含义如下。
 
 - 公共配置
 

@@ -1,4 +1,4 @@
-# Final-Stage Event Interception and Redispatch (C/C++)
+# Final-Stage Event Interception and Redispatch (C/C++) (PC/2-in-1 Device)
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -6,7 +6,7 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=562f601785c474e2e6ce40b5ccff8b4317d1cc35 translatedAt=2026-11-30T10:46:51.814Z nl=1 -->
+<!-- md-trans-meta sourceCommit=178c5035cf5c27d6326d569af2ab717884f2cb60 translatedAt=2026-12-11T06:54:05.035Z nl=1 -->
 
 ## Overview
 
@@ -87,6 +87,9 @@ void OnDisabled(OH_Input_EventHandler* handler)
     // ...
 }
 
+// Keep the created handler for the disable and destroy step.
+static OH_Input_EventHandler* g_handler = nullptr;
+
 static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
 {
     // Observe all four event types. Combine the masks as needed.
@@ -109,6 +112,7 @@ static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
     OH_Input_EventTypeMask maskOfHandler = 0;
     ret = OH_Input_EventHandler_GetMask(handler, &maskOfHandler);
     // ...
+    g_handler = handler; // Keep the handler so it can be disabled and destroyed later.
     // ...
 }
 ```
@@ -228,7 +232,7 @@ When input event processing is no longer needed, disable the handler before dest
 ``` C++
 static napi_value DisableAndDestroyHandler(napi_env env, napi_callback_info info)
 {
-    // g_handler is the handler created in Creating and Enabling an Input Event Handler.
+    // g_handler is the handler created and saved in Creating and Enabling an Input Event Handler.
     Input_Result ret = OH_Input_EventHandler_Enable(g_handler, false); // Disable the handler to restore default event dispatch.
     // ...
     OH_Input_EventHandler_Destroy(g_handler); // Destroy the handler and release resources.

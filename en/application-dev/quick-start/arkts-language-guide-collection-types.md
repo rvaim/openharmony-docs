@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.308Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Collection types store multiple data items. ArkTS provides arrays, tuples, `Set`, `Map`, and other collection types, each with specific uses and characteristics. Understanding the differences among the three core collections is essential for choosing a type: an array (`Array`) is an ordered list that allows duplicate elements, supports index-based access, and suits ordered data; a set (`Set`) stores unique elements and suits deduplication and membership checks; a map (`Map`) stores key-value pairs with keys of any type and suits fast value lookup by key. Collections can also be classified by mutability as mutable or read-only (such as `ReadonlyArray`).
 
@@ -35,7 +35,7 @@ let numbers: number[] = [1, 2, 3, 4, 5];
 let strings: string[] = ['a', 'b', 'c'];
 let booleans: boolean[] = [true, false, true];
 
-// Use the generic Array
+// Use the generic Array type.
 let numbers2: Array<number> = [1, 2, 3];
 let strings2: Array<string> = ['hello', 'world'];
 
@@ -47,13 +47,13 @@ let empty2: string[] = [];
 let mixed: (number | string)[] = [1, 'two', 3, 'four'];
 let nullable: (number | null)[] = [1, null, 3];
 
-// Create using the spread operator
+// Create an array with the spread operator.
 let original: number[] = [1, 2, 3];
 let copy: number[] = [...original];
 let extended: number[] = [...original, 4, 5];
 ```
 
-`number[]` and `Array<number>` are functionally equivalent. The `number[]` form is recommended because it is more concise, while the `Array<T>` syntax is suitable for scenarios where generics need to be emphasized. The spread operator `...original` creates a new array, and modifying the copy does not affect the original array.
+`number[]` and `Array<number>` are equivalent. Prefer the shorter `number[]` form. Use `Array<T>` when you want to emphasize the generic type. The spread expression `...original` creates a new array. Changing its length or primitive elements does not affect the original array. When elements are objects, both arrays still reference the same objects.
 
 ### Accessing and Modifying Array Elements
 
@@ -147,7 +147,7 @@ while (!iterResult.done) {
 
 ### Common Array Operations
 
-Arrays provide common methods such as `push`, `pop`, `shift`, and `splice` to add, remove, modify, and query elements.
+Arrays provide methods such as `push()`, `unshift()`, `pop()`, `shift()`, and `splice()` to add and remove elements. Concatenation, slicing, searching, and filtering are covered below.
 
 <!-- @[array_add_elements](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -211,7 +211,7 @@ let sliceCopy: number[] = sliceArr.slice();
 console.info(`${sliceCopy.join(', ')}`);  // 1, 2, 3, 4, 5 (copy)
 ```
 
-The search and filter methods of an array include `indexOf`, `includes`, `find`, and `filter`:
+Methods for searching and filtering an array include `indexOf()` and `lastIndexOf()`, `includes()`, `find()` and `findIndex()`, and `filter()`:
 
 <!-- @[array_search_and_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -252,9 +252,9 @@ console.info(`${greaterThan3.join(', ')}`);  // 4, 5, 6
 
 ### Higher-Order Array Operations
 
-Arrays also provide functional methods such as `map` (mapping), `filter` (filtering), `reduce` (reduction), `sort`/`reverse` (sorting), and `flat`/`flatMap` (flattening). These methods can be chained into a filter-transform-aggregate data processing pipeline. They return new arrays without modifying the original array, except for `sort` and `reverse`.
+Arrays also provide methods such as `map()` for mapping, `filter()` for filtering, `reduce()` for reduction, `sort()` and `reverse()` for sorting and reversing, and `flat()` and `flatMap()` for flattening. Chain these methods to filter, transform, and aggregate data. `reduce()` returns a single value, and `sort()` and `reverse()` modify the array in place. The other methods return a new array without modifying the original.
 
-`map`: mapping each element
+**`map()`: Transforming Each Element**
 
 `map` applies a transformation to each element of the array and returns a new array.
 
@@ -270,7 +270,7 @@ let amStrings: string[] = amNumbers.map((n: number): string => `Item ${n}`);
 console.info(`${amStrings.join(', ')}`);  // 'Item 1, Item 2, Item 3, Item 4, Item 5'
 ```
 
-`filter`: filtering elements
+**`filter()`: Filtering Elements**
 
 The `filter` method runs a predicate function on each element of the array and returns a new array consisting of all elements that satisfy the condition, while the original array remains unchanged. It is commonly used for data filtering, such as filtering active users from a user list or filtering on-sale products from a product list.
 
@@ -283,9 +283,9 @@ let afEvens: number[] = afNumbers.filter((n: number): boolean => n % 2 === 0);
 console.info(`${afEvens.join(', ')}`);  // 2, 4, 6
 ```
 
-`reduce`: reducing an array
+**`reduce()`: Reducing an Array**
 
-`reduce` reduces an array to a single value, and an initial value must be provided.
+`reduce()` reduces an array to a single value. An initial value is recommended but optional. If you omit it, the first array element is used as the initial value. Calling `reduce()` on an empty array without an initial value throws a `TypeError`.
 
 <!-- @[array_reduce](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -299,7 +299,7 @@ let arProduct: number = arNumbers.reduce((acc: number, n: number): number => acc
 console.info(`${arProduct.toString()}`);  // 120
 ```
 
-`sort` and `reverse`: sorting
+**`sort()` and `reverse()`: Sorting and Reversing**
 
 The `sort` method sorts array elements in place and accepts a comparison function for custom sorting. The `reverse` method reverses the element order. Both modify the original array. To retain the original array, create a copy (for example, using `slice()` or the spread operator) before sorting.
 
@@ -318,9 +318,11 @@ let asReversed: number[] = [...asNumbers].reverse();
 console.info(`${asReversed.join(', ')}`);  // 6, 2, 9, 5, 1, 4, 1, 3
 ```
 
-Combining `map`, `filter`, and `reduce`
+**Combining `map()`, `filter()`, and `reduce()`**
 
-`map`, `filter`, and `reduce` can be combined through chained calls to implement a "filter → transform → aggregate" data processing pipeline. For example, use `filter` to select valid data, then `map` to extract key fields, and finally `reduce` to compute the aggregate value. In chained calls, each step returns a new array without affecting the original data.
+Chain `map()`, `filter()`, and `reduce()` to filter, transform, and aggregate data. For example, call `filter()` to select valid data, `map()` to extract a field, and `reduce()` to calculate an aggregate.
+
+In a chain, `filter()` and `map()` each return a new array, and `reduce()` returns a single value. These methods do not add, remove, or reorder elements in the original array. The new array is shallow: if its elements are objects, both arrays reference the same objects. Modifying an object's property in a `map()` callback also changes the object in the original array. To obtain independent data, create new objects in the callback or make a deep copy first. See [Class Definition](arkts-language-guide-classes.md#class-definition).
 
 <!-- @[array_chain](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -336,7 +338,7 @@ let acTotal: number = acPrices
 console.info(`${acTotal}`);  // 859
 ```
 
-`flat` and `flatMap`
+**`flat()` and `flatMap()`: Flattening or Mapping and Flattening**
 
 `flat()` flattens nested arrays into a one-dimensional array and accepts a flattening depth. `flatMap()` applies a transformation to each element and then flattens the result by one level, equivalent to `map()` followed by `flat()`. It is commonly used to transform and flatten nested structures. The same effects can also be implemented manually using `reduce` and the spread operator.
 
@@ -382,7 +384,7 @@ let coordinate: [number, number] = [10, 20];
 let user: [number, string, boolean] = [1, 'Alice', true];
 ```
 
-In the type annotation above, the type at each position can be different, thereby expressing data with a fixed structure. In ArkTS, a simple fixed-length array can serve as a substitute for a tuple.
+In the type annotation above, the type at each position can be different to represent fixed-structure data. When all positions have the same element type, a fixed-length convention (such as always storing two elements in a `number[]`) can approximate structures such as coordinates, but does not provide the per-position type checking of tuples. If the types differ by position, use a tuple.
 
 ### Accessing Tuple Elements
 
@@ -681,14 +683,9 @@ for (let key of iterMap.keys()) {
 for (let value of iterMap.values()) {
   console.info(`${value}`);
 }
-
-// Iterate without destructuring and explicitly read the entry element.
-for (let entry of iterMap.entries()) {
-  let key: string = entry[0];
-  let value: number = entry[1];
-  console.info(`${key}: ${value}`);
-}
 ```
+
+ArkTS does not support destructuring assignment when iterating over `Map` entries. Explicitly read keys and values through `entry[0]` and `entry[1]`.
 
 To control iteration manually, obtain an iterator with `entries()` and retrieve values one at a time with `next()`:
 
@@ -707,7 +704,6 @@ while (!mapResult.done) {
 ```
 
 ### Record<K,V> Type
-<a id="recordkv-type"></a>
 
 `Record<K, V>` is a built-in ArkTS utility type that maps key type `K` to value type `V`. It is suitable for representing objects with string keys. When keys are limited to strings or numbers and the structure is relatively simple, it is more lightweight than `Map` and is commonly initialized with an object literal.
 
@@ -718,7 +714,11 @@ let ages: Record<string, number> = {
   'John': 25,
   'Mary': 21
 };
-ages['John']; // 25
+
+let johnAge: number | undefined = ages['John'];  // 25
+if (johnAge !== undefined) {
+  console.info(`${johnAge}`);
+}
 ```
 
 The key type `K` can be `string` or `number` (excluding `bigint`), and the value type `V` can be any type. Reading by subscript returns `V | undefined`, so you must check for null before use.
@@ -816,7 +816,7 @@ Read-only collection types prohibit modification operations and are suitable for
 
 ### Read-Only Arrays
 
-Declare a read-only array using `readonly number[]`, which is equivalent to `ReadonlyArray<number>`. It permits reads but prohibits modifications such as `push` and `pop`.
+A read-only array declared as `readonly number[]` is equivalent to `ReadonlyArray<number>`. The compiler rejects operations such as `push()` and `pop()` through this read-only reference. The restriction applies only at compile time. At runtime, it is still the original array. Code holding a mutable reference can modify it, and reads through the read-only reference reflect those changes.
 
 <!-- @[readonly_array_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -840,7 +840,7 @@ let readonlyNums: readonly number[] = mutableNums;
 
 ### Read-only Map and Read-only Set
 
-Read-only collections are declared through the `ReadonlyMap` or `ReadonlySet` type to prevent accidental modification. `ReadonlyMap` and `ReadonlySet` are built-in read-only interfaces in ArkTS.
+Read-only collections are declared through the `ReadonlyMap` or `ReadonlySet` type to prevent accidental modification. `ReadonlyMap` and `ReadonlySet` are built-in read-only interfaces in ArkTS. A read-only view is only a compile-time constraint: the interface prevents callers from invoking modification methods, but the runtime instance remains mutable. Code holding the original `Map`/`Set` reference can still modify it.
 
 <!-- @[readonly_map_set_interfaces](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -917,6 +917,19 @@ TypedArray is a family of array types optimized for numerical computation, inclu
 
 A regular array (`Array`) has a dynamically variable length, stores references for object elements, and incurs boxing and type-checking overhead when accessing numeric elements. In contrast, TypedArray stores raw numeric values directly, reducing access and computation overhead. Use TypedArray for purely numerical computation, such as image pixel processing, audio sample data, and scientific computing. Regular arrays suit general-purpose data such as objects and strings.
 
+The following example uses `Int8Array` to illustrate basic TypedArray usage:
+
+<!-- @[typed_array_basic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
+
+``` TypeScript
+let bytes: Int8Array = new Int8Array([1, 2, 3]);
+
+let firstByte: number = bytes[0];      // Read an element: 1.
+let byteCount: number = bytes.length;  // Obtain the length: 3.
+bytes[1] = 10;  // Modify an element.
+console.info(`${firstByte}, ${bytes[1]}, ${byteCount}`);  // 1, 10, 3
+```
+
 For TypedArray use cases and performance comparisons, see [High-Performance Programming Guide](arkts-high-performance-programming.md).
 
 ## Common Operations Quick Reference
@@ -946,7 +959,7 @@ The following tables summarize common operations by type and indicate whether ea
 
 ## Procedure
 
-1. Determine the data relationship: use `Array` for ordered lists, `Set` for collections of unique values, `Map` for key-value indexing, and prefer explicit interfaces or tuples for fixed-length data structures where positions correspond to types.
+1. Identify how the data is related: use `Array` for an ordered list, `Set` for unique values, and `Map` for key-based access. For structures with a fixed length and a fixed type at each position, prefer a tuple or define an `interface` or `class`.
 2. Specify element types: declare concrete types for array and `Set` elements and `Map` keys and values. Do not use `any` or `unknown` for collection contents.
 3. Define mutability boundaries: use `readonly T[]` (equivalent to `ReadonlyArray<T>`) when a function only reads a collection. Restrict modifications to the creator or dedicated update functions.
 4. Choose an access method: Access results that may return `undefined`, such as array indexing, `find`, and `Map.get`, must be checked before use.

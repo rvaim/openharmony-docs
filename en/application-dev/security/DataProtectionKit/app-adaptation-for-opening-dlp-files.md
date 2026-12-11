@@ -5,7 +5,7 @@
 <!--Designer: @QRF-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=80e62758ad85d40a8c9e90c904f456b1974d772a translatedAt=2026-10-31T07:05:36.018Z pushedAt=2026-11-02T07:22:22.022Z nl=1 -->
+<!-- md-trans-meta sourceCommit=eed176218d1799c6be61fff6d7e1de4f359ddbf3 translatedAt=2026-12-11T08:03:27.989Z pushedAt=2026-12-11T08:33:23.279Z nl=1 -->
 
 ## How to Develop
 
@@ -198,7 +198,7 @@ This document provides API sample code. For details about how to create a projec
 
     Prerequisites for using this API: The DLP credential server has been connected.
    
-    You can integrate a permission setting button in-app. After a normal file is opened, tap the permission setting button to launch the modal permission setting page of the DLP management application and generate a DLP file. You can also view the operation permissions of the currently open DLP file in the DLP sandbox clone.
+    You can integrate a permission setting button in-app. After a normal file is opened, tap the permission setting button to launch the modal permission setting page of the DLP permission management application and generate a DLP file. You can also view the operation permissions of the currently open DLP file in the DLP sandbox clone.
 
     The cloud integration module of this feature currently needs to be built by you, and this feature requires a domain account environment to be configured.
 
@@ -206,7 +206,7 @@ This document provides API sample code. For details about how to create a projec
 
     3.1.1 First, there must be a file that the DLP permission application has read and write access to (for example, under the document directory of File Manager).
 
-    3.1.2 Open the DLP permission management application in borderless mode. This method can be called only in the UIAbility context. Call [startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11) to launch the permission settings page of the DLP management application, enter the relevant authorized account information, tap Save, select the save path of the DLP file in the launched file picker, and save the DLP file.
+    3.1.2 Open the DLP permission management application in borderless mode. This method can be called only in the UIAbility context. Call [startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11) to launch the permission settings page of the DLP permission management application, enter the relevant authorized account information, tap Save, select the save path of the DLP file in the launched filepicker, and save the DLP file.
 
     <!-- @[dlp_generateDlpFiles](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -244,7 +244,7 @@ This document provides API sample code. For details about how to create a projec
     
     Prerequisites for using this API: The DLP credential server has been connected.
 
-    3.2.1 If the current account is the creator of the DLP document, the user has the ability to modify the permissions of this DLP file or remove the permissions of this DLP document to restore it to a normal file. Call [startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11) to launch the permission settings page of the DLP management application, and select Change encryption on this page to modify permissions or remove encryption. If the current account has read-only or edit permissions on the DLP document, call the following code to view the permission content of the current user.
+    3.2.1 If the current account is the creator of the DLP document, the user can modify the permissions of this DLP file or release the permissions of this DLP document to restore it to an ordinary file. Call [startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11) to launch the permission settings page of the DLP permission management application, and select **Change Encryption** on the page to modify permissions or release encryption. If the current account has read-only or edit permission on the DLP document, call the following code to view the current user's permissions.
 
     <!-- @[dlp_startDLPManagerForResult](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -535,7 +535,7 @@ This document provides API sample code. For details about how to create a projec
 
     A DLP sandbox clone is a clone of a normal application, and all its data is brand new. If some data needs to be shared between the two, you can use the data sharing mechanism between the application and the DLP sandbox clone provided by the DLP framework. A typical use case is sharing the configuration information about whether the privacy statement dialog has been displayed between the original application and the DLP sandbox clone.
 
-    Generally, the following four read/write sequences of configuration information are involved:
+    Generally, the following two read/write sequences of configuration information are involved:
 
     - The original application writes the configuration, and the original application reads the configuration.
 

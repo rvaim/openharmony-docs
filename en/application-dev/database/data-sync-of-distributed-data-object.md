@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @logic42; @hanjiawei-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=fd68f85db5645aee61f71aacdee5109c9dc985f7 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+<!-- md-trans-meta sourceCommit=4692395d7d9b771c4afd51c0d823cca11a9c0db8 translatedAt=2026-12-11T06:24:03.526Z nl=2 -->
 
 ## When to Use
 
@@ -189,7 +189,7 @@ The following are APIs for cross-device data sync of distributed data objects. F
 >
 > - Currently, only files in distributed file directory can be migrated. Files in other directories can be copied or moved to distributed file directory before migration. For details about how to move or copy files and obtain URIs, see [File Management](../reference/apis-core-file-kit/js-apis-file-fs.md) and [File URI](../reference/apis-core-file-kit/js-apis-file-fileuri.md).
 
-<!-- @[data_sync_on_distributed_data_object_cross_device_migration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/DataObject/CrossDeviceMigration/entry/src/main/ets/entrybackupability/EntryBackupAbility.ets)-->
+<!--@[data_sync_on_distributed_data_object_cross_device_migration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/DataObject/CrossDeviceMigration/entry/src/main/ets/entrybackupability/EntryBackupAbility.ets)-->
 
 ``` TypeScript
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -294,12 +294,12 @@ export default class EntryAbility extends UIAbility {
       // 1.4 Save the set asset or asset array to the migration initiator.
       this.distributedObject?.setSessionId(sessionId);
       this.distributedObject?.save(wantParam.targetDevice as string).catch((err: BusinessError) => {
-        hilog.error(DOMAIN, TAG, 'OnContinue failed to save. code: ', err.code);
-        hilog.error(DOMAIN, TAG, 'OnContinue failed to save. message: ', err.message);
+        hilog.error(DOMAIN, TAG, `OnContinue failed to save. code: ${err.code}`);
+        hilog.error(DOMAIN, TAG, `OnContinue failed to save. message: ${err.message}`);
       });
     } catch (error) {
-      hilog.error(DOMAIN, TAG, 'OnContinue failed code: ', error.code);
-      hilog.error(DOMAIN, TAG, 'OnContinue failed message: ', error.message);
+      hilog.error(DOMAIN, TAG, `OnContinue failed code: ${error.code}`);
+      hilog.error(DOMAIN, TAG, `OnContinue failed message: ${error.message}`);
     }
     hilog.info(DOMAIN, TAG, 'OnContinue success!');
     return AbilityConstant.OnContinueResult.AGREE;
@@ -338,7 +338,7 @@ export default class EntryAbility extends UIAbility {
       hilog.info(DOMAIN, TAG, `status change, sessionId:  ${sessionId}`);
       hilog.info(DOMAIN, TAG, `status change, networkId:  ${networkId}`);
       if (status === 'restored') { // Receiving a status notification of 'restored' indicates that the data saved by the initiating end has been restored.
-        hilog.info(DOMAIN, TAG, `title: ${dataObject['title']}, text: ${dataObject['text']}`);
+        hilog.info(DOMAIN, TAG, `object restored`);
         AppStorage.setOrCreate('mainTitle', dataObject['mainTitle']);
         AppStorage.setOrCreate('textContent', dataObject['textContent']);
         AppStorage.setOrCreate('imageUriArray', dataObject['imageUriArray']);

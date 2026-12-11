@@ -1364,6 +1364,87 @@ try {
 }
 ```
 
+## bundleManager.installInhouseApp
+
+installInhouseApp(appInfo: InhouseAppInfo, accountId: number): Promise\<void\>
+
+为指定用户安装In-house应用<!--RP3--><!--RP3End-->。使用Promise异步回调。
+
+> **说明：**
+>
+> 本接口不支持跨用户安装的场景。
+>
+> 本接口Promise成功返回仅表示安装任务已被受理，不代表应用已安装完成。安装结果通过[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)回调返回。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**设备行为差异：** 该接口在Phone、Tablet和PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**参数：**
+
+| 参数名    | 类型                                            | 必填 | 说明                                                         |
+| --------- | ----------------------------------------------- | ---- | ------------------------------------------------------------ |
+| appInfo   | [InhouseAppInfo](#inhouseappinfo)               | 是   | 待安装的In-house应用信息。                |
+| accountId | number                                          | 是   | 用户账号ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**返回值：**
+
+| 类型                | 说明                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201081  | Manifest verification failed.                                |
+| 9201082  | Installation package verification failed.                    |
+| 9201083  | Failed to verify the installation package distribution type. |
+| 9201084  | Failed to create the installation task.                      |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+import { fileIo as fs } from '@kit.CoreFileKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 需根据实际情况进行替换：manifest为In-house应用的安装清单
+let manifest: Record<string, Object> = {};
+// 需根据实际情况进行替换：hapPath为调用方沙箱内的模块包体文件路径
+let hapPath: string = '/data/storage/el2/base/haps/entry/files/entry.hap';
+let hapFile = fs.openSync(hapPath, fs.OpenMode.READ_ONLY);
+let appInfo: bundleManager.InhouseAppInfo = {
+  manifest: manifest,
+  moduleInfos: [{
+    name: 'entry',
+    fd: hapFile.fd
+  }]
+};
+let accountId: number = 100;
+
+bundleManager.installInhouseApp(appInfo, accountId).then(() => {
+  console.info('Succeeded in submitting the installation task.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to install the inhouse app. Code is ${err.code}, message is ${err.message}`);
+});
+```
+
 ## bundleManager.getInstalledBundleStorageStats
 
 getInstalledBundleStorageStats(admin: Want, bundleNames: Array\<string>, accountId: number): Promise\<Array\<BundleStorageStats>>
@@ -1813,4 +1894,34 @@ bundleManager.installExistedApp(bundleName, accountId).then(() => {
 | EXCEL     | 6    | Excel文档查看应用。         |
 | PPT       | 7    | PPT文档查看应用。           |
 | EMAIL     | 8    | 电子邮件应用。              |
+
+## InhouseAppInfo
+
+In-house应用的安装信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称        | 类型                                                  | 只读 | 可选 | 说明                                                         |
+| ----------- | ----------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| manifest    | Record&lt;string, Object&gt;                            | 否   | 否   | 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装，待安装应用的包名取自清单内部的app.bundleName字段。<!--RP4--><!--RP4End-->|
+| moduleInfos | Array&lt;[InhouseModuleInfo](#inhousemoduleinfo)&gt;   | 否   | 是   | 待安装应用的模块离线包体文件。**不传入该字段**表示在线安装，应用包体文件从安装清单中的下载链接获取；**传入非空数组**表示离线安装，应用包体文件从给定的文件描述符获取，忽略安装清单中的下载链接；**传入空数组**时会安装失败，报9201082错误码。|
+
+## InhouseModuleInfo
+
+In-house应用的模块信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型   | 只读 | 可选 | 说明                                                         |
+| ---- | ------ | ---- | ---- | ------------------------------------------------------------ |
+| name | string | 否   | 否   | 模块名称，为安装清单中约定的模块名，与清单内部的app.modules.name字段保持一致。取值不能为空字符串。|
+| fd   | number | 否   | 否   | 模块包体文件的文件描述符，取值应大于等于0。该值由调用方在自身沙箱内以只读方式打开包体文件获取，即@ohos.file.fs的[openSync](../apis-core-file-kit/js-apis-file-fs.md#fileioopensync)返回的[File](../apis-core-file-kit/js-apis-file-fs.md#file)对象的fd字段。|
 

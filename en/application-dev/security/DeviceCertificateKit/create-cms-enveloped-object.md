@@ -6,9 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:34:53.966Z pushedAt=2026-11-20T06:02:05.835Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:56:39.123Z pushedAt=2026-12-11T08:12:36.145Z nl=1 -->
 
-Certificate encapsulation with CMS is supported since API version 22.
+Starting from API version 22, certificate CMS encapsulation is supported.
 
 PKCS #7 is a standard syntax for storing signed or encrypted data. CMS (Cryptographic Message Syntax), as an extension of PKCS #7, supports the following data types: data, signature data, encapsulated data, signed and encapsulated data, digest data, and encrypted data. This standard is commonly used to protect data integrity and confidentiality.
 
@@ -21,15 +21,15 @@ Currently, only CMS signature data and encapsulated data are supported.
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. Call [cert.createCmsGenerator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecmsgenerator18) to create a **cmsGenerator** object.
+2. Call [cert.createCmsGenerator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecmsgenerator18) to create a **cmsGenerator** object.
 
-3. Call [cmsGenerator.setRecipientEncryptionAlgorithm](../../reference/apis-device-certificate-kit/js-apis-cert.md#setrecipientencryptionalgorithm22) to set the encryption algorithm.
+3. Call [cmsGenerator.setRecipientEncryptionAlgorithm()](../../reference/apis-device-certificate-kit/js-apis-cert.md#setrecipientencryptionalgorithm22) to set the encryption algorithm.
 
-4. Call [cmsGenerator.addRecipientInfo](../../reference/apis-device-certificate-kit/js-apis-cert.md#addrecipientinfo22) to add recipient information.
+4. Call [cmsGenerator.addRecipientInfo()](../../reference/apis-device-certificate-kit/js-apis-cert.md#addrecipientinfo22) to add recipient information.
 
-5. Call [cmsGenerator.doFinal](../../reference/apis-device-certificate-kit/js-apis-cert.md#dofinal18) to obtain the final encapsulated data of the CMS.
+5. Call [cmsGenerator.doFinal()](../../reference/apis-device-certificate-kit/js-apis-cert.md#dofinal18) to obtain the final encapsulated data of the CMS.
 
-6. Call [cmsGenerator.getEncryptedContentData](../../reference/apis-device-certificate-kit/js-apis-cert.md#getencryptedcontentdata22) to obtain the CMS encapsulated ciphertext data.
+6. Call [cmsGenerator.getEncryptedContentData()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getencryptedcontentdata22) to obtain the CMS encapsulated ciphertext data.
 
 <!-- @[create-cms-enveloped-object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateCmsEnvelopedObject.ets) -->
 

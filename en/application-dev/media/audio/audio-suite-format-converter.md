@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c9dc9bf7610633884ead7c26d1a37ef0bc5294af translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 26.0.0, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides Pulse Code Modulation (PCM) audio format conversion capabilities. In scenarios such as pure audio transcoding, you can use the format conversion APIs to convert PCM audio data from one format to another, including conversion of sample rate, channel layout, and sample format (bit depth).
 
@@ -53,7 +53,7 @@ The core capabilities provided by the format converter are as follows:
 
 - Only PCM audio data is supported for conversion.
 - Callback data size limit: A single callback can return a maximum of 400 KB of data. Data exceeding this limit must be returned in multiple callbacks.
-- Output buffer capacity: The output buffer must be able to hold at least one complete audio frame (sample rate × number of channels × sample format byte size).
+- Output buffer capacity: The output buffer must hold at least one complete audio frame (channel count × bytes per sample).
 - End-of-stream handling: When the input callback function returns `AUDIOCONVERTER_INPUT_DATA_FINISHED`, indicating that all input data has been provided, you must continue calling [OH_AudioConverter_Process()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_process) until `outputSize` reaches 0 to ensure that all buffered converted data is output.
 - Data pointer validity: The data pointer returned by the callback function must remain valid until [OH_AudioConverter_Process()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_process) returns. Do not release it immediately after the callback returns.
 
@@ -127,7 +127,7 @@ The format conversion APIs support the following PCM audio formats:
 
 ### Setting the Input Data Callback Function
 
-   Create the input data callback function `RequestDataCallback` of type [OH_AudioConverter_RequestDataCallback()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_requestdatacallback), and call [OH_AudioConverter_SetInputCallback()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_setinputcallback) to set the callback function.
+   Create the input data callback function `AudioConverterRequestDataCallback` of type [OH_AudioConverter_RequestDataCallback()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_requestdatacallback), and call [OH_AudioConverter_SetInputCallback()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_setinputcallback) to set the callback function.
 
    Set the input data callback.
 
@@ -136,7 +136,7 @@ The format conversion APIs support the following PCM audio formats:
    ``` C++
    // Set the input data pointer.
    // Note: The value of the data pointer does not necessarily have to come from userData; it can also be the address of a buffer that stores data.
-   // For example, read data from a file into a buffer, and then assign the buffer address to the output data pointer.
+   // For example, read data from a file into a buffer, then assign the buffer address to the input data pointer.
    // Just ensure that the data pointer remains valid until OH_AudioConverter_Process() returns.
    *outInputData = dataInfo->buffer + dataInfo->readDataOffset;
    

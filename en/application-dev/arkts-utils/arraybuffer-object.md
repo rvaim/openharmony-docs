@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Describes the cross-thread transfer modes of ArrayBuffer objects: copy transfer duplicates binary data before passing it, while move transfer transfers memory ownership to avoid copy overhead. This is suitable for efficiently passing large contiguous binary data such as images and audio across threads."
-keywords: [ArrayBuffer, binary data, copy transfer, move transfer, memory ownership, cross-thread transfer, contiguous memory data]
+kits: ["ArkTS Kit"]
+description: "Describes the cross-thread transmission modes of ArrayBuffer objects: copy transmission duplicates binary data before passing it, while transfer transmission transfers memory ownership to avoid copy overhead. This is suitable for efficiently passing large contiguous binary data such as images and audio across threads."
+keywords: [ArrayBuffer, binary data, copy transmission, transfer transmission, memory ownership, cross-thread passing, contiguous memory data]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=3621e01243307de1ff4f06e11dd17a074cf484af translatedAt=2026-11-06T10:23:51.521Z pushedAt=2026-11-11T07:58:13.318Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:41:04.532Z pushedAt=2026-12-11T06:50:12.808Z nl=1 -->
 
 An ArrayBuffer consists of two components: the underlying native memory area that stores data, and the JS object wrapper that encapsulates operations. This JS object wrapper is allocated on the virtual machine's local heap. When passed across threads, the JS object wrapper needs to be serialized and deserialized for pass-by-copy, whereas the native memory area can be transferred in two ways: pass-by-copy and pass-by-transfer.
 

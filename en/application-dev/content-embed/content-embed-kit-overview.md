@@ -6,7 +6,7 @@
 <!--Designer: @gcw_nDnzjzHO;@wei-guoning-->
 <!--Tester: @sd_yinjian-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=fd70654283a2a638c34c44fd97606b7577e491e7 translatedAt=2026-11-03T12:47:30.238Z pushedAt=2026-11-03T12:47:30.238Z nl=1 -->
+<!-- md-trans-meta sourceCommit=003e1881dfe5c40953c08ea318cae8141ef457be translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 24, Content Embed Kit provides inter-application document embedding and collaborative editing capabilities. It helps users embed documents in other formats into the current application's document and enables cross-application document editing, enriching the application editing experience.
 

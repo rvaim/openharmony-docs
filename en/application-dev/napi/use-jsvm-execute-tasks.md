@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=1bcf41641a10f17d0f56bfc82362dc9488eaf7eb translatedAt=2026-11-09T08:52:17.348Z nl=1 -->
+<!-- md-trans-meta sourceCommit=710906ad8228d7043d4cd44be5401aef33ed925d translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
 ## Overview
 
@@ -36,9 +36,11 @@ Start a task queue in a VM and check whether it contains pending microtasks. The
 
 If you are just starting out with JSVM-API, see [JSVM-API Development Process](use-jsvm-process.md). The following demonstrates only the C++ code involved in related APIs.
 
-**Permission requirements**: To run the Wasm bytecode, the application must have the JIT permission. For details about how to apply for the permission, see [Requesting the JIT Permission](jsvm-apply-jit-profile.md).
+**Permission requirements**: Before API version 26.0.0, `WebAssembly.instantiate` in the example requires the JIT permission (`ohos.permission.kernel.ALLOW_EXECUTABLE_FORT_MEMORY`). Without it, the promise is rejected. Since API version 26.0.0, the interpreter can run the bytecode when JIT is disabled. For details about applying for the permission, see [Requesting the JIT Permission](jsvm-apply-jit-profile.md).
 
-**Running restrictions**: In the current JSVM version, all functional modules of WebAssembly are disabled in Secure Shield mode. You need to evaluate application compatibility based on the restrictions. For details, see [JSVM-API Secure Shield Mode](jsvm-secure-shield-mode.md).
+**Running restrictions**: WebAssembly availability in Secure Shield mode depends on the API version. For details, see [JSVM-API Secure Shield Mode](jsvm-secure-shield-mode.md).
+
+For version-specific behavior and error codes of C APIs such as `OH_JSVM_CompileWasmModule`, see [Working with Wasm Using JSVM-API](use-jsvm-about-wasm.md).
 ### OH_JSVM_PumpMessageLoop & OH_JSVM_PerformMicrotaskCheckpoint
 
 Start the task queue and execute tasks.
@@ -153,11 +155,12 @@ static int32_t TestJSVM()
     return 0;
 }
 ```
-Expected result:
+Expected output (with the JIT permission or, since API version 26.0.0, when JIT is disabled):
 ```txt
 JSVM API TEST: Called with instance [object Object]
 JSVM API TEST: Called Finally
 ```
+Before API version 26.0.0, if the JIT permission is not granted, the promise is rejected, the `then` callback does not run, and only `Called Finally` is printed. This example does not handle the rejection. In your app, add a `.catch()` handler to obtain the reason for the failure.
 ### OH_JSVM_SetMicrotaskPolicy
 Call **OH_JSVM_SetMicrotaskPolicy** to set the microtask execution policy to **JSVM_MicrotaskPolicy::JSVM_MICROTASK_EXPLICIT** or **JSVM_MicrotaskPolicy::JSVM_MICROTASK_AUTO**. The default policy is **JSVM_MicrotaskPolicy::JSVM_MICROTASK_AUTO**.
 

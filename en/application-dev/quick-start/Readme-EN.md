@@ -5,7 +5,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.186Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9c43c4e3a76a51f5c85622ded958ec4b871deead translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 <!--Del-->
 - Getting Started<!--quick-start-->
@@ -14,7 +14,8 @@
 <!--DelEnd-->
 <!--RP1-->
 <!--RP1End-->
-- Development Fundamentals<!--development-fundamentals-->
+- Application Packages<!--development-fundamentals-->
+  - [Samples for Application Package Guides](ability-kit-bundle-manager-samples.md)
   - Application Package Fundamentals<!--application-package-fundamentals-->
     - [Application Package Overview](application-package-overview.md)
     - [Application Package Structure](application-package-structure-stage.md)
@@ -47,20 +48,20 @@
   - ArkTS Syntax<!--arkts-language-guide-->
     - [Basics](arkts-language-guide-basics.md)
     - [Basic Operators](arkts-language-guide-basic-operators.md)
+    - [Advanced Operators](arkts-language-guide-advanced-operators.md)
     - [Strings](arkts-language-guide-strings.md)
-    - [Collection Types](arkts-language-guide-collection-types.md)
     - [Control Statements](arkts-language-guide-control-statements.md)
     - [Functions](arkts-language-guide-functions.md)
+    - [Type System](arkts-language-guide-types.md)
+    - [Collection Types](arkts-language-guide-collection-types.md)
     - [Enums](arkts-language-guide-enums.md)
     - [Classes](arkts-language-guide-classes.md)
     - [Interfaces](arkts-language-guide-interfaces.md)
-    - [Error Handling](arkts-language-guide-error-handling.md)
-    - [Types](arkts-language-guide-types.md)
     - [Generics](arkts-language-guide-generics.md)
+    - [Error Handling](arkts-language-guide-error-handling.md)
     - [Concurrent Programming](arkts-language-guide-async-concurrency.md)
-    - [Advanced Operators](arkts-language-guide-advanced-operators.md)
-    - [Module System](arkts-language-guide-module-system.md)
     - [Annotations](arkts-language-guide-annotations.md)
+    - [Module System](arkts-language-guide-module-system.md)
   - [ArkTS Coding Style Guide](arkts-coding-style-guide.md)
   - Migration from TypeScript to ArkTS<!--typescript-to-arkts-migration-->
     - [ArkTS Migration Background](arkts-migration-background.md)

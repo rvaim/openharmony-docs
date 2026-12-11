@@ -6,7 +6,7 @@
 <!--Designer: @chande-->
 <!--Tester: @zhangzhi1995-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=d01d556db3e300ba38f564d908923eaf0aa25e0d translatedAt=2026-11-03T05:01:31.619Z pushedAt=2026-11-03T06:27:01.045Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cc2650d90d01f4e6079f26a3091f88fef56c779d translatedAt=2026-12-11T07:54:47.068Z pushedAt=2026-12-11T08:12:34.303Z nl=1 -->
 
 When verifying the certificate credentials of other entities (devices or servers), your app needs to use CA certificates. For example, your app uses a pre-installed CA certificate to perform trusted verification on the HTTPS certificate chain of an app server. The certificate trust configuration varies depending on the communication implementation. The following describes two typical scenarios:
 
@@ -28,6 +28,7 @@ The CA certificate management capabilities of Device Certificate Kit include the
   System CA certificates include commonly used commercial CA certificates in the industry, covering the certificate chain verification requirements of most internet applications and websites.
 
   Device users and apps can only read system CA certificates and cannot install or update them.
+  <!--RP3--><!--RP3End-->
 
 - User CA certificate management: CA certificates that belong to the device user, managed by the user or an MDM app. User CA certificates need to be installed only when the CA certificate that issued the app server certificate is not included in the system CA certificates. For example, certificates used by an enterprise's internal servers are issued by a self-built enterprise CA.
 

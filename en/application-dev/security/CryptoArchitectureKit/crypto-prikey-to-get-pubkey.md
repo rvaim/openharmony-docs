@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:35:06.534Z pushedAt=2026-11-23T08:04:17.807Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fcfeea1bb9e47f2419d3407838c4addec52f6f28 translatedAt=2026-12-10T02:58:31.475Z pushedAt=2026-12-10T03:37:59.681Z nl=1 -->
 
 Starting from API version 23, the algorithm library supports obtaining a public key object from a private key object.
 
@@ -16,30 +16,31 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 ## How to Develop
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) with the string parameter **'RSA1024'** to create an asymmetric key generator (**AsyKeyGenerator**) for a 1024-bit RSA key with two primes.
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) with the string parameter **'RSA1024'** to create an asymmetric key generator (**AsyKeyGenerator**) object for a 1024-bit RSA key with two primes.
 
    The default number of primes for creating an RSA asymmetric key is **2**. The **PRIMES_2** parameter is omitted in the string parameter here.
 
-2. Call [AsyKeyGenerator.convertKeySync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkeysync12-1) and pass in the binary data of the private key to generate an asymmetric key object (**KeyPair**).
+2. Call [AsyKeyGenerator.convertKeySync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkeysync12-1) and pass in the binary data of the private key to generate an asymmetric key object (**KeyPair**).
 
    The **KeyPair** object includes a public key (**PubKey**) and a private key (**PriKey**).
 
-3. Call [PubKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the public key object in **KeyPair**.
+3. Call [PubKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the public key object in **KeyPair**.
 
-4. Call [PriKey.getPubKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23) to obtain the public key object **PubKey** from the private key.
+4. Call [PriKey.getPubKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23) to obtain the public key object **PubKey** from the private key.
 
-5. Call [PubKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the **PubKey** object.
+5. Call [PubKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the **PubKey** object.
 
 6. Compares the binary data of the two public key objects.
 
-- Example: Generate an RSA key pair asynchronously (by calling [getPubKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23)):
+- Example: Generate an RSA key pair asynchronously (by calling [getPubKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23)):
 
   <!-- @[prikey_get_pubkey_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/PrikeyOperation/entry/src/main/ets/pages/prikeyGetPubkeyAsync.ets) -->
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function compareUint8Array(a: Uint8Array, b: Uint8Array): boolean {
     let buf1 = buffer.from(a);
     let buf2 = buffer.from(b);
@@ -49,7 +50,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
         return false;
     }
   }
-  
+
   async function prikeyGetPubKeyAsync() {
     let skData =
       new Uint8Array([48, 130, 2, 119, 2, 1, 0, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 4, 130, 2, 97, 48,
@@ -98,7 +99,8 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
       console.info('pk1 bin data: ' + pkBlob.data);
       let ret: boolean = compareUint8Array(pkBlob.data, expectPkdata);
       console.info('result: ' + ret);
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get pubkey from prikey failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }
@@ -106,14 +108,15 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   ```
 
 
-- Example: Generate an RSA key pair synchronously (by calling [getPubKeySync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkeysync23)):
+- Example: Generate an RSA key pair synchronously (by calling [getPubKeySync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkeysync23)):
 
   <!-- @[prikey_get_pubkey_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/PrikeyOperation/entry/src/main/ets/pages/prikeyGetPubKeySync.ets) -->
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function compareUint8Array(a: Uint8Array, b: Uint8Array): boolean {
     let buf1 = buffer.from(a);
     let buf2 = buffer.from(b);
@@ -123,7 +126,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
         return false;
     }
   }
-  
+
   function generateAsyKey() {
     let skData =
       new Uint8Array([48, 130, 2, 119, 2, 1, 0, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 4, 130, 2, 97, 48,
@@ -172,7 +175,8 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
       console.info('pk1 bin data: ' + pkBlob.data);
       let ret: boolean = compareUint8Array(pkBlob.data, expectPkdata);
       console.info('result: ' + ret);
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get pubkey from prikey failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }

@@ -5,7 +5,7 @@
 <!--Designer: @wangyanyue-->
 <!--Tester: @zsyztt-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=778f72232b1488a6691237e576b5a176b2d255d7 translatedAt=2026-12-02T08:51:35.968Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ed547f20bfdb9f28c5265849a007749d859c8dc translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
@@ -225,6 +225,10 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
 At application startup or when the configuration page needs to display all currently registered sync roots, or to determine whether the registration limit has been reached, you can call **OH_CloudDisk_GetSyncFolders()** to query the list of all registered sync roots.
 
+> **NOTE**
+>
+> The cloud disk service allocates the returned sync root array and its strings. When you are done, call `delete[]` on `path.value` and `displayNameInfo.customAlias` for each element, then call `delete[]` on the array itself. Free the returned array pointer even if the count is 0.
+
 <!-- @[get_sync_folders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
@@ -239,20 +243,28 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     } else {
         LOGI("OH_CloudDisk_GetSyncFolders success, count: %{public}zu.", count);
     }
-    if (ret != CLOUD_DISK_OK || count == 0) {
-        // Return an empty array when there is no sync root, to avoid complicating the null-check logic on the JS side.
+    if (ret != CLOUD_DISK_OK) {
+        // If the query fails, the API does not allocate memory and the output pointer remains nullptr. There is nothing to free.
         napi_value emptyArray;
         napi_create_array_with_length(env, 0, &emptyArray);
         return emptyArray;
     }
 
-    // Create a JS array and convert each C struct into a JS object, then add it to the array.
+    // Create a JS array and insert an object for each C struct. A count of 0 produces an empty array.
     napi_value jsArray;
     napi_create_array_with_length(env, count, &jsArray);
     for (size_t i = 0; i < count; i++) {
         napi_value syncFolderValue = ParseNapiSyncFolder(env, &syncFolders[i]);
         napi_set_element(env, jsArray, i, syncFolderValue);
     }
+
+    // Free the memory allocated by the cloud disk service. Free each element's strings first, then free the array.
+    // A count of 0 still produces a zero-length array. Free it with delete[] as well.
+    for (size_t i = 0; i < count; i++) {
+        delete[] syncFolders[i].path.value;
+        delete[] syncFolders[i].displayNameInfo.customAlias;
+    }
+    delete[] syncFolders;
     return jsArray;
 }
 ```
@@ -317,6 +329,10 @@ File change detection under a sync root helps cloud disk provider applications s
 
 To detect file additions, deletions, and modifications under a sync root in real time and drive application synchronization, call **OH_CloudDisk_RegisterSyncFolderChanges()** to register a listener. After registration, callbacks notify the application of file changes in real time.<br>
 
+> **NOTE**
+>
+> The cloud disk service allocates the callback data (`syncFolderPath.value`, the `changeDatas` array, and its strings) and does not reclaim it after the callback returns. Free the strings and array with `delete[]` in the callback after you finish using them. In contrast, `reqHead` and `reqContext` in the [on-demand hydration and dehydration callbacks](#on-demand-hydration-and-dehydration) are borrowed pointers. They become invalid when the callback returns and must not be freed.
+
 1. **OnChangeDataCallback()** is the listening callback function.
 
    <!-- @[on_change_data_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
@@ -338,6 +354,17 @@ To detect file additions, deletions, and modifications under a sync root in real
            std::string msg = "CloudDiskChange";
            napi_call_threadsafe_function(g_tsFn, new std::string(msg), napi_tsfn_blocking);
        }
+
+       // The cloud disk service allocates the callback data and does not reclaim it. Free it in the callback when you are done:
+       // 1. Free the strings in each change. 2. Free the change array. 3. Free the sync root path string.
+       // Remove const from the array parameter before freeing it. Using delete[] on a null pointer is safe.
+       for (size_t i = 0; i < length; ++i) {
+           delete[] changeDatas[i].fileId.value;
+           delete[] changeDatas[i].parentFileId.value;
+           delete[] changeDatas[i].relativePathInfo.value;
+       }
+       delete[] const_cast<CloudDisk_ChangeData*>(changeDatas);
+       delete[] syncFolderPath.value;
    }
    ```
 2. **OH_CloudDisk_RegisterSyncFolderChanges()** registers a change listener for the sync root.
@@ -415,6 +442,8 @@ When the application needs to pull changes missed while offline at application s
 > **NOTE**
 >
 > A maximum of 100 records can be queried per request.
+>
+> The API allocates `CloudDisk_ChangesResult` with `malloc` and the `fileId`, `parentFileId`, and `relativePathInfo` strings of each change with `new[]`. When you are done, call `delete[]` on each of those strings, then call `free()` on the result.
 
 <!-- @[get_sync_folder_changes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -454,7 +483,17 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
         return nullVal;
     }
     // Convert the C struct to a JS object (ChangesResult) and return it.
-    return ParseNapiChangesResult(env, changesResult);
+    napi_value jsResult = ParseNapiChangesResult(env, changesResult);
+
+    // Free the memory allocated by the cloud disk service. First free the strings in each change, which were allocated with new[].
+    // Then free CloudDisk_ChangesResult itself with free because it was allocated with malloc.
+    for (size_t i = 0; i < changesResult->bufferLength; ++i) {
+        delete[] changesResult->changeDatas[i].fileId.value;
+        delete[] changesResult->changeDatas[i].parentFileId.value;
+        delete[] changesResult->changeDatas[i].relativePathInfo.value;
+    }
+    free(changesResult);
+    return jsResult;
 }
 ```
 
@@ -465,16 +504,51 @@ After completing the upload or download sync of a file, you can call the **OH_Cl
 > **NOTE**
 >
 > A maximum of 100 file paths can be passed per request.
+>
+> The cloud disk service allocates the `failedLists` array and its path strings. When you are done, call `delete[]` on `pathInfo.value` for each element, then call `delete[]` on the array. If no updates fail, the API returns `nullptr` and there is nothing to free.
 
 <!-- @[set_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// Print the path and error for each file whose update failed.
+static void LogFailedLists(const CloudDisk_FailedList* failedLists, size_t failedCount)
+{
+    if (failedCount == 0 || failedLists == nullptr) {
+        return;
+    }
+    for (size_t i = 0; i < failedCount; i++) {
+        LOGE("  failed[%{public}zu]: path=%{public}s, reason=%{public}d.",
+             i, failedLists[i].pathInfo.value ? failedLists[i].pathInfo.value : "(null)",
+             failedLists[i].errorReason);
+    }
+}
+
+// Free the NAPI-side input array, the failure list returned by the cloud disk service, and the input path strings.
+static void ReleaseSetFileSyncStatesMemory(CloudDisk_FileSyncState* fileSyncStates, size_t arraySize,
+                                           CloudDisk_FailedList* failedLists, size_t failedCount, char* path)
+{
+    // Free the memory allocated during conversion.
+    if (fileSyncStates != nullptr) {
+        for (size_t i = 0; i < arraySize; i++) {
+            free(fileSyncStates[i].filePathInfo.value);
+        }
+        free(fileSyncStates);
+    }
+    // Free the failure list returned by the cloud disk service. Free each element's path string first, then free the array.
+    if (failedLists != nullptr) {
+        for (size_t i = 0; i < failedCount; i++) {
+            delete[] failedLists[i].pathInfo.value;
+        }
+        delete[] failedLists;
+    }
+    delete[] path;
+}
+
 static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 {
     size_t argc = 3;
     napi_value args[3] = {nullptr};
     GetArgs(env, info, argc, args);
-
     // Define the parameter indexes of SetFileSyncStates.
     enum ArgIndex {
         ARG_SYNC_PATH = 0,
@@ -491,12 +565,10 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
         return result;
     }
     uint64_t length = static_cast<uint64_t>(GetNumberParam(env, args[ARG_LENGTH]));
-
     // Convert the JS array to a C struct array (memory is allocated internally and must be freed after use).
     CloudDisk_FileSyncState* fileSyncStates = nullptr;
     size_t arraySize = 0;
     ConvertToFileSyncStates(env, args[ARG_STATE_ARRAY], &fileSyncStates, &arraySize);
-
     // Set the sync status in batches. Failed items are written to failedLists (path + failure reason).
     CloudDisk_FailedList* failedLists = nullptr;
     size_t failedCount = 0;
@@ -512,22 +584,9 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
     }
 
     // Print the failed items (path + error reason) for troubleshooting.
-    if (failedCount != 0 && failedLists) {
-        for (size_t i = 0; i < failedCount; i++) {
-            LOGE("  failed[%{public}zu]: path=%{public}s, reason=%{public}d.",
-                 i, failedLists[i].pathInfo.value ? failedLists[i].pathInfo.value : "(null)",
-                 failedLists[i].errorReason);
-        }
-    }
-
-    // Free the memory allocated during conversion.
-    if (fileSyncStates) {
-        for (size_t i = 0; i < arraySize; i++) {
-            free(fileSyncStates[i].filePathInfo.value);
-        }
-        free(fileSyncStates);
-    }
-    delete[] path;
+    LogFailedLists(failedLists, failedCount);
+    // Free the converted input array, the returned failure list, and the input path strings.
+    ReleaseSetFileSyncStatesMemory(fileSyncStates, arraySize, failedLists, failedCount, path);
 
     napi_value val;
     napi_create_int32(env, ret, &val);
@@ -542,16 +601,37 @@ When you need to query the current sync status of files under a sync root (for e
 > **NOTE**
 >
 > A maximum of 100 files can be queried per request.
+>
+> The cloud disk service allocates the `resultLists` array and its path strings. When you are done, call `delete[]` on `pathInfo.value` for each element, then call `delete[]` on the array. If the query returns no results, the API returns `nullptr` and there is nothing to free.
 
 <!-- @[get_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// Free the NAPI-side input array and the results returned by the cloud disk service.
+static void ReleaseGetFileSyncStatesMemory(CloudDisk_PathInfo* paths, size_t arraySize,
+                                           CloudDisk_ResultList* resultLists, size_t resultCount)
+{
+    // Release the memory allocated during conversion.
+    if (paths != nullptr) {
+        for (size_t i = 0; i < arraySize; i++) {
+            free(paths[i].value);
+        }
+        free(paths);
+    }
+    // Free the results returned by the cloud disk service. Free each element's path string first, then free the array.
+    if (resultLists != nullptr) {
+        for (size_t i = 0; i < resultCount; i++) {
+            delete[] resultLists[i].pathInfo.value;
+        }
+        delete[] resultLists;
+    }
+}
+
 static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 {
     size_t argc = 3;
     napi_value args[3] = {nullptr};
     GetArgs(env, info, argc, args);
-
     // Define the parameter indexes for GetFileSyncStates.
     enum ArgIndex {
         ARG_SYNC_PATH = 0,
@@ -568,12 +648,10 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         return nullVal;
     }
     uint64_t length = static_cast<uint64_t>(GetNumberParam(env, args[ARG_LENGTH]));
-
     // Convert the JS path array to a C struct array (memory is allocated internally and must be released after use).
     CloudDisk_PathInfo* paths = nullptr;
     size_t arraySize = 0;
     ConvertToPathInfos(env, args[ARG_PATH_ARRAY], &paths, &arraySize);
-
     // Query in batches and return the status result list for each file.
     CloudDisk_ResultList* resultLists = nullptr;
     size_t resultCount = 0;
@@ -603,14 +681,8 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         napi_value resultValue = ParseNapiResultList(env, &resultLists[i]);
         napi_set_element(env, jsArray, i, resultValue);
     }
-
-    // Release the memory allocated during conversion.
-    if (paths) {
-        for (size_t i = 0; i < arraySize; i++) {
-            free(paths[i].value);
-        }
-        free(paths);
-    }
+    // Free the query results and the converted input array.
+    ReleaseGetFileSyncStatesMemory(paths, arraySize, resultLists, resultCount);
 
     return jsArray;
 }

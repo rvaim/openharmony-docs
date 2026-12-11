@@ -14,7 +14,7 @@ status: active
 <!--Designer: @huyunhui1; @oatuwwutao; @zmw1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f2cb5494a82278dc546d60569b7e6ff61b7065a7 translatedAt=2026-11-06T10:13:00.282Z pushedAt=2026-11-09T08:37:36.252Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dfc4bc9c8a0ea0d1d0ae9ae1a25cff86131609f5 translatedAt=2026-12-09T08:29:24.759Z pushedAt=2026-12-11T03:06:49.163Z nl=1 -->
 
 This topic describes the Ark bytecode file format in detail, aiming to help you understand its structure and facilitate the analysis and modification of bytecode files.
 
@@ -83,12 +83,12 @@ All multi-byte numeric types in the bytecode file (such as uint16_t, uint32_t, e
 | `file_size`         | `uint32_t`       | Size of the bytecode file, in bytes.                            |
 | `foreign_off`       | `uint32_t`       | An offset that points to a foreign region, which contains only elements of the type [ForeignClass](#foreignclass) or [ForeignMethod](#foreignmethod). **foreign_off** points to the first element in the region.|
 | `foreign_size`      | `uint32_t`       | Size of the foreign region, in bytes.                              |
-| `num_classes`       | `uint32_t`       | Number of elements in the [ClassIndex](#classindex) structure, that is, the number of [classes](#class) defined in the file.|
+| `num_classes`       | `uint32_t`       | Number of elements in the [ClassIndex](#classindex) structure, that is, the number of [Class](#class) defined in the file.|
 | `class_idx_off`     | `uint32_t`       | An offset that points to [ClassIndex](#classindex).|
 | `num_lnps`          | `uint32_t`       | Number of elements in the [LineNumberProgramIndex](#linenumberprogramindex) structure, that is, the number of line number programs defined in the file.|
 | `lnp_idx_off`       | `uint32_t`       | An offset that points to [LineNumberProgramIndex](#linenumberprogramindex).|
-| `reserved`          | `uint32_t`       | Reserved field for internal use by the Ark bytecode file.                          |
-| `num_index_regions` | `uint32_t`       | Number of elements in the [IndexSection](#indexsection) structure, that is, the number of [IndexHeaders](#indexheader) in the file.|
+| `reserved`          | `uint32_t[2]`    | Reserved field for internal use by the Ark bytecode file.                           |
+| `num_index_regions` | `uint32_t`       | Number of elements in the [IndexSection](#indexsection) structure, that is, the number of [IndexHeader](#indexheader) in the file.|
 | `index_section_off` | `uint32_t`       | An offset that points to [IndexSection](#indexsection).|
 
 
@@ -490,7 +490,7 @@ Represents an index region. Each index region has two types of indexes: indexes 
 | `class_region_idx_off`                  | `uint32_t`       | An offset to [ClassRegionIndex](#classregionindex).|
 | `method_string_literal_region_idx_size` | `uint32_t`       | Number of elements in [MethodStringLiteralRegionIndex](#methodstringliteralregionindex) of the region. The maximum value is **65536**.|
 | `method_string_literal_region_idx_off`  | `uint32_t`       | An offset to [MethodStringLiteralRegionIndex](#methodstringliteralregionindex).|
-| `reserved`                              | `uint32_t`       | Reserved field for internal use by the Ark bytecode file.                          |
+| `reserved`                              | `uint32_t[4]`    | Reserved field for internal use by the Ark bytecode file.                           |
 
 ### ClassRegionIndex
 Provides compact indexing for locating [Type](#type) entries.
@@ -548,7 +548,7 @@ Describes a literal array in the bytecode file.
 
 
 ### Literal
-Describes literals in the bytecode file. There are four encoding formats based on the number of bytes of the literals: single-byte encoding, double-byte encoding, four-byte encoding, and eight-byte encoding. These formats optimize the size of the bytecode file by matching the encoding to the length of the value.
+Describes literals in the bytecode file. There are four encoding formats based on the number of bytes of the literal value: single-byte encoding, double-byte encoding, four-byte encoding, and eight-byte encoding. These formats optimize the size of the bytecode file by matching the encoding to the length of the value.
 
 - Alignment: Each format has its corresponding alignment rules.
 - Format

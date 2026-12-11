@@ -52,11 +52,13 @@
 
 1. 添加动态链接库。
 
-   ```CMake
-   # CMakeLists.txt中添加以下lib
-   libudmf.so
-   libpasteboard.so
-   ```
+    <!-- @[pasteboard_native1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/pasteboard/pasteboard_NDK_sample/entry/src/main/cpp/CMakeLists.txt) -->
+    
+    ``` Text
+    # CMakeLists.txt中添加以下lib
+    target_link_libraries(entry PUBLIC libudmf.so
+        PUBLIC libpasteboard.so)
+    ```
 
 2. 引用头文件。
 

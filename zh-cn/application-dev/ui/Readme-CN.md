@@ -126,6 +126,8 @@
       - [Navigation页面路由](./arkts-navigation-jump.md)
       - [Navigation转场动画](./arkts-navigation-animation.md)
       - [Navigation跨包路由](./arkts-navigation-cross-package.md)
+      - [Navigation内存优化](./arkts-navigation-memory-optimization.md)
+      - [使用Navigation实现页面级沉浸式效果](./arkts-navigation-page-level-config.md)
       - [Navigation分栏开发](./arkts-navigation-split-mode.md)
     - [页面路由 (@ohos.router)(不推荐)](arkts-routing.md)
     - [Router切换Navigation](arkts-router-to-navigation.md)
@@ -168,6 +170,7 @@
     - [弧形按钮 (ArcButton)(圆形屏幕推荐使用)](arkts-advanced-components-arcbutton.md)
     - [单选框 (Radio)](arkts-common-components-radio-button.md)
     - [切换按钮 (Toggle)](arkts-common-components-switch.md)
+  - [多态工具栏 (ToolBarContainer)](arkts-development-toolbarcontainer.md)
   - 添加组件<!--arkts-add-component-->
     - [自定义渲染 (XComponent)](napi-xcomponent-guidelines.md)
     - [进度条 (Progress)](arkts-common-components-progress-indicator.md)
