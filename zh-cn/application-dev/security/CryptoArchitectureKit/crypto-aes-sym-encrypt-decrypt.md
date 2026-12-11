@@ -26,7 +26,7 @@
    当前单次update无长度限制，开发者可根据数据量调用update。
 
    - 当数据量较小时，可以在init完成后直接调用doFinal。
-   - 当数据量较大时，可以多次调用update，即分段加解密，请参考[使用aes对称密钥gcm模式分段加解密](crypto-aes-sym-encrypt-decrypt.md#使用aes对称密钥gcm模式分段加解密)。
+   - 当数据量较大时，可以多次调用update，即分段加解密，请参考[使用AES对称密钥（GCM模式）分段加解密](crypto-aes-sym-encrypt-decrypt.md#使用aes对称密钥gcm模式分段加解密)。
 
 5. 调用[Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1)，获取加密后的数据。注意，由于已使用update传入数据，此处data传入null。doFinal输出结果可能为null，在访问具体数据前，需要先判断结果是否为null，避免产生异常。
 
@@ -1198,9 +1198,9 @@ AES（GCM模式）解密失败返回错误码17630001可参考[使用AES-GCM算�
 
    > **说明：**
    >
-   > AES对称密钥（XTS模式）加解密时，对称密钥长度需要是标准AES密钥的2倍。且只支持创建AES-128、AES-256的cipher实例进行加解密。
+   > AES对称密钥（XTS模式）加解密时，对称密钥长度需要是标准AES密钥的2倍。且只支持创建AES128、AES256的Cipher实例进行加解密。
    >
-   > 示例代码中创建AES256的对称密钥，AES128的cipher实例进行加解密。
+   > 示例代码中创建AES256的对称密钥，AES128的Cipher实例进行加解密。
 
 **加密**
 
