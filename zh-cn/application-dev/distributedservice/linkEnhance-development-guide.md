@@ -107,7 +107,7 @@ OpenHarmony提供了分布式增强连接能力，实现跨设备互联，完成
     const TAG = 'TEST';
     // server端注册服务
     linkEnhanceStart(name: string) {
-      console.info(TAG + 'start server deviceId = ' + name);
+      console.info(TAG + 'start server name = ' + name);
       try {
       // 使用服务名构造Server
       let server: linkEnhance.Server = linkEnhance.createServer(name);
@@ -117,7 +117,7 @@ OpenHarmony提供了分布式增强连接能力，实现跨设备互联，完成
           console.info(TAG + 'serverOnCallback');
         });
         server.on('serverStopped', (reason: number): void => {
-          console.info(TAG, 'serverStopped, reason= ' + reason);
+          console.info(TAG + 'serverStopped, reason= ' + reason);
         });
         // 启动服务
         server.start();
