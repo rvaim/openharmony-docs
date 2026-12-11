@@ -95,7 +95,7 @@ status: active
    
      this.backDisplaySyncSlow = displaySync.create();
      this.backDisplaySyncSlow.setExpectedFrameRateRange(range);
-     this.backDisplaySyncSlow.on("frame", draw30);
+     this.backDisplaySyncSlow.on('frame', draw30);
    }
    ```
 
