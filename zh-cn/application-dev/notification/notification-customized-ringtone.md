@@ -84,8 +84,11 @@
         fs.mkdirSync(sandboxDir, true);
       }
       const file = fs.openSync(sandboxFilePath, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY);
-      fs.writeSync(file.fd, rawFileData.buffer);
-      fs.closeSync(file);
+      try {
+        fs.writeSync(file.fd, rawFileData.buffer);
+      } finally {
+        fs.closeSync(file);
+      }
       hilog.info(DOMAIN_NUMBER, TAG, 'copy file to sandbox success.');
     } catch (error) {
       hilog.error(DOMAIN_NUMBER, TAG, `copy file to sandbox error: ${JSON.stringify(error)}`);
