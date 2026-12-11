@@ -67,12 +67,12 @@ The **Web** component can access the camera and microphone through W3C standard 
 Call the W3C standard protocol API **navigator.mediaDevices.getUserMedia()** in JavaScript to open the camera and microphone. The **constraints** parameter is a **MediaStreamConstraints** object that contains two members, **video** and **audio**, and specifies the requested media types.
 
 ### System-Side Authorization
-In the [complete sample code](../web/web-rtc.md#samples), requestPermissionsFromUser() is called so that after entering the application, an authorization dialog box appears asking whether to allow the application to access the camera and microphone. You need to tap "Always allow" or "Ask every time" to authorize the application to access the camera and microphone.
+In the [complete sample code](../web/web-rtc.md#complete-sample-code), requestPermissionsFromUser() is called so that after entering the application, an authorization dialog box appears asking whether to allow the application to access the camera and microphone. You need to tap "Always allow" or "Ask every time" to authorize the application to access the camera and microphone.
 
 ### App-Side Authorization
-In the [sample code](../web/web-rtc.md#samples), after you click the **Enable Camera** button on the frontend page, a permission request is triggered through **onPermissionRequest**. After you click the **onConfirm** button in the dialog box, the camera and microphone are opened.
+In the [sample code](../web/web-rtc.md#complete-sample-code), after you click the **Enable Camera** button on the frontend page, a permission request is triggered through **onPermissionRequest**. After you click the **onConfirm** button in the dialog box, the camera and microphone are opened.
 
-## Samples
+## Complete Sample Code
 
   <!-- @[click_button_to_turn_on_camera_microphone](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UsingWebMultimedia/entry/src/main/ets/pages/Index.ets) --> 
   

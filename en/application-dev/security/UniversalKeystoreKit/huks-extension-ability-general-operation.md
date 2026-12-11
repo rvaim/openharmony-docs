@@ -6,9 +6,9 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=afc00ea13fc0a3fa63e7c76bf4005d4a63c32f80 translatedAt=2026-11-20T03:21:27.241Z pushedAt=2026-11-20T06:39:15.149Z nl=1 -->
+<!-- md-trans-meta sourceCommit=02ff7918f78125b53d07b099c17b1e93ea0e417c translatedAt=2026-12-11T07:54:14.802Z pushedAt=2026-12-11T08:04:57.894Z nl=1 -->
 
-HUKS provides a set of "general operations" interfaces in the key management extension scenario, covering resource identification, resource open and close, query, attribute settings, and error information acquisition. Except for getResourceId and getErrorInfo, all other operations (getProperty, setProperty, and so on) require the resource to be opened.
+HUKS provides a set of "general operations" interfaces in the key management extension scenario, covering resource ID, resource open and close, query, attribute settings, and error information acquisition. Except for getResourceId and getErrorInfo, all other operations (getProperty, setProperty, and so on) require the resource to be opened.
 
 ## Overall Relationship
 
@@ -20,7 +20,7 @@ HUKS provides a set of "general operations" interfaces in the key management ext
 | Attribute settings | setProperty | After resource opening | Yes | [Attribute Settings](#attribute-settings) |
 | Error Message | getErrorInfo | After any operation fails | No | [Obtaining Error Information](#obtaining-error-information) |
 
-> **Note**:
+> **NOTE**
 >
 > Whether PIN authentication is required depends on the propertyId and the implementation of the key management extension. Operations such as querying device information usually do not require it; when key attributes or sensitive information are involved, PIN authentication usually needs to be completed first.
 
@@ -36,9 +36,9 @@ Before performing operations such as key operations, general operations, and PIN
 
 1. Obtain the resourceId through [Obtaining Resource ID](#obtaining-resource-id).
 
-2. Call [openResource](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptoopenresource) to open the resource.
+2. Call [openResource()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptoopenresource) to open the resource.
 
-3. After the operation is completed, call [closeResource](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptocloseresource) to close the resource.
+3. After the operation is completed, call [closeResource()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptocloseresource) to close the resource.
 
 **C++ Interface**
 
@@ -47,11 +47,11 @@ Before performing operations such as key operations, general operations, and PIN
    target_link_libraries(entry PUBLIC libhuks_ndk.z.so libhuks_external_crypto.z.so)
    ```
 
-2. Call [openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) provided by the certificate management system capability to obtain [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22), and use it as `resourceId`.
+2. Call [openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) provided by the certificate management capability to obtain [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22), and use it as `resourceId`.
 
-3. Initialize the parameter set: Construct the parameter set **paramSet** by using [OH_Huks_InitExternalCryptoParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_initexternalcryptoparamset), [OH_Huks_AddExternalCryptoParams](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_addexternalcryptoparams), and [OH_Huks_BuildExternalCryptoParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_buildexternalcryptoparamset).
+3. Initialize the parameter set: Construct the parameter set **paramSet** by using [OH_Huks_InitExternalCryptoParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_initexternalcryptoparamset), [OH_Huks_AddExternalCryptoParams()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_addexternalcryptoparams), and [OH_Huks_BuildExternalCryptoParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_buildexternalcryptoparamset).
 
-4. Call [OH_Huks_OpenResource](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource) to open the resource.
+4. Call [OH_Huks_OpenResource()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource) to open the resource.
 
 ### Development Cases
 
@@ -208,17 +208,17 @@ static napi_value CloseResource(napi_env env, napi_callback_info info)
 
 ## Obtaining Resource ID
 
-In the key management extension scenario, a resource ID is used to identify a specific resource (such as a UKey device, container, or key) in the key management extension service. Starting from API version 26.0.0, an application can obtain a resource ID through [getResourceId](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetresourceid), and use the resource ID to perform subsequent operations such as key generation, import and export, general query, PIN authentication, and clearing the PIN authentication state.
+In the key management extension scenario, a resource ID is used to identify a specific resource (such as a UKey device, container, or key) in the key management extension. Starting from API version 26.0.0, an application can obtain a resource ID through [getResourceId()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetresourceid), and use the resource ID to perform subsequent operations such as key generation, import and export, general query, PIN authentication, and clearing the PIN authentication state.
 
 ### Ways to Obtain
 
 Before performing specific key management extension operations, you need to obtain the `resourceId`, which identifies the key management extension resource to be operated. The `resourceId` length is 1-1024 bytes and can be obtained through the following two paths:
 
-**Obtaining Through the Certificate Management Service**
+**Obtaining Through the Certificate Management Capability**
 
 Applicable to scenarios that require the user to select a certificate, such as two-way SSL authentication in browsers.
 
-Call [openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) (provided by certificate management) to display the certificate list, and the user selects a certificate. The returned [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22) is the `resourceId`, with each certificate chain corresponding to one `resourceId`.
+Call [openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) (provided by the certificate management capability) to display the certificate list, and the user selects a certificate. The returned [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22) is the `resourceId`, with each certificate chain corresponding to one `resourceId`.
 
 **Obtaining Through the getResourceId API**
 
@@ -232,10 +232,10 @@ This document provides development guidance on obtaining the `resourceId` throug
 
 2. Construct the mandatory parameters:
    - Pass the **CryptoExtensionAbility** name through [HUKS_EXT_CRYPTO_TAG_ABILITY_NAME](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag).
-   - Pass the application bundle name through [HUKS_EXT_CRYPTO_TAG_BUNDLE_NAME](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag). The bundle name length is 7-127.
+   - Pass the application bundle name through [HUKS_EXT_CRYPTO_TAG_BUNDLE_NAME](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag). The bundle name length is 7-127 bytes.
    - Pass vendor-defined resource information through [HUKS_EXT_CRYPTO_TAG_RESOURCE_INFO](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag).
 
-3. Call [getResourceId](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetresourceid) to obtain the resourceId.
+3. Call [getResourceId()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetresourceid) to obtain the resourceId.
 
 ### Development Cases
 
@@ -248,7 +248,7 @@ import { util } from '@kit.ArkTS';
 let providerName: string = 'testProviderName';
 let abilityName: string = 'CryptoExtension';
 let bundleName: string = 'com.example.cryptoapplication';
-// Resource information. The format and content are defined by the key management extension service implementer.
+// Resource information. The format and content are defined by the key management extension implementer.
 let resourceInfo: string = 'vendor_defined_resource_info';
 
 function stringToUint8Array(str: string): Uint8Array {
@@ -279,17 +279,17 @@ async function getResourceId(): Promise<string> {
 
 ## Query
 
-Starting from API version 22, huksExternalCrypto provides the query [getProperty](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetproperty) interface. It obtains general attribute information from the key management extension service to complete the attribute query operation.
+Starting from API version 22, huksExternalCrypto provides the query [getProperty()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetproperty) interface. It obtains general property information from the key management extension to complete the attribute query operation.
 
 ### **Specifications**
 
-After opening a resource in the key management extension service, you can call this interface to obtain attribute information. The specific propertyId is provided by the implementer of the key management extension service (that is, [CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)).
+After opening a resource in the key management extension, you can call this interface to obtain property information. The specific propertyId is provided by the implementer of the key management extension (that is, [CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)).
 
 - resourceId is the resource ID opened through the [Open and Close Resource](#opening-and-closing-resources) steps, and its length is 1 to 1024 bytes.
 
 - propertyId must follow the call rules agreed upon with the key management extension, and its length is 1 to 100 bytes. It is recommended to use the SKF function names defined in the GM/T 0016-2023 standard.
 
-- The output parameter is carried through [HUKS_EXT_CRYPTO_TAG_EXTRA_DATA](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag). The application can extract the queried attribute data and parse the data according to the agreement with the implementer of the key management extension service.
+- The output parameter is carried through [HUKS_EXT_CRYPTO_TAG_EXTRA_DATA](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag). The application can extract the queried attribute data and parse the data according to the agreement with the key management extension implementer.
 
 ### How to Develop
 
@@ -299,7 +299,7 @@ After opening a resource in the key management extension service, you can call t
 
 2. Construct the propertyId and optional input parameters.
 
-3. Call [getProperty](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetproperty) to obtain the property information.
+3. Call [getProperty()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetproperty) to obtain the property information.
 
 **C++ Interface**
 
@@ -308,15 +308,15 @@ After opening a resource in the key management extension service, you can call t
    target_link_libraries(entry PUBLIC libhuks_ndk.z.so libhuks_external_crypto.z.so)
    ```
 
-2. Construct the resourceId and propertyId, and call [OH_Huks_OpenResource](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource) to open the resource.
+2. Construct the resourceId and propertyId, and call [OH_Huks_OpenResource()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource) to open the resource.
 
-3. Initialize the parameter set: Construct the parameter set **paramSet** by using [OH_Huks_InitExternalCryptoParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_initexternalcryptoparamset), [OH_Huks_AddExternalCryptoParams](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_addexternalcryptoparams), and [OH_Huks_BuildExternalCryptoParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_buildexternalcryptoparamset).
+3. Initialize the parameter set: Construct the parameter set **paramSet** by using [OH_Huks_InitExternalCryptoParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_initexternalcryptoparamset), [OH_Huks_AddExternalCryptoParams()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_addexternalcryptoparams), and [OH_Huks_BuildExternalCryptoParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_buildexternalcryptoparamset).
 
-4. Call [OH_Huks_GetProperty](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getproperty) to obtain the property information.
+4. Call [OH_Huks_GetProperty()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getproperty) to obtain the property information.
 
-5. Call [OH_Huks_GetExternalCryptoParam](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getexternalcryptoparam) to extract the result from the output parameter set.
+5. Call [OH_Huks_GetExternalCryptoParam()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getexternalcryptoparam) to extract the result from the output parameter set.
 
-6. Call [OH_Huks_FreeExternalCryptoParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_freeexternalcryptoparamset) to release the parameter set resource.
+6. Call [OH_Huks_FreeExternalCryptoParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_freeexternalcryptoparamset) to release the parameter set resource.
 
 ### Development Cases
 
@@ -435,11 +435,11 @@ static napi_value GetProperty(napi_env env, napi_callback_info info)
 
 ## Attribute Settings
 
-Starting from API version 22, huksExternalCrypto provides the interface for setting attributes [setProperty](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptosetproperty).
+Starting from API version 26.0.0, huksExternalCrypto provides the API for setting attributes [setProperty()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptosetproperty).
 
 ### **Specifications**
 
-After opening a resource in the key management extension service, you can call this interface to set the attribute value of the specified resource. The specific propertyId is provided by the implementer of the key management extension service (that is, [CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)).
+After opening a resource in the key management extension, you can call this API to set the attribute value of the specified resource. The specific propertyId is provided by the implementer of the key management extension (that is, [CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)).
 
 - resourceId is the resource ID opened through the [Open and Close Resource](#opening-and-closing-resources) step, and its length is 1 to 1024 bytes.
 
@@ -451,7 +451,7 @@ After opening a resource in the key management extension service, you can call t
 
 2. Construct the propertyId and optional input parameters.
 
-3. Call [setProperty](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptosetproperty) to set the property value.
+3. Call [setProperty()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptosetproperty) to set the attribute value.
 
 ### Development Cases
 
@@ -477,13 +477,13 @@ async function setProperty(resourceId: string, propertyId: string): Promise<void
 
 ## Obtaining Error Information
 
-Starting from API version 26.0.0, **huksExternalCrypto** provides the [getErrorInfo](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogeterrorinfo) API for obtaining the detailed error information of the most recent key management extension operation.
+Starting from API version 26.0.0, **huksExternalCrypto** provides the [getErrorInfo()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogeterrorinfo) API for obtaining the detailed error information of the most recent key management extension operation.
 
 This error information is returned by the key management extension ([CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)) and can be used to help locate issues.
 
 ### **Specifications**
 
-The return value type of the **getErrorInfo** API is [HuksExternalErrorInfo](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalerrorinfo), where the **errno** field is the detailed error code written by the key management extension service, and **errorDesc** is the detailed error information written by the key management extension service. The maximum length is 256 bytes, and any excess is truncated before being returned.
+The return value type of the **getErrorInfo** API is [HuksExternalErrorInfo](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalerrorinfo), where the **errno** field is the detailed error code written by the key management extension, and **errorDesc** is the detailed error information written by the key management extension. The maximum length is 256 bytes, and any excess is truncated before being returned.
 
 **Error information update rules:**
 
@@ -503,7 +503,7 @@ The return value type of the **getErrorInfo** API is [HuksExternalErrorInfo](../
 
 1. Call a key management extension API (such as **authUkeyPin** and **getProperty**).
 
-2. After the operation fails, call [getErrorInfo](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogeterrorinfo) to obtain the error information from the Extension.
+2. After the operation fails, call [getErrorInfo()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogeterrorinfo) to obtain the error information from the key management extension.
 
 ### Development Cases
 

@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:33:41.139Z pushedAt=2026-11-20T06:01:11.523Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:54:38.411Z pushedAt=2026-12-11T08:35:49.425Z nl=1 -->
 
 Since API version 26.0.0, the certificate chain validator provides the capabilities of building and verifying a certificate chain. It supports building and verifying a certificate chain through [CertValidationParams](../../reference/apis-device-certificate-kit/js-apis-cert.md#certvalidationparams), including trust anchor setting, certificate revocation check, and date verification.
 
@@ -19,7 +19,7 @@ Since API version 26.0.0, the certificate chain validator provides the capabilit
 
 2. Create the [X509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509cert) certificate object to be verified based on the existing certificate data.
 
-3. Call [cert.createCertChainValidator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator) to create a certificate chain validator object.
+3. Call [cert.createCertChainValidator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator) to create a certificate chain validator object.
 
 4. Create a [CertValidationParams](../../reference/apis-device-certificate-kit/js-apis-cert.md#certvalidationparams) validation parameter object.
 
@@ -69,7 +69,7 @@ async function validateCertChainWithCustomTrustAnchor(): Promise<void> {
     let intermediateCaCert = await createX509Cert(intermediateCaCertData);
     let rootCaCert = await createX509Cert(rootCaCertData);
 
-    // Construct verification parameters.
+    // Construct validation parameters.
     let params: cert.CertValidationParams = {
       // Untrusted certificates used only for building a certificate chain.
       untrustedCerts: [intermediateCaCert],
@@ -141,7 +141,7 @@ async function validateCertChainWithSystemCa(): Promise<void> {
     let endEntityCert = await createX509Cert(endEntityCertData);
     let intermediateCaCert = await createX509Cert(intermediateCaCertData);
 
-    // Construct verification parameters.
+    // Construct validation parameters.
     let params: cert.CertValidationParams = {
       // Untrusted certificates used only for building a certificate chain.
       untrustedCerts: [intermediateCaCert],
@@ -233,7 +233,7 @@ async function validateCertChainWithCrl(): Promise<void> {
     // Create a CRL object.
     let crl = await createX509CRL(crlData);
 
-    // Construct revocation verification parameters.
+    // Construct revocation validation parameters.
     let revokedParams: cert.X509CertRevokedParams = {
       // Enable CRL check.
       revocationFlags: [cert.CertRevocationFlag.CERT_REVOCATION_CRL_CHECK],
@@ -241,14 +241,14 @@ async function validateCertChainWithCrl(): Promise<void> {
       crls: [crl]
     };
 
-    // Construct verification parameters.
+    // Construct validation parameters.
     let params: cert.CertValidationParams = {
       untrustedCerts: [intermediateCaCert],
       trustedCerts: [rootCaCert],
       trustSystemCa: false,
       // Do not verify the certificate validity period. (This is only an example. You are advised to enable the verification in actual scenarios.)
       validateDate: false,
-      // Set revocation verification parameters.
+      // Set revocation validation parameters.
       revokedParams: revokedParams,
     };
 
