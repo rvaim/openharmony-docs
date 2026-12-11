@@ -2,10 +2,10 @@
 
 <!--Kit: Automatic Scene Configuration Kit-->
 <!--Subsystem: Customization-->
-<!--Owner: @weredust-->
-<!--Designer: @weredust-->
-<!--Tester: @weredust-->
-<!--Adviser: @weredust-->
+<!--Owner: @darren-der-->
+<!--Designer: @hjc1218-->
+<!--Tester: @JacobZhu-->
+<!--Adviser: @weredust;@wuyuling;@wang_juan-->
 
 评估管理模块提供评估场景管理能力，包括开始评估、结束评估、评估状态查询、评估配置获取以及评估过程中的回调等。当应用需要进入考试场景时，可调用begin接口开始评估，系统将弹窗提醒用户，用户确认进入评估模式后会限制部分系统能力，防止用户考试作弊或泄密；评估结束或被中断后，可调用end接口退出评估模式，在保障考试公平的同时保护用户权益。
 
@@ -162,7 +162,7 @@ begin(context: UIAbilityContext, config: AssessmentConfig, callback: IAssessment
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[评估管理错误码](errorcode-assessment.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[评估管理错误码](errorcode-automatic-scene-configuration-kit.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -261,7 +261,7 @@ end(context: UIAbilityContext): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[评估管理错误码](errorcode-assessment.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[评估管理错误码](errorcode-automatic-scene-configuration-kit.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |

@@ -2,10 +2,10 @@
 
 <!--Kit: Automatic Scene Configuration Kit-->
 <!--Subsystem: Customization-->
-<!--Owner: @weredust-->
-<!--Designer: @weredust-->
-<!--Tester: @weredust-->
-<!--Adviser: @weredust-->
+<!--Owner: @darren-der-->
+<!--Designer: @hjc1218-->
+<!--Tester: @JacobZhu-->
+<!--Adviser: @weredust;@wuyuling;@wang_juan-->
 <!-- md-trans-meta sourceCommit=e08b782e047bc74d72cd4a65f028995738f89576 translatedAt=2026-11-23T09:02:50.499Z pushedAt=2026-11-24T12:54:27.299Z nl=1 -->
 
 The Assessment Management module provides assessment scenario management capabilities, including starting an assessment, ending an assessment, querying the assessment status, obtaining the assessment configuration, and callbacks during the assessment process. When an application needs to enter an exam scenario, it can call the begin API to start the assessment. The system then displays a dialog to remind the user. After the user confirms entering the assessment mode, some system capabilities are restricted to prevent exam cheating or information leakage. After the assessment ends or is interrupted, the end API can be called to exit the assessment mode, ensuring exam fairness while protecting user rights.
@@ -163,7 +163,7 @@ Starts an assessment. After this API is called, a confirmation dialog box is dis
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Assessment Management Error Codes](errorcode-assessment.md).
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Assessment Management Error Codes](errorcode-automatic-scene-configuration-kit.md).
 
 | ID | Error Message |
 | -------- | -------- |
@@ -262,7 +262,7 @@ Ends the assessment and removes the restrictions on system capabilities in asses
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Assessment Management Error Codes](errorcode-assessment.md).
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Assessment Management Error Codes](errorcode-automatic-scene-configuration-kit.md).
 
 | ID | Error Message |
 | -------- | -------- |
