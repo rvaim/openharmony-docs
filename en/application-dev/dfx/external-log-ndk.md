@@ -6,7 +6,7 @@
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=c138003a5d6bd9d7d9950a9ab271afd4c10bf554 translatedAt=2026-12-02T06:48:36.149Z nl=1 -->
+<!-- md-trans-meta sourceCommit=44b7fec77393a393ce2f45f2718ca5a513f2848a translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 26.0.1, you can register an external_log manager so that the application is notified to clean up files when a fault log directory in the application sandbox reaches its capacity threshold.
 
@@ -60,15 +60,14 @@ For API usage, including parameter constraints and value ranges, see [hiappevent
    set(DEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../build")
    # Check whether the entry/build directory exists.
    execute_process(COMMAND ${CMAKE_COMMAND} -E make_directory ${DEST_DIR})
-   # Decompress jsoncpp-1.9.6.tar.gz to entry/build to obtain the directory of the jsoncpp header file.
+   # Extract jsoncpp-1.9.6.tar.gz to entry/build to obtain the directory containing the jsoncpp headers.
    execute_process(COMMAND tar -xzf ${GZ_FILE} -C ${DEST_DIR}
        WORKING_DIRECTORY ${DEST_DIR})
 
    add_library(entry SHARED napi_init.cpp)
-   // ...
-   # Add libhiappevent_ndk.z.so and libhilog_ndk.z.so (log output).
+   # Add dependencies on libhiappevent_ndk.z.so and libhilog_ndk.z.so for logging.
    target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libhiappevent_ndk.z.so)
-   # Add the third-party library libjsoncpp.so (used to parse JSON strings in subscription events).
+   # Add a dependency on libjsoncpp.so to parse JSON strings in subscribed events.
    target_link_libraries(entry PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/${OHOS_ARCH}/lib/libjsoncpp.so)
    target_include_directories(entry PRIVATE ${DEST_DIR}/jsoncpp-1.9.6/include/json)
    ```

@@ -704,7 +704,6 @@ while (!mapResult.done) {
 ```
 
 ### Record<K,V> Type
-<a id="recordkv-type"></a>
 
 `Record<K, V>` is a built-in ArkTS utility type that maps key type `K` to value type `V`. It is suitable for representing objects with string keys. When keys are limited to strings or numbers and the structure is relatively simple, it is more lightweight than `Map` and is commonly initialized with an object literal.
 

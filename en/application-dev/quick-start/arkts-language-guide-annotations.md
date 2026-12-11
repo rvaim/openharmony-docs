@@ -19,8 +19,6 @@ Annotation is a language feature of ArkTS that attaches structured metadata to d
 
 ## Definition and Purpose of Annotations
 
-<a id="basic-concepts-of-annotations"></a>
-
 Annotations are declared with `@interface` and used with the `@` prefix to add metadata to declarations such as classes and methods.
 
 Metadata describes code but is not part of program logic. Annotations do not change the runtime behavior of the annotated code; their value lies in allowing compilers and toolchains to read and process metadata. Information such as authors and versions written in comments cannot be recognized programmatically. Annotations attach this information to declarations in a structured form and are compiled along with the code. Typical scenarios include:

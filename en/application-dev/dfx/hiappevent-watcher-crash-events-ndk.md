@@ -5,7 +5,7 @@
 <!--Designer: @Maplestory91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=2ea0ba89d6cbfa2d7d56e7da6453e9c870d092d4 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dba7afa71f30a054b70e921b5c66dd4590dd661f translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 
@@ -36,15 +36,15 @@ The following example describes how to subscribe to a crash event triggered by b
 
    ```yml
    entry:
-     libs:    // Folder for storing the third-party library associated with jsoncpp.
+     libs:    //  Folder for storing the third-party library associated with jsoncpp.
      src:
        main:
          cpp:
            - thirdparty:
-               jsoncpp:    // Folder for storing the third-party library associated with jsoncpp.
+               jsoncpp:    //  Folder for storing the third-party library associated with jsoncpp.
            - types:
                libentry:
-                 - index.d.ts
+                 - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
@@ -294,9 +294,9 @@ The following example describes how to subscribe to a crash event triggered by b
       }
       ```
 
-6. Register **RegisterWatcher** as an ArkTS API.
+6. Register **RegisterWatcherCrashEvent** and **RegisterWatcherClickCrash** as ArkTS APIs.
 
-   In the **napi_init.cpp** file, register **RegisterWatcher** as an ArkTS API.
+   In **napi_init.cpp**, register **RegisterWatcherCrashEvent** and **RegisterWatcherClickCrash** as ArkTS APIs:
     <!-- @[Sys_Crash_Event_C++_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
     ``` C++
@@ -315,7 +315,7 @@ The following example describes how to subscribe to a crash event triggered by b
     }
     ```
 
-   Define the ArkTS API in the **index.d.ts** file.
+   Define the ArkTS APIs in **Index.d.ts**:
 
     <!-- @[Sys_Crash_Event_C++_Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/types/libentry/Index.d.ts) -->
     
@@ -330,9 +330,9 @@ The following example describes how to subscribe to a crash event triggered by b
     
     ``` TypeScript
     // Add the C API call in onCreate().
-    // Register the crash event watcher at startup.
-    testNapi.registerWatcherClickCrash();
     // Register the button click event watcher at startup.
+    testNapi.registerWatcherClickCrash();
+    // Register the crash event watcher at startup.
     testNapi.registerWatcherCrashEvent();
     ```
 

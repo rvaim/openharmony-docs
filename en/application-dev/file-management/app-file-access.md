@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=43b33a08f3ef9ff76bf9e40abd1b0727b6c6f270 translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9a5a11a998d0e34509fb6df0929684b9775cda3d translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 This topic describes how to enable an application to view, create, read, write, delete, move, or copy an application file and obtain file information.
 
@@ -36,7 +36,7 @@ You can use [ohos.file.fs](../reference/apis-core-file-kit/js-apis-file-fs.md) A
 | Stream.write | Writes data to a stream.| Method| √ | √ |
 | Stream.read | Reads data from a stream.| Method| √ | √ |
 | File.fd | Defines a file descriptor.| Attribute| - | - |
-| OpenMode | Defines the mode for opening a file.| Attribute| - | - |
+| OpenMode | Specifies the flags for opening a file. | Enum | - | - |
 | Filter | Defines the options for filtering files.| Type| - | - |
 
 > **NOTE**

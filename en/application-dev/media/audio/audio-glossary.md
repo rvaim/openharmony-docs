@@ -13,7 +13,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=30f20e767cae5693b91003940db900826c784daf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=de193524b6a0cb5d6268ea067a4523b353bda69c translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## A
 
@@ -181,7 +181,7 @@ A type of Bluetooth stereo headset in which the left and right earbuds are not p
 
 ### 3A Algorithm
 
-A combination of Acoustic Echo Cancellation (AEC), Automatic Noise Cancellation (ANC), and Automatic Gain Control (AGC) algorithms for improving voice clarity during calls.
+A combination of Acoustic Echo Cancellation (AEC), Automatic Noise Suppression (ANS), and Automatic Gain Control (AGC) that improves voice clarity during calls.
 
 ## V
 

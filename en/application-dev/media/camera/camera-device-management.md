@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=dadb1ec2eb867c7065108991b014600cf1f6a4cc translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c3fde5b07667b3ecfe102da83a6713c46ebf4933 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Before developing a camera app, you need to create a camera management instance by calling camera APIs.
 
@@ -104,7 +104,7 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
          console.info(`cameraId : ${cameraArray[index].cameraId}`);  // Obtain the camera ID.
          console.info(`cameraPosition : ${cameraArray[index].cameraPosition}`);  // Obtain the camera position.
          console.info(`cameraType : ${cameraArray[index].cameraType}`);  // Obtain the camera type.
-         console.info(`isLogicalCamera : ${cameraArray[index].isLogicalCamera}`);  // Obtain the camera connection type.
+         console.info(`isLogicalCamera : ${cameraArray[index].isLogicalCamera}`);  // Whether this is a logical camera.
        }
        // Filter out logical cameras and keep only physical cameras.
        cameraArray = cameraArray.filter((item: camera.CameraDevice) => !item.isLogicalCamera);

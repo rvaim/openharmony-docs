@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=cc78fc3d9ebc54c4e491c1a1bbb3b9d61474b9c1 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f61924fd67015af5ac5e677ec225b646ee29dd10 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 ## Failed to Find the Header File During Compilation or Running
 
@@ -48,7 +48,7 @@ The message "code:9568347 error: install parse native so failed" is displayed du
 
 ### Solution
 
-The ABI type supported by the device does not match the ABI type configured in the C++ project. For a solution, see [What should I do if "code:9568347 error: install parse native so failed" is displayed during HAP installation or error message "TypeError: Cannot read property xxx of undefined" is displayed during HAP running?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs-V5/faqs-app-debugging-14-V5). Run `param get const.product.cpu.abilist` through `hdc shell` to query the ABI types supported by the device, and configure the supported ABI types in **abiFilters** in the module-level **build-profile.json5** file.
+The ABI type supported by the device does not match the ABI type configured in the C++ project. For a solution, see [9568347 Failed to Parse Native SO Files](https://developer.huawei.com/consumer/en/doc/doccenter-capabilities/bm-tool#section9568347-failed-to-parse-native-so-files). Run `param get const.product.cpu.abilist` through `hdc shell` to query the ABI types supported by the device, and configure the supported ABI types in **abiFilters** in the module-level **build-profile.json5** file.
 
 ## HAP Installation Fails with Error 9568289 After the ohos.permission.ACCESS_DDK_DRIVERS Permission Is Granted
 
@@ -58,7 +58,7 @@ The ACL permission `ohos.permission.ACCESS_DDK_DRIVERS` has been granted and pac
 
 ### Solution
 
-Currently, the application and operation process for the `ohos.permission.ACCESS_DDK_DRIVERS` permission in the application market is under maintenance. If your project uses the [bindDriverWithDeviceId](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerbinddriverwithdeviceid19) and [unbindDriverWithDeviceId](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerunbinddriverwithdeviceid19) APIs, you can replace them with the [bindDeviceDriver](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerbinddevicedriverdeprecated-1) and [unbindDevice](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerunbinddevicedeprecated-1) APIs. The service functions of these APIs are exactly the same.
+<!--RP4--><!--RP4End-->
 
 ## When Using a DDK API That Sends Data Based on a Buffer, Data Is Not Sent According to the Specified offset and bufferLength
 

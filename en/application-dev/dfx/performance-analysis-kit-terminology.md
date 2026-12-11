@@ -6,7 +6,7 @@
 <!--Designer: @liyueric-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0253a942a73e47e58445cf9590580798ffb3ed2d translatedAt=2026-08-21T03:21:28.462Z pushedAt=2026-08-21T10:27:13.092Z -->
+<!-- md-trans-meta sourceCommit=e78823c6f4d910841514168ed16761a3d9e7a9bc translatedAt=2026-12-11T06:24:03.526Z nl=2 -->
 
 ## General
 
@@ -39,6 +39,10 @@ AppFreeze (application freeze) means that an application does not respond to use
 ### ASan
 
 Address Sanitizer (ASan) is a memory address sanitizer that detects invalid address access.
+
+### Call Stack
+
+Call stack records the sequence of function calls for the thread, from its start up to the current point (such as the crash or freeze). For details, see [Call stack frame](cppcrash-guidelines.md#common-faults) and [JS hybrid stack frame](cppcrash-guidelines.md#common-faults).
 
 ### CPP Crash
 
@@ -75,15 +79,11 @@ ThreadSanitizer (TSan) is a tool for detecting data races.
 
 Undefined Behavior Sanitizer (UBSan) detects undefined behavior in code, enabling developers to locate and fix the underlying defects at runtime.
 
-### Call Stack
-
-Call stack records the sequence of function calls for the thread, from its start up to the current point (such as the crash or freeze). For details, see [Call stack frame](cppcrash-guidelines.md#common-faults) and [JS hybrid stack frame](cppcrash-guidelines.md#common-faults).
-
 ## Performance
 
-### Frame Loss
+### Frame Drop
 
-Frame loss refers to the issue that the frame rate is lower than expected due to insufficient system performance, hardware limitations, or software problems during video playback, game rendering, or image collection, resulting in frame freezing or data loss. From a technical perspective, frame loss indicates that the device cannot draw frames at the refresh rate because the drawing duration of a single frame exceeds 1000 ms/refresh rate. When the single-frame drawing duration exceeds the refresh cycle of the display device (for example, 16.7 ms per frame), frame loss occurs.
+Frame drops occur when insufficient system performance, hardware limitations, or software problems cause the frame rate to fall below expectations during video playback, game rendering, or image collection. This can result in frame freezing or data loss. The device cannot draw frames at the display's refresh rate when drawing a single frame takes more than 1000 ms divided by the refresh rate. For example, if drawing a frame takes longer than the display's 16.7 ms refresh interval, a frame drop occurs.
 
 ## Power Consumption
 

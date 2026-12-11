@@ -6,7 +6,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=e2b592352d8b1aae238b18c2bfffb8223b546681 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
+<!-- md-trans-meta sourceCommit=c1b5a6fc652f01e9726fb1d9836a8199de2d8eef translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## A
 
@@ -66,7 +66,7 @@ One of the packaging modes for ArkTS widgets. The widget UI and application code
 
 ### Static Widget
 
-A type of ArkTS widget that supports only UI components and layout capabilities. Interaction with the application is provided through the **FormLink** component. After rendering is complete, the Widget Rendering Service displays the last rendered frame as a static image and releases all runtime resources associated with the widget to reduce memory usage. Static widgets are suitable for displaying relatively fixed content while minimizing memory consumption.
+  A type of ArkTS widget that supports UI components and layout only. It uses FormLink to interact with the app. After the widget rendering service renders the content, the widget host displays the last rendered frame as a static image, and the service releases all runtime resources for the widget. This keeps memory use low when displaying static content with a mostly fixed UI.
 
 ## T
 

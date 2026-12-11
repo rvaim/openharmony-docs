@@ -5,7 +5,7 @@
 <!--Designer: @ki_ja-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=efbf9c94a69716a68938c4925fa173b543b2a795 translatedAt=2026-12-10T08:46:40.355Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b16a2fd5b4ebdf755cc4d21259f9ae48c4dafc5a translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 ## Introduction
 
@@ -81,6 +81,135 @@ ohos-window restore-window --help
     "status": "success",
     "data": {
         "message": "restore main window to foreground successfully."
+    }
+}
+```
+
+## move-window
+
+Move the specified window to the target position.
+
+### Constraints
+
+- Required permission: [ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device).
+- Device support: The move-window command is available only on PCs and 2-in-1 devices.
+- Window behavior:
+    - If the main window is in floating mode (as reported by [list-windows](#list-windows)), the command has no effect and returns no error outside the [Freeform Window](../windowmanager/window-terminology.md#freeform-window) state.
+    - In the [Freeform Window](../windowmanager/window-terminology.md#freeform-window) state, if the title bar of the main window or a subwindow moves outside the visible area of the screen, the system repositions the window to keep the title bar visible.
+
+### Command Syntax
+
+```bash
+ohos-window move-window [options]
+```
+
+> **NOTE**
+>
+> If you omit options, this command returns ERR_INVALID_INPUT.
+
+### Parameters
+
+| Parameter | Description |
+|------|------|
+| `--windowId <id>` | ID of the target window. It must be a nonnegative integer.<br>Use with `--posX <x>` and `--posY <y>`. Cannot be used with `--help`. |
+| `--posX <x>` | Target x-coordinate in pixels, relative to the top-left corner of the screen. It must be an integer. Positive values are to the right of the origin, and negative values are to the left.<br>Use with `--windowId <id>` and `--posY <y>`. |
+| `--posY <y>` | Target y-coordinate in pixels, relative to the top-left corner of the screen. It must be an integer. Positive values are below the origin, and negative values are above it.<br>Use with `--windowId <id>` and `--posX <x>`. |
+| `--help` | Optional. Displays help.<br>Cannot be used with `--windowId <id>`, `--posX <x>`, or `--posY <y>`. |
+
+### Error Codes
+
+| Error Code | Description | Suggested Action |
+|--------|------|------|
+| ERR_INVALID_INPUT | Invalid input parameter. | Check that the parameters meet the requirements in the parameter descriptions. |
+| ERR_NO_PERMISSION | Permission check failed. | Check whether the [ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device) permission is configured. |
+| ERR_DEVICE_NOT_SUPPORT | The device is not supported. | Check the current device type. |
+| ERR_IPC_FAILED | IPC or service connection failed. | Try again. |
+
+### Code Example
+
+**Example command:**
+
+```bash
+# Move the specified window to (100, 150)
+ohos-window move-window --windowId 123 --posX 100 --posY 150
+
+# Show help for the move-window command
+ohos-window move-window --help
+```
+
+**Example output:**
+
+```json
+{
+    "type": "result",
+    "status": "success",
+    "data": {
+        "message": "move window successfully."
+    }
+}
+```
+
+## resize-window
+
+Resize the specified window relative to its top-left corner.
+
+### Constraints
+
+- Required permission: [ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device).
+- Device support: The resize-window command is available only on PCs and 2-in-1 devices.
+- Window behavior:
+    - If the requested width or height is less than the corresponding minimum, the minimum applies. This lower limit does not apply to system windows or global floating windows.
+    - If the requested width or height exceeds the corresponding maximum, the maximum applies.
+    - The command has no effect on the main window outside the [Freeform Window](../windowmanager/window-terminology.md#freeform-window) state.
+
+### Command Syntax
+
+```bash
+ohos-window resize-window [options]
+```
+
+> **NOTE**
+>
+> If you omit options, this command returns ERR_INVALID_INPUT.
+
+### Parameters
+
+| Parameter | Description |
+|------|------|
+| `--windowId <id>` | ID of the target window. It must be a nonnegative integer.<br>Use with `--width <width>` and `--height <height>`. Cannot be used with `--help`. |
+| `--width <width>` | Target window width in pixels. It must be a positive integer.<br>Use with `--windowId <id>` and `--height <height>`. |
+| `--height <height>` | Target window height in pixels. It must be a positive integer.<br>Use with `--windowId <id>` and `--width <width>`. |
+| `--help` | Optional. Displays help.<br>Cannot be used with `--windowId <id>`, `--width <width>`, or `--height <height>`. |
+
+### Error Codes
+
+| Error Code | Description | Suggested Action |
+|--------|------|------|
+| ERR_INVALID_INPUT | Invalid input parameter. | Check that the parameters meet the requirements in the parameter descriptions. |
+| ERR_NO_PERMISSION | Permission check failed. | Check whether the [ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device) permission is configured. |
+| ERR_DEVICE_NOT_SUPPORT | The device is not supported. | Check the current device type. |
+| ERR_IPC_FAILED | IPC or service connection failed. | Try again. |
+
+### Code Example
+
+**Example command:**
+
+```bash
+# Resize the specified window to 50 px by 50 px
+ohos-window resize-window --windowId 321 --width 50 --height 50
+
+# Show help for the resize-window command
+ohos-window resize-window --help
+```
+
+**Example output:**
+
+```json
+{
+    "type": "result",
+    "status": "success",
+    "data": {
+        "message": "resize window successfully."
     }
 }
 ```

@@ -6,7 +6,7 @@
 <!--Designer: @mgce1-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=3f3fed7d4d6f78f4f8d774b3b2e70ea941c978e9 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0b7f853e7331521a39464c9353d774a975066f97 translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
 
 The HiDebug C/C++ APIs are independent. You can call them to obtain debugging information. For details, see the following examples.
 
@@ -286,7 +286,7 @@ Step 1: Create a project
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -322,7 +322,7 @@ Step 1: Create a project
      .width('60%')
      .height('5%')
      // Add a click event.
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
 
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
@@ -556,7 +556,7 @@ Starting from API version 26.0.0, the asynchronous context management capability
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -594,7 +594,7 @@ Starting from API version 26.0.0, the asynchronous context management capability
      .width('60%')
      .height('5%')
      // Add a click event.
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
    
    Button('testAsyncContext')
      .type(ButtonType.Capsule)

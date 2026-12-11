@@ -6,13 +6,13 @@
 <!--Designer: @zw_feifei-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @ningningW-->
-<!-- md-trans-meta sourceCommit=d0188d9e9ea5a0485160e68dbc8c5505d9293f62 translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=56b0a10651e940b9a4b6d2d28d5e2180049bd801 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
-A set of effective internationalization guidelines for UI design can not only establish the tonality of products, but also ensure consistent user experience. Complying with the following guidelines can effectively improve the quality of your products targeted at global markets.
+Internationalized UI layout guidelines help you maintain your product's design identity and keep interactions consistent. Follow these guidelines to improve your app's global readiness.
 
 ## Space Reservation and Flexible Layout
 
-The length of translations can vary significantly across languages, which may cause UI text length to increase after translation. To ensure that UI strings are not truncated after being translated into other languages, the best practice is to use flexible dynamic layout. That is, UI controls are dynamically adjusted based on the text length. If flexible layout is not applicable, reserve sufficient text space during development. The following table takes English as an example to provide the reference space to be reserved for translation.
+Text length can vary significantly between languages. To prevent translated UI strings from being truncated, use a flexible layout in which UI controls resize and reflow based on the length of the text. When a flexible layout is not possible, reserve enough space. The following table shows how much extra space to allow based on the length of the original English string.
 
 **Table 1** Reserved space on the UI for translation
 

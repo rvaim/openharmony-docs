@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=ed232b988c3596ad6d752bd3aba7b7de5795c41d translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=d1abc9137d9d20e06ca225ba821c6d7eceb4b1a1 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Overview
 
@@ -108,6 +108,8 @@ libscsi.z.so
 ```c++
 #include <scsi_peripheral/scsi_peripheral_api.h>
 #include <scsi_peripheral/scsi_peripheral_types.h>
+#include <usb/usb_ddk_api.h>
+#include <usb/usb_ddk_types.h>
 ```
 
 1. Initialize the ScsiPeripheralDDK.
@@ -123,12 +125,46 @@ libscsi.z.so
 
 2. Open the device.
 
-   After the ScsiPeripheralDDK is initialized, call **OH_ScsiPeripheral_Open** in **scsi_peripheral_api.h** to open the SCSI device.
+   After initializing the ScsiPeripheralDDK, call **OH_ScsiPeripheral_Open** in **scsi_peripheral_api.h** to open the SCSI device. Pass the device ID and the USB interface index, **interfaceIndex**. To obtain **deviceId**, shift the USB bus number (**busNum**) left by 32 bits and combine it with the device address (**devAddr**) using a bitwise OR: `(busNum << 32) | devAddr`. The interface index corresponds to **bInterfaceNumber** in the interface descriptor. To read it, obtain the configuration descriptor by calling the USB DDK API **OH_Usb_GetConfigDescriptor**.
 
-   <!-- @[driver_scsi_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) --> 
+   <!-- @[driver_scsi_step2_1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) -->
 
    ``` C++
-   ret = OH_ScsiPeripheral_Open(g_devHandle, interfaceIndex, &g_scsiPeripheralDevice);
+   // The JS layer passes the 32-bit deviceId from the external device framework (busNum << 16 | devAddr).
+   // Split and recombine it into the USB DDK's 64-bit deviceId (busNum << 32 | devAddr).
+   uint32_t busNum = ((extDeviceId & 0xFFFF0000) >> RIGHT_OFFSET);
+   uint32_t devAddr = extDeviceId & 0xFFFF;
+   uint64_t ddkDeviceId = (static_cast<uint64_t>(busNum) << LEFT_OFFSET) | devAddr;
+   ```
+
+   <!-- @[driver_scsi_step2_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) -->
+
+   ``` C++
+   // Initialize the USB DDK and obtain bInterfaceNumber from the configuration descriptor.
+   ret = OH_Usb_Init();
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_Init failed: %{public}d", ret);
+       OH_ScsiPeripheral_Release();
+       return nullptr;
+   }
+   struct UsbDdkConfigDescriptor *config = nullptr;
+   ret = OH_Usb_GetConfigDescriptor(ddkDeviceId, 1, &config);
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_GetConfigDescriptor failed, ret: %{public}d", ret);
+       OH_Usb_Release();
+       OH_ScsiPeripheral_Release();
+       return nullptr;
+   }
+   uint8_t interfaceIndex = config->interface[0].altsetting[0].interfaceDescriptor.bInterfaceNumber;
+   OH_Usb_FreeConfigDescriptor(config);
+   ```
+
+   After obtaining **ddkDeviceId** and **interfaceIndex**, call **OH_ScsiPeripheral_Open** to open the SCSI device.
+
+   <!-- @[driver_scsi_step2_3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) -->
+
+   ``` C++
+   ret = OH_ScsiPeripheral_Open(ddkDeviceId, interfaceIndex, &g_scsiPeripheralDevice);
    ```
 
 3. (Optional) Create a buffer.

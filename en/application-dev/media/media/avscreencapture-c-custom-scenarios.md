@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# Using AVScreenCapture in Custom Scenarios
+# Using AVScreenCapture in Custom Scenarios (C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=9ced5162d150ccad5cfcbba51cac0e01adb1a163 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5c26a965fa168533ef9f9facca855d86df94ffe6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 AVScreenCapture enables applications to implement scenario-based custom configurations. Refer to the guidelines below for specific setup instructions.
 
@@ -141,9 +141,20 @@ OH_AVScreenCapture_SkipPrivacyMode(capture, windowIdsSkipPrivacy.empty() ? nullp
 
 ## Setting the Capture Area
 
-Starting from API version 20, you can configure the capture area.
+Since API version 20, you can select a rectangular capture area by specifying its position and size and the ID of the display. This is useful for selective recording, such as when a teacher needs to show only course material or a player needs to record only the game window.
 
-You can set the area coordinates and size as needed. Call [OH_AVScreenCapture_SetCaptureArea](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea) to set the area to capture. The following example creates a rectangular area 100 px wide and 100 px high, starting from (0, 0). This API can be called both before and after screen recording starts.
+The following concepts apply:
+
+- **Display ID (displayId)**: The ID of the display that contains the rectangular area to record.
+- **Capture area (area)**: An `OH_Rect` with `x` and `y` coordinates for the rectangle's origin and `width` and `height` for its size. All values must be nonnegative integers.
+
+Call [OH_AVScreenCapture_SetCaptureArea()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea) with the rectangle coordinates and dimensions. The following example creates a 100 px by 100 px rectangle starting at (0, 0). You can set the area before or after recording starts and update it while recording.
+
+The example uses the following variables:
+
+- capture: Pointer to an [OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md) instance.
+- regionDisplayId: ID of the display that contains the area to capture.
+- region: Coordinates and dimensions of the area to capture, in pixels (px).
 
 <!-- @[screenCapture_buffer_setCaptureArea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
 
@@ -158,6 +169,13 @@ OH_AVScreenCapture_SetCaptureArea(capture, regionDisplayId, region);
 delete region;
 region = nullptr;
 ```
+
+> **NOTE**
+>
+> - System layers containing sensitive content, such as password entry or payment confirmation, cannot be recorded.
+> - A capture area cannot span two physical displays. Keep the rectangle entirely within one display.
+> - If setting the area fails, the system continues using the previous area. Check for errors and handle failures to ensure that the correct area is recorded.
+> - Coordinates, width, and height cannot be negative.
 
 ## Setting Cursor Visibility
 
@@ -193,13 +211,16 @@ Use [OH_AVScreenCapture_ResizeCanvas](../../reference/apis-media-kit/capi-native
 OH_AVScreenCapture_ResizeCanvas(g_avCapture, CANVAS_RESIZE_WIDTH, CANVAS_RESIZE_HEIGHT);
 ```
 
-## Setting Content Filtering
+## Filtering Audio and Windows from Screen Recordings
 
 Filter specific audio and windows during screen capture.
 
 Call [OH_AVScreenCapture_ContentFilter_AddAudioContent](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_contentfilter_addaudiocontent) to exclude specific audio types, including system sounds and the application's own audio.
 
 Call [OH_AVScreenCapture_ContentFilter_AddWindowContent](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_contentfilter_addwindowcontent) to exclude specific windows by their window IDs.
+
+- **Filtering a window in your app**: Call [getWindowProperties()](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9) to obtain the window ID. Inside a component, you can also call `this.getUIContext().getWindowId()` to obtain the current window ID.
+- **Filtering windows in other apps**: Call [getVisibleWindowInfo()](../../reference/apis-arkui/arkts-apis-window-f.md#windowgetvisiblewindowinfo18) to obtain the IDs of other foreground windows.
 
 <!-- @[screenCapture_buffer_excludeContent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
 

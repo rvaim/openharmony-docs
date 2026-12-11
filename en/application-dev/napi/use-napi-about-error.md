@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
+<!-- md-trans-meta sourceCommit=508123797379e708350bf4130ec92faf79be5749 translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
 ## Introduction
 
@@ -338,7 +338,7 @@ try {
 
 ### napi_throw_business_error
 
-[napi_throw_business_error](../reference/native-lib/napi.md#napi_throw_business_error) throws an ArkTS `Error` with text information, where the `code` property of the error object is of the `number` type. This API throws a native `Error` object, not a `BusinessError` object declared in the ArkTS SDK.
+Since API version 23, [napi_throw_business_error](../reference/native-lib/napi.md#napi_throw_business_error) throws an ArkTS `Error` with text information, where the `code` property of the error object is of the `number` type. This API throws a native `Error` object, not a `BusinessError` object declared in the ArkTS SDK.
 
 CPP code:
 
