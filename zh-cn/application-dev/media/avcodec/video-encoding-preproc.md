@@ -270,7 +270,7 @@ void AdjustDownsampling(OH_AVCodec *enc, int newWidth, int newHeight)
 
 ## GetInputDescription查询
 
-启用前处理后，可通过`GetInputDescription`查询前处理后的实际输入信息及配置参数：
+启用前处理后，开发者可通过`GetInputDescription`查询前处理生效后的实际输入信息和配置参数：
 
 ```c++
 OH_AVFormat *inputDesc = OH_VideoEncoder_GetInputDescription(encoder);

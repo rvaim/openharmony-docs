@@ -79,7 +79,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
    注册OH_NativeImage的监听者[OH_OnFrameAvailableListener](../../reference/apis-arkgraphics2d/capi-oh-nativeimage-oh-onframeavailablelistener.md)，包括：
 
-   - context：用户自定义的上下文信息；
+   - context：用户自定义的上下文信息。
    - onFrameAvailable：有buffer可获取触发时的回调函数。
 
    ```c++
