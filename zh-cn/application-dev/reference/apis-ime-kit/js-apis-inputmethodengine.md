@@ -2002,7 +2002,7 @@ show(callback: AsyncCallback&lt;void&gt; ): void
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
-| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800013 | window manager service error. |
 
 **示例：**
@@ -2040,7 +2040,7 @@ show(): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
-| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800013 | window manager service error. |
 
 **示例：**
