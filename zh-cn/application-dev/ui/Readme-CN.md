@@ -126,6 +126,8 @@
       - [Navigation页面路由](./arkts-navigation-jump.md)
       - [Navigation转场动画](./arkts-navigation-animation.md)
       - [Navigation跨包路由](./arkts-navigation-cross-package.md)
+      - [Navigation内存优化](./arkts-navigation-memory-optimization.md)
+      - [使用Navigation实现页面级沉浸式效果](./arkts-navigation-page-level-config.md)
       - [Navigation分栏开发](./arkts-navigation-split-mode.md)
     - [页面路由 (@ohos.router)(不推荐)](arkts-routing.md)
     - [Router切换Navigation](arkts-router-to-navigation.md)
