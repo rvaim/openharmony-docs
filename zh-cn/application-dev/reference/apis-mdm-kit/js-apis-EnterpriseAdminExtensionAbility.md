@@ -1333,3 +1333,50 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 }
 ```
 
+### onNetworkInterfaceStateChange
+
+onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void
+
+网络接口状态变更事件回调。当网络接口状态发生变更（如启动或关闭）时触发此回调。需要先通过[adminManager.subscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)接口订阅[MANAGED_EVENT_INTERFACE_STATE_CHANGE](./js-apis-enterprise-adminManager.md#managedevent)事件，订阅成功后网络接口状态变更才会触发此回调，适用于企业需要对设备网络连接进行管控与审计等场景，例如通过[networkManager.setNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)禁用或启用指定网络接口后，及时感知网络接口状态变更并执行后续业务处理。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名        | 类型                                                                              | 必填 | 说明                                                         |
+| ------------- | --------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| interfaceName | string                                                                            | 是   | 状态发生变更的网络接口名称，例如“eth0”或“wlan0”。            |
+| state         | [common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate) | 是   | 网络接口的新状态。[NetworkInterfaceState.UP](./js-apis-enterprise-common.md#networkinterfacestate)表示网络接口已启动且处于活动状态，[NetworkInterfaceState.DOWN](./js-apis-enterprise-common.md#networkinterfacestate)表示网络接口已关闭且处于非活动状态。 |
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager, common } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+let events: Array<adminManager.ManagedEvent> = [adminManager.ManagedEvent.MANAGED_EVENT_INTERFACE_STATE_CHANGE];
+
+// 订阅网络接口状态变更事件
+try {
+  adminManager.subscribeManagedEventSync(wantTemp, events);
+  console.info('Succeeded in subscribing managed event.');
+} catch (err) {
+  console.error(`Failed to subscribe managed event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void {
+    console.info(`Succeeded in calling onNetworkInterfaceStateChange callback, interfaceName:${interfaceName}, state:${state}`);
+  }
+}
+```
+
