@@ -5,10 +5,11 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:16:23.502Z pushedAt=2026-12-10T03:14:40.239Z nl=1 -->
 
 As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-basic-components-containerspan.md) components, the **Span** component is used to display inline text, which supports fine-grained settings of the font, color, and size of the text. It is applicable to scenarios where different styles are displayed in the same line of text, such as text with different font colors, text with decorative lines, or text with shadow effects.
 
->  **NOTE**
+> **NOTE**
 >
 > - This component is supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
@@ -45,7 +46,7 @@ Span(value: string | Resource)
 
 ## Attributes
 
-Inherited from [BaseSpan](#basespan).
+Inherited from [BaseSpan](#basespan11).
 
 ### decoration
 
@@ -59,23 +60,23 @@ Style and color of the text decorative line. If this API is not used, the defaul
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type     | Mandatory| Description    |
 | ------ | -------- | ---- | -------------- |
-| value  | [DecorationStyleInterface<sup>12+</sup>](ts-universal-styled-string.md#decorationstyleinterface) | Yes  | Style of the text decorative line.<br>**NOTE**<br>The **style** parameter cannot be used in widgets.|
+| value  | [DecorationStyleInterface<sup>12+</sup>](ts-universal-styled-string.md#decorationstyleinterface) | Yes   | Style of the text decorative line.<br/>**NOTE**<br/>The **style** parameter cannot be used in widgets. |
 
->  **NOTE**
+> **NOTE**
 >
->  When the bottom contour of a character intersects with the decoration, underline avoidance is triggered, commonly affecting characters like "g", "j", "y", "q", and "p."
+> When the bottom contour of a character intersects with the decoration, underline avoidance is triggered, commonly affecting characters like "g", "j", "y", "q", and "p."
 >
->  If the decoration color is set to **Color.Transparent**, it inherits the text color of the first character in each line. If the decoration color is set to **"#00FFFFFF"**, the line becomes fully transparent.
+> If the decoration color is set to **Color.Transparent**, it inherits the text color of the first character in each line. If the decoration color is set to **"#00FFFFFF"**, the line becomes transparent.
 
 ### letterSpacing
 
 letterSpacing(value: number | ResourceStr)
 
-Sets the letter spacing. A negative value tightens the spacing; a positive value loosens the spacing, and the letters are spread farther apart with the value. This API is applicable to scenarios where the character compactness or sparseness needs to be adjusted, such as title typesetting and label text. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
+Sets the letter spacing. If this API is not used, the letter spacing is 0 by default. A negative value tightens the spacing; a positive value loosens the spacing, and the letters are spread farther apart with the value. This API is applicable to scenarios where the character compactness or sparseness needs to be adjusted, such as title typesetting and label text. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -83,11 +84,11 @@ Sets the letter spacing. A negative value tightens the spacing; a positive value
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type    | Mandatory|  Description  |
 | ------ | ------- | ---- | -------------- |
-| value  | number&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes  | Letter spacing.<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| value  | number&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Letter spacing.<br/>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br/>The [Resource](ts-types.md#resource) type is supported since API version 20.|
 
 ### textCase
 
@@ -101,11 +102,11 @@ Sets the text case. If this API is not used, the default text case is **TextCase
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description  |
 | ------ | ------- | ---- | ------- |
-| value  | [TextCase](ts-appendix-enums.md#textcase) | Yes  | Text case.|
+| value  | [TextCase](ts-appendix-enums.md#textcase) | Yes   | Text case. |
 
 ### fontColor
 
@@ -119,11 +120,11 @@ Sets the font color. If this API is not used, the default text color is **'#FF18
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description      |
 | ------ | ------------------------------------------ | ---- | ---------- |
-| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Font color.|
+| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes   | Font color. |
 
 ### fontSize
 
@@ -137,11 +138,11 @@ Sets the font size. If this API is not used, the default font size is 16 fp. On 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes  | Font size. If **fontSize** is of the number type, the unit fp is used. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported. Percentage values are not supported.<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes   | Font size. If **fontSize** is of the number type, the unit fp is used. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported. Percentage values are not supported.<br/>The [Resource](ts-types.md#resource) type is supported since API version 20.|
 
 ### fontStyle
 
@@ -155,11 +156,11 @@ Sets the font style. If this API is not used, the default font style is **FontSt
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                   |
 | ------ | ------------------------------------------- | ---- | --------------------------------------- |
-| value  | [FontStyle](ts-appendix-enums.md#fontstyle) | Yes  | Font style.|
+| value  | [FontStyle](ts-appendix-enums.md#fontstyle) | Yes   | Font style. |
 
 ### fontWeight
 
@@ -177,17 +178,17 @@ Sets the font weight. If the value is too large, the text may be clipped dependi
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes  | Font weight of the text.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. For the string type, only strings of the number type are supported, for example, **"400"**, and **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. If the input value exceeds the value range or does not meet the interval requirements, the default value is used.<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Font weight of the text.<br/>For the number type, the value ranges from [100,&nbsp;900] at an interval of 100. The default value is **400**. A larger value indicates a heavier font weight. For the string type, only the string form of the number type value is supported, for example, **"400"**, as well as **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. If the input value exceeds the value range or does not meet the interval requirements, the default value is used.<br/>The [Resource](ts-types.md#resource) type is supported since API version 20.|
 
 ### fontWeight<sup>24+</sup>
 
 fontWeight(weight: number | FontWeight | ResourceStr, fontWeightConfigs?: FontWeightConfigs)
 
-Font weight of the text. If this API is not used, the default font weight is **FontWeight.Normal** (normal weight, corresponding to the value **400**).
+Sets the font weight of the text. If this API is not used, the default font weight is **FontWeight.Normal** (normal weight, corresponding to the value **400**).
 
 > **NOTE**
 >
@@ -203,10 +204,10 @@ Font weight of the text. If this API is not used, the default font weight is **F
 
 **Parameters**
 
-| Name| Type                                                        | Mandatory| Description                                                        |
+| Name | Type                                                         | Mandatory | Description                                                         |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| weight  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes  | Font weight of the text.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. For the string type, only strings of the number type are supported, for example, **"400"**, and **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used.|
-| fontWeightConfigs  | [FontWeightConfigs](ts-text-common.md#fontweightconfigs24) | No  | Font weight configuration object, which is used to configure options such as variable font weight. The default value is inherited from [FontWeightConfigs](ts-text-common.md#fontweightconfigs24).|
+| weight  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Font weight of the text.<br/>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font. For the string type, only the string form of the number type value is supported, for example, **"400"**, as well as **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br/>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used.|
+| fontWeightConfigs  | [FontWeightConfigs](ts-text-common.md#fontweightconfigs24) | No   | Font weight configuration object, which is used to configure options such as variable font weight. The default value is inherited from [FontWeightConfigs](ts-text-common.md#fontweightconfigs24). |
 
 ### fontFamily
 
@@ -220,11 +221,11 @@ Sets the font family. If this API is not called, the default font is **'HarmonyO
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| value  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes  | Font family.<br>To specify multiple fonts, separate them with commas (,), and fonts are applied in priority order. Example: **'Arial, HarmonyOS Sans'**.|
+| value  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes  | Font family.<br/>To specify multiple fonts, separate them with commas (,), and fonts are applied in priority order. Example: **'Arial, HarmonyOS Sans'**. |
 
 > **NOTE**
 >
@@ -242,11 +243,11 @@ Sets the line height for the text. If this API is not used, the system automatic
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description |
 | ------ | ------ | ---- | ---- |
-| value  | [Length](ts-types.md#length) | Yes  | Line height of the text.<br> If the value is of the number type, the unit is fp. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported. Percentage values are not supported.|
+| value  | [Length](ts-types.md#length) | Yes   | Line height of the text.<br/> If the value is of the number type, the unit is fp. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported. Percentage values are not supported.|
 
 ### font<sup>10+</sup>
 
@@ -268,7 +269,7 @@ Sets the text style, covering the font size, font weight, font family, and font 
 
 | Name| Type                    | Mandatory| Description      |
 | ------ | ------------------------ | ---- | ---------- |
-| value  | [Font](ts-types.md#font) | Yes  | Text style, including the font size, font weight, font family, and font style.|
+| value  | [Font](ts-types.md#font) | Yes   | Text style, including the font size, font weight, font family, and font style. |
 
 ### font<sup>24+</sup>
 
@@ -276,7 +277,7 @@ font(value: Font, fontConfigs?: FontConfigs)
 
 Sets the text style.
 
-**Atomic service API:** This API can be used in atomic services since API version 24.
+**Atomic service API**: This API can be used in atomic services since API version 24.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -284,16 +285,16 @@ Sets the text style.
 
 **Parameters**
 
-| Name| Type                    | Mandatory| Description      |
+| Name | Type                     | Mandatory | Description       |
 | ------ | ------------------------ | ---- | ---------- |
-| value  | [Font](ts-types.md#font) | Yes  | Text style, including the font size, font weight, font family, and font style.|
-| fontConfigs  | [FontConfigs](ts-text-common.md#fontconfigs24)| No  | Font configurations, which are used to customize font rendering behavior (for example, configuring variable font attributes). This parameter is passed when advanced font configurations are required. If this parameter is not passed, the default configurations of [FontConfigs](ts-text-common.md#fontconfigs24) are inherited.|
+| value  | [Font](ts-types.md#font) | Yes   | Text style, including the font size, font weight, font family, and font style. |
+| fontConfigs  | [FontConfigs](ts-text-common.md#fontconfigs24) | No   | Font configurations, which are used to customize font rendering behavior (for example, configuring variable font attributes). This parameter is passed when advanced font configurations are required. If this parameter is not passed, the default configurations of [FontConfigs](ts-text-common.md#fontconfigs24) are inherited. |
 
 ### textShadow<sup>11+</sup>
 
 textShadow(value: ShadowOptions | Array&lt;ShadowOptions&gt;)
 
-Text shadow. It supports input parameters in an array to implement multiple text shadows. This API does not work with the **fill** attribute or coloring strategy.
+Sets the text shadow. It supports input parameters in an array to implement multiple text shadows. This API does not work with the **fill** attribute or coloring strategy.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -301,11 +302,11 @@ Text shadow. It supports input parameters in an array to implement multiple text
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | ------ | ----- | ---- | --- |
-| value  | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)&nbsp;\|&nbsp;&nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)> | Yes  | Text shadow. You can set parameters such as the blur radius (**radius**), color (**color**), and offset distance (**offsetX**/**offsetY**) for the shadow. Multiple shadows can be implemented using arrays.|
+| value  | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)&nbsp;\|&nbsp;&nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)> | Yes   | Text shadow. You can set parameters such as the blur radius (**radius**), color (**color**), and offset distance (**offsetX**/**offsetY**) for the shadow. Multiple shadows can be implemented using arrays. |
 
 ### fontVariations
 
@@ -317,27 +318,27 @@ Sets the attributes of font variations. This API is applicable to scenarios wher
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.1.
+**Widget capability**: Since API version 26.0.1, this API can be used in ArkTS widgets.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
-| Name| Type                                         | Mandatory| Description                                         |
+| Name | Type                                          | Mandatory | Description                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | Yes| Array of font variations, where each element in the array contains two fields: **axis** (attribute axis name) and **value** (attribute value). The **fontVariations** attribute takes precedence over [fontWeight](#fontweight24).|
+| fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | Yes | Array of font variations, where each element in the array contains two fields: **axis** (attribute axis name) and **value** (attribute value). The **fontVariations** attribute takes precedence over [fontWeight](#fontweight24). |
 
 ## Events
 
 Among universal events, only [onClick](ts-universal-events-click.md#onclick) click events and [onHover](ts-universal-events-hover.md#onhover) hover events are supported.
 
->  **NOTE**
+> **NOTE**
 >
->  As the **Span** component does not include size information, the **target** attribute of the **ClickEvent** object returned by the click event is invalid.
+> As the **Span** component does not include size information, the **target** attribute of the **ClickEvent** object returned by the click event is invalid.
 
-## BaseSpan
+## BaseSpan<sup>11+</sup>
 
 Defines the base class **BaseSpan**, including the universal attributes of the **Span** component.
 
@@ -357,23 +358,23 @@ Sets the text background style. As a child of the [ContainerSpan](ts-basic-compo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type | Mandatory| Description|
 | ----- | ---- | ---- | ---- |
-| style  | [TextBackgroundStyle](#textbackgroundstyle11) | Yes  | Text background style.|
+| style  | [TextBackgroundStyle](#textbackgroundstyle11) | Yes   | Text background style. |
 
 **Return value**
 
 | Type                                      | Description     |
 | ---------------------------------------- | ------- |
-| T | Attribute object of the current span.|
+| T | Attribute object of the current span. |
 
 ### baselineOffset<sup>12+</sup>
 
 baselineOffset(value: LengthMetrics): T
 
-Sets the offset of the span baseline. This API applies to scenarios such as subscript typesetting and fine-tuning of text alignment with mixed font sizes. This attribute coexists with the **baselineOffset** attribute of the parent component. If this API is not used, the default offset is 0.
+Sets the offset of the span baseline. This API applies to scenarios such as subscript typesetting and fine-tuning of text alignment with mixed font sizes. This attribute takes effect together with the **baselineOffset** attribute of the parent component without affecting each other. If this API is not used, the default offset is 0.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -381,23 +382,21 @@ Sets the offset of the span baseline. This API applies to scenarios such as subs
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ----- | ---- | ---- | ---- |
-| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | Yes  | Offset of the baseline. If the value specified is a percentage, the default value is used.<br>A positive value moves the content upwards, while a negative value moves it downwards.<br>In the **ImageSpan**, when this parameter is set to a non-zero value, the [verticalAlign](ts-basic-components-imagespan.md#verticalalign) is fixed to **ImageSpanAlignment.BASELINE**; when this parameter is set to **0**, [verticalAlign](ts-basic-components-imagespan.md#verticalalign) must be set to **ImageSpanAlignment.BASELINE** for the baseline alignment strategy to take effect.|
+| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | Yes   | Offset of the baseline. If the value specified is a percentage, the default value is used.<br/>A positive value moves the content upwards, while a negative value moves it downwards.<br/>In the **ImageSpan**, when this parameter is set to a non-zero value, the [verticalAlign](ts-basic-components-imagespan.md#verticalalign) is fixed to **ImageSpanAlignment.BASELINE**; when this parameter is set to **0**, [verticalAlign](ts-basic-components-imagespan.md#verticalalign) must be set to **ImageSpanAlignment.BASELINE** for the baseline alignment strategy to take effect. |
 
 **Return value**
 
 | Type                                      | Description     |
 | ---------------------------------------- | ------- |
-| T | Attribute object of the current span, which is used for chain calling.|
+| T | Attribute object of the current span, which is used for chain calling. |
 
 ## TextBackgroundStyle<sup>11+</sup>
 
 Defines the background style of a span.
-
-**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -405,8 +404,10 @@ Defines the background style of a span.
 
 | Name  | Type    | Read-Only| Optional| Description        |
 | ------ | ------- | ---- | ---- | ------------ |
-| color  | [ResourceColor](ts-types.md#resourcecolor)                                  | No  | Yes| Text background color. By default, the background color is transparent.|
-| radius | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](./ts-types.md#borderradiuses9) | No  | Yes| Rounded corner radius of the text background. By default, there is no rounded corner.|
+| color  | [ResourceColor](ts-types.md#resourcecolor)                                  | No   | Yes | Text background color. By default, the background color is transparent, meaning no background color.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| radius | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](./ts-types.md#borderradiuses9) | No   | Yes | Rounded corner radius of the text background. By default, there is no rounded corner.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| borderWidth | [Dimension](ts-types.md#dimension10) | No   | Yes | Border width of the text background. The default value is **0**, meaning no border is displayed.<br>**Since**: 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
+| borderColor | [ResourceColor](ts-types.md#resourcecolor) | No   | Yes | Border color of the text background. By default, it follows the font color.<br>**Since**: 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
 
 ## Example
 ### Example 1: Setting the Text Style
@@ -433,7 +434,7 @@ struct SpanExample {
           .fontFamily('HarmonyOS Sans')
       }.margin({ top: 12 })
 
-      // Add a line under the text.
+      // Set the text decorative line.
       Text('Text Decoration').fontSize(9).fontColor(0xCCCCCC).margin({ top: 12 })
       Text() {
         Span('I am Underline-WAVY-span')
@@ -533,7 +534,7 @@ struct SpanExample {
           })
       }
 
-      // Sets text font configurations. The fontConfigs attribute is supported since API version 24.
+      // Set the text font configuration. The fontConfigs attribute is supported since API version 24.
       Text('Font with FontConfigs').fontSize(9).fontColor(0xCCCCCC).margin({ top: 12 })
       Text() {
         Span('span font with configs')
@@ -549,7 +550,7 @@ struct SpanExample {
           })
       }
 
-      // Sets text font weight configurations. The fontWeightConfigs attribute is supported since API version 24.
+      // Set the text font weight configuration. The fontWeightConfigs attribute is supported since API version 24.
       Text('FontWeight with FontWeightConfigs').fontSize(9).fontColor(0xCCCCCC).margin({ top: 12 })
       Text() {
         Span('span fontWeight 850 with configs')
@@ -586,7 +587,7 @@ struct SpanExample {
 
 In API version 11 and later versions, the [textShadow](#textshadow11) attribute is used to set the text shadow.
 
-``` ts
+```ts
 // xxx.ets
 @Entry
 @Component
@@ -627,7 +628,7 @@ struct SpanExample {
       }
 
       Text() {
-        Span('123456789') // span can inherit text shadow & font size from outer text
+        Span('123456789') // span can inherit text shadow & font size from outer text.
       }.fontSize(50).textShadow(this.textShadows).fontColor(Color.Pink)
     }
   }
@@ -639,7 +640,7 @@ struct SpanExample {
 
 This example demonstrates how to set the background style for text using the [textBackgroundStyle](#textbackgroundstyle11) attribute, available since API version 11.
 
-``` ts
+```ts
 // xxx.ets
 @Component
 @Entry
@@ -716,7 +717,7 @@ struct SpanExample {
           .fontVariations([{ axis: 'wght', value: this.weightValue }])
       }
 
-      Button('Weight: ' + this.weightValue)
+      Button('Font weight: ' + this.weightValue)
         .margin(10)
         .onClick(() => {
           this.weightValue += 100;
