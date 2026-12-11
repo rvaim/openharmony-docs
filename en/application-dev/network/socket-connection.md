@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=2786bd4aa64bff4deee4e0970c4c614dc7ac119c translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e4a725a71066391a81fbe9980d4ce587982b1e1d translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## Overview
 
@@ -18,7 +18,7 @@ The Socket Connection module allows an application to transmit data over a socke
 ## Basic Concepts
 
 - Socket: An abstraction of endpoints for bidirectional communication between application processes running on different hosts in a network.
-- Transmission Control Protocol (TCP: A byte stream–based transport layer communication protocol that is connection-oriented and reliable.
+- Transmission Control Protocol (TCP): A byte stream–based transport layer communication protocol that is connection-oriented and reliable.
 - User Datagram Protocol (UDP): A simple, datagram-oriented transport layer protocol that is connectionless.
 - Multicast: A UDP-based communication mode that implements broadcast communication between all devices in a group.
 - LocalSocket: An inter-process communication (IPC) mechanism that implements communication between processes on a device without using a network.

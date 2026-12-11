@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d26be2dbd9c7515df66e7bfc976bf2f50d0df058 translatedAt=2026-11-09T08:52:17.372Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -46,6 +46,7 @@ import { taskpool } from '@kit.ArkTS';
 | napi_load_module | Loads an .abc file as a module. This API returns the namespace of the module. You can use it for the applications that need to dynamically load modules or resources in runtime.|
 | napi_load_module_with_info | Loads a module. After the module is loaded, you can use **napi_get_property** to obtain the variables exported by the module or use **napi_get_named_property** to obtain the functions exported by the module. The **napi_load_module_with_info** API can be used in a [newly created ArkTS runtime environment](use-napi-ark-runtime.md).|
 | napi_module_register | Registers a native module. Sometimes, you may need to implement certain functionalities using Node-API for better performance. You can use **napi_module_register** to customize the functionalities implemented using Node-API as a module and register it with ArkTS. This can improve the overall performance.|
+| napi_shared_module_register | Registers a shared Sendable Node-API module. The init function runs once per process, and the exported object is shared across workers. |
 
 ### Example
 
@@ -69,7 +70,7 @@ CPP code:
 // Module Loading
 static napi_value Add(napi_env env, napi_callback_info info)
 {
-    // Obtain the two parameters passed in.
+    // Accept two arguments.
     size_t requireArgc = 2;
     size_t argc = 2;
     napi_value args[2] = {nullptr};
@@ -140,6 +141,10 @@ ArkTS code:
 ``` TypeScript
 hilog.info(0x0000, 'testTag', 'Test Node-API 2 + 3 = %{public}d', testNapi.add(2, 3));
 ```
+
+**napi_shared_module_register**
+
+[Sharing a Node-API Module Across Workers and TaskPool Tasks](use-napi-shared-module.md)
 
 
 ## ArkTS Object Operations
@@ -1429,6 +1434,7 @@ Call **napi_wrap_enhance** to wrap a native instance of the specified size into 
 CPP code:
 
 ```cpp
+#include <cstring>
 #include "napi/native_api.h"
 
 static napi_value TestNapiWrapEnhance(napi_env env, napi_callback_info info)

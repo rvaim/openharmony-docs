@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Describes the structure and fields of the app-level app.json5 file, with examples of bundleName, version numbers and declarations, app icons, multi-instance modes, and startup modes."
+keywords: [app.json5, bundleName, version declarations, multiAppMode, startMode, AppScope, app icons, alternateIcons]
+doctype: guide
+status: active
+---
 # app.json5 Configuration File
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=e4e7aa7186de5aa6f0094543518dd0d553513b19 translatedAt=2026-11-12T12:34:02.195Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=afe852d1e3eacda7614bea8df8e353954eabbe13 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 An application-level configuration file provides the global configuration of an application and configuration of a specific device type for the compilation tool, OS, and AppGallery. Each project must contain an **app.json5** configuration file, which is stored in the ***project name*/AppScope/app.json5** directory.
 
@@ -65,11 +72,16 @@ The following example describes the structure and content of the **app.json5** c
     "ubsanEnabled": false,
     "cloudFileSyncEnabled": false,
     "cloudStructuredDataSyncEnabled": false,
+    "keepDataOnUninstall": false,
     "configuration": "$profile:configuration",
     "assetAccessGroups": [
       "com.ohos.photos",
       "com.ohos.screenshot",
       "com.ohos.note"
+    ],
+    "nativeChildProcessPreloadSoList": [
+      "libfoo.so",
+      "libbar.so"
     ],
     "startMode": "mainTask",
     "buildVersion": "1.0.0",
@@ -124,9 +136,11 @@ As shown above, the **app.json5** file contains several tags.
 | ubsanEnabled | Identifies whether the app [uses UBSan to detect undefined behavior](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-ubsan).<br/>UBsan (Undefined Behavior Sanitizer) is a tool for detecting undefined behavior in programs at runtime, designed to help developers find potential errors and vulnerabilities in code.<br/>-&nbsp;true: UBSan detection is enabled for the current project.<br/>- **false**: UBSan detection is not enabled for the current project.<br/>**Note:** <br/>This tag is supported since API version 14. | Boolean | This tag can be omitted, and the default value is false. |
 | cloudFileSyncEnabled | Whether device-cloud file synchronization is enabled for the application.<br>-&nbsp;**true**: The device-cloud file synchronization is enabled.<br>-&nbsp;**false**: The device-cloud file synchronization is disabled.| Boolean| Yes (initial value: **false**) |
 | cloudStructuredDataSyncEnabled | Whether device-cloud structured data synchronization is enabled for the application.<br>- **true**: The device-cloud structured data synchronization is enabled.<br>- **false**: The device-cloud structured data synchronization is disabled.<br>**NOTE**<br>This tag is supported since API version 20.| Boolean| Yes (initial value: **false**) |
+| keepDataOnUninstall | Specifies whether to keep app data when the application is uninstalled.<br/>- **true**: Keep the data.<br/>- **false**: Do not keep the data.<br/>**Note:**<br/>This tag is supported starting from API version 26.1.0. | Boolean | Yes (The default value is **false**.) |
 | [configuration](#configuration)| Whether the font size of the current application follows the system.<br>This tag is a **profile** file resource that used to specify the configuration file that describes the application font size changes with the system.| String| Yes (initial value: **nonFollowSystem**)|
 | assetAccessGroups | Group ID of an application (configured by the developer), which forms group information with the Developer ID (allocated by AGC).<br>When HAP is packaged, DevEco Studio uses the developer certificate to sign the group information.<br>**NOTE**<br>This tag takes effect only in the main module (that is, the **type** field in **module.json5** is set to **entry**).<br>This tag is supported since API version 18.| String array| Yes (initial value: left empty)|
-| appPreloadPhase | The stage at which the [application is preloaded](../application-models/preload-application.md). The options are as follows:<br>- **processCreated**: preload the application to the stage where process is created.<br>- **abilityStageCreated**: preload the application to the stage where [AbilityStage](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md) is created.<br>- **windowStageCreated**: preload the application to the stage where [WindowStage](../reference/apis-arkui/arkts-apis-window-WindowStage.md) is created.<br>**NOTE**<br>This tag is supported since API version 20.<br>This tag takes effect only on the PCs/2-in-1 devices.<br>This field is valid only in the entry module of the application.<br>This tag only indicates whether the application is ready for preloading to the configured stage. Whether preloading can be performed is determined by the system based on user habits and other information.| String| Yes (If the value is not specified, preloading is not performed.)|
+| nativeChildProcessPreloadSoList | Lists the shared libraries to preload when a child process starts. Each element is the name or path of a shared library, such as `libfoo.so` or `xxx/libfoo.so`.<br/>**Note:**<br/>This tag is supported starting from API version 26.1.0.<br/>This tag takes effect only in the application's entry module.<br/>The array must contain 1 to 128 elements. Each element can be up to 128 characters long.<br/>Duplicate elements are not allowed. | String array | Yes (The default value is empty.) |
+| appPreloadPhase | Configures the stage to which the [application is preloaded](../application-models/preload-application.md).<br/>- **processCreated**: Preload until the process is created.<br/>- **abilityStageCreated**: Preload until [AbilityStage](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md) is created. Supported on phones, tablets, and PCs/2-in-1 devices starting from API version 20.<br/>- **windowStageCreated**: Preload until [WindowStage](../reference/apis-arkui/arkts-apis-window-WindowStage.md) is created. Supported on PCs/2-in-1 devices starting from API version 20, and on phones and tablets starting from API version 26.0.0. For lifecycle differences between device types at this stage, see [Application Preloading](../application-models/preload-application.md).<br/>**Note:**<br/>This tag is supported starting from API version 20.<br/>This tag takes effect only in the application's entry module.<br/>The tag only indicates that the app is ready to be preloaded to the configured stage. The system decides whether to preload it based on factors such as usage patterns. | String | Yes (If the value is not specified, preloading is not performed.) |
 | [startMode](../application-models/application-component-configuration-stage.md#configuring-the-launch-mode)| Launch mode of the application. The options are as follows:<br>- **mainTask**: main task mode, indicating that the main UIAbility of the application is always started when the icon is tapped.<br>- **recentTask**: recent task mode, indicating that the most recently used UIAbility is started when the icon is tapped.<br>**NOTE**<br>This tag is supported since API version 20.<br>This field is valid only when launchType is set to [singleton](../application-models/uiability-launch-type.md#singleton).<br>This tag is supported only on phones and tablets (excluding freeform windows).| String| Yes (initial value: **mainTask**)|
 | buildVersion | Build version number of the application. The three-segment format A.B.C is recommended. The recommended meaning for each segment is as follows:<br>First segment: major version number, used for releases with significant modifications, such as major new features or fundamental changes.<br>Second segment: minor version number, used for notable feature updates, such as adding new capabilities or fixing critical issues.<br>Third segment: feature version number, used to identify planned new feature iterations in releases.<br>**NOTE**<br>This tag is supported since API version 23.<br>String format requirements:<br>- Minimum length: 1 character; maximum length: 18 characters.<br>- Composed only of digits and dots (.).<br>- Allowed 0 to 2 dots; cannot start with a dot, end with a dot, or contain consecutive dots.<br>- Numeric segments may be 0 alone, but must not have leading zeros (for example, "02", "0123" are invalid).| String| Yes (initial value: left empty)|
 | profileable | Identifies whether the [tuning tool](../dfx/hiperf.md) is allowed to perform performance analysis on apps whose <!--RP3-->[profile signing file](../security/app-provision-structure.md) type is release<!--RP3End-->.<br/>-&nbsp;true: The tuning tool is allowed to perform performance analysis on the app.<br/>-&nbsp;false: The tuning tool is not allowed to perform performance analysis on the app.<br/>**Note:**<br/>This tag is supported since API version 24.<br/>This tag can be configured only when bundleType is app or atomicService. | Boolean | This tag can be omitted, and the default value is false. |

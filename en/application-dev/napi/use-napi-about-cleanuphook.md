@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.364Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -83,7 +83,7 @@ void ExternalFinalize(napi_env env, void *finalizeData, void *finalizeHint)
 static void Cleanup(void *arg)
 {
     // Perform the cleanup operation.
-    OH_LOG_INFO(LOG_APP, "Node-API napi_add_env_cleanup_hook cleanuped: %{public}d", *(int *)(arg));
+    OH_LOG_INFO(LOG_APP, "Node-API napi_add_env_cleanup_hook cleaned up: %{public}d", *(int *)(arg));
 }
 
 // Create an external buffer and add the environment cleanup hook function.

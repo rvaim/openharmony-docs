@@ -14,7 +14,7 @@ status: active
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=235c2cef2c01aded2d0dcd8f4c12337fcc18fc53 translatedAt=2026-11-09T08:52:17.316Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8165a7c4aa25ed8c5cfd13847e43274ee9dbfa86 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 The OpenHarmony NDK provides dynamic and static library files of OpenMP so that you can use OpenMP in native applications. This topic guides you through on how to call library files in [DevEco Studio](https://developer.huawei.com/consumer/en/deveco-studio/) to use OpenMP. For details about the APIs and examples, see [clang-OpenMPSupport](https://clang.llvm.org/docs/OpenMPSupport.html).
 
@@ -163,7 +163,7 @@ struct Index {
 
 ### Running the Application and Verifying the Result
 
-Check the device connection and [sign the application](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-signing-V5) information. Click the **Run** button in the upper right corner of DevEco Studio. After the application is started, the **Hello OpenMP** page is displayed on the device. Tap **Hello OpenMP** and view the **Log** page on DevEco Studio. You can see multiple "Hello OpenMP!" messages.  
+Check the device connection and [sign the application](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-signing-auto?docScope=all) information. Click the **Run** button in the upper right corner of DevEco Studio. After the application is started, the **Hello OpenMP** page is displayed on the device. Tap **Hello OpenMP** and view the **Log** page on DevEco Studio. You can see multiple "Hello OpenMP!" messages.  
 
 ![image1](./figures/omp-result.png)
 

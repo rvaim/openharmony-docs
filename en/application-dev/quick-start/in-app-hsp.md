@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Introduces in-app Harmony Shared Packages (HSPs), including their use cases, constraints, and how to create and develop them. Explains how to share exported ArkUI components, APIs, and resources with HAPs or HSPs in the same app."
+keywords: [HSP, Harmony Shared Package, dynamic shared package, in-app HSP, ArkUI component export, on-demand loading, bundleName, cyclic dependencies, transitive dependencies]
+doctype: guide
+status: active
+---
 # HSP
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 A Harmony Shared Package (HSP) is a dynamic shared package that can contain code, C++ libraries, resource files, and configuration files (also called profiles) and allows for code and resource sharing. An HSP is released with the Application Package (App Pack) of the host application, shares a process with the host application, and has the same bundle name and lifecycle as the host application.
 > **NOTE**
