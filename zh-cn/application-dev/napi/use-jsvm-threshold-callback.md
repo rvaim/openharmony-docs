@@ -16,7 +16,7 @@ status: active
 
 ## 简介
 
-从API版本26.0.0开始，JSVM-API提供了堆内存管理相关的核心能力，包含**获取原始堆快照**和**监控堆内存阈值**两类关键接口：
+从API版本26.0.0开始，JSVM-API提供了**获取原始堆快照**和**监控堆内存阈值**两类堆内存管理能力，包含以下三个关键接口：
 
 - `OH_JSVM_TakeRawHeapSnapshot`：获取当前JS虚拟机（VM）的原始堆快照（二进制格式）并输出到指定流，可用于堆内存分析、内存泄漏定位、调试等场景。
 - `OH_JSVM_SetHeapThresholdCallback`：为VM注册堆内存阈值回调函数，当堆内存使用量达到指定阈值时自动触发回调。
@@ -52,11 +52,11 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 ### 具体函数使用示例代码
 
-包括OH_JSVM_TakeRawHeapSnapshot、OH_JSVM_SetHeapThresholdCallback、OH_JSVM_ClearHeapThresholdCallback三个函数的使用示例，涵盖堆快照采集、堆阈值回调注册/移除、边界场景（重复注册/移除、无效参数）等核心场景。
+包括OH_JSVM_TakeRawHeapSnapshot、OH_JSVM_SetHeapThresholdCallback、OH_JSVM_ClearHeapThresholdCallback三个函数的使用示例，涵盖堆快照采集、堆内存阈值回调注册/移除、边界场景（重复注册/移除、无效参数）等核心场景。
 
 **cpp部分代码**
 
- <!-- @[oh_jsvm_take_raw_heap_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutRawheap/entry/src/main/cpp/hello.cpp) -->    
+ <!-- @[oh_jsvm_take_raw_heap_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutRawheap/entry/src/main/cpp/hello.cpp) -->   
  
  ``` C++
  #include <iostream>
@@ -273,8 +273,8 @@ Heap management test: SUCCESS
    - `vm`或`callback`参数为NULL时，返回`JSVM_INVALID_ARG`；
    - VM已注册回调时重复注册，返回`JSVM_INVALID_ARG`；
    - 接口非线程安全，**必须**在VM运行的线程调用；
-   - 阈值检查在GC期间进行，回调在同一线程同步调用；回调执行期间会跳过阈值检查，避免递归触发；回调返回后若堆使用量仍≥阈值，下次GC会再次触发，无需重新注册。
+   - 阈值检查在GC前后进行，回调在同一线程同步调用；回调执行期间会跳过阈值检查，避免递归触发；回调返回后若堆使用量仍≥阈值，下次GC前后会再次触发，无需重新注册。
 3. `OH_JSVM_ClearHeapThresholdCallback`
    - `vm`/`callback`参数为NULL时，或（阈值+回调+用户数据）与已注册信息不匹配时，返回`JSVM_INVALID_ARG`；
    - 接口非线程安全，**必须**在VM运行的线程调用；
-   - 回调执行期间可移除自身，并重新注册新的阈值回调（需保证参数合法）。
+   - 回调执行期间可移除自身，并重新注册新的堆内存阈值回调（需保证参数合法）。

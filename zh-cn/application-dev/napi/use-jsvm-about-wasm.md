@@ -46,9 +46,9 @@ JSVM-API WebAssembly（简称Wasm）接口提供了Wasm字节码编译、Wasm函
 ## code cache 校验规格说明
 | 规格        | 规格说明                                         |
 | ---------- | ------------------------------------------------ |
-| 完整性校验  | 由用户保证                                        |
-| 兼容性校验  | 校验生成 cache 的 JSVM 版本与编译选项是否与当前一致 |
-| 一致性校验  | 由用户保证                                        |
+| 完整性校验  | 由用户保证。                                        |
+| 兼容性校验  | 校验生成cache的JSVM版本与编译选项是否与当前一致。 |
+| 一致性校验  | 由用户保证。                                        |
 
 ## 使用示例
 
@@ -250,4 +250,4 @@ static JSVM_PropertyDescriptor descriptor[] = {
 // 样例测试js
 const char *SRC_CALL_NATIVE = R"JS(wasmDemo())JS";
 ```
-预期输出：无报错（需已申请JIT权限，jitless场景不适用本示例）
+预期输出：无报错（需已申请JIT权限，jitless场景不适用本示例）。

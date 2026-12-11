@@ -33,20 +33,20 @@ status: active
 
 | 接口                         | 功能说明                                   |
 | ---------------------------- | ------------------------------------------ |
-|OH_JSVM_CreateArray | 创建一个新的 JavaScript 数组对象 |
-|OH_JSVM_CreateArrayWithLength | 创建一个指定长度的 JavaScript 数组对象 |
+|OH_JSVM_CreateArray | 创建一个新的JavaScript数组对象。 |
+|OH_JSVM_CreateArrayWithLength | 创建一个指定长度的JavaScript数组对象。 |
 |OH_JSVM_CreateTypedarray | 在现有的ArrayBuffer上创建JavaScript TypedArray对象，TypedArray对象提供类似数组的视图，每个元素具有相同的二进制标量数据类型。注意(length * size_of_element) + byte_offset 不得超过传入数组的大小（以字节为单位），否则会引发RangeError异常。|
 |OH_JSVM_CreateDataview | 在现有的 ArrayBuffer 上创建一个 JavaScript DataView 对象，DataView 对象在底层数据缓冲区上提供类似数组的视图，该 ArrayBuffer 允许有不同大小和类型的元素。要求 byte_length + byte_offset 小于或等于传入数组的字节大小，否则会引发 RangeError 异常。|
-|OH_JSVM_GetArrayLength | 返回 Array 对象的长度 |
-|OH_JSVM_GetTypedarrayInfo | 获取 TypedArray（类型化数组）对象的信息 |
-|OH_JSVM_GetDataviewInfo | 获取 DataView 对象的信息 |
-|OH_JSVM_IsArray | 判断一个 JavaScript 对象是否为 Array 类型对象|
-|OH_JSVM_SetElement | 在给定对象的指定索引处设置元素 |
-|OH_JSVM_GetElement | 获取给定对象指定索引处的元素 |
-|OH_JSVM_HasElement | 若给定对象的指定索引处拥有属性，获取该元素 |
-|OH_JSVM_DeleteElement | 尝试删除给定对象的指定索引处的元素 |
-|OH_JSVM_IsDataview | 判断一个 JavaScript 对象是否为 DataView 类型对象 |
-|OH_JSVM_IsTypedarray | 判断一个 JavaScript 对象是否为 TypedArray 类型对象 |
+|OH_JSVM_GetArrayLength | 返回Array对象的长度。 |
+|OH_JSVM_GetTypedarrayInfo | 获取TypedArray（类型化数组）对象的信息。 |
+|OH_JSVM_GetDataviewInfo | 获取DataView对象的信息。 |
+|OH_JSVM_IsArray | 判断一个JavaScript对象是否为Array类型对象。|
+|OH_JSVM_SetElement | 在给定对象的指定索引处设置元素。 |
+|OH_JSVM_GetElement | 获取给定对象指定索引处的元素。 |
+|OH_JSVM_HasElement | 若给定对象的指定索引处拥有属性，获取该元素。 |
+|OH_JSVM_DeleteElement | 尝试删除给定对象的指定索引处的元素。 |
+|OH_JSVM_IsDataview | 判断一个JavaScript对象是否为DataView类型对象。 |
+|OH_JSVM_IsTypedarray | 判断一个JavaScript对象是否为TypedArray类型对象。 |
 
 ## 使用示例
 
