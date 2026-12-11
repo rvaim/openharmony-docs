@@ -1,4 +1,4 @@
-# 页面路由 (@ohos.router)(不推荐)
+# 页面路由(Router)(不推荐)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @tsj_20201-->
