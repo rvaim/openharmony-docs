@@ -690,7 +690,6 @@ cos(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的余弦值。输入值以弧度为单位。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -713,7 +712,6 @@ console.info("test Decimal cos:" + data.toString()); // 'test Decimal cos:0.9689
 sin(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的正弦值。
-
 
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
@@ -738,7 +736,6 @@ tan(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的正切值。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -761,7 +758,6 @@ console.info("test Decimal tan:" + data.toString()); // 'test Decimal tan:0.9315
 cosh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的双曲余弦值。
-
 
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
@@ -786,7 +782,6 @@ sinh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的双曲正弦值。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -810,7 +805,6 @@ tanh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的双曲正切值。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -833,7 +827,6 @@ console.info("test Decimal tanh:" + data.toString()); // 'test Decimal tanh:0.46
 acos(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的反余弦值。
-
 
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
@@ -866,7 +859,6 @@ asin(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的反正弦值。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -897,7 +889,6 @@ console.info("test Decimal asin:" + data.toString()); // 'test Decimal asin:0.84
 atan(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的反正切值。
-
 
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
@@ -930,7 +921,6 @@ acosh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal值的反双曲余弦。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -962,7 +952,6 @@ asinh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal值的反双曲正弦。
 
-
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
@@ -993,7 +982,6 @@ console.info("test Decimal asinh:" + data.toString()); // 'test Decimal asinh:4.
 atanh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal值的反双曲正切。
-
 
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 

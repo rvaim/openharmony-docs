@@ -1514,7 +1514,6 @@ console.info("retStr = " + retStr);
 | read     | number  | 是 | 否 |已读取的字符数。 |
 | written | number   | 是 |否 |已写入的字节数。  |
 
-
 ## TextEncoder
 
 TextEncoder将字符串编码为字节数组，支持多种编码格式。
