@@ -151,7 +151,7 @@ try {
 
 ## KVManager
 
-数据管理实例，用于获取KVStore的相关信息。在调用KVManager的方法前，需要先通过[createKVManager](#distributeddatacreatekvmanager)构建一个KVManager实例。
+数据管理实例，用于获取KVStore的相关信息。在调用KVManager的方法前，需要先通过[createKVManager()](#distributeddatacreatekvmanager)构建一个KVManager实例。
 
 ### getKVStore
 
@@ -445,7 +445,7 @@ try {
 
 getAllKVStoreId(appId: string, callback: AsyncCallback&lt;string[]&gt;): void
 
-获取所有通过[getKVStore](#getkvstore)方法创建的且没有调用[deleteKVStore](#deletekvstore8)方法删除的KVStore数据库的storeId，使用callback异步回调。
+获取所有通过[getKVStore()](#getkvstore)方法创建的且没有调用[deleteKVStore()](#deletekvstore8)方法删除的KVStore数据库的storeId，使用callback异步回调。
 
 **系统能力：**  SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -475,7 +475,7 @@ try {
 
 getAllKVStoreId(appId: string): Promise&lt;string[]&gt;
 
-获取所有通过[getKVStore](#getkvstore)方法创建的且没有调用[deleteKVStore](#deletekvstore8)方法删除的KVStore数据库的storeId，使用Promise异步回调。
+获取所有通过[getKVStore()](#getkvstore)方法创建的且没有调用[deleteKVStore()](#deletekvstore8)方法删除的KVStore数据库的storeId，使用Promise异步回调。
 
 **系统能力：**  SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -724,7 +724,7 @@ try {
 
 提供获取KVStore数据库结果集的相关方法，包括查询和移动数据读取位置等。
 
-在调用KvStoreResultSet的方法前，需要先通过[getKVStore](#getkvstore)构建一个KVStore实例。
+在调用KvStoreResultSet的方法前，需要先通过[getKVStore()](#getkvstore)构建一个KVStore实例。
 
 
 ### getCount<sup>8+</sup>
@@ -2077,7 +2077,7 @@ try {
 
 KVStore数据库实例，提供增加数据、删除数据和订阅数据变更、订阅数据同步完成的方法。
 
-在调用KVStore的方法前，需要先通过[getKVStore](#getkvstore)构建一个KVStore实例。
+在调用KVStore的方法前，需要先通过[getKVStore()](#getkvstore)构建一个KVStore实例。
 
 ### put
 
@@ -2983,7 +2983,7 @@ try {
 
 单版本数据库，不对数据所属设备进行区分，不同设备使用相同键写入数据会互相覆盖。比如，可以使用单版本数据库实现个人日历、联系人数据在不同设备间的数据同步。
 
-在调用SingleKVStore的方法前，需要先通过[getKVStore](#getkvstore)构建一个SingleKVStore实例。
+在调用SingleKVStore的方法前，需要先通过[getKVStore()](#getkvstore)构建一个SingleKVStore实例。
 
 ### get
 
@@ -3496,7 +3496,7 @@ try {
 
 closeResultSet(resultSet: KvStoreResultSet, callback: AsyncCallback&lt;void&gt;): void
 
-关闭由[SingleKVStore.getResultSet](#getresultset8)返回的KvStoreResultSet对象，使用callback异步回调。
+关闭由[SingleKVStore.getResultSet()](#getresultset8)返回的KvStoreResultSet对象，使用callback异步回调。
 
 **系统能力：**  SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -3530,7 +3530,7 @@ try {
 
 closeResultSet(resultSet: KvStoreResultSet): Promise&lt;void&gt;
 
-关闭由[SingleKVStore.getResultSet](#getresultset8)返回的KvStoreResultSet对象，使用Promise异步回调。
+关闭由[SingleKVStore.getResultSet()](#getresultset8)返回的KvStoreResultSet对象，使用Promise异步回调。
 
 **系统能力：**  SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4064,7 +4064,7 @@ try {
 
 比如，可以使用设备协同数据库实现设备间的图片分享，可以查看其他设备的图片，但无法修改和删除其他设备的图片。
 
-在调用DeviceKVStore的方法前，需要先通过[getKVStore](#getkvstore)构建一个DeviceKVStore实例。
+在调用DeviceKVStore的方法前，需要先通过[getKVStore()](#getkvstore)构建一个DeviceKVStore实例。
 
 ### get<sup>8+</sup>
 
