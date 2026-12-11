@@ -4,18 +4,19 @@
 <!--Subsystem: Ability-->
 <!--Owner: @lidongrui-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=44da4106816f0fa51f767760459fa4941200eb6f translatedAt=2026-12-09T08:17:48.048Z pushedAt=2026-12-09T08:33:26.693Z nl=1 -->
 
 <!--deprecated_code_no_check-->
 
 The **startAbility()** method in the **featureAbility** class is used to start a remote PageAbility.
 
 
-In addition to '\@ohos.ability.featureAbility', you must import '\@ohos.distributedHardware.deviceManager', which provides account-independent distributed device networking capabilities. Then you can use [getTrustedDeviceListSync](../reference/apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync) of the DeviceManager module to obtain the remote device ID and pass the remote device ID in the **want** parameter for starting the remote PageAbility.
+In addition to including '\@ohos.ability.featureAbility', '\@ohos.distributedHardware.deviceManager' must also be included. Through the [getTrustedDeviceListSync()](../reference/apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync) API (obtains the trusted device list) of DeviceManager (which provides account-independent authentication and networking capabilities for distributed devices), obtain the deviceId of the remote device and write it into Want to start the remote PageAbility.
 
 
-The [getTrustedDeviceListSync](../reference/apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync) method is available only for system applications. Therefore, non-system applications cannot obtain remote device information or start a remote ability.
+Because the [getTrustedDeviceListSync()](../reference/apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync) API of DeviceManager is open only to system applications, non-system applications currently cannot obtain information about other devices, and there is no device selection entry for remote start, so remote Ability start cannot be developed.
 
 
   **Table 1** featureAbility APIs
@@ -47,7 +48,7 @@ In the cross-device scenario, before starting a remote PageAbility, you must req
 
 | API| Description|
 | -------- | -------- |
-| requestPermissionsFromUser(permissions: Array&lt;string&gt;, requestCode: number, resultCallback: AsyncCallback&lt; PermissionRequestResult&gt;): void <br> <br> | Requests permissions from the system. This API uses an asynchronous callback to return the result. For details, see [API Reference](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextrequestpermissionsfromuser7-1).|
+| requestPermissionsFromUser(permissions:&nbsp;Array&lt;string&gt;,&nbsp;<br>requestCode:&nbsp;number,&nbsp;resultCallback:&nbsp;AsyncCallback&lt;<br>PermissionRequestResult&gt;):&nbsp;void | Requests certain permissions from the system in callback mode. For details, see [requestPermissionsFromUser()](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextrequestpermissionsfromuser7). |
 
 
 The following sample code shows how to request the data synchronization permission from users:
@@ -87,7 +88,7 @@ struct PagePageAbilitySecond {
     }
     let context = featureAbility.getContext();
     context.requestPermissionsFromUser(requestPermissions, 1, (error, data) => {
-      hilog.info(domain, TAG, 'error:' + error.message + ',data:' + JSON.stringify(data));
+      hilog.error(domain, TAG, 'error:' + error.message + ',data:' + JSON.stringify(data));
       hilog.info(domain, TAG, 'data requestCode:' + data.requestCode);
       hilog.info(domain, TAG, 'data permissions:' + data.permissions);
       hilog.info(domain, TAG, 'data authResults:' + data.authResults);
@@ -128,7 +129,7 @@ struct PagePageAbilitySecond {
       if (typeof dmClass === 'object' && dmClass !== null) {
         let list = dmClass.getAvailableDeviceListSync();
         if (typeof (list) == undefined || list.length == 0) {
-          hilog.info(domain, TAG, 'EntryAbility onButtonClick getRemoteDeviceId err: list is null');
+          hilog.error(domain, TAG, 'EntryAbility onButtonClick getRemoteDeviceId err: list is null');
           return;
         }
         hilog.info(domain, TAG, `EntryAbility onButtonClick getRemoteDeviceId success[${list.length}]:` + JSON.stringify(list[0]));
@@ -139,10 +140,10 @@ struct PagePageAbilitySecond {
           message: this.deviceID
         });
       } else {
-        hilog.info(domain, TAG, 'EntryAbility onButtonClick getRemoteDeviceId err: dmClass is null');
+        hilog.error(domain, TAG, 'EntryAbility onButtonClick getRemoteDeviceId err: dmClass is null');
       }
     } catch (error) {
-      hilog.info(domain, TAG, `getRemoteDeviceId error, error=${error}, message=${error.message}`);
+      hilog.error(domain, TAG, `getRemoteDeviceId error, error=${error}, message=${error.message}`);
     }
   }
 

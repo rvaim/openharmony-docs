@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Describes how to use TaskPool to execute independent time-consuming tasks: after a task is completed in a child thread, the result is returned to the host thread. Image loading is used as an example to demonstrate the complete development process of task function definition, task submission and execution, and result reception."
 keywords: [independent time-consuming task, TaskPool, child thread execution, image loading, result return, Concurrent decorator]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:34:42.291Z pushedAt=2026-11-09T09:08:30.836Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:50:35.676Z pushedAt=2026-12-10T11:41:13.135Z nl=1 -->
 
 For a time-consuming task that runs independently, you only need to return the result to the host thread after the task is executed. You can use the approach described in this topic.
 

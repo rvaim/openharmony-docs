@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the binary data processing capabilities of the Buffer and FastBuffer modules: abstracting memory regions into readable and writable byte sequence objects, supporting the creation of custom-sized memory blocks, and applicable to scenarios such as large data transfer, image and audio processing, and binary data parsing."
 keywords: [Buffer, FastBuffer, binary data processing, byte sequence, large data transfer, image and audio processing, memory block operations]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:25:47.261Z pushedAt=2026-11-09T09:08:16.684Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:43:15.473Z pushedAt=2026-12-10T11:41:04.731Z nl=1 -->
 
 ## When to Use
 

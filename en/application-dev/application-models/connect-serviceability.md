@@ -3,11 +3,12 @@
 <!--Subsystem: Ability-->
 <!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
 <!--deprecated_code_no_check-->
+<!-- md-trans-meta sourceCommit=72fb84c05fcf9ae6698e31b431e50fcbd54387e9 translatedAt=2026-12-09T07:48:18.903Z pushedAt=2026-12-10T10:55:33.995Z nl=1 -->
 
-If a ServiceAbility wants to interact with a PageAbility or a ServiceAbility in another application, you must first create a connection by calling [connectAbility()](../reference/apis-ability-kit/js-apis-ability-featureAbility.md#featureabilityconnectability7). This method is defined in the [featureAbility](../reference/apis-ability-kit/js-apis-ability-featureAbility.md) class for the PageAbility and in the [particleAbility](../reference/apis-ability-kit/js-apis-ability-particleAbility.md) class for the ServiceAbility. For details about the connection rules, see [Component Startup Rules](component-startup-rules-fa.md). When using **connectAbility()** to process the callback, pass in the instances of [Want](../reference/apis-ability-kit/js-apis-app-ability-want.md) and [IAbilityConnection](../reference/apis-ability-kit/js-apis-inner-ability-connectOptions.md) of the target ServiceAbility. [IAbilityConnection](../reference/apis-ability-kit/js-apis-inner-ability-connectOptions.md) provides the following callbacks that you should implement.
+If a ServiceAbility needs to interact with a PageAbility or a ServiceAbility in another application, a connection must be created. A ServiceAbility supports being connected by other abilities through the [connectAbility()](../reference/apis-ability-kit/js-apis-ability-featureAbility.md#featureabilityconnectability7) method. The connectAbility() method is defined in [featureAbility](../reference/apis-ability-kit/js-apis-ability-featureAbility.md) for the PageAbility and in [particleAbility](../reference/apis-ability-kit/js-apis-ability-particleAbility.md) for the ServiceAbility. For details about the rules for connecting to a ServiceAbility, see [Component Startup Rules](component-startup-rules-fa.md). When using connectAbility() to handle the callback, pass in the instances of [Want](../reference/apis-ability-kit/js-apis-app-ability-want.md) and [ConnectOptions](../reference/apis-ability-kit/js-apis-inner-ability-connectOptions.md) of the target Service. [ConnectOptions](../reference/apis-ability-kit/js-apis-inner-ability-connectOptions.md) provides the following methods for developers to implement.
 
 
   **Table 1** IAbilityConnection APIs
@@ -71,7 +72,7 @@ struct PageServiceAbility {
                 });
               },
               onFailed: (code) => {
-                hilog.info(domain, TAG, `onConnectLocalService onFailed errCode:${code}`);
+                hilog.error(domain, TAG, `onConnectLocalService onFailed errCode:${code}`);
                 promptAction.showToast({
                   message: 'connect_service_failed_toast'
                 });
@@ -83,7 +84,7 @@ struct PageServiceAbility {
               abilityName: 'com.samples.famodelabilitydevelop.ServiceAbility',
             };
             let connId = featureAbility.connectAbility(request, option);
-            hilog.info(domain, TAG, `onConnectLocalService onFailed errCode:${connId}`);
+            hilog.info(domain, TAG, `onConnectLocalService connectAbility connId:${connId}`);
           })
         }
         // ...
@@ -127,7 +128,7 @@ class FirstServiceAbilityStub extends rpc.RemoteObject {
       hilog.info(domain, TAG, `ServiceAbility result=${result}`);
       reply.writeString(result);
     } else {
-      hilog.info(domain, TAG, 'ServiceAbility unknown request code');
+      hilog.error(domain, TAG, 'ServiceAbility unknown request code');
     }
     return true;
   }
