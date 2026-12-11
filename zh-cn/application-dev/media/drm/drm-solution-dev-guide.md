@@ -427,11 +427,11 @@ clearplay_host:x:1089:1089::/bin/false
 group为用户组配置文件，存储了所有用户组的信息，以下为例：
 
 ```txt
-base/startup/init/services/etc/group
+//base/startup/init/services/etc/group
 clearplay_host:x:1089:
 ```
 
-base/startup/init/services/etc/group中每行代表一个用户组，用户组中以“:”作为分隔符，分为4个字段，每个字段的含义如下：
+//base/startup/init/services/etc/group中每行代表一个用户组，用户组中以“:”作为分隔符，分为4个字段，每个字段的含义如下：
 
 组名：密码：GID(组ID)：该用户组中的用户列表
 

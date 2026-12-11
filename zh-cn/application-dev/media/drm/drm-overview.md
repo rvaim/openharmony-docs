@@ -67,7 +67,7 @@ DRM Kit（Digital Rights Management Kit，数字版权保护服务）提供了DR
   
   DRM节目加密的描述信息，包括DRM解决方案UUID及pssh数据等。
 
-- pssh （Protection System Specific Header Box，内容保护系统专有头）
+- PSSH （Protection System Specific Header Box，内容保护系统专有头）
 
   DRM解决方案用于描述DRM节目如何加密的数据。
 
@@ -83,7 +83,7 @@ DRM Kit（Digital Rights Management Kit，数字版权保护服务）提供了DR
   
   DRM解决方案使用许可证实现对设备的DRM授权，一般许可证支持的权限控制策略有安全级别、输出控制、起始播放时间、结束播放时间等，不同的DRM解决方案采用的DRM许可证的格式不一样，支持的权限控制策略也不同。
 
-- 视音频数据帧加密信息（cencinfo）
+- 视音频数据帧加密信息（CencInfo）
   
   视音频数据帧加密的描述信息，包括加密算法及模式、KeyId、IV、subsample信息等。
 
