@@ -85,7 +85,7 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | CPUHighloadUserRequest        | 应用后台CPU高负载，设置界面用户选择停止该应用。        |
 | IllegalAudioCapturerBySuspend | 应用录音未申请合理的后台任务，其退至后台后仍进行录音。        |
 | IOHighload                    | IO高负载。                          |
-| AppFreeze                     | 应用冻屏无响应。<br>**说明**：适用版本为API 20-API 26.0.0。                        |
+| AppFreeze                     | 应用冻屏无响应。<br>适用版本：20-26.0.0。                         |
 | MaliciousContinuousTaskActive | 恶意连续任务活跃。                        |
 | RsDataOverflow                | RS数据溢出。                          |
 | HighTemperature               | 温度超限。                           |
