@@ -86,8 +86,8 @@
 | 名称 | 描述 |
 | -- | -- |
 | const char * OH_SCREEN_CAPTURE_CONTENT_RECT | 获取录屏图像帧中有效内容区域信息的key。<br>通过此key获取到的返回值是一个int32_t数组，单位为像素（px）。数组长度为4。数组元素定义为[top, left, width, height]，其中top表示矩形窗口左上角纵坐标，left表示矩形窗口左上角横坐标，width表示矩形窗口的宽度，height表示矩形窗口的高度。数组元素可以从[OH_AVFormat_GetIntBuffer](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintbuffer)中获取。<br>**起始版本：** 26.0.0 |
-| const char * OH_SCREEN_CAPTURE_SCREEN_RECT | 获取有效内容在原始屏幕中位置信息的key。通过此key获取到的返回值是一个int32_t数组，单位为像素（px）。数组长度为4。数组元素定义为[left, top, width, height]，其中left表示有效内容左上角在原始屏幕中的横坐标，top表示有效内容左上角在原始屏幕中的纵坐标，width表示有效内容的宽度，height表示有效内容的高度。与OH_SCREEN_CAPTURE_CONTENT_RECT不同，此key使用原始屏幕坐标系。数组元素可以从[OH_AVFormat_GetIntBuffer](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintbuffer)中获取。<br>**起始版本：** 26.1.0 |
-| const char * OH_SCREEN_CAPTURE_SCREEN_ORIENTATION | 获取当前帧捕获时设备方向的key。通过此key获取到的返回值是一个int32_t，单位为度（°），取值范围为{0, 90, 180, 270}。返回值可以从[OH_AVFormat_GetIntValue](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintvalue)中获取。<br>**起始版本：** 26.1.0 |
+| const char * OH_SCREEN_CAPTURE_SCREEN_RECT | 获取有效内容在原始屏幕中的位置信息的key。<br>通过此key获取到的返回值是一个int32_t数组，单位为像素（px）。数组长度为4。数组元素定义为[left, top, width, height]，其中left表示有效内容左上角在原始屏幕中的横坐标，top表示有效内容左上角在原始屏幕中的纵坐标，width表示有效内容的宽度，height表示有效内容的高度。与OH_SCREEN_CAPTURE_CONTENT_RECT不同，此key使用原始屏幕坐标系。数组元素可以从[OH_AVFormat_GetIntBuffer](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintbuffer)中获取。<br>**起始版本：** 26.1.0 |
+| const char * OH_SCREEN_CAPTURE_SCREEN_ORIENTATION | 获取当前帧捕获时设备方向的key。<br>通过此key获取到的返回值是一个int32_t，单位为度（°），取值为0、90、180、270。返回值可以从[OH_AVFormat_GetIntValue](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintvalue)中获取。<br>**起始版本：** 26.1.0 |
 
 ### 类型定义
 
@@ -117,7 +117,7 @@ enum OH_CaptureMode
 | OH_CAPTURE_SPECIFIED_SCREEN = 1 | 录制指定屏幕。适用于多屏环境下选择特定屏幕的场景。使用此模式需在[OH_VideoCaptureInfo](capi-avscreencapture-oh-videocaptureinfo.md)中指定屏幕ID（displayId）。 |
 | OH_CAPTURE_SPECIFIED_WINDOW = 2 | 录制指定窗口。适用于仅录制单个应用窗口的场景。使用此模式需在[OH_VideoCaptureInfo](capi-avscreencapture-oh-videocaptureinfo.md)中指定窗口ID（missionIDs）。 |
 | OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN = 3 | 录制虚拟扩展屏幕。创建一个虚拟扩展屏幕并对其内容进行录制。<br>**起始版本：** 26.0.1 |
-| OH_CAPTURE_SPECIFIED_WINDOW_CONTENT_ONLY = 4 | 仅录制指定窗口的有效内容。当窗口宽高比与视频输出宽高比一致时，有效窗口内容铺满画布；而OH_CAPTURE_SPECIFIED_WINDOW输出的是指定窗口在屏幕上的布局。使用此模式需在[OH_VideoCaptureInfo](capi-avscreencapture-oh-videocaptureinfo.md)中指定窗口ID（missionIDs）。<br>**起始版本：** 26.1.0 |
+| OH_CAPTURE_SPECIFIED_WINDOW_CONTENT_ONLY = 4 | 仅录制指定窗口的有效内容。当窗口宽高比与视频输出宽高比一致时，有效窗口内容铺满画布；而在OH_CAPTURE_SPECIFIED_WINDOW模式下，输出的是指定窗口在屏幕上的布局。使用此模式需在[OH_VideoCaptureInfo](capi-avscreencapture-oh-videocaptureinfo.md)中指定窗口ID（missionIDs）。<br>**起始版本：** 26.1.0 |
 | OH_CAPTURE_INVAILD = -1 | 无效模式。 |
 
 ### OH_AudioCaptureSourceType
