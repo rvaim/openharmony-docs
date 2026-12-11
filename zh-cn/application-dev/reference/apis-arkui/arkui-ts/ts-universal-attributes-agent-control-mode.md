@@ -36,7 +36,7 @@ agentControlMode(value: AgentControlMode | undefined): T
 | -------- | -------- |
 | T | 返回当前组件，可用于链式调用。 |
 
-## 示例
+**示例：**
 
 目标组件通过agentControlMode设置管控级别，按钮切换允许、阻止Agent输入以及传入undefined（不设置管控级别）三种状态。用户输入操作目标组件时，仍可触发其点击回调。
 
