@@ -836,7 +836,6 @@ try {
 } catch (err) {
   console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
 }
-
 ```
 **SmartAutoFill 示例**：
 
@@ -991,7 +990,6 @@ try {
   console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
 }
 ```
-
 ## onScreen.apperceive<sup>23+</sup>
 
 apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): Promise&lt;OnscreenAwarenessInfo[]&gt;
