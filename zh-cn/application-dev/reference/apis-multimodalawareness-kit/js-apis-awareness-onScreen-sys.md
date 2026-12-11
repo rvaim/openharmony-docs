@@ -992,8 +992,6 @@ try {
 }
 ```
 
-当 capList 包含 InjectEvent 时，parameters 中 "InjectEvent" 对象用于向系统注入按键/点击/滚轮/移动等屏幕事件。该对象必须包含 injectEvent 字段（JSON 字符串格式，描述具体动作），其余字段用于指定注入目标。
-
 ## onScreen.apperceive<sup>23+</sup>
 
 apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): Promise&lt;OnscreenAwarenessInfo[]&gt;
