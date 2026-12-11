@@ -425,7 +425,7 @@ struct SafeAreaInsetScrollExample {
 
 | CONTENT_ONLY | SAFE_AREA |
 | --- | --- |
-| ![按内容区裁剪](figures/safe-area-inset-scroll-content.png) | ![延伸到组件级安全区域](figures/safe-area-inset-scroll-safe-area.png) |
+| ![按内容区裁剪](figures/safe-area-inset-scroll-content.gif) | ![延伸到组件级安全区域](figures/safe-area-inset-scroll-safe-area.gif) |
 
 ### 示例5（根据主体内容和边缘操作区自适应高度）
 
