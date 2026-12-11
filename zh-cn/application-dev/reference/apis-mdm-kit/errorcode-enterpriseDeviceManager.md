@@ -1572,3 +1572,169 @@ The notification does not exist.
 **处理步骤**
 
 确认hashcode取自最近的[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调。该通知可能已被清除，无需重复删除。
+
+## 9201069 连接AppServiceExtensionAbility失败
+
+**错误信息**
+
+Failed to connect the AppServiceExtensionAbility.
+
+**错误描述**
+
+当跨系统账号连接AppServiceExtensionAbility失败时，会产生此错误码。
+
+**可能原因**
+
+系统内部连接流程执行异常。
+
+**处理步骤**
+
+稍后重试，若仍失败请重启设备后重试。
+
+## 9201070 ability类型不正确
+
+**错误信息**
+
+Incorrect ability type.
+
+**错误描述**
+
+当连接的目标ability类型不是AppServiceExtensionAbility时，会产生此错误码。
+
+**可能原因**
+
+Want中指定的abilityName对应的ability类型不是AppServiceExtensionAbility。
+
+**处理步骤**
+
+检查Want中的abilityName，确保目标ability类型为AppServiceExtensionAbility。
+
+## 9201071 目标ability不可见
+
+**错误信息**
+
+The target ability is invisible.
+
+**错误描述**
+
+当连接的目标ability处于不可见状态时，会产生此错误码。
+
+**可能原因**
+
+目标AppServiceExtensionAbility在module.json5中配置为不可见（visible为false）。
+
+**处理步骤**
+
+检查目标AppServiceExtensionAbility的配置，确保其在module.json5中visible属性设置为true。
+
+## 9201073 无权限访问目标ability
+
+**错误信息**
+
+Permission denied to access the target ability.
+
+**错误描述**
+
+当没有权限访问目标ability时，会产生此错误码。
+
+**可能原因**
+
+目标AppServiceExtensionAbility设置了访问权限限制，调用方不具备所需权限。
+
+**处理步骤**
+
+检查目标AppServiceExtensionAbility的权限配置，确保调用方已获得访问所需的权限。
+
+## 9201074 目标ability未启动时不允许连接
+
+**错误信息**
+
+The target ability has not been started yet.
+
+**错误描述**
+
+当调用方不在目标组件声明的appIdentifierAllowList列表中，且目标ability尚未启动时，不允许连接，会产生此错误码。
+
+**可能原因**
+
+调用方不在目标AppServiceExtensionAbility声明的appIdentifierAllowList列表中，且目标ability未启动。
+
+**处理步骤**
+
+将调用方的appIdentifier添加到目标AppServiceExtensionAbility的appIdentifierAllowList列表中，或确保目标ability已启动后再连接。
+
+## 9201075 目标应用无AppService权限
+
+**错误信息**
+
+The target application does not have the AppService permission.
+
+**错误描述**
+
+当目标应用未申请AppService相关权限时，会产生此错误码。
+
+**可能原因**
+
+目标应用的module.json5中未声明AppService所需的权限。
+
+**处理步骤**
+
+检查目标应用的权限配置，确保已在module.json5中声明AppService所需权限。
+
+## 9201076 隐私空间下不允许跨用户连接AppServiceExtensionAbility
+
+**错误信息**
+
+Cross-user connection to AppServiceExtensionAbility is not allowed in private space.
+
+**错误描述**
+
+在隐私空间场景下跨用户连接AppServiceExtensionAbility时，会产生此错误码。
+
+**可能原因**
+
+当前设备处于隐私空间，系统不允许在隐私空间中进行跨用户连接。
+
+**处理步骤**
+
+避免在隐私空间场景下调用跨系统账号连接接口。
+
+## 9201077 连接不存在
+
+**错误信息**
+
+The connection does not exist.
+
+**错误描述**
+
+当断开连接时传入的connectionId对应的连接不存在时，会产生此错误码。
+
+**可能原因**
+
+1. connectionId无效或已被重复断开。
+2. 连接已被系统自动断开。
+
+**处理步骤**
+
+1. 检查connectionId是否为connectAppServiceExtensionAbilityByOsAccount接口返回的有效值。
+2. 确保未对同一连接重复调用断开接口。
+
+## 9201078 断开AppServiceExtensionAbility连接失败
+
+**错误信息**
+
+Failed to disconnect the AppServiceExtensionAbility.
+
+**错误描述**
+
+当断开与AppServiceExtensionAbility的连接失败时，会产生此错误码。
+
+**可能原因**
+
+1. 目标AppServiceExtensionAbility已异常退出。
+2. 系统内部断开连接流程执行异常。
+
+**处理步骤**
+
+1. 检查目标AppServiceExtensionAbility的运行状态。
+2. 稍后重试，若仍失败请重启设备后重试。

@@ -74,7 +74,7 @@ XMP（Extensible Metadata Platform，可扩展元数据平台）是一种用于�
 
 3. 编辑XMP元数据。
 
-   使用XMP路径定位到目标标签后，调用对应的方法进行编辑。例如：通过[setValue](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#setvalue)设置标签值，通过[getTag](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#gettag)获取标签值，通过[removeTag](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#removetag)删除标签。
+   使用XMP路径定位到目标标签后，调用对应的方法进行编辑。例如：通过[setValue](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#setvalue)设置标签值，通过[getTag](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#gettag)获取标签，通过[removeTag](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#removetag)删除标签。
 
    <!-- @[operate_xmp_metadata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/XMPUtility.ets) -->
    
