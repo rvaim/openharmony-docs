@@ -5,9 +5,10 @@
 <!--Designer: @vigavi-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=5b092741e7ae9c7d9623403efdc445dba71fd8ad translatedAt=2026-11-02T14:10:03.160Z pushedAt=2026-11-03T04:01:04.457Z nl=1 -->
+<!-- md-trans-meta sourceCommit=581df1ca7a7c79683b263ddb2e607d1f91641010 translatedAt=2026-12-09T08:59:54.386Z pushedAt=2026-12-11T09:10:45.564Z nl=1 -->
 
 - [About This Kit](arkts-overview.md)
+- [Sample Code for the ArkTS Guide](arkts-samples.md)
 - ArkTS Common Library<!--arkts-utils-->
   - [Overview of the ArkTS Common Library](arkts-utils-overview.md)
   - XML Generation, Parsing, and Conversion<!--xml-generation-parsing-conversion-->

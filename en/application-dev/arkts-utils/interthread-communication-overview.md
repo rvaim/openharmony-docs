@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Provides an overview of the inter-thread communication mechanism of ArkTS based on the Actor memory isolation model: ordinary objects are passed by deep copy using the structured clone algorithm, while ArrayBuffer transfer, SharedArrayBuffer sharing, and Sendable reference passing are also supported. It also introduces the communication capabilities of TaskPool and Worker."
 keywords: [inter-thread communication, Actor model, memory isolation, structured clone, serialization and deserialization, data transfer, data sharing, reference passing]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:35:24.057Z pushedAt=2026-11-09T09:08:41.575Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:51:13.150Z pushedAt=2026-12-11T07:59:58.630Z nl=1 -->
 
 Inter-thread communication involves the exchange of data between concurrent threads. Given that ArkTS is compatible with TS/JS, its runtime is implemented using the actor model with memory isolation, similar to other JS engines.
 

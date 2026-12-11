@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / ArkTS Programming Language"]
-description: "Summarizes common issues and solutions in using the basic class library, including the causes and handling methods for out-of-memory when parsing large XML files, timers being deleted by mistake, Base64 encoding rules, HashSet and TreeSet returning true when adding existing elements, and parsing JSON strings with a large number of numeric keys."
-keywords: [basic library common issues, XML out-of-memory, timer deleted by mistake, Base64 encoding, HashSet, TreeSet, numeric key JSON parsing]
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Summarizes common issues and solutions in using the basic library, including the causes and handling methods for memory overflow when parsing large XML files, timer being mistakenly deleted, Base64 encoding rules, HashSet and TreeSet returning true when adding an existing element, and parsing JSON strings with a large number of numeric keys."
+keywords: [common issues of the basic library, XML memory overflow, timer mistakenly deleted, Base64 encoding, HashSet, TreeSet, numeric key JSON parsing]
 doctype: faq
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-02T14:17:03.558Z pushedAt=2026-11-03T03:59:24.465Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:44:54.788Z pushedAt=2026-12-11T06:54:46.783Z nl=1 -->
 
 
 ## Out of Memory When Parsing Large XML Files
@@ -26,7 +26,7 @@ The specific implementation steps are as follows:
 3. **Write parsing code**: Use the APIs provided by libxml2 to implement the streaming parsing logic.
 4. **XML object processing**: When the XML file size exceeds 100 MB, it is recommended to process it on the Native side.
 
-For details about how to reference a compiled third-party .so library on the ArkTS side, see [How to Reference a Third-Party .so Library on the ArkTS Side](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-21).
+For details about how to reference a compiled third-party .so library on the ArkTS side, see the document: [How to Reference a Third-Party .so Library on the ArkTS Side](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/ndk-development-faq-0003).
 
 The main callback functions supported by the libxml2 library are as follows:
 | Callback function pointer | Trigger timing | Purpose |

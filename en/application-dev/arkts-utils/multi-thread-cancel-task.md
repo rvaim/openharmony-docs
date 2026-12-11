@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Describes how to cancel TaskPool tasks in multithreading: Task objects do not support cross-thread transfer. Since API version 18, you can store the task ID in a Sendable object to cancel a task by its task ID in a child thread. A complete example is provided."
-keywords: [cancel task, TaskPool, task ID, Sendable object, child thread cancellation, cross-thread transfer, multithreading]
+kits: ["ArkTS Kit"]
+description: "Describes how to cancel TaskPool tasks in multithreading: the Task object does not support cross-thread transfer. Since API version 18, the task ID can be stored in a Sendable object to cancel the task by task ID in the child thread, with complete examples provided."
+keywords: [cancel task, TaskPool, task ID, Sendable object, child thread cancellation, cross-thread transfer, multi-thread]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:38:49.441Z pushedAt=2026-11-12T08:35:24.617Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ccae8f43c764edf5c7c8ae9cbe99df63284e1715 translatedAt=2026-12-09T08:54:23.361Z pushedAt=2026-12-11T08:28:41.491Z nl=1 -->
 
 Since the task object [Task](../reference/apis-arkts/js-apis-taskpool.md#task) of the task pool [TaskPool](../reference/apis-arkts/js-apis-taskpool.md) does not support cross-thread transfer, tasks cannot be canceled directly in a child thread. Starting from API version 18, Task adds a task ID [property](../reference/apis-arkts/js-apis-taskpool.md#properties), which supports canceling tasks in a child thread through the task ID. Developers can store the task ID of a created task in a [Sendable object](./arkts-sendable.md), and when a task needs to be canceled, cancel the task in the child thread through the Sendable object. For details, see the following example.
 
@@ -22,7 +22,7 @@ Since the task object [Task](../reference/apis-arkts/js-apis-taskpool.md#task) o
    <!-- @[define_sendable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCasesSecond/entry/src/main/ets/utils/Sendable.ets) --> 
    
    ``` TypeScript
-   // sendable.ets
+   // Sendable.ets
    @Sendable
    export class SendableTest {
      // Store the task ID
@@ -88,6 +88,8 @@ Since the task object [Task](../reference/apis-arkts/js-apis-taskpool.md#task) o
                taskpool.execute(cancel, send).then(() => {
                  this.returnMessage = 'Taskpool canceled!';
                  this.promptAction.showToast({ message: this.returnMessage });
+               }).catch((e: BusinessError) => {
+                 console.error(`taskpool execute cancel error, code: ${e.code}, message is: ${e.message}`);
                });
              })
            // ...

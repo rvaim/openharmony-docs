@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Describes how ordinary objects are transferred as inter-thread communication objects: basic types such as numbers, strings, Array, and Map, as well as custom objects that meet the serialization specification, can be transferred between concurrent instances by value copy through serialization, with usage examples."
-keywords: [ordinary object, serialization, value copy, cross-thread transfer, custom object, basic data type, serialization specification]
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Describes how ordinary objects are transferred as inter-thread communication objects: basic types such as numbers, strings, Array, and Map, as well as custom objects that meet the serialization specification, can be transferred between concurrent instances by value copy via serialization, with usage examples."
+keywords: [ordinary object, serialization, value copy, cross-thread passing, custom object, basic data type, serialization specification]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:41:09.580Z pushedAt=2026-11-12T08:46:20.334Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:58:58.203Z pushedAt=2026-12-11T08:33:46.698Z nl=1 -->
 
 Regular objects are passed by copy (serialization) between threads. The objects in the two threads have the same content but point to isolated memory areas in their respective threads, allocated in the local heap of each thread's virtual machine. The following object types are supported: basic types except Symbol, Date, String, RegExp, Array, Map, Set, Object (simple objects only, for example, objects created using **{}** or **new Object**), ArrayBuffer, and TypedArray. (Note that only properties can be transferred for regular objects. Prototypes and methods cannot be transferred.) The following figure shows the communication process.
 

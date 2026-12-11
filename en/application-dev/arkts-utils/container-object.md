@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / ArkTS Programming Language"]
+kits: ["ArkTS Kit / ArkTS Programming Language"]
 description: "Describes how container objects are passed as inter-thread communication objects: explains the container types that support serialized transfer, such as linear containers and nonlinear containers, and their usage constraints, and provides examples of passing container objects across threads."
 keywords: [container object, inter-thread communication, serialized transfer, linear container, nonlinear container, cross-thread passing, container support status]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:31:56.250Z pushedAt=2026-11-12T03:22:12.053Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:47:56.451Z pushedAt=2026-12-11T07:44:14.028Z nl=1 -->
 
 Container class objects are passed across threads by copy (serialization). The object contents in the two threads are identical, but they point to isolated memory regions of their respective threads and are allocated in the virtual machine local heap (LocalHeap) of each thread. For the container class objects that support serialization and the initial versions that support them, see [Container Class Object Support Status](#container-class-object-support-status). The members of a container class object must be of serialization-supported types. For the serialization-supported types, see the related objects in [Inter-Thread Communication Object Overview](serializable-overview.md).
 

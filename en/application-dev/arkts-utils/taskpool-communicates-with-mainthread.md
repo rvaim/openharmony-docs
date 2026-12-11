@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / ArkTS programming language"]
-description: "Describes the communication method between the TaskPool task and the host thread: the task sends messages to the host thread through sendData(), and the host thread receives them through onReceiveData(), implementing task status notification and data change reporting, and supporting returning large data in segments from scenarios such as databases."
-keywords: [host thread communication, sendData, onReceiveData, task status notification, return data in segments, TaskPool, real-time data reporting]
+kits: ["ArkTS Kit"]
+description: "Describes the communication methods between the TaskPool task and the host thread: the task sends messages to the host thread through sendData(), and the host thread receives them through onReceiveData(), implementing task status notification and data change reporting, and supporting returning large amounts of data in segments from scenarios such as databases."
+keywords: [host thread communication, sendData, onReceiveData, task status notification, segmented data return, TaskPool, real-time data reporting]
 doctype: guide
 status: active
 ---
@@ -13,13 +13,13 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:48:45.928Z pushedAt=2026-11-09T09:09:50.795Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ccae8f43c764edf5c7c8ae9cbe99df63284e1715 translatedAt=2026-12-09T09:07:44.394Z pushedAt=2026-12-11T09:19:05.567Z nl=1 -->
 
 When a task needs to do more than just return a final result—such as periodically updating the host thread on its status, reporting data changes, or returning large volumes of data in segments (for example, fetching large datasets from a database)—you can use the approach described in this topic.
 
 The following example uses multiple image loading tasks that provide real-time updates to illustrate the process.
 
-In the Task to be executed, add the sendData() API to send messages to the host thread. On the host thread, receive messages through the onReceiveData() API. In this way, the host thread can receive the data sent by the Task through the notice() API.
+In the Task to be executed, add the sendData() API to send messages to the host thread. On the host thread, receive messages through the onReceiveData() API. In this way, the host thread can receive the data sent by the Task through the notice() method.
 
    <!-- @[implement_child_thread_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/IconItemSource.ets) -->
    

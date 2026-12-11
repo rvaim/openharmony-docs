@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces two transfer modes for Transferable objects (NativeBinding objects): shared mode supports cross-thread shared access, while transfer mode transfers object ownership and the original thread no longer has access permission, suitable for objects that require efficient transfer such as file descriptors and graphics resources."
-keywords: [Transferable object, NativeBinding object, shared mode, transfer mode, ownership transfer, file descriptor, graphics resource]
+kits: ["ArkTS Kit"]
+description: "Introduces the two transfer modes of Transferable objects (NativeBinding objects): the sharing mode supports cross-thread shared access, and the transfer mode transfers object ownership so that the original thread no longer has access permission. These modes apply to objects that require efficient transfer, such as file descriptors and graphics resources."
+keywords: [Transferable object, NativeBinding object, sharing mode, transfer mode, ownership transfer, file descriptor, graphics resource]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:52:12.598Z pushedAt=2026-11-12T13:37:54.277Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:12:31.121Z pushedAt=2026-12-11T09:20:19.876Z nl=1 -->
 
 
 A Transferable object, also known as a NativeBinding object, is a JS object that is bound to a C++ object, with the primary functionality provided by C++. Its JS object wrapper is allocated in the local heap of the virtual machine. During cross-thread communication, the same C++ object is reused. Compared with the pass-by-copy mode of JS objects, this method offers higher transfer efficiency. Therefore, NativeBinding objects that can be shared or transferred are also referred to as Transferable objects. You can also customize Transferable objects. For details, see [Multithreaded Operations with Custom Native Transferable Objects](napi-coerce-to-native-binding-object.md).
@@ -56,7 +56,7 @@ struct Index {
 
   private async loadImageFromThread(): Promise<void> {
     const resourceMgr = this.uiContext?.getHostContext()?.resourceManager;
-    // Here 'startIcon.png' is copied from media to the resources/rawfile folder in the project. Replace it with your own file,
+    // The 'startIcon.png' here needs to be copied by the developer from resources/base/media to the resources/rawfile folder in the project,
     // otherwise imageSource creation will fail and subsequent execution cannot proceed normally (the log will print "Failed to get RawFd").
     await resourceMgr?.getRawFd('startIcon.png').then(async rawFileDescriptor => {
       await taskpool.execute(loadPixelMap, rawFileDescriptor).then(pixelMap => {
@@ -72,7 +72,7 @@ struct Index {
         }
       }).catch((e: BusinessError) => {
         this.message = 'failed';
-           console.error(`taskpool execute loadPixelMap failed. Code: ${e.code}, message: ${e.message}`);
+        console.error(`taskpool execute loadPixelMap failed. Code: ${e.code}, message: ${e.message}`);
       });
     }).catch(() => {
       this.message = 'failed';
@@ -117,10 +117,10 @@ export async function loadPixelMap(rawFileDescriptor: resourceManager.RawFileDes
   imageSource.release();
   // Detach pixelMap from the original thread's reference after cross-thread transfer is complete.
   try {
-       pixelMap.setTransferDetached(true);
-     } catch (err) {
-       hilog.error(0x0000, 'testTag', 'Failed to set transferDetached. Cause: %{public}s', JSON.stringify(err));
-     }
+    pixelMap.setTransferDetached(true);
+  } catch (err) {
+    hilog.error(0x0000, 'testTag', 'Failed to set transferDetached. Cause: %{public}s', JSON.stringify(err));
+  }
   // Return the pixelMap to the main thread.
   return pixelMap;
 }

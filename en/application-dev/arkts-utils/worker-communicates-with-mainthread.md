@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Describes the real-time communication method between the Worker thread and the host thread: the host thread sends a request through postMessage, and the Worker parses the message in onmessage, invokes the corresponding method, and returns the result. This is suitable for scenarios where a single Worker executes multiple different tasks and returns results in a timely manner."
-keywords: [Worker communication, real-time messaging, postMessage, onmessage, host thread, message return, multi-task execution]
+kits: ["ArkTS Kit"]
+description: "Describes the instant messaging communication method between the Worker thread and the host thread: the host thread sends a request through postMessage, and the Worker parses the message in onmessage, invokes the corresponding method, and returns the result. This is suitable for scenarios where a single Worker executes multiple different tasks and returns results in a timely manner."
+keywords: [Worker communication, instant messaging, postMessage, onmessage, host thread, message return, multi-task execution]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:53:14.819Z pushedAt=2026-11-12T13:39:11.946Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:13:22.029Z pushedAt=2026-12-11T09:21:02.594Z nl=1 -->
 
 
 In ArkTS, Worker differs from TaskPool to a certain extent: it has a quantity limit but can exist for a long time. A [Worker](worker-introduction.md) may execute multiple different tasks, and the execution duration or return result of each task may differ. The host thread needs to call different methods in the Worker as appropriate, while the Worker needs to return results to the host thread in a timely manner.

@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Describes the cross-language interaction capability between ArkTS and C/C++, implemented based on the Node-API specification extension. It supports developers in developing and encapsulating Native modules, and importing so libraries on the ArkTS side to implement cross-language calls."
 keywords: [ArkTS, cross-language interaction, Node-API, C/C++, Native module, module import, so library, cross-language call]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=da641289f51d20c4f9fd6f0614d722cdc941f200 translatedAt=2026-11-06T10:15:39.000Z pushedAt=2026-11-09T08:58:35.444Z nl=1 -->
+<!-- md-trans-meta sourceCommit=49ad885ed21be0c8eadab4966eea1878c9642c6f translatedAt=2026-12-09T08:30:44.581Z pushedAt=2026-12-11T03:23:09.244Z nl=1 -->
 
 In addition to using ArkTS for development, you can also use Node-API to implement cross-language interaction between ArkTS and C/C++ (native).
 

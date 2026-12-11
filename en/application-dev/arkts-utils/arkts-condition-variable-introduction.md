@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Introduces the ArkTS asynchronous wait (ConditionVariable) capability, which implements the wait and wake-up mechanism for multithreaded asynchronous tasks through the ConditionVariable object. It supports wait, waitFor timeout waiting, and notifyAll and notifyOne wake-up operations to solve cross-thread task timing control problems."
-keywords: [asynchronous wait, ConditionVariable, wait and wake-up, multithreaded timing control, notifyAll, notifyOne, wait, waitFor, timeout wait]
+kits: ["ArkTS Kit"]
+description: "Asynchronous wait: implements multithreaded task wait and wake-up, supports wait and waitFor timeout waiting and notifyAll and notifyOne wake-up, and resolves cross-thread timing sequence control issues."
+keywords: [asynchronous wait, ConditionVariable, wait and wake-up, multithreaded timing sequence control, notifyAll, notifyOne, wait, waitFor, timeout waiting]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d802165dde49a731f0fcacc5a6108aec607634d1 translatedAt=2026-11-06T10:15:46.386Z pushedAt=2026-11-09T08:50:43.164Z nl=1 -->
+<!-- md-trans-meta sourceCommit=662139453cf05e5d991af91eebd41a5bcb8ed6c3 translatedAt=2026-12-09T08:30:29.025Z pushedAt=2026-12-11T03:20:35.530Z nl=1 -->
 
 ArkTS introduces the wait and wake-up capability for asynchronous tasks to solve the timing control problem of multithreaded tasks. Asynchronous tasks implement the wait and wake-up mechanism through the [ConditionVariable](../reference/apis-arkts/arkts-apis-arkts-utils-locks.md#conditionvariable18) object, which supports cross-thread reference passing.
 

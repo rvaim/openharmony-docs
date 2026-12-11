@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the feature comparison and usage of non-linear containers such as HashMap, HashSet, TreeMap, TreeSet, LightWeightMap, LightWeightSet, and PlainArray, covering the differences among hash, tree, and lightweight structures to help developers choose the appropriate key-value container."
-keywords: [non-linear container, HashMap, HashSet, TreeMap, TreeSet, LightWeightMap, LightWeightSet, PlainArray, key-value container]
+keywords: [nonlinear container, HashMap, HashSet, TreeMap, TreeSet, LightWeightMap, LightWeightSet, PlainArray, key-value container]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:41:19.506Z pushedAt=2026-11-12T08:46:00.912Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:59:06.398Z pushedAt=2026-12-11T08:33:24.141Z nl=1 -->
 
 
 Nonlinear containers, underpinned by hash tables or red-black trees, implement a data structure that enables quick lookup operations. There are several types of nonlinear containers: HashMap, HashSet, TreeMap, TreeSet, LightWeightMap, LightWeightSet, and PlainArray. The types of **key** and **value** in nonlinear containers comply with the ECMA standard.
