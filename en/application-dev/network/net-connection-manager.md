@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=620bf4182bcb799f841b76719b180bae2faedd52 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=eba1da8fb47c11d4fbaa74b96741a4845a7d6f76 translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## Introduction
 
@@ -69,7 +69,13 @@ The following describes the development procedure specific to each application s
    let TIMEOUT = 10 * NETWORK_CONNECTION_TIMEOUT;
    
    // Create a NetConnection object.
-   let conn = connection.createNetConnection(netSpecifier, TIMEOUT);
+   let conn: connection.NetConnection | undefined = undefined;
+   try {
+     conn = connection.createNetConnection(netSpecifier, TIMEOUT);
+   } catch (err) {
+     let error = err as BusinessError;
+     hilog.error(0x0000, 'testTag', `createNetConnection failed, code: ${error.code}, message: ${error.message}`);
+   }
    ```
 
 4. Call [on()](../reference/apis-network-kit/js-apis-net-connection.md#onnetavailable) to subscribe to desired events. You must pass in **type** and **callback**.
@@ -161,11 +167,16 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 <!-- @[monitor_default_network_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-const netConnection = connection.createNetConnection();
-/* Listen for changes of the default network */
-netConnection.on('netAvailable', (data: connection.NetHandle) => {
+try {
+  const netConnection = connection.createNetConnection();
+  /* Listen for changes of the default network */
+  netConnection.on('netAvailable', (data: connection.NetHandle) => {
   hilog.info(0x0000, 'testTag', JSON.stringify(data));
-});
+  });
+  } catch (err) {
+  let error = err as BusinessError;
+  hilog.error(0x0000, 'testTag', `createNetConnection failed, code: ${error.code}, message: ${error.message}`);
+  }
 ```
 ### Re-establishing the Network Connection When the Default Network Is Changed
 
@@ -197,7 +208,7 @@ function useSocket() {
   sock.connect(tcpConnectOptions, (err: BusinessError) => {
     if (err) {
       hilog.error(0x0000, 'testTag', 'connect fail: '+JSON.stringify(err));
-    // ···
+      // ...
       return;
     }
     hilog.info(0x0000, 'testTag', 'connect success');
@@ -214,33 +225,39 @@ function useSocket() {
 function socketSend(tcpSendOptions: socket.TCPSendOptions) {
   sock.send(tcpSendOptions).then(() => {
     hilog.info(0x0000, 'testTag', 'send success');
-    // ···
+    // ...
   }).catch((err: BusinessError) => {
     hilog.error(0x0000, 'testTag', 'send fail');
-    // ···
+    // ...
   });
 }
 
 function socketTest() {
-  const netConnection = connection.createNetConnection();
+  let netConnection: connection.NetConnection | undefined = undefined;
+try {
+  netConnection = connection.createNetConnection();
+} catch (err) {
+  let error = err as BusinessError;
+  hilog.error(0x0000, 'testTag', `createNetConnection failed, code: ${error.code}, message: ${error.message}`);
+}
   // The original socket becomes invalid if the network is disconnected due to network switching. In this case, you need to create a new socket.
-  netConnection.on('netAvailable', (netHandle: connection.NetHandle) => {
+  netConnection?.on('netAvailable', (netHandle: connection.NetHandle) => {
     hilog.info(0x0000, 'testTag', 'default network changed: ' + JSON.stringify(netHandle));
     sock.close();
     sock = socket.constructTCPSocketInstance();
     // Send data over the socket.
     useSocket();
   });
-// ···
+  // ...
     // Register an observer for network status changes.
-    netConnection.register((error: BusinessError) => {
+    netConnection?.register((error: BusinessError) => {
       if (error) {
         hilog.error(0x0000, 'testTag', 'register fail: ' + JSON.stringify(error));
       } else {
         hilog.info(0x0000, 'testTag', 'register success');
       }
     });
-    // ···
+    // ...
 }
 ```
 
@@ -262,6 +279,7 @@ Close the original socket and re-establish a socket connection when the default 
    // Import the connection namespace from @kit.NetworkKit.
    import { connection } from '@kit.NetworkKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
    // ...
        // Call getAllNets to obtain the list of all connected networks via Array<NetHandle>.
        connection.getAllNets().then((data: connection.NetHandle[]) => {
@@ -271,6 +289,8 @@ Close the original socket and re-establish a socket connection when the default 
            GlobalContext.getContext().netList = data;
            // ...
          }
+       }).catch((error: BusinessError) => {
+         hilog.error(0x0000, 'testTag', 'getAllNets error: ' + JSON.stringify(error));
        });
    ```
 ## Querying the Connection Information of the Default Network or the Specified Network
@@ -288,13 +308,14 @@ Close the original socket and re-establish a socket connection when the default 
     // Import the connection namespace from @kit.NetworkKit.
     import { connection } from '@kit.NetworkKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
     // ...
         let netHandleInfo:connection.NetHandle|null = null;
         // Call getDefaultNet to obtain the default data network (NetHandle).
         connection.getDefaultNet().then((data: connection.NetHandle) => {
           if (data.netId == 0) {
             hilog.error(0x0000, 'testTag', `don't have defaultNet`);
-            // If no default network exists, the netid in the obtained netHandler is 0. Handle this exceptional case separately.
+            // If there is no default network, the returned NetHandle has a netId of 0. Handle this case separately.
             return;
           }
           if (data) {
@@ -342,13 +363,17 @@ Close the original socket and re-establish a socket connection when the default 
                     hilog.info(0x0000, 'testTag', JSON.stringify('NET_CAPABILITY_VALIDATED'));
                   }
                 }
-              });
+              }).catch((error: BusinessError) => {
+                hilog.error(0x0000, 'testTag', 'getNetCapabilities error: ' + JSON.stringify(error));
+              });    
             // Obtain connection information for netHandle. Call this after obtaining a valid netHandle.
             connection.getConnectionProperties(netHandleInfo).then((data: connection.ConnectionProperties) => {
               hilog.info(0x0000, 'testTag', 'getConnectionProperties get data: ' + JSON.stringify(data));
             })
           }
-        });
+        }).catch((error: BusinessError) => {
+          hilog.error(0x0000, 'testTag', 'getDefaultNet error: ' + JSON.stringify(error));
+        });    
       // ...
     ```
     
@@ -397,10 +422,12 @@ If an application needs to check whether the current network supports Internet a
 
 2. Use the default network to resolve the host name to obtain the list of all IP addresses.
    
-   Call [getDefaultNetSync](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9) to obtain **netHandle** of the default network. If **netHandle** is valid, call [getNetCapabilitiesSync](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilitiessync10) to obtain the capability information of the corresponding network via **networkCap** and determine whether Internet access is supported.
+   Call [getDefaultNetSync](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9) to obtain the default network's **netHandle**. If the handle is valid, call [getNetCapabilitiesSync](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilitiessync10) to obtain the capabilities of that network. Check the **networkCap** array to determine whether the network is available.
    
-   **NET_CAPABILITY_CHECKING_CONNECTIVITY** indicates that a network connectivity check is in progress. The network connectivity verification is successful if the network connectivity check is complete and **NET_CAPABILITY_VALIDATED** is contained in **networkCap**.
-
+   **NET_CAPABILITY_CHECKING_CONNECTIVITY** indicates that the system is checking connectivity and has not yet determined whether the network is available.
+   
+   **NET_CAPABILITY_VALIDATED** indicates that the network passed the connectivity check. If **networkCap** contains **NET_CAPABILITY_VALIDATED** but not **NET_CAPABILITY_CHECKING_CONNECTIVITY**, the check is complete and the network can access the Internet.
+   
     <!-- @[NetConnection_manage_case_default_net_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/DefaultNetSyncBtn.ets) -->
     
     ``` TypeScript

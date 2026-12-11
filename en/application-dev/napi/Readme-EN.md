@@ -5,9 +5,10 @@
 <!--Designer: @fang-jinxu-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=e1179fcf9f901221cede77c428024df1bad69e0a translatedAt=2026-11-09T08:52:17.276Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f71a85ffa110140b2d301b0df49d47f80cfb7684 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 - [About This Kit](ndk-development-overview.md)
+- [Samples for NDK Development](napi-samples.md)
 - [Creating an NDK Project](create-with-ndk.md)
 - Building an NDK Project<!--build-with-ndk-->
   - [Overview](build-with-ndk-overview.md)
@@ -19,6 +20,7 @@
   - C/C++ Standard Library<!--c-cpp-->
     - [C/C++ Library Mechanisms](c-cpp-overview.md)
     - [Using fdsan](fdsan.md)
+    - [Using thread_local to Manage Thread-Specific Data](thread-private-data.md)
   - Using Node-API for ArkTS/JS and C/C++ Language Interaction<!--using-napi-interaction-with-cpp-->
     - [Node-API Overview](napi-introduction.md)
     - [Node-API Status Codes](napi-status-introduction.md)
@@ -51,6 +53,7 @@
       - [Thread Safety Development Using Node-API](use-napi-thread-safety.md)
       - [Wrapping a Native Object in an ArkTS Object](use-napi-object-wrap.md)
       - [Wrapping a Native Object in a Sendable ArkTS Object](use-sendable-napi.md)
+      - [Sharing a Node-API Module Across Workers and TaskPool Tasks](use-napi-shared-module.md)
       - [Creating an ArkTS Runtime Environment Using Node-API](use-napi-ark-runtime.md)
       - [Loading a Module in the Main Thread Using Node-API](use-napi-load-module.md)
       - [Running or Stopping an Event Loop in an Asynchronous Thread Using Node-API Extension APIs](use-napi-event-loop.md)

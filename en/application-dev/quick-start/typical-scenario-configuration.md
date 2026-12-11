@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Explains how to create static home screen shortcuts from a resource configuration file and module.json5 metadata. Touch and hold the app icon to open a feature such as the camera or a new note."
+keywords: [static shortcuts, shortcuts, home screen shortcuts, metadata, module.json5, shortcutManager, touch and hold, direct access, shortcutId]
+doctype: guide
+status: active
+---
 # Creating a Static Shortcut of the Application
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e33c5f913340840a3daa57b4aa0b496975e80882 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 With applications getting more feature-packed, it becomes tougher for users to find and use specific features. To make things smoother, you can create home screen shortcuts for popular features in your application, allowing for quick application launch and direct access to these features. Typical feature shortcuts include "Quick Photo" in camera applications, "Create Note" in note applications, and frequently used location navigation in map applications. All of these shortcuts enable users to quickly access specific feature pages, greatly improving operation efficiency and making users more reliant on the application. You can also create shortcuts to meet personalized workflow and preference needs. For details about how to configure shortcuts, see [How to Configure](#how-to-configure). For details about shortcut management, see [shortcutManager Module](../reference/apis-ability-kit/js-apis-shortcutManager.md).
 
@@ -110,4 +117,4 @@ After installing the application, long press the icon on the home screen. The sh
 
 ## Hiding Shortcuts
 
-You can use the [setShortcutVisibleForSelf](../reference/apis-ability-kit/js-apis-shortcutManager.md#shortcutmanagersetshortcutvisibleforself) API to hide or display shortcuts.
+Starting from API version 20, you can use [setShortcutVisibleForSelf](../reference/apis-ability-kit/js-apis-shortcutManager.md#shortcutmanagersetshortcutvisibleforself) to show or hide a specific shortcut for the current application.

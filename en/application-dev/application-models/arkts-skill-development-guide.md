@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / Program Framework Service"]
+description: "Describes the Skill capability provided by Ability Kit since API version 26. Developers use the Skill description file and ArkTS entry script to expose in-app business capabilities for the system agent to call."
+keywords: [Skill, ArkTS script, scriptManager, agent, capability externalization, skillProfiles, SKILL.md, Ability Kit, intent match]
+doctype: guide
+status: active
+---
 # Application Skill Development Guide Based on ArkTS Scripts
 
 <!--Kit: Ability Kit-->
@@ -6,13 +13,13 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=af64c779c59999967ab1c05fa09e8a4aba766c81 translatedAt=2026-11-02T13:52:41.457Z pushedAt=2026-11-03T08:14:19.609Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-09T07:42:30.496Z pushedAt=2026-12-10T09:25:21.232Z nl=1 -->
 
 ## Overview
 
-Starting from API version 26.0.0, Ability Kit supports exposing in-app business capabilities as Skills for invocation by the system intelligence agent. A Skill provides a declarative capability externalization mechanism: developers organize the business capabilities within an app that can be invoked externally into several capability units. Each unit consists of a description file (declaring its trigger scenarios, input parameter constraints, and return value contract) and an ArkTS entry script (bridging external invocations to the existing business implementation within the app), and is bound to the running context of a specified Ability through module configuration. At runtime, the system intelligence agent performs semantic matching of "intent-capability" based on the description file and converts the result into a natural language reply for the user.
+Starting from API version 26.0.0, Ability Kit supports exposing in-app business capabilities as Skills for invocation by the system agent. A Skill provides a declarative capability externalization mechanism: developers organize the business capabilities within an app that can be invoked externally into several capability units. Each unit consists of a description file (declaring its trigger scenarios, input parameter constraints, and return value contract) and an ArkTS entry script (bridging external invocations to the existing business implementation within the app), and is bound to the running context of a specified Ability through module configuration. At runtime, the system agent performs semantic matching of "intent-capability" based on the description file and converts the result into a natural language reply for the user.
 
-Through Skills, developers can expose app capabilities to the system intelligence agent with a thin wrapper without modifying the existing business implementation; the system intelligence agent does not need to understand the internal implementation of each app and can complete scheduling relying solely on the unified declarative contract.
+Through Skills, developers can expose app capabilities to the system agent with a thin wrapper without modifying the existing business implementation; the system agent does not need to understand the internal implementation of each app and can complete scheduling relying solely on the unified declarative contract.
 > **Note:**
 >
 > Only the Stage model is supported; the FA model is not available.
@@ -90,7 +97,7 @@ The following uses the "Music Assistant Skill (`example-org-music-assistant`)" a
 
 3. Implement the ArkTS script.
 
-   The ArkTS entry script (`MusicSkill.ets`) serves as a thin adaptation layer in the Skill invocation chain. It forwards the string parameters passed in by the system intelligence agent to the existing in-app business implementation, and returns the business execution result according to the contract declared in SKILL.md. The `MusicPlayer` it calls is an existing business implementation of the application and has no coupling with the Skill mechanism itself, so its internal logic is not elaborated in this section.
+   The ArkTS entry script (`MusicSkill.ets`) serves as a thin adaptation layer in the Skill invocation chain. It forwards the string parameters passed in by the system agent to the existing in-app business implementation, and returns the business execution result according to the contract declared in SKILL.md. The `MusicPlayer` it calls is an existing business implementation of the application and has no coupling with the Skill mechanism itself, so its internal logic is not elaborated in this section.
 
    3.1 Import Skill-related interfaces.
 
@@ -183,7 +190,7 @@ The following uses the "Music Assistant Skill (`example-org-music-assistant`)" a
 
    3.5 Construct ExecuteResult according to the contract and return it.
 
-   After the business execution is complete, encapsulate the result as [ExecuteResult](../reference/apis-ability-kit/js-apis-app-ability-scriptManager.md#executeresult) and return it to the system intelligence agent by calling [completeArkTSScriptInApp](../reference/apis-ability-kit/js-apis-app-ability-scriptManager.md#scriptmanagercompletearktsscriptinapp). The returned content should be consistent with the branch declared in the "execution return value" section of SKILL.md.
+   After the business execution is complete, encapsulate the result as [ExecuteResult](../reference/apis-ability-kit/js-apis-app-ability-scriptManager.md#executeresult) and return it to the system agent by calling [completeArkTSScriptInApp](../reference/apis-ability-kit/js-apis-app-ability-scriptManager.md#scriptmanagercompletearktsscriptinapp). The returned content should be consistent with the branch declared in the "execution return value" section of SKILL.md.
 
    <!-- @[music_skill_branch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/bmsSample/ArktsSkillDevelopmentGuide/entry/skills/example-org-music-assistant/scripts/MusicSkill.ets) -->
    
@@ -238,7 +245,7 @@ The following uses the "Music Assistant Skill (`example-org-music-assistant`)" a
 
    4.1 Write the metadata (YAML Front Matter).
 
-   Use YAML Front Matter at the top of the file to declare `name` and `description`. Among them, `name` must be exactly consistent with the Skill directory name and `skillProfiles[].name` in `module.json5`; `description` should concisely describe the capability scope and serve as the key basis for the system intelligence to perform initial Skill filtering.
+   Use YAML Front Matter at the top of the file to declare `name` and `description`. Among them, `name` must be exactly consistent with the Skill directory name and `skillProfiles[].name` in `module.json5`; `description` should concisely describe the capability scope and serve as the key basis for the system agent to perform initial Skill filtering.
 
    ```text
    ---
@@ -283,7 +290,7 @@ The following uses the "Music Assistant Skill (`example-org-music-assistant`)" a
    )
    ```
 
-    The core of the Schema lies in the `args` subobject, which defines the input parameter structure that the system intelligence agent can fill in. `playMusicByName` supports filling in either "song name" or "singer", so an `anyOf` constraint is used to ensure that at least one of them is included:
+    The core of the Schema lies in the `args` subobject, which defines the input parameter structure that the system agent can fill in. `playMusicByName` supports filling in either "song name" or "singer", so an `anyOf` constraint is used to ensure that at least one of them is included:
 
    ```json
    "args": {

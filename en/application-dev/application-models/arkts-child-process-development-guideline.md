@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / Program Framework Service"]
+description: "Guides developers to create child processes through ArkTS APIs to isolate time-consuming tasks, compares the interface selection and capability differences of three child process creation methods, and provides complete development examples."
+keywords: [ArkTS child process, childProcessManager, startChildProcess, startArkChildProcess, startNativeChildProcess, ChildProcess, process isolation, multitasking]
+doctype: guide
+status: active
+---
+
 # Child Process Development Guide (ArkTS)
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -5,7 +13,7 @@
 <!--Designer: @jsjzju-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=d8d5f4c1f966c7814e24a47d5d7dfb3a096abfae translatedAt=2026-11-02T13:26:41.964Z pushedAt=2026-11-03T08:04:20.446Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a4c0c0d88f5af4167236810a1cdd831f76f03b5c translatedAt=2026-12-09T07:41:47.012Z pushedAt=2026-12-10T08:58:48.959Z nl=1 -->
 
 ## Overview
 
@@ -72,6 +80,7 @@ To create an [ArkTS child process](ability-terminology.md#arkts-child-process) t
     
     ``` TypeScript
     import { childProcessManager } from '@kit.AbilityKit';
+    // ...
     import { BusinessError } from '@kit.BasicServicesKit';
     import DemoProcessNoArg from '../process/DemoProcessNoArg';
     // ...
@@ -118,6 +127,7 @@ To create an [ArkTS child process](ability-terminology.md#arkts-child-process) t
     
     ``` TypeScript
     import { childProcessManager } from '@kit.AbilityKit';
+    // ...
     import { BusinessError } from '@kit.BasicServicesKit';
     import DemoProcessNoArg from '../process/DemoProcessNoArg';
     // ...
@@ -195,7 +205,8 @@ To create an ArkTS child process through the [startArkChildProcess](../reference
     <!-- @[arkts_child_process_arg](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/ArkTsChildProcess/entry/src/main/ets/pages/Index.ets) --> 
     
     ``` TypeScript
-    import { common, ChildProcessArgs, ChildProcessOptions, childProcessManager } from '@kit.AbilityKit';
+    import { childProcessManager } from '@kit.AbilityKit';
+    import { common, ChildProcessArgs, ChildProcessOptions } from '@kit.AbilityKit';
     import { BusinessError } from '@kit.BasicServicesKit';
     // ...
     import DemoProcessArg from  '../process/DemoProcessArg';

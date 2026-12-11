@@ -8,13 +8,13 @@ status: active
 
 # Creating and Destroying a Critical Scope and Accessing String Content Using Node-API Extension APIs
 
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
 <!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3c06847f05c6154f9d2766df2050031a219b3d6e translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 The Node-API extension APIs **napi_open_critical_scope** and **napi_close_critical_scope** are used to open and close a critical scope, respectively.
 

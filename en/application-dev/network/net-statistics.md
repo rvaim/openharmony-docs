@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=399a9878312d58ff8c5c91bed5439ca285e92651 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b85bf756fccf804c024ff342fb15642a59e6484 translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## Introduction
 
@@ -73,12 +73,18 @@ The following describes the development procedure specific to each application s
      hilog.info(0x0000, 'testTag', JSON.stringify(stats));
      // ...
    })
+   .catch((err: BusinessError) => {
+     this.logMessage = `Failed to get cellular downstream traffic: ${JSON.stringify(err)}`;
+   });
    // ...
    // Obtain the real-time uplink data traffic of the cellular network.
    statistics.getCellularTxBytes().then((stats: number) => {
      hilog.info(0x0000, 'testTag', JSON.stringify(stats));
      // ...
    })
+   .catch((err: BusinessError) => {
+     this.logMessage = `Failed to get cellular upstream traffic: ${JSON.stringify(err)}`;
+   });
    // ...
    ```
 4. Obtain the traffic data of all NICs.

@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Explains how to reduce package size by converting a HAR project to an HSP project. Covers changing type in module.json5, adding pages, removing consumerFiles, and replacing the build task in hvigorfile.ts."
+keywords: [HAR to HSP, module.json5, type shared, deliveryWithInstall, pages, hvigorfile.ts, hspTasks, consumerFiles, main_pages]
+doctype: guide
+status: active
+---
 # Converting HAR to HSP
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Currently, the HAR has a problem with duplicate packaging, leading an oversize application package. To fix this problem, you can convert the HAR to the HSP by changing the configuration items.
 

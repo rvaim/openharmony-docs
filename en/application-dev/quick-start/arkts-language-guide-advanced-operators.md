@@ -1,7 +1,7 @@
 ---
 kits: ["ArkTS Kit"]
-description: "Concepts and usage of ArkTS advanced operators, including bitwise, compound assignment, type-checking, spread, and rest operators, with an operator precedence table and ArkTS constraints."
-keywords: [ArkTS, advanced operators, bitwise operators, compound assignment operators, type-checking operators, spread operator, operator precedence]
+description: "Explains ArkTS advanced operators, including bitwise, compound assignment, logical assignment, type-checking, spread, and rest operators, with a precedence table and ArkTS constraints."
+keywords: [ArkTS, advanced operators, bitwise operators, compound assignment operators, logical assignment operators, type-checking operators, spread operators, operator precedence]
 doctype: guide
 status: active
 ---
@@ -13,13 +13,13 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.208Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
-The [Basic Operators](arkts-language-guide-basic-operators.md) chapter introduces common operators for assignment, arithmetic, comparison, and logic. This chapter further introduces bitwise operators, compound assignment operators, type-checking operators, spread and rest operators, and the precedence and associativity of advanced operators.
+The [Basic Operators](arkts-language-guide-basic-operators.md) chapter introduces common operators for assignment, arithmetic, comparison, and logic. This chapter further introduces bitwise operators, compound assignment operators (arithmetic and bitwise), logical assignment operators, type-checking operators, spread and rest operators, and operator precedence and associativity.
 
 ## Bitwise Operators
 
-Bitwise operators directly manipulate the binary bits of integers and are commonly used for permission flag management, data compression, encryption and decryption, and performance-sensitive mathematical computation. For example, use bitwise OR to combine permissions (`READ | WRITE`), bitwise AND to check permissions (`flags & READ`), and bitwise XOR to toggle flags (`flags ^ TOGGLE`). Bitwise operations are widely used in low-level and system programming, but are rarely used directly in everyday business logic.
+Bitwise operators act directly on the binary bits of integer values. Common uses include permission flags, data compression, encryption and decryption, and performance-sensitive calculations. For example, use bitwise OR (`READ | WRITE`) to combine permissions, bitwise AND (`flags & READ`) to check a permission, or bitwise XOR (`flags ^ TOGGLE`) to toggle a flag. Bitwise operations are common in low-level development and systems programming, but less common in application logic.
 
 ### Bitwise AND (&)
 
@@ -120,7 +120,7 @@ bitNotValue = bitNotValue & ~FLAG;  // Clear bit 1: 0b101.
 
 ### Left Shift Operator (<<)
 
-The left shift operator shifts the binary bits of an integer to the left by a specified number of positions, which is equivalent to multiplying by a power of 2.
+The left shift operator shifts the binary bits of an integer to the left by a specified number of positions, which is equivalent to multiplying by a power of 2. Bitwise operations first convert the operand to a 32-bit signed integer according to ToInt32, and the shift count is taken modulo 32 (for example, `x << 32` is equivalent to `x << 0`). The equivalence above holds only under these conditions.
 
 <!-- @[left_shift](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -141,7 +141,7 @@ let quadrupled: number = base << 2;  // 40
 
 ### Right Shift Operator (>>)
 
-The right shift operator shifts the binary bits of an integer to the right by a specified number of positions, which is equivalent to dividing by a power of 2.
+The right shift operator shifts the binary bits of an integer to the right by a specified number of positions, which is equivalent to dividing by a power of 2. As with left shift, the operand is first converted to a 32-bit signed integer according to ToInt32, and the shift count is taken modulo 32. Under these conditions, shifting right by n bits is equivalent to dividing by 2^n and rounding toward negative infinity.
 
 <!-- @[right_shift](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -166,7 +166,7 @@ let quarter: number = total >> 2;  // 25
 
 ### Unsigned Right Shift Operator (>>>)
 
-The unsigned right shift operator shifts the integer's binary bits to the right and pads zeros on the left. The difference from `>>` is that `>>` preserves the sign bit (padding 1s on the left for negative numbers), while `>>>` pads zeros on the left regardless of the sign. A common use is to convert a floating-point number to a 32-bit unsigned integer via `>>> 0`.
+The unsigned right shift operator shifts the integer's binary bits to the right and pads zeros on the left. The difference from `>>` is that `>>` preserves the sign bit (padding 1s on the left for negative numbers), while `>>>` pads zeros on the left regardless of the sign. A common use is to convert a floating-point number to a 32-bit unsigned integer via `>>> 0` using ToUint32 modulo conversion. The result is still of type `number`.
 
 <!-- @[unsigned_right_shift](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -191,29 +191,42 @@ function toUnsigned(value: number): number {
 
 ## Compound Assignment Operators
 
-Compound assignment operators combine an operation and an assignment into a single operation.
+Compound assignment operators combine a binary operation and assignment into one step as shorthand for `variable = variable op expression`. They include arithmetic operators (`+=`, `-=`, `*=`, `/=`, `%=`, `**=`) and bitwise operators (`&=`, `|=`, `^=`, `<<=`, `>>=`, `>>>=`).
 
-### Syntax of Compound Assignment
+### Arithmetic Compound Assignment
 
-Compound assignment operators combine a binary operation and assignment into one step, as shorthand for `x = x op y`. Arithmetic operators include `+=`, `-=`, `*=`, `/=`, `%=`, and `**=`; bitwise operators include `&=`, `|=`, `^=`, `<<=`, `>>=`, and `>>>=`; logical operators include `??=`, `||=`, and `&&=`.
+Arithmetic compound assignment combines an arithmetic operation and assignment, commonly for accumulation and concatenation.
 
-``` TypeScript
-variable operator= expression
-Equivalent to: variable = variable operator expression
-```
-
-<!-- @[compound_assignment_basics](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
+<!-- @[compound_assignment_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
-let compoundA: number = 10;
-compoundA += 5;
-console.info(`${compoundA}`);  // 15
-compoundA -= 3;
-console.info(`${compoundA}`);  // 12
-compoundA *= 2;
-console.info(`${compoundA}`);  // 24
-compoundA /= 4;
-console.info(`${compoundA}`);  // 6
+// Addition assignment
+let total: number = 100;
+total += 50;  // 150
+
+// String concatenation assignment
+let compoundMessage: string = 'Hello';
+compoundMessage += ' World';  // 'Hello World'
+
+// Subtraction assignment
+let balance: number = 1000;
+balance -= 200;  // 800
+
+// multiplication assignment
+let price: number = 10;
+price *= 2;  // 20
+
+// division assignment
+let amount: number = 100;
+amount /= 4;  // 25
+
+// modulo assignment
+let compoundValue: number = 17;
+compoundValue %= 5;  // 2
+
+// exponentiation assignment
+let compoundBase: number = 2;
+compoundBase **= 4;  // 16
 ```
 
 ### Bitwise Compound Assignment
@@ -245,66 +258,39 @@ compoundValue >>= 1;  // compoundValue = compoundValue >> 1 = 10
 compoundValue >>>= 1;  // compoundValue = compoundValue >>> 1 = 5
 ```
 
-### Arithmetic Compound Assignment
+## Logical Assignment Operators
 
-Arithmetic compound assignment includes `+=`, `-=`, `*=`, `/=`, `%=`, and `**=`, which assign the result of an arithmetic operation directly to the left operand.
+Logical assignment operators (`??=`, `||=`, `&&=`) combine logical operations and assignment. Their semantics match the corresponding `??`, `||`, and `&&` operators, retaining short-circuit behavior: the right-hand expression is evaluated only when assignment is needed. Evaluation follows JavaScript truthy/falsy semantics: `false`, `0`, `-0`, `NaN`, `''` (the empty string), `null`, and `undefined` are falsy in a Boolean context; all other values are truthy. The logical and nullish coalescing operators in [Basic Operators](arkts-language-guide-basic-operators.md) use the same semantics.
 
-<!-- @[compound_assignment_arithmetic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
+- `a ??= b`: assigns `b` to `a` only when `a` is `null` or `undefined`.
+- `a ||= b`: assigns `b` to `a` only when `a` is falsy.
+- `a &&= b`: assigns `b` to `a` only when `a` is truthy.
 
-``` TypeScript
-// Addition assignment
-let compoundTotal: number = 100;
-compoundTotal += 50;
-console.info(`${compoundTotal}`);  // 150
-
-// Subtraction assignment
-let balance: number = 1000;
-balance -= 200;
-console.info(`${balance}`);  // 800
-
-// Multiplication assignment
-let price: number = 10;
-price *= 2;
-console.info(`${price}`);  // 20
-
-// Division assignment.
-let amount: number = 100;
-amount /= 4;
-console.info(`${amount}`);  // 25
-
-// Modulo assignment.
-let compoundValue2: number = 17;
-compoundValue2 %= 5;
-console.info(`${compoundValue2}`);  // 2
-
-// Exponentiation assignment.
-let compoundBase: number = 2;
-compoundBase **= 4;
-console.info(`${compoundBase}`);  // 16
-```
-
-### Logical Compound Assignment
-
-Logical compound assignment includes `??=` (nullish assignment), `||=` (logical OR assignment), and `&&=` (logical AND assignment). These operators combine a logical operation and assignment while retaining the short-circuit behavior of the corresponding logical operator: the right-hand expression is evaluated only when assignment is needed.
-
-- `x ??= y`: assigns `y` to `x` only when `x` is `null` or `undefined`.
-- `x ||= y`: assigns `y` to `x` only when `x` is a [falsy value](arkts-language-guide-basic-operators.md#logical-assignment-operators---).
-- `x &&= y`: assigns `y` to `x` only when `x` is truthy.
-
-<!-- @[logical_operation_compound_assignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
+<!-- @[logical_assignment_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
 // ??= assigns only when the left operand is null or undefined.
-let logicAssignConfig: string | null = null;
-logicAssignConfig ??= 'default';  // "default"
+let configValue: string | null = null;
+configValue ??= 'default';  // "default" (the original value is null, so assignment occurs)
+
+let timeout: number | null = 0;
+timeout ??= 3000;  // 0 (0 is a valid value, so no assignment occurs)
 
 // ||= assigns only when the left operand is falsy.
-let logicAssignLabel: string = '';
-logicAssignLabel ||= 'unnamed';  // "unnamed"
+let label: string = '';
+label ||= 'unnamed';  // "unnamed" ('' is falsy, so assignment occurs)
 
 // &&= assigns only when the left operand is truthy.
-let logicAssignCount: number = 10;
-logicAssignCount &&= logicAssignCount * 2;  // 20
+let logicalCount: number = 10;
+logicalCount &&= logicalCount * 2;  // 20 (10 is truthy, so assignment occurs)
+
+// Short-circuit behavior: the right-hand expression is not evaluated unless the left-side condition is met.
+let cache: string | null = 'cached';
+function loadFromDisk(): string {
+  console.info('Perform disk read');
+  return 'loaded';
+}
+cache ??= loadFromDisk();  // "cached" (not null, so loadFromDisk is not called)
 ```
 
 ## Type-Checking Operators
@@ -314,15 +300,15 @@ The type-checking operators `typeof` and `instanceof` check the actual type of a
 - `typeof value === 'string'`: checks whether `value` is of type `string` (similarly for primitive types such as `number` and `boolean`).
 - `pet instanceof Dog`: checks whether `pet` is an instance of the `Dog` class.
 
-For details about type checking and type guards, see [Types](arkts-language-guide-types.md#type-guards).
+For details about type checking and type guards, see [Type System](arkts-language-guide-types.md#type-guards).
 
 ## Spread and Rest Operators
 
-The spread operator (...) expands array elements into individual elements for merging, copying, and argument passing. The rest operator (...) collects multiple arguments into an array.
+The `...` token has two meanings based on where it appears. In an array literal or function call argument list, it is the spread operator. Before the last formal parameter in a function declaration, it denotes a rest parameter.
 
 ### Array Spread Operator
 
-The spread operator (...) expands array elements into individual elements for copying, merging, and passing arguments.
+The array spread operator (`...`) expands an array's elements into an array literal or an argument list. Common uses include copying or merging arrays and passing arguments to a rest parameter. ArkTS supports spreading arrays, `Array` subclasses, and `TypedArray` values only to pass them to a rest parameter or copy them into an array literal. It does not support object spread.
 
 <!-- @[spread_operator_array](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -362,7 +348,7 @@ let min: number = Math.min(...spreadArr2);  // 4
 
 ### Rest Parameter Operator
 
-The rest parameter operator (...) collects multiple parameters into an array and is used to handle a variable number of parameters.
+The rest parameter operator (`...`) handles a variable number of arguments. ArkTS does not support destructuring assignment for arrays or objects, so you cannot extract array elements with a rest element in a destructuring pattern. Use index access and `slice()` instead, as shown below.
 
 <!-- @[rest_parameters](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -383,11 +369,11 @@ function greet(greeting: string, ...names: string[]): string {
   return `${greeting}, ${names.join(', ')}!`;
 }
 
-console.info(`${greet('Hello', 'Alice', 'Bob', 'Charlie')}`);  // 'Hello, Alice, Bob, Charlie!'
+console.info(`${greet('Hello', 'Alice', 'Bob', 'Charlie')}`);  // Hello, Alice, Bob, Charlie!
 
-// Rest element in array destructuring
+// Rest elements in array destructuring: restriction and alternative.
 let arr: number[] = [1, 2, 3, 4, 5];
-// ArkTS does not support destructuring assignment. Extract it manually.
+// ArkTS does not support array or object destructuring assignment. Extract the elements manually.
 let first: number = arr[0] ?? 0;
 let rest: number[] = arr.slice(1);
 console.info(`${first}`);  // 1
@@ -406,9 +392,9 @@ restProcess('a', 'b', 'c', 'd', 'e');
 // Remaining: c, d, e
 ```
 
-## Precedence and Associativity of Advanced Operators
+## Operator Precedence and Associativity
 
-Operator precedence determines the evaluation order of different operators, while associativity determines the evaluation direction of operators at the same precedence level (left to right or right to left). The following table summarizes the precedence and associativity of common ArkTS operators, from highest to lowest precedence. It covers the bitwise, type-checking, and compound assignment operators introduced in this chapter, as well as common operators introduced in [Basic Operators](arkts-language-guide-basic-operators.md):
+Operator precedence determines the evaluation order of different operators, while associativity determines the evaluation direction of operators at the same precedence level (left to right or right to left). The following table summarizes the precedence and associativity of common ArkTS operators, from highest to lowest precedence. It covers the bitwise, type-checking, compound assignment, and logical assignment operators introduced in this chapter, as well as common operators introduced in [Basic Operators](arkts-language-guide-basic-operators.md):
 
 | Precedence | Operator | Description | Associativity |
 | ------ | ------ | ---- | ------ |

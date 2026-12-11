@@ -1,11 +1,19 @@
+---
+kits: ["Ability Kit"]
+description: "Introduce how to use the Deep Linking mechanism to implement navigation between applications, covering the skills configuration of the target application's module.json5, URI parsing and obtaining, and initiating navigation through three methods: openLink, startAbility, and the Web component."
+keywords: [Deep Linking, navigation between applications, openLink, startAbility, skills label, uri matching, Web component, implicit Want]
+doctype: guide
+status: active
+---
 # Using Deep Linking for Application Redirection
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=f92d5a4fab1366fe913ccd9c81db56ab439390df translatedAt=2026-12-09T07:50:10.771Z pushedAt=2026-12-10T11:03:11.912Z nl=1 -->
 
 In Deep Linking, the system, based on the passed-in URI, searches for the application that meets the conditions from the locally installed applications and starts that application. If multiple applications are matched, a dialog box is displayed for users to select one of them.
 
@@ -21,10 +29,7 @@ Deep Linking searches for an application based on the URI matching rules in impl
 To be accessed by other applications, an application must configure the [skills](../quick-start/module-configuration-file.md#skills) field of the [module.json5 file](../quick-start/module-configuration-file.md).
 
 > **NOTE**
-> 
-> By default, the **skills** field contains a skill object, which is used to identify the application entry. Application redirection links should not be configured in this object. Instead, separate skill objects should be used. If there are multiple redirection scenarios, create different skill objects under **skills**. Otherwise, the configuration does not take effect.
-> 
-> In Deep Linking, the value of **scheme** should not start with **ohos**. Generally, it should also not use values like **https**, **http**, or **file**, which are already in use by system applications, as this may cause the link to match with the corresponding system application.
+> By default, the **skills** field contains a skill object, which is used to identify the application entry. Application navigation links should not be configured in this object. Instead, separate skill objects should be used. If there are multiple navigation scenarios, create different skill objects under **skills**. Otherwise, the configuration does not take effect. 
 
 
 A configuration example is as follows:
@@ -90,11 +95,15 @@ export default class DeepAbility extends UIAbility {
     let uri = want?.uri;
     if (uri) {
       // Parse the query parameter from the link. You can perform subsequent processing based on service requirements.
-      let urlObject = url.URL.parseURL(want?.uri);
-      let action = urlObject.params.get('action');
-      // For example, if action is set to showall, all programs are displayed.
-      if (action === 'showall') {
-        // ···
+      try {
+        let urlObject = url.URL.parseURL(want?.uri);
+        let action = urlObject.params.get('action');
+        // For example, when action is showall, display all programs.
+        if (action === 'showall') {
+          // ···
+        }
+      } catch (error) {
+        hilog.error(DOMAIN, 'testTag', 'Failed to parse URL: %{public}s', JSON.stringify(error));
       }
     }
   }
@@ -108,7 +117,7 @@ The following uses three cases to describe how to use [openLink()](../reference/
 
 ### Using openLink to Implement Application Redirection
 
-Pass in the URL of the target application into **link** of [openLink](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12), and set [appLinkingOnly](../reference/apis-ability-kit/js-apis-app-ability-openLinkOptions.md#openlinkoptions) in the **options** field to **false**.
+Pass the URL information of the target application in the link field of the [openLink()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) interface, and configure [appLinkingOnly](../reference/apis-ability-kit/js-apis-app-ability-openLinkOptions.md#openlinkoptions) in the options field to `false`.
 
 
 The sample code is as follows:
@@ -155,7 +164,7 @@ struct DeepOpenLinkIndex {
 
 ### Using startAbility() to Implement Application Redirection
 
-Pass in the target application's link into **want** of [startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability), which then uses [implicit Want](explicit-implicit-want-mappings.md#matching-rules-of-implicit-want) to trigger application redirection.
+The [startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) interface places the app link into a Want and triggers application navigation by calling the [implicit Want matching](explicit-implicit-want-mappings.md#matching-rules-of-implicit-want) method.
 
 
 The sample code is as follows:
@@ -200,7 +209,7 @@ struct DeepStartIndex {
 
 ### Using the Web Component to Implement Application Redirection
 
-You can use the **Web** component to implement application redirection in the callback function of [onLoadIntercept](../reference/apis-arkweb/arkts-basic-components-web-events.md#onloadintercept10).
+The Web component can implement application navigation in the callback function of [onLoadIntercept()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onloadintercept10).
 
 The sample code is as follows:
 
@@ -245,7 +254,7 @@ struct DeepWebIndex {
 
 Frontend page code:
 ```html
-// index.html
+<!-- index.html -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -253,9 +262,9 @@ Frontend page code:
 </head>
 <body>
 <h1>Hello World</h1>
-<!--Method 1: Bind window.open to implement redirection.-->;
+<!--Method 1: Bind window.open to implement redirection.-->
 <button class="doOpenLink" onclick="doOpenLink()">Redirect to application 1</button>
-<!--Method 2: Use a hyperlink for redirection.-->;
+<!--Method 2: Use a hyperlink for redirection.-->
 <a href="link://www.example.com">Redirect to application 2</a>
 </body>
 </html>

@@ -1,4 +1,13 @@
-# Using startAbilityByType to Start an Image Editing Application
+# Launching Image Editing Apps (startAbilityByType)
+
+<!--Kit: Ability Kit-->
+<!--Subsystem: AGC-->
+<!--Owner: @liusu23-->
+<!--Designer: @xukeke-->
+<!--Tester: @hid12719688-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1e671f9d0e58fe8ce494924b3b317be14049c8c4 translatedAt=2026-12-09T08:08:12.670Z pushedAt=2026-12-11T01:41:16.600Z nl=1 -->
+
 ## When to Use
 If an application does not have the image editing capability but needs to edit an image, it can call **startAbilityByType** to start the vertical domain panel that displays available image editing applications, which can be used to edit the image. An image editing application can use the PhotoEditorExtensionAbility to implement an image editing page and register the page with the image editing panel. In this way, its image editing capability is opened to other applications.
 
@@ -181,7 +190,7 @@ For details about the APIs, see [PhotoEditorExtensionAbility](../reference/apis-
 
     Set **type** to **photoEditor** and **srcEntry** to the code path of the PhotoEditorExtensionAbility.
 
-    ```json
+    ```json5
     {
       "module": {
         "extensionAbilities": [
@@ -240,7 +249,9 @@ On the UIAbility or UIExtensionAbility page, you can use **startAbilityByType** 
     } catch (e) {
       hilog.error(0x0000, TAG, `readImage failed:${e}`);
     } finally {
-      fileIo.close(file);
+      if (file) {
+        fileIo.close(file);
+      }
     }
    ```
 4. In the callback function of **startAbilityByType**, use **want.uri** to obtain the URI of the edited image and perform corresponding processing.
@@ -279,7 +290,7 @@ On the UIAbility or UIExtensionAbility page, you can use **startAbilityByType** 
     });
    ```
 
-Example 
+Example  
 ```ts
 import { common, wantConstant } from '@kit.AbilityKit';
 import { fileUri, picker } from '@kit.CoreFileKit';
@@ -323,33 +334,35 @@ struct Index {
     } catch(e) {
       hilog.error(0x0000, TAG, `readImage failed:${e}`);
     } finally {
-      fileIo.close(file);
+      if (file) {
+        fileIo.close(file);
+      }
     }
     return null;
   }
 
   // Select an image from Gallery.
   async photoPickerGetUri(): Promise<string> {
-	try {
-		let textInfo: photoAccessHelper.TextContextInfo = {
-			text: 'photo'
-		}
-		let recommendOptions: photoAccessHelper.RecommendationOptions = {
-			textContextInfo: textInfo
-		}
-		let options: photoAccessHelper.PhotoSelectOptions = {
-			MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
-			maxSelectNumber: 1,
-			recommendationOptions: recommendOptions
-		}
-		let photoPicker = new photoAccessHelper.PhotoViewPicker();
-		let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(options);
-		return photoSelectResult.photoUris[0];
-	} catch (error) {
-		let err: BusinessError = error as BusinessError;
-		hilog.error(0x0000, TAG, 'PhotoViewPicker failed with err: ' + JSON.stringify(err));
-	}
-	return "";
+    try {
+      let textInfo: photoAccessHelper.TextContextInfo = {
+        text: 'photo'
+      }
+      let recommendOptions: photoAccessHelper.RecommendationOptions = {
+        textContextInfo: textInfo
+      }
+      let options: photoAccessHelper.PhotoSelectOptions = {
+        MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
+        maxSelectNumber: 1,
+        recommendationOptions: recommendOptions
+      }
+      let photoPicker = new photoAccessHelper.PhotoViewPicker();
+      let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(options);
+      return photoSelectResult.photoUris[0];
+    } catch (error) {
+      let err: BusinessError = error as BusinessError;
+      hilog.error(0x0000, TAG, 'PhotoViewPicker failed with err: ' + JSON.stringify(err));
+    }
+    return "";
   }
 
   build() {
@@ -379,7 +392,9 @@ struct Index {
             } catch (e) {
               hilog.info(0x0000, TAG, `readImage failed:${e}`);
             } finally {
-              fileIo.close(file);
+              if (file) {
+                fileIo.close(file);
+              }
             }
           })
 

@@ -31,7 +31,7 @@ status: active
         JSVM_NAME_EXPECTED,                   /* 期待传入名字 */
         JSVM_FUNCTION_EXPECTED,               /* 期待传入函数类型 */
         JSVM_NUMBER_EXPECTED,                 /* 期待传入数字类型 */
-        JSVM_BOOL_EXPECTED,                   /* 期待传入布尔类型 */
+        JSVM_BOOLEAN_EXPECTED,                /* 期待传入布尔类型 */
         JSVM_ARRAY_EXPECTED,                  /* 期待传入数组类型 */
         JSVM_GENERIC_FAILURE,                 /* 通用失败状态 */
         JSVM_PENDING_EXCEPTION,               /* 挂起异常状态 */

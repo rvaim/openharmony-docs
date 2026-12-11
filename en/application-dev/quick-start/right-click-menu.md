@@ -5,7 +5,7 @@
 <!--Designer: @alone1985-->
 <!--Tester: @aimeechen728-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=2583699ed0911c786b3be3e9491f0736485d6f2e translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=05023acfb34a33686bf50d191e21a18537d6d40d translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 By configuring the context menu, an application can register custom menu items in the context menus of the desktop and File Manager. When a user clicks a custom menu item, the application is started to perform the corresponding operation. In this way, application capabilities can be conveniently integrated into the system file operation process. Typical scenarios are as follows:
 
@@ -157,9 +157,9 @@ The following example shows a three-level menu configuration using **menuSubItem
 
 **Response behavior**
 
-After an application registers the context menu, a **More** option is displayed in the context menu opened by right-clicking in File Manager. After the user clicks **More**, the registered **menuItem** list is displayed. After the user clicks any option, File Manager starts the third-party application by calling **startAbility** by default. In addition to the bundle name and ability name of the specified third-party application, the following tags are passed in **parameter** of **want**:
+After an application registers the context menu, a **More** option is displayed in the context menu opened by right-clicking in File Manager. After the user clicks **More**, the registered **menuItem** list is displayed. After the user clicks any option, File Manager starts the third-party application by calling **startAbility** by default. In addition to the bundle name and ability name of the specified third-party application, the following tags are passed in **parameters** of **want**:
 
-**Table 4** Description of the parameter tags in want
+**Table 4** Fields in the want parameters
 
 | Parameter | Value | Data Type |
 | -------- | -------- | -------- |

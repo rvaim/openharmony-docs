@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit"]
+description: "Introduces the development method of the application process isolation mechanism, covering the configuration and usage scenarios of three methods: statically specified process, dynamically specified process, and module independent process, to improve application stability and security."
+keywords: [process isolation, independent process, statically specified process, dynamically specified process, module independent process, UIAbility, module.json5]
+doctype: guide
+status: active
+---
+
 # Isolation Process Development Guide
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -5,7 +13,7 @@
 <!--Designer: @jsjzju-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=a6857466b4cd62b0200cae3b3603b10d83c02abb translatedAt=2026-11-02T13:58:15.063Z pushedAt=2026-11-03T07:05:33.115Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a4c0c0d88f5af4167236810a1cdd831f76f03b5c translatedAt=2026-12-09T08:04:24.264Z pushedAt=2026-12-10T11:10:56.504Z nl=1 -->
 
 ## Overview
 

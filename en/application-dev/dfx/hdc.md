@@ -671,7 +671,7 @@ hdc install [-cwd path|-r|-s|-w waitingTime|-u userId|-p|-g|-h] src
 
 | Parameter | Description |
 | -------- | -------- |
-| src | Path of the application installation package. You can install [HAP](../quick-start/hap-package.md) and inter-application [HSP](../quick-start/in-app-hsp.md). Since API version 22, [APP](../quick-start/application-package-glossary.md#app) can be installed. |
+| src | Path of the application installation package. You can install [HAP](../quick-start/hap-package.md) and inter-application [HSP](../quick-start/in-app-hsp.md). Since API version 22, [APP](../quick-start/application-package-glossary.md#application-package-app-pack) can be installed. |
 | -cwd | Modifies the working directory.<br>Used to switch src to the specified path during application installation. For example, the initially installed application is test.hap, whose directory is C:\\, and the actual installation package path is C:\\test.hap. If -cwd "D:\\" is used, the actual installation package path is D:\\test.hap. |
 | -r | Optional parameter. Overwrites and installs an HAP/HSP. By default, this parameter is omitted, which means overwrite installation. |
 | -s | Mandatory when installing an inter-application HSP, and optional in other scenarios. Used to specify the path of the inter-application HSP to be installed. When a directory is specified, each path directory can contain only one HSP. |

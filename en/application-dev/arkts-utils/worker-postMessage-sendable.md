@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces high-performance message communication between multi-level Workers: combining postMessageWithSharedSendable with Sendable objects to implement reference passing and avoid cloning overhead, using the example of a parent Worker distributing data clone tasks to child Workers, and explaining the key points of multi-level Worker lifecycle management."
+kits: ["ArkTS Kit / ArkTS Language"]
+description: "Introduces high-performance message communication between multi-level Workers: combining postMessageWithSharedSendable with Sendable objects to implement reference transfer and avoid clone overhead, using the example of a parent Worker distributing data cloning tasks to child Workers, and explains the key points of multi-level Worker lifecycle management."
 keywords: [multi-level Worker, postMessageWithSharedSendable, Sendable object, high-performance communication, data cloning, parent-child Worker, lifecycle management]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:53:50.761Z pushedAt=2026-11-12T13:44:13.784Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:14:08.257Z pushedAt=2026-12-10T11:41:30.194Z nl=1 -->
 
 It is a common requirement for communication between multi-level [Workers](worker-introduction.md) (where child Workers are created by parent Workers, forming a hierarchy). Since you are responsible for managing the lifecycles of Worker threads, it is crucial to properly manage the lifecycles of multi-level Workers. You should ensure that all child Workers are destroyed before the parent Worker is destroyed.
 
@@ -151,7 +151,6 @@ This document describes how to implement high-performance message communication 
    <!-- @[multi_worker_high_performance_communication](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/WorkerPostMessageSendable.ets) -->   
    
    ``` TypeScript
-   // Index.ets
    import { worker, collections } from '@kit.ArkTS';
    import { CopyEntry } from '../Sendable/CopyEntry';
    

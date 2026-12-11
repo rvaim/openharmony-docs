@@ -11438,6 +11438,8 @@ dismiss(): void
 
 删除合影相册。
 
+从API版本26.1.0开始，支持删除人和宠物合影相册、宠物和宠物合影相册。
+
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core

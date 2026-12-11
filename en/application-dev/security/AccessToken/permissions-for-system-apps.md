@@ -7590,34 +7590,6 @@ Allows a system application to connect to the Agent.
 
 **Valid since**: 24
 
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-Allows a system application to read application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-Allows a system application to modify application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
-
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
 Allows a system application to read the spam shield settings.
@@ -7929,20 +7901,6 @@ Allows an application to deliver, control, and query tasks through the asset cac
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 24
-
-## ohos.permission.DCAS_OTA_PERMISSION
-
-Allows an application and a service to access the device-side model deployment management.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
 
 **Valid since**: 24
 
@@ -10035,6 +9993,20 @@ Allows an application to manage mouse cursor styles.
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs
+
+**Since**: 26.1.0
+
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+Allows an application to use the ECG measurement subscription capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
 
 **Since**: 26.1.0
 

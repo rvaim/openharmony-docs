@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=1369c074f8382c69f9641b4418089da1b0b15cc1 translatedAt=2026-11-03T09:36:31.446Z pushedAt=2026-11-03T09:36:31.446Z -->
+<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-10T08:26:18.981Z nl=2 -->
 
 Starting from API version 18, applications can update only published notifications. such as the upload/download progress and IMs.
 

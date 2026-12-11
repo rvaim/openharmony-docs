@@ -1,11 +1,11 @@
 # Building an NDK Project with the DevEco Studio Template
-<!--Kit: Common-->
-<!--Subsystem: Common-->
-<!--Owner: @fang-jinxu-->
-<!--Designer: @lingminghw-->
-<!--Tester: @RayShih-->
-<!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=f919ef0d7003b35636fc998a0983e80b7a1cec80 translatedAt=2026-11-09T08:52:17.283Z nl=1 -->
+<!--Kit: ArkTS-->
+<!--Subsystem: arkcompiler-->
+<!--Owner: @da_wei_li11-->
+<!--Designer: @liyiming13-->
+<!--Tester: @zsw_zhushiwei-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=4ced5c01bc25a732e296d8200e0b2d1254e2bd0c translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 
 The NDK uses CMake and Ninja to build C/C++ code of applications. The figure below shows the build process.
@@ -34,22 +34,22 @@ The NDK project created using the DevEco Studio template contains the automatica
 cmake_minimum_required(VERSION 3.4.1)
 project(MyApplication) 
 
-# Define a variable and assign the cpp directory of the current module as its value.
+# Define a variable for the current module's cpp directory.
 set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
 
-# Add an .h directory, which includes the cpp and cpp/include directories, and instruct CMake to find in this directory the imported header file.
+# Add cpp and cpp/include to the directories CMake searches for header files.
 include_directories(${NATIVERENDER_ROOT_PATH}
                     ${NATIVERENDER_ROOT_PATH}/include)
 
-# Declare the product libentry.so. SHARED indicates that the product is a dynamic library, and hello.cpp indicates the source code of the product.
+# Declare the shared library libentry.so, built from hello.cpp.
 add_library(entry SHARED hello.cpp)
 
-# Declare the third-party library libace_napi.z.so required for linking to the product entry.
-# The name of the third-party library is directly used here because it is in the NDK and has been in the link addressing path. No additional declaration is required.
+# Declare the system library libace_napi.z.so as a link dependency of entry.
+# The NDK system library is already on the linker search path, so specify only its name.
 target_link_libraries(entry PUBLIC libace_napi.z.so)
 ```
 
-The source code, header files, and third-party libraries required for compilation are contained in the default **CMakeLists.txt** script. You can add custom compilation parameters, function declarations, and simple logic control based on the actual project.
+The default **CMakeLists.txt** specifies the source files, headers, and system libraries required for compilation. You can add custom compiler options, function declarations, and basic control logic as needed for your project.
 
 
 ## externalNativeOptions

@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS / ArkTS Programming Language"]
-description: "Provides development guidance for the TaskPool task concurrency scenario: uses the AsyncRunner asynchronous queue to control concurrent task execution, demonstrates the implementation using camera preview stream data collection as an example, and applies to high-frequency task scenarios such as network requests, video stream processing, and database operations."
+kits: ["ArkTS Kit / ArkTS Programming Language"]
+description: "Provides development guidance for the TaskPool task concurrency scenario: uses the AsyncRunner asynchronous queue to control concurrent task execution, demonstrates the implementation using processing data collected from the camera preview stream as an example, and applies to high-frequency task scenarios such as network requests, video stream processing, and database operations."
 keywords: [task concurrency, asynchronous queue, AsyncRunner, TaskPool, camera preview stream, video stream processing, resource overload]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:47:57.962Z pushedAt=2026-11-09T09:09:40.524Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:06:57.063Z pushedAt=2026-12-10T11:41:21.226Z nl=1 -->
 
 TaskPool supports using asynchronous queues to control task concurrency, effectively preventing resource overload and reducing task blocking. It is well-suited for scenarios such as network requests, video stream processing, and database operations.
 
