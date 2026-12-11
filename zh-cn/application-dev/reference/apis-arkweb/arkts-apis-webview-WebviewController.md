@@ -10490,7 +10490,7 @@ export default class EntryAbility extends UIAbility {
 
 ## setWebDestroyMode<sup>20+</sup>
 
-setWebDestroyMode(mode: WebDestroyMode): void
+static setWebDestroyMode(mode: WebDestroyMode): void
 
 设置Web组件的销毁模式。当Web组件销毁时，销毁模式会影响Web内核资源释放的时机，例如JavaScript运行上下文、渲染上下文等。默认值：[WebDestroyMode.NORMAL_MODE](./arkts-apis-webview-e.md#webdestroymode20)（普通模式），由系统决定销毁时机。应用可设置[WebDestroyMode.FAST_MODE](./arkts-apis-webview-e.md#webdestroymode20)（快速模式），以立即销毁资源，从而提升特定场景的性能。
 
@@ -10800,7 +10800,7 @@ struct WebComponent {
 ```
 ## setSiteIsolationMode<sup>21+</sup>
 
-setSiteIsolationMode(mode: SiteIsolationMode): void
+static setSiteIsolationMode(mode: SiteIsolationMode): void
 
 设置站点隔离模式。站点隔离机制将不同源的网站隔离在不同的渲染进程中，减少跨域攻击面。例如：PC等设备上，在未启用站点隔离模式时，原有进程模型是每一个Tab对应一个渲染进程，开启站点隔离后，一个Tab下不同源的Iframe可在独立的渲染进程中运行。
 
