@@ -375,7 +375,7 @@ napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info);
 
 ``` cpp
 // NodeCreator.cpp
-#include "CreateNode.h"
+#include "node/NodeCreator.h"
 
 #include <cstdint>
 #include <hilog/log.h>
@@ -602,7 +602,7 @@ napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info)
 // napi_init.cpp
 #include "napi/native_api.h"
 #include "NativeEntry.h"
-#include "CreateNode.h"
+#include "node/NodeCreator.h"
 
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
