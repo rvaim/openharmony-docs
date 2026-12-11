@@ -4854,8 +4854,6 @@ getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
-
 **参数：**
 
 | 参数名  | 类型    | 必填 | 说明                       |
@@ -4887,7 +4885,7 @@ phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-a
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   try {
     let bundleName = "com.test.example";
-let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
+    let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
     console.info(`getLivePhoto4dCapability isGlobalActive: ${capability.isGlobalActive}, supportedLivePhoto4d: ${capability.supportedLivePhoto4d}`);
   } catch (error) {
     console.error('failed to getLivePhoto4dCapability err', error);
@@ -15039,8 +15037,8 @@ async function example(context: Context) {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| assetCompatible | boolean | 否 | 否 |  生成转码兼容文件时HEIF是否需要转码的配置。true表示需要转码，false表示无需转码。 |
-| supportedLivePhoto4d | boolean | 否 | 否 | 生成转码兼容文件时视频部分超过4s的动态照片的转码配置。true表示需要转码（即应用不支持该能力），false表示无需转码。 |
+| assetCompatible | boolean | 否 | 否 |  生成兼容副本时HEIF是否需要转码的配置。true表示需要转码，false表示无需转码。 |
+| supportedLivePhoto4d | boolean | 否 | 否 | 生成兼容副本时视频部分超过4s的动态照片的转码配置。true表示需要转码（即应用不支持该能力），false表示无需转码。 |
 
 ## Progress
 
