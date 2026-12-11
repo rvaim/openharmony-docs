@@ -11,7 +11,7 @@
 
 定义所有预定义的参数名称。开发者可以使用特定预定义的参数名称进行打点或对系统事件进行自定义参数规格设置。
 
-如下宏定义的使用方法可参见指南：订阅主线程超时事件时[OH_HiAppEvent_SetEventConfig接口参数设置说明](../../dfx/hiappevent-watcher-mainthreadjank-events.md#oh_hiappevent_seteventconfig接口参数设置说明)、订阅崩溃事件时[OH_HiAppEvent_SetEventConfig接口参数设置说明](../../dfx/hiappevent-watcher-crash-events.md#oh_hiappevent_seteventconfig接口参数设置说明)。
+如下宏定义的使用方法可参见指南：订阅主线程超时事件时[OH_HiAppEvent_SetEventConfig接口参数设置说明](../../dfx/hiappevent-watcher-mainthreadjank-events.md#oh_hiappevent_seteventconfig接口参数设置说明)、订阅崩溃事件时[OH_HiAppEvent_SetEventConfig接口参数设置说明](../../dfx/hiappevent-watcher-crash-events.md#oh_hiappevent_seteventconfig接口参数设置说明)、订阅滑动卡顿事件时[OH_HiAppEvent_SetEventConfig接口参数设置说明](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/dfx/hiappevent-watcher-scroll-jank-event.md#oh_hiappevent_seteventconfig接口参数设置说明)。
 
 **引用文件：** &lt;hiappevent/hiappevent_param.h&gt;
 
@@ -45,3 +45,4 @@
 | OH_APP_CRASH_PARAM_MERGE_CPPCRASH_APP_LOG "merge_cppcrash_app_log" | 用于设置APP_CRASH事件中的CPP_CRASH类型的日志规格，是否在CPP_CRASH场景拼接应用沙箱中指定文件的日志。<br>**起始版本：** 24 |
 | OH_APP_CRASH_PARAM_COLLECT_MINIDUMP "collect_minidump" | <!--RP1-->用于APP_CRASH事件，是否使能minidump。<!--RP1End--><br>**起始版本：** 26.0.0 |
 | OH_APP_CRASH_PARAM_PUBLISH_ON_NEXT_LAUNCH "publish_on_next_launch" | 用于APP_CRASH事件，是否使能固定在重启后收到事件回调。<br>**起始版本：** 26.1.0 |
+| OH_SCROLL_JANK_PARAM_THRESHOLD "scroll_jank_threshold" | 用于SCROLL_JANK事件，是否触发滑动卡顿的时间阈值。<br>**起始版本：** 26.1.0 |
