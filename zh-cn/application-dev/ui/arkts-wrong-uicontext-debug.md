@@ -20,7 +20,7 @@
 
   实例状态更新的日志格式为：
 
-  `({currentId}:{trackedId}:{trackedReason})][{bundleName}][{moduleName}][{thisInstanceId}]: window {status}`
+  `[({currentId}:{trackedId}:{trackedReason})][{bundleName}][{moduleName}][{thisInstanceId}]: window {status}`
 
   各字段含义为：
 
@@ -38,23 +38,23 @@
 
   可使用如下正则表达式匹配相关日志：
 
-  `\(-?\d+:-?\d+:(scope|active|default|singleton|foreground|undefined)\)\] \[[a-z0-9.]+\]\[[a-zA-Z][0-9a-zA-Z_.]*\]\[\d+\]: window (focus|unfocus|foreground|background|destroy)`
+  `[\(-?\d+:-?\d+:(scope|active|default|singleton|foreground|undefined)\)\] \[[a-z0-9.]+\]\[[a-zA-Z][0-9a-zA-Z_.]*\]\[\d+\]: window (focus|unfocus|foreground|background|destroy)`
 
   **示例说明**
 
   - 正确日志示例：
 
-    `(-2:100000:singleton)] [com.example.helloworld][entry][100000]: window foreground`
+    `[(-2:100000:singleton)] [com.example.helloworld][entry][100000]: window foreground`
 
   - 异常日志示例：
 
-    `(100000:100000:scope)] [com.example.helloworld][entry][100001]: window background`
+    `[(100000:100000:scope)] [com.example.helloworld][entry][100001]: window background`
 
     该异常日志说明存在错误跟踪ID为100000的UI实例。
 
   - 若前文出现以下特定格式的日志：
 
-    `(-2:100000:singleton)] [com.example.helloworld][entry][100000]: window destroy`
+    `[(-2:100000:singleton)] [com.example.helloworld][entry][100000]: window destroy`
 
     表示ID为100000的UI实例已销毁，后续UI操作可能受其上下文影响。
 
