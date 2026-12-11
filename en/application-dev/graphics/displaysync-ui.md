@@ -97,7 +97,7 @@ The following example changes the font size of a text component at different fra
    
      this.backDisplaySyncSlow = displaySync.create();
      this.backDisplaySyncSlow.setExpectedFrameRateRange(range);
-     this.backDisplaySyncSlow.on('frame', draw30);
+     this.backDisplaySyncSlow.on("frame", draw30);
    }
    ```
 
