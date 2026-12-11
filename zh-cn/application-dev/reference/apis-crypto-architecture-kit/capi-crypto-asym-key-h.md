@@ -403,7 +403,7 @@ OH_Crypto_ErrCode OH_CryptoPubKey_Encode(OH_CryptoPubKey *key, Crypto_EncodingTy
 | -- | -- |
 | [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *key | [in] 公钥。不能为NULL。 |
 | [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | [in] 编码类型。 |
-| const char *encodingStandard | [in] 编码标准，支持"X509"或"PKCS1"。只有RSA密钥才支持"PKCS1"。 |
+| const char *encodingStandard | [in] 编码标准，支持"X509"或"PKCS1"。"PKCS1"仅支持RSA公钥，自API版本26.0.0起支持。对于PEM编码类型，该参数不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。对于ECC密钥且编码类型为DER，若该参数不为NULL，取值必须为"X509\|COMPRESSED"或"X509\|UNCOMPRESSED"。 |
 | [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] 指向用于存储编码结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
 
 **返回：**
@@ -561,7 +561,7 @@ OH_Crypto_ErrCode OH_CryptoPrivKey_Encode(OH_CryptoPrivKey *key, Crypto_Encoding
 | -- | -- |
 | [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *key | [in] 私钥。不能为NULL。 |
 | [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | [in] 编码类型。 |
-| const char *encodingStandard | [in] 编码标准，支持"PKCS8"和"PKCS1"。其中"PKCS1"仅支持RSA私钥。不能为NULL。 |
+| const char *encodingStandard | [in] 编码标准，支持"PKCS8"和"PKCS1"。其中"PKCS1"仅支持RSA私钥。对于PEM编码类型，该参数不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。 |
 | [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *params | [in] 私钥编码参数，可以为NULL，如果需要加密私钥，应设置此参数。 |
 | [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] 指向用于存储编码结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
 
