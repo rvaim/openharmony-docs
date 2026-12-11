@@ -61,7 +61,8 @@ let backDisplaySync: displaySync.DisplaySync = displaySync.create();
 
 setExpectedFrameRateRange(rateRange: ExpectedFrameRateRange): void
 
-设置期望的帧率范围。设置的期望帧率范围将作为系统调度的参考，系统会尽量在此范围内调整绘制帧率。未调用该方法或传入ExpectedFrameRateRange(0, 0, 0)时将跟随应用当前运行的帧率。建议在调用[start](#start)前设置，以便立即生效；调用[start](#start)之后设置也可生效但可能存在延迟。
+设置期望的帧率范围。设置的期望帧率范围将作为系统调度的参考，系统会尽量在此范围内调整绘制帧率。未调用该方法
+时将跟随应用当前运行的帧率。建议在调用[start](#start)前设置，以便立即生效；调用[start](#start)之后设置也可生效但可能存在延迟。
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
