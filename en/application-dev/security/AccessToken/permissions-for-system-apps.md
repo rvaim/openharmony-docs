@@ -9042,7 +9042,7 @@ Allows an application to update widgets of other applications.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet | TV | Car
+**Supported devices**: Phone | PC/2in1 | Tablet | TV | Car | Wearable
 
 **Since**: 26.0.0
 

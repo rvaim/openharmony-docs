@@ -9066,7 +9066,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Car | Wearable
 
 **起始版本**：26.0.0
 
