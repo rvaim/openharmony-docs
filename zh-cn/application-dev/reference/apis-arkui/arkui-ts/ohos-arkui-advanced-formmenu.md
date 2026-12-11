@@ -24,7 +24,9 @@
 >
 > 卡片具体开发指导请参考[卡片开发指南](../../../form/formkit-overview.md)。
 >
-> 从API版本26.1.0开始废弃，建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
+> *废弃版本：* 26.1.0
+>
+> *替代接口：* [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 
 ## 导入模块
@@ -45,7 +47,11 @@ import { AddFormMenuItem } from '@kit.ArkUI';
 
 AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 
-> 从API版本12开始支持，从API版本26.1.0开始废弃。建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 **装饰器类型：**@Builder
 
@@ -63,7 +69,11 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 
 ## AddFormOptions<sup>(deprecated)</sup>
 
-> 从API版本12开始支持，从API版本26.1.0开始废弃。建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -79,7 +89,11 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 
 ## FormMenuItemStyle<sup>(deprecated)</sup>
 
-> 从API版本12开始支持，从API版本26.1.0开始废弃。建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)替代。
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
