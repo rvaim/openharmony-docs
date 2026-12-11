@@ -303,7 +303,6 @@
      Logger.info(TAG_LOG, 'capture start.');
      const degree = await this.getPhotoDegree();
      let rotation = this.getPhotoRotation(this.output!, degree);
-     rotation = camera.ImageRotation.ROTATION_0;
      Logger.info(TAG_LOG, `rotation: ${rotation}.`);
      let settings: camera.PhotoCaptureSetting = {
        quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,  // 设置图片质量。

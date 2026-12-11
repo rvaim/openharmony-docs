@@ -32,7 +32,7 @@
 
 步骤三：确认是否有监听Display对象变化，感知窗口当前状态。如当前相机窗口发生旋转时，需调用getPreviewRotation、setPreviewRotation对预览流进行角度修正。
 
-步骤四：getPreviewRotation接口入参为当前相机窗口的旋转角度，通过display.getDefaultDisplaySync.rotation获得。setPreviewRotation接口入参中previewRotation为getPreviewRotation接口的输出。isDisplayLocked应与setXComponentSurfaceRotation的设置保持一致。
+步骤四：getPreviewRotation接口入参为当前相机窗口的旋转角度，通过[display.getDefaultDisplaySync](../../reference/apis-arkui/js-apis-display.md#displaygetdisplaybyidsync12).rotation获得。[setPreviewRotation](../../reference/apis-camera-kit/arkts-apis-camera-PreviewOutput.md#setpreviewrotation12)接口入参中previewRotation为getPreviewRotation接口的输出，isDisplayLocked应与setXComponentSurfaceRotation的设置保持一致。
 
 相关log搜索关键词：GetPreviewRotation|SetPreviewRotation|session is nullptr
 

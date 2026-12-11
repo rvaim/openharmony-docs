@@ -87,7 +87,11 @@ struct Index {
     let pathDir = context.filesDir;
     let fileName = `${new Date().getTime()}`;
     let filePath = pathDir + `/${fileName}.tmp`;
-    fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
+    try {
+      fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
+    } catch (error) {
+      console.error(`createRandomAccessFileSync failed, err: ${error.code}`);
+    }
 
     let uri = fileUri.getUriFromPath(filePath);
     let pickerProfile: picker.PickerProfile = {

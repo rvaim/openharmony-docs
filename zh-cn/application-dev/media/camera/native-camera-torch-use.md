@@ -126,7 +126,7 @@
        if (ret != CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "NDKCamera::RegisterTorchStatusCallback failed.");
        }
-       OH_LOG_INFO(LOG_APP, "NDKCamera::RegisterTorchStatusCallback return with ret code: %{public}d!", ret_);
+       OH_LOG_INFO(LOG_APP, "NDKCamera::RegisterTorchStatusCallback return with ret code: %{public}d!", ret);
        return ret;
    }
    ```
