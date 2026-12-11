@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS"]
-description: "Describes multithreaded operations with custom Native Sendable objects: define a Sendable class on the native side through napi_define_sendable_class to gain efficient reference-passing communication between concurrent instances, suitable for scenarios such as a child thread reading a large database object and returning it to the host thread."
+kits: ["ArkTS Kit"]
+description: "Describes multithreaded operations with custom Native Sendable objects: define a Sendable class on the native side through napi_define_sendable_class to gain efficient reference-passing communication capability between concurrent instances, suitable for scenarios such as a sub-thread reading a large database object and returning it to the host thread."
 keywords: [Native Sendable, napi_define_sendable_class, Sendable class, Node-API, custom object, reference passing, inter-thread data sharing, multithreading]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:40:24.601Z pushedAt=2026-11-12T08:44:02.291Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:58:05.054Z pushedAt=2026-12-11T08:32:27.223Z nl=1 -->
 
 ArkTS supports custom native Sendable objects, which provide efficient inter-thread communication through pass-by-reference. This is particularly valuable for scenarios requiring inter-thread communication of large custom objects, such as when a child thread retrieves database data and returns it to the host thread.
 

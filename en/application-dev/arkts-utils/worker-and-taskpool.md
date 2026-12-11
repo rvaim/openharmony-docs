@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Describes the development approach of combining Worker resident threads with TaskPool for concurrent multi-task processing: executing concurrent tasks through TaskPool in a Worker thread, balancing the controllable lifecycle of Worker with the convenient scheduling of TaskPool, suitable for scenarios that involve both resident services and a large number of concurrent tasks."
-keywords: [Combining Worker and TaskPool, resident thread, multi-task concurrency, hybrid concurrency mode, task distribution, message communication]
+kits: ["ArkTS Kit"]
+description: "Describes the development approach of combining Worker resident threads with TaskPool to perform concurrent multi-task processing: execute concurrent tasks in the Worker thread via TaskPool, balancing controllable Worker lifecycle with convenient TaskPool scheduling. This approach suits scenarios that involve both resident services and a large number of concurrent tasks."
+keywords: [Worker and TaskPool combination, resident thread, multi-task concurrency, hybrid concurrency mode, task distribution, message communication]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:52:22.202Z pushedAt=2026-11-12T13:38:40.109Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:13:14.096Z pushedAt=2026-12-11T09:20:35.873Z nl=1 -->
 
 In ArkTS application development, you can choose between TaskPool and Worker threads for concurrent task processing, or you utilize both capabilities.
 
@@ -74,8 +74,7 @@ This section describes how to execute concurrent tasks through TaskPool within a
    
    ``` TypeScript
    // Worker.ets
-   import { MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
-   import { taskpool } from '@kit.ArkTS';
+   import { MessageEvents, ThreadWorkerGlobalScope, worker, taskpool } from '@kit.ArkTS';
    
    const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
    workerPort.onmessage = async (e: MessageEvents) => {

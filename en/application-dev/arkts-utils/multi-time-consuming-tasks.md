@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Describes how to use TaskPool to execute multiple time-consuming tasks: execute tasks concurrently through TaskGroup and wait for all results, or split a large data list into multiple subtasks for parallel processing and then merge the results. A multi-image loading example demonstrates the complete implementation."
-keywords: [multi-task concurrency, TaskGroup, task grouping, large data splitting, result merging, TaskPool, batch image loading]
+kits: ["ArkTS Kit"]
+description: "Describes how to use TaskPool to execute multiple time-consuming tasks: execute tasks concurrently through TaskGroup and wait for all results, or split a large data list into multiple sub-tasks for parallel processing and then merge the results, using image loading as an example to demonstrate the complete implementation."
+keywords: [multiple task concurrency, TaskGroup, task grouping, large data splitting, result merging, TaskPool, batch image loading]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:39:19.560Z pushedAt=2026-11-09T09:08:52.317Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ccae8f43c764edf5c7c8ae9cbe99df63284e1715 translatedAt=2026-12-09T08:55:28.969Z pushedAt=2026-12-11T08:30:31.614Z nl=1 -->
 
 When multiple tasks are executed simultaneously, the execution time and the time to return data may vary due to differences in task complexity. If the host thread requires data from all tasks once they are completed, this can be achieved using [TaskGroup](../reference/apis-arkts/js-apis-taskpool.md#taskgroup10).
 
@@ -86,7 +86,9 @@ This example uses image loading of multiple tasks to illustrate the process.
          }
        }
      }
-     // The length of iconItemSourceList is 360
+     // The log is expected to print: The length of iconItemSourceList is 360
      console.info('The length of iconItemSourceList is ' + (iconItemSourceList?.length ?? 0));
-   })
+   }).catch((e: BusinessError) => {
+     console.error(`taskpool execute error, code: ${e.code}, message is: ${e.message}`);
+   });
    ```

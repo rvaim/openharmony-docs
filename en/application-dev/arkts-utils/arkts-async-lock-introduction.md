@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Introduces the ArkTS asynchronous lock (AsyncLock) capability, which is used to resolve data race issues between concurrent instances in multithreading, prevents blocking locks from causing deadlocks in asynchronous scenarios, supports cross-thread reference passing, and protects the data security of Sendable shared objects."
-keywords: [asynchronous lock, AsyncLock, data race, multithreaded concurrency, non-blocking lock, cross-thread reference passing, Sendable, lockAsync, deadlock]
+kits: ["ArkTS Kit"]
+description: "Asynchronous lock: resolves data race issues in multithreaded concurrency, prevents blocking locks from causing deadlocks in asynchronous scenarios, supports cross-thread reference transfer, and protects the data security of Sendable shared objects."
+keywords: [asynchronous lock, AsyncLock, data race, multithreaded concurrency, non-blocking lock, cross-thread reference transfer, Sendable, lockAsync, deadlock]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d802165dde49a731f0fcacc5a6108aec607634d1 translatedAt=2026-11-06T10:06:54.452Z pushedAt=2026-11-09T08:31:35.542Z nl=1 -->
+<!-- md-trans-meta sourceCommit=662139453cf05e5d991af91eebd41a5bcb8ed6c3 translatedAt=2026-12-09T08:28:57.662Z pushedAt=2026-12-11T03:02:19.608Z nl=1 -->
 
 To address data race issues in concurrent multithreading instances, ArkTS introduces asynchronous locks. These locks can be held by class objects. To simplify access across concurrent instances, the [AsyncLock object](../reference/apis-arkts/arkts-apis-arkts-utils-locks.md#asynclock) supports pass-by-reference across threads.
 

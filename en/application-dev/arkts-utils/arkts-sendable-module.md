@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces the shared module mechanism declared through the use shared directive: objects in the module have their layout determined at compile time and can be shared and accessed across concurrent instances. It is suitable for process singleton scenarios such as global configuration, and the constraints and usage examples of shared modules are also described."
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Introduces the shared module mechanism declared through the use shared directive: objects in the module have their layout determined at compile time and can be shared and accessed between concurrent instances. It is suitable for process singleton scenarios such as global configuration, and the constraints and restrictions and usage examples of shared modules are also described."
 keywords: [shared module, use shared, Sendable, process singleton, global configuration, concurrent instance sharing, compile-time layout]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=3122f68f0d2146364f6e3604ede0a1ffd3e45978 translatedAt=2026-11-06T10:23:40.941Z pushedAt=2026-11-11T07:55:22.556Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:38:56.455Z pushedAt=2026-12-11T03:41:07.918Z nl=1 -->
 
 A shared module is a module that is loaded only once in a process. The 'use shared' directive is used to mark whether a module is a shared module.
 

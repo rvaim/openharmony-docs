@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "A collection of common concurrency development issues and troubleshooting guidance: covering the troubleshooting directions for TaskPool tasks not executing, slow task execution, and serialization failures, as well as issues such as Sendable object instanceof judgment failure, property type inconsistency and new property exceptions, and the implementation principles of Promise."
 keywords: [common concurrency issues, TaskPool task not executing, slow task execution troubleshooting, serialization failure, instanceof judgment, Sendable exception, Promise principle]
 doctype: faq
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:30:17.289Z pushedAt=2026-11-12T02:56:51.314Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:46:25.859Z pushedAt=2026-12-11T07:16:51.759Z nl=1 -->
 
 ## Troubleshooting for Non-Executing Tasks in the TaskPool
 
@@ -239,7 +239,7 @@ The first execution of TaskPool tasks is slow, with a delay of several hundred m
    Serialize error: Serialize don't support object type: 
    ```
 
-   Failed to deserialize the return value.
+   Failed to serialize the return value.
 
    ```ts
    // Versions earlier than API version 20
