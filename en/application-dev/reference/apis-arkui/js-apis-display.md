@@ -5,7 +5,7 @@
 <!--Designer: @wulong158-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:21:48.134Z pushedAt=2026-12-07T06:05:39.238Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:21:48.134Z pushedAt=2026-12-11T02:14:54.213Z nl=1 -->
 
 This module provides basic capabilities for managing display devices, including obtaining information about the default display device and all display devices, and listening for display device insertion and removal state changes. This module supports the management of multiple types of display devices, which is applicable to scenarios such as multi-screen collaboration, foldable screen adaptation, and screen status listening. It helps you implement features such as adapting application layouts to different display devices, responding to screen status changes, and optimizing multi-screen user experience.
 
@@ -750,7 +750,7 @@ Obtains the display mode of this foldable device.
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior difference**: This API can be called properly on devices that support multiple display modes (the return value of [getAllDisplayPhysicalResolution](#displaygetalldisplayphysicalresolution12) contains all display modes supported by the device). On other devices, **FoldDisplayMode.FOLD_DISPLAY_MODE_UNKNOWN** is returned.
+**Device behavior differences**: This API can be called properly on devices that support multiple display modes (the return value of [getAllDisplayPhysicalResolution](#displaygetalldisplayphysicalresolution12) contains all display modes supported by the device). On other devices, **FoldDisplayMode.FOLD_DISPLAY_MODE_UNKNOWN** is returned.
 
 **Return value**
 

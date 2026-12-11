@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:16:23.502Z pushedAt=2026-12-10T03:14:40.239Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:16:23.502Z pushedAt=2026-12-11T02:06:57.357Z nl=1 -->
 
 As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-basic-components-containerspan.md) components, the **Span** component is used to display inline text, which supports fine-grained settings of the font, color, and size of the text. It is applicable to scenarios where different styles are displayed in the same line of text, such as text with different font colors, text with decorative lines, or text with shadow effects.
 
@@ -318,7 +318,7 @@ Sets the attributes of font variations. This API is applicable to scenarios wher
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Widget capability**: Since API version 26.0.1, this API can be used in ArkTS widgets.
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.1.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 

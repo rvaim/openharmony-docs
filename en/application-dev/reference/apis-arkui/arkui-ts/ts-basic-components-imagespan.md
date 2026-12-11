@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-07T11:53:12.870Z pushedAt=2026-12-08T06:27:29.672Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-07T11:53:12.870Z pushedAt=2026-12-11T01:57:10.857Z nl=1 -->
 
 As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-basic-components-containerspan.md) components, the **ImageSpan** is used to display inline images in text. It supports setting the image alignment mode, scale type, loading placeholder image, and color filter, and is suitable for scenarios where images need to be embedded in text paragraphs to implement image-text layout.
 
@@ -21,7 +21,7 @@ As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-bas
 Not supported
 
 
-## Interfaces
+## APIs
 
 ImageSpan(value: ResourceStr | PixelMap)
 
@@ -33,7 +33,7 @@ ImageSpan(value: ResourceStr | PixelMap)
 
 | Name | Type | Mandatory | Description |
 | -------- | -------- | -------- | -------- |
-| value | [ResourceStr](ts-types.md#resourcestr) \|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp; | Yes | Image data source, which supports local images and network images.<br>When a network image is used, the ohos.permission.INTERNET permission is required. For details about how to apply for the permission, see [Declaring Permissions](../../../security/AccessToken/declare-permissions.md).<br>When a relative path is used to reference an image resource, for example, `ImageSpan("common/test.jpg")`, cross-package or cross-module invocation of the ImageSpan component is not supported. You are advised to use `$r` to manage image resources that need to be used globally.<br>\- The supported image formats include png, jpg, bmp, svg, gif, webp, and heif.<br>\- `Base64` strings are supported. The format is `data:image/[png\|jpeg\|bmp\|webp\|heif];base64,[base64 data]`, where `[base64 data]` is the `Base64` string data.<br>\- Strings with the file://data/storage path prefix are supported, which are used to read image resources in the file folder under the installation directory of the application. Ensure that the files in the application installation directory have read permission. |
+| value | [ResourceStr](ts-types.md#resourcestr) \|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp; | Yes | Image data source, which supports local images and network images.<br>When using a network image, you need to apply for the **ohos.permission.INTERNET** permission. For details about how to apply for the permission, see [Declaring Permissions](../../../security/AccessToken/declare-permissions.md).<br>When a relative path is used to reference an image resource, for example, `ImageSpan("common/test.jpg")`, cross-bundle/cross-module invocation of the **ImageSpan** component is not supported. You are advised to use `$r` to manage image resources that need to be used globally.<br>\- The supported image formats include PNG, JPG, BMP, SVG, GIF, WebP, and HEIF.<br>\- `Base64` strings are supported. The format is `data:image/[png\|jpeg\|bmp\|webp\|heif];base64,[base64 data]`, where `[base64 data]` is the `Base64` string data.<br>\- Strings with the **file://data/storage** path prefix are supported, which are used to read image resources in the **file** folder under the installation directory of the application. Ensure that the files in the application installation directory have read permission. |
 
 
 ## Attributes
@@ -102,7 +102,7 @@ Sets the color filter for the image.
 
 | Name | Type                                    | Mandatory | Description                                                         |
 | ------ | --------------------------------------- | ---- | ------------------------------------------------------------ |
-| filter  | [ColorFilter](ts-types.md#colorfilter9) \| [DrawingColorFilter](ts-basic-components-image.md#drawingcolorfilter12) | Yes   | 1. Sets a color filter effect for the image. The input parameter is a 4x5 RGBA conversion matrix.<br>The first row of the matrix is used to calculate R' (the new red component), the second row to calculate G' (the new green component), the third row to calculate B' (the new blue component), and the fourth row to calculate A' (the new alpha component). The four rows represent different RGBA components.<br>When the diagonal values of the matrix are 1 and the other values are 0, the original colors of the image are retained.<br> **Calculation rule:**<br>If the input filter matrix is:<br>![image-matrix-1](figures/image_matrix_1.png)<br>and the pixel is [R, G, B, A] with color values in the range [0, 255],<br>then the filtered color is [R', G', B', A']<br>![image-matrix-2](figures/image_matrix_2.png)<br>2. Supports the ColorFilter type of @ohos.graphics.drawing as the input parameter.<br>**Note:** <br>The DrawingColorFilter type in this API can be used in atomic services. For SVG image sources, it takes effect only on the stroke attribute.|
+| filter  | [ColorFilter](ts-types.md#colorfilter9) \| [DrawingColorFilter](ts-basic-components-image.md#drawingcolorfilter12) | Yes   | 1. Color filter of the image. The input parameter is a 4 x 5 RGBA transformation matrix.<br>The first row of the matrix is used to calculate R' (the new red component), the second row to calculate G' (the new green component), the third row to calculate B' (the new blue component), and the fourth row to calculate A' (the new alpha component). The four rows represent different RGBA components.<br>When the diagonal values of the matrix are 1 and the other values are 0, the original colors of the image are retained.<br> **Calculation rules:**<br>If the input filter matrix is as follows:<br>![image-matrix-1](figures/image_matrix_1.png)<br>And the pixel is [R, G, B, A] with color values in the range [0, 255],<br>then the color after filtering is [R', G', B', A']<br>![image-matrix-2](figures/image_matrix_2.png)<br>2. The **ColorFilter** type of **@ohos.graphics.drawing** can be used as the input parameter.<br>**NOTE**<br>The **DrawingColorFilter** type in this API can be used in atomic services. The SVG image source takes effect only for the **stroke** attribute.|
 
 ### supportSvg2<sup>22+</sup>
 
@@ -239,7 +239,7 @@ struct SpanExample {
       }.width('100%').textAlign(TextAlign.Center)
 
       Text() {
-        // Replace $r('app.media.app_icon') with the actual image resource file.
+        // Replace $r('app.media.app_icon') with the image resource file you use.
         ImageSpan($r('app.media.app_icon'))
           .width('200px')
           .height('200px')
@@ -287,7 +287,7 @@ struct Index {
     Row() {
       Column() {
         Text() {
-          // Replace $r('app.media.sky') with the actual image resource file.
+          // Replace $r('app.media.sky') with the image resource file you use.
           ImageSpan($r('app.media.sky'))
             .width('60vp')
             .height('60vp')
@@ -311,7 +311,7 @@ This example demonstrates how to add load success and load error events to the *
 @Entry
 @Component
 struct Index {
-  // Replace $r('app.media.app_icon') with the actual image resource file.
+  // Replace $r('app.media.app_icon') with the image resource file you use.
   @State src: ResourceStr = $r('app.media.app_icon');
 
   build() {
@@ -349,7 +349,7 @@ struct SpanExample {
       Column({ space: 10 }) {
         // Create a ColorFilter object to set a color filter for the image.
         Text() {
-          // Replace $r('app.media.sky') with the actual image resource file.
+          // Replace $r('app.media.sky') with the image resource file you use.
           ImageSpan($r('app.media.sky'))
             .width('60vp')
             .height('60vp')
@@ -358,7 +358,7 @@ struct SpanExample {
 
         // Set a color filter for the image through drawing.ColorFilter.
         Text() {
-          // Replace $r('app.media.sky') with the actual image resource file.
+          // Replace $r('app.media.sky') with the image resource file you use.
           ImageSpan($r('app.media.sky'))
             .width('60vp')
             .height('60vp')
@@ -409,13 +409,13 @@ struct SpanExample {
         }
 
         let option: Record<string, number | boolean | ImageSize> = {
-          'alphaType': 0, // Transparency.
-          'editable': false, // Whether editable.
+          'alphaType': 0, // Alpha type.
+          'editable': false, // Whether the image is editable.
           'pixelFormat': 3, // Pixel format.
-          'scaleMode': 1, // Scale value.
+          'scaleMode': 1, // Scale mode.
           'size': { height: 100, width: 100 }
         };
-        // Create a PixelMap through ImageSource.
+        // Create a PixelMap object through ImageSource.
         imageSource.createPixelMap(option).then((pixelMap: PixelMap) => {
           console.info('image createPixelMap success');
           this.imageAlt = pixelMap;
@@ -429,7 +429,7 @@ struct SpanExample {
 
   build() {
     Column() {
-      Button('Get network image')
+      Button('Get Network Image')
         .onClick(() => {
           this.httpRequest();
         })
@@ -460,8 +460,8 @@ struct Index {
   build() {
     Row() {
       Column() {
-        Text('Attribute string does not support svg2')
-        // Replace $r('app.media.ice') with the actual image resource file.
+        Text('Styled string with supportSvg2: false')
+        // Replace $r('app.media.ice') with the image resource file you use.
         Text() {
           ImageSpan($r('app.media.ice'))
             .width(50)
@@ -469,8 +469,8 @@ struct Index {
             .colorFilter(drawing.ColorFilter.createBlendModeColorFilter(
               drawing.Tool.makeColorFromResourceColor(Color.Blue), drawing.BlendMode.SRC_IN))
         }
-        Text('Attribute string supports svg2')
-        // Replace $r('app.media.ice') with the actual image resource file.
+        Text('Styled string with supportSvg2: true')
+        // Replace $r('app.media.ice') with the image resource file you use.
         Text() {
           ImageSpan($r('app.media.ice'))
             .width(50)

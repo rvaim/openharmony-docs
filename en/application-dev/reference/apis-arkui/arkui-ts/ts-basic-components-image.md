@@ -5,7 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=1b745011cf5db40e9d25d61bf665519535c21f4c translatedAt=2026-12-07T11:54:05.332Z pushedAt=2026-12-08T06:13:29.473Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b745011cf5db40e9d25d61bf665519535c21f4c translatedAt=2026-12-07T11:54:05.332Z pushedAt=2026-12-11T01:54:58.717Z nl=1 -->
 
 The **Image** component is usually used to display images in applications. It supports data sources of the following types: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md), [ResourceStr](ts-types.md#resourcestr), and [DrawableDescriptor](#drawabledescriptor10). The supported image format is SVG. For other image formats that require decoding, see the **supportedFormats** attribute description of [ImageSource](../../apis-image-kit/arkts-apis-image-ImageSource.md#properties). For details about the PixelMap type, see [Drawing Images (ArkTS)](../../../graphics/pixelmap-drawing-arkts.md).
 
@@ -15,7 +15,7 @@ The **Image** component is usually used to display images in applications. It su
 >
 > - This component supports [WithTheme](./ts-container-with-theme.md) since API version 26.0.0.
 >
-> - When keyboard shortcuts are used to copy an **Image** component, the **Image** component must be in a focused state. For instructions on how to set focus, see [Setting Whether a Component Is Focusable](../../../ui/arkts-common-events-focus-event.md#setting-whether-a-component-is-focusable). By default, the **Image** component is not focusable. To enable it to gain focus, set both the [focusable](ts-universal-attributes-focus.md#focusable) and [focusOnTouch](ts-universal-attributes-focus.md#focusontouch9) attribute to **true**.
+> - When keyboard shortcuts are used to copy an **Image** component, the **Image** component must be in a focused state. For instructions on how to set focus, see [Setting Whether a Component Is Focusable](../../../ui/arkts-common-events-focus-event.md#setting-whether-a-component-is-focusable). By default, the **Image** component is not focusable. To enable it to gain focus, set both the [focusable](ts-universal-attributes-focus.md#focusable) and [focusOnTouch](ts-universal-attributes-focus.md#focusontouch9) attributes to **true**.
 >
 > - The **Image** component supports SVG image sources. For details about SVG tags, see [SVG Tags](./ts-basic-svg.md).
 >

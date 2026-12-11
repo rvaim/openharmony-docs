@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:23:53.026Z pushedAt=2026-12-10T08:19:40.688Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:23:53.026Z pushedAt=2026-12-11T02:09:46.489Z nl=1 -->
 
 The **Text** component is used to display text content. It supports the configuration of font styles, text alignment, line height, and decorative lines. It also supports mixed arrangement of images and text, text selection, and text recognition. This component is applicable to various application scenarios where text information needs to be displayed.
 
@@ -747,7 +747,7 @@ Sets font variations.
 
 **Since**: 26.0.0
 
-**Widget capability**: Since API version 26.0.1, this API can be used in ArkTS widgets.
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.1.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
