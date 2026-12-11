@@ -57,15 +57,15 @@
 1. 添加动态链接库。
 
     <!-- @[pasteboard_timelapse_Record](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/pasteboard/pasteboard_NDK_sample/entry/src/main/cpp/CMakeLists.txt) -->
-
-   ```CMake
-   # CMakeLists.txt中添加以下lib
-   libace_napi.z.so
-   libudmf.so
-   libpasteboard.so
-   libhilog_ndk.z.so
-   ability_access_control.so
-   ```
+    
+    ``` Text
+    # CMakeLists.txt中添加以下lib
+    target_link_libraries(entry PUBLIC libace_napi.z.so
+        PUBLIC libudmf.so
+        PUBLIC libpasteboard.so
+        PUBLIC libhilog_ndk.z.so
+        PUBLIC ability_access_control.so)
+    ```
 
 2. 引用头文件。
    
