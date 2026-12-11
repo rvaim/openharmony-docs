@@ -13,7 +13,7 @@ typedef struct OH_WindowManager_WindowInfoArray OH_WindowManager_WindowInfoArray
 
 ## 概述
 
-查询返回的窗口信息数组。
+窗口信息数组。
 
 **起始版本：** 26.1.0
 
