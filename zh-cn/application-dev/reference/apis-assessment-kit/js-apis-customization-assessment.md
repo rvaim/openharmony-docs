@@ -112,7 +112,7 @@ onBegin(error: AssessmentError): void
 
 onInterrupted(info: AssessmentInterruptInfo): void
 
-评估被中断时的回调。当评估过程因用户取消、超时退出、系统错误、安全违规等原因被中断时触发。
+评估被中断时的回调。当评估过程因用户取消、超时退出、系统错误、环境异常等原因被中断时触发。
 
 **起始版本：** 26.0.1
 
@@ -351,7 +351,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const DOMAIN: number = 0xFF00;
 const TAG: string = '[Sample_Assessment]';
 
-// 查询当前是否处于评估状态，处于评估模式返回true
+// 查询当前是否处于评估状态，处于评估状态返回true
 function queryActive(): boolean {
   try {
     const active: boolean = assessment.isActive();
