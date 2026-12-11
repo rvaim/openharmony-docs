@@ -521,3 +521,5 @@ Starting from API version 12, using [OH_AudioCapturer_Callbacks](../../reference
 
 - [Low-Latency Audio Recording (C/C++)](audio-fast-recording.md)
 - [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md)
+
+<!--no_check-->

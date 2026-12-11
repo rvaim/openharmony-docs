@@ -769,3 +769,5 @@ function release(): void {
 
 - [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md)
 - [Determining Whether the Microphone Is Occupied](audio-recording-stream-management.md#determining-whether-the-microphone-is-occupied)
+
+<!--no_check-->

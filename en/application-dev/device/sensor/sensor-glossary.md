@@ -9,7 +9,7 @@
 
 ## C
 
-### Continuous Vibration (Continuous)
+### Continuous Vibration
 
 One of the vibration event types in a custom vibration configuration file. It is capable of outputting strong, powerful vibration for a long duration, and you can configure the vibration curve through `Curve` to adjust the intensity and frequency.
 
@@ -41,6 +41,6 @@ A vibration effect triggered by a built-in system `EffectId`, suitable for speci
 
 ## T
 
-### Transient Vibration (Transient)
+### Transient Vibration
 
 One of the vibration event types in a custom vibration configuration file. The vibration is crisp and forceful, with a short duration.
