@@ -1,12 +1,20 @@
+---
+kits: ["ArkTS Kit"]
+description: "Describes considerations for using Longque-JS-API."
+keywords: [Longque-JS-API, JSVM]
+doctype: guide
+status: active
+---
+
 # Using Longque JS APIs
 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @lijin1039; @string_sz-->
+<!--Owner: @lijin1039-->
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e5b97192dbd8772da0547377cfcea671178fb9e9 translatedAt=2026-11-09T08:52:17.359Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 Provided by Longque JS Engine, Longque JS APIs are used to build stable and high-performance applications on OpenHarmony. They are under the **__Longque__** object. You can use **__Longque__.version** to obtain the API version for determining features.
 

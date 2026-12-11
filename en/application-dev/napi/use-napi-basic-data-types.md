@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.387Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -162,7 +162,7 @@ hilog.info(0x0000, 'Node-API', 'get_value_int32_number %{public}d', testNapi.get
 // If 68719476735 (which is 111111111111111111111111111111111111 in binary format and corresponds to the value -1 when interpreted as an int32 number) is passed in, -1 will be returned.
 hilog.info(0x0000, 'Node-API', 'get_value_int32_oversize %{public}d',
   testNapi.getValueInt32(68719476735));
-// If the input number is greater than 2 <sup>31</sup>-1 and its binary format does not indicate a special number in int32 like 111111111111111111111111111111111111, the integer overflows. In this case, a number decoded from the last 32-bit binary code will be returned.
+// Numbers over 2^31 - 1 also overflow and change value, except for special int32 cases such as the binary value 111111111111111111111111111111111111. The result is decoded from the low 32 bits.
 hilog.info(0x0000, 'Node-API', 'get_value_int32_oversize %{public}d',
   testNapi.getValueInt32(687194767355));
 // When NaN (not a number), +Infinity (positive infinity), or -Infinity (negative infinity) is passed in, the number 0 is returned.

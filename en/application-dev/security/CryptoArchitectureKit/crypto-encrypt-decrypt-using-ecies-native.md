@@ -6,22 +6,18 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=56bb123f81b3c1c6ce89c67e24c5686a564c7577 translatedAt=2026-08-07T03:27:34.415Z pushedAt=2026-08-10T08:24:36.357Z -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:38:55.325Z pushedAt=2026-12-10T06:12:29.458Z nl=1 -->
 
 The ECIES algorithm is supported since API version 26.0.0. It is an encryption algorithm based on elliptic curve cryptography.
 
 **Constraints**
 
 - Key agreement algorithms ECC256, ECC384, and ECC521 are supported.
-
 - Among key derivation algorithms, only X963KDF is supported. Digest algorithms SHA-1, SHA-256, SHA-384, and SHA-512 are supported.
-
 - Symmetric encryption algorithms AES-128, AES-192, and AES-256 are supported.
-
 - Among block cipher modes, only GCM is supported.
 
 ## Linking the Dynamic Library in the CMake Script
-
 ```txt
 target_link_libraries(entry PUBLIC libohcrypto.so)
 ```
@@ -30,19 +26,19 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 ### Encryption
 
-1. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate a key pair using the ECC algorithm.
+1. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate a key pair using the ECC algorithm.
 
-2. Call [OH_CryptoKeyAgreement_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_create) and [OH_CryptoKeyAgreement_GenerateSecret](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_generatesecret) to perform key agreement based on the local private key (**KeyPair.priKey**) and peer public key (**KeyPair.pubKey**) and return the shared key.
+2. Call [OH_CryptoKeyAgreement_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_create) and [OH_CryptoKeyAgreement_GenerateSecret()](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_generatesecret) to perform key agreement based on the local private key (KeyPair.priKey) and peer public key (KeyPair.pubKey) and return the shared key.
 
-3. Call [OH_CryptoKdf_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) and [OH_CryptoKdf_Derive](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) to derive a key based on the shared key (**Secret**) using the X963KDF algorithm and return the derived key.
+3. Call [OH_CryptoKdf_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) and [OH_CryptoKdf_Derive()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) to derive a key based on the shared key (Secret) using the X963KDF algorithm and return the derived key.
 
-4. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'AES128|GCM'** to create a **Cipher** instance for encryption. The key type is AES128, and the block cipher mode is GCM.
+4. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'AES128|GCM'** to create a **Cipher** instance for encryption. The key type is AES128, and the block cipher mode is GCM.
 
-5. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set the mode to **CRYPTO_ENCRYPT_MODE** and specify the encryption key (**OH_CryptoSymKey**).
+5. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**OH_CryptoSymKey**).
 
-6. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in plaintext) and obtain the encrypted data.
+6. Call [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in plaintext) and obtain the encrypted data.
 
-7. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain **authTag**.
+7. Call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain **authTag**.
 
    > **NOTE**
    >
@@ -50,19 +46,19 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 ### Decryption
 
-1. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate a key pair using the ECC algorithm.
+1. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate a key pair using the ECC algorithm.
 
-2. Call [OH_CryptoKeyAgreement_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_create) and [OH_CryptoKeyAgreement_GenerateSecret](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_generatesecret) to perform key agreement based on the local private key (KeyPair.priKey) and peer public key (KeyPair.pubKey) and return the shared key.
+2. Call [OH_CryptoKeyAgreement_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_create) and [OH_CryptoKeyAgreement_GenerateSecret()](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_generatesecret) to perform key agreement based on the local private key (KeyPair.priKey) and peer public key (KeyPair.pubKey) and return the shared key.
 
-3. Call [OH_CryptoKdf_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) and [OH_CryptoKdf_Derive](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) to derive a key based on the shared key (Secret) using the X963KDF algorithm and return the derived key.
+3. Call [OH_CryptoKdf_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) and [OH_CryptoKdf_Derive()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) to derive a key based on the shared key (Secret) using the X963KDF algorithm and return the derived key.
 
-4. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'AES128|GCM'** to create a **Cipher** instance for decryption. The key type is AES128, and the block cipher mode is GCM.
+4. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'AES128|GCM'** to create a **Cipher** instance for decryption. The key type is AES128, and the block cipher mode is GCM.
 
-5. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set the mode to **CRYPTO_DECRYPT_MODE** and key to **OH_CryptoSymKey** for decryption.
+5. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set the mode to **CRYPTO_DECRYPT_MODE** and key to **OH_CryptoSymKey** for decryption.
 
-6. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in ciphertext).
+6. Call [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in ciphertext).
 
-7. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data.
+7. Call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data.
 
 ### Example Code
 
@@ -248,7 +244,16 @@ OH_Crypto_ErrCode Decrypt(CryptoContext *ctx, Crypto_DataBlob *cipherText, Crypt
         OH_CryptoSymCipherParams_Destroy(params);
         return ret;
     }
-    ret = OH_CryptoSymCipher_Final(decCtx, cipherText, plainText);
+    ret = OH_CryptoSymCipher_Update(decCtx, cipherText, plainText);
+    if (ret != CRYPTO_SUCCESS) {
+        OH_CryptoSymCipher_Destroy(decCtx);
+        OH_CryptoSymCipherParams_Destroy(params);
+        return ret;
+    }
+    // The decrypt data has been passed in through update, so null is passed in for data here.
+    Crypto_DataBlob finalOut = { .data = nullptr, .len = 0 };
+    ret = OH_CryptoSymCipher_Final(decCtx, nullptr, &finalOut);
+    OH_Crypto_FreeDataBlob(&finalOut);
     OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymCipherParams_Destroy(params);
     return ret;
@@ -269,7 +274,7 @@ void CleanupContext(CryptoContext *ctx)
 }
 } // namespace ECIES
 
-OH_Crypto_ErrCode doNativeTest()
+OH_Crypto_ErrCode DoNativeTest()
 {
     ECIES::CryptoContext ctxA = {};
     ECIES::CryptoContext ctxB = {};

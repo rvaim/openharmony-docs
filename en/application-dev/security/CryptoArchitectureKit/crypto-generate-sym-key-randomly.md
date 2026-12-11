@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:32:17.030Z pushedAt=2026-11-23T08:03:41.114Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:51:21.253Z pushedAt=2026-12-10T06:45:46.389Z nl=1 -->
 
 This topic uses AES and SM4 as an example to describe how to generate a symmetric key and obtain the binary data.
 
@@ -16,11 +16,11 @@ The symmetric key object may be used for subsequent encryption and decryption op
 
 For the corresponding algorithm specifications, see [Symmetric Key Generation and Conversion Specifications: AES](crypto-key-generation-conversion.md#aes).
 
-1. Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) with the string parameter **'AES256'** to create a symmetric key generator (**SymKeyGenerator**) object for a 256-bit AES key.
+1. Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) with the string parameter **'AES256'** to create a symmetric key generator (**SymKeyGenerator**) object for a 256-bit AES key.
 
-2. Call [SymKeyGenerator.generateSymKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkey-1) to randomly generate a symmetric key (**SymKey**) object.
+2. Call [SymKeyGenerator.generateSymKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkey-1) to randomly generate a symmetric key (**SymKey**) object.
 
-3. Call [SymKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the key.
+3. Call [SymKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the key object.
 
 - Example: Randomly generate a 256-bit AES key (using promise-based APIs).
 
@@ -48,7 +48,7 @@ For the corresponding algorithm specifications, see [Symmetric Key Generation an
   ```
 
 
-- Example using synchronous API [generateSymKeySync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkeysync12):
+- Example using synchronous API [generateSymKeySync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkeysync12):
   <!-- @[generate_aes_key_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/RandomlyGenerateSymmetricKeyArkTS/entry/src/main/ets/pages/aes/Sync.ets) -->
   
   ``` TypeScript
@@ -77,13 +77,13 @@ For the corresponding algorithm specifications, see [Symmetric Key Generation an
 
 For the corresponding algorithm specifications, see [Symmetric Key Generation and Conversion Specifications: SM4](crypto-key-generation-conversion.md#sm4).
 
-1. Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) with the string parameter **'SM4_128'** to create a symmetric key generator (**SymKeyGenerator**) object for a 128-bit SM4 key.
+1. Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) with the string parameter **'SM4_128'** to create a symmetric key generator (**SymKeyGenerator**) object for a 128-bit SM4 key.
 
    If you need to use other algorithms, modify the string parameter.
 
-2. Call [SymKeyGenerator.generateSymKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkey-1) to randomly generate a symmetric key (**SymKey**) object.
+2. Call [SymKeyGenerator.generateSymKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkey-1) to randomly generate a symmetric key (**SymKey**) object.
 
-3. Call [SymKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the key.
+3. Call [SymKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the key object.
 
 - Example: Randomly generate a 128-bit SM4 key (using promise-based APIs).
 
@@ -111,7 +111,7 @@ For the corresponding algorithm specifications, see [Symmetric Key Generation an
   ```
 
 
-- Example using synchronous API [generateSymKeySync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkeysync12):
+- Example using synchronous API [generateSymKeySync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkeysync12):
   <!-- @[generate_sm4_key_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/RandomlyGenerateSymmetricKeyArkTS/entry/src/main/ets/pages/sm4/Sync.ets) --> 
   
   ``` TypeScript

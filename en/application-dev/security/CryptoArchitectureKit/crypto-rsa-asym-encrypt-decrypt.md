@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:58:06.005Z pushedAt=2026-11-28T01:24:58.685Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T03:00:08.065Z pushedAt=2026-12-10T08:29:52.305Z nl=1 -->
 
 For the corresponding algorithm specifications, see [Asymmetric Key Encryption and Decryption Algorithm Specifications: RSA](crypto-encryption-decryption.md#rsa).
 
@@ -14,28 +14,28 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Encryption**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key pair (KeyPair) with the RSA key type RSA1024 and two prime numbers. The KeyPair object includes a public key (PubKey) and a private key (PriKey).
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-3) to convert an asymmetric key pair (KeyPair) with the RSA key type RSA1024 and two prime numbers. The KeyPair object includes a public key (PubKey) and a private key (PriKey).
 
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter 'RSA1024|PKCS1' to create a Cipher instance with the asymmetric key type RSA1024 and the padding mode PKCS1, used to complete encryption and decryption operations.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter 'RSA1024|PKCS1' to create a Cipher instance with the asymmetric key type RSA1024 and the padding mode PKCS1, used to complete encryption and decryption operations.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`KeyPair.PubKey`), and initialize the encryption Cipher instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`KeyPair.PubKey`), and initialize the encryption Cipher instance.
 
    An asymmetric key has no encryption parameters, so pass null directly.
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the plaintext, and obtain the encrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the plaintext, and obtain the encrypted data.
 
    - The doFinal output result may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
    - When the data volume is large, you can call doFinal multiple times, that is, [segmented encryption and decryption](crypto-rsa-asym-encrypt-decrypt.md#using-rsa-asymmetric-keys-for-segmented-encryption-and-decryption).
 
 **Decryption**
 
-1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) to regenerate a Cipher instance.
+1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) to regenerate a Cipher instance.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`KeyPair.PriKey`), and initialize the decryption Cipher instance. The PKCS1 mode has no encryption parameters, so pass null directly.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`KeyPair.PriKey`), and initialize the decryption Cipher instance. The PKCS1 mode has no encryption parameters, so pass null directly.
 
-3. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the ciphertext, and obtain the decrypted data.
+3. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the ciphertext, and obtain the decrypted data.
 
 - Asynchronous method example:
 
@@ -265,15 +265,15 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Encryption**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key pair (KeyPair) with the RSA key type RSA1024 and two prime numbers (the default when not specified). The KeyPair object includes a public key (PubKey) and a private key (PriKey).
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key pair (KeyPair) with the RSA key type RSA1024 and two prime numbers (the default when not specified). The KeyPair object includes a public key (PubKey) and a private key (PriKey).
 
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter 'RSA1024|PKCS1' to create a Cipher instance with the asymmetric key type RSA1024 and the padding mode PKCS1, used to complete encryption and decryption operations.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter 'RSA1024|PKCS1' to create a Cipher instance with the asymmetric key type RSA1024 and the padding mode PKCS1, used to complete encryption and decryption operations.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (cryptoFramework.CryptoMode.ENCRYPT_MODE), specify the encryption key (KeyPair.PubKey), and initialize the encryption Cipher instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`KeyPair.PubKey`), and initialize the encryption Cipher instance.
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) multiple times, passing the plaintext, to obtain the encrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) multiple times, passing the plaintext, to obtain the encrypted data.
 
    The doFinal output result may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
@@ -284,11 +284,11 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Decryption**
 
-1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) to regenerate a Cipher instance.
+1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) to regenerate a Cipher instance.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (cryptoFramework.CryptoMode.DECRYPT_MODE), specify the decryption key (KeyPair.PriKey), and initialize the decryption Cipher instance. The PKCS1 mode has no encryption parameters, so pass null directly.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`KeyPair.PriKey`), and initialize the decryption Cipher instance. The PKCS1 mode has no encryption parameters, so pass null directly.
 
-3. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) multiple times, passing the ciphertext, to obtain the decrypted data.
+3. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) multiple times, passing the ciphertext, to obtain the decrypted data.
 
 - Asynchronous method example:
 
@@ -453,29 +453,29 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Encryption**
 
-1. Call [cryptoFramework.createAsyKeyGeneratorBySpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygeneratorbyspec10) and [AsyKeyGeneratorBySpec.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair10), and specify the key parameters to generate an RSA asymmetric key pair (KeyPair).
+1. Call [cryptoFramework.createAsyKeyGeneratorBySpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygeneratorbyspec10) and [AsyKeyGeneratorBySpec.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair10), and specify the key parameters to generate an RSA asymmetric key pair (KeyPair).
    
    To generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Generating an Asymmetric Key Pair from Key Specifications](crypto-generate-asym-key-pair-from-key-spec.md). Note that the input parameters in the reference documents may differ from those in the current example.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1'` to create a `Cipher` instance for the RSA key with the asymmetric key type `RSA2048`, padding mode `PKCS1_OAEP`, digest algorithm `SHA256`, and mask digest `MGF1_SHA1`, used to complete encryption and decryption operations.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1'` to create a `Cipher` instance for the RSA key with the asymmetric key type `RSA2048`, padding mode `PKCS1_OAEP`, digest algorithm `SHA256`, and mask digest `MGF1_SHA1`, used to complete encryption and decryption operations.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`KeyPair.PubKey`), and initialize the encryption `Cipher` instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`KeyPair.PubKey`), and initialize the encryption Cipher instance.
    
    An asymmetric key has no encryption parameters, so pass `null` directly.
 
-4. Before calling `Cipher.doFinal`, call [Cipher.setCipherSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setcipherspec10) to set the PKCS1_OAEP padding parameter `pSource`. Call [Cipher.getCipherSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getcipherspec10) to obtain the OAEP-related parameters.
+4. Before calling `Cipher.doFinal`, call [Cipher.setCipherSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setcipherspec10) to set the PKCS1_OAEP padding parameter `pSource`. Call [Cipher.getCipherSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getcipherspec10) to obtain the OAEP-related parameters.
 
-5. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the plaintext, and obtain the encrypted data.
+5. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the plaintext, and obtain the encrypted data.
 
 **Decryption**
 
-1. Because the `Cipher` instance of the RSA algorithm does not support repeated `init` operations, call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) to regenerate the `Cipher` instance.
+1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) to regenerate a Cipher instance.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`KeyPair.PriKey`), and initialize the decryption `Cipher` instance. The PKCS1_OAEP mode has no additional encryption parameters, so pass `null` directly.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`KeyPair.PriKey`), and initialize the decryption `Cipher` instance. The PKCS1_OAEP mode has no additional encryption parameters, so pass `null` directly.
 
-3. Before calling `Cipher.doFinal`, call [Cipher.setCipherSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setcipherspec10) to set the PKCS1_OAEP padding parameter `pSource`, which must be consistent with the value set during encryption. Call [Cipher.getCipherSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getcipherspec10) to obtain the OAEP-related parameters.
+3. Before calling `Cipher.doFinal`, call [Cipher.setCipherSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setcipherspec10) to set the PKCS1_OAEP padding parameter `pSource`, which must be consistent with the value set during encryption. Call [Cipher.getCipherSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getcipherspec10) to obtain the OAEP-related parameters.
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the ciphertext, and obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1), pass the ciphertext, and obtain the decrypted data.
 
 - Asynchronous method example:
 

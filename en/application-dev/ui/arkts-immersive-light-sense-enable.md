@@ -1,13 +1,13 @@
 # Enabling Immersive Lighting
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @H-xinwei-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=c1e3d900aa15d11707edd8e176650820d7bf9b3d translatedAt=2026-10-28T11:40:46.795Z pushedAt=2026-10-29T08:35:49.273Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:42:23.569Z pushedAt=2026-12-10T11:21:37.973Z nl=1 -->
 
-Immersive lighting can be enabled at application or component level, which you can select as needed. After immersive lighting is enabled, it consumes a large amount of GPU resources. For specific adaptation guidance, see [Power Consumption Optimization for Immersive Lighting](arkts-immersive-light-sense-constraints.md). For other common issues after enablement, see [FAQs About Immersive Lighting](arkts-immersive-light-sense-faq.md).
+Immersive light sense can be enabled in three methods: application-level enablement, component-level enablement, and enabled by default (which takes effect only for specific components). You can select one as needed. After immersive light sense is enabled (including enabled by default and proactively configured enablement), it consumes a large amount of GPU resources. For specific adaptation guidance, see [Power Consumption Optimization for Immersive Light Sense](arkts-immersive-light-sense-constraints.md). For other common issues after enablement, see [FAQs About Immersive Light Sense](arkts-immersive-light-sense-faq.md).
 
 > **NOTE**
 >
@@ -25,10 +25,11 @@ The different enablement methods are compared as follows:
 
 | Enablement Method | Supported Components | Description |
 | --- | --- | --- |
-| Application-Level Enabling | For the component list, see [MaterialState](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate). | Supports enablement in the following two ways:<br/> 1. Configure uniformly through [module.json5](../quick-start/module-configuration-file.md) to enable or globally disable immersive lighting in batches for components that support it. For details about how to enable it, see the content below the table.<br/>2. When this field is not configured in module.json5, the default mode is used. If a developer's application is upgraded from a version earlier than API version 26.0.0 to API version 26.0.0 or later, immersive lighting is enabled for components by default without any configuration, provided that immersive lighting has not been explicitly set. |
+| enabled by default | [Dialog](arkts-base-dialog-overview.md), [Toast](arkts-create-toast.md), [AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md), and the text menu triggered by long press or double-click after [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md) sets [copyOption](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#copyoption9). | When the application's API version [targetAPIVersion](../quick-start/app-configuration-file.md#tags-in-the-configuration-file) is upgraded from a version earlier than 26.0.0 to API version 26.0.0 or later, immersive light sense is enabled by default without any configuration if it is not proactively set. |
+| App-level | For the component list, see [MaterialState](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate). | Supports unified configuration via [module.json5](../quick-start/module-configuration-file.md) to enable or globally disable immersive light sense in batches for components that support it. For the specific enablement method, see the content below the table. |
 | Component-Level Enabling | For the component list and the setting method of each component, see [Component Adaptation to Immersive Light Sense](arkts-immersive-light-sense-component-adaptation.md) | Supports enablement in the following three ways:<br/> 1. Set through the universal attribute [systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial).<br/>2. For dialog components, set through the systemMaterial field in the options parameter, for example, [ShowToastOptions](../reference/apis-arkui/js-apis-promptAction.md#showtoastoptions) of Toast and [CustomDialogControllerOptions](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions) of custom dialogs.<br/>3. Set through component-specific APIs, for example, [menuSystemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial) of the Select drop-down menu and [systemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationtitleoptions11) of the Navigation title bar. |
 
-Application-level enablement uniformly sets the immersive lighting switch of the application through the configuration file. In [module.json5](../quick-start/module-configuration-file.md), set the name field of the [metadata](../quick-start/module-configuration-file.md#metadata) parameter to "ohos.arkui.UIMaterial.state". When the value field is default or enable, immersive lighting is enabled; when the field is disable, it is disabled. This configuration takes effect only in modules of the entry type.
+Application-level enablement uniformly sets the immersive light sense switch of the application via the configuration file. In [module.json5](../quick-start/module-configuration-file.md), set the name field of the [metadata](../quick-start/module-configuration-file.md#metadata) parameter to "ohos.arkui.UIMaterial.state". Immersive light sense is enabled when the value field is default or enable, and disabled when the field is disable, including the immersive light sense effect produced by enabled by default and component-level enablement. This configuration takes effect only in modules of the entry type.
 
 The following example shows how to configure the enable mode in [module.json5](../quick-start/module-configuration-file.md):
 

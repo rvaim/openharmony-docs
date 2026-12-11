@@ -7,12 +7,12 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`jsleak`是mem-analyzer工具的子命令（别名`jl`），用于分析ArkTS虚拟机堆快照（`.heapsnapshot`/`.rawheap`），帮助开发者定位ArkUI组件与ArkTS对象的内存泄漏。jsleak可独立分析任意堆快照，也可结合[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)泄漏检测，分析用户感兴趣的自定义ArkTS对象。
+`jsleak`是[mem-analyzer工具](mem-analyzer-overview.md)的子命令（别名`jl`），用于分析ArkTS虚拟机堆快照（`.heapsnapshot`/`.rawheap`），帮助开发者定位ArkUI组件与ArkTS对象的内存泄漏。jsleak可独立分析任意堆快照，也可结合[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)泄漏检测，分析用户感兴趣的自定义ArkTS对象。
 
 jsleak完整功能如下：
 
 - **泄漏对象识别**：针对单份堆快照，通过ArkTS对象上特定名称的属性标签识别出嫌疑ArkUI对象（属性标签方案见[单快照HTML报告](#单快照分析)）和用户通过[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)注册监控的自定义对象；也可以结合jsLeakWatcher产生的`.jsleaklist`文件，识别出用户关注的对象。
-- **最短引用链分析**：对从GC根可达的对象计算最短引用链，按引用链累计内存从大到小输出Top N引用链。可根据引用链的大小和内容信息分析是否存在泄漏。
+- **最短引用链分析**：最短引用链指从GC根到目标对象经过中间对象最少的引用路径。对GC根可达的对象计算最短引用链，按引用链累计内存从大到小输出Top N引用链；开发者可根据引用链的大小和内容信息分析是否存在泄漏。
 - **快照对比**：对两份快照做差分，输出增长/缩减对象与引用链差异。以代码修复前的快照为基线、修复后的快照为目标，可验证修复效果。
 - **反混淆**：结合sourceMap（源码映射索引，含`sourceMaps.map`）与nameCache（名称还原缓存，含`nameCache.json`）文件，将混淆的函数名、属性名与编译产物路径还原为原始名称与源码路径。文件在工程开启代码混淆后由编译过程生成，获取方式参见[ArkGuard混淆开启指南](../arkts-utils/source-obfuscation-guide.md)。
 
@@ -28,7 +28,7 @@ jsleak子命令的调用格式如下：
 mem-analyzer jsleak [参数] <输入文件>
 ```
 
-命令中的`<输入文件>`为待分析的堆快照文件，支持`.heapsnapshot`（V8 JSON格式）与`.rawheap`（原始格式，分析前自动转换）两种类型。堆快照可通过[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)的导出接口获取，也可通过[hidumper](hidumper.md)的`--mem-jsheap`命令导出，或收集线上的OOM快照使用此命令行分析。
+命令中的`<输入文件>`为待分析的堆快照文件，支持`.heapsnapshot`（V8 JSON格式）与`.rawheap`（原始格式，分析前自动转换）两种类型。堆快照可通过[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)的导出接口获取，也可通过[hidumper](hidumper.md)的`--mem-jsheap`命令导出，还可通过mem-analyzer工具的[profiler子命令](mem-analyzer-profiler.md)一键采集，或收集线上的OOM快照使用此命令行分析。
 
 各参数及其说明如下：
 
@@ -37,7 +37,7 @@ mem-analyzer jsleak [参数] <输入文件>
 | `-d, --out-dir <DIR>` | 输出结果目录，不指定时默认为`out`。|
 | `-f, --format <FORMAT>` | 输出格式，可选`html`或`json`，默认`html`。日常排查推荐`html`，自动化解析或CI流水线推荐`json`。|
 | `-n, --top-n <N>` | 输出引用链条数。不指定时默认为`50`。|
-| `-l, --leaklist <FILE>` | 泄漏列表文件路径（`.jsleaklist`格式）。对比模式下不支持。|
+| `-l, --leaklist <FILE>` | 泄漏列表文件路径（`.jsleaklist`格式）。对比模式下不支持，使用会报错退出，错误信息见[报错说明](#报错说明)。|
 | `-m, --mode <MODE>` | 分析模式，各模式详细说明见下方。|
 | `-b, --baseline <FILE>` | 基线快照A的路径。指定后进入对比模式。|
 | `--sourcemap <PATH>` | sourceMap文件或目录路径（需含`sourceMaps.map`），用于还原混淆的编译产物路径。|

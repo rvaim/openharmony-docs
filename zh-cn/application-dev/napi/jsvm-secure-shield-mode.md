@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "说明JSVM坚盾守护模式的功能限制与启用方法。该模式面向高安全需求用户，开启后全局禁用JIT与WebAssembly，并指导开发者评估应用在此模式下的兼容性与性能表现。"
+description: "说明JSVM坚盾守护模式的功能限制与启用方法。该模式面向高安全需求用户，开启后全局禁用JIT；WebAssembly的可用性随API版本变化，并指导开发者评估应用在此模式下的兼容性与性能表现。"
 keywords: [坚盾守护模式, JSVM, JIT, WebAssembly, 安全限制, 功能限制, 兼容性评估]
 doctype: guide
 status: active
@@ -26,8 +26,10 @@ status: active
 ## 坚盾守护模式下的功能限制
 
 为降低JSVM受攻击风险，坚盾守护模式将实施以下关键安全限制：
-- 全面禁用即时编译（JIT）功能，包括已获取 ACL 权限的应用程序。
-- 暂停 WebAssembly 支持（当前版本中 WebAssembly 依赖 JIT 功能实现）。
+- 全面禁用即时编译（JIT）功能，包括已获取访问控制列表（Access Control List，ACL）权限的应用程序。
+- WebAssembly（简称Wasm）支持随版本变化：
+  - API版本26.0.0之前：整体禁用Wasm支持（Wasm依赖JIT功能实现）。
+  - API版本26.0.0起：进入jitless时，JSVM会自动使能Wasm解释器，无需额外配置；此时Wasm字节码可经解释器编译、执行，但Wasm code cache与函数编译优化（`OH_JSVM_CompileWasmFunction`）不可用。
 
 ## 应用兼容性评估指南
 

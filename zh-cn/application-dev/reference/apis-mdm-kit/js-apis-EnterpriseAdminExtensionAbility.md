@@ -697,6 +697,38 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 }
 ```
 
+### onInhouseAppInstallResult
+
+onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void
+
+In-house应用静默安装接口[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)的安装结果回调，回调中包含应用包名、账号ID和安装结果。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名             | 类型                                                                     | 必填 | 说明                                          |
+| ------------------ | ------------------------------------------------------------------------ | ---- | --------------------------------------------- |
+| bundleName         | string                                                                   | 是   | 已安装应用的包名，取自安装清单中的app.bundleName字段。|
+| accountId          | number                                                                   | 是   | 本次安装结果回调携带的账号ID。取值范围：大于等于0。    |
+| installationResult | [common.InstallationResult](./js-apis-enterprise-common.md#installationresult) | 是 | In-house应用的安装结果。其中result为安装任务上报的状态原值，0表示应用安装成功，非0表示安装失败；message为安装结果消息。|
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, common } from '@kit.MDMKit';
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void {
+    console.info(`Succeeded in calling onInhouseAppInstallResult callback, bundleName:${bundleName}, accountId:${accountId}, installationResult:${JSON.stringify(installationResult)}`);
+  }
+}
+```
+
 ### onDeviceAdminEnabled<sup>23+</sup>
 
 onDeviceAdminEnabled(bundleName: string): void

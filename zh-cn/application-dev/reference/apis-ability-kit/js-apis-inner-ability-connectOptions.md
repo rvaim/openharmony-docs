@@ -40,8 +40,7 @@ onConnect(elementName: ElementName, remote: rpc.IRemoteObject): void
 **示例：**
 
 ```ts
-import { UIAbility, common, Want, AbilityConstant } from '@kit.AbilityKit';
-import { bundleManager } from '@kit.AbilityKit';
+import { UIAbility, common, Want, AbilityConstant, bundleManager } from '@kit.AbilityKit';
 import { rpc } from '@kit.IPCKit';
 
 let connectWant: Want = {
@@ -85,8 +84,7 @@ onDisconnect(elementName: ElementName): void
 **示例：**
 
 ```ts
-import { UIAbility, common, Want, AbilityConstant } from '@kit.AbilityKit';
-import { bundleManager } from '@kit.AbilityKit';
+import { UIAbility, common, Want, AbilityConstant, bundleManager } from '@kit.AbilityKit';
 import { rpc } from '@kit.IPCKit';
 
 let connectWant: Want = {
@@ -131,8 +129,7 @@ onFailed(code: number): void
 **示例：**
 
 ```ts
-import { UIAbility, common, Want, AbilityConstant } from '@kit.AbilityKit';
-import { bundleManager } from '@kit.AbilityKit';
+import { UIAbility, common, Want, AbilityConstant, bundleManager } from '@kit.AbilityKit';
 import { rpc } from '@kit.IPCKit';
 
 let connectWant: Want = {

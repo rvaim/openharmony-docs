@@ -82,7 +82,7 @@ Adobe推出的公开RAW图像文件格式，用于保存相机传感器采集的
 
 ### HDR Dual-layer Image；HDR双层图
 
-由主图和GainMap等辅助数据共同表达HDR效果的图像形态，处理时可按需合成为单层HDR图。
+由主图和GainMap等辅助数据共同表达HDR效果的图像形态，处理时可按需合成为HDR单层图。
 
 ### HDR Single-layer Image；HDR单层图
 

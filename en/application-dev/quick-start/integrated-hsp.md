@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Introduces integrated HSPs, intermediate build outputs of in-app HSPs that decouple the consuming application's bundleName and signature. Covers using them to share common capabilities across apps with automatic re-signing."
+keywords: [integrated HSP, HSP, bundleName, re-signing, OHMUrl, stage model, build-profile, integratedHsp, sharing across apps]
+doctype: guide
+status: active
+---
 # Integrated HSP
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 The integrated HSP is an intermediate build product of an in-app HSP. It addresses the strong coupling to the consuming application's bundle name and signature.
 > **NOTE**

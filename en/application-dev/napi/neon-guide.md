@@ -14,7 +14,7 @@ status: active
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=235c2cef2c01aded2d0dcd8f4c12337fcc18fc53 translatedAt=2026-11-09T08:52:17.315Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8165a7c4aa25ed8c5cfd13847e43274ee9dbfa86 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 Arm Neon is an advanced Single Instruction Multiple Data (SIMD) architecture extension for Arm processors. It supports parallel processing of multiple pieces of data by using one instruction. It is widely used in fields such as multimedia encoding/decoding and 2D/3D graphics to improve execution performance.
 

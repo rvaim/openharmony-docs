@@ -930,6 +930,126 @@ try {
 }
 ```
 
+## inputMethod.injectTextWithWindowId
+
+injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
+
+向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。使用Promise异步回调。仅支持PC设备。
+
+需要在当前调用中同步取得请求发送结果时，请使用[injectTextWithWindowIdSync](#inputmethodinjecttextwithwindowidsync)。
+
+> **说明：**
+>
+> Promise成功返回仅表示文本插入请求发送成功，不代表编辑对象已完成文本上屏。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION 或 ohos.permission.CONTROL_DEVICE
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
+| text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)，[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                             |
+| -------- | -------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 801 | Capability not supported. |
+| 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800016 | input method client is not editable. |
+| 12800030 | the specified window does not exist. |
+| 12800031 | the specified window does not support this operation. Possible cause: multiple windows exist in the same application process. |
+
+**示例：**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let windowId: number = 100001; // 示例窗口ID，实际使用时需传入目标编辑对象所在窗口的ID。
+let text: string = 'a'.repeat(512);
+inputMethod.injectTextWithWindowId(windowId, text).then(() => {
+  console.info(`Succeeded in inserting text, length: ${text.length}`);
+}).catch((err: BusinessError) => {
+  console.error(`Failed to injectTextWithWindowId, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## inputMethod.injectTextWithWindowIdSync
+
+injectTextWithWindowIdSync(windowId: number, text: string): void
+
+同步向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。仅支持PC设备。
+
+> **说明：**
+>
+> 接口正常返回仅表示文本插入请求发送成功，不代表编辑对象已完成文本上屏。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION 或 ohos.permission.CONTROL_DEVICE
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
+| text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)，[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                             |
+| -------- | -------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 801 | Capability not supported. |
+| 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800016 | input method client is not editable. |
+| 12800030 | the specified window does not exist. |
+| 12800031 | the specified window does not support this operation. Possible cause: multiple windows exist in the same application process. |
+
+**示例：**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let windowId: number = 100001; // 示例窗口ID，实际使用时需传入目标编辑对象所在窗口的ID。
+let text: string = 'a'.repeat(512);
+try {
+  inputMethod.injectTextWithWindowIdSync(windowId, text);
+  console.info(`Succeeded in inserting text synchronously, length: ${text.length}`);
+} catch (error) {
+  const err = error as BusinessError;
+  console.error(`Failed to injectTextWithWindowIdSync, code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## TextInputType<sup>10+</sup>
 
 文本输入类型。
@@ -1162,8 +1282,8 @@ type SetPreviewTextWithStyleCallback = (text: string, range: Range, style: Previ
 | 名称 | 值 |说明 |
 | -------- | -------- |-------- |
 | DISABLED   | 0 |未启用。<br/>使用场景：输入法已被禁用，不能作为当前输入法使用。 |
-| BASIC_MODE  | 1 |基础模式。<br/>使用场景：输入法已启用但处于基础模式，仅具备基础输入能力，不支持高级功能（如自定义通信）。 |
-| FULL_EXPERIENCE_MODE  | 2 |完整体验模式。<br/>使用场景：输入法已启用且处于完整体验模式，支持所有功能（包括自定义通信、预上屏等）。 |
+| BASIC_MODE  | 1 |基础访问模式。<br/>使用场景：输入法已启用但处于基础访问模式，仅具备基础输入能力，不支持高级功能（如自定义通信）。 |
+| FULL_EXPERIENCE_MODE  | 2 |完整访问模式。<br/>使用场景：输入法已启用且处于完整访问模式，支持所有功能（包括自定义通信、预上屏等）。 |
 
 ## RequestKeyboardReason<sup>15+</sup>
 
@@ -2677,7 +2797,7 @@ sendMessage(msgId: string, msgParam?: ArrayBuffer): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整体验模式时才能调用。
+> 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整访问模式时才能调用。
 >
 > msgId最大限制256B，msgParam最大限制128KB。
 
@@ -4566,7 +4686,7 @@ getInputMethodState(): Promise&lt;EnabledState&gt;
 
 | 类型                                    | 说明                                                         |
 | --------------------------------------- | ------------------------------------------------------------ |
-| Promise&lt;[EnabledState](#enabledstate15)&gt; | Promise对象，返回EnabledState.DISABLED表示未启用； 返回EnabledState.BASIC_MODE表示基础模式；返回EnabledState.FULL_EXPERIENCE_MODE表示完整体验模式。|
+| Promise&lt;[EnabledState](#enabledstate15)&gt; | Promise对象，返回EnabledState.DISABLED表示未启用； 返回EnabledState.BASIC_MODE表示基础访问模式；返回EnabledState.FULL_EXPERIENCE_MODE表示完整访问模式。|
 
 **错误码：**
 

@@ -544,3 +544,51 @@ WebviewController与Web组件的绑定状态。
 | CHAIN_END | 0x20000000 | 重定向链的最后一跳。 |
 | CLIENT_REDIRECT | 0x40000000 | 由页面上的JavaScript或meta refresh标签引发的重定向。 |
 | QUALIFIER_MASK | -256 | 掩码，对应十六进制0xFFFFFF00，用于从组合跳转值中提取限定标志位。 |
+
+## WebHardwareType
+
+设备权限管理支持的硬件设备类型。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| USB | 0 | USB设备类型。 |
+| SERIAL | 1 | 串口设备类型。 |
+| HID | 2 | 人机接口设备（HID）类型。 |
+| BLUETOOTH | 3 | 蓝牙设备类型。 |
+
+## WebDeviceGuardPolicy
+
+设备访问防护策略。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| ASK | 0 | 每次设备访问请求时询问用户意见。 |
+| BLOCK | 1 | 不询问用户意见，直接阻止设备访问。 |
+| DEFAULT | 2 | 配置网站级策略时实时跟随全局策略；配置全局策略时等价于ASK。 |
+
+## WebDeviceListUpdateAction
+
+设备权限选择器展示期间的设备列表更新操作。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| ADD | 0 | 将新设备添加到设备授权列表中。 |
+| REMOVE | 1 | 从设备授权列表中删除设备。 |
