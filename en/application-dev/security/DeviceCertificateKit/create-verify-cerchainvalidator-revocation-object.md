@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=82de189628454883209843d781c5adb3b0a7e7dd translatedAt=2026-11-28T01:00:32.370Z pushedAt=2026-11-28T01:26:17.087Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T08:02:06.310Z pushedAt=2026-12-11T09:09:00.797Z nl=1 -->
 
 ## Checking the Revocation Status of Local Certificate Chain with Only Leaf Certificate Checked
 
@@ -19,15 +19,15 @@ The revocation status check of the local certificate chain supports checking onl
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. Call [cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create a certificate chain object.
+2. Call [cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create a certificate chain object.
 
-3. Call [cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create an X.509 certificate object.
+3. Call [cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create an X.509 certificate object.
 
-4. Call [cert.createX509CRL](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11) to create an X.509 CRL object.
+4. Call [cert.createX509CRL()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11) to create an X.509 CRL object.
 
 5. Construct the [cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11) parameter object for certificate chain verification.
 
-6. Call [x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
+6. Call [x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain validation parameters to verify the certificate chain.
 
 Example:
 
@@ -137,13 +137,13 @@ Starting from API version 22, you can check the revocation status of intermediat
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. Call [cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create a certificate chain object.
+2. Call [cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create a certificate chain object.
 
-3. Call [cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create an X.509 certificate object.
+3. Call [cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create an X.509 certificate object.
 
-4. Construct the [cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11) certificate chain verification parameters.
+4. Construct the [cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11) certificate chain validation parameters.
 
-5. Call [x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
+5. Call [x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain validation parameters to verify the certificate chain.
 
 > **NOTE**
 >
@@ -241,13 +241,13 @@ Starting from API version 23, you can ignore the network unreachable exception d
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. Call [cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11-2) to create a certificate chain object.
+2. Call [cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11-2) to create a certificate chain object.
 
-3. Call [cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create an X.509 certificate object.
+3. Call [cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create an X.509 certificate object.
 
 4. Construct the `cert.CertChainValidationParameters` certificate chain validation parameters and set `revocationCheckParam` to `RevocationCheckOptions.REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR` to ignore the network unreachable case.
 
-5. Call [certChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
+5. Call [certChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain validation parameters to verify the certificate chain.
 
 Example:
 
