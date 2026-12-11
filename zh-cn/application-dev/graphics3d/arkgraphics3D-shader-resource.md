@@ -27,35 +27,40 @@ ArkGraphics 3D中支持的.shader文件基于JSON格式，书写.shader文件时
 ## vert
  - 类型：string
  - 说明：指定使用该Shader的DrawCall中使用的vertex shader文件。
- - 默认值：
-   ```json
-   "vert": "3dshaders://shader/core3d_dm_fw.vert.spv"
-   ```
- - 自定义路径：
-   ```json
-   "vert": "appshaders://yourDir/yourShader.vert.spv"
-   ```
-   其中yourDir/yourShader.vert.spv是用户使用的shader文件在应用HAP包rawfile/shaders目录下的路径。
-  - 路径前缀说明：vert和frag字段支持以下两种路径前缀：
-    - `3dshaders://`：引擎内置着色器路径，只读，不可写入，存放core3d_dm_fw等内置着色器。使用默认vert或frag时使用此前缀。
-    - `appshaders://`：应用自定义着色器路径，对应应用HAP包rawfile/shaders目录。自定义着色器文件需放在此前缀下，不能使用`3dshaders://`。
-  - 约束：
-    - `.vert.spv`和同名`.vert.spv.lsb`反射文件需一同放入应用HAP包rawfile/shaders目录下。`.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过ArkGraphics Editor编译获取。若缺失引擎将无法获取反射数据导致创建shader module失败，进而引发渲染异常。
+ - 路径说明：
+
+   vert字段支持以下两种路径前缀：
+   - `3dshaders://`：默认路径前缀，只读。默认路径如下：
+     ```json
+     "vert": "3dshaders://shader/core3d_dm_fw.vert.spv"
+     ```
+   - `appshaders://`：自定义路径前缀，对应应用HAP包rawfile/shaders目录。自定义着色器文件必须放在自定义路径下。自定义路径格式要求与包含字段如下：
+     ```json
+     "vert": "appshaders://yourDir/yourShader.vert.spv"
+     ```
+     其中yourDir/yourShader.vert.spv是用户使用的shader文件在应用HAP包rawfile/shaders目录下的路径。
+ - 其他约束：
+    - `.vert.spv`和同名`.vert.spv.lsb`反射文件必须放在同一路径下。
+    - `.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过[ArkGraphics Editor](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkgraphics-editor)编译获取。若缺失`.lsb`文件，引擎将无法获取反射数据，导致创建shader module失败，进而引发渲染异常。
 
 ## frag
  - 类型：string
  - 说明：指定使用该Shader的DrawCall中使用的fragment shader文件。
- - 默认值：
-   ```json
-   "frag": "3dshaders://shader/core3d_dm_fw.frag.spv"
-   ```
- - 自定义路径：
-   ```json
-   "frag": "appshaders://yourDir/yourShader.frag.spv"
-   ```
-   其中yourDir/yourShader.frag.spv是用户使用的shader文件在应用HAP包rawfile/shaders目录下的路径。
-  - 约束：
-    - `.frag.spv`和同名`.frag.spv.lsb`反射文件需一同放入应用HAP包rawfile/shaders目录下。`.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过ArkGraphics Editor编译获取。若缺失引擎将无法获取反射数据导致创建shader module失败，进而引发渲染异常。
+ - 路径说明：
+
+   frag字段支持以下两种路径前缀：
+   - `3dshaders://`：默认路径前缀，只读。默认路径如下：
+     ```json
+     "frag": "3dshaders://shader/core3d_dm_fw.frag.spv"
+     ```
+   - `appshaders://`：自定义路径前缀，对应应用HAP包rawfile/shaders目录。自定义着色器文件必须放在自定义路径下。自定义路径格式要求与包含字段如下：
+     ```json
+     "frag": "appshaders://yourDir/yourShader.frag.spv"
+     ```
+     其中yourDir/yourShader.frag.spv是用户使用的shader文件在应用HAP包rawfile/shaders目录下的路径。
+ - 其他约束：
+    - `.frag.spv`和同名`.frag.spv.lsb`反射文件必须放在同一路径下。
+    - `.lsb`是编译`.spv`时自动生成的反射数据文件，可以通过[ArkGraphics Editor](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/arkgraphics-editor)编译获取。若缺失`.lsb`文件，引擎将无法获取反射数据，导致创建shader module失败，进而引发渲染异常。
 
 ## vertexInputDeclaration
  - 类型：string
