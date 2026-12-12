@@ -191,8 +191,7 @@ on(type: 'pickerStateChange', callback: Callback<AVCastPickerState\>) : void
 
 ```ts
 import { common } from '@kit.AbilityKit';
-import { AVCastPickerState } from '@kit.AVSessionKit';
-import { avSession } from '@kit.AVSessionKit';
+import { AVCastPickerState, avSession } from '@kit.AVSessionKit';
 
 async function onPickerStateChange(context: common.Context) {
   let avCastPicker = new avSession.AVCastPickerHelper(context);
