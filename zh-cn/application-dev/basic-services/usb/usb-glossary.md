@@ -77,6 +77,6 @@ Pipe（管道） 是主机（Host）与设备端点（Endpoint）之间的逻辑
 
 ## U
 
-### USBConfiguration；配置
+### USB Configuration；配置
 
 USBConfiguration表示USB设备的一种功能集合。一个USB设备可以支持多个配置，但同一时间只能激活一个配置。每个USBConfiguration包含多个Interface（接口），每个接口代表一种独立功能（如数据传输、音频输出等）。每个Interface下又包含多个Endpoint（端点），用于实际的数据传输（如控制传输、批量传输等）。
