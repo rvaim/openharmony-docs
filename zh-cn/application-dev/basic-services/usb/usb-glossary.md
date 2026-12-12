@@ -37,7 +37,7 @@ Device（设备）指连接到Host（主机）的外设，负责执行特定功�
 
 ### Endpoint（端点）
 
-端点是设备（Device）与主机（Host）之间进行数据传输的逻辑终点，是USB通信的基本单元。每个端点具有唯一的地址和方向（IN表示设备（Device）到主机（Host），OUT表示主机（Host）到设备（Device））。每个端点代表一个单向或双向的数据传输通道。
+端点是设备（Device）与主机（Host）之间进行数据传输的逻辑终点，是USB通信的基本单元。每个端点具有唯一的地址和方向（IN表示设备（Device）到主机（Host），OUT表示主机（Host）到设备（Device））。
 
 ## H
 
