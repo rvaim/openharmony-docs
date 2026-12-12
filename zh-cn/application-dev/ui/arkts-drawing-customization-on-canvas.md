@@ -107,6 +107,124 @@ import lottie from '@ohos/lottie'
 ```
 
 
+## OffscreenCanvas并发线程绘制
+
+从API version 11开始，当应用创建[Worker线程](../arkts-utils/worker-introduction.md)时，支持使用postMessage将OffscreenCanvas实例传到Worker中进行绘制，并使用onmessage接收Worker线程发送的ImageBitmap对象进行显示。
+
+> **说明：**
+>
+> OffscreenCanvas对象使用getContext获取绘图上下文后，不允许通过postMessage传该对象给任何其他线程，否则会抛出异常。
+>
+> OffscreenCanvas对象已通过postMessage传递到Worker线程后，原线程（发送方）不允许再使用该对象的getContext和transferToImageBitmap方法，否则会抛出异常。
+>
+> OffscreenCanvas对象已通过postMessage传递到Worker线程后，不允许再将该对象通过postMessage传递给其他线程，否则会抛出异常。
+>
+> DevEco Studio的预览器不支持显示在Worker线程中绘制的内容。
+
+**示例：**
+
+<!-- @[offScreenCanvasConcurrentDrawing_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/OffScreenCanvasConcurrentDrawing.ets) -->
+
+``` TypeScript
+import { worker } from '@kit.ArkTS';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { image } from '@kit.ImageKit';
+import { resourceManager } from '@kit.LocalizationKit';
+import { common } from '@kit.AbilityKit';
+
+@Entry
+@Component
+struct OffscreenCanvasExamplePage {
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  private myWorker = new worker.ThreadWorker('entry/ets/workers/Worker.ets');
+  private imgPixelMap: image.PixelMap | undefined = undefined
+
+  aboutToAppear(): void {
+    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
+    try {
+      this.imgPixelMap = resourceMgr.getDrawableDescriptor($r('app.media.startIcon').id).getPixelMap();
+    } catch (error) {
+      console.error(`resourceMgr getDrawableDescriptor error, error code: ${(error as BusinessError).code}`);
+    }
+  }
+
+  build() {
+    Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start, justifyContent: FlexAlign.Start }) {
+      Column() {
+        Canvas(this.context)
+          .width('100%')
+          .height('100%')
+          .borderWidth(5)
+          .borderColor('#057D02')
+          .backgroundColor('#FFFFFF')
+          .onReady(() => {
+            let offCanvas = new OffscreenCanvas(600, 800)
+            // worker线程中绘制图像
+            this.myWorker.postMessage({ myOffCanvas: offCanvas, imgPixelMap: this.imgPixelMap });
+            this.myWorker.onmessage = (e): void => {
+              if (e.data.myImage) {
+                let image: ImageBitmap = e.data.myImage
+                this.context.transferFromImageBitmap(image)
+              }
+            }
+          })
+      }
+      .width('100%')
+      .height('100%')
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+Worker线程在onmessage中接收到主线程postMessage发送的OffscreenCanvas，并进行绘制。
+
+<!-- @[offScreenCanvasWorker_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/workers/Worker.ets) -->
+
+``` TypeScript
+// entry/src/main/ets/workers/Worker.ets
+import { MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
+import { image } from '@kit.ImageKit';
+
+const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
+
+workerPort.onmessage = (e: MessageEvents) => {
+  if (e.data.myOffCanvas) {
+    let offCanvas: OffscreenCanvas = e.data.myOffCanvas
+    let offContext = offCanvas.getContext('2d')
+    offContext.fillStyle = '#CDCDCD'
+    offContext.fillRect(0, 0, 200, 150)
+
+    let imgPixelMap: image.PixelMap = e.data.imgPixelMap
+    let imgBitmap: ImageBitmap = new ImageBitmap(imgPixelMap)
+    offContext.drawImage(imgBitmap, 0, 200)
+
+    let path2d = new Path2D('M250 150 L150 350 L350 350 Z')
+    offContext.stroke(path2d)
+
+    let matrix: Matrix2D = new Matrix2D()
+    matrix.scaleX = 1
+    matrix.scaleY = 1
+    matrix.rotateX = -0.5
+    matrix.rotateY = 0.5
+    matrix.translateX = 10
+    matrix.translateY = 10
+    offContext.setTransform(matrix)
+    offContext.fillStyle = '#707070'
+    offContext.fillRect(20, 20, 100, 100)
+
+    let image = offCanvas.transferToImageBitmap()
+    workerPort.postMessage({ myImage: image });
+  }
+}
+```
+
+![offscreenCanvasPostMessage](figures/offscreen_canvas_postMessage.png)
+
+
 ## 初始化画布组件
 
 onReady(event: () =&gt; void)是Canvas组件初始化完成时的事件回调，调用该事件后，可获取Canvas组件的确定宽度[width](../reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md#属性)和高度[height](../reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md#属性)，进一步使用CanvasRenderingContext2D对象和OffscreenCanvasRenderingContext2D对象调用相关API进行图形绘制。

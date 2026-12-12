@@ -6,7 +6,13 @@
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
 
-组件级像素取整的目标是将像素取整功能作为组件的属性，从而在组件层面实现系统像素取整的开启或关闭。
+组件级像素取整的目标是将像素取整功能作为组件的属性，从而在组件层面实现系统像素取整的开启或关闭。像素取整常见问题及解决方案如下：
+
+- 问题：子容器100%填充父容器，在偏移量与大小刚好使父容器向上取整而子组件向下取整时，父容器会露出1px。解决方案：1. 子组件向露出方向采用ceil取整方式；2. 同时关闭父子组件的像素取整。
+- 问题：使用[List](ts-container-list.md)组件并设置分割线，在特定场景下分割线消失。解决方案：1. 在List组件上设置2px的space；2. 关闭相应组件上的像素取整。
+- 问题：特定设备上出现重叠。解决方案：1. 在List组件上设置2px的space；2. 关闭相应组件上的像素取整；3. 通过[@ohos.mediaquery](../js-apis-mediaquery.md)（媒体查询）获取设备的dpi进行定制化适配。
+- 问题：组件渲染时带有动画且有轻微抖动。解决方案：关闭相应组件上的像素取整。
+- 问题：容器内布局紧凑且子组件大小不一致。解决方案：关闭相应组件上的像素取整。
 
 >  **说明：**
 >
@@ -66,18 +72,6 @@ pixelRound(value: PixelRoundPolicy): T
 | top | [PixelRoundCalcPolicy](ts-appendix-enums.md#pixelroundcalcpolicy11) |否| 是 | 组件上部边界取整策略。<br>从API version 12开始，默认按四舍五入规则取整。不设置[pixelRound](#pixelround)或者设置PixelRoundCalcPolicy枚举以外的值时采用默认值。|
 | end | [PixelRoundCalcPolicy](ts-appendix-enums.md#pixelroundcalcpolicy11) |否| 是 | 组件尾部边界取整策略。<br>从API version 12开始，默认按四舍五入规则取整。不设置[pixelRound](#pixelround)或者设置PixelRoundCalcPolicy枚举以外的值时采用默认值。|
 | bottom | [PixelRoundCalcPolicy](ts-appendix-enums.md#pixelroundcalcpolicy11) |否| 是 | 组件底部边界取整策略。<br>从API version 12开始，默认按四舍五入规则取整。不设置[pixelRound](#pixelround)或者设置PixelRoundCalcPolicy枚举以外的值时采用默认值。|
-
-> **说明：**<br>常见问题的解决方法请参考[常见问题](#常见问题)章节。
-
-## 常见问题
-
-| 问题描述                                                     | 解决方法                                                     |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 子容器100%填充父容器，在偏移量与大小刚好使父容器向上取整而子组件向下取整时，父容器会露出1px。 | 1. 子组件向露出方向采用ceil取整方式。<br>2. 同时关闭父子组件的像素取整。 |
-| 使用List组件并设置分割线，在特定场景下分割线消失。           | 1. 在List组件上设置2px的space。<br>2. 关闭相应组件上的像素取整。 |
-| 特定设备上出现重叠。                                         | 1. 在List组件上设置2px的space。<br>2. 关闭相应组件上的像素取整。<br>3. 通过@ohos.mediaquery（媒体查询）获取设备的dpi进行定制化适配。 |
-| 组件渲染时带有动画且有轻微抖动。                             | 关闭相应组件上的像素取整。                                   |
-| 容器内布局紧凑且子组件大小不一致。                           | 关闭相应组件上的像素取整。                                   |
 
 ## 示例
 
