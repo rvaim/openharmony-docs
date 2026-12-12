@@ -4792,7 +4792,7 @@ try {
 
 closeResultSet(resultSet: KvStoreResultSet, callback: AsyncCallback&lt;void&gt;): void
 
-关闭由[DeviceKVStore.getResultSet](#getresultset8-4)返回的KvStoreResultSet对象，使用callback异步回调。
+关闭由[DeviceKVStore.getResultSet()](#getresultset8-4)返回的KvStoreResultSet对象，使用callback异步回调。
 
 **系统能力：**  SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
 
@@ -4827,7 +4827,7 @@ try {
 
 closeResultSet(resultSet: KvStoreResultSet): Promise&lt;void&gt;
 
-关闭由[DeviceKVStore.getResultSet](#getresultset8-4)返回的KvStoreResultSet对象，使用Promise异步回调。
+关闭由[DeviceKVStore.getResultSet()](#getresultset8-4)返回的KvStoreResultSet对象，使用Promise异步回调。
 
 **系统能力：**  SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
 

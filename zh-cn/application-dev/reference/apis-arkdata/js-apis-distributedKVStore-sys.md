@@ -578,7 +578,7 @@ getResultSet(deviceId: string, predicates: dataSharePredicates.DataSharePredicat
 获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync()接口示例](js-apis-distributedKVStore.md#sync)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -647,7 +647,7 @@ getResultSet(deviceId: string, predicates: dataSharePredicates.DataSharePredicat
 获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync()接口示例](js-apis-distributedKVStore.md#sync)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
