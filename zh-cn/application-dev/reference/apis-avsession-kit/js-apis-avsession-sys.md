@@ -584,7 +584,7 @@ avSession.startAVPlayback("com.example.myapplication", "121278").then(() => {
 
 ## avSession.startAVPlaybackForAudioZone
  
-startAVPlaybackForAudioZone(userId: number, bundleName: string, assetId: string, info?: CommandInfo, extraInfo?: ExtraInfo): Promise\<void\>
+startAVPlaybackForAudioZone(userId: number, bundleName: string, assetId: string, info?: CommandInfo, extraInfo?: ExtraInfo): Promise\<void>
  
 启动指定用户的媒体播放应用程序。使用Promise异步回调。
 
