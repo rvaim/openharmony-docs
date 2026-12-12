@@ -36,7 +36,7 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 
 - UsbDdk开放API支持USB接口非标外设扩展驱动开发场景。
 
-- UsbDdk开放API仅允许DriverExtensionAbility生命周期内使用。
+- UsbDdk开放API仅允许在DriverExtensionAbility生命周期内使用。
 
 - 使用UsbDdk开放API需要在module.json5中声明匹配的ACL权限，例如ohos.permission.ACCESS_DDK_USB。
 
