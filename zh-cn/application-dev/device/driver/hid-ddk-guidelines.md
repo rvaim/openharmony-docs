@@ -426,6 +426,6 @@ libhid.z.so
    ``` C++
    ret1 = OH_Hid_Release();
    if (ret1 != HID_DDK_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_Hid_Init() return failed: %{public}d", ret1);
+       OH_LOG_ERROR(LOG_APP, "OH_Hid_Release() return failed: %{public}d", ret1);
    }
    ```
