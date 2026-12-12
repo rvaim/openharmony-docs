@@ -129,8 +129,9 @@
       - [Navigation内存优化](./arkts-navigation-memory-optimization.md)
       - [使用Navigation实现页面级沉浸式效果](./arkts-navigation-page-level-config.md)
       - [Navigation分栏开发](./arkts-navigation-split-mode.md)
-    - [页面路由 (@ohos.router)(不推荐)](arkts-routing.md)
+    - [页面路由(Router)(不推荐)](arkts-routing.md)
     - [Router切换Navigation](arkts-router-to-navigation.md)
+    - [组件导航和页面路由常见问题](arkts-navigation-faq.md)
   - 组件布局<!--arkts-layout-development-->
     - [布局概述](arkts-layout-development-overview.md)
     - [线性布局 (Row/Column)](arkts-layout-development-linear.md)
@@ -438,7 +439,6 @@
   - [UI调优](ui-inspector-profiler.md)
   - [UI高性能开发](ui-performance-overview.md)
   - UI开发常见问题<!--ui-development-faq-->
-    - [Navigation常见问题](arkts-navigation-faq.md)
     - [自定义节点常见问题](arkts-user-defined-node-faq.md)
     - [按钮与选择组件常见问题](arkts-select-component-faq.md)
     - [弹窗组件常见问题](arkts-popup-component-faq.md)

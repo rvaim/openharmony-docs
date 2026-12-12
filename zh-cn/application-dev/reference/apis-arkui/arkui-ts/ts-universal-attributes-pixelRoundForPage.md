@@ -14,7 +14,7 @@
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - 若出现像素取整[常见问题](ts-universal-attributes-pixelRoundForComponent.md#常见问题)，且使用[组件级像素取整](./ts-universal-attributes-pixelRoundForComponent.md)无法解决时，建议尝试采用PIXEL_ROUND_AFTER_MEASURE模式。
+> - 若出现像素取整常见问题，可参考[组件级像素取整](ts-universal-attributes-pixelRoundForComponent.md)中的解决方案；若使用[组件级像素取整](./ts-universal-attributes-pixelRoundForComponent.md)仍无法解决，建议尝试采用PIXEL_ROUND_AFTER_MEASURE模式。
 >
 > - 在PIXEL_ROUND_AFTER_MEASURE模式下，组件会在测量大小结束时进行取整，即最终大小相比于PIXEL_ROUND_ON_LAYOUT_FINISH模式可能扩大1px。
 >

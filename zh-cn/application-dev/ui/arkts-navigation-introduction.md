@@ -60,6 +60,11 @@
 | 路由拦截                                      | 支持通过[setInterception](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#setinterception12)做路由拦截。      | 不支持                                 |
 | 路由栈信息查询                                | 支持                                  | [getState()](../reference/apis-arkui/arkts-apis-uicontext-router.md#getstate)|
 | 路由栈move操作                                | [moveToTop](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#movetotop10)   & [moveIndexToTop](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#moveindextotop10)             | 不支持                                 |
-| 沉浸式页面                                    | 支持                                  | 不支持，需通过window配置。               |
+| 沉浸式效果                                    | 支持，参考[使用Navigation实现页面级沉浸式效果](./arkts-navigation-page-level-config.md)。    | 不支持，需通过window配置。               |
+| 页面节点数量限制与内存回收                          | 支持，通过[configuration()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#configuration)配置，参考[Navigation内存优化](./arkts-navigation-memory-optimization.md)。 | 不支持                                 |
+| 页面状态保存与恢复                                | [onSaveState()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onsavestate) & [onRestoreState()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onrestorestate) | 不支持                                 |
+| 后台应用被系统终止后恢复路由栈                          | 支持，通过[recoverable()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#recoverable14)配置。 | 支持，通过[RouterOptions](../reference/apis-arkui/js-apis-router.md#routeroptions)或[NamedRouterOptions](../reference/apis-arkui/js-apis-router.md#namedrouteroptions10)的recoverable字段配置（默认为true）。 |
+| 页面级旋转                                      | [preferredOrientation()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#preferredorientation19) | 不支持，需通过window配置。               |
+| 页面级状态栏样式                                  | [systemBarStyle()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#systembarstyle12) | 不支持，需通过window配置。               |
 | 设置页面标题栏（titlebar）和工具栏（toolbar） | 支持                                  | 不支持                                 |
 | 模态嵌套路由                                  | 支持                                  | 不支持                                 |
