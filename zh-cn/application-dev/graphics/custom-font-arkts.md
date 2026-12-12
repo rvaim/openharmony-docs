@@ -1,7 +1,7 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
 description: "介绍如何通过loadFontSync等接口注册ttf、otf自定义字体，在文本样式中指定字体家族名应用于文本渲染，以及注销字体的方法。"
-keywords: [自定义字体, 字体注册, loadFontSync, unloadFontSync, 字体家族名, FontCollection, 字体注销, ttf字体]
+keywords: [自定义字体, 字体注册, 字体家族名, 字体集, 注销, ttf/otf]
 doctype: guide
 status: active
 ---

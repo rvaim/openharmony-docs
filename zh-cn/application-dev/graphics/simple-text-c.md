@@ -1,7 +1,7 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
 description: "介绍使用OH_Drawing_TypographyHandler构建段落并设置文本对齐、颜色、字号与字重，排版后绘制到画布并完成内存释放的完整流程。"
-keywords: [简单文本, OH_Drawing_TypographyHandler, OH_Drawing_TextStyle, 文本对齐, OH_Drawing_TypographyPaint, 排版, 内存释放, Canvas]
+keywords: [简单文本, OH_Drawing_TypographyHandler, OH_Drawing_TextStyle, 文本对齐, OH_Drawing_TypographyPaint, 排版, 释放内存, Canvas]
 doctype: guide
 status: active
 ---

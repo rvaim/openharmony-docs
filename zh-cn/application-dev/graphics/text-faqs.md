@@ -1,7 +1,7 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
 description: "汇总文本开发常见问题及处理方法，介绍如何通过开关将找不到字形的字符显示为豆腐块，提供ArkTS与C/C++两侧的接口用法。"
-keywords: [文本FAQ, 找不到字形, 豆腐块, 字形显示, setTextUndefinedGlyphDisplay, OH_Drawing_SetTextUndefinedGlyphDisplay, 字符显示优化]
+keywords: [找不到字形, 豆腐块, 显示优化]
 doctype: faq
 status: active
 ---

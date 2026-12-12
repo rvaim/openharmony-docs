@@ -1,7 +1,7 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
 description: "介绍使用OH_Drawing_TypographyGetLongestLine等C接口获取行宽、行数与行度量信息，并实现限定区域排版、坐标查字符及字形范围转换。"
-keywords: [文本测量, OH_Drawing_TypographyGetLongestLine, 行度量, 文本宽度, 限制区域排版, 字符位置查询, 字形范围, 字体度量]
+keywords: [文本测量, 文字度量, 文本宽度, 限制区域排版, 字符位置查询, 字形范围]
 doctype: guide
 status: active
 ---
