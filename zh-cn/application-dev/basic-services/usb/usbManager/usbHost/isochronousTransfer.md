@@ -201,7 +201,7 @@
    } catch (error) {
      let errorObj: BusinessError = error as BusinessError;
      console.error(`connectDevice failed: code=${errorObj.code}, message=${errorObj.message}`);
-     this.logInfo_ += '\n[ERROR] connectDevice: code=' + errorObj.code + ', message=' + errorObj.message;
+     this.logInfo_ += '\n[ERROR] connectDevice failed: code=' + errorObj.code + ', message=' + errorObj.message;
      return
    }
    let usbConfigs: usbManager.USBConfiguration[] = usbDevice.configs;
