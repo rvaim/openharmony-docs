@@ -1,6 +1,6 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
-description: "介绍C++侧通过OH_Drawing_TextLine等接口获取字形、字体与字形宽度等塑形结果，结合TextBlobBuilder实现字形级自定义绘制与排版。"
+description: "介绍C++侧通过OH_Drawing_TextLine等接口获取字形、字体与字形宽度等塑形结果，结合TextBlob实现字形级自定义绘制与排版。"
 keywords: [文本塑形, 字形, 字形宽度, OH_Drawing_TextBlobBuilder, 文本排版, 自定义文本绘制]
 doctype: guide
 status: active
