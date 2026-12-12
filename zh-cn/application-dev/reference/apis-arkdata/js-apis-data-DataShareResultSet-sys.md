@@ -496,6 +496,94 @@ if (resultSet != undefined) {
 }
 ```
 
+### getRow
+
+getRow(): ValuesBucket
+
+获取当前行所有列的值。
+
+**系统能力：** SystemCapability.DistributedDataManager.DataShare.Core
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| [ValuesBucket](js-apis-data-ValuesBucket-sys.md) | 返回当前行所有列的值。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[数据共享错误码](errorcode-datashare.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 15600000 | Internal error. Possible causes: System error. |
+| 15600001 | The DataShareResultSet instance is already closed. |
+| 15600002 | The DataShareResultSet is empty or the row index is out of bounds. |
+
+**示例：**
+
+```ts
+if (resultSet != undefined) {
+  let goToFirstRow = (resultSet as DataShareResultSet).goToFirstRow();
+  if (!goToFirstRow) {
+    console.error("failed to go to first row");
+  } else {
+    let row = (resultSet as DataShareResultSet).getRow();
+    console.info('resultSet.getRow: ' + JSON.stringify(row));
+  }
+}
+```
+
+### getRows
+
+getRows(maxCount: number): Promise&lt;ValuesBucket[]&gt;
+
+获取指定行中所有列的值，使用Promise异步回调。调用getRows后，结果集的当前行会自动移动到已获取的最后一行的下一行。
+
+**系统能力：** SystemCapability.DistributedDataManager.DataShare.Core
+
+**参数：**
+
+| **参数名** | **类型** | **必填** | 说明 |
+| ---------- | -------- | -------- | -------- |
+| maxCount | number | 是 | 正整数，指定需要获取的最大行数。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;[ValuesBucket](js-apis-data-ValuesBucket-sys.md)[]&gt; | Promise对象，返回获取指定行的所有列数据。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[数据共享错误码](errorcode-datashare.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 15600000 | Internal error. Possible causes: System error. |
+| 15600001 | The DataShareResultSet instance is already closed. |
+| 15600002 | The DataShareResultSet is empty or the row index is out of bounds. |
+| 15600003 | Invalid arguments. Possible causes: The input arguments are out of the valid range. |
+
+**示例：**
+
+```ts
+if (resultSet != undefined) {
+  let goToFirstRow = (resultSet as DataShareResultSet).goToFirstRow();
+  if (!goToFirstRow) {
+    console.error("failed to go to first row");
+  } else {
+    (resultSet as DataShareResultSet).getRows(2).then((rows: dataShare.ValuesBucket[]) => {
+      console.info('resultSet.getRows: ' + JSON.stringify(rows));
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to getRows. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
 ## DataType
 
 数据类型枚举。
