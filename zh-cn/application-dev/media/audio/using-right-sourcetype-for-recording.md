@@ -23,8 +23,8 @@ status: active
 | 录制流类型（SourceType） | 适用场景 | 主要效果与选择说明 |
 | ---------- | ---------- | ---------- |
 | SOURCE_TYPE_MIC | 普通录音，如录音机。 | 系统按普通录音场景配置默认输入通路和录音处理。存在更明确的业务类型时，优先选择对应类型。 |
-| SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup> | 语音识别。 | 该类型的录音策略优先考虑时延，使用无线耳机时系统优先选择本机麦克风作为录音设备。推荐用于语音输入、语音翻译等单次语音识别的半双工场景。 |
-| SOURCE_TYPE_AI_CONVERSATION<sup>26.1.0+</sup> | AI语音助手等AI连续对话。 | 与语音识别类型同为语音类型，录音策略优先考虑语音对话交互体验，录音设备的选择优先跟随输出设备，以保障回声消除的效果。 |
+| SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup> | 语音识别。 | 该类型的录音策略优先考虑时延，使用无线耳机时系统优先选择本机麦克风作为录音设备。推荐用于语音输入、语音翻译等单次语音识别的半双工（half-duplex）场景。 |
+| SOURCE_TYPE_AI_CONVERSATION | AI语音助手等AI连续对话。 | 与语音识别类型同为语音类型，录音策略优先考虑语音对话交互体验，录音设备的选择优先跟随输出设备，以保障回声消除的效果。<br>**起始版本**：26.1.0 |
 | SOURCE_TYPE_PLAYBACK_CAPTURE | 录制其他应用送到系统中播放的原始音频数据。 | 以设备内部播放音频作为采集源进行录制，不受周围环境噪声影响。从API版本12开始废弃。如需实现内录功能，推荐使用[AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md)。从API版本26.0.0开始，也可以通过[AudioCapturer](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md)（ArkTS）或[native_audiocapturer.h](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md)（C API）配置内录模式，具体请参考[实现录制系统音频](implement-system-audio-recording.md)。 |
 | SOURCE_TYPE_VOICE_COMMUNICATION | VoIP语音或视频通话。 | 增强人声录制并抑制环境音等非人声。根据[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)定义，单独启动录制会开启3A算法。 |
 | SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup> | 录制语音短消息。 | 标识语音短消息录制场景。根据系统默认的[音频焦点策略](audio-playback-concurrency.md#音频焦点策略)，开始录制时会暂停正在播放的音乐，并在录制结束后通知音乐应用恢复播放。 |
