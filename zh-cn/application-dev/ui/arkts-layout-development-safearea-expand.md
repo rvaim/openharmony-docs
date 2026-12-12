@@ -612,7 +612,7 @@ struct CustomTabs {
 
 ## 滚动内容的延伸与首尾避让
 
-本节分别介绍控制单个List的滚动裁剪范围、为多个List统一设置默认裁剪策略，以及动态尺寸边缘操作区下的滚动避让。
+本节分别介绍控制单个List的滚动裁剪范围、为多个List统一设置默认裁剪策略，以及随边缘操作区尺寸动态调整滚动避让。
 
 ### 控制单个List的滚动裁剪范围
 
@@ -891,7 +891,7 @@ struct Strategy {
 | ![三列列表项统一在上下内容区边界处裁剪](figures/safe-area-guide-strategy-off.jpeg) | ![启用应用默认策略后，三列列表项均可显示到上下预留区域](figures/safe-area-guide-strategy-on.jpeg) |
 
 <!--RP1-->
-### 使用动态尺寸的边缘操作区
+### 随边缘操作区尺寸动态调整滚动避让
 
 从API版本26.1.0开始，系统应用可以通过safeAreaInset实现底部操作区按自身内容高度动态占用避让空间。以下示例通过safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）实现了操作区展开或收起时，Scroll自动按操作区实际高度调整底部避让区域的效果。
 
