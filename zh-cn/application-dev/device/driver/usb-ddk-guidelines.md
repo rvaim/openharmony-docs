@@ -204,7 +204,6 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step5_1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    // 占用接口，同时也会卸载内核键盘驱动
     // 创建用于存放数据的缓冲区
     int32_t ret = OH_Usb_CreateDeviceMemMap(g_devHandle, bufferLen, &devMmap);
     ```
