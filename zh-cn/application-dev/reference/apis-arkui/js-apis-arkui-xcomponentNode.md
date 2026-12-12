@@ -61,7 +61,7 @@ XComponentNode加载完成时触发该回调。
 
 > **说明：**
 >
-> 从API version 11开始支持，从API version 12开始废弃，建议使用[onLoad](arkui-ts/ts-basic-components-xcomponent.md#onload)替代。
+> 从API version 11开始支持，从API version 12开始废弃，建议使用[onLoad()](arkui-ts/ts-basic-components-xcomponent.md#onload)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -79,7 +79,7 @@ XComponentNode销毁时触发该回调。
 
 > **说明：**
 >
-> 从API version 11开始支持，从API version 12开始废弃，建议使用[onDestroy](arkui-ts/ts-basic-components-xcomponent.md#ondestroy)替代。
+> 从API version 11开始支持，从API version 12开始废弃，建议使用[onDestroy()](arkui-ts/ts-basic-components-xcomponent.md#ondestroy)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
