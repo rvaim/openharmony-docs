@@ -6,13 +6,11 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-virtualManager模块提供虚拟设备管理能力，包括按账号添加、移除和查询应用运行禁止名单。
-
-**使用场景**：适用于企业设备管理场景。企业管理员可维护虚拟设备中的应用运行禁止名单，用于阻止非企业或未授权应用运行，并查询或移除已有名单项。
-
-**起始版本：** 26.1.0
+本模块提供虚拟设备管理能力。
 
 > **说明：**
+>
+> 本模块首批接口从API version 26.1.0开始支持。
 >
 > 本模块接口仅可在Stage模型下使用。
 >
@@ -28,7 +26,13 @@ import { virtualManager } from '@kit.MDMKit';
 
 addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-将应用添加至运行禁止名单。添加后，名单中的应用无法运行。例如，企业可将非企业应用或未授权应用添加至运行禁止名单，防止其在企业设备上运行。
+添加虚拟设备内的应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。
+
+> **说明：**
+>
+> 若指定应用正在运行，将其加入禁止名单后，系统将立即终止该应用进程。
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **起始版本：** 26.1.0
 
@@ -42,8 +46,8 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 待添加至禁止名单的应用包名数组。 |
-| accountId | number | 是 | 用户账号ID，取值需大于等于0。 |
+| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。 |
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
 
@@ -64,13 +68,15 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 ```ts
 import { virtualManager } from '@kit.MDMKit';
 
-let packageNames: Array<string> = ['com.example.virtualapp']; // 请替换为实际应用包名。
-let accountId = 100; // 请替换为实际账号ID。
-try {
-  virtualManager.addDisallowedRunningApps(packageNames, accountId);
-  console.info('Succeeded in adding the application to the running blocklist.');
-} catch (err) {
-  console.error(`Failed to add the application to the running blocklist. Code: ${err.code}, message: ${err.message}`);
+function addDisallowedRunningApps(): void {
+  let packageNames: Array<string> = ['com.example.virtualapp'];
+  let accountId = 100;
+  try {
+    virtualManager.addDisallowedRunningApps(packageNames, accountId);
+    console.info('Succeeded in adding the application to the running blocklist.');
+  } catch (err) {
+    console.error(`Failed to add the application to the running blocklist. Code: ${err.code}, message: ${err.message}`);
+  }
 }
 ```
 
@@ -78,7 +84,11 @@ try {
 
 removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-将应用从运行禁止名单中移除。移除后，应用可正常运行。例如，当企业不再需要禁止某些应用运行时，可将其从禁止名单中移除。
+将应用从指定用户下的应用运行禁止名单中移除。移除后，该应用将允许在指定用户下运行。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **起始版本：** 26.1.0
 
@@ -92,8 +102,8 @@ removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): vo
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 待从禁止名单中移除的应用包名数组。 |
-| accountId | number | 是 | 用户账号ID，取值需大于等于0。 |
+| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。 |
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
 
@@ -114,13 +124,15 @@ removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): vo
 ```ts
 import { virtualManager } from '@kit.MDMKit';
 
-let packageNames: Array<string> = ['com.example.virtualapp']; // 请替换为实际应用包名。
-let accountId = 100; // 请替换为实际账号ID。
-try {
-  virtualManager.removeDisallowedRunningApps(packageNames, accountId);
-  console.info('Succeeded in removing the application from the running blocklist.');
-} catch (err) {
-  console.error(`Failed to remove the application from the running blocklist. Code: ${err.code}, message: ${err.message}`);
+function removeDisallowedRunningApps(): void {
+  let packageNames: Array<string> = ['com.example.virtualapp'];
+  let accountId = 100;
+  try {
+    virtualManager.removeDisallowedRunningApps(packageNames, accountId);
+    console.info('Succeeded in removing the application from the running blocklist.');
+  } catch (err) {
+    console.error(`Failed to remove the application from the running blocklist. Code: ${err.code}, message: ${err.message}`);
+  }
 }
 ```
 
@@ -128,7 +140,7 @@ try {
 
 getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string>
 
-获取应用运行禁止名单。
+获取指定用户下的应用运行禁止名单。
 
 **起始版本：** 26.1.0
 
@@ -142,14 +154,14 @@ getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| accountId | number | 是 | 用户账号ID，取值需大于等于0。 |
-| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。 |
+| accountId | number | 是 |用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的应用运行禁止名单。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| Array\<string> | 返回运行禁止名单中的应用包名。 |
+| Array\<string> | 返回指定用户下的应用运行禁止名单。 |
 
 **错误码**：
 
@@ -169,11 +181,13 @@ getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 ```ts
 import { virtualManager } from '@kit.MDMKit';
 
-let accountId = 100; // 请替换为实际账号ID。
-try {
-  let apps: Array<string> = virtualManager.getDisallowedRunningApps(accountId);
-  console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(apps)}`);
-} catch (err) {
-  console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
+function getDisallowedRunningApps(): void {
+  let accountId = 100;
+  try {
+    let apps: Array<string> = virtualManager.getDisallowedRunningApps(accountId);
+    console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(apps)}`);
+  } catch (err) {
+    console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
+  }
 }
 ```
