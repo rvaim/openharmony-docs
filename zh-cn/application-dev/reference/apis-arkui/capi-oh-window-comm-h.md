@@ -142,7 +142,7 @@ enum OH_WindowManager_VisibilityState
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_WINDOW_MANAGER_VISIBILITY_STATE_NO_OCCLUSION = 0 | 窗口不被遮挡，完全可见。 |
-| OH_WINDOW_MANAGER_VISIBILITY_STATE_PARTIALLY_OCCLUSION = 1 | 窗口被部分遮挡。 |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_PARTICALLY_OCCLUSION = 1 | 窗口被部分遮挡。 |
 | OH_WINDOW_MANAGER_VISIBILITY_STATE_TOTALLY_OCCLUSION = 2 | 窗口完全被遮挡。 |
 
 ### OH_WindowManager_WindowStatusType

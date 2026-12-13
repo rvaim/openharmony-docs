@@ -71,16 +71,16 @@
 | [void OH_WindowManager_ReleaseWindowInfoArray(OH_WindowManager_WindowInfoArray* array)](#oh_windowmanager_releasewindowinfoarray) | - | 释放窗口信息数组占用的内存。 |
 | [int32_t OH_WindowManager_WindowInfo_GetWindowId(const OH_WindowManager_WindowInfo* info, int32_t* windowId)](#oh_windowmanager_windowinfo_getwindowid) | - | 获取指定窗口信息条目的窗口ID。 |
 | [int32_t OH_WindowManager_WindowInfo_GetPid(const OH_WindowManager_WindowInfo* info, int32_t* pid)](#oh_windowmanager_windowinfo_getpid) | - | 获取指定窗口信息条目的进程ID。 |
-| [int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowInfo* info, OH_WindowManager_VisibilityState* visibility)](#oh_windowmanager_windowinfo_getvisibility) | - | 获取指定窗口信息条目的可见性。 |
+| [int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowInfo* info, OH_WindowManager_VisibilityState* visibility)](#oh_windowmanager_windowinfo_getvisibility) | - | 获取指定窗口信息条目的窗口可见性。 |
 | [int32_t OH_WindowManager_WindowInfo_GetWindowType(const OH_WindowManager_WindowInfo* info, WindowManager_WindowType* windowType)](#oh_windowmanager_windowinfo_getwindowtype) | - | 获取指定窗口信息条目的窗口类型。 |
 | [int32_t OH_WindowManager_WindowInfo_GetWindowStatusType(const OH_WindowManager_WindowInfo* info, OH_WindowManager_WindowStatusType* windowStatusType)](#oh_windowmanager_windowinfo_getwindowstatustype) | - | 获取指定窗口信息条目的窗口模式类型。 |
 | [int32_t OH_WindowManager_WindowInfo_GetZOrder(const OH_WindowManager_WindowInfo* info, int32_t* zOrder)](#oh_windowmanager_windowinfo_getzorder) | - | 获取指定窗口信息条目的窗口层级。 |
 | [int32_t OH_WindowManager_WindowInfo_GetParentId(const OH_WindowManager_WindowInfo* info, int32_t* parentId)](#oh_windowmanager_windowinfo_getparentid) | - | 获取指定窗口信息条目的父窗口ID。 |
-| [int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowInfo* info, uint64_t* displayId)](#oh_windowmanager_windowinfo_getdisplayid) | - | 获取指定窗口信息条目所在屏幕的ID。 |
-| [int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* info, const char** title)](#oh_windowmanager_windowinfo_gettitle) | - | 获取指定窗口信息条目的标题。 |
+| [int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowInfo* info, uint64_t* displayId)](#oh_windowmanager_windowinfo_getdisplayid) | - | 获取指定窗口信息条目对应窗口所在屏幕的ID。|
+| [int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* info, const char** title)](#oh_windowmanager_windowinfo_gettitle) | - | 获取指定窗口信息条目的窗口标题。 |
 | [int32_t OH_WindowManager_WindowInfo_GetBundleName(const OH_WindowManager_WindowInfo* info, const char** bundleName)](#oh_windowmanager_windowinfo_getbundlename) | - | 获取指定窗口信息条目的应用包名称。 |
-| [int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* info, WindowManager_Rect* rect)](#oh_windowmanager_windowinfo_getrect) | - | 获取指定窗口信息条目的窗口矩形信息。 |
-| [int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* pixelMap)](#oh_windowmanager_getwindowsnapshot) | - | 获取指定窗口的快照。 |
+| [int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* info, WindowManager_Rect* rect)](#oh_windowmanager_windowinfo_getrect) | - | 获取指定窗口信息条目的窗口尺寸信息。 |
+| [int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* pixelMap)](#oh_windowmanager_getwindowsnapshot) | - | 获取指定窗口的截图。 |
 
 ## 函数说明
 
@@ -1215,7 +1215,7 @@ int32_t OH_WindowManager_WindowInfo_GetWindowId(const OH_WindowManager_WindowInf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | int32_t* windowId | [out] 窗口ID。 |
 
 **返回：**
@@ -1240,7 +1240,7 @@ int32_t OH_WindowManager_WindowInfo_GetPid(const OH_WindowManager_WindowInfo* in
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | int32_t* pid | [out] 窗口归属的进程ID。 |
 
 **返回：**
@@ -1257,7 +1257,7 @@ int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowI
 
 **描述**
 
-获取窗口信息条目的可见性。
+获取指定窗口信息条目的窗口可见性。
 
 **起始版本：** 26.1.0
 
@@ -1265,7 +1265,7 @@ int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | [OH_WindowManager_VisibilityState](capi-oh-window-comm-h.md#oh_windowmanager_visibilitystate)* visibility | [out] 窗口的可见性。 |
 
 **返回：**
@@ -1282,7 +1282,7 @@ int32_t OH_WindowManager_WindowInfo_GetWindowType(const OH_WindowManager_WindowI
 
 **描述**
 
-获取窗口信息条目的窗口类型。
+获取指定窗口信息条目的窗口类型。
 
 **起始版本：** 26.1.0
 
@@ -1290,7 +1290,7 @@ int32_t OH_WindowManager_WindowInfo_GetWindowType(const OH_WindowManager_WindowI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | [WindowManager_WindowType](capi-oh-window-comm-h.md#windowmanager_windowtype)* windowType | [out] 窗口类型。 |
 
 **返回：**
@@ -1307,7 +1307,7 @@ int32_t OH_WindowManager_WindowInfo_GetWindowStatusType(const OH_WindowManager_W
 
 **描述**
 
-获取窗口信息条目的窗口模式类型。
+获取指定窗口信息条目的窗口模式类型。
 
 **起始版本：** 26.1.0
 
@@ -1315,7 +1315,7 @@ int32_t OH_WindowManager_WindowInfo_GetWindowStatusType(const OH_WindowManager_W
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | [OH_WindowManager_WindowStatusType](capi-oh-window-comm-h.md#oh_windowmanager_windowstatustype)* windowStatusType | [out] 窗口模式类型。 |
 
 **返回：**
@@ -1332,7 +1332,7 @@ int32_t OH_WindowManager_WindowInfo_GetZOrder(const OH_WindowManager_WindowInfo*
 
 **描述**
 
-获取窗口信息条目的窗口层级。
+获取指定窗口信息条目的窗口层级。
 
 **起始版本：** 26.1.0
 
@@ -1340,7 +1340,7 @@ int32_t OH_WindowManager_WindowInfo_GetZOrder(const OH_WindowManager_WindowInfo*
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | int32_t* zOrder | [out] 窗口层级信息。 |
 
 **返回：**
@@ -1357,7 +1357,7 @@ int32_t OH_WindowManager_WindowInfo_GetParentId(const OH_WindowManager_WindowInf
 
 **描述**
 
-获取窗口信息条目的父窗口ID。
+获取指定窗口信息条目的父窗口ID。
 
 **起始版本：** 26.1.0
 
@@ -1365,7 +1365,7 @@ int32_t OH_WindowManager_WindowInfo_GetParentId(const OH_WindowManager_WindowInf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | int32_t* parentId | [out] 父窗口ID，值为-1表示没有父窗口。 |
 
 **返回：**
@@ -1382,7 +1382,7 @@ int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowIn
 
 **描述**
 
-获取窗口信息条目所在屏幕的ID。
+获取指定窗口信息条目对应窗口所在屏幕的ID。
 
 **起始版本：** 26.1.0
 
@@ -1390,7 +1390,7 @@ int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowIn
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
 | uint64_t* displayId | [out] 窗口所在屏幕ID。 |
 
 **返回：**
@@ -1407,7 +1407,7 @@ int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* 
 
 **描述**
 
-获取窗口信息条目的标题。
+获取指定窗口信息条目的窗口标题
 
 **起始版本：** 26.1.0
 
@@ -1415,8 +1415,8 @@ int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| const char** title | [out] 指向窗口标题字符串的指针。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
+| const char** title | [out] 指向窗口标题的指针。 |
 
 **返回：**
 
@@ -1432,7 +1432,7 @@ int32_t OH_WindowManager_WindowInfo_GetBundleName(const OH_WindowManager_WindowI
 
 **描述**
 
-获取窗口信息条目的应用包名称。
+获取指定窗口信息条目的应用包名称。
 
 **起始版本：** 26.1.0
 
@@ -1440,8 +1440,8 @@ int32_t OH_WindowManager_WindowInfo_GetBundleName(const OH_WindowManager_WindowI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| const char** bundleName | [out] 指向应用包名称字符串的指针。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
+| const char** bundleName | [out] 指向应用包名称的指针。 |
 
 **返回：**
 
@@ -1457,7 +1457,7 @@ int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* i
 
 **描述**
 
-获取窗口信息条目的窗口矩形信息。
+获取指定窗口信息条目的窗口尺寸信息。
 
 **起始版本：** 26.1.0
 
@@ -1465,8 +1465,8 @@ int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* i
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 窗口信息条目，通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)接口获取。 |
-| [WindowManager_Rect](capi-windowmanager-rect.md)* rect | [out] 窗口矩形信息。 |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] 通过[OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex)获取的窗口信息条目。 |
+| [WindowManager_Rect](capi-windowmanager-rect.md)* rect | [out] 窗口尺寸。 |
 
 **返回：**
 
@@ -1482,7 +1482,7 @@ int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* 
 
 **描述**
 
-获取指定窗口的快照。
+获取指定窗口的截图。
 
 **需要权限：** ohos.permission.WINDOW_CAPTURE
 
@@ -1493,7 +1493,7 @@ int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* 
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t windowId | [in] 目标窗口的窗口ID。 |
-| [OH_PixelmapNative](capi-struct.md)* pixelMap | [out] 窗口快照的截图。该参数为单层指针，调用方须先创建像素图对象再传入，由接口将快照数据写入该对象；该对象由调用方使用完毕后调用[OH_PixelmapNative_Release](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release)释放。 |
+| [OH_PixelmapNative](capi-struct.md)* pixelMap | [out] 窗口截图。调用方需要先创建OH_PixelmapNative对象再传入，由接口将数据写入该对象。调用方必须在使用完毕后调用[OH_PixelmapNative_Release](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release)接口释放该对象，否则会造成内存泄漏。 |
 
 **返回：**
 
