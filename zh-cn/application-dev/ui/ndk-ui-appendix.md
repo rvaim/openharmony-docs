@@ -667,3 +667,61 @@
   | crossCount | number | 交叉轴数量。 |
   | columnsGap / rowsGap | string | 列间距和行间距，保留单位。 |
   | margin | object | 分组边距对象，含left、right、top、bottom、start和end。 |
+
+## 文本采集范围
+
+应用可以通过[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)获取页面中的标题、正文、按钮文字和提示等内容。具体调用方法见[采集文本信息](ndk-ui-info-collect-text.md)。
+
+组件中的字符串能否采集，取决于它的用途。例如，将[Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md)的显示文本`content`设置为“查看详情”时，采集结果包含“查看详情”，不包含跳转地址。省略`content`且没有子组件时，链接直接显示地址，此时可以采集到该地址。
+
+采集结果还会随页面状态变化。
+
+- 如果只需要新页面的文本，请在页面切换完成后采集。转场期间可能同时采集到前后两个页面的文本。
+- 对于按需加载的列表，尚未加载的列表项不会出现在结果中。如果目标列表项尚未加载，可先滚动到该项，待内容显示后再采集。
+- 已滚出窗口或被其他组件遮挡的文本仍可能出现在结果中。请勿仅凭采集结果判断用户当前能否看到某段文字。
+
+### 组件显示的文本
+
+一个组件可以返回多个文本项。查看[采集结果](ndk-ui-info-collect-text.md#采集结果示例)时，可在`texts`数组中按`content`查找文字。如果多处文字相同，可结合`id`和`rect`区分。
+
+| 文本来源 | 采集规则及示例 |
+| --- | --- |
+| 正文和行内文本 | [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)可返回字符串、资源字符串和[属性字符串](../reference/apis-arkui/arkui-ts/ts-universal-styled-string.md)中的文本。同一Text中多个[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)的文字可能合并为一个文本项。与ImageSpan或SymbolSpan混排时，仍可采集Span中的文字。 |
+| 标签和操作文字 | 可采集[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)的按钮文字、Chip的标签、ComposeListItem的标题和描述，以及[MenuItem](../reference/apis-arkui/arkui-ts/ts-basic-components-menuitem.md)的内容和辅助文本。 |
+| 导航和页签 | 可采集[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)和NavDestination的标题、菜单和工具栏文字，以及Tabs的页签文字。[ComposeTitleBar](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)的菜单项`label`可采集。[TabTitleBar](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-TabTitleBar.md)可采集页签标题，但不返回菜单图标的说明文字`label`。 |
+| 选项和候选值 | [Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md)可返回当前显示值和已展开的选项文字。DatePicker、TimePicker和TextPicker可返回多项候选文字，不能仅凭文本项顺序判断当前选中值。例如，日期选择器可能同时返回多个月份的文字。 |
+| 组件生成的文字 | 可采集Badge显示的计数文本（如`12+`）、TextClock和TextTimer显示的格式化时间，以及[Progress](../reference/apis-arkui/arkui-ts/ts-basic-components-progress.md)显示的百分比（如`37%`）。[Slider](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md#showtips)的提示气泡显示时，可采集自定义提示文字或默认百分比（如`47%`）。 |
+| 容器和自定义内容 | 可采集List、Grid、WaterFlow等容器中的文字，包括列表分组头部、尾部和侧滑操作区中的文字。通过自定义构建函数或`contentModifier`添加的Text也可采集，例如[Gauge](../reference/apis-arkui/arkui-ts/ts-basic-components-gauge.md)的自定义描述和[Checkbox](../reference/apis-arkui/arkui-ts/ts-basic-components-checkbox.md)的自定义指示器文本。 |
+| 背景和浮层 | 使用[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)或[overlay](../reference/apis-arkui/arkui-ts/ts-universal-attributes-overlay.md#overlay)添加的Text可作为单独的文本项返回。给`overlay`直接传入字符串时，若组件有正文，正文和浮层文字会出现在同一个`content`中，以换行符分隔。没有正文的Blank、图形组件和XComponent也可返回浮层文字。 |
+| 菜单、弹窗和提示 | 与目标UI实例关联的菜单、弹窗、半模态和全屏模态页面显示时，可采集其中的标题、正文、按钮文字和自定义文本。例如，按钮绑定的[气泡提示](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)展开后，提示消息和气泡中的按钮文字均可采集。 |
+
+> **说明**
+>
+> Text使用[textCase](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#textcase)显示大写字母时，采集结果仍可能保留原始大小写。即使页面上只显示了部分文字或使用了[隐私遮罩](../reference/apis-arkui/arkui-ts/ts-universal-attributes-obscured.md#obscured)，采集结果也可能包含完整文本。保存或记录采集结果前，请检查其中是否包含敏感信息。
+
+### 输入和编辑组件
+
+例如，某个Search的占位文本为“请输入关键词”，按钮文字为“搜索”。搜索框为空时，两段文字都可以采集。输入关键词后，只能采集到按钮文字“搜索”，输入的关键词和原占位文本都不会返回。
+
+| 场景 | 可采集的内容 | 实测未采集到的内容 |
+| --- | --- | --- |
+| [TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md) | 输入框为空时显示的占位文本，包括空密码框的占位文本。TextInput的错误提示和自定义单位文本也可采集。 | 用户输入的正文、密码和输入后不再显示的占位文本。开启字数统计后，输入正文仍不返回。 |
+| [Search](../reference/apis-arkui/arkui-ts/ts-basic-components-search.md) | 输入为空时的占位文本、搜索按钮的文字。 | 输入值、输入后不再显示的占位文本。 |
+| [RichEditor](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md) | 编辑区为空时的普通占位文本和带样式的占位文本。自定义选择菜单中的文字可独立采集。 | 通过`addTextSpan`或`setStyledString`设置的正文、通过`addBuilderSpan`插入编辑区的Text，以及输入后不再显示的占位文本。选中正文也不会使其出现在结果中。 |
+| [AtomicServiceSearch](../reference/apis-arkui/arkui-ts/ohos-atomicservice-AtomicServiceSearch.md) | 空输入框的占位文本、非空时的搜索值、搜索按钮文字、选择区的当前值和选项文字。 | 输入后的占位文本，以及功能区`auxiliaryItem`和`independentItem`的`value`。 |
+
+TextInput、TextArea、Search和RichEditor使用自定义键盘时，还可以采集键盘上用Text显示的文字。
+
+部分复合组件的当前值也可能出现在采集结果中，例如AtomicServiceSearch的搜索值，以及[CounterComponent](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-Counter.md#countercomponent)和[CounterV2Component](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-CounterV2.md#counterv2component)的内联数值。
+
+### 未作为页面文本返回的内容
+
+如果需要获取评分、选项值等业务数据，建议直接读取应用保存的值。例如，[Rating](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md)以星形显示3.5分时，采集结果中不会自动出现“3.5”。如果同时用Text显示“3.5分”，则可采集到这段文字。
+
+| 内容类型 | 典型场景 |
+| --- | --- |
+| 无障碍信息 | `accessibilityText`、`accessibilityDescription`、`accessibilityTextHint`及无障碍虚拟节点中的文字。例如，Chip的标签文字可采集，图标的无障碍说明未被采集。 |
+| 标识和配置值 | Text的`key`、`inspectorLabel`和字体名称，Checkbox的名称和分组，Radio的选项值和分组，QRCode的编码内容，以及应用启动组件的`appId`。 |
+| 图形状态 | Gauge的仪表数值、Rating的星级和ArcSlider的滑块数值仅通过图形呈现时，采集结果中没有对应的数字文本。 |
+| 画布、图像和符号 | [Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)通过`fillText`或`strokeText`绘制的文字、图片及其备用图中的文字、图片动画或视频预览图中的SVG文字，以及SymbolGlyph的符号资源名。 |
+| 网页和HTML内容 | [Web](../reference/apis-arkweb/arkts-basic-components-web.md)和[AtomicServiceWeb](../reference/apis-arkui/arkui-ts/ohos-atomicservice-AtomicServiceWeb.md)中的网页文本，以及[RichText](../reference/apis-arkui/arkui-ts/ts-basic-components-richtext.md)显示的HTML正文。 |

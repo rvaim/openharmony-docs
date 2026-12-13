@@ -9,9 +9,17 @@
 
 ## 概述
 
-从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)接口同步采集当前页面的文本信息。
+从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)接口同步采集自身页面上的文本。接口以JSON格式返回每个文本项的内容、节点ID、相对于目标窗口的位置和布局尺寸。
 
-采集结果以JSON格式输出，包含各文本组件的节点ID、窗口坐标和文本内容。
+不同组件可以采集哪些文字，详见附录[文本采集范围](ndk-ui-appendix.md#文本采集范围)。
+
+## 约束与限制
+
+调用前应确认目标UI实例、接口调用线程和采集时机。通用约束见[UI信息采集和交互注入概述](ndk-ui-info-overview.md#约束与限制)。
+
+- 请在目标UI实例的UI线程上同步调用采集接口。在其他线程执行采集会终止应用进程，无法通过检查返回值或捕获异常来恢复。
+- 请使用目标UI实例的有效[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)，不要跨实例复用句柄。UI实例失效后，请重新获取句柄，详见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
+- 首次打开页面或更新文本后，请等页面显示目标文本再采集。避免逐帧采集或循环重试，以免页面卡顿。
 
 ## 接口说明
 
@@ -20,116 +28,117 @@
 | 接口名 | 描述 |
 | --- | --- |
 | [OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext) | 同步采集当前页面的文本，并以JSON格式输出。 |
-| [OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata) | 获取JSON封装对象中保存的只读字符串。 |
-| [OH_ArkUI_NativeModule_UIJsonWrapperGetSize](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetsize) | 获取JSON字符串的字节长度。 |
+| [OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata) | 获取只读JSON字符串。返回的指针仅在封装对象销毁前有效，不可单独释放。 |
+| [OH_ArkUI_NativeModule_UIJsonWrapperGetSize](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetsize) | 获取完整JSON字符串的UTF-8字节数，不含末尾的空字符。 |
 | [OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy) | 销毁JSON封装对象并释放其资源。 |
 
 ## 采集前准备
 
-本节说明采集前需要完成的准备。
+在Native工程中链接`libace_ndk.z.so`。已有目标页面的节点句柄时，可通过`<arkui/native_node.h>`中的[OH_ArkUI_GetContextByNode](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_getcontextbynode)获取ArkUI_ContextHandle。若返回`nullptr`，请检查节点是否已挂载到目标页面。
 
-ArkTS与Native桥接及构建配置见[接入ArkTS页面](ndk-access-the-arkts-page.md)，需在发起采集前完成。
-
-页面文本采集使用`<arkui/ui_info_collection.h>`，还需配合`<arkui/ui_json_wrapper.h>`中的JSON封装接口读取与释放结果。
-
-采集接口要求上下文句柄指向目标页面的UI实例，且必须在发起采集前取得。上下文获取与复用限制见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
+如果由ArkTS页面发起采集，可通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换页面传入的UIContext，桥接方式见[UIAgentGetPageText示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/UIAgentGetPageText)。
 
 ## 开发步骤
 
-本节说明如何在UI线程同步采集页面文本并解析结果。各接口返回值的判断与处理以接口声明及[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)为准。
+以下示例在Native侧同步采集页面文本，并将JSON字符串保存到`std::string`中。
 
-1. 采集文本信息。
+1. 同步采集页面文本。
 
-   以下示例由ArkTS页面上的UI事件（如按钮点击）直接触发，从而保证当前处于目标UI线程。获取目标页面的ArkUI_ContextHandle后调用[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)采集接口，读取JSON字符串后调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放封装对象。
-
-   其中OH_ArkUI_NativeModule_UIAgentGetPageText必须在目标UI实例的UI线程上同步调用。
-
-   以下代码块中的ThrowError、GetContext、ContextCache、JsonOwner、SAMPLE_DOMAIN、SAMPLE_TAG，均为示例工程自行实现的辅助函数、类型或常量。
-
-   <!-- @[ui_agent_get_page_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
+   示例函数`CollectPageText`使用目标页面的上下文句柄`context`发起采集。调用前将输出指针`pageText`初始化为`nullptr`。采集失败时直接返回[错误码](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)，成功时调用步骤2中的`ReadAndReleasePageText`读取并释放结果。
 
    ``` C++
-   napi_value GetPageText(napi_env env, napi_callback_info info)
+   #include <arkui/ui_info_collection.h>
+   #include <arkui/ui_json_wrapper.h>
+   #include <memory>
+   #include <string>
+
+   ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json);
+
+   ArkUI_ErrorCode CollectPageText(ArkUI_ContextHandle context, std::string& json)
    {
-       size_t argc = 1;
-       napi_value argv[1] = {nullptr};
-       void *data = nullptr;
-       if (napi_get_cb_info(env, info, &argc, argv, nullptr, &data) != napi_ok || argc != 1 || data == nullptr) {
-           return ThrowError(env, ARKUI_ERROR_CODE_PARAM_INVALID, "Pass the current page's UIContext.");
-       }
-       ArkUI_ContextHandle context = nullptr;
-       int32_t code = GetContext(env, argv[0], *static_cast<ContextCache *>(data), context);
-       if (code != ARKUI_ERROR_CODE_NO_ERROR || context == nullptr) {
-           return ThrowError(env, code != ARKUI_ERROR_CODE_NO_ERROR ? code : ARKUI_ERROR_CODE_UI_CONTEXT_INVALID,
-               "Cannot obtain the native UI context.");
-       }
-
-       // 在UI线程的ArkUI事件中同步调用，不能从工作线程或异步任务中调用。
-       OH_ArkUI_NativeModule_UIJsonWrapper *pageText = nullptr;
-       code = OH_ArkUI_NativeModule_UIAgentGetPageText(context, &pageText);
-       JsonOwner ownedText(pageText, OH_ArkUI_NativeModule_UIJsonWrapperDestroy);
+       json.clear();
+       OH_ArkUI_NativeModule_UIJsonWrapper* pageText = nullptr;
+       ArkUI_ErrorCode code = OH_ArkUI_NativeModule_UIAgentGetPageText(context, &pageText);
        if (code != ARKUI_ERROR_CODE_NO_ERROR) {
-           return ThrowError(env, code, "OH_ArkUI_NativeModule_UIAgentGetPageText failed.");
+           return code;
        }
-       const char *jsonData = OH_ArkUI_NativeModule_UIJsonWrapperGetData(ownedText.get());
-       if (jsonData == nullptr) {
-           return ThrowError(env, ARKUI_ERROR_CODE_INTERNAL_ERROR, "The collected JSON is unavailable.");
-       }
-       uint32_t size = OH_ArkUI_NativeModule_UIJsonWrapperGetSize(ownedText.get());
-       napi_value result = nullptr;
-       // N-API会在函数退出、所属包装器销毁前复制UTF-8字节。
-       if (napi_create_string_utf8(env, jsonData, size, &result) != napi_ok) {
-           return ThrowError(env, ARKUI_ERROR_CODE_INTERNAL_ERROR, "Cannot copy the collected JSON to ArkTS.");
-       }
-       OH_LOG_Print(LOG_APP, LOG_INFO, SAMPLE_DOMAIN, SAMPLE_TAG, "Collection succeeded, bytes=%{public}u", size);
-       return result;
+       return ReadAndReleasePageText(pageText, json);
    }
    ```
 
-2. 解析采集结果。
+2. 读取并释放采集结果。
 
-   在ArkTS侧解析返回的JSON字符串：
+   `ReadAndReleasePageText`按UTF-8字节数将只读JSON字符串复制到`json`中。函数返回时，`std::unique_ptr`自动调用`OH_ArkUI_NativeModule_UIJsonWrapperDestroy`释放封装对象。调用方可继续使用`json`，无需再次释放封装对象。
 
-   <!-- @[ui_page_text_parse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/ets/PageText.ets) -->
-
-   ``` TypeScript
-   export interface PageTextItem {
-     // 原生节点ID；它与ArkTS组件的.id('sampleText')不同。
-     id: number;
-     // 相对于目标窗口的物理像素坐标[x, y, width, height]。
-     rect: number[];
-     content: string;
-   }
-
-   export interface PageTextResult {
-     schemaVersion: number;
-     texts: PageTextItem[];
-   }
-
-   /** 解析原生页面文本API返回的带版本JSON。 */
-   export function parsePageText(json: string): PageTextResult {
-     const result: PageTextResult = JSON.parse(json) as PageTextResult;
-     if (result.schemaVersion !== 1 || !Array.isArray(result.texts)) {
-       throw new Error('Unsupported page text schema');
-     }
-     return result;
+   ``` C++
+   ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json)
+   {
+       auto destroy = OH_ArkUI_NativeModule_UIJsonWrapperDestroy;
+       std::unique_ptr<OH_ArkUI_NativeModule_UIJsonWrapper, decltype(destroy)> result(pageText, destroy);
+       const char* data = OH_ArkUI_NativeModule_UIJsonWrapperGetData(result.get());
+       if (data == nullptr) {
+           return ARKUI_ERROR_CODE_INTERNAL_ERROR;
+       }
+       const auto size = OH_ArkUI_NativeModule_UIJsonWrapperGetSize(result.get());
+       json.assign(data, size);
+       return ARKUI_ERROR_CODE_NO_ERROR;
    }
    ```
+
+3. 在UI线程调用采集函数并处理结果。
+
+   以下代码可放在按钮点击回调中，`context`为[采集前准备](#采集前准备)中获取的上下文句柄。`HandleError`和`ParsePageText`由应用自行实现。`HandleError`根据错误码处理采集失败的情况。`ParsePageText`解析JSON，确认`schemaVersion`为1且`texts`为数组后，逐项读取`id`、`rect`和`content`。
+
+   ``` C++
+   std::string json;
+   ArkUI_ErrorCode code = CollectPageText(context, json);
+   if (code != ARKUI_ERROR_CODE_NO_ERROR) {
+       HandleError(code);
+       return;
+   }
+   ParsePageText(json);
+   ```
+
+## 采集结果示例
+
+下面的示例中，第一个节点同时包含正文“订单详情”和浮层文本“已付款”。节点ID和矩形数值仅用于说明格式。
+
+```json
+{
+  "schemaVersion": 1,
+  "texts": [
+    { "id": 42, "rect": [24, 80.5, 320, 48], "content": "订单详情\n已付款" },
+    { "id": 57, "rect": [24, 144, 160, 32], "content": "查看物流" }
+  ]
+}
+```
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| schemaVersion | number | 协议版本，当前取值为1。 |
+| texts | 对象数组 | 文本项按节点ID升序排列。不同节点的文本内容相同时，仍分别保留各节点的文本项。 |
+| texts[].id | number | 文本对应的原生节点ID，取值为整数，与ArkTS组件通过`.id()`设置的字符串标识不同。 |
+| texts[].rect | number[] | 格式为`[x, y, width, height]`，单位为物理像素（px）。以目标窗口左上角为原点，向右为x轴正方向，向下为y轴正方向。x、y可为负数，宽高非负，四个值均可为小数。 |
+| texts[].content | string | 节点的文本内容。正文与字符串浮层同时存在时，两者以换行符分隔。 |
+
+`rect`中的`width`和`height`表示组件的布局宽高。组件缩放、旋转或被部分遮挡时，`rect`表示的范围可能与屏幕上实际可见的区域不同。
 
 ## 常见问题
-
-以下问题说明页面文本采集返回空数组时的处理方式。
 
 ### 页面文本采集成功但返回空数组
 
 **问题现象**
 
-调用[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)成功返回，但texts为空数组，误认为采集失败。
+采集接口返回`ARKUI_ERROR_CODE_NO_ERROR`，但结果为`{"schemaVersion":1,"texts":[]}`，或`texts`中缺少预期的文本。
 
 **可能原因**
 
-页面中没有可返回的文本项。
+目标文本不在采集范围内，或发起采集时页面尚未显示目标文本。例如，在同一个按钮点击事件中修改文本后立即采集，结果中可能缺少刚更新的文字。
 
 **解决措施**
 
-接口正常返回空的texts数组（`{"schemaVersion":1,"texts":[]}`），不要把空数组当作错误处理。
+接口返回成功时，空数组无需按错误处理。如果结果中缺少预期的文字，可按以下步骤排查。
+
+1. 确认传入的ArkUI_ContextHandle属于目标窗口的UI实例。
+2. 参照附录[文本采集范围](ndk-ui-appendix.md#文本采集范围)，确认目标组件在当前状态下能否返回这段文字。
+3. 等待页面显示目标文本后再采集。例如，在示例工程中，先点击“切换示例文本”，待页面显示“示例文本已更新”后，再点击“采集页面文本”，即可在返回的`texts`数组中找到这段文字。
