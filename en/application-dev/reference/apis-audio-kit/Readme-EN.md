@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a4469329818dc944bb60d08510034de1ec51630d translatedAt=2026-11-30T12:50:40.454Z pushedAt=2026-12-03T08:26:09.329Z nl=1 -->
+<!-- md-trans-meta sourceCommit=349e692a7960f5fd0dc486c2565b26bc6ba234fa translatedAt=2026-12-11T10:03:35.208Z pushedAt=2026-12-11T10:49:30.019Z nl=1 -->
 
 - ArkTS API<!--audio-arkts-->
   - @ohos.multimedia.audio (Audio Management)<!--js-apis-audio-->
@@ -95,6 +95,7 @@
     - [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md)
     - [OH_AudioAccessoryInfo](capi-ohaudio-oh-audioaccessoryinfo.md)
     - [OH_AudioAccessoryNoiseReductionCapability](capi-ohaudio-oh-audioaccessorynoisereductioncapability.md)
+    - [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md)
     - [OH_AudioAccessoryCapabilities](capi-ohaudio-oh-audioaccessorycapabilities.md)
     - [OH_AudioStreamInfo](capi-ohaudio-oh-audiostreaminfo.md)
     - [OH_AudioRenderer_Callbacks_Struct](capi-ohaudio-oh-audiorenderer-callbacks-struct.md)
