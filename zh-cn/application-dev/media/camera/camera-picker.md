@@ -90,7 +90,8 @@ struct Index {
     try {
       fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
     } catch (error) {
-      console.error(`createRandomAccessFileSync failed, err: ${error.code}`);
+      let err = error as BusinessError;
+      console.error(`createRandomAccessFileSync failed, err: ${err.code}`);
     }
 
     let uri = fileUri.getUriFromPath(filePath);
