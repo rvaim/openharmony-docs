@@ -167,7 +167,7 @@ commitModify(callback: AsyncCallback&lt;void&gt;): void
 | 13900012     | Permission denied. <br> 适用版本：10         |
 | 13900020 | Invalid parameter. Possible causes:<br>1. The number of parameters exceeds the maximum limit.<br>2. The member parameter must be a string. |
 | 14000001 | Display name invalid. Possible causes:<br>1. Title is invalid.<br>2. Cannot modify displayName for burst photos.<br>3. Invalid displayName. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. IPC call failed, possible causes: <br>(1) Server internal error; <br>(2) Database operation failed. Please retry and check logs.<br>2. Database update failed, possible causes: <br>(1) Database exception; <br>(2) IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. IPC call failed, possible causes: (1) Server internal error. (2) Database operation failed. Please retry and check logs.<br>2. Database update failed, possible causes: (1) Database exception. (2) IPC timeout. Please retry and check logs. |
 
 **示例：**
 
@@ -240,7 +240,7 @@ commitModify(): Promise&lt;void&gt;
 | 13900012     | Permission denied. <br> 适用版本：10         |
 | 13900020 | Invalid parameter. Possible causes:<br>1. The number of parameters exceeds the maximum limit.<br>2. The member parameter must be a string. |
 | 14000001 | Display name invalid. Possible causes:<br>1. Title is invalid.<br>2. Cannot modify displayName for burst photos.<br>3. Invalid displayName. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. IPC call failed, possible causes: <br>(1) Server internal error; <br>(2) Database operation failed. Please retry and check logs.<br>2. Database update failed, possible causes: <br>(1) Database exception; <br>(2) IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. IPC call failed, possible causes: (1) Server internal error. (2) Database operation failed. Please retry and check logs.<br>2. Database update failed, possible causes: (1) Database exception. <br>(2) IPC timeout. Please retry and check logs. |
 
 **示例：**
 
@@ -556,7 +556,7 @@ getThumbnail(size?: image.Size): Promise&lt;image.PixelMap&gt;
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 13900012     | Permission denied.         |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit, maximum 2 parameters.<br>2. Invalid parameter type. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Invalid number of parameters, expected 0 to 2 parameters.<br>2. The PhotoAsset object is not a valid PhotoAsset.<br>3. The size parameter is not a valid image.Size object, please check if width and height are valid numbers.<br>4. System internal error, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please retry and check logs.<br>5. Failed to query the thumbnail, possible causes: <br>(1) Thumbnail does not exist; <br>(2) Database exception. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Invalid number of parameters, expected 0 to 2 parameters.<br>2. The PhotoAsset object is not a valid PhotoAsset.<br>3. The size parameter is not a valid image.Size object, please check if width and height are valid numbers.<br>4. System internal error, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs.<br>5. Failed to query the thumbnail, possible causes: (1) Thumbnail does not exist. (2) Database exception. Please retry and check logs. |
 
 **示例：**
 

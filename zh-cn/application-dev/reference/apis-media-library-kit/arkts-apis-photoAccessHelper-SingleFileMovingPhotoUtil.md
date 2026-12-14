@@ -147,7 +147,7 @@ static packingSingleFileMovingPhoto(imageUri: string, videoUri: string, outParen
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. ImageUri, videoUri and outParentFolder are empty or can not open.<br>2. The image and video formats do not satisfy jpeg/jpg/heic/heif+mp4.<br>3. When saving generated files, a naming conflict occurs after more than 10 attempts. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. ImageUri、videoUri and outParentFolder are empty or can not open.<br>2. The image and video formats do not satisfy jpeg/jpg/heic/heif+mp4.<br>3. When saving generated files, a naming conflict occurs after more than 10 attempts. |
 
 **示例：**
 
