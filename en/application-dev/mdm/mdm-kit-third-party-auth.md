@@ -6,7 +6,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=96c2d0c230554b6ff9846320199a7223b0bf888c translatedAt=2026-11-03T09:28:36.110Z pushedAt=2026-11-03T09:28:36.110Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 26.0.1, the system supports third-party custom authentication extensions for device unlocking and login. The lock screen provides a USB Key unlock and login interface that supports third-party custom USB Key authentication.
 
@@ -25,7 +25,7 @@ The following APIs are used for third-party custom authentication:
 | [addUserExtendCredential](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanageradduserextendcredential) | @kit.MDMKit | Adds a third-party custom authentication credential. |
 | [removeUserExtendCredential](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagerremoveuserextendcredential) | @kit.MDMKit | Removes a third-party custom authentication credential. |
 | [getUserExtendCredential](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagergetuserextendcredential) | @kit.MDMKit | Queries the list of third-party custom authentication credentials that have been added. |
-| [setUnlockPolicy](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagersetunlockpolicy) | @kit.MDMKit | Configures the device unlock policy to use only built-in system authentication, only third-party custom authentication, or a combination of both. |
+| [setUnlockPolicy](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagersetunlockpolicy) | @kit.MDMKit | Configures the device unlock policy. |
 | [getUnlockPolicy](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagergetunlockpolicy) | @kit.MDMKit | Queries the current device unlock policy. |
 | [getUserAuthInstance](../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#userauthgetuserauthinstance10) | @kit.UserAuthenticationKit | Provides a user authentication instance for obtaining authToken after successful authentication. |
 

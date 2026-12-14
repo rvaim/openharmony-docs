@@ -6,7 +6,7 @@
 <!--Designer: @zhanglu161-->
 <!--Tester: @lotsof-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=77af1e889b86b7617c9478c0ac2f672446edd1b0 translatedAt=2026-11-03T08:12:16.817Z pushedAt=2026-11-03T08:12:16.817Z -->
+<!-- md-trans-meta sourceCommit=37496090e7c43f3d91b52f00ee89d2f57ffa3362 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Task Management
 
@@ -1322,7 +1322,7 @@ void ffrt_queue_wait(ffrt_task_handle_t handle);
 
 Parameters
 
-- `ffrt_task_handle_t`: task handle.
+- `handle`: task handle.
 
 Description
 
@@ -1336,7 +1336,7 @@ int ffrt_queue_cancel(ffrt_task_handle_t handle);
 
 Parameters
 
-- `ffrt_task_handle_t`: task handle.
+- `handle`: task handle.
 
 Return Values
 
@@ -1983,9 +1983,7 @@ int ffrt_cond_destroy(ffrt_cond_t* cond);
 - This API can be called inside or outside an FFRT task.
 
 - The traditional function `pthread_cond_t` may cause unexpected kernel mode trap when the conditions are not met. **ffrt_cond_t** solves this problem and therefore provides better performance if being used properly.
-
 - Note that `ffrt_cond_t` in the C API needs to be explicitly created and destroyed by calling `ffrt_cond_init` and `ffrt_cond_destroy`. However, in the C++ API, the construction and destruction are automatically completed.
-
 - You need to set the `ffrt_cond_t` object in the C code to null and destroy the object. For the same `ffrt_cond_t` object, `ffrt_cond_destroy` can be called only once. Otherwise, undefined behavior may occur.
 
 - If `ffrt_cond_t` is accessed after `ffrt_cond_destroy` is called, undefined behavior may occur.
@@ -2121,6 +2119,7 @@ Description
 #include "ffrt/sleep.h"
 #include "ffrt/cpp/task.h"
 
+// Convert the relative timeout in milliseconds to an absolute deadline for ffrt_cond_timedwait.
 struct timespec timeoutms_to_tm(int timeout_ms) {
     struct timespec ts;
     clock_gettime(CLOCK_REALTIME, &ts);
@@ -2138,25 +2137,32 @@ int main()
     int a = 0;
     ffrt_cond_t cond;
     ffrt_mutex_t lock_;
+    // Initialize the condition variable and mutex. This step is required.
     ffrt_cond_init(&cond, nullptr);
     ffrt_mutex_init(&lock_, nullptr);
 
+    // Submit three tasks that wait for the condition variable with ffrt_cond_timedwait.
     for (int i = 0; i < 3; i++) {
         ffrt::submit([&]() {
             int timeout = 2000;
+            // Calculate the absolute deadline for the timed wait.
             struct timespec tm = timeoutms_to_tm(timeout);
+            // Lock the mutex before calling ffrt_cond_timedwait. The mutex is automatically released while waiting.
             ffrt_mutex_lock(&lock_);
             auto start = std::chrono::high_resolution_clock::now();
+            // Wait for the condition variable with a timeout. A broadcast can wake the task before the deadline.
             ffrt_cond_timedwait(&cond, &lock_, &tm);
             auto end = std::chrono::high_resolution_clock::now();
             a = 123;
             ffrt_mutex_unlock(&lock_);
+            // Calculate and print how long ffrt_cond_timedwait actually waited.
             std::chrono::duration<double, std::milli> elapsed = end - start;
             double t = elapsed.count();
             std::cout << "ffrt_cond_timedwait " << t << " ms" << std::endl;
             }, {}, {});
     }
 
+    // Submit the notification task. After one second, lock the mutex, update the shared variable, and broadcast to wake all waiting tasks.
     ffrt::submit([&]() {
         ffrt_usleep(1000 * 1000);
         ffrt_mutex_lock(&lock_);
@@ -2164,7 +2170,9 @@ int main()
         ffrt_cond_broadcast(&cond);
         ffrt_mutex_unlock(&lock_);
         }, {}, {});
+    // Wait for all tasks to finish.
     ffrt::wait();
+    // Destroy the condition variable and mutex. This step is required.
     ffrt_cond_destroy(&cond);
     ffrt_mutex_destroy(&lock_);
     return 0;
@@ -2744,7 +2752,7 @@ Parameters
 
 Return Values
 
-- If the initialization is successful, `ffrt_success` is returned. Otherwise, `ffrt_error` is returned.
+- If the initialization is successful, `ffrt_success` is returned. Otherwise, `ffrt_error_inval` is returned.
 
 - The common reason of the error is that `stack_size` does not meet the minimum stack space limit that varies by platform. It is recommended that the stack space size be set to 4 KB or larger.
 

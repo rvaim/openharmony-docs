@@ -563,10 +563,12 @@ createChecksum(): Promise&lt;Checksum&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 zlib.createChecksum().then((data) => {
   console.info('createChecksum success');
+}).catch((error: BusinessError) => {
+  console.error(`createChecksum failed, code: ${error.code}, message: ${error.message}`);
 })
 ```
 
@@ -632,20 +634,22 @@ adler32(adler: number, buf: ArrayBuffer): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 let str = 'hello world!';
 let arrayBufferIn = new ArrayBuffer(12);
 let data = new Uint8Array(arrayBufferIn);
 
-for (let i = 0, j = str.length; i < j; i++) {
-  data[i] = str.charCodeAt(i);
-}
+data.subarray(0, str.length).forEach((value: number, index: number) => {
+  data[index] = str.charCodeAt(index);
+});
 
 let checksum = zlib.createChecksumSync()
 
 checksum.adler32(0, arrayBufferIn).then(data => {
   console.info('adler32 success', data);
+}).catch((error: BusinessError) => {
+  console.error(`adler32 failed, code: ${error.code}, message: ${error.message}`);
 })
 ```
 
@@ -690,25 +694,19 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(12);
   let data = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    data[i] = str.charCodeAt(i);
+  data.subarray(0, str.length).forEach((value: number, index: number) => {
+    data[index] = str.charCodeAt(index);
+  });
+  try {
+    let checksum = zlib.createChecksumSync();
+    let adler1 = await checksum.adler32(0, arrayBufferIn);
+    let adler2 = await checksum.adler32(1, arrayBufferIn);
+    const combined = await checksum.adler32Combine(adler1, adler2, 12);
+    console.info('adler32Combine success', combined);
+  } catch (err) {
+    const error = err as BusinessError;
+    console.error(`adler32Combine example failed, code: ${error.code}, message: ${error.message}`);
   }
-  let checksum = zlib.createChecksumSync()
-  let adler1 = 0;
-  let adler2 = 1;
-  await checksum.adler32(0, arrayBufferIn).then(data => {
-    console.info('adler32 success', data);
-    adler1 = data;
-  })
-  await checksum.adler32(1, arrayBufferIn).then(data => {
-    console.info('adler32 success', data);
-    adler2 = data;
-  })
-  await checksum.adler32Combine(adler1, adler2, 12).then((data) => {
-    console.info('adler32Combine success', data);
-  }).catch((errData: BusinessError) => {
-    console.error(`errData is errCode:${errData.code}  message:${errData.message}`);
-  })
 }
 ```
 
@@ -752,9 +750,9 @@ let str = 'hello world!';
 let arrayBufferIn = new ArrayBuffer(12);
 let data = new Uint8Array(arrayBufferIn);
 
-for (let i = 0, j = str.length; i < j; i++) {
-  data[i] = str.charCodeAt(i);
-}
+data.subarray(0, str.length).forEach((value: number, index: number) => {
+  data[index] = str.charCodeAt(index);
+});
 
 let checksum = zlib.createChecksumSync()
 
@@ -806,25 +804,19 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(12);
   let data = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    data[i] = str.charCodeAt(i);
+  data.subarray(0, str.length).forEach((value: number, index: number) => {
+    data[index] = str.charCodeAt(index);
+  });
+  try {
+    let checksum = zlib.createChecksumSync();
+    let crc1 = await checksum.crc32(0, arrayBufferIn);
+    let crc2 = await checksum.crc32(1, arrayBufferIn);
+    const combined = await checksum.crc32Combine(crc1, crc2, 12);
+    console.info('crc32Combine success', combined);
+  } catch (err) {
+    const error = err as BusinessError;
+    console.error(`crc32Combine example failed, code: ${error.code}, message: ${error.message}`);
   }
-  let checksum = zlib.createChecksumSync()
-  let crc1 = 0;
-  let crc2 = 1;
-  await checksum.crc32(0, arrayBufferIn).then(data => {
-    console.info('crc32 success', data);
-    crc1 = data;
-  })
-  await checksum.crc32(1, arrayBufferIn).then(data => {
-    console.info('crc32 success', data);
-    crc2 = data;
-  })
-  await checksum.crc32Combine(crc1, crc2, 12).then((data) => {
-    console.info('crc32Combine success', data);
-  }).catch((errData: BusinessError) => {
-    console.error(`errData is errCode:${errData.code}  message:${errData.message}`);
-  })
 }
 ```
 
@@ -868,9 +860,9 @@ let str = 'hello world!';
 let arrayBufferIn = new ArrayBuffer(12);
 let data = new Uint8Array(arrayBufferIn);
 
-for (let i = 0, j = str.length; i < j; i++) {
-  data[i] = str.charCodeAt(i);
-}
+data.subarray(0, str.length).forEach((value: number, index: number) => {
+  data[index] = str.charCodeAt(index);
+});
 
 let checksum = zlib.createChecksumSync()
 
@@ -1016,12 +1008,14 @@ getZStream(): Promise&lt;ZStream&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 let zip = zlib.createZipSync();
 
 zip.getZStream().then(data => {
   console.info('getZStream success');
+}).catch((error: BusinessError) => {
+  console.error(`getZStream failed, code: ${error.code}, message: ${error.message}`);
 })
 ```
 
@@ -1044,12 +1038,14 @@ zlibVersion(): Promise&lt;string&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 let zip = zlib.createZipSync();
 
 zip.zlibVersion().then((data) => {
   console.info('zlibVersion success')
+}).catch((error: BusinessError) => {
+  console.error(`zlibVersion failed, code: ${error.code}, message: ${error.message}`);
 })
 ```
 
@@ -1072,12 +1068,14 @@ zlibCompileFlags(): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 let zip = zlib.createZipSync();
 
 zip.zlibCompileFlags().then((data) => {
   console.info('zlibCompileFlags success')
+}).catch((error: BusinessError) => {
+  console.error(`zlibCompileFlags failed, code: ${error.code}, message: ${error.message}`);
 })
 ```
 
@@ -1239,9 +1237,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.compress(arrayBufferOut, arrayBufferIn, 12).then((data) => {
@@ -1300,9 +1298,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.compress2(arrayBufferOut, arrayBufferIn, zlib.CompressLevel.COMPRESS_LEVEL_BEST_SPEED).then((data) => {
@@ -1357,9 +1355,9 @@ let str = 'hello world!';
 let arrayBufferIn = new ArrayBuffer(str.length);
 let byteArray = new Uint8Array(arrayBufferIn);
 
-for (let i = 0, j = str.length; i < j; i++) {
-  byteArray[i] = str.charCodeAt(i);
-}
+byteArray.subarray(0, str.length).forEach((value: number, index: number) => {
+  byteArray[index] = str.charCodeAt(index);
+});
 
 let zip = zlib.createZipSync();
 
@@ -1411,9 +1409,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -1470,9 +1468,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -1531,9 +1529,9 @@ async function demo() {
   let str = 'hello, hello!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.deflateInit({}, zlib.CompressLevel.COMPRESS_LEVEL_DEFAULT_COMPRESSION).then((data) => {
@@ -1626,9 +1624,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -1687,17 +1685,17 @@ async function demo() {
   let str = 'hello, hello!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   let dictionary = 'hello';
   let dictionarybuf = new ArrayBuffer(dictionary.length);
   let dictionarybufdata = new Uint8Array(dictionarybuf);
-  for (let i = 0, j = dictionary.length; i < j; i++) {
-    dictionarybufdata[i] = str.charCodeAt(i);
-  }
+  dictionarybufdata.forEach((value: number, index: number) => {
+    dictionarybufdata[index] = dictionary.charCodeAt(index);
+  });
   await zip.deflateInit({}, zlib.CompressLevel.COMPRESS_LEVEL_BEST_COMPRESSION).then((data) => {
     console.info('deflateInit success')
   }).catch((errData: BusinessError) => {
@@ -1784,9 +1782,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -1843,9 +1841,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -1904,9 +1902,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -1962,9 +1960,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -2022,9 +2020,9 @@ let str = 'hello world!';
 let arrayBufferIn = new ArrayBuffer(str.length);
 let byteArray = new Uint8Array(arrayBufferIn);
 
-for (let i = 0, j = str.length; i < j; i++) {
-  byteArray[i] = str.charCodeAt(i);
-}
+byteArray.subarray(0, str.length).forEach((value: number, index: number) => {
+  byteArray[index] = str.charCodeAt(index);
+});
 
 let arrayBufferOut = new ArrayBuffer(100);
 let zip = zlib.createZipSync();
@@ -2076,9 +2074,9 @@ let str = 'hello world!';
 let arrayBufferIn = new ArrayBuffer(str.length);
 let byteArray = new Uint8Array(arrayBufferIn);
 
-for (let i = 0, j = str.length; i < j; i++) {
-  byteArray[i] = str.charCodeAt(i);
-}
+byteArray.subarray(0, str.length).forEach((value: number, index: number) => {
+  byteArray[index] = str.charCodeAt(index);
+});
 
 let arrayBufferOut = new ArrayBuffer(100);
 let zip = zlib.createZipSync();
@@ -2132,9 +2130,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit2({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }, 28
@@ -2192,9 +2190,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit2({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }, 28
@@ -2251,9 +2249,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -2315,9 +2313,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -2374,9 +2372,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zip = zlib.createZipSync();
   await zip.inflateInit({ nextIn: arrayBufferIn, availableIn: 1, nextOut: arrayBufferOut, availableOut: 1 }
@@ -2408,8 +2406,8 @@ inflateBackInit(strm: ZStream, windowBits: number, window: ArrayBuffer): Promise
 | 参数名     | 类型        | 必填 | 说明                                          |
 | ---------- | ----------- | ---- | --------------------------------------------- |
 | strm       | [ZStream](#zstream12)     | 是   | zlib压缩解压的数据流管理对象。               |
-| windowBits | number      | 是   | 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br>zlib格式：[8, 15]。<br>gzip格式：[24, 31]。<br>raw deflate格式：[-15, -8]。 |
-| window     | ArrayBuffer | 是   | 预设的窗口缓冲区。                            |
+| windowBits | number      | 是   | raw deflate解压缩窗口大小（字节数）以2为底的对数。取值范围为[8, 15]。 |
+| window     | ArrayBuffer | 是   | 调用方提供的窗口缓冲区，大小至少为2的windowBits次方字节。 |
 
 **返回值：**
 
@@ -2520,9 +2518,9 @@ async function demo() {
     console.info("length = ", length);
     let array = new Uint8Array(buffer);
     let dataString = "";
-    for (let i = 0; i < length; i++) {
-      dataString += String.fromCharCode(array[i]);
-    }
+    array.subarray(0, length).forEach((value: number) => {
+      dataString += String.fromCharCode(value);
+    });
     console.info('writeOut ', dataString);
     return 0;
   }
@@ -2563,8 +2561,9 @@ async function demo() {
       index = 0;
       flags = 0;
       let sr = zlib.createZipSync();
-      let buffer = new ArrayBuffer(1024)
-      await sr.inflateBackInit({}, 15, buffer).then((result) => {
+      const windowBits = 15;
+      const windowBuffer = new ArrayBuffer(1 << windowBits);
+      await sr.inflateBackInit({}, windowBits, windowBuffer).then((result) => {
         console.info('inflateBackInit Call result res', result)
       })
       let ret = 0;
@@ -2602,9 +2601,9 @@ async function demo() {
         console.info('index =  have = ', next[index], have)
         let newArrayBuffer = new ArrayBuffer(have);
         let newNext = new Uint8Array(newArrayBuffer);
-        for (let i = 0; i < have; i++) {
-          newNext[i] = next[26 - have + i];
-        }
+        newNext.forEach((_value: number, offset: number) => {
+          newNext[offset] = next[26 - have + offset];
+        });
         console.info('newArrayBuffer.length = ', newArrayBuffer.byteLength)
         console.info('newNext.length = ', newNext.length)
         let zStream: zlib.ZStream = {
@@ -2725,9 +2724,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -2811,9 +2810,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -2847,7 +2846,7 @@ deflateInit2(strm: ZStream, level: CompressLevel, method: CompressMethod, window
 | strm       | [ZStream](#zstream12)          | 是   | zlib压缩解压的数据流管理对象。                     |
 | level      | [CompressLevel](#compresslevel)    | 是   | 参考[CompressLevel枚举定义](#compresslevel)。       |
 | method     | [CompressMethod](#compressmethod12)   | 是   | 压缩算法的枚举类型，指定使用DEFLATED压缩方法。   |
-| windowBits | number           | 是   | 控制内存窗口的大小，并指定数据的格式（zlib、gzip、raw deflate）。取值如下：<br>zlib格式：[8, 15]。<br>gzip格式：[24, 31]。<br>raw deflate格式：[-15, -8]。                       |
+| windowBits | number           | 是   | 控制内存窗口的大小，并指定压缩输出的数据格式。取值如下：<br>zlib格式：[8, 15]。<br>gzip格式：[25, 31]。<br>raw deflate格式：[-15, -9]。 |
 | memLevel   | [MemLevel](#memlevel)         | 是   | 参考[MemLevel枚举定义](#memlevel)。                 |
 | strategy   | [CompressStrategy](#compressstrategy) | 是   | 参考[CompressStrategy枚举定义](#compressstrategy)。 |
 
@@ -2875,9 +2874,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -2937,9 +2936,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3001,9 +3000,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3070,9 +3069,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3135,9 +3134,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3200,9 +3199,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3265,9 +3264,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3330,9 +3329,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3403,9 +3402,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3472,9 +3471,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3541,9 +3540,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3605,9 +3604,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3671,9 +3670,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3737,9 +3736,9 @@ async function demo() {
   let str = 'hello world!';
   let arrayBufferIn = new ArrayBuffer(str.length);
   let byteArray = new Uint8Array(arrayBufferIn);
-  for (let i = 0, j = str.length; i < j; i++) {
-    byteArray[i] = str.charCodeAt(i)
-  }
+  byteArray.forEach((value: number, index: number) => {
+    byteArray[index] = str.charCodeAt(index);
+  });
   let arrayBufferOut = new ArrayBuffer(100);
   let zStream: zlib.ZStream = {
     nextIn: arrayBufferIn,
@@ -3994,10 +3993,12 @@ createGZip(): Promise&lt;GZip&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 zlib.createGZip().then((data) => {
   console.info('createGZip success');
+}).catch((error: BusinessError) => {
+  console.error(`createGZip failed, code: ${error.code}, message: ${error.message}`);
 })
 ```
 
@@ -4064,7 +4065,7 @@ gzdopen(fd: number, mode: string): Promise&lt;void&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzdopenDemo(pathDir: string) {
@@ -4089,7 +4090,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzdopenDemo(pathDir);
+              gzdopenDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzdopenDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4135,7 +4138,7 @@ gzbuffer(size: number):Promise&lt;number&gt;
 
 ```ts
 import { fileIo as fs } from '@kit.CoreFileKit';
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 
 async function gzbufferDemo(pathDir: string) {
   fs.mkdirSync(pathDir + "/gzbuffer");
@@ -4161,7 +4164,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzbufferDemo(pathDir);
+              gzbufferDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzbufferDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4207,7 +4212,7 @@ gzopen(path: string, mode: string): Promise&lt;void&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzopenDemo(pathDir: string) {
@@ -4231,7 +4236,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzopenDemo(pathDir);
+              gzopenDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzopenDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4261,7 +4268,7 @@ gzeof(): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzeofDemo(pathDir: string) {
@@ -4296,7 +4303,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzeofDemo(pathDir);
+              gzeofDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzeofDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4326,7 +4335,7 @@ gzdirect(): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzdirectDemo(pathDir: string) {
@@ -4351,7 +4360,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzdirectDemo(pathDir);
+              gzdirectDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzdirectDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4390,7 +4401,7 @@ gzclose(): Promise&lt;ReturnStatus&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzcloseDemo(pathDir: string) {
@@ -4414,7 +4425,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzcloseDemo(pathDir);
+              gzcloseDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzcloseDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4444,7 +4457,7 @@ gzclearerr(): Promise&lt;void&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzclearerrDemo(pathDir: string) {
@@ -4454,9 +4467,9 @@ async function gzclearerrDemo(pathDir: string) {
   await gzip.gzopen(path, "wb");
   let writeBufferWithData = new ArrayBuffer(16);
   let uint8View = new Uint8Array(writeBufferWithData);
-  for (let i = 0; i < uint8View.length; i++) {
-    uint8View[i] = i;
-  }
+  uint8View.forEach((value: number, index: number) => {
+    uint8View[index] = index;
+  });
   let writeNum = await gzip.gzwrite(writeBufferWithData, 16)
   await gzip.gzclose();
   await gzip.gzopen(path, "rb");
@@ -4481,7 +4494,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzclearerrDemo(pathDir);
+              gzclearerrDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzclearerrDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4519,7 +4534,7 @@ gzerror(): Promise&lt;GzErrorOutputInfo&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzerrorDemo(pathDir: string) {
@@ -4529,15 +4544,17 @@ async function gzerrorDemo(pathDir: string) {
   await gzip.gzopen(path, "wb");
   let writeBufferWithData = new ArrayBuffer(16);
   let uint8View = new Uint8Array(writeBufferWithData);
-  for (let i = 0; i < uint8View.length; i++) {
-    uint8View[i] = i;
-  }
+  uint8View.forEach((value: number, index: number) => {
+    uint8View[index] = index;
+  });
   try {
     await gzip.gzwrite(writeBufferWithData, -1);
   } catch (errData) {
     await gzip.gzerror().then((GzErrorOutputInfo) => {
       console.info('errCode', GzErrorOutputInfo.status);
       console.info('errMsg', GzErrorOutputInfo.statusMsg);
+    }).catch((error: BusinessError) => {
+      console.error(`gzerror failed, code: ${error.code}, message: ${error.message}`);
     })
   }
   await gzip.gzclose();
@@ -4556,7 +4573,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzerrorDemo(pathDir);
+              gzerrorDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzerrorDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4594,7 +4613,7 @@ gzgetc(): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzgetcDemo(pathDir: string) {
@@ -4622,7 +4641,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzgetcDemo(pathDir);
+              gzgetcDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzgetcDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4667,7 +4688,7 @@ gzflush(flush: CompressFlushMode): Promise&lt;ReturnStatus&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzflushDemo(pathDir: string) {
@@ -4692,7 +4713,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzflushDemo(pathDir);
+              gzflushDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzflushDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4744,7 +4767,7 @@ gzfwrite(buf: ArrayBuffer, size: number, nitems: number): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzfwriteDemo(pathDir: string) {
@@ -4754,9 +4777,9 @@ async function gzfwriteDemo(pathDir: string) {
   await gzip.gzopen(path, "wb");
   let bufferWithData = new ArrayBuffer(16);
   let uint8View = new Uint8Array(bufferWithData);
-  for (let i = 0; i < uint8View.length; i++) {
-    uint8View[i] = i;
-  }
+  uint8View.forEach((value: number, index: number) => {
+    uint8View[index] = index;
+  });
   let result = await gzip.gzfwrite(bufferWithData, 8, 2)
   await gzip.gzclose();
 }
@@ -4774,7 +4797,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzfwriteDemo(pathDir);
+              gzfwriteDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzfwriteDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4826,7 +4851,7 @@ gzfread(buf: ArrayBuffer, size: number, nitems: number): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzfreadDemo(pathDir: string) {
@@ -4836,9 +4861,9 @@ async function gzfreadDemo(pathDir: string) {
   await gzip.gzopen(path, "wb");
   let writeBuffer = new ArrayBuffer(16);
   let uint8View = new Uint8Array(writeBuffer);
-  for (let i = 0; i < uint8View.length; i++) {
-    uint8View[i] = i;
-  }
+  uint8View.forEach((value: number, index: number) => {
+    uint8View[index] = index;
+  });
   await gzip.gzfwrite(writeBuffer, 8, 2);
   await gzip.gzclose();
   await gzip.gzopen(path, "rb");
@@ -4860,7 +4885,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzfreadDemo(pathDir);
+              gzfreadDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzfreadDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4899,7 +4926,7 @@ gzclosew(): Promise&lt;ReturnStatus&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzclosewDemo(pathDir: string) {
@@ -4923,7 +4950,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzclosewDemo(pathDir);
+              gzclosewDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzclosewDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -4961,7 +4990,7 @@ gzcloser(): Promise&lt;ReturnStatus&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzcloserDemo(pathDir: string) {
@@ -4987,7 +5016,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzcloserDemo(pathDir);
+              gzcloserDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzcloserDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5038,7 +5069,7 @@ gzwrite(buf: ArrayBuffer, len: number): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzwriteDemo(pathDir: string) {
@@ -5048,9 +5079,9 @@ async function gzwriteDemo(pathDir: string) {
   await gzip.gzopen(path, "wb");
   let bufferWithData = new ArrayBuffer(16);
   let uint8View = new Uint8Array(bufferWithData);
-  for (let i = 0; i < uint8View.length; i++) {
-    uint8View[i] = i;
-  }
+  uint8View.forEach((value: number, index: number) => {
+    uint8View[index] = index;
+  });
   let result = await gzip.gzwrite(bufferWithData, 16);
   await gzip.gzclose();
 }
@@ -5068,7 +5099,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzwriteDemo(pathDir);
+              gzwriteDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzwriteDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5113,7 +5146,7 @@ gzungetc(c: number): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzungetcDemo(pathDir: string) {
@@ -5141,7 +5174,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzungetcDemo(pathDir);
+              gzungetcDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzungetcDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5179,7 +5214,7 @@ gztell(): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gztellDemo(pathDir: string) {
@@ -5204,7 +5239,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gztellDemo(pathDir);
+              gztellDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gztellDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5250,7 +5287,7 @@ gzsetparams(level: CompressLevel, strategy: CompressStrategy): Promise&lt;Return
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzsetparamsDemo(pathDir: string) {
@@ -5276,7 +5313,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzsetparamsDemo(pathDir);
+              gzsetparamsDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzsetparamsDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5322,7 +5361,7 @@ gzseek(offset: number, whence: OffsetReferencePoint): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzseekDemo(pathDir: string) {
@@ -5347,7 +5386,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzseekDemo(pathDir);
+              gzseekDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzseekDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5385,7 +5426,7 @@ gzrewind(): Promise&lt;ReturnStatus&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzrewindDemo(pathDir: string) {
@@ -5412,7 +5453,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzrewindDemo(pathDir);
+              gzrewindDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzrewindDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5462,7 +5505,7 @@ gzread(buf: ArrayBuffer): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzreadDemo(pathDir: string) {
@@ -5472,9 +5515,9 @@ async function gzreadDemo(pathDir: string) {
   await gzip.gzopen(path, "wb");
   let writeBuffer = new ArrayBuffer(16);
   let uint8View = new Uint8Array(writeBuffer);
-  for (let i = 0; i < uint8View.length; i++) {
-    uint8View[i] = i;
-  }
+  uint8View.forEach((value: number, index: number) => {
+    uint8View[index] = index;
+  });
   await gzip.gzwrite(writeBuffer, 16);
   await gzip.gzclose();
   await gzip.gzopen(path, "rb");
@@ -5496,7 +5539,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzreadDemo(pathDir);
+              gzreadDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzreadDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5541,7 +5586,7 @@ gzputs(str: string): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzputsDemo(pathDir: string) {
@@ -5566,7 +5611,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzputsDemo(pathDir);
+              gzputsDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzputsDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5611,7 +5658,7 @@ gzputc(ch: number): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzputcDemo(pathDir: string) {
@@ -5636,7 +5683,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzputcDemo(pathDir);
+              gzputcDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzputcDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5683,7 +5732,7 @@ gzprintf(format: string, ...args: Array&lt;string | number&gt;): Promise&lt;numb
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzprintfDemo(pathDir: string) {
@@ -5708,7 +5757,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzprintfDemo(pathDir);
+              gzprintfDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzprintfDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5746,7 +5797,7 @@ gzoffset(): Promise&lt;number&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzoffsetDemo(pathDir: string) {
@@ -5771,7 +5822,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzoffsetDemo(pathDir);
+              gzoffsetDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzoffsetDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }
@@ -5816,7 +5869,7 @@ gzgets(buf: ArrayBuffer): Promise&lt;string&gt;
 **示例：**
 
 ```ts
-import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError, zlib } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 
 async function gzgetsDemo(pathDir: string) {
@@ -5845,7 +5898,9 @@ struct Index {
           .onClick(() => {
             let pathDir = this.getUIContext()?.getHostContext()?.cacheDir;
             if (typeof pathDir === 'string') {
-              gzgetsDemo(pathDir);
+              gzgetsDemo(pathDir).catch((error: BusinessError) => {
+                console.error(`gzgetsDemo failed, code: ${error.code}, message: ${error.message}`);
+              });
             }
           })
       }

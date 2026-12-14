@@ -6,7 +6,7 @@
 <!--Designer: @MontSaintMichel-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=594902a49cf46b755d107af0ed12b789abf8ba7f translatedAt=2026-12-02T06:48:36.149Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d78dbcb601b3c2c0cc51df3f3025e8dfe5a74f6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 OpenHarmony Device Connector (hdc) is a command-line tool for interacting with and debugging devices, transferring data, viewing logs, and installing applications. It runs on Windows, Linux, macOS, and OpenHarmony to provide efficient device debugging capabilities.
 
@@ -671,7 +671,7 @@ hdc install [-cwd path|-r|-s|-w waitingTime|-u userId|-p|-g|-h] src
 
 | Parameter | Description |
 | -------- | -------- |
-| src | Path of the application installation package. You can install [HAP](../quick-start/hap-package.md) and inter-application [HSP](../quick-start/in-app-hsp.md). Since API version 22, [APP](../quick-start/application-package-glossary.md#app) can be installed. |
+| src | Path of the application installation package. You can install [HAP](../quick-start/hap-package.md) and inter-application [HSP](../quick-start/in-app-hsp.md). Since API version 22, [APP](../quick-start/application-package-glossary.md#application-package-app-pack) can be installed. |
 | -cwd | Modifies the working directory.<br>Used to switch src to the specified path during application installation. For example, the initially installed application is test.hap, whose directory is C:\\, and the actual installation package path is C:\\test.hap. If -cwd "D:\\" is used, the actual installation package path is D:\\test.hap. |
 | -r | Optional parameter. Overwrites and installs an HAP/HSP. By default, this parameter is omitted, which means overwrite installation. |
 | -s | Mandatory when installing an inter-application HSP, and optional in other scenarios. Used to specify the path of the inter-application HSP to be installed. When a directory is specified, each path directory can contain only one HSP. |
@@ -830,11 +830,11 @@ FileTransfer finish, Size:xxx, File...
 $ hdc file send -b com.example.myapplication test /test/ # Import the test file to the com.example.myapplication sandbox.
 FileTransfer finish, Size:xxx, File...
 
-$ hdc file send D:\dest\Camera/mnt/data/100/media_fuse/Photo/ # Import all files in D:\dest\Camera to /mnt/data/100/media_fuse/Photo/Camera/.
+$ hdc file send D:\dest\Camera /mnt/data/100/media_fuse/Photo/ # Import all files in D:\dest\Camera to /mnt/data/100/media_fuse/Photo/Camera/.
 FileTransfer finish, Size:xxx, File...
 
-$ hdc file send D:\dest\New directory/mnt/data/100/media_fuse/Photo/Camera/ # Directories cannot be created in the media library.
-[Fail][E005005] Error create directory: ..., path:/mnt/data/100/media_fuse/Photo/Camera//New directory
+$ hdc file send D:\dest\NewDirectory /mnt/data/100/media_fuse/Photo/Camera/ # Directories cannot be created in the media library.
+[Fail][E005005] Error create directory: ..., path:/mnt/data/100/media_fuse/Photo/Camera//NewDirectory
 ```
 
 ### Receiving a File from a Remote Device
@@ -1325,8 +1325,8 @@ hdc track-jpid [-a|-p]
 
 | Value| Description|
 | -------- | -------- |
-| PID and bundle/process name list| If no parameter is specified, only the PIDs of the started applications are displayed. If the **-p** parameter is specified, the bundle names of the applications are displayed. If the **-a** parameter is specified, both **debug** and **release** tags are displayed.|
-| [Empty] | No JDWP-enabled application process is found.|
+| PID and bundle/process name list | With no parameter, lists the PIDs and bundle names of running debug apps only. With **-p**, lists the PIDs and bundle names of both debug and release apps without the **debug** or **release** tags. With **-a**, also displays those tags. |
+| [Empty] | No app process is running. |
 
 **Usage**
 
@@ -1750,9 +1750,9 @@ The following example describes how to set environment variables by setting **OH
 
 | OS| Configuration Method|
 | -------- | -------- |
-| Windows | In **Settings**, search for **View advanced system settings**. In **Environment Variables** > **System Variables** > **Path**, click **Edit** to add the environment variable **OHOS_HDC_LOG_LEVEL** whose value is **5**. After the configuration is complete, click **OK**. Restart the CLI or other software that uses HarmonyOS SDK for the new environment variable to take effect.|
+| Windows | In **Settings**, search for **View advanced system settings**. In **Environment Variables** > **System Variables**, add the environment variable **OHOS_HDC_LOG_LEVEL** whose value is **5**. After the configuration is complete, click **OK**. Restart the CLI or other software that uses the OpenHarmony SDK for the new environment variable to take effect.|
 | Linux | Add **export OHOS_HDC_LOG_LEVEL=5** to the end of the **~/.bash_profile** file, save the file, and run the **source ~/.bash_profile** command for the current environment variable to take effect.|
-| macOS| Add **export OHOS_HDC_LOG_LEVEL=5** to the end of the **~/.zshrc** file, save the file, and run the **source ~/.zshrc** command for the current environment variable to take effect. Restart the CLI or other software that uses HarmonyOS SDK for the new environment variable to take effect.|
+| macOS| Add **export OHOS_HDC_LOG_LEVEL=5** to the end of the **~/.zshrc** file, save the file, and run the **source ~/.zshrc** command for the current environment variable to take effect. Restart the CLI or other software that uses the OpenHarmony SDK for the new environment variable to take effect.|
 | OpenHarmony | Append **export OHOS_HDC_LOG_LEVEL=5** to **~/.zshrc** and save the file, then run **source ~/.zshrc** to apply the variable to the current environment. Close and reopen the command line or other software that uses the OpenHarmony SDK for the new environment variable to take effect. |
 
 ## hdc Version Mappings
@@ -2110,7 +2110,7 @@ The hdc version is too early. You need to update it to the latest version.
 
 **Possible Causes**
 
-If the hdc version is earlier than 3.0.0b, authorization is not supported and the client cannot access the system.
+If the hdc version is earlier than 3.1.0a, authorization is not supported and the client cannot access the system.
 
 **Solution**
 

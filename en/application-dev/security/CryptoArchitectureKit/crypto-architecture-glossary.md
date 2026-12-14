@@ -6,7 +6,13 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T03:25:07.380Z pushedAt=2026-10-30T07:24:29.131Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1e302b4b2d8fa24dd70e889f217bca33e0d86fd4 translatedAt=2026-12-10T02:22:53.392Z pushedAt=2026-12-10T03:02:51.560Z nl=1 -->
+
+## Numbers
+
+### 3DES
+
+3DES is short for Triple Data Encryption Algorithm. Also known as 3DESede or TripleDES, it uses three 64-bit keys to encrypt-decrypt-encrypt data (equivalent to performing DES three times on each data block). It has a longer key length and higher security than DES, but lower processing speed. An insecure algorithm; its use is not recommended.
 
 ## A
 
@@ -92,13 +98,13 @@ Ed25519 is a digital signature algorithm based on the EdDSA algorithm and using 
 
 A hardware random number entropy source obtained from a secure environment (such as a TEE or a secure chip) through HUKS. It is used to generate secure random numbers with greater "true randomness", making the results harder to guess or reproduce.
 
+### HMAC-based Extract-and-Expand Key Derivation Function (HKDF)
+
+A key derivation algorithm based on HMAC message authentication codes, used to derive a longer output key from a shorter input key. It provides three modes: extract (EXTRACT_ONLY), expand (EXPAND_ONLY), and extract and expand (EXTRACT_AND_EXPAND).
+
 ### Hash-based Message Authentication Code (HMAC)
 
 A hash-based message authentication code algorithm that takes a key shared by the communicating parties and a message as input to generate a fixed-length authentication code for verifying message integrity. It adds a key input on top of the message digest algorithm to ensure information correctness.
-
-### HMAC-based Extract-and-Expand Key Derivation Function (HKDF)
-
-A key derivation algorithm based on the HMAC message authentication code, used to derive a longer output key from a shorter input key. It includes three modes: extract (EXTRACT_ONLY), expand (EXPAND_ONLY), and extract and expand (EXTRACT_AND_EXPAND).
 
 ## K
 
@@ -142,7 +148,7 @@ A post-quantum cryptographic algorithm based on the module-lattice-based key-enc
 
 A key derivation function defined in the PKCS series of standards with variable computational cost. It derives keys by feeding the password plaintext and a salt into a pseudorandom function (such as the hash-based HMAC) and repeating the operation multiple times.
 
-### Public-Key Cryptography Standards #1 (PKCS#1) 
+### Public-Key Cryptography Standards #1 (PKCS#1)
 
 The PKCS#1 standard defines the format of RSA keys, the encryption schemes RSAES-OAEP and RSAES-PKCS1-v1_5, and the signature schemes RSASSA-PSS and RSASSA-PKCS1-v1_5.
 
@@ -164,6 +170,10 @@ The RSASSA-PSS mode defined in RFC 3447. PSS is a probabilistic padding scheme f
 
 ## R
 
+### Random Seed
+
+Data used to initialize the internal state of a pseudorandom number generator. The generator generates a series of random sequences based on the seed.
+
 ### RC2
 
 A block cipher algorithm with a block size of 64 bits (8 bytes) and a key length from 8 to 1024 bits (in multiples of 8). It supports the ECB, CBC, OFB, and CFB block modes. This algorithm is insecure and not recommended.
@@ -171,10 +181,6 @@ A block cipher algorithm with a block size of 64 bits (8 bytes) and a key length
 ### RC4
 
 A stream cipher algorithm that requires no block division or padding, with a key length from 8 to 4096 bits (a multiple of 8). It is an insecure algorithm and is not recommended.
-
-### Random Seed
-
-Data used to initialize the internal state of a pseudo-random number generator, which generates a series of random sequences from the seed.
 
 ### RIPEMD160
 
@@ -222,12 +228,6 @@ A symmetric algorithm that encrypts data in a streaming manner. The ciphertext l
 
 A key system in which the same key is used by both the encryption and decryption parties to encrypt and decrypt data. That is, the sender uses a key and an algorithm to encrypt plaintext into ciphertext, and the receiver uses the same key and the inverse operation of the same algorithm to decrypt and recover the plaintext.
 
-## T
-
-### 3DES Triple Data Encryption Algorithm
-
-Also known as 3DESede or TripleDES, it uses three 64-bit keys to encrypt, decrypt, and encrypt data (equivalent to performing DES three times on each data block). It has a longer key length and higher security than DES, but its processing speed is lower than that of DES. It is an insecure algorithm and is not recommended for use.
-
 ## X
 
 ### X25519
@@ -236,4 +236,5 @@ A Diffie-Hellman key exchange algorithm based on Curve25519, used for key agreem
 
 ### X963KDF
 
-A key derivation function based on the X9.63 standard, typically used with elliptic curves to derive a key of a specified length from raw key material and shared information.
+A key derivation function based on ANSI X9.63, typically used with elliptic curves to derive a key of a specified length from raw key material and shared information.
+

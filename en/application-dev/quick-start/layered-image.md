@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Describes how to configure single-layer and layered app icons, including the precedence, generation, and activation rules for icon and label in app.json5 and module.json5 and for apps with multiple entry UIAbility components."
+keywords: [app icon, app name, layered icon, icon, label, mainElement, entry UIAbility, app.json5, module.json5]
+doctype: guide
+status: active
+---
 # Configuring an Application Icon and Label
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 This page provides guidance on configuring the app icon and name. App icons are classified into single-layer icons and layered icons. A single-layer icon contains one image, while a layered icon contains a foreground image and a background image. For details about icon specifications, see <!--RP1-->[Design Principles](../../design/ux-design/visual-app-icons.md#design-principles)<!--RP1End-->. For details about icon and name configuration constraints, see [Configuring the Application Icon and Label](../application-models/application-component-configuration-stage.md#configuring-the-application-icon-and-label).
 

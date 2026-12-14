@@ -13,16 +13,20 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=1bcf41641a10f17d0f56bfc82362dc9488eaf7eb translatedAt=2026-11-09T08:52:17.342Z nl=1 -->
+<!-- md-trans-meta sourceCommit=710906ad8228d7043d4cd44be5401aef33ed925d translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
 
 ## Introduction
 
-JSVM-API provides APIs for compiling the WebAssembly (Wasm) bytecode, optimizing Wasm functions, and serializing and deserializing Wasm caches.
+JSVM-API provides APIs for compiling WebAssembly (Wasm) bytecode, optimizing Wasm functions, and serializing and deserializing Wasm caches.
 
-**Permission requirements**: To run the Wasm APIs, the application must have the JIT permission. For details about how to apply for the permission, see [Requesting the JIT Permission](jsvm-apply-jit-profile.md).
+**Permission requirements**: Whether the Wasm APIs require the JIT permission depends on the API version.
+- Before API version 26.0.0: Request the JIT permission (`ohos.permission.kernel.ALLOW_EXECUTABLE_FORT_MEMORY`). Without this permission, `OH_JSVM_CompileWasmModule`, `OH_JSVM_CompileWasmFunction`, and `OH_JSVM_CreateWasmCache` return `JSVM_JIT_MODE_EXPECTED`. `OH_JSVM_IsWasmModuleObject` and `OH_JSVM_ReleaseCache` do not require this permission.
+- Since API version 26.0.0: When JIT is disabled, JSVM automatically enables the Wasm interpreter without additional configuration. The interpreter can compile and execute Wasm bytecode, but the Wasm code cache and function optimization through `OH_JSVM_CompileWasmFunction` are unavailable. To determine whether JIT is disabled, check whether the app has the ACL permission and whether the system is in Secure Shield mode.
 
-**Running restrictions**: In the current JSVM version, all functional modules of WebAssembly are disabled in Secure Shield mode. You need to evaluate application compatibility based on the restrictions. For details, see [JSVM-API Secure Shield Mode](jsvm-secure-shield-mode.md).
+For details about applying for the JIT permission, see [Requesting the JIT Permission](jsvm-apply-jit-profile.md).
+
+**Running restrictions**: Wasm availability in Secure Shield mode depends on the API version. Before API version 26.0.0, Wasm is disabled. Since API version 26.0.0, the interpreter can compile and execute Wasm bytecode, but the Wasm code cache and function optimization are unavailable. Use these restrictions to evaluate app compatibility. For details, see [JSVM-API Secure Shield Mode](jsvm-secure-shield-mode.md).
 
 ## Basic Concepts
 
@@ -34,11 +38,11 @@ JSVM-API provides APIs for compiling the WebAssembly (Wasm) bytecode, optimizing
 
 | API                         | Description                                                                                |
 | --------------------------- | ------------------------------------------------------------------------------------ |
-| OH_JSVM_CompileWasmModule   | Synchronously compiles Wasm bytecode into a Wasm module. If the `cache` parameter is provided, the API first attempts to deserialize the cache into a Wasm module. If deserialization fails, it compiles the Wasm bytecode instead. If JIT permission is not granted, a log message is printed to notify the developer. |
-| OH_JSVM_CompileWasmFunction | Compiles the function with the specified ID in a Wasm module into the optimized machine code. Currently, only the highest optimization level is enabled. The validity of the function ID is ensured by the caller. If the JIT permission is not supported, a log is printed for notification.                    |
+| OH_JSVM_CompileWasmModule   | Synchronously compiles Wasm bytecode into a Wasm module. If a cache is provided, the API attempts to deserialize it first. Behavior without JIT depends on the API version. For details, see [OH_JSVM_CompileWasmModule](../reference/common/capi-jsvm-h.md#oh_jsvm_compilewasmmodule). |
+| OH_JSVM_CompileWasmFunction | Compiles the function with the specified ID in a Wasm module into optimized machine code. Only the highest optimization level is enabled. The caller must provide a valid function ID. Behavior without JIT depends on the API version. For details, see [OH_JSVM_CompileWasmFunction](../reference/common/capi-jsvm-h.md#oh_jsvm_compilewasmfunction). |
 | OH_JSVM_IsWasmModuleObject  | Checks whether the input value is a Wasm module.                                                            |
-| OH_JSVM_CreateWasmCache     | Serializes the machine code in a Wasm module into a Wasm cache. If the Wasm module does not contain machine code, the serialization will fail. If the JIT permission is not supported, a log is printed for notification.                   |
-| OH_JSVM_ReleaseCache        | Releases a Wasm cache instance created by JSVM-API. The **cacheType** and **cacheData** passed in must match. Otherwise, undefined behavior may occur.                     |
+| OH_JSVM_CreateWasmCache     | Serializes the machine code in a Wasm module into a Wasm cache. Serialization fails if the Wasm module contains no machine code. Behavior without JIT depends on the API version. For details, see [OH_JSVM_CreateWasmCache](../reference/common/capi-jsvm-h.md#oh_jsvm_createwasmcache). |
+| OH_JSVM_ReleaseCache        | Releases a Wasm cache created by JSVM-API. The `cacheType` and `cacheData` passed in must match. Otherwise, the behavior is undefined. |
 
 ## Code Cache Verification Specifications
 | Specification       | Description                                        |
@@ -48,6 +52,8 @@ JSVM-API provides APIs for compiling the WebAssembly (Wasm) bytecode, optimizing
 | Consistency verification | Executed by the developer.                                       |
 
 ## Example
+
+This example requires the `ohos.permission.kernel.ALLOW_EXECUTABLE_FORT_MEMORY` permission. When JIT is disabled, `OH_JSVM_CreateWasmCache` returns `JSVM_OK` without generating a cache, so the steps for persisting, releasing, and deserializing the cache do not apply. For details, see [OH_JSVM_CreateWasmCache](../reference/common/capi-jsvm-h.md#oh_jsvm_createwasmcache).
 
 If you are just starting out with JSVM-API, see [JSVM-API Development Process](use-jsvm-process.md). The following demonstrates only the C++ code involved in related APIs.
 
@@ -245,4 +251,4 @@ static JSVM_PropertyDescriptor descriptor[] = {
 // Call the C++ callback from JS.
 const char *SRC_CALL_NATIVE = R"JS(wasmDemo())JS";
 ```
-Expected output: No errors
+Expected output: No errors. The JIT permission is required, and this example does not apply when JIT is disabled.

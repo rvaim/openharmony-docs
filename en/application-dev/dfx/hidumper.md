@@ -6,12 +6,12 @@
 <!--Designer: @milkbread123-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=d270460c2b0f543d1cb8e926f4c71f356d7fde4f translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e824308e3119fe07f22a9114c3f3839c344c582a translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 hidumper is a command line tool used to export system information. It can analyze the usage of system resources such as CPU, memory, and storage, query the running status of system services, and locate resource usage exceptions and communication problems.
 
 
-Based on the application scenarios supported by hidumper, this topic describes the following basic capabilities: querying memory, CPU usage, system capabilities, process, storage, and system information, obtaining system fault logs, exporting inter-process communication records, and compressing and dumping exported information.
+This topic describes how to use HiDumper to query memory, CPU usage, system services, processes, network, storage, and system information. It also covers obtaining system fault logs, exporting inter-process communication records, and compressing exported dumps.
 
 
 For FAQs about hidumper, see [FAQs](#faqs).
@@ -1929,7 +1929,7 @@ hidumper -s WindowManagerService -a '-w 15 -navigation -c'
 ----------------------------------WindowManagerService--------------------------------
 WindowName: myapplication0
 DisplayId: 0
-WinId: 12
+WinId: 15
 Pid: 5908
 Type: 1
 Mode: 1

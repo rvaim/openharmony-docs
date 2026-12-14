@@ -29,7 +29,7 @@ Performance Analysis Kit provides a collection of capabilities for improving app
 
 - [Power consumption detection](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/power-detection): provides the capability of detecting abnormal application power consumption, such as high CPU load.
 
-- [Performance detection](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/perf-detection): provides the capability of detecting application performance exceptions, such as time-consuming application launches and scrolling frame loss.
+- [Performance detection](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/perf-detection): provides the capability of detecting application performance exceptions, such as time-consuming application launches and frame drops during scrolling.
 
 - [HiLog](hilog-guidelines-arkts.md): provides the capability of recording and obtaining logs.
 

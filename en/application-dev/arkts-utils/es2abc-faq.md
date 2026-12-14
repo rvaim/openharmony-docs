@@ -14,7 +14,7 @@ status: active
 <!--Designer: @huyunhui1; @zmw1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=db0a8dc0dc1e7a4345054dba7f30c36c80c6e5e6 translatedAt=2026-11-06T10:33:43.886Z pushedAt=2026-11-12T06:26:44.705Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0701f15d6a48b0d60a673ea9adda4da1fca6fa20 translatedAt=2026-12-09T08:50:14.103Z pushedAt=2026-12-11T07:53:00.540Z nl=1 -->
 
 ## Bytecode Generation Process
 
@@ -130,7 +130,7 @@ The triggering conditions are related to the code structure, resource consumptio
 
 > **NOTE**
 >
-> Since such exceptions are related to code structure and runtime environment, a comprehensive list of causes cannot be provided at this time. If none of the above scenarios apply, you can use crash logs or debugging tools such as [GDB](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/cannkit-gdb) or [LLDB](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/debug-lldb) for further troubleshooting.
+> Since such exceptions are related to code structure and runtime environment, a comprehensive list of causes cannot be provided at this time. If none of the above scenarios apply, use crash logs or debugging tools such as [GDB](https://developer.huawei.com/consumer/en/doc/hiai-Guides/cannkit-gdb-0000002122163408) or [LLDB](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/debug-lldb) for further troubleshooting.
 
 
 **Stack Overflow Scenarios and Troubleshooting**

@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ddfeaa8c0674aa948b164773567219b6bdd55665 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:38.897Z nl=1 -->
 
 During the use of various terminal devices, users have different core performance requirements, such as smoothness, response speed, and power saving, for audio-related features in different scenarios. Typical scenarios include:
 
@@ -146,3 +146,8 @@ For latency-sensitive audio scenarios, avoid excessive data preprocessing. Use t
 ### AV Synchronization Issues
 
 There are two common causes of AV synchronization issues: incorrect timestamp usage and excessive output latency. Analyze the specific situation, especially the relative speeds of audio and video, to identify the root cause.
+
+## Related Resources
+
+- [Audio Workgroup Management](audio-workgroup.md)
+- [Troubleshooting Audio Playback Stuttering and Noise Issues](audio-playback-performance-troubleshooting.md)

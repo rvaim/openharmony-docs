@@ -130,9 +130,9 @@ ZOrder值越大，窗口越靠前显示，能够覆盖ZOrder值较小的窗口�
 2. 调用[loadContent()](../reference/apis-arkui/arkts-apis-window-Window.md#loadcontent9)加载确认弹窗页面，调用[showWindow()](../reference/apis-arkui/arkts-apis-window-Window.md#showwindow9-1)显示子窗。
 3. 用户确认或取消后，调用[destroyWindow()](../reference/apis-arkui/arkts-apis-window-Window.md#destroywindow9)销毁子窗，被遮蔽窗口恢复交互。
 
-<!-- @[modal_sub_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowZOrder/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[modal_sub_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowZOrder/entry/src/main/ets/pages/Index.ets) --> 
 
-```ts
+``` TypeScript
 import { window } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -150,7 +150,8 @@ async function showDeleteConfirm(context: common.UIAbilityContext): Promise<void
     // 步骤1：创建模态窗口
     let subWindow = await mainWindow.createSubWindowWithOptions('deleteConfirm', options);
     // 步骤2：加载确认弹窗页面并显示
-    subWindow.loadContent('pages/DeleteConfirm', (err: BusinessError) => {
+    let storage: LocalStorage = new LocalStorage();
+    subWindow.loadContent('pages/DeleteConfirm', storage, (err: BusinessError) => {
       if (err.code) {
         console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;

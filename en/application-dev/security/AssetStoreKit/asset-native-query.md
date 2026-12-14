@@ -6,11 +6,11 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:51:13.358Z pushedAt=2026-10-31T08:49:56.266Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:05:07.289Z pushedAt=2026-12-10T02:52:46.079Z nl=1 -->
 
 ## Available APIs
 
-You can use [OH_Asset_Query](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_query) to query assets.
+Developers can refer to the API document for a detailed description of the key asset query API: [OH_Asset_Query()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_query).
 
 The following table describes the attributes for querying an asset.
 

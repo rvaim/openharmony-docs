@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=66af66ed19e8004054f445afe723cb0f7c78edff translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ed7ecfbb734bc4c7ede20bff1e25fd296ab4e131 translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## Overview
 
@@ -356,7 +356,11 @@ let vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection
 vpnConnection.create(vpnConfig).then((data) => {
   hilog.info(0x0000, 'testTag', 'vpn create ' + JSON.stringify(data));
   // ...
-})
+}).catch((err: BusinessError) => {
+  // Catch and handle exceptions if VPN creation fails.
+  hilog.error(0x0000, 'testTag', 'vpn create Fail %{public}s', JSON.stringify(err) ?? '');
+  // ...
+});
 ```
 
 ## VPN Demo

@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
+<!-- md-trans-meta sourceCommit=aa03da414b58905cf7b433ba0beddb040bdaf8c1 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 As OpenSL ES cannot accommodate the capability expansion of the audio system, you are advised to use OHAudio instead of OpenSL ES for audio service development. This document describes how to switch from developing audio services with OpenSL ES APIs to using OHAudio APIs.
 
@@ -198,3 +198,8 @@ OH_AudioStreamBuilder_Destroy(builder);
 // Release the playback object resources.
 OH_AudioRenderer_Release(audioRenderer);
 ```
+
+## Related Resources
+
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)
+- [(Recommended) Using OHAudio for Audio Recording (C/C++)](using-ohaudio-for-recording.md)

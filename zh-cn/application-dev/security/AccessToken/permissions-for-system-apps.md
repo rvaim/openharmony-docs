@@ -7588,34 +7588,6 @@
 
 **起始版本**：24
 
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-允许系统应用读取应用保护记录。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-允许系统应用修改应用保护记录。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：26.0.0
-
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
 允许系统应用读取骚扰拦截配置项。
@@ -7955,20 +7927,6 @@
 **是否支持证书授权**：true
 
 **支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：24
-
-## ohos.permission.DCAS_OTA_PERMISSION
-
-允许应用和服务接入端侧模型部署态管理。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
 
 **起始版本**：24
 
@@ -9086,7 +9044,7 @@
 
 ## ohos.permission.FILE_MANAGER_SERVICE_DATA_ACCESS
 
-允许应用获取和管理文件管理文件。
+允许应用获取和管理文件管理应用的文件。
 
 获取该权限后，应用可以添加文件事件记录、搜索文件、管理最近文件、以及获取音乐文件、重复文件、聚合文件。
 
@@ -9311,6 +9269,20 @@
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
 
 **起始版本**：26.1.0
+
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+允许系统文件管理类应用通过网盘管理服务获取应用注册的同步根目录。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：21
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -10040,7 +10012,7 @@
  
 **权限级别**：system_basic
  
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
  
 **是否支持证书授权**：true
  
@@ -10054,7 +10026,7 @@
  
 **权限级别**：system_basic
  
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
  
 **是否支持证书授权**：true
  
@@ -10074,6 +10046,20 @@
 
 **支持设备**：Phone | PC/2in1 | Tablet | TV
 
+**起始版本**：26.1.0
+
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+允许应用使用心电测量订阅能力。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Phone
+ 
 **起始版本**：26.1.0
 
 ## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
@@ -10176,4 +10162,34 @@
  
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
  
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+允许系统应用控制WI-FI P2P组客户端的接入。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_DATA_PROXY_SERVICE
+
+允许应用访问并管控数据更新代理服务组件。
+
+获取该权限后，授权应用可以通过数据更新代理服务应用获取对应数据。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
 **起始版本**：26.1.0

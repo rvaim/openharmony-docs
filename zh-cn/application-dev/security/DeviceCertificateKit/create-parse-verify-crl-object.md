@@ -17,7 +17,7 @@
    import { cryptoFramework } from '@kit.CryptoArchitectureKit';
    ```
 
-2. 基于已有的CRL数据，调用[cert.createX509CRL()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11)创建X.509证书吊销列表的对象。
+2. 基于已有的CRL数据，调用[cert.createX509CRL()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11-1)创建X.509证书吊销列表的对象。
 
 3. 解析证书吊销列表信息。
 
@@ -29,7 +29,7 @@
 
 5. 调用[X509CRL.verify()](../../reference/apis-device-certificate-kit/js-apis-cert.md#verify11)校验签名合法性。
 
-6. 基于已有的X.509证书数据，调用[cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert)创建证书对象。
+6. 基于已有的X.509证书数据，调用[cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert-1)创建证书对象。
 
 7. 调用[X509CRL.isRevoked()](../../reference/apis-device-certificate-kit/js-apis-cert.md#isrevoked11)判断X.509证书是否已被吊销。
 
@@ -40,8 +40,6 @@
 <!-- @[create_parse_verify_certificate_revocation_list_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateParseVerifyCrlObject.ets) -->
 
 ``` TypeScript
-
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -90,7 +88,7 @@ async function crlSample() {
     // 签名验证成功。
     console.info('verify result: success.');
 
-    // 使用certFramework的createX509Cert()方法创建一个X509Cert实例。
+    // 使用cert的createX509Cert()方法创建一个X509Cert实例。
     let certBlob: cert.EncodingBlob = {
       data: textEncoder.encodeInto(certData),
       encodingFormat: cert.EncodingFormat.FORMAT_PEM

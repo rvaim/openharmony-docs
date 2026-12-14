@@ -6,10 +6,11 @@
 <!--Designer: @jayleehw-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=ca8a4da928efb7d65be5020e86ec58161ae580c2 translatedAt=2026-11-23T08:33:03.003Z pushedAt=2026-11-24T13:14:26.825Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5b4a0d654f5110e19e46223b1914cf78c6372e03 translatedAt=2026-12-09T08:09:33.166Z pushedAt=2026-12-11T09:15:55.460Z nl=1 -->
 
 
 - [About This Kit](abilitykit-overview.md)
+- [Sample Code for the Ability Kit Guide](ability-kit-samples.md)
 - Application Model<!--application-models-->
   - [Application Model Overview](stage-model-development-overview.md)
   - Application Components<!--stage-model-application-components-->
@@ -129,4 +130,5 @@
   - [Using ModularObjectExtensionAbility to Implement Modular Objects (C/C++)](modular-object-extension-development.md)
   - [Implementing IPC Communication for ModularObjectExtensionAbility with Taihe (C/C++)](modular-object-extension-ability-taihe.md)
   - [Using ModularObjectDispatcher to Implement Dynamic API Invocation (C/C++)](modular-object-dispatcher-development.md)
+- [Ability Kit Management Class Overview](manager-overview.md)
 - [Ability Kit Terminology](ability-terminology.md)

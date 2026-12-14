@@ -5,14 +5,15 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=1ded46b3f2c6157598c112b16f192beb1f37cf1d translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7d7be7746c79d99fc9a1c736eb28101a77efb468 translatedAt=2026-12-10T08:26:18.981Z nl=2 -->
+
 ## Functionality Overview
 The core purpose of this extension ability is to allow third-party apps to receive system notifications. In this extension ability, an app can implement data transmission with a wearable. After the app sends a notification to the [distributed notification](notification-glossary.md#distributed-notification) service, the service forwards the notification to the [NotificationSubscriberExtensionAbility](../reference/apis-notification-kit/js-apis-notificationSubscriberExtensionAbility.md) implemented by the third-party app. If no new notification is published within a certain period of time, the currently running [NotificationSubscriberExtensionAbility](../reference/apis-notification-kit/js-apis-notificationSubscriberExtensionAbility.md) is automatically destroyed by the system.
 
 ## Prerequisites
 - The user has paired the wearable with the phone using the wearable app.
 - In the wearable app, the user has enabled the **Allow access to notifications on this device** and **Access notifications from** switches in the semi-modal dialog box launched by the [openSubscriptionSettingsWithResult](../reference/apis-notification-kit/js-apis-notificationExtensionSubscription.md#notificationextensionsubscriptionopensubscriptionsettingswithresult) API.
-- For devices that support [HFP](../connectivity/bluetooth/terminology.md#hfp) connection, ensure that the HFP connection remains active at all times.
+- For devices that support an [HFP](../connectivity/bluetooth/terminology.md#hfp) connection, keep the HFP connection active. Starting from API version 26.1.0, HFP is no longer required. You only need to keep the Bluetooth connection active.
 
 ## When to Use
 <!--Del-->

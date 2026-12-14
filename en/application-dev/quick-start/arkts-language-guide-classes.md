@@ -13,17 +13,17 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.295Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Classes are a core concept of object-oriented programming and encapsulate data and behavior. ArkTS provides full class support, including properties, methods, constructors, inheritance, access control, abstract classes, and decorators.
 
-## Basic Concepts
+## Class Definition
 
 A class is the basic construct of object-oriented programming. It encapsulates data (properties) and behavior (methods), and initializes instances through a constructor.
 
 **Class Definition Syntax**
 
-Use the `class` keyword to define a class, and declare properties, constructors, and methods within braces. Classes can be used as type annotations. Avoid defining empty classes, which have no members.
+Use the `class` keyword to define a class, and declare properties, constructors, and methods within braces. Classes can be used as type annotations. Empty classes have no members; generally, avoid defining them without a clear purpose. Empty subclasses can serve as type markers and reserve an inheritance point for future extensions (see [Class Inheritance](#class-inheritance)).
 
 <!-- @[class_basic_definition](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 
@@ -103,7 +103,7 @@ console.info(`${user.getInfo()}`);
 
 **Differences Between Methods and Standalone Functions**
 
-Methods belong to a class and can access instance state and private members through `this`. Standalone functions do not belong to a class and cannot access instance state. Methods also support access modifiers to control visibility.
+Methods belong to a class and can use `this` to access instance state and private members. Standalone functions do not belong to a class and cannot access its instance state. Access modifiers can limit a method's visibility.
 
 <!-- @[standalone_function_vs_method](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Methods.ets) -->
 
@@ -288,35 +288,11 @@ console.info(`${pe1 === pe2}`);      // false
 console.info(`${pe1.equals(pe2)}`);  // true
 ```
 
-**Type Relationships Between Classes**
-
-In TypeScript, type compatibility between classes is based on structural typing (duck typing): classes with the same structure can substitute for each other even without an explicit inheritance relationship. **ArkTS does not support structural typing**, and assignment between classes requires an explicit inheritance or `implements` relationship.
-
-**TypeScript Comparison**
-
-<!-- @[ts_structural_typing](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Classes.ts) -->
-
-``` TypeScript
-// TypeScript structural typing, not supported in ArkTS
-class TsRelPoint1 {
-  public x: number = 0;
-  public y: number = 0;
-}
-
-class TsRelPoint2 {
-  public x: number = 0;
-  public y: number = 0;
-}
-
-// Structurally identical, mutually assignable (not supported in ArkTS)
-let tsRelP1: TsRelPoint1 = new TsRelPoint2();
-let tsRelP2: TsRelPoint2 = new TsRelPoint1();
-console.info(`${tsRelP1.x}`);
-```
+**ArkTS does not support structural typing (duck typing).** Assignment between classes requires an explicit inheritance or `implements` relationship. Classes with identical structures are not interchangeable.
 
 **Nested Types**
 
-Neither TypeScript nor ArkTS supports declaring a class inside another class. To group helper types that serve only a particular outer type, declare them alongside the main class at module level and use names that indicate their relationship. If a helper class needs access to an outer class instance's data, pass a reference through its constructor.
+ArkTS does not support declaring a class inside another class. To group helper types that serve a particular outer type, declare them alongside the main class at module level and use names that indicate their relationship. If a helper class needs access to instance data of the outer class, pass a reference through its constructor.
 
 <!-- @[nested_type_grouping](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 
@@ -349,7 +325,7 @@ let ntResult: ProcessorResult = ntProcessor.process('hello');
 console.info(`${ntResult.isSuccess()}`); // true
 ```
 
-ArkTS does not support class expressions (assigning a class to a variable). Use class declarations instead. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#class-literals-are-not-supported).
+ArkTS does not support class expressions (assigning a class to a variable). Use class declarations instead.
 
 ## Class Properties
 
@@ -458,41 +434,21 @@ A static initialization block (`static { }`) runs once when the class loads. It 
 <!-- @[static_block](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 
 ``` TypeScript
-class TsStaticConfig {
+class StaticConfig {
   private static count: number = 0;
 
   static {
     try {
       let data: string[] = ['a', 'b', 'c'];
-      TsStaticConfig.count = data.length;
+      StaticConfig.count = data.length;
     } catch (e) {
-      TsStaticConfig.count = 0;
+      StaticConfig.count = 0;
     }
   }
 }
 ```
 
 **Special Static Member Names**: A class is itself a function, so static member names must not conflict with the `Function` prototype. Names such as `name`, `length`, and `call` cannot be used as static property names.
-
-**TypeScript Comparison**
-
-<!-- @[ts_special_static_names](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Methods.ts) -->
-
-``` TypeScript
-class TsSsnConfig {
-  static version: string = '1.0';
-
-  static name: string = 'Config';  // Compilation error: conflicts with Function.name.
-  static length: number = 0;       // Compilation error: conflicts with Function.length.
-
-  static getConfigName(): string {
-    return 'Config';
-  }
-}
-
-console.info(`${TsSsnConfig.version}`);
-console.info(`${TsSsnConfig.getConfigName()}`);
-```
 
 ### Computed Properties
 
@@ -738,7 +694,13 @@ AppConfig.APP_NAME = 'NewApp';  // Compilation error
 
 ### Property Default Values
 
-Specify property default values directly at declaration, for example, `public name: string = 'default'`. These preset values prevent `undefined` when no value is provided. There are three initialization options: assignment at declaration for fixed defaults, assignment in the constructor body for parameter-dependent or dynamically calculated values, and deferred assignment to nullable types for values determined only at runtime.
+Specify property defaults directly in property declarations (for example, `public name: string = 'default'`). The preset value is used when no value is supplied, avoiding `undefined`.
+
+Properties can be initialized at three points:
+
+- Assignment at declaration: suitable for fixed defaults.
+- Assignment in the constructor body: suitable for values that depend on parameters or require dynamic calculation.
+- Deferred assignment with nullable types: suitable for values determined only at runtime.
 
 <!-- @[property_initialization_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Properties.ets) -->
 
@@ -1127,27 +1089,6 @@ The `this` keyword can be used only in instance (non-static) methods of a class.
 
 Assigning a class method to a variable and then calling it loses the `this` binding. Calling it directly causes a runtime error.
 
-**TypeScript Comparison**
-
-<!-- @[ts_runtime_this_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Classes.ts) -->
-
-``` TypeScript
-// TypeScript counterpart, demonstrating the runtime error caused by losing `this`.
-class TsThisExample {
-  public name: string = 'MyClass';
-
-  getName(): string {
-    return this.name;
-  }
-}
-
-let tsThisEx: TsThisExample = new TsThisExample();
-console.info(`${tsThisEx.getName()}`);  // 'MyClass'
-
-let tsThisG = tsThisEx.getName;
-tsThisG();  // Runtime error: Cannot read property 'name' of undefined
-```
-
 An arrow function property binds `this` when it is created. Each instance has its own function copy, and base class methods defined this way cannot be called through `super`.
 
 <!-- @[arrow_function_this](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
@@ -1188,25 +1129,7 @@ ArkTS imposes the following restrictions on `this`:
 - The `this` type is not supported.
 - Using `this` in functions or static class methods is not supported.
 
-**TypeScript Comparison**
-
-<!-- @[ts_this_usage_limitation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Methods.ts) -->
-
-``` TypeScript
-class TsThisLimitA {
-  public n: number = 0;
-  f1(arg1: this) {} // Compilation error: the this type is not supported (arkts-no-typing-with-this).
-  static f2(arg1: number): void {
-    this.n = arg1;  // Compilation error: this is not supported in static methods.
-  }
-}
-
-function foo(arg1: number) {
-  this.n = arg1;    // Compilation error: this is not supported in functions.
-}
-```
-
-In TypeScript, `this` as a return type (for example, `append(text: string): this`) enables method chaining. ArkTS does not support `this` as a type annotation. Use the explicit class name as the return type to achieve the same chaining behavior.
+ArkTS does not support `this` as a return type annotation (for example, `append(text: string): this`). Use an explicit class name as the return type to implement method chaining.
 
 <!-- @[string_builder_explicit_return](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 
@@ -1235,7 +1158,7 @@ console.info(`${sbResult}`); // 'Hello, World'
 
 ## Access Control of Classes
 
-Access modifiers control access to class members and protect internal data. `public`, `private`, and `protected` control visibility, while `readonly` controls writability. They can be combined independently for common encapsulation needs: for example, `public readonly` provides external read-only access and `private readonly` provides internal read-only access.
+Access modifiers control access to class members and protect internal data. `public`, `private`, and `protected` control visibility, while `readonly` controls whether a property can be written. You can combine them. For example, `public readonly` exposes a read-only property, while `private readonly` makes it read-only and accessible only within the class.
 
 ### Access Control Modifiers
 
@@ -1330,8 +1253,8 @@ class Service {
 let service: Service = new Service();
 
 // Public methods can be called.
-service.start();  // Service started, Initializing..., Loading config
-service.stop();   // Cleaning up..., Service stopped
+service.start();  // Service started, Initializing..., Loading configuration
+service.stop();   // Cleaning up resources, Service stopped
 
 // Private methods cannot be accessed.
 service.initialize();  // Compilation error
@@ -1441,25 +1364,7 @@ let derived: Derived = new Derived();
 console.info(`${derived.publicValue}`);  // 1 (public accessible)
 ```
 
-**ES Private Fields (#field)**: TypeScript supports private fields prefixed with `#` that remain private at runtime. Unlike the `private` keyword, `#field` remains private after compilation. In ArkTS, use the `private` modifier instead. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#private--identifiers-are-not-supported).
-
-**TypeScript Comparison**
-
-<!-- @[ts_private_fields](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Classes.ts) -->
-
-``` TypeScript
-// TypeScript comparison; in ArkTS, use the private modifier instead.
-class TsDog {
-  #barkAmount: number = 0;
-  public personality: string = 'happy';
-
-  bark(): void {
-    this.#barkAmount++;
-  }
-}
-```
-
-In ArkTS, use the `private` modifier.
+**ES private fields (#field)**: ArkTS does not support private fields prefixed with `#`. Declare private members with the `private` modifier.
 
 <!-- @[private_field_alternative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 
@@ -1603,7 +1508,7 @@ console.info(`${point1.x} ${point1.y}`);  // 0 0
 console.info(`${point2.x} ${point2.y}`);  // 10 0
 console.info(`${point3.x} ${point3.y}`);  // 10 20
 
-class Color {
+class RGBColor {
   public red: number;
   public green: number;
   public blue: number;
@@ -1624,27 +1529,11 @@ class Color {
   }
 }
 
-let color1: Color = new Color('#FF0000');
-let color2: Color = new Color(255, 128, 0);
+let color1: RGBColor = new RGBColor('#FF0000');
+let color2: RGBColor = new RGBColor(255, 128, 0);
 ```
 
-**Parameter Properties**: TypeScript supports access modifiers (`public`, `private`, `protected`, and `readonly`) before constructor parameters, prompting the compiler to declare and assign corresponding properties automatically. **ArkTS does not support parameter property syntax**. Declare properties explicitly and assign them in the constructor.
-
-**TypeScript Comparison**
-
-<!-- @[ts_parameter_properties](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Classes.ts) -->
-
-``` TypeScript
-// TypeScript syntax; ArkTS does not support constructor parameter properties
-class TsPoint {
-  constructor(public x: number, public y: number) {}
-}
-
-let tsPt: TsPoint = new TsPoint(3, 4);
-console.info(`${tsPt.x}, ${tsPt.y}`); // 3, 4
-```
-
-ArkTS alternative: explicitly declare the property and assign it in the constructor.
+**Parameter properties**: ArkTS does not support declaring properties automatically by adding access modifiers to constructor parameters. Declare the properties explicitly and assign them in the constructor.
 
 <!-- @[explicit_property_declaration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 
@@ -1751,7 +1640,9 @@ let debugConfig: FactoryConfiguration = FactoryConfiguration.createDebug();
 let copiedConfig: FactoryConfiguration = FactoryConfiguration.copy(factoryDefaultConfig);
 ```
 
-**Initialization order**: When both a base class and a derived class initialize fields, the order is: base class fields, base class constructor, derived class fields, then derived class constructor. The base class constructor still sees its own field values because derived fields are initialized afterward. A static initialization block (`static { }`) runs when the class first loads, before any instance field initialization or constructor calls. Static fields are initialized in declaration order, with static initialization blocks executed in sequence among them.
+**Initialization order**: When both the base and derived classes have field initializers, execution proceeds as follows: base class field initialization, base class constructor, derived class field initialization, and derived class constructor. The base class constructor still sees its own field values rather than the derived class values, because derived class fields are initialized after the base class constructor runs.
+
+**Static initialization**: Static initialization blocks (`static { }`) run when the class is first loaded, before any instance field initialization or constructor calls. Static fields are initialized in declaration order, with static initialization blocks executed in sequence between them.
 
 <!-- @[init_order](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Initialization.ets) -->
 
@@ -1850,55 +1741,7 @@ For details about object literals, see [Interfaces](arkts-language-guide-interfa
 
 ### Uninitialized Property Checks
 
-The ArkTS compiler enforces property initialization checks, equivalent to TypeScript's `strictPropertyInitialization` option but not disableable in ArkTS. All non-optional properties must be assigned at declaration or in the constructor; otherwise, compilation fails. Optional properties (`?`) do not require initialization.
-
-**TypeScript Comparison**
-
-<!-- @[ts_required_properties_initialization](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Initialization.ts) -->
-
-``` TypeScript
-class StrictInitialization {
-  // Required properties: must be initialized.
-  public name: string;  // Compilation error: not initialized.
-  public age: number;   // Compilation error: not initialized.
-  
-  constructor() {
-    // name and age are not initialized.
-    // TypeScript reports a compilation error (TS2564).
-  }
-  
-  // Correct approach: initialize all properties.
-  correctConstructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-}
-
-class ProperInitialization {
-  // Initialize at declaration.
-  public name: string = '';
-  public age: number = 0;
-  
-  constructor() {
-    // Properties are initialized.
-  }
-}
-
-class OptionalInitialization {
-  // Optional properties: initialization is optional.
-  public name?: string;
-  public age?: number;
-  
-  constructor() {
-    // Optional properties may remain uninitialized.
-  }
-  
-  initialize(name: string, age: number): void {
-    this.name = name;
-    this.age = age;
-  }
-}
-```
+The ArkTS compiler enforces property initialization checks, which cannot be disabled. All non-optional properties must be assigned at declaration or in the constructor; otherwise, compilation fails. Optional properties (`?`) do not require initialization.
 
 Avoid `undefined` exceptions by ensuring properties have values and using safe access techniques such as nullish coalescing (`??`) and optional chaining (`?.`).
 
@@ -1947,9 +1790,7 @@ class SafeInitialization {
 
 ## Class Inheritance
 
-With `extends`, a subclass inherits its parent's properties and methods, calls `super()` in its constructor to reuse parent initialization, and can override or add methods to extend behavior. The base (parent) class provides common members for reuse, while the derived (child) class specializes and extends them. ArkTS supports only single inheritance: a subclass can `extends` only one parent class.
-
-Inheritance reduces duplicate code through member reuse, improves maintainability by propagating parent changes, enables polymorphism through method overriding, and establishes a clear type hierarchy.
+Inheritance lets a subclass reuse parent members to reduce duplication. With `extends`, a subclass inherits parent properties and methods, calls `super()` in its constructor to reuse parent initialization logic, and overrides or adds methods to extend parent behavior. The base class (parent) provides common members for reuse, while the derived class (subclass) specializes and extends them. ArkTS supports only single inheritance: a subclass can `extend` only one parent class.
 
 <!-- @[basic_inheritance_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Inheritance.ets) -->
 
@@ -1995,110 +1836,6 @@ let dog: Dog = new Dog('Max', 'Labrador');
 dog.speak();   // 'Max barks' (overridden method)
 dog.move();    // 'Max moves' (inherited method)
 dog.fetch();   // 'Max fetches the ball' (new method)
-```
-
-Reusing parent properties and methods through inheritance avoids duplicating the same logic across subclasses.
-
-<!-- @[inheritance_code_reuse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Inheritance.ets) -->
-
-``` TypeScript
-// Without inheritance: duplicate code.
-class DogWithoutInheritance {
-  public name: string;
-  public age: number;
-  
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-  
-  eat(): void {
-    console.info(`${this.name} is eating`);
-  }
-  
-  sleep(): void {
-    console.info(`${this.name} is sleeping`);
-  }
-  
-  bark(): void {
-    console.info(`${this.name} is barking`);
-  }
-}
-
-class CatWithoutInheritance {
-  public name: string;
-  public age: number;
-  
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-  
-  eat(): void {
-    console.info(`${this.name} is eating`);  // Duplicate code.
-  }
-  
-  sleep(): void {
-    console.info(`${this.name} is sleeping`);  // Duplicate code.
-  }
-  
-  meow(): void {
-    console.info(`${this.name} is meowing`);
-  }
-}
-
-// With inheritance: code reuse.
-class ReuseAnimal {
-  public name: string;
-  public age: number;
-  
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-  
-  // Common methods: reused by subclasses.
-  eat(): void {
-    console.info(`${this.name} is eating`);
-  }
-  
-  sleep(): void {
-    console.info(`${this.name} is sleeping`);
-  }
-}
-
-class ReuseDog extends ReuseAnimal {
-  constructor(name: string, age: number) {
-    super(name, age);
-  }
-  
-  // Subclass-specific method.
-  bark(): void {
-    console.info(`${this.name} is barking`);
-  }
-}
-
-class Cat extends ReuseAnimal {
-  constructor(name: string, age: number) {
-    super(name, age);
-  }
-  
-  // Subclass-specific method.
-  meow(): void {
-    console.info(`${this.name} is meowing`);
-  }
-}
-
-let reuseDog: ReuseDog = new ReuseDog('Max', 3);
-let cat: Cat = new Cat('Whiskers', 2);
-
-reuseDog.eat();    // Reuse a parent method.
-reuseDog.sleep();  // Reuse a parent method.
-reuseDog.bark();   // Subclass-specific method.
-
-cat.eat();    // Reuse a parent method.
-cat.sleep();  // Reuse a parent method.
-cat.meow();   // Subclass-specific method.
 ```
 
 An empty subclass adds no new members. It is commonly used for type tagging (runtime distinction through `instanceof`) and reserving an inheritance point for future extensions. It does not need an explicit constructor: creating an instance implicitly calls the parent constructor.
@@ -2162,7 +1899,9 @@ class FutureFeature extends Base {
 }
 ```
 
-**Member inheritance rules**: A subclass automatically inherits its parent's `public` and `protected` members. It cannot inherit or directly access `private` members, but can use them indirectly through `public` methods provided by the parent.
+### Member Inheritance Rules
+
+A subclass automatically inherits its parent's `public` and `protected` members to reuse their implementations. `private` members cannot be inherited or accessed directly by the subclass; they can be accessed only indirectly through `public` methods provided by the parent.
 
 <!-- @[ts_access_modifier_inheritance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Inheritance.ts) -->
 
@@ -2419,106 +2158,11 @@ multiLevelChild.methodGrandParent();     // 'MultiLevelParent overrides GrandPar
 // Counterexample: excessive inheritance depth increases complexity.
 ```
 
-**Prototype chain**: The prototype chain underlies class inheritance. The `prototype` object stores methods shared by all instances. When accessing an instance member, the engine searches upward from the instance itself, then the parent and grandparent classes until a match is found. Same-name subclass members override parent members. ArkTS automatically maintains the prototype chain through `class extends` and does not support direct manipulation of `prototype`. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#prototype-assignment-is-not-supported).
-
-<!-- @[prototype_chain](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
-
-``` TypeScript
-class PcGrandParent {
-  methodA(): void {
-    console.info('GrandParent A');
-  }
-}
-
-class PcParent extends PcGrandParent {
-  methodB(): void {
-    console.info('Parent B');
-  }
-}
-
-class PcChild extends PcParent {
-  methodC(): void {
-    console.info('Child C');
-  }
-}
-
-let pcChild: PcChild = new PcChild();
-
-// Prototype chain lookup
-pcChild.methodA();  // GrandParent (inherited)
-pcChild.methodB();  // Parent (inherited)
-pcChild.methodC();  // Child (itself)
-
-// Method overriding
-class PcParent2 {
-  method(): void {
-    console.info('Parent method');
-  }
-}
-
-class PcChild2 extends PcParent2 {
-  method(): void {
-    console.info('Child method');
-    super.method();
-  }
-}
-
-let pcChild2: PcChild2 = new PcChild2();
-pcChild2.method();
-```
+ArkTS automatically maintains the prototype chain through `class extends` and does not support directly manipulating the `prototype` property. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#prototype-assignment-is-not-supported).
 
 ### Using the super Keyword
 
 A subclass constructor must call the parent constructor through `super()` to initialize the parent part before initializing its own properties. Call `super()` in the constructor body before any access to `this`; statements that do not use `this` may precede it. Arguments must match the parent constructor signature. If no subclass constructor is defined, the compiler generates code to call the parent constructor.
-
-**TypeScript Comparison**
-
-<!-- @[ts_super_call_rules](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Initialization.ts) -->
-
-``` TypeScript
-class Vehicle {
-  public brand: string;
-
-  constructor(brand: string) {
-    this.brand = brand;
-    console.info(`Vehicle constructor`);
-  }
-}
-
-class Car extends Vehicle {
-  public model: string;
-
-  constructor(brand: string, model: string) {
-    super(brand);  // Call super() first.
-    this.model = model;
-    console.info(`Car constructor`);
-  }
-
-  getInfo(): string {
-    return `${this.brand} ${this.model}`;
-  }
-}
-
-let car: Car = new Car('Toyota', 'Camry');
-// Output: 'Vehicle constructor', 'Car constructor'
-
-// super() rules:
-// 1. A subclass constructor must call super().
-// 2. super() must be on the first line.
-// 3. super() arguments must match the parent constructor.
-
-class InvalidChild extends Vehicle {
-  public model: string;
-
-  constructor(brand: string, model: string) {
-    this.model = model;  // Compilation error: super() has not been called.
-
-    super(brand);  // Must precede access to this.
-
-    this.model = model;  // Correct.
-  }
-}
-```
 
 A subclass constructor forwards arguments to its parent constructor through `super(...)`. It can also apply defaults or convert types before passing the arguments.
 
@@ -2703,61 +2347,42 @@ StaticChild.callViaSuper();         // 'Base static method'
 // Call parent static methods through super.
 ```
 
-Restrictions on `super`: call `super()` before any access to `this`; do not access parent instance properties directly through `super` (use `this` instead); use `super` only for the calls described above.
+**Restrictions on super**: Call `super()` before any access to `this`. Do not access parent instance properties directly through `super`; use `this` instead. `super` can be used only in the call scenarios described above.
 
-**TypeScript Comparison**
-
-<!-- @[ts_super_usage_limitation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Inheritance.ts) -->
+<!-- @[super_usage_restrictions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Inheritance.ets) -->
 
 ``` TypeScript
-class SuperBase {
-  public value: number = 10;
+class RestrictionParent {
+  public name: string;
 
-  method(): void {
-    console.info(`Base method`);
+  constructor(name: string) {
+    this.name = name;
   }
 
-  static staticMethod(): void {
-    console.info(`Base static method`);
+  greet(): void {
+    console.info(`Parent: ${this.name}`);
+  }
+}
+
+class RestrictionChild extends RestrictionParent {
+  public age: number;
+
+  constructor(name: string, age: number) {
+    // this.age = age;  // Error: this cannot be accessed before super().
+    super(name);        // Restriction 1: call super() before any access to this.
+    this.age = age;     // Access this only after super().
+  }
+
+  override greet(): void {
+    super.greet();  // Restriction 3: use super only in super() and super.methodName() calls.
+    // console.info(`${super.name}`);  // Restriction 2: use this, not super, to access parent instance properties.
+    // let parentRef = super;          // Error: super cannot be referenced on its own.
+    console.info(`Child: ${this.name}, ${this.age}`);
   }
 }
 
-class SuperChild extends SuperBase {
-  public value: number = 20;
-
-  method(): void {
-    // Call a parent method through super.
-    super.method();  // Correct.
-
-    // super cannot directly access parent instance properties.
-    console.info(`${super.value}`);  // Compilation error: use this, not super, to access parent instance properties.
-
-    // Use this or the class name to access properties.
-    console.info(`${this.value}`);          // 20 (subclass property)
-    console.info(`${SuperChild.prototype.value}`); // Counterexample: parent property.
-  }
-
-  anotherMethod(): void {
-    // super can only call methods.
-    super.method();
-
-    // It cannot be used in other scenarios.
-    let base: SuperBase = super;  // Compilation error
-    return super;  // Compilation error
-  }
-
-  static childStaticMethod(): void {
-    // Use super in a static method to call a parent static method.
-    super.staticMethod();
-
-    // The class name can also be used.
-    SuperBase.staticMethod();
-  }
-
-  constructor() {
-    super();  // Use super() in the constructor to call the parent constructor.
-  }
-}
+let restrictionChild: RestrictionChild = new RestrictionChild('Alice', 25);
+restrictionChild.greet();  // Output two lines: Parent: Alice / Child: Alice, 25
 ```
 
 ### override Keyword and Method Overriding
@@ -2777,7 +2402,7 @@ class Base {
 
 class Derived extends Base {
   // TypeScript uses override to mark the method (optional)
-  method(): void {
+  override method(): void {
     console.info('Derived method');
   }
 }
@@ -2785,7 +2410,7 @@ class Derived extends Base {
 let derived: Derived = new Derived();
 derived.method();  // 'Derived method'
 
-// Override a method with a return value.
+// Override a method with a return value
 class OverrideCalculator {
   calculate(a: number, b: number): number {
     return a + b;
@@ -2801,7 +2426,7 @@ class AdvancedCalculator extends OverrideCalculator {
 let overrideCalc: OverrideCalculator = new AdvancedCalculator();
 console.info(`${overrideCalc.calculate(3, 4)}`);  // 12
 
-// Keep signatures consistent when overriding.
+// Keep the signature consistent when overriding.
 class Logger {
   log(message: string): void {
     console.info(`${message}`);
@@ -2816,110 +2441,9 @@ class FileLogger extends Logger {
 }
 ```
 
-Overridden method parameters and return values must match the parent method to ensure type safety.
-
-**TypeScript Comparison**
-
-<!-- @[ts_method_signature_match](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Inheritance.ts) -->
-
-``` TypeScript
-class NumberProcessor {
-  process(value: number): number {
-    return value * 2;
-  }
-
-  convert(input: string): number {
-    return Number.parseInt(input, 10);
-  }
-}
-
-class AdvancedProcessor extends NumberProcessor {
-  // Parameters and return values must match exactly.
-  process(value: number): number {
-    return value * 3;  // Same return type.
-  }
-
-  // Compatible return value: the subclass return type can be a subtype of the parent's return type.
-  convert(input: string): number {
-    let result: number = super.convert(input);
-    return result * 10;
-  }
-
-  // Parameter types cannot be changed.
-  process(value: string): number {}  // Compilation error
-
-  // The parameter count cannot be changed.
-  process(value: number, extra: number): number {}  // Compilation error
-
-  // The return type cannot be changed to an incompatible type.
-  process(value: number): string {}  // Compilation error
-}
-
-let processor: AdvancedProcessor = new AdvancedProcessor();
-
-console.info(`${processor.process(5).toString()}`);      // 15
-console.info(`${processor.convert('10').toString()}`);   // 100
-
-// A parent reference points to a subclass instance.
-let baseProcessor: NumberProcessor = new AdvancedProcessor();
-console.info(`${baseProcessor.process(5).toString()}`);  // 15 (calls the subclass override)
-```
-
-Overridden methods can retain or increase access, but cannot reduce it.
-
-**TypeScript Comparison**
-
-<!-- @[ts_override_access_modifiers](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Methods.ts) -->
-
-``` TypeScript
-class Base {
-  // Public method.
-  public publicMethod(): void {
-    console.info(`Base public`);
-  }
-
-  // protected method
-  protected protectedMethod(): void {
-    console.info(`Base protected`);
-  }
-
-  // Private method (cannot be overridden).
-  private privateMethod(): void {
-    console.info(`Base private`);
-  }
-
-  protected loweredPublicMethod(): void {}
-}
-
-class Derived extends Base {
-  // Override a public method: retain public access.
-  public publicMethod(): void {
-    console.info(`Derived public`);
-  }
-
-  // Override a protected method: retain protected access or make it public.
-  public protectedMethod(): void {
-    console.info(`Derived public (was protected)`);
-  }
-
-  // Private methods cannot be overridden.
-  // private privateMethod(): void {}  // Compilation error.
-
-  // Access cannot be reduced.
-  // private loweredPublicMethod(): void {}  // Compilation error: cannot change protected to private.
-
-  callProtected(): void {
-    this.protectedMethod();  // Can access the parent's protected member.
-  }
-}
-
-let derived: Derived = new Derived();
-derived.publicMethod();        // 'Derived public'
-derived.protectedMethod();     // 'Derived public (was protected)'
-derived.callProtected();       // 'Derived public (was protected)'
-```
-
-When overriding a parent method, completely replace its behavior or call the parent implementation through `super.methodName()` and add new logic.
+- Parameters and return values of an overriding method must match those of the parent method to ensure type safety.
+- Overriding cannot reduce access; it can only preserve or increase it.
+- An override can completely change behavior or call the parent implementation through `super.methodName()` and add new logic.
 
 <!-- @[override_and_extend](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Methods.ets) -->
 
@@ -3029,160 +2553,9 @@ for (let shape of shapes) {
 }
 ```
 
-### Abstract Classes and Interfaces
+### Multiple Inheritance Restrictions and Alternatives
 
-Abstract classes are declared with `abstract` and cannot be instantiated. They define common templates and contracts for subclasses. Abstract methods (marked with `abstract`) require subclass implementations, while concrete methods provide defaults that subclasses can inherit or override.
-
-**TypeScript Comparison**
-
-<!-- @[ts_abstract_class_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Inheritance.ts) -->
-
-``` TypeScript
-// Abstract class: can only be inherited, not instantiated.
-abstract class Animal {
-  public name: string;
-
-  constructor(name: string) {
-    this.name = name;
-  }
-
-  // Abstract method: subclasses must implement it.
-  abstract speak(): void;
-
-  // Concrete method: subclasses can inherit it.
-  move(): void {
-    console.info(`${this.name} is moving`);
-  }
-
-  // Concrete method: provide a default implementation.
-  sleep(): void {
-    console.info(`${this.name} is sleeping`);
-  }
-}
-
-// Implement the abstract class in a subclass.
-class Dog extends Animal {
-  public breed: string;
-
-  constructor(name: string, breed: string) {
-    super(name);
-    this.breed = breed;
-  }
-
-  // Implement an abstract method.
-  speak(): void {
-    console.info(`${this.name} barks`);
-  }
-
-  // Override a concrete method.
-  move(): void {
-    console.info(`${this.name} runs`);
-  }
-}
-
-class Cat extends Animal {
-  public color: string;
-
-  constructor(name: string, color: string) {
-    super(name);
-    this.color = color;
-  }
-
-  // Implement an abstract method.
-  speak(): void {
-    console.info(`${this.name} meows`);
-  }
-}
-
-// Abstract classes cannot be instantiated.
-let animal: Animal = new Animal('Test');  // Compilation error
-
-// Use through subclasses.
-let dog: Dog = new Dog('Max', 'Labrador');
-let cat: Cat = new Cat('Whiskers', 'Orange');
-
-dog.speak();  // Max barks (implemented method)
-dog.move();   // Max runs (overridden method)
-dog.sleep();  // Max is sleeping (inherited method)
-
-cat.speak();  // Whiskers meows (implemented method)
-cat.move();   // Whiskers is moving (inherited method)
-cat.sleep();  // Whiskers is sleeping (inherited method)
-```
-
-The `implements` clause checks whether a class meets an interface contract. Unlike `extends`, it performs only type checking and does not inherit implementations. A class can use both `extends` and `implements` and can implement multiple interfaces.
-
-<!-- @[implements_clause](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Inheritance.ets) -->
-
-``` TypeScript
-interface InhComparable {
-  compareTo(other: Object): number;
-}
-
-class InhProduct implements InhComparable {
-  public price: number;
-
-  constructor(price: number) {
-    this.price = price;
-  }
-
-  compareTo(other: Object): number {
-    if (other instanceof InhProduct) {
-      return this.price - other.price;
-    }
-    return 0;
-  }
-}
-
-class InhDiscountedProduct extends InhProduct implements InhComparable {
-  public discount: number;
-
-  constructor(price: number, discount: number) {
-    super(price);
-    this.discount = discount;
-  }
-
-  getFinalPrice(): number {
-    return this.price * (1 - this.discount);
-  }
-}
-```
-
-ArkTS supports only single inheritance, not multiple inheritance: for example, `class C extends A, B` causes a compilation error. Multiple inheritance introduces the diamond problem: if two parents define a same-name method, the subclass cannot determine which to inherit, causing ambiguity. To combine behaviors from multiple types, use `implements` with multiple interfaces instead. Interfaces define contracts without implementations, avoiding conflicts.
-
-**TypeScript Comparison**
-
-<!-- @[ts_single_inheritance_limitation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Inheritance.ts) -->
-
-``` TypeScript
-// ArkTS supports only single inheritance: a subclass can have only one parent.
-class ParentA {
-  methodA(): void {
-    console.info(`Method A`);
-  }
-}
-
-class ParentB {
-  methodB(): void {
-    console.info(`Method B`);
-  }
-}
-
-// Cannot also inherit ParentB.
-class ErrorChild extends ParentA, ParentB {}  // Compilation error
-
-// Single inheritance: only one parent class.
-class Child extends ParentA {
-  // Can inherit ParentA.
-  methodA(): void {
-    super.methodA();
-    console.info(`Child overrides Method A`);
-  }
-}
-
-let child: Child = new Child();
-child.methodA();  // 'Method A', 'Child overrides Method A'
-```
+ArkTS supports only single inheritance, not multiple inheritance (for example, `class C extends A, B` causes a compilation error). Multiple inheritance introduces the diamond problem: if two parent classes define methods with the same name, the subclass cannot determine which to inherit, creating ambiguity. To combine behaviors from multiple types, use `implements` to implement multiple interfaces instead. Interfaces define contracts without implementations, so they do not introduce implementation conflicts. ArkTS also does not support mixins; use composition to reuse implementation logic from multiple classes. For details about combining classes and interfaces, see [Combining Interfaces with Classes](arkts-language-guide-interfaces.md#combining-interfaces-with-classes).
 
 Implement multiple interfaces to combine multiple behavior contracts.
 
@@ -3213,88 +2586,48 @@ multi.methodA();
 multi.methodB();
 ```
 
-TypeScript can mix multiple behaviors into a class at runtime using the Mixin pattern. **ArkTS does not support the Mixin pattern**. To reuse implementations from multiple classes, use composition (hold instances of other classes and delegate calls) or interface implementation instead.
+## Abstract Classes
 
-**TypeScript Comparison**
+Abstract classes are declared with `abstract` and cannot be instantiated. They define common templates and contracts for subclasses. Abstract methods (marked with `abstract`) require subclass implementations, while concrete methods provide defaults that subclasses can inherit or override.
 
-<!-- @[ts_mixins](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Classes.ts) -->
-
-``` TypeScript
-// TypeScript syntax; ArkTS does not support the Mixin pattern.
-class TsBaseWidget {
-  public id: number = 0;
-}
-
-function Scoped(Base: typeof TsBaseWidget) {
-  return class extends Base {
-    public scope: string = 'local';
-  };
-}
-
-let ScopedWidget = Scoped(TsBaseWidget);
-let tsWidget = new ScopedWidget();
-console.info(`${tsWidget.scope}`); // 'local'
-```
-
-ArkTS alternative: composition pattern.
-
-<!-- @[mixin_composition_alternative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
+<!-- @[abstract_class_basic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Inheritance.ets) -->
 
 ``` TypeScript
-interface MixinLoggable {
-  log(message: string): void;
-}
+// Abstract class: cannot be instantiated; it can only serve as a base class.
+abstract class AbsShape {
+  public name: string;
 
-class MixinConsoleLogger implements MixinLoggable {
-  log(message: string): void {
-    console.info(`[LOG] ${message}`);
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  // Abstract method: no implementation; subclasses must implement it.
+  abstract area(): number;
+
+  // Concrete method: provide a default implementation that subclasses can inherit or override.
+  public describe(): string {
+    return `${this.name} has an area of ${this.area()}`;
   }
 }
 
-class MixinService {
-  public logger: MixinLoggable;
+class AbsRectangle extends AbsShape {
+  public width: number;
+  public height: number;
 
-  constructor(logger: MixinLoggable) {
-    this.logger = logger;
+  constructor(name: string, width: number, height: number) {
+    super(name);
+    this.width = width;
+    this.height = height;
   }
 
-  processData(data: string): void {
-    this.logger.log(`Processing: ${data}`);
-  }
-}
-
-let mixinService: MixinService = new MixinService(new MixinConsoleLogger());
-mixinService.processData('test'); // '[LOG] Processing: test'
-```
-
-**Inheriting built-in types**: Inheriting built-in types such as `Error` and `Array` may encounter prototype chain issues with an ES5 target, requiring manual fixes. ArkTS does not support `Object.setPrototypeOf` or `prototype` manipulation. Prefer composition when working with built-in types.
-
-**TypeScript Comparison**
-
-<!-- @[ts_inherit_builtin_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Inheritance.ts) -->
-
-``` TypeScript
-// TypeScript comparison: repair the prototype chain when inheriting Error.
-class InhAppError extends Error {
-  public code: number;
-
-  constructor(message: string, code: number) {
-    super(message);
-    this.code = code;
-
-    // Repair the prototype chain (required for an ES5 target).
-    Object.setPrototypeOf(this, InhAppError.prototype);
-  }
-
-  getInfo(): string {
-    return `[${this.code}] ${this.message}`;
+  area(): number {
+    return this.width * this.height;
   }
 }
 
-let inhError: InhAppError = new InhAppError('Not found', 404);
-console.info(`${inhError.getInfo()}`);  // '[404] Not found'
-console.info(`${(inhError instanceof InhAppError).toString()}`);  // true
-console.info(`${(inhError instanceof Error).toString()}`);  // true
+// let shape: AbsShape = new AbsShape('Shape');  // Compilation error: abstract classes cannot be instantiated.
+let absRectangle: AbsRectangle = new AbsRectangle('Rectangle', 3, 4);
+console.info(absRectangle.describe());  // Rectangle has an area of 12
 ```
 
 ## Decorators

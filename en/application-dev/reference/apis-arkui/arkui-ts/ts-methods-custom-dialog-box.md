@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=36feeee0c23b24a74a08883c144b7f4adb756ef9 translatedAt=2026-11-03T03:04:05.255Z pushedAt=2026-11-13T01:06:00.051Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1cc1bea4b7793b55d622c5d49bbefcbbf9eaf124 translatedAt=2026-12-10T11:55:08.311Z pushedAt=2026-12-11T06:33:24.038Z nl=1 -->
 
 A custom dialog box is implemented using the **CustomDialogController** class APIs. When using a dialog box component, prioritize custom dialog boxes for easier style and content customization.
 
@@ -146,7 +146,7 @@ Defines the style of the custom dialog box.
 | borderStyle<sup>12+</sup> | [BorderStyle](ts-appendix-enums.md#borderstyle)&nbsp;\|&nbsp;[EdgeStyles](ts-types.md#edgestyles9)  | No | Yes | Border style of the dialog board.<br/>Default value: **BorderStyle.Solid**<br/>To use the **borderStyle** attribute, use it together with the **borderWidth** attribute. When **borderWidth** is **0**, **borderStyle** does not take effect. <br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** Since API version 12, this API supports use in atomic services. |
 | width<sup>12+</sup> | [Dimension](ts-types.md#dimension10) | No   | Yes  | Width of the dialog background.<br />**Note:**<br>- Default maximum dialog width: 400 vp.<br />- Percentage parameter method: The width of the dialog is adjusted smaller or larger based on the width of the window where it is located.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** This API is supported in atomic services since API version 12.|
 | height<sup>12+</sup> | [Dimension](ts-types.md#dimension10)   | No | Yes | Height of the dialog background.<br />**Note:**<br />- Default maximum dialog height: 0.9 × (window height - safe area).<br />- Percentage parameter method: the height of the dialog is adjusted smaller or larger based on (window height - safe area).<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** This API is supported in atomic services since API version 12.|
-| shadow<sup>12+</sup> | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)   | No | Yes | Shadow of the dialog board. <br /> On a 2-in-1 device, the shadow value in the focused state is **ShadowStyle.OUTER_FLOATING_MD** by default, and the shadow value in the unfocused state is **ShadowStyle.OUTER_FLOATING_SM**. Other devices have no shadow by default.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** Since API version 12, this API supports use in atomic services.|
+| shadow<sup>12+</sup> | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)&nbsp;\|&nbsp;[ShadowStyle](ts-universal-attributes-image-effect.md#shadowstyle10)   | No | Yes | Shadow of the dialog board. <br /> On a 2-in-1 device, the shadow value in the focused state is **ShadowStyle.OUTER_FLOATING_MD** by default, and the shadow value in the unfocused state is **ShadowStyle.OUTER_FLOATING_SM**. Other devices have no shadow by default.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** Since API version 12, this API supports use in atomic services.|
 | backgroundBlurStyle<sup>12+</sup> | [BlurStyle](ts-universal-attributes-background.md#blurstyle9)                 | No   | Yes  | Blur material of the dialog background.<br/>Default value: **BlurStyle.NONE** since API version 26.0.0, and **BlurStyle.COMPONENT_ULTRA_THICK** before API version 26.0.0.<br/>**Note:** <br/>Set this to **BlurStyle.NONE** to disable background blur. When **backgroundBlurStyle** is set to a value other than **NONE**, do not set **backgroundColor**; otherwise, the color display will not meet expectations.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** This API is supported in atomic services since API version 12. |
 | backgroundBlurStyleOptions<sup>19+</sup> | [BackgroundBlurStyleOptions](ts-universal-attributes-background.md#backgroundblurstyleoptions10) | No | Yes | Background blur effect. For the default value, see the **BackgroundBlurStyleOptions**  description.<br/>**Model restriction:** This API can be used only in the stage model.<br />**Atomic service API:** This API is supported in atomic services since API version 19. |
 | backgroundEffect<sup>19+</sup> | [BackgroundEffectOptions](ts-universal-attributes-background.md#backgroundeffectoptions11) | No | Yes | Background effect parameters. For the default value, see the **BackgroundEffectOptions**  description.<br/>**Model restriction:** This API can be used only in the stage model.<br />**Atomic service API:** This API is supported in atomic services since API version 19. |
@@ -164,7 +164,8 @@ Defines the style of the custom dialog box.
 | levelOrder<sup>18+</sup>       | [LevelOrder](../js-apis-promptAction.md#levelorder18) | No   | Yes  | Display order of the dialog.<br />**Note:**<br />- Default value: **LevelOrder.clamp(0)** <br />- Dynamic refresh of the order is not supported.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** This API is supported in atomic services since API version 18.|
 | focusable<sup>19+</sup>       | boolean | No   | Yes  | Whether the dialog obtains focus. The value **true** means to obtain focus, and **false** means not to obtain focus.<br />Default value: **true** <br />**Note:**<br />Only a dialog displayed over the current window can obtain focus.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** This API is supported in atomic services since API version 19.|
 | systemMaterial  | [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) | No | Yes | System material of the dialog.<br/>**Note:**<br/>- Default value: an [ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial) object whose [ImmersiveOptions](../arkts-apis-uimaterial.md#immersiveoptions) style is **ImmersiveStyle.ULTRA_THICK**. When set to **undefined**, the default value is used.<br/>- Different materials have different effects. This API affects [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [backgroundBlurStyle](ts-universal-attributes-background.md#backgroundblurstyle9), [backgroundEffect](ts-universal-attributes-background.md#backgroundeffect11), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), and [shadow](ts-universal-attributes-image-effect.md#shadow). When using system material, the preceding APIs do not take effect.<br/>**Since:** 26.0.0<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** This API is supported in atomic services since API version 26.0.0.|
-| adaptToHandedness | [HandednessFollowMode](../js-apis-dialog.md) | No | Yes | Whether and how the dialog box adapts to the grip habit.<br/>Default value: **HandednessFollowMode.NONE**<br/>**Note:**<br/>When [customStyle](#customdialogcontrolleroptions) is **true**, or alignment is not **DialogAlignment.Default**, or the offset value is not 0, this API does not take effect.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** Since API version 26.1.0, this API supports use in atomic services. |
+| adaptToHandedness | [HandednessFollowMode](../js-apis-dialog.md) | No | Yes | Whether and how the dialog box adapts to handedness.<br/>Default value: **HandednessFollowMode.NONE**<br/>**Note:**<br/>When [customStyle](#customdialogcontrolleroptions) is **true**, or alignment is not **DialogAlignment.Default**, or the offset value is not 0, this API does not take effect.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Atomic service API:** Since API version 26.1.0, this API supports use in atomic services. |
+| colorFilterEffect | [ColorFilter](ts-types.md#colorfilter9) | No | Yes | Color filter effect for the dialog box. The color filter transforms the colors of component pixels through a 4x5 color matrix, and can be used to implement visual effects such as eye protection mode and color temperature adjustment.<br>**Note:**<br>If it is not set or is set to **undefined**, it does not take effect.<br>**Since:** 26.1.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0.<br>**Model restriction:** This API can be used only in the stage model. |
 
 > **NOTE**
 >
@@ -527,103 +528,9 @@ struct CustomDialogUser {
 
 ![en-us_image_custom_style](figures/image-custom-style.gif)
 
-### Example 4: Configuring a Dialog Box in the Hover State
+### Example 4: Obtaining the Dialog Box State
 
-<!--RP1-->This example demonstrates how to set the layout area of a dialog box when the device is in hover state.<!--RP1End-->
-
-```ts
-@CustomDialog
-@Component
-struct CustomDialogExample {
-  @Link textValue: string;
-  @Link inputValue: string;
-  controller?: CustomDialogController;
-
-  build() {
-    Column() {
-      Text('Change text').fontSize(20).margin({ top: 10, bottom: 10 })
-      TextInput({ placeholder: '', text: this.textValue }).height(60).width('90%')
-        .onChange((value: string) => {
-          this.textValue = value;
-        })
-      Text('Are you sure you want to change the text?').fontSize(16).margin({ bottom: 10 })
-      Flex({ justifyContent: FlexAlign.SpaceAround }) {
-        Button('No')
-          .onClick(() => {
-            if (this.controller != undefined) {
-              this.controller.close();
-            }
-          }).backgroundColor(0xffffff).fontColor(Color.Black)
-        Button('OK')
-          .onClick(() => {
-            if (this.controller != undefined) {
-              this.inputValue = this.textValue;
-              this.controller.close();
-            }
-          }).backgroundColor(0xffffff).fontColor(Color.Red)
-      }.margin({ bottom: 10 })
-    }.borderRadius(10)
-    // When using the border or cornerRadius attribute, use it together with the borderRadius attribute.
-  }
-}
-@Entry
-@Component
-struct CustomDialogUser {
-  @State textValue: string = '';
-  @State inputValue: string = 'click me';
-  dialogController: CustomDialogController | null = new CustomDialogController({
-    builder: CustomDialogExample({
-      textValue: this.textValue,
-      inputValue: this.inputValue
-    }),
-    cancel: this.exitApp,
-    autoCancel: true,
-    onWillDismiss: (dismissDialogAction: DismissDialogAction)=> {
-      console.info(`reason= ${dismissDialogAction.reason}`);
-      console.info('dialog onWillDismiss');
-      if (dismissDialogAction.reason == DismissReason.PRESS_BACK) {
-        dismissDialogAction.dismiss();
-      }
-      if (dismissDialogAction.reason == DismissReason.TOUCH_OUTSIDE) {
-        dismissDialogAction.dismiss();
-      }
-    },
-    alignment: DialogAlignment.Bottom,
-    offset: { dx: 0, dy: -20 },
-    gridCount: 4,
-    customStyle: false,
-    cornerRadius: 10,
-    enableHoverMode: true,
-    hoverModeArea: HoverModeAreaType.TOP_SCREEN
-  })
-
-  // Set dialogController to null when the custom component is about to be destroyed.
-  aboutToDisappear() {
-    this.dialogController = null; // Set dialogController to null.
-  }
-
-  exitApp() {
-    console.info('Click the callback in the blank area');
-  }
-
-  build() {
-    Column() {
-      Button(this.inputValue)
-        .onClick(() => {
-          if (this.dialogController != null) {
-            this.dialogController.open();
-          }
-        }).backgroundColor(0x317aff)
-    }.width('100%').margin({ top: 5 })
-  }
-}
-```
-
-<!--RP2--><!--RP2End-->
-
-### Example 5: Obtaining the Dialog Box State
-
-This example demonstrates how to call [getState](#getstate20) in [CustomDialogController](#customdialogcontroller) to obtain the current status of the dialog box.
+This example demonstrates how to call [CustomDialogController](#customdialogcontroller) in [CustomDialogController](#getstate20) to obtain the current status of the dialog box.
 
 The **getState** API is added to **CustomDialogController** since API version 20.
 
@@ -682,7 +589,7 @@ struct CustomDialogUser {
 }
 ```
 
-### Example 6: Using @Link and @Consume to Listen for Data Changes
+### Example 5: Using @Link and @Consume to Listen for Data Changes
 
 This example uses @[Link](../../../ui/state-management/arkts-link.md) and @[Consume](../../../ui/state-management/arkts-provide-and-consume.md) to implement two-way data binding between the page and the dialog box.
 
@@ -785,7 +692,7 @@ struct CustomDialogUser {
 ```
 ![en-us_image_custom_consume_or_link](figures/dialog_consume_or_link.gif)
 
-### Example 7: Customizing a Loading Dialog Box
+### Example 6: Customizing a Loading Dialog Box
 
 This example uses [maskColor](#customdialogcontrolleroptions), [maskRect](#customdialogcontrolleroptions), and [LoadingProgress](ts-basic-components-loadingprogress.md) to implement a loading dialog box and display the transparent transmission effect of events that are not in the **maskRect** area.
 
@@ -889,7 +796,7 @@ struct CustomDialogUser {
 ```
 ![en-us_image_custom_loading](figures/custom_loading_dialog.gif)
 
-### Example 8: Adjusting Spacing Between the Dialog Box and the Soft Keyboard Without keyboardAvoidDistance
+### Example 7: Adjusting Spacing Between the Dialog Box and the Soft Keyboard Without keyboardAvoidDistance
 
 This example listens for keyboard changes and adjusts the `bottom` attribute of the layout [margin](ts-universal-attributes-size.md#margin) to achieve the same effect as using [keyboardAvoidDistance](#customdialogcontrolleroptions) to adjust the spacing between the dialog box and the soft keyboard.
 
@@ -1029,7 +936,7 @@ struct CustomDialogUser {
 ```
 <!--Del--> <!--DelEnd-->
 
-### Example 9: Configuring the Lifecycle Callback for the Dialog Box
+### Example 8: Using Dialog Box Lifecycle Callbacks
 
 This example demonstrates how to configure the lifecycle callbacks for the dialog box.
 
@@ -1126,7 +1033,7 @@ struct Example3 {
 
 ![en-us_image_custom_lifecycle](figures/image-custom-lifecycle.gif)
 
-### Example 10: Implementing Dialog Boxes with Different customStyle Values
+### Example 9: Implementing Dialog Boxes with Different customStyle Values
 
 This example shows the effect of the dialog box content and the safe area under different values of [customStyle](#customdialogcontrolleroptions) when the alignment is [DialogAlignment.Bottom](ts-methods-alert-dialog-box.md#dialogalignment).
 
@@ -1211,7 +1118,7 @@ struct CustomDialogUser {
 ```
 ![en-us_image_custom_style](figures/customstyle_dialog_demo.gif)
 
-### Example 11: Customizing the Background Blur Effect
+### Example 10: Customizing the Background Blur Effect
 
 This example demonstrates how to customize the background blur effect by configuring [backgroundBlurStyleOptions](#customdialogcontrolleroptions).
 
@@ -1273,7 +1180,7 @@ struct CustomDialogUser {
 
 ![image-custom-backgroundBlurStyleOptions](figures/image-custom-backgroundBlurStyleOptions.png)
 
-### Example 12: Customizing the Background Effect
+### Example 11: Customizing the Background Effect
 
 This example demonstrates how to customize the background effect by configuring [backgroundEffect](#customdialogcontrolleroptions).
 
@@ -1336,7 +1243,7 @@ struct CustomDialogUser {
 
 ![image-custom-backgroundEffect](figures/image-custom-backgroundEffect.png)
 
-### Example 13: Dynamically Updating the Custom Dialog Box Width
+### Example 12: Dynamically Updating the Custom Dialog Box Width
 
 This example demonstrates how to dynamically update the custom dialog box width by synchronizing the custom component's width with a state variable.
 
@@ -1403,7 +1310,7 @@ struct CustomDialogUser {
 
 ![en-us_image_custom_dynamicRefreshwidth](figures/image-dynamicRefreshwidth.gif)
 
-### Example 14: Setting the Immersive Light Effect of a Dialog Box
+### Example 13: Setting the Immersive Light Effect of a Dialog Box
 
 This example uses [systemMaterial](#customdialogcontrolleroptions) to set the system material of a component, implementing the immersive light effect. After the system material is applied, the **CustomDialog** exhibits nonlinear deformation and edge light flow during its display.
 
@@ -1470,7 +1377,7 @@ With system material
 
 <!--Del--> <!--DelEnd-->
 
-### Example 15: Setting the Dialog Box to Adapt to Handedness
+### Example 14: Setting the Dialog Box to Adapt to Handedness
 
 This example uses the **adaptToHandedness** attribute in [CustomDialogControllerOptions](#customdialogcontrolleroptions) to set the dialog to adapt to the grip, so that the dialog follows the position offset of the component that triggers it.
 
@@ -1524,4 +1431,3 @@ struct CustomDialogUser {
 ```
 
 <!--Del--> <!--DelEnd-->
-<!--no_check-->

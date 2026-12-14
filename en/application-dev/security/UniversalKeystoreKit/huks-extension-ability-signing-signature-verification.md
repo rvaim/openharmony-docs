@@ -6,28 +6,28 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=afc00ea13fc0a3fa63e7c76bf4005d4a63c32f80 translatedAt=2026-11-20T03:22:52.318Z pushedAt=2026-11-20T06:39:22.050Z nl=1 -->
+<!-- md-trans-meta sourceCommit=02ff7918f78125b53d07b099c17b1e93ea0e417c translatedAt=2026-12-11T07:56:50.900Z pushedAt=2026-12-11T08:09:17.617Z nl=1 -->
 
-In the key management extension scenario, after completing key management extension PIN authentication, an application can operate the corresponding key through resourceId to perform signing and signature verification operations. This capability is implemented through the three-phase API provided by HUKS. The application only needs to specify the corresponding algorithm parameters (including algorithm type, purpose, padding, digest, etc.).
+Starting from API version 22, in the key management extension scenario, after completing key management extension PIN authentication, an application can operate the corresponding key through resourceId to perform signing and signature verification operations. This capability is implemented through the three-stage API provided by HUKS. The application only needs to specify the corresponding algorithm parameters (including algorithm type, purpose, padding, digest, etc.).
 
 ## Three-Phase API Description
 
-Signing/signature verification operations are implemented through the HUKS three-phase APIs. Setting [HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag) to [HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22) indicates that the specified key is a key from the key management extension service.
+Signing/signature verification operations are implemented through the HUKS three-stage API. Setting [HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag) to [HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22) indicates that the specified key is managed by Key Management Extension.
 
 For specific usage, refer to [Signing/Signature Verification Example](#signingsignature-verification-example).
 
 | Step | API | Description |
 |------|------|------|
-| 1 | [initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) | Initializes a key session and returns the session handle. |
-| 2 | [updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) | (Optional) Passes segmented data and performs intermediate cryptographic operations. |
-| 3 | [finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) | Ends the session and returns the final result (signature/signature verification result). |
+| 1 | [initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) | Initializes a key session and returns the session handle. |
+| 2 | [updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) | (Optional) Passes segmented data and performs intermediate cryptographic operations. |
+| 3 | [finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) | Ends the session and returns the final result (signature/signature verification result). |
 
-> **Description:**
+> **NOTE**
 >
 > 1. By setting [HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag) to [HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22), it indicates that the key is managed by an external key management extension.
-> 2. During the three-phase operation, the keyAlias parameter must be specified as resourceId.
+> 2. During the three-stage operation, the keyAlias parameter must be specified as resourceId.
 > 3. After finishSession completes, the session handle is released.
-> 4. Whether signature/signature verification requires PIN authentication depends on the key purpose: private key signing requires PIN authentication, while public key signature verification does not.
+> 4. Whether signing/signature verification requires PIN authentication depends on the key purpose: private key signing requires PIN authentication, while public key signature verification does not.
 
 ## Specifications
 
@@ -58,13 +58,13 @@ The following example uses a key with the RSA algorithm, SHA256 digest algorithm
 
 2. Complete PIN authentication by referring to [PIN access control](huks-extension-ability-pin-authentication-management.md).
 
-3. Set the property parameter [HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions), and pass the algorithm parameter configuration in properties.
+3. Set the attribute parameter [HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions), and pass the algorithm parameter configuration in properties.
 
-4. Use [initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) to initialize a key session without passing inData, and get the sessionHandle.
+4. Call [initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) to initialize a key session without passing inData, and obtain the sessionHandle.
 
-5. (Optional) Use [updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) to update the key session, and pass the plaintext data in inData.
+5. (Optional) Call [updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) to update the key session, and pass in the plaintext data in inData.
 
-6. Use [finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) to end the session, pass the plaintext data in inData, and get the signature from outData in the return value.
+6. Call [finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) to finish the session, pass in the plaintext data in inData, and obtain the signature from outData in the return value.
 
 7. After the operation is complete, close the resources. For details, refer to [Open/Close Resources](huks-extension-ability-general-operation.md#opening-and-closing-resources).
 
@@ -74,11 +74,11 @@ The following example uses a key with the RSA algorithm, SHA256 digest algorithm
 
 2. Set the attribute parameter [HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions), and pass the algorithm parameter configuration in properties.
 
-3. Use [initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) to initialize a key session without passing inData, and obtain the sessionHandle.
+3. Call [initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) to initialize a key session without passing inData, and obtain the sessionHandle.
 
-4. (Optional) Use [updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) to update the session, and pass the plaintext data in inData.
+4. (Optional) Call [updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) to update the session, and pass in the plaintext data in inData.
 
-5. Use [finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) to end the session, and pass the signature in inData.
+5. Call [finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) to finish the session, and pass in the signature in inData.
 
 6. After the operation is complete, close the resources. For details, refer to [Open/Close Resources](huks-extension-ability-general-operation.md#opening-and-closing-resources).
 
@@ -86,29 +86,29 @@ The following example uses a key with the RSA algorithm, SHA256 digest algorithm
 
 **Signing:**
 
-1. Obtain [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22) as the resourceId through [openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) provided by the certificate management system capability, use it as the key alias, open the resource, and then complete PIN authentication. For details, refer to [Opening and Closing Resources](huks-extension-ability-general-operation.md#opening-and-closing-resources).
+1. Obtain [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22) as the resourceId through [openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) provided by certificate management capability, use it as the key alias, open the resource, and then complete PIN authentication. For details, refer to [Opening and Closing Resources](huks-extension-ability-general-operation.md#opening-and-closing-resources).
 
 2. Obtain the plaintext to be signed.
 
-3. Call [OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset) to specify the algorithm parameter configuration, and specify the KeyClass parameter, with the tag being [OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag) and the value being [OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype).
+3. Call [OH_Huks_InitParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset) to specify the algorithm parameter configuration, and specify the KeyClass parameter, with the tag being [OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag) and the value being [OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype).
 
-4. Use [OH_Huks_InitSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession) to initialize a key session and obtain the session handle.
+4. Use [OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession) to initialize a key session and obtain the session handle.
 
-5. Use [OH_Huks_FinishSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession) to end the key session and obtain the signature.
+5. Use [OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession) to finish the key session and obtain the signature.
 
 **Signature Verification:**
 
-1. Obtain [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22) as the resourceId through [openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) provided by the certificate management system capability, use it as the key alias, and then open the resource. For details, refer to [Opening and Closing Resources](huks-extension-ability-general-operation.md#opening-and-closing-resources).
+1. Obtain [keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22) as the resourceId through [openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) provided by certificate management capability, use it as the key alias, and then open the resource. For details, refer to [Opening and Closing Resources](huks-extension-ability-general-operation.md#opening-and-closing-resources).
 
 2. Obtain the signature to be verified.
 
-3. Call [OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset) to specify the algorithm parameter configuration, and specify the KeyClass parameter, with the tag being [OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag) and the value being [OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype).
+3. Call [OH_Huks_InitParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset) to specify the algorithm parameter configuration, and specify the KeyClass parameter, with the tag being [OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag) and the value being [OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype).
 
-4. Use [OH_Huks_InitSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession) to initialize a key session and obtain the session handle.
+4. Use [OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession) to initialize a key session and obtain the session handle.
 
-5. Use [OH_Huks_UpdateSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession) to update the key session.
+5. Use [OH_Huks_UpdateSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession) to update the key session.
 
-6. Use [OH_Huks_FinishSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession) to end the key session and verify the signature.
+6. Use [OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession) to finish the key session and verify the signature.
 
 ### Development Cases
 
@@ -204,7 +204,7 @@ async function signAndVerify() {
     await sign(keyAlias);
     await huksExternalCrypto.closeResource(keyAlias);
 
-    // Signature verification process (PIN authentication not required).
+    // Signature verification process (PIN authentication is not required).
     await huksExternalCrypto.openResource(keyAlias);
     await verify(keyAlias);
     await huksExternalCrypto.closeResource(keyAlias);
@@ -218,7 +218,7 @@ async function signAndVerify() {
 
 <!-- @[ukey_sign_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
-```c++
+``` C++
 /* Call the huks three-stage API to obtain the signed data. */
 static struct OH_Huks_Param g_signParamsTest[] = {
     {
@@ -235,7 +235,7 @@ static struct OH_Huks_Param g_signParamsTest[] = {
         .uint32Param = OH_HUKS_PADDING_PSS
     }, {
         .tag = OH_HUKS_TAG_DIGEST,
-        .uint32Param = OH_HUKS_DIGEST_SHA384
+        .uint32Param = OH_HUKS_DIGEST_SHA256
     }, {
         .tag = OH_HUKS_TAG_KEY_CLASS,
         .uint32Param = OH_HUKS_KEY_CLASS_EXTENSION

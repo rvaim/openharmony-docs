@@ -5,7 +5,7 @@
 <!--Designer: @Maplestory91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0711013cb4474f6a33fc6adaa098c39ad0faae73 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2d9171417423505f06735d7b89e065dc80f4cab9 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Faultlogger extends the [hidumper](hidumper.md) command-line tool to list fault log files, view their contents, and filter them by time or application bundle name. Fault logs are stored in **/data/log/faultlog/faultlogger** on the device. Faultlogger queries and reads files from this directory.
 

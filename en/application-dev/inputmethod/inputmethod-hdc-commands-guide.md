@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=7d7c71898185063fadbefd7341f5f93062e652bb translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dd3e69726a30b45758de4a907b1ecf2d2a55ab69 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 The IME tool lets you manage system input method applications in developer mode, including enabling, disabling, and switching input methods.
 
@@ -26,24 +26,24 @@ hdc shell ime [option] [parameter]
 | Option| Parameter      | Description                                                        |
 | ---- | ---------- | ------------------------------------------------------------ |
 | -u | userId | Specifies the target user ID. The default is the ID of the foreground user on the main screen. This option can be used with other options to manage input methods in a multi-user environment. |
-| -e | bundle [-b /-f] | Enables an input method in the specified mode. If neither **-b** nor **-f** is set, the basic access mode (**-b**) is used by default. **-f** indicates the full experience mode.<br>**Note**: This command cannot change the enabled state of the system's preset default input method. |
-| -d | bundle | Disables a specified input method.<br>**Note**: The preset default input method cannot be disabled.|
-| -s   | bundle     | Switches to a specified input method.<br>**Note**: You are not allowed to switch to another input method when the screen is locked or the password is being entered.|
+| -e | bundle [-b /-f] | Enables an input method in the specified mode. If neither **-b** nor **-f** is set, the base access mode (**-b**) is used by default. **-f** indicates the full access mode.<br>**Note:** This command cannot change the enabled state of the system's preset default input method. |
+| -d | bundle | Disables a specified input method.<br>**Note:** The preset default input method cannot be disabled.|
+| -s   | bundle     | Switches to a specified input method.<br>**Note:** You are not allowed to switch to another input method when the screen is locked or the password is being entered.|
 | -g   | NA         | Obtains the current input method.|
 | -l   | NA         | Lists all input methods.|
 | -h   | NA         | Displays the help information.|
 
 ## Managing Input Methods Using IME Tool
 
-1. Enabling an input method. You can enable a third-party input method in basic access mode or full experience mode.
+1. Enable a third-party input method in base access mode or full access mode.
 
    ```shell
-    # Input: Use an hdc command to enable an input method.
-    # Processing: Check if it is an hdc shell command, and call the API for enabling the input method.
-    # Output: The effect is equivalent to a direct API call.
-    # Basic access mode
+    # Input: Run the hdc command to enable an input method.
+    # Processing: The system verifies that the caller is the shell and then calls the API to enable the input method.
+    # Output: The effect is the same as calling the enable API.
+    # Base access mode
     hdc shell ime -e com.xxx.yyy 
-    # Full experience mode
+    # Full access mode
     hdc shell ime -e com.xxx.yyy -f
    ```
 
@@ -118,12 +118,12 @@ Starting from API version 26.0.0, you can use the **-u** option to specify a tar
 3. Enabling an input method for a specified user.
 
    ```shell
-    # Input: Enable the specified input method in basic access mode for user 100.
-    # Processing: Enable the input method for user 100.
+    # Input: Enable the specified input method in base access mode for user 100.
+    # Processing: The system enables the specified input method for user 100.
     # Output: Display the result.
     hdc shell ime -u 100 -e com.example.ime
 
-    # Enable full experience mode.
+    # Enable in full access mode
     hdc shell ime -u 100 -e com.example.ime -f
    ```
 

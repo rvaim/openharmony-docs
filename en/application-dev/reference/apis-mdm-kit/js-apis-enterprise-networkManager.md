@@ -5,9 +5,9 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=716304dd0f214493c61a62f4ca83a3f10fd2771c translatedAt=2026-11-03T05:18:54.036Z pushedAt=2026-11-03T12:08:25.547Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ad2747b6ecf1580010206a8c86fb9d97462d4d67 translatedAt=2026-12-09T01:39:58.315Z pushedAt=2026-12-11T01:56:07.464Z nl=1 -->
 
-This module provides device network management capabilities, including querying IP addresses and MAC addresses, managing network interface states, configuring global network proxies, managing firewall rules and domain name filtering rules, controlling mobile data networks, managing APN configurations, and configuring Ethernet networks. It is suitable for enterprise IT administrators to centrally manage and secure device networks, helping enterprises achieve unified network access policy management, prevent network attacks and data leaks, and reduce network management costs.
+This module provides device network management capabilities, including querying device IP addresses and MAC address information, managing network interface status, configuring the network global proxy, managing firewall rules and domain name filter rules, controlling the mobile data network, managing APN configurations, configuring the Ethernet network, querying shared path information, and clearing the DNS cache of a specified network. It is applicable to centralized management and security control of device networks by enterprise IT administrators. It helps enterprises implement unified management of network access policies, prevent network attacks and data leakage, and reduce network management costs.
 
 > **NOTE**
 >
@@ -96,7 +96,7 @@ Obtains the device IP address based on the network interface. This API is suitab
 | Name          | Type                                                   | Mandatory| Description          |
 | ---------------- | ------------------------------------------------------- | ---- | -------------- |
 | admin            | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.|
-| networkInterface | string                                                  | Yes  | Network port.|
+| networkInterface | string                                                  | Yes  | Network interface.|
 
 **Return value**
 
@@ -153,7 +153,7 @@ Obtains the MAC address of a device based on the network interface. This API is 
 | Name          | Type                                                   | Mandatory| Description          |
 | ---------------- | ------------------------------------------------------- | ---- | -------------- |
 | admin            | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.|
-| networkInterface | string                                                  | Yes  | Network port.|
+| networkInterface | string                                                  | Yes  | Network interface.|
 
 **Return value**
 
@@ -272,7 +272,7 @@ Queries whether a specified network interface is disabled. This API is suitable 
 | Name          | Type                                                   | Mandatory| Description          |
 | ---------------- | ------------------------------------------------------- | ---- | -------------- |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes   | Enterprise Device Management Extension. The Want must contain the abilityName of the Enterprise Device Management Extension capability and the bundleName of the application where it resides.<br>When multiple MDM applications exist on the device, passing Want queries the policy set by the corresponding enterprise device management application, and passing null queries the policy that actually takes effect.|
-| networkInterface | string                                                  | Yes  | Network port.|
+| networkInterface | string                                                  | Yes  | Network interface.|
 
 **Return value**
 
@@ -297,7 +297,6 @@ For details about the error codes, see [Enterprise Device Management Error Codes
 import { networkManager } from '@kit.MDMKit';
 
 try {
-  // Replace the parameters based on the actual situation.
   // Replace parameters with actual values.
   let result: boolean = networkManager.isNetworkInterfaceDisabledSync(null, 'eth0');
   console.info(`Succeeded in querying network interface is disabled or not, result : ${result}`);
@@ -313,7 +312,7 @@ Disables the device from using the specified network interface. This API is suit
 
 > **NOTE**
 >
-> In multi-MDM application scenarios, the [strictest control](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed.
+> In multi-MDM application scenarios, the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -326,8 +325,8 @@ Disables the device from using the specified network interface. This API is suit
 | Name          | Type                                                   | Mandatory| Description                                             |
 | ---------------- | ------------------------------------------------------- | ---- | ------------------------------------------------- |
 | admin            | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                           |
-| networkInterface | string                                                  | Yes  | Network port.                                   |
-| isDisabled       | boolean                                                 | Yes  | Network port status to set. The value **true** means to disable the network port, and **false** means to enable the network port.|
+| networkInterface | string                                                  | Yes  | Network interface.                                   |
+| isDisabled       | boolean                                                 | Yes  | Network interface status to set. The value **true** means to disable the network port, and **false** means to enable the network port.|
 
 **Error codes**
 
@@ -1548,6 +1547,100 @@ try {
 }
 ```
 
+## networkManager.clearDnsCache
+
+clearDnsCache(netId: number): void
+
+Clears the DNS cache of the specified network ID for the current user. This API is applicable to scenarios where a new policy must take effect immediately after an enterprise domain name control policy adjustment, for example, changing the [Domain Name Filter Rule](#networkmanageradddomainfilterrule) list. After the cache is cleared, domain name resolution is performed again when the network is accessed, which may cause slight delay.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                                         |
+| ------ | ------ | ---- | ------------------------------------------------------------ |
+| netId  | number | Yes  | NetHandle.netId of the network whose DNS cache is to be cleared. The value range is greater than or equal to 0.<br>NetHandle can be obtained through [getDefaultNetSync](../apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9) or [getAllNetsSync](../apis-network-kit/js-apis-net-connection.md#connectiongetallnetssync10). |
+
+**Error Codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201065  | DNS cache does not exist. |
+
+**Example**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+import { connection } from '@kit.NetworkKit';
+
+// Ensure that the device is in the network connection status and the ohos.permission.GET_NETWORK_INFO permission has been requested.
+let netHandle: connection.NetHandle = connection.getDefaultNetSync();
+
+try {
+  networkManager.clearDnsCache(netHandle.netId);
+  console.info('Succeeded in clearing DNS cache.');
+} catch (err) {
+  console.error(`Failed to clear DNS cache. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## networkManager.getSharedList
+
+getSharedList(): Array\<[PathSharedData](#pathshareddata)>
+
+Obtains the list of all shared paths on the device. This API is applicable to enterprise management scenarios, for example, auditing shared folders on the device, troubleshooting security risks of shared paths, helping enterprises understand the status of shared resources on the device, and preventing sensitive data leakage through shared paths. If no shared path exists on the device, an empty array is returned. If multiple users exist, only the shared paths of the user who is the current caller are returned.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Array\<[PathSharedData](#pathshareddata)> | Returns the array of shared path information. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+
+try {
+  let sharedList: Array<networkManager.PathSharedData> = networkManager.getSharedList();
+  console.info(`Succeeded in getting shared list, result : ${JSON.stringify(sharedList)}`);
+} catch (err) {
+  console.error(`Failed to get shared list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## FirewallRule
 
 Represents a firewall rule.
@@ -1562,8 +1655,8 @@ In API version 21 and earlier versions, only IPv4 is supported. IPv4 and IPv6 ar
 
 | Name     | Type                   | Read-only| Optional| Description                                                        |
 | --------- | ----------------------- | ---- | ---- |------------------------------------------------------------ |
-| srcAddr   | string                  | No   | Yes |Source IP address. Supports IP address ranges, for example, 192.168.0.0/22 or 192.168.1.100-192.168.1.200 |
-| destAddr  | string                  | No   | Yes |Destination IP address. Supports IP address ranges, for example, 192.168.0.0/22 or 192.168.1.100-192.168.1.200 |
+| srcAddr   | string                  | No   | Yes |Source IP address. Supports IP address ranges, for example, 192.168.0.0/22 or 192.168.1.100-192.168.1.200. Supports all IP addresses. Set IPv4 to 0.0.0.0/0 and IPv6 to ::/0. |
+| destAddr  | string                  | No   | Yes |Destination IP address. Supports IP address ranges, for example, 192.168.0.0/22 or 192.168.1.100-192.168.1.200. Supports all IP addresses. Set IPv4 to 0.0.0.0/0 and IPv6 to ::/0. |
 | srcPort   | string                  | No  | Yes|Source port.                                                    |
 | destPort  | string                  | No  | Yes|Destination port.                                                  |
 | appUid    | string                  | No   | Yes |Application UID, which can be obtained through the [bundleManager.getInstalledBundleList](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20) API to get bundleInfo.appInfo.uid.                                                    |
@@ -1677,4 +1770,19 @@ Enumerates Ethernet connection configuration modes.
 | ---- | ---- | -------------- |
 | STATIC  | 0    | Static configuration of network information for Ethernet connection. When this mode is set, the IP address, subnet mask, default gateway, and DNS server need to be configured synchronously.|
 | DHCP  | 1    | Dynamic configuration of network information for Ethernet connection. When this mode is set, the DHCP server in the network automatically assigns the IP address and other related information. |
+
+## PathSharedData
+
+Defines the shared path data.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| shareName | string | No | No | Name of the shared path. |
+| shareUri | string | No | No | URI of the shared path. The path format is as follows: **file://docs/storage/User/currentUser/directory**. |
 

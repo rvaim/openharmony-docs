@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Explains how to convert an HSP project to a HAR project by changing type in module.json5, removing pages and deliveryWithInstall, and replacing the build task. This avoids bundleName and signature consistency issues during integration testing across modules."
+keywords: [HSP to HAR, module.json5, type har, hvigorfile.ts, harTasks, oh-package.json5, packageType, deliveryWithInstall, signature consistency]
+doctype: guide
+status: active
+---
 # Converting HSP to HAR
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 The HSP has requirements on the consistency of bundle names and signatures. Installing an HSP file in the debugging phase may cause many integration issues during multi-module development. In this case, you are advised to use the HAR file instead. This topic describes how to convert an HSP project to an HAR project by changing the configuration items.
 

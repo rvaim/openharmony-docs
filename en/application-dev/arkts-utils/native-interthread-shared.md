@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the development method for C++ inter-thread data sharing scenarios: supports invoking ArkTS capabilities on C++ threads, and operating Sendable shared objects between C++ threads, applicable to data interaction scenarios in hybrid development of Native multithreading and ArkTS."
 keywords: [C++ thread, inter-thread data sharing, Sendable shared object, Native thread, cross-language invocation, ArkTS capability invocation, hybrid development, multithreading]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:41:01.455Z pushedAt=2026-11-09T09:09:08.285Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:58:18.280Z pushedAt=2026-12-11T08:32:35.178Z nl=1 -->
 
 When performing multithreaded computations at the C++ layer, an ArkTS execution environment must be created for each C++ thread to enable direct API calls. This prevents non-UI main threads from waiting for API results from the UI main thread when executing callbacks. Additionally, Sendable objects must be shared and manipulated across C++ threads.
 
@@ -105,7 +105,7 @@ The process consists of four steps: creating an execution environment, loading m
 
 After implementing the capabilities to call ArkTS APIs from C++, serialize and deserialize objects for cross-thread transfer. **napi_value** is not thread-safe and therefore cannot be directly operated or shared across threads.
 
-The following code example demonstrates how to serialize and deserialize objects. Since Sendable objects are passed by reference, serialization does not create an additional copy of the data but directly passes the object reference to the deserializing thread. This makes serialization and deserialization more efficient than non-Sendable objects.
+The following example demonstrates how to serialize and deserialize objects. Since Sendable shared objects are passed by reference, serialization does not create an additional copy of the data but directly passes the object reference to the deserializing thread. This makes serialization and deserialization more efficient than non-Sendable objects.
 
 ArkTS file definition
 

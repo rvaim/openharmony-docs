@@ -6,7 +6,7 @@
 <!--Designer: @weredust-->
 <!--Tester: @weredust-->
 <!--Adviser: @weredust-->
-<!-- md-trans-meta sourceCommit=cac96f1b6830b52c905da38671f60414f79e7073 translatedAt=2026-11-23T09:02:10.251Z pushedAt=2026-11-24T11:21:32.949Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a3776a801bdd0f06135f981dba55323b451381c3 translatedAt=2026-12-09T09:17:21.741Z pushedAt=2026-12-11T09:37:05.544Z nl=1 -->
 
 ## Introduction
 
@@ -38,6 +38,7 @@ This permission is a restricted permission. An application can obtain it only af
 
 Other constraints are as follows:
 
+- During development, the risk control capability must be integrated synchronously. Functions without risk control integration are exposed to assessment cheating risks. For details, see [Mandatory Application Adaptation](#mandatory-application-adaptation).
 - Starting an assessment requires user confirmation in the confirmation dialog. If the user cancels, the assessment will not start.
 - Only one ongoing assessment is allowed on the same device at the same time. Calling the begin API again while already in the assessment state will report an error.
 - Only the application that started the assessment can end it. Calling the end API to end an assessment started by another application will report an error.
@@ -63,8 +64,8 @@ The key APIs of assessment management are shown in the following table. For deta
 
 | API | Description |
 | -------- | -------- |
-| [begin(context, config, callback)](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentbegin): void | Starts the assessment, displays a confirmation dialog, and enters assessment mode after user confirmation. |
-| [end(context)](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentend): void | Ends the assessment and removes the restrictions on system capabilities in assessment mode. |
+| [begin(context: UIAbilityContext, config: AssessmentConfig, callback: IAssessmentCallback)](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentbegin): void | Starts the assessment, displays a confirmation dialog, and enters assessment mode after user confirmation. |
+| [end(context: UIAbilityContext)](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentend): void | Ends the assessment and removes the restrictions on system capabilities in assessment mode. |
 | [isActive()](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentisactive): boolean | Queries whether the device is currently in the assessment state. |
 | [getConfiguration()](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentgetconfiguration): AssessmentConfig | Obtains the current assessment configuration. |
 
@@ -94,10 +95,11 @@ In the module.json5 file of the module, request the permission [ohos.permission.
 
 After importing the assessment module, you can call the Assessment Management APIs.
 
-<!-- @[import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/IndexPage.ets) -->
 
 ``` TypeScript
 import { assessment } from '@kit.AutomaticSceneConfigurationKit';
+// ...
 ```
 
 ### Start Assessment
@@ -106,159 +108,125 @@ Configure the assessment parameters, call the begin API to start the assessment,
 
 After begin is called, the system displays a confirmation dialog. The assessment can start only after the user confirms. The assessment result and the interruption and end events during the assessment are all notified through the callback. For how to obtain the context, see [Context Acquisition Method](../application-models/application-context-stage.md#acquisition-of-context). The sample code is as follows:
 
-<!-- @[assessment_begin](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/BeginAssessment.ets) -->
+<!-- @[assessment_begin](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets) -->
 
 ``` TypeScript
-import { common } from '@kit.AbilityKit';
-import { assessment } from '@kit.AutomaticSceneConfigurationKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+// ...
+  private callback: assessment.IAssessmentCallback;
 
-const DOMAIN: number = 0xFF00;
-const TAG: string = '[Sample_Assessment]';
-
-// Assessment process callback.
-const assessmentCallback: assessment.IAssessmentCallback = {
-  onBegin: (error: assessment.AssessmentError): void => {
-    // AssessmentError.message is an optional field. Perform a null check before reading its value.
-    const message: string = error.message ?? '';
-    if (error.code === assessment.AssessmentErrorCode.OK) {
-      hilog.info(DOMAIN, TAG, '%{public}s', `onBegin, assessment began successfully, message: ${message}`);
-    } else {
-      hilog.error(DOMAIN, TAG, '%{public}s',
-        `onBegin, assessment begin failed, code: ${error.code}, message: ${message}`);
-    }
-  },
-  onInterrupted: (info: assessment.AssessmentInterruptInfo): void => {
-    // The assessment is interrupted. The service side can handle it based on the interruption reason code, such as saving the answer records.
-    hilog.warn(DOMAIN, TAG, '%{public}s', `onInterrupted, code: ${info.code}, message: ${info.message}`);
-  },
-  onEnd: (): void => {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'onEnd, assessment ended');
-  }
-};
-
-@Entry
-@Component
-struct Index {
-  build() {
-    Button($r('app.string.begin_button'))
-      .onClick(() => {
-        this.beginAssessment();
-      })
+  constructor() {
+    // Initialize the assessment process callback.
+    this.callback = {
+      onBegin: (error: assessment.AssessmentError): void => {
+        this.handleBegin(error);
+      },
+      onInterrupted: (info: assessment.AssessmentInterruptInfo): void => {
+        // The assessment is interrupted. The service side can handle it based on the interruption reason code, for example, saving the answering question record.
+        this.handleInterrupted(info);
+      },
+      onEnd: (): void => {
+        this.handleEnd();
+      }
+    };
   }
 
-  private beginAssessment(): void {
-    // Obtain the context within the component and ensure that this.getUIContext().getHostContext() returns UIAbilityContext.
-    const host: common.Context | undefined = this.getUIContext().getHostContext();
-    if (host === undefined) {
-      hilog.error(DOMAIN, TAG, '%{public}s', 'begin failed, the host context is undefined');
-      return;
-    }
-    const context: common.UIAbilityContext = host as common.UIAbilityContext;
+  begin(context: common.UIAbilityContext, duration: number, allowedApps: string[]): void {
     // Assessment configuration: maximum duration 1 hour (3600000 milliseconds);
     // During the assessment, allow the application with the package name com.samples.assessment to run.
     const config: assessment.AssessmentConfig = {
-      duration: 3600000,
-      allowedApps: ['com.samples.assessment']
+      duration: duration,
+      allowedApps: allowedApps
     };
+    this.duration = duration;
     try {
-      assessment.begin(context, config, assessmentCallback);
-      hilog.info(DOMAIN, TAG, '%{public}s', 'begin called, waiting for user confirmation');
+      assessment.begin(context, config, this.callback);
+      Logger.info(`begin called, duration: ${duration}, allowedApps: ${allowedApps.join(',')}`);
     } catch (error) {
       const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s', `begin failed, code: ${err.code}, message: ${err.message}`);
+      Logger.error(`begin failed, code: ${err.code}, message: ${err.message}`);
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
     }
   }
-}
+  // ...
 ```
 
 ### Query Assessment Status and Configuration
 
 During assessment, call the isActive API to query the current assessment status, and call the getConfiguration API to obtain the current assessment configuration. The sample code is as follows:
 
-<!-- @[assessment_query](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/QueryAssessment.ets) -->
+<!-- @[assessment_query](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets) -->
 
 ``` TypeScript
-import { assessment } from '@kit.AutomaticSceneConfigurationKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-const DOMAIN: number = 0xFF00;
-const TAG: string = '[Sample_Assessment]';
-
-try {
-  const active: boolean = assessment.isActive();
-  hilog.info(DOMAIN, TAG, '%{public}s', `isActive result: ${active}`);
-  if (active) {
-    const config: assessment.AssessmentConfig = assessment.getConfiguration();
-    hilog.info(DOMAIN, TAG, '%{public}s',
-      `getConfiguration result, duration: ${config.duration}, allowedApps: ${config.allowedApps.join(',')}`);
+// ...
+  queryActive(): boolean {
+    try {
+      const active: boolean = assessment.isActive();
+      Logger.info(`isActive result: ${active}`);
+      this.isActive = active;
+      return active;
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.error(`isActive failed, code: ${err.code}, message: ${err.message}`);
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+      return false;
+    }
   }
-} catch (error) {
-  const err: BusinessError = error as BusinessError;
-  hilog.error(DOMAIN, TAG, '%{public}s', `query failed, code: ${err.code}, message: ${err.message}`);
-}
+
+  queryConfiguration(): void {
+    try {
+      const config: assessment.AssessmentConfig = assessment.getConfiguration();
+      Logger.info(`getConfiguration duration: ${config.duration}, allowedApps: ${config.allowedApps.join(',')}`);
+      this.queryDuration = config.duration;
+      this.queryApps = config.allowedApps.join(',');
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.error(`getConfiguration failed, code: ${err.code}, message: ${err.message}`);
+      this.queryDuration = AssessmentConstants.INVALID_DURATION;
+      this.queryApps = '';
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+    }
+  }
+  // ...
 ```
 
 ### End Assessment
 
 After the assessment is complete, the application that started the assessment calls the end API to end the assessment. The system releases the restrictions on system capabilities in assessment mode and triggers the onEnd callback. The sample code is as follows:
 
-<!-- @[assessment_end](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/EndAssessment.ets) -->
+<!-- @[assessment_end](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets) -->
 
 ``` TypeScript
-import { common } from '@kit.AbilityKit';
-import { assessment } from '@kit.AutomaticSceneConfigurationKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-const DOMAIN: number = 0xFF00;
-const TAG: string = '[Sample_Assessment]';
-
-@Entry
-@Component
-struct Index {
-  build() {
-    Button($r('app.string.exam_submit'))
-      .onClick(() => {
-        this.endAssessment();
-      })
-  }
-
-  // End the assessment started by the current application. Only the application that started the assessment can end it.
-  private endAssessment(): void {
-    // Obtain the context within the component, and ensure that this.getUIContext().getHostContext() returns UIAbilityContext.
-    const host: common.Context | undefined = this.getUIContext().getHostContext();
-    if (host === undefined) {
-      hilog.error(DOMAIN, TAG, '%{public}s', 'end failed, the host context is undefined');
-      return;
-    }
-    const context: common.UIAbilityContext = host as common.UIAbilityContext;
+// ...
+  end(context: common.UIAbilityContext): void {
     try {
       assessment.end(context);
-      hilog.info(DOMAIN, TAG, '%{public}s', 'end called');
+      Logger.info('end called');
     } catch (error) {
       const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s', `end failed, code: ${err.code}, message: ${err.message}`);
+      Logger.error(`end failed, code: ${err.code}, message: ${err.message}`);
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
     }
   }
-}
+  // ...
 ```
 
-## Application-Side Hardening Suggestions
+## Mandatory Application Adaptation
 
-The assessment mode centrally manages some system capabilities, but the application window form, screen capture and screen recording of the application window, the clipboard, and the input method panel are outside the scope of system management. The application must harden these aspects on its own to prevent assessment content from leaking or being used for cheating through external input. It is recommended to enable hardening uniformly when entering the assessment page and restore it when exiting the assessment page.
+The assessment mode centrally manages some system capabilities, but the application window form, screen capture and screen recording of the application window, the clipboard, and the input method panel are outside the scope of system management. The application must adapt these aspects on its own to prevent assessment content from leaking or being used for cheating through external input. It is recommended to enable adaptation uniformly when entering the assessment page and restore it when exiting the assessment page.
 
-**Table 3** Application-side hardening measures
+**Table 3** Mandatory application adaptation
 
-| Hardening Measure | API | Description |
-| -------- | -------- | -------- |
-| Immersive window | setWindowLayoutFullScreen | Extends content to the status bar and navigation bar areas, reducing exposure of system entries outside the assessment page |
-| PC full screen | maximize | The main window enters full screen, and the mouse hover hot zone does not show the window title bar and dock bar, reducing the possibility of switching out of the assessment page through system entries |
-| Privacy mode | setWindowPrivacyMode | Prevents the window from being captured or recorded, and displays a privacy mask in the recent tasks view when the app goes to the background |
-| Clear the clipboard | clearData | Clears residual clipboard data to prevent answers from being passed in through the clipboard |
-| Simple keyboard mode | setSimpleKeyboardEnabled | The input method panel only retains basic keys, collapses the candidate bar and extended function entry, and the AI assistive writing feature becomes unavailable |
+| Adaptation Measure | API | Description | Risk |
+| -------- | -------- | -------- | -------- |
+| Immersive window | [setWindowSystemBarEnable](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowsystembarenable9) | Extends content to the status bar and navigation bar areas, reducing exposure of system entries outside the assessment page | Examinees can open system entries such as the notification center, control center, and recent tasks through the status bar/navigation bar, and switch out of the assessment page to look up answers |
+| PC full screen | [maximize](../reference/apis-arkui/arkts-apis-window-Window.md#maximize12) | The main window enters full screen, and the mouse hover hot zone does not show the window title bar and dock bar, reducing the possibility of switching out of the assessment page through system entries | On PC, examinees can use the mouse to bring up the window title bar, dock bar, and system taskbar, switch out of the assessment page, and open applications such as browsers to cheat |
+| Privacy mode | [setWindowPrivacyMode](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowprivacymode9) | Prevents the window from being captured or recorded, and displays a privacy mask in the recent tasks view when the app goes to the background | Exam questions can be leaked through screen capture, screen recording, or multitasking preview, causing questions to be spread and providing material for off-site answering |
+| Clear the clipboard | [clearData](../reference/apis-basic-services-kit/js-apis-pasteboard.md#cleardata9) | Clears clipboard data to prevent answers from being passed in through the clipboard | Examinees can store answers in the clipboard before the exam and paste them directly during the exam; assessment content can also be leaked through the clipboard |
+| Simple keyboard mode | [setSimpleKeyboardEnabled](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodsetsimplekeyboardenabled20) | The input method panel only retains basic keys, collapses the candidate bar and extended function entry, and the AI assistive writing feature becomes unavailable | Examinees can use the input method candidate bar and extended functions (AI writing assistance, online search, etc.) to directly generate or retrieve answers, and AI-assisted answering is difficult to detect |
+| USB debugging mode detection | [getValueSync](../reference/apis-basic-services-kit/js-apis-settings.md#settingsgetvaluesync10) | Detects whether the device has USB debugging mode enabled. After it is enabled, the phone application can be launched or screenshots can be taken through hdc commands, posing a cheating risk. It must be intercepted before entering the exam | Devices with USB debugging enabled can launch the phone, send messages, or take screenshots through hdc commands, bypassing system restrictions and exam control and breaking the closed answering environment |
+| Emulator environment detection | [deviceInfo](../reference/apis-basic-services-kit/js-apis-device-info.md) | Detects whether the current device is an emulator. In an emulator environment, cheating can be done directly on the computer, so it must be intercepted before entering the exam | On an emulator, auxiliary software can be run freely, multiple accounts can be opened, and the device environment can be tampered with, making the answering process completely out of control and the exam result untrustworthy |
+| Application trustlist configuration | [allowedApps](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentconfig) | Adds applications such as screen recording (com.huawei.hmos.screenrecorder), scene board (com.ohos.sceneboard), and earthquake warning (com.huawei.hmos.emergencycommunication) to the trustlist. Otherwise, the current application cannot record the screen and cannot use the earthquake warning function | In exam mode, the screen recording application cannot be started, leaving no recording trace of the answering process, and cheating behavior cannot be traced or evidenced afterward; livelihood applications such as earthquake warning are restricted, posing user security and compliance risks |
+| Screen recording timing control | [startRecording](../reference/apis-media-kit/arkts-apis-media-AVScreenCaptureRecorder.md#startrecording12) | Screen recording must be started after entering exam mode. Calling it before the exam triggers process control and interrupts the exam entry process | If the timing is incorrect, process control is triggered and the exam entry process is interrupted, causing examinees to be unable to enter or the exam to be interrupted; when screen recording fails to start, the answering process also lacks evidence |
 
 PC full screen is implemented through the maximize interface. MaximizePresentation.ENTER_IMMERSIVE_DISABLE_TITLE_AND_DOCK_HOVER (supported from API version 14) must be passed in to make the main window enter full screen and prevent the mouse hover hot zone from showing the window title bar and dock bar. When exiting the assessment page, call the recover interface to restore the window to its size and position before entering full screen. This interface can be called normally only on devices that support and are in the [freeform window](../windowmanager/window-terminology.md#freeform-window) state. On devices that support but are not in the freeform window state, and on devices that do not support the freeform window state, calling it neither takes effect nor reports an error. Therefore, it can be called directly without distinguishing device types.
 
@@ -266,109 +234,149 @@ The simple keyboard mode is enabled through the inputMethod.setSimpleKeyboardEna
 
 Privacy mode requires the permission ohos.permission.PRIVACY_WINDOW, which is a normal-level system_grant permission. Its declaration method is the same as that in [Request Permission](#request-permission). Window-related APIs require obtaining the current window first. The key implementation of hardening and restoration is as follows:
 
-<!-- @[assessment_hardening](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/AssessmentHardening.ets) -->
+<!-- @[assessment_hardening](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/common/utils/ExamHardeningUtil.ets) -->
 
 ``` TypeScript
 import { common } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
-import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
+import { BusinessError, deviceInfo, pasteboard, settings } from '@kit.BasicServicesKit';
 import { inputMethod } from '@kit.IMEKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-const DOMAIN: number = 0xFF00;
-const TAG: string = '[Sample_Assessment]';
+import SettingModel from '../../model/SettingModel';
+import Logger from './Logger';
 
 export class ExamHardeningUtil {
-  // Enable all hardening measures when entering the assessment page.
-  public static async applyHardening(context: common.UIAbilityContext): Promise<void> {
-    await ExamHardeningUtil.setWindowHardening(context, true);
-    ExamHardeningUtil.setSimpleKeyboard(true);
-    await ExamHardeningUtil.clearPasteboard();
+  public static async applyHardening(context: common.UIAbilityContext, setting: SettingModel): Promise<void> {
+    if (setting.privacyMode) {
+      await ExamHardeningUtil.setWindowHardening(context, true);
+    }
+    if (setting.simpleKeyboard) {
+      ExamHardeningUtil.setSimpleKeyboard(true);
+    }
+    if (setting.clearClipboard) {
+      await ExamHardeningUtil.clearPasteboard();
+    }
+    await ExamHardeningUtil.setWindowMaximize(context, true);
   }
 
-  // Restore the window form and input method when exiting assessment page, and clear the clipboard again.
-  public static async releaseHardening(context: common.UIAbilityContext): Promise<void> {
-    await ExamHardeningUtil.setWindowHardening(context, false);
-    ExamHardeningUtil.setSimpleKeyboard(false);
-    await ExamHardeningUtil.clearPasteboard();
+  public static async releaseHardening(context: common.UIAbilityContext, setting: SettingModel): Promise<void> {
+    if (setting.privacyMode) {
+      await ExamHardeningUtil.setWindowHardening(context, false);
+    }
+    if (setting.simpleKeyboard) {
+      ExamHardeningUtil.setSimpleKeyboard(false);
+    }
+    await ExamHardeningUtil.setWindowMaximize(context, false);
   }
 
-  // Catch exceptions for the two window measures separately so that a failure in one does not affect the other.
+  private static async setWindowMaximize(context: common.UIAbilityContext, enable: boolean): Promise<void> {
+    try {
+      let currentWindow = await window.getLastWindow(context);
+      let systemBarName: ('status' | 'navigation')[] = [];
+      if (enable) {
+        currentWindow.maximize(window.MaximizePresentation.ENTER_IMMERSIVE_DISABLE_TITLE_AND_DOCK_HOVER);
+      } else {
+        systemBarName = ['status', 'navigation'];
+        currentWindow.maximize(window.MaximizePresentation.EXIT_IMMERSIVE);
+      }
+      currentWindow.setWindowSystemBarEnable(systemBarName);
+      Logger.info('setupImmersiveWindow: setSupportedWindowModes done');
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.info(`setupImmersiveWindow: setSupportedWindowModes not supported on this device, code: ${err.code}`);
+    }
+  }
+
+  // Sets the immersive layout and the privacy mode of the current window, every measure is
+  // guarded separately so that one failure does not block the other one.
   private static async setWindowHardening(context: common.UIAbilityContext, enable: boolean): Promise<void> {
-    let currentWindow: window.Window | undefined = undefined;
     try {
-      currentWindow = await window.getLastWindow(context);
-    } catch (error) {
-      const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s', `getLastWindow failed, code: ${err.code}, message: ${err.message}`);
-    }
-    if (currentWindow === undefined) {
-      return;
-    }
-    try {
-      await currentWindow.setWindowLayoutFullScreen(enable);
-    } catch (error) {
-      const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s',
-        `setWindowLayoutFullScreen failed, code: ${err.code}, message: ${err.message}`);
-    }
-    try {
+      let currentWindow = await window.getLastWindow(context);
       await currentWindow.setWindowPrivacyMode(enable);
     } catch (error) {
       const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s',
-        `setWindowPrivacyMode failed, code: ${err.code}, message: ${err.message}`);
+      Logger.error(`setWindowHardening failed, code: ${err.code}, message: ${err.message}`);
     }
   }
 
-  // Switch the input method panel to a simple keyboard, keep only basic keys, and collapse the candidate bar and extension function entry.
+  // Restricts the input method panel to the simple keyboard.
   private static setSimpleKeyboard(enable: boolean): void {
     try {
       inputMethod.setSimpleKeyboardEnabled(enable);
+      Logger.info(`setSimpleKeyboardEnabled done, enable: ${enable}`);
     } catch (error) {
       const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s',
-        `setSimpleKeyboardEnabled failed, code: ${err.code}, message: ${err.message}`);
+      Logger.error(`setSimpleKeyboardEnabled failed, code: ${err.code}, message: ${err.message}`);
     }
   }
 
-  // Clear the clipboard to avoid residue data being pasted into the assessment page.
+  // Clears the pasteboard so that no residual data can be pasted into the exam page.
   private static async clearPasteboard(): Promise<void> {
     try {
       await pasteboard.getSystemPasteboard().clearData();
+      Logger.info('clearData done, the pasteboard is cleared');
     } catch (error) {
       const err: BusinessError = error as BusinessError;
-      hilog.error(DOMAIN, TAG, '%{public}s', `clearData failed, code: ${err.code}, message: ${err.message}`);
+      Logger.error(`clearData failed, code: ${err.code}, message: ${err.message}`);
     }
+  }
+
+  // Determine whether it is currently in developer mode
+  public static isDeveloperModeEnabled(context: common.UIAbilityContext): boolean {
+    try {
+      const hdcStatus =
+        settings.getValueSync(context, 'HDC_STATUS', 'unknown', settings.domainName.DEVICE_SHARED);
+      return hdcStatus === 'true';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // Determine whether the current environment is a simulator or not
+  public static isEmulator(): boolean {
+    return deviceInfo.productModel === 'emulator';
   }
 }
 ```
 
 Call the hardening and restoration APIs in the lifecycle of the assessment page. The sample code is as follows:
 
-<!-- @[assessment_page_lifecycle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/ExamPageLifecycle.ets) -->
+<!-- @[assessment_page_lifecycle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/ExamPage.ets) -->
 
 ``` TypeScript
-aboutToAppear(): void {
-  this.applyHardening();
-}
-
-aboutToDisappear(): void {
-  this.releaseHardening();
-}
-
-private applyHardening(): void {
-  const context: common.UIAbilityContext | undefined = this.getAbilityContext();
-  if (context === undefined) {
-    return;
+// ...
+  aboutToAppear(): void {
+    this.applyHardening();
+    // ...
   }
-  ExamHardeningUtil.applyHardening(context).catch((error: BusinessError) => {
-    hilog.error(DOMAIN, TAG, '%{public}s', `applyHardening failed, code: ${error.code}, message: ${error.message}`);
-  });
-}
-```
 
-For the complete implementation, see [Samples](#samples).
+  aboutToDisappear(): void {
+    // ...
+    this.releaseHardening();
+  }
+  // ...
+  private applyHardening(): void {
+    const context: common.UIAbilityContext | undefined = this.getAbilityContext();
+    if (context === undefined) {
+      return;
+    }
+    ExamHardeningUtil.applyHardening(context, this.setting).catch((error: BusinessError) => {
+      Logger.error(`applyHardening failed, code: ${error.code}, message: ${error.message}`);
+    })
+    // ...
+  }
+
+  private releaseHardening(): void {
+    const context: common.UIAbilityContext | undefined = this.getAbilityContext();
+    if (context === undefined) {
+      return;
+    }
+    // ...
+    ExamHardeningUtil.releaseHardening(context, this.setting).catch((error: BusinessError) => {
+      Logger.error(`releaseHardening failed, code: ${error.code}, message: ${error.message}`);
+    });
+  }
+  // ...
+```
 
 ## Debugging and Verification
 
