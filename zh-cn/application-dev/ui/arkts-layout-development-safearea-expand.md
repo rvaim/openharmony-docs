@@ -612,7 +612,7 @@ struct CustomTabs {
 
 ## 滚动内容的延伸与首尾避让
 
-本节分别介绍控制单个List的滚动裁剪范围、为多个List统一设置默认裁剪策略，以及随边缘操作区尺寸动态调整滚动避让。
+本节分别介绍控制单个List的滚动裁剪范围、为多个List统一设置默认裁剪策略，以及避让高度动态变化的底部操作区。
 
 ### 控制单个List的滚动裁剪范围
 
@@ -767,7 +767,7 @@ struct Rolling {
 }
 ```
 
-先将List滚到中段，再在同一位置切换裁剪模式。图14中的标题栏和输入栏的背景都延伸到了窗口边缘。左图使用ContentClipMode.CONTENT_ONLY，消息在标题栏下沿和输入栏上沿截断。右图使用ContentClipMode.SAFE_AREA，消息可以从半透明标题栏和底部输入栏下方透出，经过系统避让区域，一直显示到窗口的上下边缘。滚到首项或末项时，消息仍按安全区域的布局边界停靠。
+先将List滚动到中段，再在同一位置切换裁剪模式。图14中的标题栏和输入栏的背景都延伸到了窗口边缘。左图使用ContentClipMode.CONTENT_ONLY，消息在标题栏下沿和输入栏上沿截断。右图使用ContentClipMode.SAFE_AREA，消息可以从半透明标题栏和底部输入栏下方透出，经过系统避让区域，一直显示到窗口的上下边缘。滚动到首项或末项时，消息仍按安全区域的布局边界停靠。
 
 **图14** 聊天消息在相同滚动位置的裁剪对照
 
@@ -891,7 +891,7 @@ struct Strategy {
 | ![三列列表项统一在上下内容区边界处裁剪](figures/safe-area-guide-strategy-off.jpeg) | ![启用应用默认策略后，三列列表项均可显示到上下预留区域](figures/safe-area-guide-strategy-on.jpeg) |
 
 <!--RP1-->
-### 随边缘操作区尺寸动态调整滚动避让
+### 避让高度动态变化的底部操作区
 
 从API版本26.1.0开始，系统应用可以通过safeAreaInset实现底部操作区按自身内容高度动态占用避让空间。以下示例通过safeAreaInset、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和clipContent（ContentClipMode.SAFE_AREA）实现了操作区展开或收起时，Scroll自动按操作区实际高度调整底部避让区域的效果。
 
@@ -899,7 +899,7 @@ struct Strategy {
 
 1. 在宿主Stack上设置safeAreaInset({ bottom: ... })，由宿主Stack管理底部操作区，Scroll使用扣除操作区后的布局空间。
 2. 将Scroll的裁剪模式设为ContentClipMode.SAFE_AREA。滚动时操作区保持固定，内容可以从半透明操作区下方经过。
-3. 收起操作区并滚到末项。展开路线详情后再次滚到底。操作区增高时，Scroll的布局底边上移，末项的下沿停在新的布局底边处。
+3. 收起操作区并滚动到末项。展开路线详情后再次滚动到底部。操作区增高时，Scroll的布局底边上移，末项的下沿停在新的布局底边处。
 
 > **说明：**
 >
@@ -966,11 +966,11 @@ struct Inset {
 
 如图16所示，两次均滚动到底部对照末项与底部操作区上沿的位置：左图收起操作区时，末项停在按钮所在区域的上方；右图展开路线详情后，操作区增高，Scroll的布局底边随之抬高，末项下沿停在新的布局底边处。
 
-**图16** 动态边缘操作区收起与展开后滚到底的对照
+**图16** 动态边缘操作区收起与展开后滚动到底部的对照
 
-| 收起后滚到底 | 展开后滚到底 |
+| 收起后滚动到底部 | 展开后滚动到底部 |
 | --- | --- |
-| ![收起底部操作区并滚到底，末项停在按钮所在区域的上方](figures/safearea-inset-closed.jpeg) | ![展开路线详情并滚到底，末项随操作区上沿一起抬高](figures/safe-area-guide-inset.jpeg) |
+| ![收起底部操作区并滚动到底部，末项停在按钮所在区域的上方](figures/safearea-inset-closed.jpeg) | ![展开路线详情并滚动到底部，末项随操作区上沿一起抬高](figures/safe-area-guide-inset.jpeg) |
 <!--RP1End-->
 
 ## 多区域页面的局部延伸
