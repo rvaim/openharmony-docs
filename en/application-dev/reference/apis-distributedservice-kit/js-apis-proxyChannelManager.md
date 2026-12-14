@@ -4,7 +4,7 @@
 <!--Owner: @jzy_123-->
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=70605e9e03cc5caf912e0f5912d63f2dbde25895 translatedAt=2026-12-03T12:04:52.488Z pushedAt=2026-12-08T11:49:34.227Z nl=1 -->
 
 DSoftBus provides stable and reliable underlying channels for cross-device communication. This module is developed based on DSoftBus. It supports data exchange between phones and wearables, providing users with a seamless device interconnection experience. It also simplifies cross-device communication for developers, eliminating the need to handle underlying communication protocols and process wakeup logic. Use scenarios: During collaboration between the phone app and wearable app, if the phone app is not running in the foreground, its downlink messages are forwarded to the notification server and then sent to the wearable through the proxy module. When the wearable sends data to the phone, the proxy module can dynamically wake up the corresponding app process on the phone to receive and process the data. The core functions of this module include proxy channel management, data route management, application state awareness and wakeup, and link state monitoring.

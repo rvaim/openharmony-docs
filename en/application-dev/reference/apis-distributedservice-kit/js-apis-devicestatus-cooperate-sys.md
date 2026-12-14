@@ -4,7 +4,7 @@
 <!--Owner: @wuliangdong-->
 <!--Designer: @hanruofei-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=32dde2fd6dffcb2598d0c51c2f9b7f6855a6a800 translatedAt=2026-11-03T10:58:16.888Z pushedAt=2026-11-03T11:34:46.744Z nl=1 -->
 
 The **cooperate** module implements screen hopping for two or more networked devices to share the keyboard and mouse for collaborative operations.
