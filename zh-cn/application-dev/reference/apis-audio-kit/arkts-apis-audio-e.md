@@ -243,7 +243,7 @@
 | SAMPLE_RATE_96000 | 96000  | 采样率为96000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 | SAMPLE_RATE_176400<sup>12+</sup> | 176400  | 采样率为176400。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 | SAMPLE_RATE_192000<sup>12+</sup> | 192000  | 采样率为192000。单位为赫兹（Hz）。 <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
-| SAMPLE_RATE_384000 | 384000  | 采样率为384000。单位为赫兹（Hz）<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SAMPLE_RATE_384000 | 384000  | 采样率为384000。单位为赫兹（Hz）<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## AudioEncodingType<sup>8+</sup>
 
@@ -555,7 +555,7 @@
 | SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | 录像的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 | SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  麦克风纯净录音的音频源（系统不做任何算法处理）。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 | SOURCE_TYPE_LIVE<sup>20+</sup>     | 17 |  直播场景的音频源，在支持的设备上会提供系统回声消除能力。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
-| SOURCE_TYPE_AI_CONVERSATION | 23 | AI对话录音的音频源。录制策略优先保障语音对话交互体验，录音设备优先跟随输出设备以保证回声消除效果，建议用于连续AI对话的全双工场景（如AI语音助手）。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
+| SOURCE_TYPE_AI_CONVERSATION | 23 | AI对话录音的音频源。录制策略优先保障语音对话交互体验，录音设备优先跟随输出设备以保证回声消除效果，建议用于连续AI对话的全双工场景（如AI语音助手）。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## AudioPlaybackCaptureMode
 
