@@ -66,13 +66,14 @@ try {
     connection.pairCredibleDevice('11:22:33:44:55:66', connection.BluetoothTransport
         .TRANSPORT_BR_EDR, (err: BusinessError) => {
         if (err) {
-            console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+            console.error(`Failed to pair credible device. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('pairCredibleDevice success');
+            console.info('Succeeded in pairing credible device.');
         }
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to pair credible device. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -175,13 +176,14 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     connection.getLocalProfileUuids((err: BusinessError, data: Array<connection.ProfileUuids>) => {
         if (err) {
-            console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+            console.error(`Failed to get local profile UUIDs. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('getLocalProfileUuids, data: ' + JSON.stringify(data));
+            console.info(`Succeeded in getting local profile UUIDs, data is ${JSON.stringify(data)}.`);
         }
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to get local profile UUIDs. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -278,13 +280,14 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     connection.disconnectAllowedProfiles('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
-            console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+            console.error(`Failed to disconnect allowed profiles. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('disconnectAllowedProfiles success');
+            console.info('Succeeded in disconnecting allowed profiles.');
         }
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to disconnect allowed profiles. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -736,12 +739,13 @@ try {
         "deviceRole": connection.DeviceRole.DEVICE_ROLE_PERIPHERAL_ONLY
     };
     connection.startPairOutOfBand('11:22:33:44:55:66', transport, null, oobData).then(() => {
-        console.info('startPairOutOfBand success');
-    }, (err: BusinessError) => {
-        console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+        console.info('Succeeded in starting pairing out of band.');
+    }).catch((err: BusinessError) => {
+        console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

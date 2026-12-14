@@ -3204,14 +3204,14 @@ import { ble, constant } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
 function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
-    console.info('bluetooth connect state changed');
+    console.info('Succeeded in receiving BLE connection state change.');
     let connectState: ble.ProfileConnectionState = state.state;
     if (connectState == constant.ProfileConnectionState.STATE_CONNECTED) {
         gattClient.getDeviceName((err: BusinessError, data: string)=> {
             if (err) {
-                console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+                console.error(`Failed to get device name. Code: ${err.code}, message: ${err.message}`);
             } else {
-                console.info('device name: ' + JSON.stringify(data));
+                console.info(`Succeeded in getting device name, device name is ${JSON.stringify(data)}.`);
             }
         });
     }
@@ -3220,8 +3220,9 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 try {
     gattClient.on('BLEConnectionStateChange', ConnectStateChanged);
     gattClient.connect();
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to connect to device. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -4128,13 +4129,14 @@ try {
     gattClient.connect();
     gattClient.getRssiValue((err: BusinessError, data: number)=> {
         if (err) {
-            console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+            console.error(`Failed to get RSSI. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('rssi value: ' + JSON.stringify(data));
+            console.info(`Succeeded in getting RSSI, RSSI is ${JSON.stringify(data)}.`);
         }
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to get RSSI. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
