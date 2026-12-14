@@ -19,6 +19,25 @@ import { bas } from '@kit.ConnectivityKit';
 ```
 
 
+## BluetoothAddress
+
+type BluetoothAddress = common.BluetoothAddress
+
+描述蓝牙设备地址信息的参数结构，包括地址与地址类型。
+
+**起始版本**：26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+| 类型                  | 说明                  |
+| ------------------- | ------------------- |
+| [common.BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 蓝牙设备的地址信息。 |
+
+
 ## bas.isBasSupported
 
 isBasSupported(): boolean
@@ -45,7 +64,7 @@ isBasSupported(): boolean
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs.                 |
+|202 | Permission verification failed. A non-system application calls a system API.                 |
 |2900099 | Operation failed.                        |
 
 **示例**：
@@ -64,7 +83,7 @@ try {
 
 getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&gt;
 
-查询远端设备的电量信息。
+查询远端设备的电量信息。使用Promise异步回调。
 - 使用此接口前建议使用[isBasSupported](#basisbassupported)查询本机是否支持获取远端设备的电量。
 - 只有支持蓝牙标准协议定义的电量服务（UUID：0000180F-0000-1000-8000-00805F9B34FB）的BLE远端设备才支持获取电量信息。
 - 对端蓝牙设备的电量信息变更通过[onBatteryChange](#basonbatterychange)的回调结果获取。
@@ -84,7 +103,7 @@ getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&g
 
 | 参数名            | 类型                                      | 必填   | 说明                  |
 | -------------- | --------------------------------------- | ---- | ------------------- |
-| deviceId | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 是    | 表示远端设备的地址信息。<br>- BluetoothAddress中的address、addressType、rawAddressType均为必选参数。 |
+| deviceId | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 是    | 表示远端设备的地址信息。<br>本接口要求BluetoothAddress中的address、addressType和rawAddressType三个字段均需填写。 |
 
 **返回值**：
 
@@ -98,12 +117,12 @@ getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&g
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
-|801 | Capability not supported. Only can be called on phone, tablet, and 2in1 devices. Failed to call the API when the short-range chip is not inserted on 2in1 device.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.             |
 |2900003 | Bluetooth disabled.                |
-|2900004 | Remote device profile not supported.                |
+|2900004 | Remote Device profile not supported.                |
 |2900099 | Operation failed.              |
 |2901003 | Connection not established.                |
 
@@ -158,9 +177,9 @@ onBatteryChange(callback: Callback&lt;BatteryInfo&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
 **示例**：
@@ -207,9 +226,9 @@ offBatteryChange(callback?: Callback&lt;BatteryInfo&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
 **示例**：
