@@ -2089,7 +2089,7 @@ let params: huks.HuksParam[] = [{
   value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_UNWRAP,
 }];
 
-let encapData = new Uint8Array(784);
+let encapData = new Uint8Array(1088);
 
 try {
   huks.decapsulate(keyAlias, params, encapData).then((data: huks.HuksReturnResult) => {

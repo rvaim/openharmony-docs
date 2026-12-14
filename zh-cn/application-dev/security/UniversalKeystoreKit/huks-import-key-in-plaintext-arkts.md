@@ -253,7 +253,7 @@ async function testImport() {
 
 ```ts
 import { huks } from '@kit.UniversalKeystoreKit';
-import { BusinessError } from "@kit.BasicServicesKit";
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let keyAlias = 'AES256Alias_sample';
 let keyProperties: Array<huks.HuksParam> = [{
