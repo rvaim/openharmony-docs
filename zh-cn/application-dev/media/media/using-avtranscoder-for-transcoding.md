@@ -198,6 +198,7 @@ export class AVTranscoderDemo {
      fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 封装格式。
      videoBitrate: 200000, // 视频比特率。
      videoCodec: media.CodecMimeType.VIDEO_AVC, // 视频编码格式。
+   // ...
    };
    ```
 
