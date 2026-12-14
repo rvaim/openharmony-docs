@@ -225,15 +225,11 @@ Button('Click Me')
 
 **可能原因**
 
-[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数的作用是为材质滤镜[materialFilter](../reference/apis-arkui/arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)再混合一层纯色效果。该颜色需要带有一定的透明度值，如果传入纯不透明颜色（如`Color.Red`或`'#FFFF0000'`），会遮挡材质滤镜效果。
+[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数在高算力和中算力设备上，作用是为材质滤镜[materialFilter](../reference/apis-arkui/arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)再混合一层纯色效果，该颜色需要带有一定的透明度值，如果传入纯不透明颜色（如`Color.Red`或`'#FFFF0000'`），会遮挡材质滤镜效果；在低算力设备上，该参数作为背景色[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)属性值生效，不存在遮挡材质滤镜的问题。
 
 **解决措施**
 
 为[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)传入带有透明度的颜色值。
-
-> **说明：**
->
-> [materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数对所有档位的算力设备均生效。在高算力和中算力设备上，该参数为材质滤镜再混合一层纯色效果；在低算力设备上，该参数作为背景色[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)属性值。
 
 **代码示例**
 
@@ -455,7 +451,7 @@ Column() {
 
 **可能原因**
 
-将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为undefined，表示恢复为组件默认的沉浸光感效果，并非关闭沉浸光感。对于默认开启沉浸光感的组件（如[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下的[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)），设置为undefined后组件恢复默认效果，沉浸光感效果仍然存在。uiMaterial.Material.empty才是关闭沉浸光感效果。
+将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为undefined，表示恢复为组件默认的沉浸光感效果，并非关闭沉浸光感。对于默认开启沉浸光感的组件（如[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下的[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)），设置为undefined后组件恢复默认效果，沉浸光感效果仍然存在。
 
 **解决措施**
 

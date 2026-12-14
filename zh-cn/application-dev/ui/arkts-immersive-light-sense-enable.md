@@ -61,8 +61,6 @@
 
 关闭沉浸光感有以下几种方式：
 
-1. 组件级关闭：在组件上设置[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)，关闭该组件的沉浸光感效果。无论该效果来源于应用级开启、组件级开启还是默认开启，均可通过该操作关闭。该操作仅作用于当前组件，不改变应用级开关配置，如需全局关闭沉浸光感，请使用应用级关闭方式。需要注意的是，部分组件的沉浸式系统材质由多个独立接口分别控制。以Select为例，其下拉按钮和下拉菜单的沉浸式系统材质分别通过[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)和[menuSystemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)接口控制，两者相互独立、可分别开启或关闭。
+1. 组件级关闭：在组件上设置[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)，关闭该组件的沉浸光感效果；uiMaterial.Material.empty与将systemMaterial属性设置为undefined的区别，请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md#将systemmaterial属性设置为undefined后沉浸光感效果未关闭)。无论该效果来源于应用级开启、组件级开启还是默认开启，均可通过该操作关闭；该操作仅作用于当前组件，不改变应用级开关配置，如需全局关闭沉浸光感，请使用应用级关闭方式。需要注意的是，部分组件的沉浸式系统材质由多个独立接口分别控制，关闭时需分别通过对应接口操作。以Select为例，其下拉按钮和下拉菜单的沉浸式系统材质分别通过[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)和[menuSystemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)接口控制，需分别关闭。
 
 2. 应用级关闭：将[module.json5](../quick-start/module-configuration-file.md)中应用级开关的value字段设置为disable，会全局禁用沉浸光感，应用级与组件级开启的沉浸光感效果均不生效。
-
-关于[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)与将systemMaterial属性设置为undefined的区别，请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md#将systemmaterial属性设置为undefined后沉浸光感效果未关闭)。

@@ -1322,7 +1322,7 @@ systemMaterial(material: SystemUiMaterial \| undefined): T
 
 | 参数名 | 类型                            | 必填 | 说明                                                         |
 | ------ | ------------------------------- | ---- | ------------------------------------------------------------ |
-| material  | [SystemUiMaterial](#systemuimaterial) &nbsp;\|&nbsp; undefined  | 是   | 组件的系统材质对象。仅在支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[isImmersiveMaterialSupported](../arkts-apis-uimaterial.md#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。设置为undefined时恢复为无材质的效果，若同时设置了材质对象影响的通用属性，会恢复至对应通用属性设置的值，冲突的属性由材质对象决定，参考[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial)。<br>**说明：**<br>不同设备算力等级下，材质效果的属性影响有差异，详见上方说明。  |
+| material  | [SystemUiMaterial](#systemuimaterial) &nbsp;\|&nbsp; undefined  | 是   | 组件的系统材质对象。仅在支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[isImmersiveMaterialSupported](../arkts-apis-uimaterial.md#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。设置为undefined时恢复为无材质的效果，若同时设置了材质对象影响的通用属性，会恢复至对应通用属性设置的值，冲突的属性由材质对象决定，参考[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial)。如需关闭组件的沉浸光感效果，应设置为[uiMaterial.Material.empty](../arkts-apis-uimaterial.md#empty)，两者的区别请参考[将systemMaterial属性设置为undefined后沉浸光感效果未关闭](../../../ui/arkts-immersive-light-sense-faq.md#将systemmaterial属性设置为undefined后沉浸光感效果未关闭)。<br>**说明：**<br>不同设备算力等级下，材质效果的属性影响有差异，详见上方说明。  |
 
 **返回值：**
 
