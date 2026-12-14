@@ -6,7 +6,7 @@
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=90bccdabb917cb4284c63a3121ecf7aeefe0689b translatedAt=2026-12-02T08:35:05.163Z nl=2 -->
+<!-- md-trans-meta sourceCommit=2e311d414c4202d72ccb3e7c4e2eb75e06e3877a translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Introduction
 
@@ -51,6 +51,8 @@ Cross-device connection management is built on a distributed component managemen
 - This feature is supported only on devices whose API version is 18 or later.
 
 - When devices are logged in with the same account, collaboration is supported between applications with the same or different bundle names. When devices are logged in with different accounts, the system verifies the application AppID, and collaboration is supported only between applications with the same AppID.
+
+- When you initiate a collaborative connection to a Car device from a phone or another device, it connects to the app in the user space of the car's center display by default. You cannot target an app in another user space, such as one associated with a passenger or rear-seat display.
 
 - The byte stream, image, and transport stream capabilities are supported only for system applications.
 

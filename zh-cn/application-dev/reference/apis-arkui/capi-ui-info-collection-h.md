@@ -158,8 +158,8 @@ enum OH_ArkUI_NativeModule_UIContentChangeIgnoreType
 
 | 枚举项 | 描述 |
 | -- | -- |
-| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLBY = 1U \<\< 0 | 按指定偏移量滚动（[scrollBy](arkui-ts/ts-container-scroll.md#scrollby9)）的事件。 |
-| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLTO = 1U \<\< 1 | 滚动到指定位置（[scrollTo](arkui-ts/ts-container-scroll.md#scrollto)）的事件。 |
+| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLBY = 1U \<\< 0 | 按指定偏移量滚动（[scrollBy()](arkui-ts/ts-container-scroll.md#scrollby9)）的事件。 |
+| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLTO = 1U \<\< 1 | 滚动到指定位置（[scrollTo()](arkui-ts/ts-container-scroll.md#scrollto)）的事件。 |
 | OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_TOAST = 1U \<\< 2 | Toast提示事件。 |
 
 ### OH_ArkUI_NativeModule_UIContentChangeEventType

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=6ee20a6d1bd911cc3e2f3187feaf5d9741b93ae0 translatedAt=2026-11-09T08:52:17.371Z nl=1 -->
+<!-- md-trans-meta sourceCommit=508123797379e708350bf4130ec92faf79be5749 translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
 ## Introduction
 
@@ -123,9 +123,9 @@ static napi_value CreateTypeError(napi_env env, napi_callback_info info)
 {
     // Construct errorCode and errorMessage.
     napi_value errorCode = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
+    napi_create_string_utf8(env, "napi_create_type_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
     napi_value errorMessage = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
+    napi_create_string_utf8(env, "napi_create_type_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
     napi_value error = nullptr;
     napi_create_type_error(env, errorCode, errorMessage, &error);
     return error;
@@ -145,10 +145,11 @@ ArkTS code:
 <!-- @[ark_napi_create_type_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIError/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
+// napi_create_type_error
 try {
   // ...
   throw testNapi.createTypeError();
-} catch (error) { // napi_create_type_error
+} catch (error) {
   hilog.error(0x0000, 'testTag',
     'Test Node-API napi_create_type_error errorCode: %{public}s, errorMessage %{public}s', error.code,
     error.message);
@@ -170,9 +171,9 @@ static napi_value CreateRangeError(napi_env env, napi_callback_info info)
 {
     // Construct errorCode and errorMessage.
     napi_value errorCode = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
+    napi_create_string_utf8(env, "napi_create_range_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
     napi_value errorMessage = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
+    napi_create_string_utf8(env, "napi_create_range_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
     napi_value error = nullptr;
     napi_create_range_error(env, errorCode, errorMessage, &error);
     return error;
@@ -337,7 +338,7 @@ try {
 
 ### napi_throw_business_error
 
-[napi_throw_business_error](../reference/native-lib/napi.md#napi_throw_business_error) throws an ArkTS `Error` with text information, where the `code` property of the error object is of the `number` type. This API throws a native `Error` object, not a `BusinessError` object declared in the ArkTS SDK.
+Since API version 23, [napi_throw_business_error](../reference/native-lib/napi.md#napi_throw_business_error) throws an ArkTS `Error` with text information, where the `code` property of the error object is of the `number` type. This API throws a native `Error` object, not a `BusinessError` object declared in the ArkTS SDK.
 
 CPP code:
 
@@ -608,7 +609,7 @@ CPP code:
 static napi_value GetAndClearLastException(napi_env env, napi_callback_info info)
 {
     // Throw an error.
-    napi_throw_error(env, "napi_create_error errorCode", "napi_create_error errorMessage");
+    napi_throw_error(env, "napi_throw_error errorCode", "napi_throw_error errorMessage");
     // Call napi_get_and_clear_last_exception to obtain and clear the last unhandled exception. This API can be called even if there are suspended ArkTS exceptions.
     napi_value result = nullptr;
     napi_status status = napi_get_and_clear_last_exception(env, &result);
@@ -655,7 +656,7 @@ static napi_value IsExceptionPending(napi_env env, napi_callback_info info)
     napi_status status;
     bool isExceptionPending = false;
     // Perform operations that may cause an error.
-    napi_throw_error(env, "napi_create_error errorCode", "napi_create_error errorMessage");
+    napi_throw_error(env, "napi_throw_error errorCode", "napi_throw_error errorMessage");
     // Check whether there is a pending exception.
     status = napi_is_exception_pending(env, &isExceptionPending);
     if (status != napi_ok) {
@@ -723,7 +724,7 @@ static napi_value FatalError(napi_env env, napi_callback_info info)
     bool errorCondition = true;
     if (errorCondition) {
         // Create a fatal error.
-        napi_fatal_error("napi_fatal_error test", NAPI_AUTO_LENGTH, "napi_create_error errorMessage", NAPI_AUTO_LENGTH);
+        napi_fatal_error("napi_fatal_error test", NAPI_AUTO_LENGTH, "napi_fatal_error errorMessage", NAPI_AUTO_LENGTH);
     }
     return nullptr;
 }

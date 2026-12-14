@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=23d7ff60c67cd3075712762902e4e8f21f8c70ac translatedAt=2026-11-09T08:52:17.352Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 To implement cross-language interaction using JSVM-API, you need to register and load modules based on the JSVM-API mechanism first.
 

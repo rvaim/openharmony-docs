@@ -5,7 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=33898b66eb6c0bf66810bb0d90faa36b55a4ad07 translatedAt=2026-09-03T04:20:45.310Z pushedAt=2026-09-10T01:53:49.001Z -->
+<!-- md-trans-meta sourceCommit=929cb053abb8e1835779a4783f90dad90a9d7bf4 translatedAt=2026-12-07T12:01:55.689Z pushedAt=2026-12-08T08:39:44.495Z nl=1 -->
 
 The **PluginComponent** allows an application to display external UI from another application. It applies to scenarios where UI components need to be reused across applications, such as embedding pages or widgets of other applications to implement UI collaboration and data interaction between applications. To implement updates through inter-process communication (IPC), see [@ohos.pluginComponent](../js-apis-plugincomponent.md).
 
@@ -83,7 +83,7 @@ The width and height of the component must be explicitly set to non-zero valid v
 >
 > 1. Use an absolute path. In this case, set **source** to the absolute path of the template and leave **bundleName** blank. This mode is not recommended as it is applicable only to standalone templates that do not need to load resources.
 >
-> 2. Use an application package. In this case, set **bundleName** to the application bundle name and **source** to the relative path of the HAP file template. In the multi-HAP scenario, a HAP file is identified based on its relative path and name.
+> 2. Use an application bundle. In this case, set **bundleName** to the application bundle name and **source** to the relative path of the HAP file template. In the multi-HAP scenario, a HAP file is identified based on its relative path and name.
 >
 >  Example: **{source: 'pages/PluginProviderExample.ets&entry', bundleName: 'com.example.provider'}**
 >
@@ -141,6 +141,8 @@ Invoked when an error occurs.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
 
 | Name     | Type         | Mandatory      | Description                        |
 | -------- | ------------------| ------ | --------------------------- |

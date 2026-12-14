@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-09-01T03:20:32.598Z pushedAt=2026-09-02T01:44:19.417Z -->
+<!-- md-trans-meta sourceCommit=1aabe5cefa2e796ccc5dff047ed5cae026961d7d translatedAt=2026-12-04T11:24:45.932Z pushedAt=2026-12-07T06:20:04.717Z nl=1 -->
 
 The **mediaquery** module provides different styles for different media types.
 
@@ -31,7 +31,7 @@ matchMediaSync(condition: string): MediaQueryListener
 
 Sets the media query condition. This API returns the corresponding media query listener.
 
-> **NOTE**
+> **NOTE** 
 >
 > - This API is supported since API version 7 and deprecated since API version 18. You are advised to use [matchMediaSync](arkts-apis-uicontext-mediaquery.md#matchmediasync) instead. Before calling this API, you need to obtain the [MediaQuery](arkts-apis-uicontext-mediaquery.md) object using the [getMediaQuery](arkts-apis-uicontext-uicontext.md#getmediaquery) method in [UIContext](arkts-apis-uicontext-uicontext.md).
 >
@@ -43,19 +43,19 @@ Sets the media query condition. This API returns the corresponding media query l
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type  | Mandatory| Description                                                        |
 | --------- | ------ | ---- | ------------------------------------------------------------ |
 | condition | string | Yes  | Media query condition. For details, see [Syntax](../../ui/arkts-layout-development-media-query.md#syntax).|
 
-**Return value**
+**Return value** 
 
 | Type              | Description                                        |
 | ------------------ | -------------------------------------------- |
 | [MediaQueryListener](#mediaquerylistener) | Media query listener, which is used to register or unregister the listening callback.|
 
-**Example**
+**Example** 
 
 ```ts
 import { mediaquery } from '@kit.ArkUI';
@@ -83,7 +83,7 @@ on(type: 'change', callback: Callback&lt;MediaQueryResult&gt;): void
 
 Registers a media query listener. The callback is triggered when the media attributes change.
 
-> **NOTE**
+> **NOTE** 
 >
 > The **on** or **off** function cannot be called in the registered callback.
 
@@ -93,14 +93,14 @@ Registers a media query listener. The callback is triggered when the media attri
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                 | Mandatory| Description                    |
 | -------- | ----------------------------------------------------- | ---- | ------------------------ |
 | type     | string                                                | Yes  | Listener type. The value is fixed at **'change'**.|
 | callback | Callback&lt;[MediaQueryResult](#mediaqueryresult)&gt; | Yes  | Callback registered with media query.    |
 
-**Example**
+**Example** 
 
   For details, see [off('change')](#offchange).
 
@@ -116,7 +116,7 @@ Unregisters a media query listener, so that no callback is triggered when the me
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                            | Mandatory| Description                                                      |
 | -------- | -------------------------------- | ---- | ---------------------------------------------------------- |
@@ -130,7 +130,7 @@ Unregisters a media query listener, so that no callback is triggered when the me
 ```ts
 import { mediaquery } from '@kit.ArkUI';
 
-let listener: mediaquery.MediaQueryListener = mediaquery.matchMediaSync('(orientation: landscape)'); // Listen for landscape events.
+let listener: mediaquery.MediaQueryListener = this.getUIContext().getMediaQuery().matchMediaSync('(orientation: landscape)'); // Listen for landscape events.
 function onPortrait(mediaQueryResult:mediaquery.MediaQueryResult) {
   if (mediaQueryResult.matches) {
     // do something here

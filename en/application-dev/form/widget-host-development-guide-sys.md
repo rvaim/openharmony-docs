@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=e2b592352d8b1aae238b18c2bfffb8223b546681 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f01d818fa17e41f861fa0c365609d005fd61a1c8 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Widget Overview
 
@@ -90,6 +90,8 @@ struct formHostSample {
     '4*4',
     '1*1',
     '6*4',
+    '2*1',
+    '4*2',
   ]
   // Simulate the widget sizes.
   static FORM_SIZE = [
@@ -99,6 +101,8 @@ struct formHostSample {
     [240, 240], // 4*4
     [60, 60], // 1*1
     [240, 360],// 6*4
+    [60, 120], // 2*1
+    [120, 240], // 4*2
   ]
   // Replace $r('app.string.Host') with the actual resource file. In this example, the value of the resource file is "Widget host".
   @State message: Resource | string = $r('app.string.Host');

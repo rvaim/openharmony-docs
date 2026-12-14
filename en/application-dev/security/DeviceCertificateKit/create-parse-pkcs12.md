@@ -6,11 +6,11 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:36:42.184Z pushedAt=2026-11-20T06:06:31.732Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:58:37.780Z pushedAt=2026-12-11T08:47:49.967Z nl=1 -->
 
-Certificates with PKCS #12 can be parsed since API version 18.
+Starting from API version 18, parsing of PKCS #12 certificates is supported.
 
-Certificates with PKCS #12 can be created since API version 21.
+Starting from API version 21, creating PKCS #12 certificates is supported.
 
 PKCS #12 is a standard format for storing and transmitting user private keys, certificates, and their associated certificate chains. Protected by a password, this format packages multiple cryptographic objects into an encrypted container file, supporting the storage of private keys, public key certificates, certificate authority certificates, and other related cryptographic data. PKCS #12 is widely used in scenarios such as secure storage of digital certificates, cross-platform transmission, and certificate backup, and is one of the important standards for implementing certificate management and PKI applications.
 
@@ -21,9 +21,9 @@ PKCS #12 is a standard format for storing and transmitting user private keys, ce
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. Call [cert.createPkcs12](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatepkcs1221) to create a PKCS #12 file.
+2. Call [cert.createPkcs12()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatepkcs1221) to create a PKCS #12 file.
 
-3. Call [cert.parsePkcs12](../../reference/apis-device-certificate-kit/js-apis-cert.md#certparsepkcs1218) to parse the PKCS #12 file.
+3. Call [cert.parsePkcs12()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certparsepkcs1218) to parse the PKCS #12 file.
 
 - Example (using asynchronous APIs):
 

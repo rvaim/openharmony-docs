@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=06839cccfa52dea4fd20bbd1fd00ca7c4e322066 translatedAt=2026-11-20T08:44:44.928Z pushedAt=2026-11-23T07:42:10.679Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-11T06:45:07.684Z pushedAt=2026-12-11T08:51:57.187Z nl=1 -->
 
 > **NOTE**
 >
@@ -476,7 +476,7 @@ Checks whether this **TextMenuItemId** object is the same as another **TextMenuI
 | id | [TextMenuItemId](#textmenuitemid12) |  No   | No  | Menu ID.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
 | labelInfo<sup>15+</sup> | [ResourceStr](ts-types.md#resourcestr) | No   | Yes | Shortcut key hint.<br>This field is supported only on 2-in-1 devices.<br>Default value: undefined, which means no shortcut key hint is displayed.<br>**Atomic service API:** This API can be used in atomic services since API version 15. |
 
-## EditMenuOptions
+## EditMenuOptions<sup>12+</sup>
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1360,8 +1360,6 @@ Configures the line spacing of text and whether it applies only between lines.
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters** 
 
 | Name| Type                                                        | Read-Only| Optional| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---- | ---------------- |

@@ -13,7 +13,7 @@ status: active
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
  <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=1420c0f22062747b55dcf8f41f45f880c97c9846 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 When implementing audio playback, you may encounter issues such as failure to create or start a playback instance, or silent playback. This document describes common symptoms, related background knowledge, and troubleshooting methods for silent playback scenarios, and provides sample code and troubleshooting procedures.
 
@@ -85,7 +85,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
 
    - `start` result: Confirm that the `OH_AudioRenderer_Start` API is called successfully.
    - Current state: You can call `OH_AudioRenderer_GetCurrentState` to obtain the current audio stream state.
-   - State change: If the state does not enter `STATE_RUNNING`, print the current state and check whether the state is `STATE_PREPARED`, `STATE_PAUSED`, or `STATE_STOPPED` before calling `OH_AudioRenderer_Start` to start the instance. Starting the instance in a state other than those listed above will also cause the start to fail.
+   - State change: If the state does not enter `STATE_RUNNING`, print the current state and check whether the state is `AUDIOSTREAM_STATE_PREPARED`, `AUDIOSTREAM_STATE_PAUSED`, or `AUDIOSTREAM_STATE_STOPPED` before calling `OH_AudioRenderer_Start` to start the instance. Starting the instance in a state other than those listed above will also cause the start to fail.
    - Premature release: Verify that `OH_AudioRenderer_Pause`, `OH_AudioRenderer_Stop`, or `OH_AudioRenderer_Release` is not called after starting the instance, which would transition the instance to a non-running state.
 
 3. If the `OH_AudioRenderer_OnWriteDataCallback` playback data callback is not received, check the callback registration and object lifecycle.
@@ -93,7 +93,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
    The check items are as follows:
 
    - Registration timing: Verify that `OH_AudioStreamBuilder_SetRendererWriteDataCallback` is called to register the callback after the playback instance is successfully created.
-   - Running state: Verify that the playback instance has entered `STATE_RUNNING`.
+   - Running state: Verify that the playback instance has entered `AUDIOSTREAM_STATE_RUNNING`.
    - Object lifecycle: If the playback instance is in the running state but no callback is received, ensure that the playback instance has not been released prematurely by the page lifecycle, route switching, or service cleanup logic.
    - Callback duration: Ensure that no time-consuming tasks such as complex audio effect processing or large file write/merge operations are performed in the `OH_AudioRenderer_OnWriteDataCallback` callback, and that the callback does not take too long to return, to avoid blocking the next data callback.
 

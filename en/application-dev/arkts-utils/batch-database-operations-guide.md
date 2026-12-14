@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Provides development guidance for batch data write-to-database scenarios: frequent database operations are handled with TaskPool, bulk data operations leverage Sendable object reference passing to avoid serialization overhead, and the Sendable refactoring and bulk persistence implementation for complex class instance objects are also covered."
-keywords: [batch database operation, TaskPool, Sendable, bulk data, database write, relationalStore, reference passing, serialization overhead]
+kits: ["ArkTS Kit"]
+description: "Provides development guidance for the batch data write to database scenario: frequent database operations are handled with TaskPool, large-capacity data operations use Sendable object reference passing to avoid serialization overhead, and the Sendable transformation and batch write to database implementation of complex class instance objects are covered."
+keywords: [batch database operation, TaskPool, Sendable, large-capacity data, database write, relationalStore, reference passing, serialization overhead]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:25:24.092Z pushedAt=2026-11-11T07:59:50.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:42:52.290Z pushedAt=2026-12-11T06:53:08.392Z nl=1 -->
 
 ## Using TaskPool for Frequent Database Operations
 
@@ -43,12 +43,12 @@ async function create(context: Context) {
   console.info(`Get Store.db successfully!`);
 
   // Create the table.
-  const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
-    'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
-    'name TEXT NOT NULL, ' +
-    'age INTEGER, ' +
-    'salary REAL, ' +
-    'blobType BLOB)';
+  const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS test (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER,
+    salary REAL,
+    blobType BLOB)`;
   await store.executeSql(CREATE_TABLE_SQL);
   console.info(`Create table test successfully!`);
 }
@@ -210,12 +210,12 @@ When handling large volumes of database data, cross-thread data transfer may sti
      console.info(`Get Store.db successfully!`);
    
      // Create the table
-     const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
-       'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
-       'name TEXT NOT NULL, ' +
-       'age INTEGER, ' +
-       'salary REAL, ' +
-       'blobType BLOB)';
+     const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS test (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       name TEXT NOT NULL,
+       age INTEGER,
+       salary REAL,
+       blobType BLOB)`;
      await store.executeSql(CREATE_TABLE_SQL);
      console.info(`Create table test successfully!`);
    }
@@ -422,12 +422,12 @@ For complex regular class instances, you can first wrap the relevant database da
        console.info('Get Store.db successfully!');
    
        // Create a table.
-       const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
-         'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
-         'name TEXT NOT NULL, ' +
-         'age INTEGER, ' +
-         'salary REAL, ' +
-         'blobType BLOB)';
+       const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS test (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         name TEXT NOT NULL,
+         age INTEGER,
+         salary REAL,
+         blobType BLOB)`;
        await store.executeSql(CREATE_TABLE_SQL);
        console.info('Create table test successfully!');
        return true;

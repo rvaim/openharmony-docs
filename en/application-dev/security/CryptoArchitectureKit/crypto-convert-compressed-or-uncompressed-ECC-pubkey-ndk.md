@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T03:36:21.842Z pushedAt=2026-10-30T07:00:04.531Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:31:55.286Z pushedAt=2026-12-10T06:05:33.636Z nl=1 -->
 
 You can generate a public key object [PubKey](../../reference/apis-crypto-architecture-kit/capi-cryptoasymkeyapi-oh-cryptopubkey.md) from ECC public key data or obtain the ECC public key data from a public key (**PubKey**) object.
 
@@ -23,13 +23,13 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 ##  Converting Uncompressed Public Key Data to Compressed Public Key Data
 
-1. Specify uncompressed ECC public key data of the uint8_t type and encapsulate the data into a [Crypto_DataBlob](../../reference/apis-crypto-architecture-kit/capi-cryptocommonapi-crypto-datablob.md) object.
+1. Specify the ECC uncompressed public key data of the `uint8_t` type and encapsulate it into [Crypto_DataBlob](../../reference/apis-crypto-architecture-kit/capi-cryptocommonapi-crypto-datablob.md). This example passes in an uncompressed public key.
 
-   The public key and private key can be passed separately. In this example, the non-compressed public key is passed.
+2. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and specify the string parameter 'ECC_BrainPoolP256r1' to create an asymmetric key generator (OH_CryptoAsymKeyGenerator) with the key algorithm ECC and a key length of 256 bits.
 
-2. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter `'ECC_BrainPoolP256r1'` to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) with the ECC algorithm and a key length of 256 bits.
-3. Call [OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) and pass the encapsulated [Crypto_DataBlob](../../reference/apis-crypto-architecture-kit/capi-cryptocommonapi-crypto-datablob.md) to generate an asymmetric key object (**OH_CryptoKeyPair**).
-4. Call [OH_CryptoPubKey_Encode](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptopubkey_encode) with the parameter set to **'X509|COMPRESSED'** to obtain the byte stream of the compressed public key data.
+3. Call [OH_CryptoAsymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) and pass in the encapsulated Crypto_DataBlob to generate an asymmetric key object (OH_CryptoKeyPair).
+
+4. Call [OH_CryptoPubKey_Encode()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptopubkey_encode), set the parameter to 'X509|COMPRESSED', and obtain the byte stream of the compressed public key data.
 
 <!-- @[convert_ecc_uncompressed_pub_keypair](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/ECCCompressPublicKeyFormatConversion/entry/src/main/cpp/types/project/specifyUncompressedPublicKey.cpp) -->
 
@@ -37,7 +37,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "CryptoArchitectureKit/crypto_common.h"
 #include "CryptoArchitectureKit/crypto_asym_key.h"
 
-OH_Crypto_ErrCode doTestEccDataConvert()
+OH_Crypto_ErrCode DoTestEccDataConvert()
 {
     OH_CryptoAsymKeyGenerator *generator = nullptr;
     OH_CryptoKeyPair *keyPair = nullptr;

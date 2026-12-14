@@ -90,7 +90,7 @@ onReceive(callback: ReceiveCallback)
 
 | 参数名                       | 类型   | 必填 | 说明                                                         |
 | ---------------------------- | ------ | ------ | ------------------------------------------------------- |
-| callback | [ReceiveCallback](#receivecallback18) | 是 | 回调函数，返回收到的来自被拉起的Ability的数据。API version 18之前的版本，callback的类型为[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<Record\<string, Object\>\>。 |
+| callback | [ReceiveCallback](#receivecallback18) | 是 | 回调函数，返回收到的来自被拉起的Ability的数据。API version 18之前的版本，callback的类型为[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<{ [key: string]: Object }\>。 |
 
 ### onResult<sup>(deprecated)</sup>
 

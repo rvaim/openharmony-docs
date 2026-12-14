@@ -13,15 +13,13 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.404Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Generics are a powerful type system feature in ArkTS that allows type parameters in function, class, and interface definitions, enabling code reuse and type safety.
 
-## Basic Concepts of Generics
+## Definition and Core Value of Generics
 
-### Definition and Core Value of Generics
-
-Generics parameterize types so that a single piece of code works with multiple types while preserving compile-time type safety. The compiler checks the type arguments at call sites and then erases them, combining reusability, type inference, and zero runtime overhead.
+Generics parameterize types so that one implementation works with multiple types while retaining compile-time type safety. The compiler checks type arguments at call sites and then erases them, providing type inference with no runtime overhead. Type erasure means type parameters are unavailable at runtime and cannot be checked with `instanceof`. To distinguish types at runtime, explicitly pass a type identifier or a similar parameter.
 
 <!-- @[generics_introduction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
@@ -198,7 +196,6 @@ console.info(`${uppercased.join(', ')}`); // 'A, B, C'
 ```
 
 ## Generic Classes and Generic Interfaces
-<a id="generic-classes"></a>
 
 Generic classes create type-safe classes that support multiple data types. Generic interfaces introduce type parameters into contract definitions, allowing one interface to accommodate multiple data types. They are commonly used for abstractions such as callbacks and repositories.
 
@@ -241,17 +238,17 @@ console.info(`${stringContainer.getValue()}`); // 'World'
 
 ### Properties and Methods in Generic Classes
 
-The properties and methods of a generic class can use type parameters to implement type-safe containers and operations. For example, `add(item: T)` of `GenericCollection<T>` ensures that only elements of type `T` can be added, and the return value of `get(index: number): T` is automatically inferred as type `T` without type assertion.
+Generic class properties and methods can use type parameters to implement type-safe containers and operations. For example, `GenericCollection<T>` uses `add(item: T)` to accept only items of type `T`. The result of `get(index: number): T | undefined` is inferred as `T | undefined` without a type assertion. It returns `undefined` for an out-of-bounds index. Check the result before use, or provide a default value with `??`.
 
 <!-- @[generic_collection_class](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
 ``` TypeScript
 class GenericCollection<T> {
-  // Generic property.
+  // Generic property
   private items: T[] = [];
-  public count: number = 0;
+  private count: number = 0;
   
-  // Generic method.
+  // Generic method
   public add(item: T): void {
     this.items.push(item);
     this.count++;
@@ -275,7 +272,11 @@ class GenericCollection<T> {
     return this.items;
   }
   
-  // Generic method returning a generic type.
+  public getCount(): number {
+    return this.count;
+  }
+  
+  // A generic method returns a generic type.
   public filter(predicate: (item: T) => boolean): GenericCollection<T> {
     let filtered = new GenericCollection<T>();
     this.items.forEach((item: T): void => {
@@ -294,7 +295,7 @@ collection.add(3);
 collection.add(4);
 collection.add(5);
 
-console.info(`${collection.count}`); // 5
+console.info(`${collection.getCount()}`); // 5
 console.info(`${collection.get(0)}`); // 1
 
 let evenNumbers: GenericCollection<number> = collection.filter((n: number): boolean => n % 2 === 0);
@@ -376,7 +377,7 @@ class Triple<A, B, C> {
 
 let triple: Triple<string, number, boolean> = new Triple<string, number, boolean>('Hello', 42, true);
 let tripleValues: [string, number, boolean] = triple.toArray();
-console.info(`${tripleValues[0]}, ${tripleValues[1]}, ${tripleValues[2]}`); // 'Hello,42,true'
+console.info(`${tripleValues[0]}, ${tripleValues[1]}, ${tripleValues[2]}`); // 'Hello, 42, true'
 ```
 
 ArkTS supports tuple types (for example, `[A, B, C]`) as return types and variable types, with elements accessed by index (`tuple[0]`). However, it does not support tuple destructuring syntax (for example, `let [a, b, c] = tuple`); you must extract elements one by one through indexing.
@@ -560,7 +561,7 @@ let response2: ApiResponse<number> = {
 console.info(`${response1.data}`);
 console.info(`${response2.data}`);
 
-// Default values for multiple type parameters.
+// Defaults for multiple type parameters
 interface DefaultPair<T = string, U = number> {
   first: T;
   second: U;
@@ -568,20 +569,24 @@ interface DefaultPair<T = string, U = number> {
 
 let defaultPair1: DefaultPair = { first: 'Hello', second: 42 };
 let defaultPair2: DefaultPair<number> = { first: 100, second: 200 };
-let pair3: DefaultPair<number, string> = { first: 100, second: 'Hello' };
+let defaultPair3: DefaultPair<number, string> = { first: 100, second: 'Hello' };
 
-console.info(`${defaultPair1}`);
-console.info(`${defaultPair2}`);
-console.info(`${pair3}`);
+console.info(`${defaultPair1.first}, ${defaultPair1.second}`); // 'Hello, 42'
+console.info(`${defaultPair2.first}, ${defaultPair2.second}`); // '100, 200'
+console.info(`${defaultPair3.first}, ${defaultPair3.second}`); // '100, Hello'
 ```
 
 ## Generic Constraints
 
-Generic constraints address two relationships between generics and the subtype system: variance annotations declare how subtype relationships between type arguments carry over to generic types themselves, while subtype constraints use `extends` to require a type argument to be a subtype of a specified type.
+Generic constraints address two relationships between generics and the subtype system. Variance annotations declare how subtype relationships between type parameters carry over to generic types. Subtype constraints use `extends` to require a type argument to be a subtype of a specified type.
 
 ### Variance Annotations
 
-The basic concept of subtyping (S is a subtype of T if any value of type S can be safely assigned to a variable of type T) is described in [Subtyping](arkts-language-guide-types.md#subtyping). Variance describes how this relationship carries over from type arguments to generic types: covariance (`out`) preserves the direction, so `Producer<Cat>` is a subtype of `Producer<Animal>`; contravariance (`in`) reverses the direction, so `Consumer<Animal>` is a subtype of `Consumer<Cat>`; invariance (`in out`) means that there is no subtype relationship between the generic types.
+[Subtyping](arkts-language-guide-types.md#subtyping) introduces the basic subtype relationship: `S` is a subtype of `T` if any value of `S` can be safely assigned to a variable of `T`. Variance describes how this relationship carries over from type arguments to generic types:
+
+- Covariance (`out`): preserves the direction of subtyping. `Producer<Cat>` is a subtype of `Producer<Animal>`.
+- Contravariance (`in`): reverses the direction. `Consumer<Animal>` is a subtype of `Consumer<Cat>`.
+- Invariance (`in out`): there is no subtype relationship between the generic types.
 
 ArkTS supports the `in`/`out`/`in out` syntax for variance annotations.
 
@@ -645,39 +650,7 @@ ArkTS generics are invariant by default. Variance must be explicitly annotated w
 
 ### Subtype Constraints
 
-Constraints are imposed on type parameters via `extends`, restricting them to interfaces or structures they must satisfy, thereby striking a balance between flexibility and type safety in generics.
-
-Use `<T extends SomeInterface>` to constrain a type parameter to a specific structure (such as the `length` property). A compilation error is reported if the constraint is not satisfied.
-
-<!-- @[ts_generic_constraint_length](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Generics.ts) -->
-
-``` TypeScript
-// Constrain the generic parameter to have the length property.
-interface Lengthwise {
-  length: number;
-}
-
-function getLength<T extends Lengthwise>(arg: T): number {
-  return arg.length;
-}
-
-class LengthSample implements Lengthwise {
-  public length: number;
-
-  constructor(length: number) {
-    this.length = length;
-  }
-}
-
-console.info(`${getLength('Hello')}`);        // 5
-console.info(`${getLength([1, 2, 3])}`);      // 3
-console.info(`${getLength(new LengthSample(10))}`); // 10
-
-// Compilation error: the number type has no length property.
-console.info(`${getLength(42)}`);
-```
-
-Constrain a type parameter to an interface or class to ensure that the methods defined by that interface can be called within the generic function.
+Use `extends` to constrain a type parameter: `<T extends SomeInterface>` requires the type argument to be a subtype of the specified interface or class. Otherwise, compilation fails. This balances flexibility and type safety. Once a type parameter is constrained to an interface or class, the generic function can call members defined by that interface.
 
 <!-- @[ts_generic_constraint_serializable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Generics.ts) -->
 
@@ -714,7 +687,7 @@ class Product implements Serializable {
   }
 }
 
-// Constrain the generic parameter to implement the Serializable interface.
+// The type argument must implement Serializable.
 function saveToStorage<T extends Serializable>(entity: T): void {
   let serialized = entity.serialize();
   console.info(`Saving: ${serialized}`);
@@ -743,7 +716,7 @@ interface HasName {
   name: string;
 }
 
-// Constrain the generic parameter to include the id property.
+// The type argument must have an id property.
 function findById<T extends HasId>(items: T[], id: number): T | null {
   for (let item of items) {
     if (item.id === id) {
@@ -753,7 +726,7 @@ function findById<T extends HasId>(items: T[], id: number): T | null {
   return null;
 }
 
-// Constrain the generic parameter to include the name property.
+// The type argument must have a name property.
 function findByName<T extends HasName>(items: T[], name: string): T | null {
   for (let item of items) {
     if (item.name === name) {
@@ -785,7 +758,7 @@ Generics are commonly used for general-purpose data structures, utility function
 
 ### Generic Data Structures
 
-Generic data structures (queues, stacks, linked lists, and more) work with any element type.
+Generic data structures such as queues work with any element type.
 
 <!-- @[generic_data_structures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
@@ -827,13 +800,13 @@ console.info(`${stringQueue.size()}`);    // 2
 
 ### Generic Utility Functions
 
-Generic utility functions such as `map` and `filter` work with collections of any type.
+Generic utility functions such as `getFirst()`, `last()`, `shuffle()`, and `unique()` work with collections of any element type.
 
 <!-- @[generic_array_utilities](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
 ``` TypeScript
 // Generic array utility function
-function utilitiesFirst<T>(arr: T[]): T | undefined {
+function getFirst<T>(arr: T[]): T | undefined {
   return arr[0];
 }
 
@@ -859,7 +832,7 @@ function unique<T>(arr: T[]): T[] {
 let utilitiesNumbers: number[] = [1, 2, 3, 4, 5, 3, 2];
 let utilitiesStrings: string[] = ['a', 'b', 'c', 'b', 'a'];
 
-let firstResult: number | undefined = utilitiesFirst(utilitiesNumbers);
+let firstResult: number | undefined = getFirst(utilitiesNumbers);
 console.info(`${firstResult}`);  // 1
 
 let lastResult: string | undefined = last(utilitiesStrings);
@@ -887,6 +860,7 @@ let utilitiesUser: UtilitiesUser = {
 };
 
 // In ArkTS, prefer explicit property access and avoid relying on keyof and indexed access types
+// ArkTS does not support keyof or indexed access types. Use explicit property access to modify specific properties directly instead.
 function renameUser(target: UtilitiesUser, newName: string): void {
   target.name = newName;
 }
@@ -1076,3 +1050,5 @@ async function gacCreateUser(name: string, email: string): Promise<void> {
 gacFetchUser(1);
 gacCreateUser('Alice', 'alice@example.com');
 ```
+
+`JSON.parse(result) as T` is only a compile-time assertion and does not validate the structure at runtime. Before using it in production, validate the structure returned by the server to avoid treating incompatible data as the target type.

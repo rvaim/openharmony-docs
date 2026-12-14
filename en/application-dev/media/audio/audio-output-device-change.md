@@ -12,7 +12,7 @@ status: active
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8c8af514331f54a28834a342645982d5390c6b7e translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 You can listen for audio output device changes and implement appropriate responses. For example, if the output device disconnects during music playback, the application should pause playback immediately to avoid disrupting the user.
 
@@ -232,7 +232,7 @@ Use this approach when the application manages audio focus through AudioSession 
     }
   ```
 
-## Related Topics
+## Related Resources
 
 - [Querying and Listening for Audio Output Devices](audio-output-device-management.md)
 - [Switching Audio Output Devices](audio-output-device-switcher.md)

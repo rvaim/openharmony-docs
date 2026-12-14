@@ -6,7 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T03:50:20.872Z pushedAt=2026-10-30T08:05:00.915Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:00:05.878Z pushedAt=2026-12-10T08:29:39.024Z nl=1 -->
+
+Starting from API version 20, RSA asymmetric key encryption and decryption is supported.
 
 ## Linking Related Dynamic Libraries in the CMake Script
 ```txt
@@ -19,26 +21,26 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Encryption**
 
-1. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate an asymmetric key pair (keyPair) with the RSA key type RSA1024 and two primes. The keyPair object contains the public key PubKey and the private key PriKey.
+1. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate an asymmetric key pair (**keyPair**) of the RSA1024 type with two prime numbers. The **keyPair** object includes a public key (**PubKey**) and a private key (**PriKey**).
 
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [OH_CryptoAsymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) with the string parameter 'RSA1024|PKCS1' to create a Cipher instance whose asymmetric key type is RSA1024 and padding mode is PKCS1, for encryption and decryption.
+2. Call [OH_CryptoAsymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) with the string parameter **'RSA1024|PKCS1'** to create a **Cipher** instance for encryption and decryption. The key type is **RSA1024**, and the padding mode is **PKCS1**.
 
-3. Call [OH_CryptoAsymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to set the mode to encryption (CRYPTO_ENCRYPT_MODE), specify the encryption key (keyPair), and initialize the encryption Cipher instance.
+3. Call [OH_CryptoAsymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**keyPair**).
 
-4. Call [OH_CryptoAsymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final), pass in the plaintext, and obtain the encrypted data.
+4. Call [OH_CryptoAsymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) and pass the plaintext to obtain the encrypted data.
 
    - The output of OH_CryptoAsymCipher_Final may be NULL. Before accessing the specific data, check whether the result is NULL to avoid exceptions.
    - When the data volume is large, you can call OH_CryptoAsymCipher_Final multiple times, that is, [segmented encryption and decryption](crypto-rsa-asym-encrypt-decrypt-ndk.md#using-rsa-asymmetric-keys-for-segmented-encryption-and-decryption).
 
 **Decryption**
 
-1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [OH_CryptoAsymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) to create a new Cipher instance.
+1. Since the **Cipher** instance of the RSA algorithm does not support repeated initialization, call [OH_CryptoAsymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) to create a new **Cipher** instance.
 
-2. Call [OH_CryptoAsymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to set the mode to decryption (CRYPTO_DECRYPT_MODE), specify the decryption key (keyPair), and initialize the decryption Cipher instance.
+2. Call [OH_CryptoAsymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the key for decryption (**keyPair**).
 
-3. Call [OH_CryptoAsymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final), pass in the ciphertext, and obtain the decrypted data.
+3. Call [OH_CryptoAsymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) and pass the ciphertext to obtain the decrypted data.
 
   <!-- @[rsa_pkcs1_encrypt_decrypt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceCpp/entry/src/main/cpp/types/project/rsa/PKCS1_RSA.cpp) -->
   
@@ -47,7 +49,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   #include "CryptoArchitectureKit/crypto_architecture_kit.h"
   #include <cstring>
   
-  static OH_Crypto_ErrCode doRsaEncrypt(const Crypto_DataBlob *plainData, OH_CryptoKeyPair **keyPair,
+  static OH_Crypto_ErrCode DoRsaEncrypt(const Crypto_DataBlob *plainData, OH_CryptoKeyPair **keyPair,
       OH_CryptoAsymKeyGenerator **keyGen, Crypto_DataBlob *encryptedData)
   {
       OH_Crypto_ErrCode ret = OH_CryptoAsymKeyGenerator_Create("RSA1024", keyGen);
@@ -88,7 +90,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
       return ret;
   }
   
-  static OH_Crypto_ErrCode doRsaDecrypt(const Crypto_DataBlob *encryptedData, OH_CryptoKeyPair *keyPair,
+  static OH_Crypto_ErrCode DoRsaDecrypt(const Crypto_DataBlob *encryptedData, OH_CryptoKeyPair *keyPair,
       const Crypto_DataBlob *expectedPlainData)
   {
       OH_CryptoAsymCipher *cipher = nullptr;
@@ -120,7 +122,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
       return ret;
   }
   
-  OH_Crypto_ErrCode doTestRsaEncDec()
+  OH_Crypto_ErrCode DoTestRsaEncDec()
   {
       const char *testData = "Hello, RSA!";
       Crypto_DataBlob plainData = {
@@ -132,12 +134,12 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
       OH_CryptoAsymKeyGenerator *keyGen = nullptr;
       Crypto_DataBlob encryptedData = { 0 };
   
-      OH_Crypto_ErrCode ret = doRsaEncrypt(&plainData, &keyPair, &keyGen, &encryptedData);
+      OH_Crypto_ErrCode ret = DoRsaEncrypt(&plainData, &keyPair, &keyGen, &encryptedData);
       if (ret != CRYPTO_SUCCESS) {
           return ret;
       }
   
-      ret = doRsaDecrypt(&encryptedData, keyPair, &plainData);
+      ret = DoRsaDecrypt(&encryptedData, keyPair, &plainData);
       OH_Crypto_FreeDataBlob(&encryptedData);
       OH_CryptoKeyPair_Destroy(keyPair);
       OH_CryptoAsymKeyGenerator_Destroy(keyGen);
@@ -149,15 +151,15 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Encryption**
 
-1. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate an asymmetric key pair (keyPair) with the RSA key type RSA1024 and two primes. The keyPair object contains the public key PubKey and the private key PriKey.
+1. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate an asymmetric key pair (**keyPair**) of the RSA1024 type with two prime numbers. The **keyPair** object includes a public key (**PubKey**) and a private key (**PriKey**).
 
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [OH_CryptoAsymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) with the string parameter 'RSA1024|PKCS1' to create a Cipher instance whose asymmetric key type is RSA1024 and padding mode is PKCS1, for encryption and decryption.
+2. Call [OH_CryptoAsymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) with the string parameter **'RSA1024|PKCS1'** to create a **Cipher** instance for encryption and decryption. The key type is **RSA1024**, and the padding mode is **PKCS1**.
 
-3. Call [OH_CryptoAsymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to set the mode to encryption (CRYPTO_ENCRYPT_MODE), specify the encryption key (keyPair), and initialize the encryption Cipher instance.
+3. Call [OH_CryptoAsymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**keyPair**).
 
-4. Call [OH_CryptoAsymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) multiple times, passing in the plaintext, to obtain the encrypted data.
+4. Call [OH_CryptoAsymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) multiple times and pass the plaintext to obtain the encrypted data.
 
    - The output of OH_CryptoAsymCipher_Final may be NULL. Before accessing the specific data, check whether the result is NULL to avoid exceptions.
 
@@ -168,11 +170,11 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 **Decryption**
 
-1. Because the Cipher instance of the RSA algorithm does not support repeated init operations, call [OH_CryptoAsymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) to create a new Cipher instance.
+1. Since the **Cipher** instance of the RSA algorithm does not support repeated initialization, call [OH_CryptoAsymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) to create a new **Cipher** instance.
 
-2. Call [OH_CryptoAsymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to set the mode to decryption (CRYPTO_DECRYPT_MODE), specify the decryption key (keyPair), and initialize the decryption Cipher instance.
+2. Call [OH_CryptoAsymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the key for decryption (**keyPair**).
 
-3. Call [OH_CryptoAsymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) multiple times, passing in the ciphertext, to obtain the decrypted data.
+3. Call [OH_CryptoAsymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) multiple times and pass the ciphertext to obtain the decrypted data.
 
 
 <!-- @[rsa_encrypt_decrypt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceCpp/entry/src/main/cpp/types/project/rsa/RSAEncryptDecrypt.cpp) -->
@@ -183,7 +185,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 #include <vector>
 #include <string>
 
-static std::vector<uint8_t> doTestRsaEnc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
+static std::vector<uint8_t> DoTestRsaEnc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
 {
     std::vector<uint8_t> cipherText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -221,7 +223,7 @@ static std::vector<uint8_t> doTestRsaEnc(OH_CryptoKeyPair *keyPair, std::vector<
     return cipherText;
 }
 
-static std::vector<uint8_t> doTestRsaDec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
+static std::vector<uint8_t> DoTestRsaDec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
 {
     std::vector<uint8_t> decryptText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -259,7 +261,7 @@ static std::vector<uint8_t> doTestRsaDec(OH_CryptoKeyPair *keyPair, std::vector<
     return decryptText;
 }
 
-OH_Crypto_ErrCode doTestRsaEncLongMessage()
+OH_Crypto_ErrCode DoTestRsaEncLongMessage()
 {
     OH_CryptoAsymKeyGenerator *keyGen = nullptr;
     OH_Crypto_ErrCode ret = OH_CryptoAsymKeyGenerator_Create("RSA1024", &keyGen);
@@ -284,8 +286,8 @@ OH_Crypto_ErrCode doTestRsaEncLongMessage()
         "This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!";
 
     std::vector<uint8_t> plainText(message.begin(), message.end());
-    std::vector<uint8_t> cipherText = doTestRsaEnc(keyPair, plainText);
-    std::vector<uint8_t> decryptText = doTestRsaDec(keyPair, cipherText);
+    std::vector<uint8_t> cipherText = DoTestRsaEnc(keyPair, plainText);
+    std::vector<uint8_t> decryptText = DoTestRsaDec(keyPair, cipherText);
 
     if ((plainText.size() != decryptText.size()) ||
         (!std::equal(plainText.begin(), plainText.end(), decryptText.begin()))) {

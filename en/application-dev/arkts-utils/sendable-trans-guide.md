@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / ArkTS Programming Language"]
-description: "Introduces Sendable object transformation practices: use the TurboTrans third-party library to implement TurboTransJSON serialization and deserialization, TurboTransProtobuf encoding and decoding, and generate Sendable objects, combined with makeObserved to convert Sendable objects to observable objects to drive real-time UI updates."
-keywords: [Sendable transformation, TurboTrans, TurboTransJSON, TurboTransProtobuf, makeObserved, observable object, real-time UI update]
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Introduces the Sendable object transformation practice: uses the TurboTrans third-party library to implement TurboTransJSON serialization and deserialization, and TurboTransProtobuf encoding/decoding to generate Sendable objects. Combined with makeObserved, Sendable objects are converted to observable objects to drive real-time UI updates."
+keywords: [Sendable transformation, TurboTrans, TurboTransJSON, TurboTransProtobuf, makeObserved, observable object, UI real-time update]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8dfcdde603ad477e1b00390f6e0618d6837634ba translatedAt=2026-11-02T14:18:11.202Z pushedAt=2026-11-03T04:02:12.078Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fcfc7f5eb706fab9f4cb7d7f02f59b56a8f515df translatedAt=2026-12-09T09:02:45.112Z pushedAt=2026-12-11T09:17:49.468Z nl=1 -->
 
 ## Overview
 
@@ -292,11 +292,11 @@ This document describes the typical usage of @hadss/turbo-trans-json (hereinafte
      return obj;
    }
    
-   function testencode(obj: test_pb) {
+   function testEncode(obj: test_pb) {
      return test_pb.encode(obj);
    }
    
-   function testdecode(data: ArrayBuffer | collections.ArrayBuffer) {
+   function testDecode(data: ArrayBuffer | collections.ArrayBuffer) {
      let obj = test_pb.decode(data);
      console.info(`expect value_int32 ${obj?.value_int32} = 1`);
      console.info(`expect value_double ${obj?.value_double} = 12`);
@@ -307,9 +307,9 @@ This document describes the typical usage of @hadss/turbo-trans-json (hereinafte
    
    export function testProtobuf(): test_pb {
      let obj = testCreate();
-     let buf = testencode(obj);
+     let buf = testEncode(obj);
      if (buf) {
-       testdecode(buf);
+       testDecode(buf);
      }
      return obj;
    }
@@ -368,7 +368,9 @@ The object engineering example of executing the observeJSON1 concurrent task and
 runTests() {
   taskpool.execute(observeJSON1).then((res) => {
     this.layout = UIUtils.makeObserved(res as LayoutS);
-  })
+  }).catch((e: BusinessError) => {
+    console.error(`taskpool execute error, code: ${e.code}, message is: ${e.message}`);
+  });
 }
 ```
 
@@ -378,7 +380,9 @@ The object engineering example of executing the observeProtobuf concurrent task 
 runTestsPb() {
   taskpool.execute(observeProtobuf).then((res) => {
     this.pb = UIUtils.makeObserved(res as test_pb);
-  })
+  }).catch((e: BusinessError) => {
+    console.error(`taskpool execute error, code: ${e.code}, message is: ${e.message}`);
+  });
 }
 ```
 

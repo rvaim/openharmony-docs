@@ -12,7 +12,7 @@ status: active
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=91b66b67180fa68ca9a736d2866ce2163255fd0a translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
+<!-- md-trans-meta sourceCommit=59748fbc7c4257be14f270b1a2306c92b008e6fb translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 This module provides capabilities for managing playback volume, covering system volume, application volume, and audio stream volume.
 
@@ -157,22 +157,22 @@ When an application queries the volume through [getVolumeByStream](../../referen
 
 | Stream Type (StreamUsage) | System Volume Type on PCs |
 | -------- | -------- |
-| STREAM_USAGE_MUSIC<br>STREAM_USAGE_MOVIE<br>STREAM_USAGE_GAME<br>STREAM_USAGE_AUDIOBOOK<br>STREAM_USAGE_VOICE_COMMUNICATION<br>STREAM_USAGE_VIDEO_COMMUNICATION<br>STREAM_USAGE_VOICE_MESSAGE<br>STREAM_USAGE_RINGTONE<br>STREAM_USAGE_ALARM<br>STREAM_USAGE_VOICE_ASSISTANT<br>STREAM_USAGE_ACCESSIBILITY | Output volume |
-| STREAM_USAGE_NOTIFICATION | System volume |
+| STREAM_USAGE_MUSIC<br>STREAM_USAGE_MOVIE<br>STREAM_USAGE_GAME<br>STREAM_USAGE_AUDIOBOOK<br>STREAM_USAGE_VOICE_COMMUNICATION<br>STREAM_USAGE_VIDEO_COMMUNICATION<br>STREAM_USAGE_VOICE_MESSAGE<br>STREAM_USAGE_RINGTONE<br>STREAM_USAGE_ALARM<br>STREAM_USAGE_VOICE_ASSISTANT<br>STREAM_USAGE_ACCESSIBILITY | Playback volume |
+| STREAM_USAGE_NOTIFICATION | Alert volume |
 
 Compared with phones and similar devices, system volume mapping on PCs differs in the following ways:
 
-- **Call volume is merged with media volume**: VoIP calls, video calls, and voice messages use media volume on PCs, without an independent call volume.
-- **Ringtone and alarm volumes are merged with media volume**: Ringtones and alarms use media volume on PCs, with no separate controls for ringtone or alarm volume.
-- **Notification volume is merged with system volume**: PCs do not have an independent notification volume. System sounds and notifications are both controlled by system volume.
-- **No separate ringtone mode control is provided**: Because ringtones are merged with media volume on PCs, Settings does not provide a separate ringtone mode control for silent or vibration mode.
-- **Muting output also mutes system sounds**: When the output volume on a PC is muted, system volume is muted as well, effectively muting the entire device.
+- **Call volume is merged with media volume**: VoIP calls, video calls, and voice messages use playback volume on PCs, with no separate call volume.
+- **Incoming call and alarm volumes are merged into playback volume**: Incoming calls and alarms on PCs use playback volume, with no separate controls.
+- **Notification volume is merged into alert volume**: PCs have no separate notification volume. Alert volume controls both system sounds and notification sounds.
+- **No separate sound mode control**: Because incoming calls use playback volume on PCs, Settings provides no separate control for switching to silent or vibration mode.
+- **Muting playback volume also mutes alert volume**: Muting playback volume on a PC also mutes alert volume, effectively muting the entire device.
 
 > **NOTE**
 >
 > System volume types are consolidated on PCs mainly for the following reasons:
 > - PCs do not support cellular calls. Sharing a volume between call-related audio, such as VoIP and voice messages, and media playback better suits desktop usage and avoids maintaining a call volume tied to an earpiece.
-> - On PCs used for office work and productivity, notifications and system sounds do not require distinct ringing behavior. A shared system volume meets notification needs.
+> - On PCs used for office work and productivity, notifications and system sounds do not require distinct ringing behavior. A shared alert volume meets notification needs.
 > - Consolidating volume types simplifies volume controls and aligns them with common desktop operating systems.
 
 ## Application Volume
@@ -328,7 +328,7 @@ audioVolumeManager.off('activeVolumeTypeChange');
 ```
 <!--DelEnd-->
 
-## Related Topics
+## Related Resources
 
 - [Audio Playback Development](audio-playback-overview.md)
 - [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)

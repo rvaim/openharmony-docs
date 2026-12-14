@@ -2922,7 +2922,7 @@ onWindowNew(callback: Callback\<OnWindowNewEvent\>)
       Column() {
         Web({ src: $rawfile("window.html"), controller: this.controller })
           .javaScriptAccess(true)
-          // 需要使能multiWindowAccess
+          // 需要使能multiWindowAccess。
           .multiWindowAccess(true)
           .allowWindowOpenMethod(true)
           .onWindowNew((event) => {
@@ -3113,7 +3113,7 @@ Web页面触发window.open(url, name)时，会根据name查找是否存在已绑
             }
           })
           .onActivateContent(() => {
-            // 该Web需要展示到前面，建议应用在这里进行tab或window切换的动作展示此web
+            // 该Web需要展示到前面，建议应用在这里进行tab或window切换的动作展示此web。
             console.info("NewWebViewComp onActivateContent")
           })
       }.height("50%")
@@ -3131,7 +3131,7 @@ Web页面触发window.open(url, name)时，会根据name查找是否存在已绑
         Web({ src: $rawfile("window.html"), controller: this.controller })
           .javaScriptAccess(true)
           .allowWindowOpenMethod(true)
-          // 需要使能multiWindowAccess
+          // 需要使能multiWindowAccess。
           .multiWindowAccess(true)
           .onWindowNew((event) => {
             if (this.dialogController) {
@@ -5390,11 +5390,11 @@ Web组件检测到白屏时触发此回调。
 
 onMonitoredBlankScreen(callback: OnMonitorBlankScreenCallback)
 
-Web组件检测到白屏时会触发回调。
+Web组件监测到白屏并完成根因归因时会触发回调。
 
 > **说明：**
 >
-> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏检测时，不会触发本回调。
+> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏监控时，不会触发本回调。
 
 **起始版本：** 26.0.1
 
@@ -5406,7 +5406,7 @@ Web组件检测到白屏时会触发回调。
 
 | 参数名        | 类型    | 必填   | 说明          |
 | ---------- | ------- | ---- | ------------- |
-| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 检测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
+| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 监测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
 
 **示例：**
 

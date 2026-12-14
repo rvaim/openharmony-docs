@@ -30,7 +30,7 @@
 - \@Param可以接受任意类型的数据源，包括普通变量、状态变量、常量、函数返回值等。
 - \@Param装饰的变量变化时，会刷新该变量关联的组件。
 - \@Param支持对基本类型（如number、boolean、string）、对象类型（如Object、class）、内置类型（如[Array](#装饰array类型变量)、[Set](#装饰set类型变量)、[Map](#装饰map类型变量)、[Date](#装饰date类型变量)），以及null、undefined和[联合类型](#联合类型)进行观测。
-- 对于复杂类型如类对象，\@Param会接受数据源的引用。在组件内可以修改类对象中的属性，该修改会同步到数据源。
+- 对于对象类型和内置类型（Array、Map、Set、Date），\@Param会接受数据源的引用。在组件内可以修改类对象中的属性，该修改会同步到数据源。
 - \@Param的观测能力仅限于被装饰的变量本身。详见[观察变化](#观察变化)。
 
 
@@ -283,7 +283,7 @@ struct Child {
 
   ![param-sync-2](figures/param-sync-2.gif)
 
-- 装饰的变量为简单类型数组时，可观察数组整体或数组项变化。
+- 装饰的变量为简单类型（string，number和boolean）数组时，可观察数组整体或数组项变化。
   <!-- @[Param_Observe_Change_Array](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/param/ParamObserveChangeArray.ets) -->  
   
   ``` TypeScript
@@ -484,7 +484,7 @@ struct Child {
 
   ![param-sync-4](figures/param-sync-4.gif)
 
-- 装饰的变量为内置类型时，可观察变量整体赋值和API调用的变化。
+- 装饰的变量为内置类型（Array、Map、Set、Date）时，可观察变量整体赋值和API调用的变化。
 
   | 类型  | 可观测变化的API                                              |
   | ----- | ------------------------------------------------------------ |

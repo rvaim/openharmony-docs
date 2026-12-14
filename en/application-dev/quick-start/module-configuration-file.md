@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Describes the structure and fields of the module-level module.json5 file, including basic module information, device types, UIAbility and ExtensionAbility components, permissions, and metadata."
+keywords: [module.json5, UIAbility, ExtensionAbility, deviceTypes, abilities, requestPermissions, skills, pages, metadata]
+doctype: guide
+status: active
+---
 # module.json5 Configuration File
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=765859a0e0813042d72302b13fe0ff939f842e55 translatedAt=2026-11-12T12:34:02.458Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e5399e21411e0e206618e52549ffd1eb2cd4ecbe translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 A module-level configuration file provides the basic configuration of the module, information about the **UIAbility** and **ExtensionAbility** components, and permissions required during application running for the compilation tool, OS, and AppGallery. Each module must contain a **module.json5** configuration file, which is stored in the ***project or module name*/src/main/module.json5** directory, for example, **entry/src/main/module.json5**.
 
@@ -166,9 +173,12 @@ As shown above, the **module.json5** file contains several tags.
 | crossAppSharedConfig | Identifies the name of the configuration file for cross-app shared configuration. The value is a string of no more than 255 bytes. It is used to publish the configuration for other apps to read. It takes effect when the app is installed and becomes invalid when the app is uninstalled. For details about how to use it, see [Configuring the Publisher](../database/share-config.md#configuring-the-publisher).<br/>**Note:**<br/>This tag is supported since API version 20. | string | This tag can be omitted. The default value is empty. |
 | formWidgetModule | In an [independent widget package](../form/arkts-ui-widget-creation.md#method-2-creating-a-standalone-package), the app package needs to configure this tag to associate with the widget package. The value is the module name of the widget package, corresponding to the name tag in the module.json5 file of the widget package. For details about how to use it, see [FormExtensionAbility Configuration](../form/arkts-ui-widget-configuration.md#formextensionability-configuration).<br/>**Note:**<br/> 1. This tag is supported since API version 20.<br/> 2. This tag takes effect only in the app package of an independent widget package, and the corresponding widget package module must have the formExtensionModule tag configured. | string | This tag can be omitted. The default value is empty.  |
 | formExtensionModule | In an [independent widget package](../form/arkts-ui-widget-creation.md#method-2-creating-a-standalone-package), the widget package needs to configure this tag to associate with the app package. The value is the module name of the app package, corresponding to the name tag in the module.json5 file of the app package. For details about how to use it, see [Standalone Widget Package Configuration](../form/arkts-ui-widget-configuration.md#standalone-widget-package-configuration).<br/>**Note:**<br/>1. This tag is supported since API version 20.<br/>2. This tag takes effect only in the widget package of an independent widget package, and the corresponding app package module must have the formWidgetModule tag configured. | string | This tag can be omitted. The default value is empty.  |
-| shareFiles | Identifies the configuration file path of the shared directory in the app sandbox. It is used to provide a secure open scope for app files and protect app assets. It can be configured only in modules of the entry type. The value is a string of no more than 255 bytes. For details about how to use it, see [App Shared Directory Configuration](../file-management/share-app-file-configuration.md).<br/>**Note:**<br/>This tag is supported since API version 23. | string | This tag can be omitted. The default value is empty.  |
+| shareFiles | Identifies the configuration file path of the shared directory in the app sandbox. It is used to provide a secure open scope for app files and protect app assets. It can be configured only in modules of the entry type. The value is a string of no more than 255 bytes. For details about how to use it, see [Configuring Application Sandbox Directory Scopes for Access Grants](../file-management/share-app-file-configuration.md).<br/>**Note:**<br/>This tag is supported since API version 23. | string | This tag can be omitted. The default value is empty.  |
 | [skillProfiles](#skillprofiles) | Identifies the skill configuration information of the current module, used to define the skill capabilities of an AI agent. It can be configured only in modules whose type field is entry, feature, shared, or skill. For modules of the skill type, this tag must be configured.<br/>**Note:**<br/>This tag is supported since API version 26.0.0. | object array | For modules of the skill type, this tag cannot be omitted. For modules of other types, this tag can be omitted. The default value is empty. |
-| [executableBinaryPaths](#executablebinarypaths) | Identifies the path information of executable binary files in the app.<br/>**Note:** <br/>1. This tag is supported since API version 24.<br/>2. It takes effect only on PC/2in1 devices. | object array | This tag can be omitted. The default value is empty. |
+| [executableBinaryPaths](#executablebinarypaths) | Specifies the paths and permission control modes of executable binary files in the app.<br/>**Note:** <br/>1. This tag is supported since API version 24.<br/>2. It takes effect only on PC/2in1 devices. | object array | This tag can be omitted. The default value is empty. |
+| [launchServices](#launchservices) | Configures startup services in the module. Each service requires **name** and **binaryPath**. **runAtLoad**, **keepAlive**, **provideIpcService**, and **type** are optional. You can configure up to 64 services. This tag is available only for modules whose **type** is **entry**, **feature**, or **shared**.<br/>**Note:**<br/>This tag is supported starting from API version 26.1.0. | object array | This tag is optional. The default value is empty. |
+| alternateModule | Specifies whether this module is an alternate module for an inter-app shared HSP.<br/>- **true**: Alternate module.<br/>- **false**: Regular module.<br/>Only inter-app shared HSPs are supported. Both **type** in module.json5 and [bundleType](./app-configuration-file.md#tags-in-the-configuration-file) in app.json5 must be **shared**.<br/>**Note:**<br/>This tag is supported starting from API version 26.1.0. | Boolean | This tag is optional. The default value is **false**. |
+| <!--RP18-->easyGo<!--RP18End--> | Specifies the path to the system compatibility configuration file for product-specific customization. Only entry modules can set this tag. The value is a string of up to 255 bytes.<br/>**Note:**<br/>This tag is supported starting from <!--RP19-->API version 26.1.0<!--RP19End-->. | String | This tag is optional. The default value is empty. |
 | uiSyntax<sup>(deprecated)</sup> | Identifies the syntax type of the JS&nbsp;Component defined by the current Module&nbsp;syntax.<br/>-&nbsp;hml: indicates that the JS&nbsp;Component is developed using hml/css/js.<br/>-&nbsp;ets: indicates that the JS&nbsp;Component is developed using the ArkTS declarative syntax.<br/>**Note:**<br/>This tag is deprecated since API version 9. | string | This tag can be omitted. The default value is hml. |
 | srcEntrance<sup>(deprecated)</sup> | Identifies the code path corresponding to the current module. The value is a string of no more than 127 bytes.<br/>**Note:**<br/>This tag is deprecated since API version 9. Use the srcEntry field instead. | string | This tag can be omitted. The default value is empty. |
 <!--RP6--><!--RP6End-->
@@ -1332,18 +1342,19 @@ Example of the **definePermissions** structure:
 
 ## executableBinaryPaths
 
-Identifies the path information of executable binary files in the application and takes effect only on PCs/2-in-1 devices. This tag is supported since API version 24.
+Specifies the paths and permission control modes of executable binary files in the app. This tag takes effect only on PCs/2-in-1 devices and is supported starting from API version 24.
 
 **Table 31** executableBinaryPaths
 
 | Name| Description| Data Type| Optional|
 | -------- | -------- | -------- | -------- |
 | path | Path of the executable file. This path is a relative path and must start with the `libs/{abi}/` prefix, where `{abi}` indicates the device CPU architecture type, such as **arm64-v8a**, **x86_64**, or **armeabi-v7a**. Executable binary files must be placed in the `libs/{abi}/` directory.| String| No|
+| permissionControlMode | Specifies the executable's permission control mode.<br/>- **independent**: Use the permissions declared by the binary itself. Corresponds to the integer value 0.<br/>- **inheritParentProcess**: Inherit the parent process's permission control mode. Corresponds to 1.<br/>If omitted or set to an unknown or invalid string literal, **independent** is used.<br/>Supported starting from API version 26.1.0. | String | Yes (The default value is **independent**.) |
 
 
 Example of the **executableBinaryPaths** structure:
 
-<!-- @[module_executableBinaryPaths](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/bmsSample/ModuleConfigurationFile05/entry/src/main/module.json5) -->
+<!-- @[module_executableBinaryPaths](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/bmsSample/ModuleConfigurationFile05/entry/src/main/module.json5) -->    
 
 ``` JSON5
 {
@@ -1351,7 +1362,8 @@ Example of the **executableBinaryPaths** structure:
     // ...
     "executableBinaryPaths": [
       {
-        "path": "libs/arm64-v8a/test.bin"
+        "path": "libs/arm64-v8a/test.bin",
+        "permissionControlMode": "independent"
       }
     ],
     // ...
@@ -1398,3 +1410,45 @@ Example:
   }
 }
 ```
+
+## launchServices
+
+Configures startup services in the current module. Each startup service corresponds to an executable in the module. You can configure it to start when the module loads, remain running, or provide IPC services. A module can define up to 64 startup services. This tag is available only for modules whose **type** is **entry**, **feature**, or **shared**.
+
+This tag is supported starting from API version 26.1.0.
+
+**Table 33** launchServices
+
+| Name | Description | Data Type | Optional |
+| -------- | -------- | -------- | -------- |
+| name | Name of the startup service. It must start with a letter and can contain only letters, digits, underscores (_), and periods (.). The maximum length is 255 bytes. | String | No |
+| binaryPath | Relative path of the executable for the startup service. It can be up to 255 bytes long and cannot contain a `..` parent directory segment. | String | No |
+| runAtLoad | Specifies whether the service starts automatically when the module is loaded. **true** means start the service. **false** means do not start it. | Boolean | Yes (The default value is **false**.) |
+| keepAlive | Specifies whether the service stays running once started. **true** means keep it running. **false** means do not keep it running. | Boolean | Yes (The default value is **false**.) |
+| provideIpcService | Specifies whether the startup service provides IPC. **true** means provide IPC. **false** means do not provide IPC. | Boolean | Yes (The default value is **false**.) |
+| type | Type of startup service. Only **daemon** is supported. | String | Yes (The default value is **daemon**.) |
+
+Example of the **launchServices** structure:
+
+<!-- @[module_launchServices](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/bmsSample/ModuleConfigurationFile05/entry/src/main/module.json5) -->
+
+``` JSON5
+{
+  "module": {
+    // ...
+    "launchServices": [
+      {
+        "name": "mydaemon",
+        "binaryPath": "mydaemon/testdaemon",
+        "runAtLoad": true,
+        "keepAlive": true,
+        "provideIpcService": false,
+        "type": "daemon"
+      }
+    ],
+    // ...
+  },
+}
+```
+
+<!--RP20--><!--RP20End-->

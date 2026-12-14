@@ -5,7 +5,7 @@
 <!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-11-30T09:20:08.209Z nl=1 -->
+<!-- md-trans-meta sourceCommit=61281b56045e98f300980a5f2c9fd347af6384c1 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 
 ## When to Use

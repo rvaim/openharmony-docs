@@ -6,7 +6,7 @@
 <!--Designer: @zhanglu161-->
 <!--Tester: @lotsof-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=99de6ea4cb9fbb5492225360bd6bd82121ebd7c1 translatedAt=2026-08-24T11:40:13.535Z pushedAt=2026-08-25T09:24:20.709Z -->
+<!-- md-trans-meta sourceCommit=37496090e7c43f3d91b52f00ee89d2f57ffa3362 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Overview
 
@@ -338,7 +338,7 @@ The following describes how to use the native APIs provided by FFRT to create pa
 
     // Set the QoS if necessary.
     ffrt_queue_attr_set_qos(&queue_attr, static_cast<ffrt_qos_t>(ffrt_qos_inherit));
-    // Set the timeout period (ms) if necessary.
+    // Set the timeout in microseconds if needed.
     ffrt_queue_attr_set_timeout(&queue_attr, 10000);
     // Set the timeout callback if necessary.
     int x = 0;

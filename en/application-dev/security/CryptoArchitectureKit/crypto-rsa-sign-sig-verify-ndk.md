@@ -6,7 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:58:27.683Z pushedAt=2026-11-28T01:25:20.900Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:04:39.801Z pushedAt=2026-12-10T08:31:07.504Z nl=1 -->
+
+Starting from API version 20, RSA key pair signing and signature verification is supported.
 
 For the corresponding algorithm specifications, see [Signing and Signature Verification Algorithm Specifications: RSA](crypto-sign-sig-verify-overview.md#rsa).
 
@@ -21,15 +23,15 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 **Signature development steps**
 
-1. Call [OH_CryptoSign_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_create), specify the string parameter 'RSA1024|PKCS1|SHA256', and create a Sign instance for the signature operation.
+1. Call [OH_CryptoSign_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_create), specify the string parameter 'RSA1024|PKCS1|SHA256', and create a Sign instance for the signature operation.
 
-2. Call [OH_CryptoSign_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_init), and initialize the Sign instance using the private key (OH_CryptoPrivKey).
+2. Call [OH_CryptoSign_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_init), and initialize the Sign instance using the private key (OH_CryptoPrivKey).
 
-3. Call [OH_CryptoSign_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_update), and pass the data to be signed. There is no length limit for a single update operation, so you can decide how to call update based on the amount of data. If the data is small, you can directly call the OH_CryptoSign_Final interface once to pass it in.
+3. Call [OH_CryptoSign_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_update), and pass in the data to be signed. There is no length limit for a single update operation, so you can decide how to call update based on the amount of data. If the data is small, you can directly call the OH_CryptoSign_Final API once to pass it in.
 
-4. Call [OH_CryptoSign_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_final), and obtain the data after signing.
+4. Call [OH_CryptoSign_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_final), and obtain the signed data.
 
-5. Call [OH_CryptoSign_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_destroy) to free the memory.
+5. Call [OH_CryptoSign_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_destroy) to free the memory.
 
 <!-- @[pkcs1_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pkcs1_signature.cpp) -->
 
@@ -107,18 +109,18 @@ bool DoTestRsaSignature()
 
 **Verification development steps**
 
-1. Call [OH_CryptoVerify_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance for the verification operation.
+1. Call [OH_CryptoVerify_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance for the signature verification operation.
 
-2. Call [OH_CryptoVerify_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
+2. Call [OH_CryptoVerify_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
 
-3. Call [OH_CryptoVerify_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_update), and pass in the data to be verified.
+3. Call [OH_CryptoVerify_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_update), and pass in the data to be verified.
 
    There is no limit on the length of a single `update`. You can determine how to call `update` based on the amount of data. If the amount of data is small, you can directly call `OH_CryptoVerify_Final` to pass in all the data at once.
 
-   - When the data to be signed is short, you can directly call [OH_CryptoVerify_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final) after initialization is complete.
+   - When the data to be verified is short, you can directly call [OH_CryptoVerify_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final) after initialization is complete.
    - When the amount of data is large, you can call `update` multiple times, that is, [segmented verification](crypto-rsa-sign-sig-verify-ndk.md#signing-and-signature-verification-with-an-rsa-key-pair-pkcs1-mode-in-segments).
 
-4. Call [OH_CryptoVerify_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final), and perform verification on the data.
+4. Call [OH_CryptoVerify_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final), and perform verification on the data.
 
 <!-- @[pkcs1_verify_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pkcs1_signature_validator.cpp) -->
 
@@ -214,11 +216,11 @@ bool DoTestRsaVerify()
 
 **How to Develop**
 
-1. Call [OH_CryptoVerify_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create) with the string parameter 'RSA1024|PKCS1|SHA256|Recover', which must be consistent with the Sign instance used for signing. Create a Verify instance to perform the verification operation.
+1. Call [OH_CryptoVerify_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create) with the string parameter 'RSA1024|PKCS1|SHA256|Recover', which must be consistent with the Sign instance used for signing. Create a Verify instance to perform the verification operation.
 
-2. Call [OH_CryptoVerify_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
+2. Call [OH_CryptoVerify_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
 
-3. Call [OH_CryptoVerify_Recover](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_recover) to recover the signature from the data.
+3. Call [OH_CryptoVerify_Recover()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_recover) to recover the signature from the data.
 
 <!-- @[pkcs1_recover_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pkcs1_signature_restoration.cpp) -->
 
@@ -312,15 +314,15 @@ OH_Crypto_ErrCode DoTestRsaSignatureRecover()
 
 **Signature development steps**
 
-1. Call [OH_CryptoSign_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_create), specify the string parameter 'RSA1024|PKCS1|SHA256', and create a Sign instance for the signature operation.
+1. Call [OH_CryptoSign_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_create), specify the string parameter 'RSA1024|PKCS1|SHA256', and create a Sign instance for the signature operation.
 
-2. Call [OH_CryptoSign_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_init), and initialize the Sign instance using the private key (OH_CryptoPrivKey).
+2. Call [OH_CryptoSign_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_init), and initialize the Sign instance using the private key (OH_CryptoPrivKey).
 
-3. Call [OH_CryptoSign_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_update), and pass the data to be signed. There is no length limit for a single update operation, so you can decide how to call update based on the amount of data. If the data is small, you can directly call the OH_CryptoSign_Final interface once to pass it in.
+3. Call [OH_CryptoSign_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_update), and pass the data to be signed. There is no length limit for a single update operation, so you can decide how to call update based on the amount of data. If the data is small, you can directly call the OH_CryptoSign_Final interface once to pass it in.
 
-4. Call [OH_CryptoSign_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_final), and obtain the data after signing.
+4. Call [OH_CryptoSign_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_final), and obtain the data after signing.
 
-5. Call [OH_CryptoSign_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_destroy) to free the memory.
+5. Call [OH_CryptoSign_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_destroy) to free the memory.
 
 <!-- @[pkcs1_seg_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pkcs1_segment_signature.cpp) -->
 
@@ -421,13 +423,13 @@ bool DoTestRsaSignatureSeg()
 
 **Verification development steps**
 
-1. Call [OH_CryptoVerify_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance for the verification operation.
+1. Call [OH_CryptoVerify_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance for the verification operation.
 
-2. Call [OH_CryptoVerify_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
+2. Call [OH_CryptoVerify_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
 
-3. Call [OH_CryptoVerify_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_update) to pass the data to be verified. There is no limit on the length of a single `update` operation. You can determine how to call `update` based on the amount of data. If the amount of data is small, you can pass it all at once by calling `OH_CryptoVerify_Final` directly.
+3. Call [OH_CryptoVerify_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_update) to pass in the data to be verified. There is no limit on the length of a single `update` operation. You can determine how to call `update` based on the amount of data. If the amount of data is small, you can pass it all at once by calling `OH_CryptoVerify_Final` directly.
 
-4. Call [OH_CryptoVerify_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final), and perform verification on the data.
+4. Call [OH_CryptoVerify_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final), and perform signature verification on the data.
 
 <!-- @[pkcs1_seg_verify_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pkcs1_segment_signature_verify.cpp) -->
 
@@ -551,11 +553,11 @@ bool DoTestRsaSignatureVerifySeg()
 
 **Signature development steps**
 
-1. Call [OH_CryptoSign_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_create), specify the string parameter 'RSA2048|PSS|SHA256|MGF1_SHA256', and create a Sign instance with the asymmetric key type RSA2048, padding mode PSS, digest algorithm SHA256, and mask algorithm MGF1_SHA256 for the signature operation.
-2. Call [OH_CryptoSign_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_init), and initialize the Sign instance using the private key (OH_CryptoPrivKey).
-3. Call [OH_CryptoSign_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_update), and pass the data to be signed. The current single operation has no length limit for update, so you can determine how to call update based on the amount of data. If the data is small, you can directly call the OH_CryptoSign_Final interface once to pass it in.
-4. Call [OH_CryptoSign_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_final), and obtain the data after signing.
-5. Call [OH_CryptoSign_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_destroy) to free the memory.
+1. Call [OH_CryptoSign_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_create), specify the string parameter 'RSA2048|PSS|SHA256|MGF1_SHA256', and create a Sign instance with the asymmetric key type RSA2048, padding mode PSS, digest algorithm SHA256, and mask algorithm MGF1_SHA256 for the signature operation.
+2. Call [OH_CryptoSign_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_init), and initialize the Sign instance using the private key (OH_CryptoPrivKey).
+3. Call [OH_CryptoSign_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_update), and pass in the data to be signed. There is no length limit for a single update operation, so developers can decide how to call update based on the amount of data. If the data is small, developers can directly call the OH_CryptoSign_Final interface once to pass it in.
+4. Call [OH_CryptoSign_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_final), and obtain the signed data.
+5. Call [OH_CryptoSign_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptosign_destroy) to free the memory.
 
 <!-- @[pss_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pss_signature_tool.cpp) -->
 
@@ -634,13 +636,13 @@ bool DoTestRsaPssSignSeg()
 
 **Verification development steps**
 
-1. Call [OH_CryptoVerify_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create), specify the string parameter 'RSA2048|PSS|SHA256|MGF1_SHA256', and create a Verify instance with the asymmetric key type RSA2048, padding mode PSS, digest algorithm SHA256, and mask algorithm MGF1_SHA256 for the verification operation.
+1. Call [OH_CryptoVerify_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_create), specify the string parameter 'RSA2048|PSS|SHA256|MGF1_SHA256', and create a Verify instance with the asymmetric key type RSA2048, padding mode PSS, digest algorithm SHA256, and mask algorithm MGF1_SHA256 for the verification operation.
 
-2. Call [OH_CryptoVerify_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
+2. Call [OH_CryptoVerify_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_init), and initialize the Verify instance using the public key (OH_CryptoPubKey).
 
-3. Call [OH_CryptoVerify_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_update) to pass the data to be verified. There is no limit on the length of a single `update` operation. You can determine how to call `update` based on the amount of data. If the amount of data is small, you can pass it all at once by calling `OH_CryptoVerify_Final` directly.
+3. Call [OH_CryptoVerify_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_update) to pass in the data to be verified. There is no length limit for a single `update` operation. Developers can determine how to call `update` based on the data size. If the data size is small, developers can directly call `OH_CryptoVerify_Final` to pass in the data at once.
 
-4. Call [OH_CryptoVerify_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final), and perform verification on the data.
+4. Call [OH_CryptoVerify_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoverify_final) to verify the signature of the data.
 
 <!-- @[pss_verify_rsa_keypair_sign](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/rsa_pss_verification_tool.cpp) -->
 

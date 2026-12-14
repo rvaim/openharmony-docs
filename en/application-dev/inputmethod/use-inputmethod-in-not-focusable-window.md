@@ -6,7 +6,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=12662df83113b738571fb5854f40cfcb217c70ac translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=15c1e1cc39e2f89b31c952dca48e56d86e6e07f2 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 ## When to Use
 
@@ -59,9 +59,9 @@ If you need to draw an input box in a non-focusable window and expect the input 
          this.subWindow = subWindow;
          const subWindowId: number = subWindow.getWindowProperties().id;
          AppStorage.setOrCreate('subWindowId', subWindowId);
-         // 2. Set the child window as non-focusable. true indicates that focus is allowed, and false indicates that focus is not allowed.
          await subWindow.resize(500, 500);
          await subWindow.setUIContent('pages/SubWindowIndex');
+         // 2. Set the child window as non-focusable. true indicates that focus is allowed, and false indicates that focus is not allowed.
          await subWindow.setWindowFocusable(false);
          // 3. Display the subwindow.
          await subWindow.showWindow();

@@ -5,7 +5,7 @@
 <!--Designer: @QRF-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=16a72700a14592b25d3effc396540a5d1e4f14e6 translatedAt=2026-11-20T09:39:33.465Z pushedAt=2026-11-23T08:05:06.416Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3df1c4c05f2cd756f18a9ca825c578b714b20766 translatedAt=2026-12-11T08:03:11.982Z pushedAt=2026-12-11T08:12:16.705Z nl=1 -->
 
 ## When to Use
 
@@ -33,7 +33,7 @@ Data Protection Kit provides applications with the capability to generate DLP fi
     <!-- @[dlp_generateDlpFileForEnterprise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async generateDlpFileForEnterprise() {
+    async generateDlpFileForEnterpriseExample() {
       let fileName: string = 'test.txt';
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {
@@ -88,8 +88,8 @@ Data Protection Kit provides applications with the capability to generate DLP fi
     <!-- @[dlp_decryptDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async decryptDlpFile() {
-      let fileName = 'test.pptx.dlp';
+    async decryptDlpFileExample() {
+      let fileName = 'test.txt.dlp';
     
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {

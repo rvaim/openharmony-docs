@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=36feeee0c23b24a74a08883c144b7f4adb756ef9 translatedAt=2026-11-03T02:49:47.115Z pushedAt=2026-11-13T01:06:00.027Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2da7812a506c775748610b364509378a038e3fda translatedAt=2026-12-10T11:54:43.445Z pushedAt=2026-12-11T06:33:24.031Z nl=1 -->
 
 You can set the text content and response callback for an alert dialog box.
 
@@ -117,7 +117,7 @@ Inherited from [AlertDialogParam](#alertdialogparam).
 
 | Name            | Type               | Read-Only  | Optional  | Description                    |
 | --------------- | ---------------------- | ------------ | --------------------- | --------------------- |
-| primaryButton   | [AlertDialogButtonBaseOptions](#alertdialogbuttonbaseoptions18) | No | No | Enabled state, default focus, button style, text content, text color, button background color, and click callback of the primary button. When the dialog box gains focus and no Tab key navigation is performed, this button responds to the Enter key by default, and multiple dialog boxes can automatically gain focus and respond continuously. The default **Enter** key response capability does not take effect when **defaultFocus** is true. For details about how to use it, see [Example 7](#example-7-customizing-the-background-blur-effect). |
+| primaryButton   | [AlertDialogButtonBaseOptions](#alertdialogbuttonbaseoptions18) | No | No | Enabled state, default focus, button style, text content, text color, button background color, and click callback of the primary button. When the dialog box gains focus and no Tab key navigation is performed, this button responds to the Enter key by default, and multiple dialog boxes can automatically gain focus and respond continuously. The default **Enter** key response capability does not take effect when **defaultFocus** is true. For details about how to use it, see [Example 6](#example-6-customizing-the-background-blur-effect).|
 | secondaryButton | [AlertDialogButtonBaseOptions](#alertdialogbuttonbaseoptions18) | No | No | Enabled state, default focus, button style, text content, text color, button background color, and click callback of the secondary button. |
 
 ## AlertDialogParamWithOptions<sup>10+</sup>
@@ -620,59 +620,7 @@ struct AlertDialogExample {
 
 ![image-alert-style](figures/image-alert-style.gif)
 
-### Example 5: Configuring a Dialog Box in the Hover State
-
-<!--RP1-->This example demonstrates how to set the layout area of a dialog box when the device is in hover state.<!--RP1End-->
-
-```ts
-// xxx.ets
-@Entry
-@Component
-struct AlertDialogExample {
-  build() {
-    Column({ space: 5 }) {
-      Button('one button dialog')
-        .onClick(() => {
-          this.getUIContext().showAlertDialog(
-            {
-              title: 'title',
-              message: 'text',
-              autoCancel: true,
-              alignment: DialogAlignment.Bottom,
-              gridCount: 3,
-              confirm: {
-                value: 'button',
-                action: () => {
-                  console.info('Button-clicking callback');
-                }
-              },
-              cancel: () => {
-                console.info('Closed callbacks');
-              },
-              onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
-                console.info(`reason= ${dismissDialogAction.reason}`);
-                console.info('AlertDialog onWillDismiss');
-                if (dismissDialogAction.reason === DismissReason.PRESS_BACK) {
-                  dismissDialogAction.dismiss();
-                }
-                if (dismissDialogAction.reason === DismissReason.TOUCH_OUTSIDE) {
-                  dismissDialogAction.dismiss();
-                }
-              },
-              enableHoverMode: true,
-              hoverModeArea: HoverModeAreaType.TOP_SCREEN
-            }
-          )
-        })
-        .backgroundColor(0x317aff)
-    }.width('100%').margin({ top: 5 })
-  }
-}
-```
-
-<!--RP2--><!--RP2End-->
-
-### Example 6: Using Dialog Box Lifecycle Callbacks
+### Example 5: Using Dialog Box Lifecycle Callbacks
 
 This example demonstrates the usage of dialog box lifecycle callbacks.
 
@@ -728,7 +676,7 @@ struct AlertDialogLifecycleExample {
 
 ![image-alert-lifecycle](figures/image-alert-lifecycle.gif)
 
-### Example 7: Customizing the Background Blur Effect
+### Example 6: Customizing the Background Blur Effect
 
 This example demonstrates how to customize the background blur effect by setting **backgroundBlurStyleOptions** in [AlertDialogParam](#alertdialogparam).
 
@@ -779,7 +727,7 @@ struct AlertDialogExample {
 
 ![image-alert-backgroundBlurStyleOptions](figures/image-alert-backgroundBlurStyleOptions.png)
 
-### Example 8: Customizing the Background Effect
+### Example 7: Customizing the Background Effect
 
 This example demonstrates how to customize the background effect by setting **backgroundEffect** in [AlertDialogParam](#alertdialogparam).
 
@@ -831,7 +779,7 @@ struct AlertDialogExample {
 
 ![image-alert-backgroundEffect](figures/image-alert-backgroundEffect.png)
 
-### Example 9: Setting the Immersive Light Effect of the Dialog Box
+### Example 8: Setting the Immersive Light Effect of the Dialog Box
 
 This example sets the system material of the component through the **systemMaterial** attribute in [AlertDialogParam](#alertdialogparam) to implement the immersive light effect. After the system material is set, nonlinear deformation and edge light flow occur during the pop-up of the **AlertDialog**.
 
@@ -887,7 +835,7 @@ With system material
 
 <!--Del--> <!--DelEnd-->
 
-### Example 10: Setting the Dialog Box to Adapt to Handedness
+### Example 9: Setting the Dialog Box to Adapt to Handedness
 
 This example uses the **adaptToHandedness** attribute in [AlertDialogParam](#alertdialogparam) to set the dialog box to adapt to handedness, so that the dialog box is offset along with the position of the component that triggers it.
 
@@ -930,4 +878,3 @@ struct AlertDialogExample {
 ```
 
 <!--Del--> <!--DelEnd-->
-<!--no_check-->

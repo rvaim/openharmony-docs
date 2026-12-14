@@ -5,9 +5,9 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c109513d2bba4eb017eb5fbd9d52923a678f64b8 translatedAt=2026-11-03T04:57:28.860Z pushedAt=2026-11-03T12:08:25.532Z nl=1 -->
+<!-- md-trans-meta sourceCommit=05a8eb8bad186d260ced077bce17e65c5e00eeb4 translatedAt=2026-12-09T01:24:04.384Z pushedAt=2026-12-11T01:55:57.134Z nl=1 -->
 
-This module provides application management capabilities, including managing the application running blocklist, application running trustlist, auto-startup application list, keep-alive application list, non-stoppable application list, background freeze-exempt application list, notification trustlist, and cross-device application trustlist. It is suitable for enterprise device management scenarios, enabling control over application running permissions, auto-startup management, keep-alive application management, and more, thereby enhancing enterprise device security and compliance.
+This module provides application management capabilities, including managing the application running deny list, application running allow list, auto-start application list, keep-alive application list, non-stoppable application list, background anti-freeze application list, application list allowed to send notifications, notification default authorization list, cross-device application list, and battery optimization exclusion list. It is applicable to enterprise device management scenarios, and can implement application running permission control, auto-start management, keep-alive application management, and battery optimization exclusion management, thereby improving the security and compliance of enterprise devices.
 
 > **NOTE**
 >
@@ -32,7 +32,7 @@ Adds applications to the application running blocklist. Applications added to th
 
 > **NOTE**
 >
-> If the specified application is running, the system terminates the application process immediately after the application is added to the denylist.
+> If the specified application is running, the system terminates the application process immediately after the application is added to the blocklist.
 >
 > In a multi-MDM scenario, the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule applies.
 
@@ -47,7 +47,7 @@ Adds applications to the application running blocklist. Applications added to th
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | IDs of the applications to add.<br>**Note**: From API version 21 onwards, the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) of the app can be passed. **appIdentifier** is recommended. In API version 20 and earlier versions, only **appId** can be passed.<br>Value range:<br> The total number of entries in this list for a single user must not exceed 200. For example, if 50 entries have been set for user 100 and none for user 101, user 100 can add 150 more entries, while user 101 can add up to 200 entries.|
+| appIds    | Array&lt;string&gt;                                     | Yes  | IDs of the applications to add.<br>**Note**: From API version 21 onwards, the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) of the app can be passed. [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) is recommended. In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) can be passed.<br>Value range:<br> The total number of entries in this list for a single user must not exceed 200. For example, if 50 entries have been set for user 100 and none for user 101, user 100 can add 150 more entries, while user 101 can add up to 200 entries.|
 | accountId | number                                                  | No  | Account ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of @ohos.account.osAccount to obtain the ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -105,7 +105,7 @@ Removes applications from the application running blocklist of the current or sp
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | IDs of the applications to add.<br>Note: Since API version 21, elements in the array can use **appId** and **appIdentifier**. Only the input **appId** or **appIdentifier** is removed. **appIdentifier** or **appId** of the same app will not be removed. In API version 20 and earlier versions, only **appId** can be transferred.|
+| appIds    | Array&lt;string&gt;                                     | Yes  | IDs of the applications to add.<br>Note: Since API version 21, elements in the array can use [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). Only the input [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) is removed. [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) or [appId](../../quick-start/common-problem-of-application.md#what-is-appid) of the same app will not be removed. In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) can be transferred.|
 | accountId | number                                                  | No  | Account ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of @ohos.account.osAccount to obtain the ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -167,7 +167,7 @@ This API queries the policy set by the corresponding enterprise device managemen
 
 | Type               | Description                            |
 | ------------------- | -------------------------------- |
-| Array&lt;string&gt; | Application running blocklist of the current user or specified user.<br>Note: For API version 20 and earlier versions, the return value is the **appId** list. In API version 21 and later versions, the return value is the **appId** or **appIdentifier** list.|
+| Array&lt;string&gt; | Application running blocklist of the current user or specified user.<br>Note: For API version 20 and earlier versions, the return value is the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) list. In API version 21 and later versions, the return value is the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) list.|
 
 **Error codes**
 
@@ -226,7 +226,7 @@ Obtains the disallowed running bundles list of the current or specified user.
 
 | Type | Description |
 | ------------------- | -------------------------------- |
-| Array&lt;string&gt; | Returns the application running denylist of the current or specified user.<br/>**Note:** The return value is a list of application [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). |
+| Array&lt;string&gt; | Returns the application running blocklist of the current or specified user.<br/>**Note:** The return value is a list of application [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). |
 
 **Error codes**
 
@@ -262,7 +262,7 @@ Adds applications to the application running trustlist. Only applications in the
 >
 > 1. Since most APIs in MDM Kit are open only to MDM applications, when using this API, add the MDM application to the application running allowlist as well. Otherwise, the MDM application will not be allowed to run, blocking the API call. For details about whether an API is open only to MDM applications, see the corresponding module description.
 >
-> 2. If the application running denylist is not empty, this API cannot be used to add applications to the application running allowlist. Otherwise, error code 9200010 (conflict) is reported. The APIs related to the application running denylist include [addDisallowedRunningBundlesSync](#applicationmanageradddisallowedrunningbundlessync)<!--Del-->, [addDisallowedRunningBundles](./js-apis-enterprise-applicationManager-sys.md#applicationmanageradddisallowedrunningbundlesdeprecated), [addDisallowedRunningBundles](./js-apis-enterprise-applicationManager-sys.md#applicationmanageradddisallowedrunningbundlesdeprecated-1), and [addDisallowedRunningBundles](./js-apis-enterprise-applicationManager-sys.md#applicationmanageradddisallowedrunningbundlesdeprecated-2)<!--DelEnd-->.
+> 2. If the application running blocklist is not empty, this API cannot be used to add applications to the application running allowlist. Otherwise, error code 9200010 (conflict) is reported. The APIs related to the application running blocklist include [addDisallowedRunningBundlesSync](#applicationmanageradddisallowedrunningbundlessync)<!--Del-->, [addDisallowedRunningBundles](./js-apis-enterprise-applicationManager-sys.md#applicationmanageradddisallowedrunningbundlesdeprecated), [addDisallowedRunningBundles](./js-apis-enterprise-applicationManager-sys.md#applicationmanageradddisallowedrunningbundlesdeprecated-1), and [addDisallowedRunningBundles](./js-apis-enterprise-applicationManager-sys.md#applicationmanageradddisallowedrunningbundlesdeprecated-2)<!--DelEnd-->.
 >
 > 3. This API takes effect only on third-party applications. System applications are not subject to this list and can run by default.
 >
@@ -337,7 +337,7 @@ Removes applications from the application running trustlist of the specified use
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIdentifiers    | Array&lt;string&gt;                             | Yes  | Array of unique identifiers of an app. You can obtain **bundleInfo.signatureInfo.appIdentifier** through the [bundleManager.getInstalledBundleList](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20) API. Value range: The array length cannot exceed 200.|
+| appIdentifiers    | Array&lt;string&gt;                             | Yes  | Array of [unique identifiers](../../quick-start/common-problem-of-application.md#what-is-appidentifier) of an app. You can obtain **bundleInfo.signatureInfo.appIdentifier** through the [bundleManager.getInstalledBundleList](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20) API. Value range: The array length cannot exceed 200.|
 | accountId | number                                                  | Yes  | Account ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of @ohos.account.osAccount to obtain the ID.|
 
 **Error codes**
@@ -1119,7 +1119,7 @@ Adds applications to the keep-alive list; once added, the application processes 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| bundleNames    | Array&lt;string&gt;                                     | Yes   | Array of application bundle names, specifying the applications to add to the keep-alive list. A maximum of 5 applications are supported. Since API version 26.0.1, a maximum of 10 applications are supported. <!--RP5--><!--RP5End-->                                    |
+| bundleNames    | Array&lt;string&gt;                                     | Yes   | Application bundle name array, specifying the applications to add to the keep-alive list. A maximum of 5 applications are supported. Since API version 26.1.0, a maximum of 10 applications are supported.<!--RP5--><!--RP5End-->                                    |
 | accountId | number                                                  | Yes  | Account ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of @ohos.account.osAccount to obtain the ID.|
 
 **Error codes**
@@ -1162,7 +1162,7 @@ try {
 
 addKeepAliveApps(admin: Want, bundleNames: Array\<string>, accountId: number, disallowModify: boolean): void
 
-Adds applications to the keep-alive application list and sets whether to prohibit users from manually canceling keep-alive. After the applications are added, their processes are automatically kept alive. The system proactively starts the application processes after the device is powered on or after the applications are killed.<br>The keep-alive application list can be added through this API and [addKeepAliveApps](#applicationmanageraddkeepaliveapps14), and the settings of the two APIs take effect simultaneously. For the same user, the keep-alive application list supports a maximum of 5 applications. For example, if there are already 3 applications in the list, at most 2 more applications can be added for the current user through this API. Starting from API version 26.0.1, for the same user, the keep-alive application list supports a maximum of 10 applications. For example, if there are already 8 applications in the list, at most 2 more applications can be added for the current user through this API.<br>If an application is added to the disallowed running list through [addDisallowedRunningBundlesSync](#applicationmanageradddisallowedrunningbundlessync), it cannot be added to the keep-alive application list. Otherwise, error code 9200010 is reported.<br>To use similar functions on Phone/Tablet devices, call [addUserNonStopApps](#applicationmanageraddusernonstopapps22) or [addFreezeExemptedApps](#applicationmanageraddfreezeexemptedapps22). For details, see the related documents.
+Adds applications to the keep-alive application list and sets whether to prohibit users from manually canceling keep-alive. After the applications are added, their processes are automatically kept alive. When the device boots or an application is killed, the system actively pulls up the application process.<br>Both this API and the [addKeepAliveApps](#applicationmanageraddkeepaliveapps14) API can be used to add applications to the keep-alive application list, and the settings of the two APIs can take effect at the same time. Under the same user, the keep-alive application list supports up to 5 applications. For example, if the current list already contains 3 applications, then at most 2 more applications can be added for the current user through this API. Since API version 26.1.0, under the same user, the keep-alive application list supports up to 10 applications. For example, if the current list already contains 8 applications, you can still use this API to add at most 2 applications for the current user.<br>If an application is added to the application running deny list through the [addDisallowedRunningBundlesSync](#applicationmanageradddisallowedrunningbundlessync) API, the application cannot be added to the keep-alive application list. Otherwise, the conflict error code 9200010 is reported.<br>If a similar function is needed on Phone/Tablet devices, the [addUserNonStopApps](#applicationmanageraddusernonstopapps22) or [addFreezeExemptedApps](#applicationmanageraddfreezeexemptedapps22) API can be called. For details, see the related documents.
 
 > **NOTE**
 >
@@ -1186,9 +1186,9 @@ Adds applications to the keep-alive application list and sets whether to prohibi
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| bundleNames    | Array&lt;string&gt;                                     | Yes   | Array of application bundle names, specifying the applications to add to the keep-alive list. A maximum of 5 applications are supported. Since API version 26.0.1, a maximum of 10 applications are supported.<br>The applications must meet the following conditions: they are installed under user 1 (user 1 is the user that supports singleton running of third-party applications), and they have integrated the [background service](../../application-models/app-service-extension-ability.md#implementing-a-background-service)<!--RP3--><!--RP3End-->. Otherwise, error code 9201005 is reported.  |
+| bundleNames    | Array&lt;string&gt;                                     | Yes   | Application bundle name array, specifying the applications to add to the keep-alive list. A maximum of 5 applications are supported. Since API version 26.1.0, a maximum of 10 applications are supported.<br>The applications must meet the following conditions: they are installed under the user with system account ID 1 (for details, see [System Account ID System](../../basic-services/account/os-account-introduction.md#system-account-id-system)), and they are connected to a [background service](../../application-models/app-service-extension-ability.md#implementing-a-background-service)<!--RP3--><!--RP3End-->. Otherwise, error code 9201005 is reported.  |
 | accountId | number                                                  | Yes  | Account ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of @ohos.account.osAccount to obtain the ID.|
-| disallowModify | boolean | Yes  | Whether to restrict users from manually canceling the keep-alive status. The value **true** indicates that users are not allowed to manually cancel the keep-alive status, and the value **false** indicates the opposite.<!--RP2--><!--RP2End--> |
+| disallowModify | boolean | Yes   | Whether to prohibit users from manually canceling application keep-alive. The value true indicates prohibition, and false indicates allowance. Under the user with system account ID 1 (for details, see [System Account ID System](../../basic-services/account/os-account-introduction.md#system-account-id-system)), both prohibition and allowance can be set. Under a user whose system account ID is not 1, only prohibition can be set; setting allowance returns error code 801.<!--RP2--><!--RP2End--> |
 
 **Error codes**
 
@@ -1249,7 +1249,7 @@ Removes a specified application from the keep-alive list.
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| bundleNames    | Array&lt;string&gt;                                     | Yes   | Array of application bundle names, specifying the keep-alive applications to be removed. A maximum of 5 is supported. Since API version 26.0.1, a maximum of 10 is supported.                                 |
+| bundleNames    | Array&lt;string&gt;                                     | Yes   | Application bundle name array, specifying the keep-alive applications to be removed. A maximum of 5 is supported. Starting from API version 26.1.0, a maximum of 10 is supported.                                 |
 | accountId | number                                                  | Yes  | Account ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of @ohos.account.osAccount to obtain the ID.|
 
 **Error codes**
@@ -1720,7 +1720,7 @@ setKioskFeatures(admin: Want, features: Array\<KioskFeature>): void
 
 Sets the features of the kiosk mode. You can use this API to control whether the notification center and control panel can be accessed in kiosk mode.
 
-Since API version 24, you can set whether to allow users to swipe up from the bottom to access the recent taskbar and swipe left or right to display the side dock.
+Since API version 24, it supports setting whether to allow swiping up from the bottom to open recent tasks, and swiping inward from the side and holding to open the smart multi-window application bar.
 
 In non-kiosk mode, this API can be called normally but does not take effect. The settings will take effect after kiosk mode is enabled.
 
@@ -1741,7 +1741,7 @@ In non-kiosk mode, this API can be called normally but does not take effect. The
 | Name      | Type                                                   | Mandatory| Description                  |
 | ------------ | ------------------------------------------------------- | ---- | ---------------------- |
 | admin        | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.        |
-| features | Array&lt;[KioskFeature](#kioskfeature20)&gt;           | Yes  | Feature set of the Kiosk mode. (Since API version 24, swiping up from the bottom to access the recent taskbar and swiping left or right to display the side dock are supported.)<br> If an empty array is passed, the system will clear all previously delivered features and restore the kiosk mode to its default state. To be specific, abilities such as the notification center, control panel, recent task bar, and side dock are disabled.|
+| features | Array&lt;[KioskFeature](#kioskfeature20)&gt;           | Yes   | Set of features in Kiosk mode (since API version 24, the features of swiping up from the bottom to open recent tasks and swiping in from the side and holding to open the smart multi-window app bar are added). <br> When an empty array is passed in, the system clears the previously delivered features and restores the default state of Kiosk mode. That is, capabilities such as the notification center, control panel, recent tasks, and smart multi-window app bar are disabled.|
 
 **Error codes**
 
@@ -3213,8 +3213,8 @@ Defines the features of the kiosk mode.
 | ----------------------------| ----| ------------------------------- |
 | ALLOW_NOTIFICATION_CENTER   | 1   | Allow access to the notification center (by swiping down from the upper left corner with one finger).|
 | ALLOW_CONTROL_CENTER        | 2   | Allow access to the control panel (by swiping down from the upper right corner with one finger).|
-| ALLOW_GESTURE_CONTROL<sup>24+</sup>    | 3   | Allow access to the recent task bar (by swiping up from the bottom with one finger and holding).|
-| ALLOW_SIDE_DOCK<sup>24+</sup>    | 4   | Allow access to the side dock (by swiping inward from the edge with one finger and holding).|
+| ALLOW_GESTURE_CONTROL<sup>24+</sup>    | 3   | Allow opening the recent tasks (triggered by swiping up from the bottom with a single finger and holding). |
+| ALLOW_SIDE_DOCK<sup>24+</sup>    | 4   | Allow opening the smart multi-window application bar (triggered by swiping inward from the side with a single finger and holding). |
 
 
 ## DockInfo<sup>24+</sup>
@@ -3395,7 +3395,7 @@ try {
 
 addHideLauncherIcon(admin: Want, bundleNames: Array\<string\>): void
 
-Adds applications to the home screen icon hide list.
+Adds applications to the list of hidden desktop application icons.<!--RP9--><!--RP9End-->
 
 > **NOTE**
 >
@@ -3599,11 +3599,11 @@ The form placement rules on each device are as follows:
 >
 > 3. Adding a 1\*1 size card to the home screen is not supported. If formInfo passes 1\*1 card information, calling this API reports error code 9201050.
 
-**Since Version:** 26.0.1
+**Since:** 26.0.1
 
-**Required Permission:** ohos.permission.ENTERPRISE_REQUEST_PUBLISH_FORM
+**Required permission:** ohos.permission.ENTERPRISE_REQUEST_PUBLISH_FORM
 
-**System Capability:** SystemCapability.Customization.EnterpriseDeviceManager
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction:** This API can be used only in the stage model.
 
@@ -3667,6 +3667,53 @@ async function publishFormToDesktop() {
 }
 ```
 
+## applicationManager.removeAllNotifications
+
+removeAllNotifications(accountId: number): void
+
+Clears all notifications of the specified user. Live view notifications and notifications published by the Enterprise Device Management service will not be cleared. Cross-user calls are supported.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name      | Type   | Mandatory | Description                                                        |
+| --------- | ------ | --------- | ------------------------------------------------------------------ |
+| accountId | number | Yes       | User ID. The value range is an integer greater than or equal to 0.<br> accountId can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  // Replace it based on the actual situation.
+  applicationManager.removeAllNotifications(100);
+  console.info('Succeeded in removing all notifications.');
+} catch (err) {
+  console.error(`Failed to remove all notifications. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
 ## FormInfo
 
 Card information.
@@ -3712,7 +3759,7 @@ The exemption takes effect for a limited time. When the specified duration expir
 | Name         | Type                                                    | Mandatory | Description                                                         |
 | ------------ | ------------------------------------------------------- | --------- | ------------------------------------------------------------ |
 | resourceType | [StandbyResourceType](#standbyresourcetype)             | Yes       | Standby resource exemption type. Currently only NETWORK (value = 1) is supported. |
-| bundleName   | string                                                  | Yes       | Package name of the specified application for which the resource exemption is requested. The bundle name must be a valid application installed on the device and cannot be an empty string. |
+| bundleName   | string                                                  | Yes       | Bundle name of the specified application for which the resource exemption is requested. The bundle name must be a valid application installed on the device and cannot be an empty string. |
 | duration     | number                                                  | Yes       | Exemption duration, in seconds. The value must be greater than 0. The maximum exemption duration supported by the system is 3600 seconds. If the passed value exceeds 3600, it takes effect as 3600 seconds. The system automatically releases the exemption after it expires. |
 
 **Error codes**
@@ -3852,3 +3899,540 @@ Enumerates the standby resource exemption types of a device. When a device remai
 | Name    | Value | Description           |
 | ------- | ----- | --------------------- |
 | NETWORK | 1     | Network access resource. After the exemption is applied for, the specified application can continue to access the network while the device is in standby. This applies to application scenarios that require a persistent network connection, such as enterprise communication tools, push notification services, and real-time data synchronization. |
+
+## applicationManager.addOptimizationBatteryExclusionApps
+
+addOptimizationBatteryExclusionApps(appIdentifiers: Array\<string>, accountId: number): void
+
+Adds applications to the battery optimization exclusion list. After the applications are added, the specified applications obtain the following exemptions to prevent their processes from being terminated by the system power-saving policy.
+- Application resource exception control exemption: the application process is not subject to the exception control of the system resource control mechanism.
+- Power saving mode exemption: the power saving mode disables features such as the always-on display and automatic synchronization and reduces system running performance. Applications in the exclusion list are not affected.
+- Emergency mode exemption: the emergency mode disables applications such as game and video software and simplifies the drop-down menu. Applications in the exclusion list are not affected.
+- Outdoor control policy exemption: the outdoor control policy restricts some system functions to extend battery life. Applications in the exclusion list are not affected.
+
+This API is applicable to application scenarios that require continuous background running, such as enterprise communication tools, push notification services, and real-time data synchronization. The current battery optimization exclusion list can be queried through [getOptimizationBatteryExclusionApps](#applicationmanagergetoptimizationbatteryexclusionapps), and applications can be removed from the exclusion list through [removeOptimizationBatteryExclusionApps](#applicationmanagerremoveoptimizationbatteryexclusionapps).
+
+> **NOTE**
+>
+> - The battery optimization exclusion list supports up to 10 applications under a single user.
+> - In multiple MDM application scenarios, the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule is followed.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name           | Type                | Mandatory | Description                                                         |
+| -------------- | ------------------- | -------- | ------------------------------------------------------------ |
+| appIdentifiers | Array&lt;string&gt; | Yes      | Array of application [unique identifiers](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md#signatureinfo). The identifier can be obtained through [bundleManager.getBundleInfo](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfo14-2) to get **bundleInfo.signatureInfo.appIdentifier**. The application must be installed; otherwise, error code 9201015 is returned. |
+| accountId      | number              | Yes      | User account ID.<br>Value range: greater than or equal to 0.<br>The **accountId** can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in **@ohos.account.osAccount**. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+| 9201015  | The application is not installed. |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// Replace it based on the actual situation.
+let appIdentifiers: Array<string> = ['6917****3569'];
+let accountId: number = 100;
+
+try {
+  applicationManager.addOptimizationBatteryExclusionApps(appIdentifiers, accountId);
+  console.info('Succeeded in adding optimization battery exclusion apps.');
+} catch (err) {
+  console.error(`Failed to add optimization battery exclusion apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.removeOptimizationBatteryExclusionApps
+
+removeOptimizationBatteryExclusionApps(appIdentifiers: Array\<string>, accountId: number): void
+
+Removes applications from the battery optimization exclusion list. After removal, the applications lose the exemption from application resource exception control, power saving mode exemption, emergency mode exemption, and outdoor control policy exemption. When the device enters power saving mode, emergency mode, or the outdoor control policy, the application processes may be terminated by the system. The current battery optimization exclusion list can be queried through [getOptimizationBatteryExclusionApps](#applicationmanagergetoptimizationbatteryexclusionapps).
+
+> **NOTE**
+>
+> - If the applications to be removed are not in the exclusion list, the call still succeeds and no error is generated.
+> - In multiple MDM application scenarios, the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule is followed.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name           | Type                | Mandatory | Description                                                         |
+| -------------- | ------------------- | -------- | ------------------------------------------------------------ |
+| appIdentifiers | Array&lt;string&gt; | Yes      | Array of application [unique identifiers](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md#signatureinfo). The value can be obtained from bundleInfo.signatureInfo.appIdentifier through [bundleManager.getBundleInfo](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfo14-2). |
+| accountId      | number              | Yes      | User account ID.<br>Value range: greater than or equal to 0.<br>The **accountId** can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in **@ohos.account.osAccount**. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// Replace it based on the actual situation.
+let appIdentifiers: Array<string> = ['6917****3569'];
+let accountId: number = 100;
+
+try {
+  applicationManager.removeOptimizationBatteryExclusionApps(appIdentifiers, accountId);
+  console.info('Succeeded in removing optimization battery exclusion apps.');
+} catch (err) {
+  console.error(`Failed to remove optimization battery exclusion apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.getOptimizationBatteryExclusionApps
+
+getOptimizationBatteryExclusionApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string&gt;
+
+Obtains the battery optimization exclusion list. An application can be added to the exclusion list through [addOptimizationBatteryExclusionApps](#applicationmanageraddoptimizationbatteryexclusionapps), and removed from the exclusion list through [removeOptimizationBatteryExclusionApps](#applicationmanagerremoveoptimizationbatteryexclusionapps). If no application has been added, an empty array is returned.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type                                                          | Mandatory | Description                                                         |
+| ----------- | ------------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| accountId   | number                                                        | Yes   | User account ID.<br>Value range: greater than or equal to 0.<br>The **accountId** can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in **@ohos.account.osAccount**.|
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | No   | Query policy. If this parameter is not specified, [common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy) is used by default, that is, the policy set by the current device management application is queried. When [common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy) is passed in, the battery optimization exclusion lists set by all device management applications on the current device can be queried.|
+
+**Return value**
+
+| Type                | Description                                     |
+| ------------------- | ---------------------------------------- |
+| Array&lt;string&gt; | Unique identifiers of the applications in the battery optimization exclusion list. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { applicationManager, common } from '@kit.MDMKit';
+
+let accountId: number = 100;
+
+try {
+  let result: Array<string> = applicationManager.getOptimizationBatteryExclusionApps(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting optimization battery exclusion apps, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get optimization battery exclusion apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.getAllMainWindowStates
+
+getAllMainWindowStates(): Array\<MainWindowStates\>
+
+Obtains the status information list of all [main windows](../../windowmanager/window-type-overview.md#main-window) on the device.
+
+> **NOTE**
+>
+> 1. This API returns the status of all main windows under the current user. In the multi-user scenario, the main windows of each user are isolated from each other, and this API does not return the main windows of other users.
+>
+> 2. If the current user has no main window, an empty array is returned.
+>
+> 3. The same application (process) can have multiple main windows. In this case, the returned result contains multiple records with the same pid (application process ID), and the state (main window status) of each record corresponds to the current status of one of the main windows.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Return value**
+
+| Type                                                         | Description                 |
+| ------------------------------------------------------------ | -------------------- |
+| Array&lt;[MainWindowStates](#mainwindowstates)&gt; | Array of main window status information returned.|
+
+**Error code:**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  let result: Array<applicationManager.MainWindowStates> = applicationManager.getAllMainWindowStates();
+  console.info(`Succeeded in getting all main window states, result: ${JSON.stringify(result)}`);
+  // The state field can be used to filter foreground applications.
+  let foregroundWindows: Array<applicationManager.MainWindowStates> = result.filter((window) => {
+    return window.state === applicationManager.WindowState.ACTIVE;
+  });
+  console.info(`Foreground windows: ${JSON.stringify(foregroundWindows)}`);
+} catch (err) {
+  console.error(`Failed to get all main window states. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## applicationManager.getApplicationIconData
+ 
+getApplicationIconData(bundleName: string): string
+ 
+Obtains the icon data of a specified application. This API can be used when an enterprise needs to customize the application management UI (for example, a self-built application list or an application control report) and display application icons.
+ 
+**Since:** 26.1.0
+ 
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+ 
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+ 
+**Model restriction:** This API can be used only in the stage model.
+ 
+**Parameters**
+ 
+| Name | Type | Mandatory | Description |
+| --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| bundleName | string | Yes | Bundle name of the application, used to specify the application for which the icon data is to be obtained. |
+ 
+**Return value**
+ 
+| Type | Description |
+| ------------------- | -------------------------------- |
+| string | Icon data of the application, which is a Base64-encoded string and can be used for image display after decoding. |
+ 
+**Error codes**
+ 
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+ 
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+| 9201015  | The application is not installed. |
+ 
+**Example**
+ 
+```ts
+import { applicationManager } from '@kit.MDMKit';
+ 
+@Entry
+@Component
+struct Index {
+  @State iconData: string = '';
+ 
+  build() {
+    Column() {
+      Image(this.iconData)
+        .width(100)
+        .height(100)
+ 
+      Button('Obtain the specified application icon data')
+        .onClick(() => {
+          try {
+            // Replace it based on the actual situation.
+            let bundleName: string = 'com.example.exampleapplication';
+            this.iconData = applicationManager.getApplicationIconData(bundleName);
+            console.info(`Succeeded in getting application icon data, iconData length: ${iconData.length}`);
+          } catch (err) {
+            console.error(`Failed to get application icon data. Code is ${err.code}, message is ${err.message}`);
+          }
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+## MainWindowStates
+
+Defines the main window status information.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| ----------- | --------| ----- | ---- | ------------------------------- |
+| pid | number | No | No | Application process ID. |
+| bundleName | string | No | No | Application bundle name. |
+| state | [WindowState](#windowstate) | No | No | Application window status. In this struct, it represents only the main window status (the main window is a type of application window). |
+
+## applicationManager.addEnabledNotificationBundles
+
+addEnabledNotificationBundles(bundleNames: Array\<string>, accountId: number): void
+
+Adds applications to the default notification authorization list. Applications in the list serve two purposes: first, the notification switch of the application is forcibly set to the enabled state in the settings, and the user cannot disable it; second, the notification authorization dialog box no longer appears when the application is opened for the first time, which means the application obtains notification authorization by default. This API is suitable for application scenarios such as enterprise communication tools and alarm push that need to ensure message delivery. The current list can be queried through [getEnabledNotificationBundles](#applicationmanagergetenablednotificationbundles), and applications can be removed from the list through [removeEnabledNotificationBundles](#applicationmanagerremoveenablednotificationbundles).
+
+> **NOTE**
+>
+>- If the device notification capability has been disabled through [setDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24), the global disabling takes effect first, and applications in the list also cannot publish notifications. In this case, calling this API does not take effect, and the configured list is not cleared. After the global disabling is removed, the list takes effect again.
+>- The list can contain applications that are not yet installed on the device, and no error is reported when the list is delivered. After the application is installed, it is automatically brought under control.
+>- In multiple MDM application scenarios, the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule is followed.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name         | Type                | Mandatory | Description                                                         |
+| -------------- | ------------------- | ---- | ------------------------------------------------------------ |
+| bundleNames    | Array&lt;string&gt; | Yes   | Application bundle name array to be added. In multiple MDM application scenarios, the merged list delivered by all Device Management applications under a single user supports up to 200 applications.<br>When an empty array is passed in, the API call succeeds, but the list does not change.|
+| accountId      | number              | Yes   | User account ID.<br>Value range: greater than 0. If 0 or an account ID that does not exist on the device is passed in, error code 9200006 is returned.<br>The **accountId** can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in **@ohos.account.osAccount**.|
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// Replace it based on the actual situation.
+let bundleNames: Array<string> = ['com.example.myapplication'];
+let accountId: number = 100;
+
+try {
+  applicationManager.addEnabledNotificationBundles(bundleNames, accountId);
+  console.info('Succeeded in adding enabled notification bundles.');
+} catch (err) {
+  console.error(`Failed to add enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.removeEnabledNotificationBundles
+
+removeEnabledNotificationBundles(bundleNames: Array\<string>, accountId: number): void
+
+Removes applications from the notification default authorization list. After removal, the notification switch of the application is restored to be controlled by the user. The current list can be queried through [getEnabledNotificationBundles](#applicationmanagergetenablednotificationbundles).
+
+> **NOTE**
+>
+> - If the application to be removed is not in the list, the call still succeeds without generating an error.
+> - This API can only remove applications delivered by the current Device Management application. In the scenario of multiple MDM applications, if an application is also delivered by other Device Management applications, the application remains in the list after removal, following the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------------- | ------------------- | ---- | ------------------------------------------------------------ |
+| bundleNames    | Array&lt;string&gt; | Yes   | Array of application bundle names to be removed. Supports up to 200 applications.<br>When an empty array is passed in, the API call succeeds, but the list remains unchanged.|
+| accountId      | number              | Yes   | User account ID.<br>Value range: greater than 0. When 0 or an account ID that does not exist on the device is passed in, error code 9200006 is returned.<br>**accountId** can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in **@ohos.account.osAccount**.|
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// Replace it based on the actual situation.
+let bundleNames: Array<string> = ['com.example.myapplication'];
+let accountId: number = 100;
+
+try {
+  applicationManager.removeEnabledNotificationBundles(bundleNames, accountId);
+  console.info('Succeeded in removing enabled notification bundles.');
+} catch (err) {
+  console.error(`Failed to remove enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.getEnabledNotificationBundles
+
+getEnabledNotificationBundles(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string&gt;
+
+Obtains the default notification authorization list. Applications can be added to the list through [addEnabledNotificationBundles](#applicationmanageraddenablednotificationbundles) and removed from the list through [removeEnabledNotificationBundles](#applicationmanagerremoveenablednotificationbundles). If no application has been added, an empty array is returned.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type                                                          | Mandatory | Description                                                         |
+| -------------- | ------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| accountId      | number                                                        | Yes      | User account ID.<br>Value range: greater than 0. If 0 or an account ID that does not exist on the device is passed in, error code 9200006 is returned.<br>The accountId can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount. |
+| queryPolicy    | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | No       | Query policy. If this parameter is not specified, [common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy) is used by default, which queries the policy set by the current Device Management application. If [common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy) is passed in, the default notification authorization list set by all Device Management applications on the device is queried, that is, the list actually effective for the account on the device.<br>Querying the ALL view depends on the notification service. If the notification service is unavailable, error code 9200016 is returned. |
+
+**Return value**
+
+| Type                | Description                                     |
+| ------------------- | ---------------------------------------- |
+| Array&lt;string&gt; | Bundle names of the applications in the default notification authorization list. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { applicationManager, common } from '@kit.MDMKit';
+
+let accountId: number = 100;
+
+try {
+  let result: Array<string> = applicationManager.getEnabledNotificationBundles(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting enabled notification bundles, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.removeNotification
+
+removeNotification(hashcode: string): void
+
+Removes a single notification. Notifications of the [SlotType.LIVE_VIEW](./js-apis-enterprise-common.md#slottype) type (system live view) and notifications published by the Enterprise Device Management service will not be removed.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name     | Type   | Mandatory | Description                                                        |
+| -------- | ------ | -------- | ------------------------------------------------------------ |
+| hashcode | string | Yes      | Unique identifier of the notification to be removed, obtained from the hashCode in the [EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived) callback. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201066  | The system Live View cannot be deleted.                      |
+| 9201067  | Only the user can delete this notification.                  |
+| 9201068  | The notification does not exist.                             |
+
+**Example**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  // Replace it based on the actual situation.
+  applicationManager.removeNotification('100_0_com.example.application_1_label_1700000000000');
+  console.info('Succeeded in removing notification.');
+} catch (err) {
+  console.error(`Failed to remove notification. Code is ${err.code}, message is ${err.message}`);
+}
+```

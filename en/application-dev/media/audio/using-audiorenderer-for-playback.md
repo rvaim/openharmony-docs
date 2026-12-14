@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=76b87899bac1371eed4f97a0cd8d79ccc4a26c9f translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=b71426355e60644e174f8bafebdb62c7e63195d6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 The **AudioRenderer** is used to play Pulse Code Modulation (PCM) audio data. Unlike the [AVPlayer](../media/using-avplayer-for-playback.md), the **AudioRenderer** can perform data preprocessing before audio input. Therefore, it is more suitable if you have extensive audio development experience and want to implement more flexible playback features.
 
@@ -289,6 +289,20 @@ If the input audio sampling rate configured by **AudioRenderer** is different fr
 
 To minimize power consumption from resampling, it is best to use input audio with a sampling rate that matches the output sampling rate of the device. A sampling rate of 48 kHz is highly recommended.
 
+### Configuring the Audio Privacy Type
+
+The audio privacy type ([AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)) controls whether other apps can directly record audio played by your app (internal audio recording) and whether that audio is sent to a remote device during screen casting. The audio stream's intended use ([StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)) also affects this behavior. The following uses AudioRenderer playback as an example.
+
+With AudioRenderer, set the privacy type using the optional `privacyType` field in [AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8). The default is `PRIVACY_TYPE_PUBLIC`. Pass the field in `options` when calling [audio.createAudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8) to create an instance. For media audio, keep the default. To cast VoIP audio when livestreaming a game via screen casting, set the stream's privacy type to `PRIVACY_TYPE_SHARED`. Casting Voice over IP (VoIP) audio can expose personal information, such as call content. Obtain user authorization and protect user privacy as appropriate for your use case. Use `PRIVACY_TYPE_PRIVATE` to prevent other apps from recording the audio or to prevent it from being cast.
+
+The following table describes recording and screen casting behavior for each privacy type.
+
+| Privacy Type | Recording by Other Apps | Screen Casting | Description |
+| --- | --- | --- | --- |
+| PRIVACY_TYPE_PUBLIC | Yes | Yes | Default privacy type. Other apps can record media audio, and media audio can be cast. To protect privacy, apps cannot currently record VoIP streams from other apps (such as `STREAM_USAGE_VOICE_COMMUNICATION` and `STREAM_USAGE_VIDEO_COMMUNICATION`), and those VoIP streams are not cast. |
+| PRIVACY_TYPE_PRIVATE | No | No | Other apps cannot record the audio stream, and the stream cannot be cast. |
+| PRIVACY_TYPE_SHARED | Media audio: Yes<br>VoIP audio: No | Yes | Applies only when livestreaming a game via screen casting. Other apps can record media audio, and media audio can be cast. VoIP audio can be cast, but other apps cannot record it.<br>Supported since API version 21. |
+
 ### Complete Sample Code
 
 Refer to the sample code below to render an audio file using **AudioRenderer**.
@@ -474,3 +488,8 @@ async function release(context: common.UIAbilityContext) {
 ```
 
 When audio streams with the same or higher priority need to use the output device, the current audio playback will be interrupted. The application can respond to and handle the interruption event. For details, see [Processing Audio Interruption Events](audio-playback-concurrency.md).
+
+## Related Resources
+
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)
+- [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)

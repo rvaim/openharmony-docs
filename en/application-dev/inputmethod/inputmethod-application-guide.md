@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e0c9a146b318c668146bbd31b50156788fa460c3 translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=15c1e1cc39e2f89b31c952dca48e56d86e6e07f2 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 [InputMethodExtensionAbility](../reference/apis-ime-kit/js-apis-inputmethod-extension-ability.md) provides the **onCreate()** and **onDestroy()** callbacks, as described below. Override them as required. InputMethodExtensionAbility lifecycle:
 
@@ -380,7 +380,7 @@ To implement an input method application, manually create an InputMethodExtensio
          this.inputHandle.addLog(`keyCode KeyUp is intercepted: ${keyCode}`);
        }
    
-       // For KEYCODE_DEL/KEYCODE_FORWARD_DEL, processed in OnKeyDown, so just intercept it
+       // Intercept KEYCODE_DEL and KEYCODE_FORWARD_DEL here because OnKeyDown already handles them.
        if (keyCode === 2055 || keyCode === 2071 || (keyCode >= 2012 && keyCode <= 2016)) {
          this.inputHandle.addLog(`special code: ${keyCode}`);
          return true;

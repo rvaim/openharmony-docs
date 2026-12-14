@@ -216,7 +216,7 @@ After the **onDisconnect** lifecycle callback is executed, the application may e
 
 onDump(params: Array\<string>): Array\<string>
 
-Dumps client information. You are advised not to dump sensitive information.
+Called when the client information is dumped. You are advised not to dump sensitive information.
 
 **Model restriction**: This API can be used only in the stage model.
 

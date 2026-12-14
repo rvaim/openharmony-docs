@@ -14,7 +14,7 @@ status: active
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 ## Symptom
 
@@ -47,7 +47,6 @@ To avoid the strict type validation issue during cross-language calls, for optio
 The following example uses the `bleScanner.startScan` API:
 
 ```ts
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 
 let manufactureId: number | undefined = undefined; // Simulate a value that may be empty in actual business.
@@ -90,6 +89,6 @@ try {
     bleScanner.startScan([scanFilter], scanOptions);
     console.info('startScan success');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```

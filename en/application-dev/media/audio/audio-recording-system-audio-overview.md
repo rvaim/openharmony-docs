@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d0f8988eaa991b26529fe887094946aedd3b9743 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f99935f77ae49cb476fdb23b7688e10259d7344b translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Starting from API version 26.0.0, Audio Kit supports recording system audio. System audio recording, commonly known as internal recording, uses audio played by the system as the capture source. Unlike external recording, which captures ambient sound through the microphone, internal recording directly captures audio played by apps on the device and is not affected by ambient noise.
 
@@ -46,9 +46,9 @@ The playback side can configure the privacy attribute of its own audio stream to
 
 ## How to Choose an Internal Recording API
 
-If you only need to obtain the PCM data of the system playback audio, or need to feed the audio data into custom encoding, algorithms, and transmission pipelines, use [AudioCapturer](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md) (ArkTS API) or [native_audiocapturer.h](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md) (C API). If you need to record both the screen and the system audio, use [Using AVScreenCapture in Basic Scenarios](../media/avscreencapture-c-basic-process.md).
+If you only need to obtain the PCM data of the system playback audio, or need to feed the audio data into custom encoding, algorithms, and transmission pipelines, use [AudioCapturer](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md) (ArkTS API) or [native_audiocapturer.h](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md) (C API). If you need to record both the screen and the system audio, use [Basic AVScreenCapture Recording Workflow (C/C++)](../media/avscreencapture-c-basic-process.md).
 
 | API Type | Available Since | Use Scenario | How to Develop |
 | -------- | ------------ | -------- | -------- |
 | AudioCapturer or native_audiocapturer.h | API version 26.0.0 | Only system audio recording is required, or PCM data needs to be fed into custom encoding, algorithms, and transmission pipelines, such as live streaming, online meetings, song recognition, and audio analysis. | [Implementing System Audio Recording](implement-system-audio-recording.md) |
-| Using AVScreenCapture in Basic Scenarios | API version 10 | Both screen video and system audio need to be recorded, such as screen recording, creating tutorial videos, and game recording. | [AVScreenCapture Screen Recording Basics](../media/avscreencapture-c-basic-process.md) |
+| Using AVScreenCapture in Basic Scenarios | API version 10 | Both screen video and system audio need to be recorded, such as screen recording, creating tutorial videos, and game recording. | [Basic AVScreenCapture Recording Workflow (C/C++)](../media/avscreencapture-c-basic-process.md) |

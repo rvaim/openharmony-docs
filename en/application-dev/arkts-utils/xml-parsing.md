@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark programming language"]
+kits: ["ArkTS Kit / Ark programming language"]
 description: "Describes how to use XmlPullParser to parse XML, including parsing XML tags and tag values, parsing XML attributes and attribute values, parsing XML event types and element information, and provides a complete scenario example that calls all parsing options, suitable for extracting business data from XML."
 keywords: [XML parsing, XmlPullParser, tag parsing, attribute parsing, event type, element information, parsing options]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:55:51.586Z pushedAt=2026-11-12T13:48:02.553Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:16:05.414Z pushedAt=2026-12-11T09:24:24.290Z nl=1 -->
 
 
 When using XML as a data carrier, it is necessary to parse relevant elements in practice. This typically includes three types of operations: [parsing XML tags and their values](#parsing-xml-tags-and-values), [parsing XML attributes and their values](#parsing-xml-attributes-and-values), and [parsing XML event types and element information](#parsing-xml-event-types-and-element-information). For example, in web services, XML is the foundation of the Simple Object Access Protocol (SOAP). SOAP messages, which are usually encapsulated in XML format and contain request and response parameters, are parsed by web services to process client requests and generate corresponding responses.

@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=f400a496b51ef33bf928f8716900091477352d7e translatedAt=2026-11-03T05:25:05.352Z pushedAt=2026-11-03T12:08:25.554Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-09T01:52:16.736Z pushedAt=2026-12-11T01:56:11.539Z nl=1 -->
 
 This module provides system management capabilities, including NTP time server settings, OTA upgrade policy management, system update management, key event handling policies, log collection, device activation lock management, and volume management. It is applicable to enterprise device management scenarios, helping enterprise administrators centrally manage device system configurations, upgrade policies, and security policies, thereby improving the efficiency and security of enterprise device management.
 
@@ -641,7 +641,7 @@ try {
 
 setLocalHotaDomain(domain: string): void
 
-Sets the local HOTA (Huawei Over-the-Air) domain of the device. After the setting is successful, the system uses the specified HOTA domain for upgrades. This API is applicable to enterprise intranet upgrade scenarios and helps enterprise administrators specify the local HOTA domain of the device, so that the device can obtain upgrade packages from the upgrade server specified by the enterprise, avoiding upgrades over the public network and improving the security and controllability of upgrades. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.LOCAL_HOTA_DOMAIN as the input parameter) to check whether the device supports the local HOTA domain feature.
+Sets the local HOTA (Huawei Over-the-Air) domain name of the device. After the setting is successful, the system will use the specified HOTA domain name for upgrade. This API is applicable to the enterprise intranet upgrade scenario and helps enterprise administrators specify the local HOTA domain name of the device, so that the device can obtain upgrade packages from the upgrade server specified by the enterprise, avoid upgrading through the public network, and improve the security and controllability of the upgrade. This feature is not supported on some product versions. Before calling this API, call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with the input parameter set to common.ManagedFeature.LOCAL_HOTA_DOMAIN) to query whether the device supports the local HOTA domain name feature.
 
 HOTA domain usage process:
 1. The enterprise administrator calls [systemManager.setLocalHotaDomain](#systemmanagersetlocalhotadomain) through the MDM application to set the local HOTA domain of the device and specify the upgrade package download server.
@@ -975,7 +975,7 @@ Sets whether local installation of enterprise applications is supported. When lo
 
 > **NOTE**
 >
-> In a multi-MDM application scenario, the [strictest control](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. If any MDM application sets support for local installation of enterprise applications, the combined policy is to support local installation of enterprise applications.
+> In a multi-MDM application scenario, the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. If any MDM application sets support for local installation of enterprise applications, the combined policy is to support local installation of enterprise applications.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_SYSTEM
 
@@ -1090,7 +1090,7 @@ Sets automatic unlocking upon device reboot. This setting takes effect only on d
 
 > **NOTE**
 >
-> In a multi-MDM application scenario, the [strictest control](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. If any MDM application sets automatic unlock after device restart, the combined policy is automatic unlock after device restart.
+> In a multi-MDM application scenario, the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. If any MDM application sets automatic unlock after device restart, the combined policy is automatic unlock after device restart.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_SYSTEM
 
@@ -1612,7 +1612,7 @@ try {
 
 setActivationLockDisabled(admin: Want, isDisabled: boolean, credential?: string): Promise&lt;void&gt;
 
-Disables or enables the device activation lock. This API uses a promise to return the result. After the device activation lock is disabled, the Find Device feature cannot be used. This feature is applicable only to specific devices<!--RP5--><!--RP5End-->
+Disables or enables the device activation lock. This API uses a promise to return the result. After the device activation lock is disabled, the Find Device feature cannot be used. This feature is applicable only to specific devices (only PC/2-in-1 enterprise devices are supported).
 
 > **NOTE**
 >
@@ -1745,12 +1745,12 @@ Only enterprise applications signed with the **enterprise_normal** or **enterpri
 
 > **NOTE**
 >
-> A PC/2-in-1 enterprise device supports local installation of enterprise applications for the current user if any of the following conditions is met:
+> A PC/2-in-1 enterprise device supports local installation of enterprise applications for the current user if any of the following conditions are met:
 >
 > 1. The offline installer has been enabled through [setInstallLocalEnterpriseAppEnabled](#systemmanagersetinstalllocalenterpriseappenabled20).
 > 2. The current user has been set to support local installation of enterprise applications through this API.
 >
-> 3. In a multi-MDM application scenario, the [strictest control](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. If any MDM application sets support for local installation of enterprise applications, the combined policy is to support local installation of enterprise applications.
+> 3. In a multi-MDM application scenario, the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. If any MDM application sets support for local installation of enterprise applications, the combined policy is to support local installation of enterprise applications.
 <!--RP7--><!--RP7End-->
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_SYSTEM
@@ -1868,10 +1868,10 @@ try {
 
 addAllowedPrinterIPAddressesForDevice(ipAddresses: Array&lt;string&gt;): void
 
-Adds an IP-based network printer whitelist policy for the current device. After this policy is set, only network printers whose IP addresses are in the whitelist are allowed to print, and network printers not in the whitelist cannot print. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY as the input parameter) to check whether the device supports the printer IP address policy feature.
-- If the whitelist has been set through [addAllowedPrinterIPAddressesForAccount](#systemmanageraddallowedprinteripaddressesforaccount) before this API is called, a policy conflict (9200010) is reported.
+Adds an IP-based network printer trustlist policy for the current device. After this policy is set, only network printers whose IP addresses are in the trustlist are allowed to print, and network printers not in the trustlist cannot print. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY as the input parameter) to check whether the device supports the printer IP address policy feature.
+- If the trustlist has been set through [addAllowedPrinterIPAddressesForAccount](#systemmanageraddallowedprinteripaddressesforaccount) before this API is called, a policy conflict (9200010) is reported.
 - If the printer function has been disabled through [restrictions.setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) or the printing function of the current user has been disabled through [restrictions.setDisallowedPolicyForAccount](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated), the policy can still be set successfully when this API is called, but the printing function remains disabled.
-- After the whitelist is added for the device, you can remove it through [removeAllowedPrinterIPAddressesForDevice](#systemmanagerremoveallowedprinteripaddressesfordevice). When the whitelist is empty, all network printers are not governed by this policy.
+- After the trustlist is added for the device, you can remove it through [removeAllowedPrinterIPAddressesForDevice](#systemmanagerremoveallowedprinteripaddressesfordevice). When the trustlist is empty, all network printers are not governed by this policy.
 
 > **NOTE**
 >
@@ -1891,7 +1891,7 @@ Adds an IP-based network printer whitelist policy for the current device. After 
 
 | Name   | Type                                                    | Mandatory | Description                                                         |
 | -------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| ipAddresses  | Array&lt;string&gt;               | Yes   | IP addresses (IPv4 and IPv6; only complete standard-format addresses are allowed). A maximum of 100 IP addresses can be set (if 60 IP addresses have already been set in the whitelist, at most 40 more can be set). |
+| ipAddresses  | Array&lt;string&gt;               | Yes   | IP addresses (IPv4 and IPv6; only complete standard-format addresses are allowed). A maximum of 100 IP addresses can be set (if 60 IP addresses have already been set in the trustlist, at most 40 more can be set). |
 
 
 **Error codes**
@@ -1936,7 +1936,7 @@ if (isSupported) {
 
 removeAllowedPrinterIPAddressesForDevice(ipAddresses: Array&lt;string&gt;): void
 
-Removes network printers from the whitelist managed based on IP for the current device. After successful removal, when the whitelist is empty, no network printer is governed by this policy; when the whitelist is not empty, network printers whose IP addresses have been removed from the whitelist cannot print. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY as the input parameter) to check whether the device supports the printer IP address policy feature.
+Removes network printers from the trustlist managed based on IP for the current device. After successful removal, when the trustlist is empty, no network printer is governed by this policy; when the trustlist is not empty, network printers whose IP addresses have been removed from the trustlist cannot print. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY as the input parameter) to check whether the device supports the printer IP address policy feature.
 
 > **NOTE**
 >
@@ -1996,7 +1996,7 @@ if (isSupported) {
 
 getAllowedPrinterIPAddressesForDevice(queryPolicy?: common.QueryPolicy): Array&lt;string&gt;
 
-Obtains the whitelist of network printers managed based on IP addresses on the device.
+Obtains the trustlist of network printers managed based on IP addresses on the device.
 
 **Since:** 26.0.1
 
@@ -2004,7 +2004,7 @@ Obtains the whitelist of network printers managed based on IP addresses on the d
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
-**Device behavior differences:** This interface can normally return the whitelist array on PC/2-in-1 devices, and returns an empty array on other devices.
+**Device behavior differences:** This interface can normally return the trustlist array on PC/2-in-1 devices, and returns an empty array on other devices.
 
 **Model restriction:** This interface can be used only in the stage model.
 
@@ -2072,7 +2072,7 @@ Adds an IP-based network printer allowlist policy for the current user. After th
 
 | Name   | Type                                                    | Mandatory | Description                                                         |
 | -------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| ipAddresses  | Array&lt;string&gt;               | Yes   | IP addresses (IPv4 and IPv6, only complete standard-format addresses are allowed). A maximum of 100 IP addresses can be set (if 60 IP addresses have already been set in the whitelist, at most 40 more can be set).|
+| ipAddresses  | Array&lt;string&gt;               | Yes   | IP addresses (IPv4 and IPv6, only complete standard-format addresses are allowed). A maximum of 100 IP addresses can be set (if 60 IP addresses have already been set in the trustlist, at most 40 more can be set).|
 
 
 **Error codes**
@@ -2118,7 +2118,7 @@ if (isSupported) {
 
 removeAllowedPrinterIPAddressesForAccount(ipAddresses: Array&lt;string&gt;): void
 
-Removes network printers from the whitelist managed based on IP for the current user. After successful removal, when the whitelist is empty, no network printer is subject to this policy; when the whitelist is not empty, network printers whose IP addresses have been removed from the whitelist cannot print. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY as the input parameter) to check whether the device supports the printer IP address policy feature.
+Removes network printers from the trustlist managed based on IP for the current user. After successful removal, when the trustlist is empty, no network printer is subject to this policy; when the trustlist is not empty, network printers whose IP addresses have been removed from the trustlist cannot print. Before calling this API, you can call [common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported) (with common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY as the input parameter) to check whether the device supports the printer IP address policy feature.
 
 > **NOTE**
 >
@@ -2179,7 +2179,7 @@ if (isSupported) {
 
 getAllowedPrinterIPAddressesForAccount(queryPolicy?: common.QueryPolicy): Array&lt;string&gt;
 
-Obtains the whitelist of network printers managed by IP for the current user.
+Obtains the trustlist of network printers managed by IP for the current user.
 
 **Since:** 26.0.1
 
@@ -2187,7 +2187,7 @@ Obtains the whitelist of network printers managed by IP for the current user.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
-**Device behavior differences** This interface can normally return the whitelist array on PC/2-in-1 devices, and returns an empty array on other devices.
+**Device behavior differences** This interface can normally return the trustlist array on PC/2-in-1 devices, and returns an empty array on other devices.
 
 **Model restriction:** This interface can be used only in the stage model.
 
@@ -2239,11 +2239,11 @@ Creates an exact timer. This API is applicable to scenarios where an enterprise 
 >
 > 2. When the device management application is deactivated or its process is terminated, the EDM service automatically destroys all timers created by the device management application.
 >
-> 3. If the name of the timer to be created is the same as that of an existing timer, the previous timer with the same name is automatically stopped and destroyed, and the newly created timer is assigned a new timer ID that differs from the ID of the destroyed timer.
+> 3. If the name of the created timer is the same as that of an existing timer, the previous timer with the same name is automatically stopped and destroyed, and the newly created timer is assigned a new timer ID, which is different from the ID of the destroyed timer.
 >
-> 4. A single device management application can create at most 5 timers that take effect simultaneously. When the upper limit is exceeded, error code 9201053 is returned.
+> 4. A single device management application can create a maximum of 5 timers that take effect simultaneously. If the limit is exceeded, error code 9201053 is returned.
 >
-> 5. When an application process runs in the background for a long time, it may be frozen or terminated by the system, causing the timer to be destroyed. You can call [addFreezeExemptedApps](./js-apis-enterprise-applicationManager.md#applicationmanageraddfreezeexemptedapps22) to add the application to the freeze-exemption list to avoid this issue.
+> 5. When an application process runs in the background for a long time, it may be frozen or terminated by the system, causing the timer to be destroyed. To avoid this issue, call [addFreezeExemptedApps](./js-apis-enterprise-applicationManager.md#applicationmanageraddfreezeexemptedapps22) to add the application to the freeze-exempt list.
 
 **Since:** 26.0.1
 
@@ -2607,7 +2607,7 @@ Represents an OTA update policy.
 | delayUpdateTime | number   | No  | Yes| Period for which the update is postponed, in hours.|
 | installStartTime        | number   | No  | Yes| Start time (timestamp) of the installation window.|
 | installEndTime | number   | No  | Yes| End time (timestamp) of the installation window.|
-| disableSystemOtaUpdate<sup>20+</sup> | boolean   | No  | Yes| Whether to disable public network upgrade. The value **true** indicates that public network upgrade is disabled, and the value **false** indicates the opposite. If this field is used as an input parameter of [systemManager.setOtaUpdatePolicy](#systemmanagersetotaupdatepolicy), the default value can be retained. The current configuration can be obtained via the [systemManager.getOtaUpdatePolicy](#systemmanagergetotaupdatepolicy) API. After public network upgrade is disabled, you can perform intranet upgrade.<!--RP4--><!--RP4End--> |
+| disableSystemOtaUpdate<sup>20+</sup> | boolean   | No   | Yes | Whether to disable the upgrade in the public network environment. The value **true** indicates that the public network upgrade is disabled, and the value **false** indicates that the public network upgrade is not disabled. If this field is used as an input parameter of [systemManager.setOtaUpdatePolicy](#systemmanagersetotaupdatepolicy), it can be omitted. If omitted, the current configuration remains unchanged. The current configuration can be obtained through the [systemManager.getOtaUpdatePolicy](#systemmanagergetotaupdatepolicy) API. After the public network upgrade is disabled, the intranet upgrade can be used. It is recommended to use [restrictions.setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24) to disable the public network upgrade. |
 
 ## PolicyType
 

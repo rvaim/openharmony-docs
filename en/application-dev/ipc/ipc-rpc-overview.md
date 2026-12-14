@@ -2,10 +2,10 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211@luodonghui0157-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=f6a56230fea600d4d66f8f4738d1e81499ab6ef9 translatedAt=2026-12-03T07:48:52.545Z nl=1 -->
+<!-- md-trans-meta sourceCommit=194c26af9e519a753c291490afc7ab806cd346ed translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
 
 IPC Kit provides inter-process communication (IPC) and remote procedure call (RPC) capabilities. It is a fundamental communication service in OpenHarmony for cross-process and cross-device API calls and data transfer. IPC handles communication between processes on the same device, while RPC handles remote procedure calls across devices. Both use a unified client-server programming model, allowing you to develop for both scenarios with a consistent API style.
 

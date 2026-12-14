@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.325Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3cc92d2c1860fe527b859b3b08c02df488175dac translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Control statements control the execution flow of a program. ArkTS provides branch statements, loop statements, and jump statements to implement complex logic control.
 
@@ -76,10 +76,9 @@ if (role === 'admin') {
 }
 ```
 
-
 ### switch Statement
 
-The `switch` statement matches `case` branches based on an expression's value and suits multi-branch selection among discrete values.
+The `switch` statement matches `case` branches based on an expression's value and suits multi-branch selection among discrete values. The following illustrates its syntax; `expression`, `value1`, and `value2` are placeholders, not runnable code:
 
 ``` TypeScript
 switch (expression) {
@@ -149,7 +148,7 @@ The `break` statement prevents `switch` from falling through. Omitting `break` a
 
 The `default` branch catches all unmatched cases and suits scenarios such as handling unknown commands.
 
-Omitting `break` is commonly used to combine multiple `case` labels and share the same execution logic, grouping values for matching:
+Intentionally omit `break` to combine multiple `case` labels and share the same execution logic, grouping values for matching:
 
 <!-- @[switch_case_fallthrough](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Control.ets) -->
 
@@ -216,7 +215,7 @@ switch (grade) {
 
 ## Loop Statements
 
-A loop statement repeatedly executes a code block while its condition holds true. ArkTS provides several loop forms, including `for`, `for...of`, `while`, and `do...while`.
+A loop statement repeatedly executes a code block while its condition holds true. ArkTS provides four loop forms: `for`, `for...of`, `while`, and `do...while`.
 
 ### for Loop (Traditional Counter-Based)
 
@@ -248,7 +247,7 @@ for (let i = 0; i < 10; i += 2) {
 // Iterate over array indices
 let arr: number[] = [10, 20, 30, 40, 50];
 for (let i = 0; i < arr.length; i++) {
-  console.info(`Index ${i}: ${arr[i] ?? 0}`);
+  console.info(`Index ${i}: ${arr[i]}`);
 }
 
 // Multi-variable loop
@@ -256,9 +255,10 @@ for (let i = 0, j = 10; i < j; i++, j--) {
   console.info(`i=${i}, j=${j}`);
 }
 ```
+
 ### for...of Loop
 
-`for...of` iterates over elements of an iterable object, providing concise syntax, versatility, and type safety.
+`for...of` iterates over elements of an iterable object with concise, versatile syntax. The loop variable type is inferred automatically from the element type and is checked at compile time.
 
 <!-- @[for_of_iteration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Control.ets) -->
 
@@ -276,11 +276,11 @@ for (let char of text) {
 }
 ```
 
-`for...of` is commonly used to traverse collection types. For more examples, see [Collection Types](./arkts-language-guide-collection-types.md).
+`for...of` is commonly used to traverse collection types. For more examples, see [Collection Types](arkts-language-guide-collection-types.md).
 
 ### while Loop
 
-A `while` loop checks its condition before executing the loop body and is controlled by that condition.
+A `while` loop checks its condition before executing the loop body and is controlled by that condition. The following illustrates its syntax; `condition` is a placeholder, not runnable code:
 
 ``` TypeScript
 while (condition) {
@@ -309,15 +309,15 @@ while (loopValue < 5) {
 }
 
 // Process data until the condition is met.
-let data: string | null = 'data';
-while (data !== null) {
-  console.info(`${data}`);
-  data = getNextData();
-}
-
 function getNextData(): string | null {
   // Return data or null.
   return null;
+}
+
+let data: string | null = 'data';
+while (data !== null) {
+  console.info(`${data}`);  // Output: data
+  data = getNextData();
 }
 
 // Accumulate until the condition is met.
@@ -352,26 +352,27 @@ do {
 } while (loopValue2 < 5);
 
 // Validate user input.
+function getInput(): string {
+  return 'valid input';
+}
+
 let input: string = '';
 do {
   input = getInput();
 } while (input.length === 0);
 
-function getInput(): string {
-  return 'valid input';
+// Retry logic: when tryConnect() returns true, the loop executes only once.
+function tryConnect(): boolean {
+  return true;
 }
 
-// Retry logic.
 let success: boolean = false;
 let attempts: number = 0;
 do {
   success = tryConnect();
   attempts++;
 } while (!success && attempts < 3);
-
-function tryConnect(): boolean {
-  return true;
-}
+// attempts = 1, success = true
 ```
 
 ## Jump Statements
@@ -459,16 +460,16 @@ for (let num of continueNumbers) {
 // Output: 1, 2, 4, 5
 
 // Filter invalid data.
+function processItem(item: string): void {
+  console.info(`Processing: ${item}`);
+}
+
 let continueData: (string | null)[] = ['valid', '', 'valid', null, 'valid'];
 for (let item of continueData) {
   if (item === '' || item === null) {
-    continue;  // Skip null values.
+    continue;  // Skip empty or null values.
   }
   processItem(item);
-}
-
-function processItem(item: string): void {
-  console.info(`Processing: ${item}`);
 }
 ```
 

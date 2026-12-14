@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-03T03:49:06.440Z pushedAt=2026-11-13T01:06:00.140Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b03d5a11c24734eef2aca5eaa725d0d70bd81ee3 translatedAt=2026-12-11T06:51:31.702Z pushedAt=2026-12-11T08:51:57.202Z nl=1 -->
 
 Sets the touch target of a component. In the ArkUI development framework, when touch events and mouse events are processed, [hit testing](../../../ui/arkts-interaction-basic-principles.md#hit-testing) is performed on the pressed point and the component response region before the event is triggered, to collect the components that need to respond to the event. Based on the test result, the framework distributes the corresponding event. This affects the distribution of [click events](ts-universal-events-click.md), [touch events](ts-universal-events-touch.md), [drag and drop events](ts-universal-events-drag-drop.md), [mouse events](ts-universal-mouse-key.md), [axis events](ts-universal-events-axis.md), [hover events](ts-universal-events-hover.md), [accessibility hover events](ts-universal-accessibility-hover-event.md), and [gesture events](ts-gesture-settings.md).
 
@@ -221,7 +221,7 @@ The **responseRegionList** API is supported since API version 22.
 
 ```ts
 // xxx.ets
-import { LengthMetrics, ResponseRegionSupportedTool } from '@kit.ArkUI';
+import { LengthMetrics } from '@kit.ArkUI';
 
 @Entry
 @Component
