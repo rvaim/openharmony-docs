@@ -24,7 +24,7 @@ isSendable(value: Object | null | undefined): boolean
 
 该方法用于判断value是否为Sendable数据类型。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

@@ -38,7 +38,7 @@ import { LinkedList } from '@kit.ArkTS';
 
 ### 属性
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -53,7 +53,7 @@ constructor()
 
 LinkedList的构造函数。调用后，创建一个空的LinkedList实例。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -79,7 +79,7 @@ add(element: T): boolean
 
 在LinkedList尾部插入元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -131,7 +131,7 @@ addFirst(element: T): void
 
 在LinkedList头部插入元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -174,7 +174,7 @@ insert(index: number, element: T): void
 
 在长度范围内任意位置插入指定元素，可插入位置区间为[0, LinkedList.length]，在linkedList.length处插入时即在linkedList尾部添加元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -211,7 +211,7 @@ has(element: T): boolean
 
 判断LinkedList中是否包含指定元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -250,7 +250,7 @@ get(index: number): T
 
 根据下标获取LinkedList中的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -295,7 +295,7 @@ getLastIndexOf(element: T): number
 
 查找指定元素最后一次出现时的下标值，查找失败返回-1。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -340,7 +340,7 @@ getIndexOf(element: T): number
 
 查找指定元素第一次出现时的下标值，查找失败返回-1。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -385,7 +385,7 @@ removeByIndex(index: number): T
 
 在LinkedList长度范围内，根据元素的下标值查找元素，并将其删除。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -429,7 +429,7 @@ removeFirst(): T
 
 删除并返回LinkedList的第一个元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -467,7 +467,7 @@ removeLast(): T
 
 删除并返回LinkedList的最后一个元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -505,7 +505,7 @@ remove(element: T): boolean
 
 删除查找到的第一个指定元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -547,7 +547,7 @@ removeFirstFound(element: T): boolean
 
 删除第一次出现的指定元素。如果LinkedList中不存在指定元素，会抛出错误。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -591,7 +591,7 @@ removeLastFound(element: T): boolean
 
 删除最后一次出现的指定元素。如果LinkedList中不存在指定元素，会抛出错误。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -635,7 +635,7 @@ clone(): LinkedList&lt;T&gt;
 
 克隆一个与LinkedList相同的实例并返回。修改克隆后的实例并不会影响原实例。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -671,7 +671,7 @@ forEach(callbackFn: (value: T, index?: number, LinkedList?: LinkedList&lt;T&gt;)
 
 通过回调函数来遍历LinkedList实例对象上的元素以及其下标。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -721,7 +721,7 @@ clear(): void
 
 清除LinkedList中的所有元素，并将length置为0。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -752,7 +752,7 @@ set(index: number, element: T): T
 
 替换LinkedList指定位置的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -796,7 +796,7 @@ convertToArray(): Array&lt;T&gt;
 
 将当前LinkedList实例转换成数组并返回。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -831,7 +831,7 @@ getFirst(): T
 
 获取LinkedList实例中的第一个元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -867,7 +867,7 @@ getLast(): T
 
 获取LinkedList实例中的最后一个元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -903,7 +903,7 @@ console.info("result:", result);  // result: 4
 
 返回一个迭代器，用于遍历LinkedList中的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

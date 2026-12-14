@@ -30,7 +30,7 @@ import { collections } from '@kit.ArkTS';
 
 ## 属性
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -44,7 +44,7 @@ constructor(entries?: readonly (readonly [K, V])[] | null)
 
 构造函数，用于创建ArkTS Map对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -101,7 +101,7 @@ constructor(iterable: Iterable\<readonly \[K, V]>)
 
 构造函数，用于通过可迭代对象创建ArkTS Map对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -139,7 +139,7 @@ entries(): IterableIterator<[K, V]>
 
 返回一个Map迭代器对象，该对象包含了此Map中的每个元素的[key, value]对。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -201,7 +201,7 @@ keys(): IterableIterator\<K>
 
 返回一个Map迭代器对象，该对象包含了此Map中每个元素的键。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -241,7 +241,7 @@ values(): IterableIterator\<V>
 
 返回一个Map迭代器对象，该对象包含了此Map中每个元素的值。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -281,7 +281,7 @@ clear(): void
 
 删除该Map中的所有元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -315,7 +315,7 @@ delete(key: K): boolean
 
 删除该Map中指定键对应的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -364,7 +364,7 @@ forEach(callbackFn: (value: V, key: K, map: Map<K, V>) => void): void
 
 按插入顺序对该Map中的每个键值对执行一次回调函数。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -422,7 +422,7 @@ get(key: K): V | undefined
 
 返回该Map中指定键对应的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -464,7 +464,7 @@ has(key: K): boolean
 
 判断该Map中是否存在指定键。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -508,7 +508,7 @@ set(key: K, value: V): Map<K, V>
 
 向该Map添加或更新一个指定的键值对。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -560,9 +560,9 @@ containsValue(value: V): boolean
 
 **起始版本：** 26.0.1
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：**此接口仅可在Stage模型下使用。
 
-**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -613,9 +613,9 @@ put(key: K, value: V): V | undefined
 
 **起始版本：** 26.0.1
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：**此接口仅可在Stage模型下使用。
 
-**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -666,9 +666,9 @@ putAll(from: Map\<K, V>): void
 
 **起始版本：** 26.0.1
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：**此接口仅可在Stage模型下使用。
 
-**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -715,9 +715,9 @@ putAll(from: ReadonlyMap\<K, V>): void
 
 **起始版本：** 26.0.1
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：**此接口仅可在Stage模型下使用。
 
-**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -767,9 +767,9 @@ remove(key: K): V | undefined
 
 **起始版本：** 26.0.1
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：**此接口仅可在Stage模型下使用。
 
-**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -822,7 +822,7 @@ console.info("myMap.remove(1) == undefined is " + (ret === undefined)); // true�
 >
 > 本接口不支持在.ets文件中使用。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

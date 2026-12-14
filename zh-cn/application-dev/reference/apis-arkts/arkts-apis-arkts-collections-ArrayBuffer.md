@@ -25,7 +25,7 @@ import { collections } from '@kit.ArkTS';
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 | 名称   | 类型   | 只读 | 可选 | 说明              |
 | ------ | ------ | ---- | ---- | ----------------|
@@ -38,7 +38,7 @@ constructor(byteLength: number)
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -68,7 +68,7 @@ slice(begin: number, end?: number): ArrayBuffer
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 

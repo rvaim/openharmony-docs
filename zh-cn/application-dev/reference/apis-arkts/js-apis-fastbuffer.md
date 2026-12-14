@@ -31,7 +31,7 @@ type BufferEncoding = 'ascii' | 'utf8' | 'utf-8' | 'utf16le' | 'ucs2' | 'ucs-2' 
 
 表示支持的编码格式类型。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -55,7 +55,7 @@ alloc(size: number, fill?: string | FastBuffer | number, encoding?: BufferEncodi
 
 创建指定字节长度的FastBuffer对象并初始化。调用后，FastBuffer对象的每个字节将被填充为指定的fill值，未指定fill时默认填充为0。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -98,7 +98,7 @@ allocUninitializedFromPool(size: number): FastBuffer
 
 从缓冲池中创建指定大小未初始化的FastBuffer对象。调用[fill](#fill)函数初始化该对象。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -130,7 +130,7 @@ allocUninitialized(size: number): FastBuffer
 
 创建指定大小未初始化的FastBuffer对象。调用[fill](#fill)函数初始化该对象。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -162,7 +162,7 @@ byteLength(value: string | FastBuffer | TypedArray | DataView | ArrayBuffer | Sh
 
 根据不同的编码格式，返回指定内容的字节数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -199,7 +199,7 @@ compare(buf1: FastBuffer | Uint8Array, buf2: FastBuffer | Uint8Array): -1 | 0 | 
 
 返回两个FastBuffer对象的比较结果，通常用于对FastBuffer对象数组进行排序。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -247,7 +247,7 @@ concat(list: FastBuffer[] | Uint8Array[], totalLength?: number): FastBuffer
 
 当数组中所有对象的长度总和小于totalLength时，返回结果的多余部分将会被填充为0。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -292,7 +292,7 @@ from(array: number[]): FastBuffer
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -322,7 +322,7 @@ from(arrayBuffer: ArrayBuffer | SharedArrayBuffer, byteOffset?: number, length?:
 
 创建与`arrayBuffer`共享内存的指定长度的FastBuffer对象。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -368,7 +368,7 @@ from(buffer: FastBuffer | Uint8Array): FastBuffer
 
 当入参为Uint8Array对象时，基于其内存创建新的FastBuffer对象。两个对象保持内存关联，修改任一对象的数据会同步影响另一对象。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -419,7 +419,7 @@ from(value: string, encoding?: BufferEncoding): FastBuffer
 
 根据指定编码格式的字符串，创建新的FastBuffer对象。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -459,7 +459,7 @@ isBuffer(obj: Object): boolean
 
 判断`obj`是否为FastBuffer。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -503,7 +503,7 @@ isEncoding(encoding: string): boolean
 
 判断`encoding`是否为支持的编码格式。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -544,7 +544,7 @@ fastbuffer.transcode支持的编码：'ascii' | 'utf8' | 'utf16le'| 'ucs2' | 'la
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -576,7 +576,7 @@ console.info('newBuf = ' + newBuf.toString('ascii'));
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
@@ -605,7 +605,7 @@ compare(target: FastBuffer | Uint8Array, targetStart?: number, targetEnd?: numbe
 
 比较当前对象this与目标对象target，并返回比较结果。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -659,7 +659,7 @@ copy(target: FastBuffer| Uint8Array, targetStart?: number, sourceStart?: number,
 
 将`this`实例中指定位置的数据复制到`target`的指定位置上，并返回复制的字节总长度。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -712,7 +712,7 @@ entries(): IterableIterator&lt;[number,&nbsp;number]&gt;
 
 返回一个包含key值和value值的迭代器，其中key为字节索引位置，value为该位置的字节值。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -754,7 +754,7 @@ equals(otherBuffer: Uint8Array | FastBuffer): boolean
 
 逐字节比较`this`和otherBuffer是否相等。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -799,7 +799,7 @@ fill(value: string | FastBuffer | Uint8Array | number, offset?: number, end?: nu
 
 使用`value`填充当前对象指定位置的数据，当`value`长度小于待填充范围时将循环重复`value`进行填充，并返回填充后的FastBuffer对象。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -848,7 +848,7 @@ includes(value: string | number | FastBuffer | Uint8Array, byteOffset?: number, 
 
 当byteOffset大于等于this.length时，返回false。当byteOffset小于等于-this.length，查找整个FastBuffer中是否存在`value`。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -888,7 +888,7 @@ indexOf(value: string | number | FastBuffer | Uint8Array, byteOffset?: number, e
 
 当byteOffset大于等于this.length时，返回-1。当byteOffset小于等于-this.length，返回整个FastBuffer中首次出现`value`的索引。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -924,7 +924,7 @@ keys(): IterableIterator&lt;number&gt;
 
 返回一个包含key值的迭代器，其中key为字节索引位置，范围为0到length-1。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -960,7 +960,7 @@ values(): IterableIterator&lt;number&gt;
 
 返回一个包含FastBuffer字节值的迭代器。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1002,7 +1002,7 @@ lastIndexOf(value: string | number | FastBuffer | Uint8Array, byteOffset?: numbe
 
 当byteOffset大于等于this.length时，返回整个FastBuffer中最后一次出现`value`的索引。当byteOffset小于等于-this.length时，返回-1。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1039,7 +1039,7 @@ readBigInt64BE(offset?: number): bigint
 
 从指定的`offset`处读取有符号的大端序64位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1080,7 +1080,7 @@ readBigInt64LE(offset?: number): bigint
 
 从指定的`offset`处读取有符号的小端序64位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1121,7 +1121,7 @@ readBigUInt64BE(offset?: number): bigint
 
 从指定的`offset`处读取无符号的大端序64位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1162,7 +1162,7 @@ readBigUInt64LE(offset?: number): bigint
 
 从指定的`offset`处读取无符号的小端序64位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1203,7 +1203,7 @@ readDoubleBE(offset?: number): number
 
 从指定的`offset`处读取64位大端序双精度值。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1243,7 +1243,7 @@ readDoubleLE(offset?: number): number
 
 从指定的`offset`处读取64位小端序双精度值。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1283,7 +1283,7 @@ readFloatBE(offset?: number): number
 
 从指定的`offset`处读取32位大端序浮点数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1323,7 +1323,7 @@ readFloatLE(offset?: number): number
 
 从指定的`offset`处读取32位小端序浮点数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1363,7 +1363,7 @@ readInt8(offset?: number): number
 
 从指定的`offset`处读取有符号的8位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1405,7 +1405,7 @@ readInt16BE(offset?: number): number
 
 从指定的`offset`处读取有符号的大端序16位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1445,7 +1445,7 @@ readInt16LE(offset?: number): number
 
 从指定的`offset`处读取有符号的小端序16位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1485,7 +1485,7 @@ readInt32BE(offset?: number): number
 
 从指定的`offset`处读取有符号的大端序32位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1525,7 +1525,7 @@ readInt32LE(offset?: number): number
 
 从指定的`offset`处读取有符号的小端序32位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1565,7 +1565,7 @@ readIntBE(offset: number, byteLength: number): number
 
 从指定的`offset`处读取byteLength个字节，并将结果解释为支持最高48位精度的大端序、二进制补码有符号值。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1609,7 +1609,7 @@ readIntLE(offset: number, byteLength: number): number
 
 从指定的`offset`处读取`byteLength`个字节，并将结果解释为支持最高48位精度的小端序、二进制补码有符号值。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1651,7 +1651,7 @@ readUInt8(offset?: number): number
 
 从指定的`offset`处读取8位无符号整型数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1696,7 +1696,7 @@ readUInt16BE(offset?: number): number
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1737,7 +1737,7 @@ readUInt16LE(offset?: number): number
 
 从指定的`offset`处读取无符号的小端序16位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1780,7 +1780,7 @@ readUInt32BE(offset?: number): number
 
 从指定的`offset`处读取无符号的大端序32位整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1823,7 +1823,7 @@ readUInt32LE(offset?: number): number
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1862,7 +1862,7 @@ readUIntBE(offset: number, byteLength: number): number
 
 从指定的`offset`处读取`byteLength`个字节，并将结果解释为支持最高48位精度的无符号大端序整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1904,7 +1904,7 @@ readUIntLE(offset: number, byteLength: number): number
 
 从指定的`offset`处读取`byteLength`个字节，并将结果解释为支持最高48位精度的无符号小端序整数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1948,7 +1948,7 @@ subarray(start?: number, end?: number): FastBuffer
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1984,7 +1984,7 @@ swap16(): FastBuffer
 
 以16位无符号整数为单位交换当前对象的字节顺序。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2022,7 +2022,7 @@ swap32(): FastBuffer
 
 将当前对象转换为无符号的32位整数数组，并交换字节顺序。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2060,7 +2060,7 @@ swap64(): FastBuffer
 
 将当前对象转换为无符号的64位整数数组，并交换字节顺序。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2098,7 +2098,7 @@ toJSON(): Object
 
 将FastBuffer转为JSON并返回。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2126,7 +2126,7 @@ toString(encoding?: string, start?: number, end?: number): string
 
 将当前对象中指定位置的数据转成指定编码格式的字符串并返回。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2171,7 +2171,7 @@ write(str: string, offset?: number, length?: number, encoding?: string): number
 
 在FastBuffer对象的offset偏移处写入指定编码的字符串，最大写入字节长度为length，实际写入字节数取决于字符串编码后的字节数。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2222,7 +2222,7 @@ writeBigInt64BE(value: bigint, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入有符号的大端序64位BigInt型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2265,7 +2265,7 @@ writeBigInt64LE(value: bigint, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入有符号的小端序64位BigInt型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2308,7 +2308,7 @@ writeBigUInt64BE(value: bigint, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入无符号的大端序64位BigUInt型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2351,7 +2351,7 @@ writeBigUInt64LE(value: bigint, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入无符号的小端序64位BigUInt型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2394,7 +2394,7 @@ writeDoubleBE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的64位双浮点型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2437,7 +2437,7 @@ writeDoubleLE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的64位双浮点型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2480,7 +2480,7 @@ writeFloatBE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的32位浮点型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2524,7 +2524,7 @@ writeFloatLE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的32位浮点型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2567,7 +2567,7 @@ writeInt8(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入8位有符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2614,7 +2614,7 @@ writeInt16BE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的16位有符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2658,7 +2658,7 @@ writeInt16LE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的16位有符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2701,7 +2701,7 @@ writeInt32BE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的32位有符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2745,7 +2745,7 @@ writeInt32LE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的32位有符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2788,7 +2788,7 @@ writeIntBE(value: number, offset: number, byteLength: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的有符号数据，字节长度为byteLength。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2833,7 +2833,7 @@ writeIntLE(value: number, offset: number, byteLength: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的有符号数据，字节长度为byteLength。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2877,7 +2877,7 @@ writeUInt8(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入8位无符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2929,7 +2929,7 @@ writeUInt16BE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的16位无符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2975,7 +2975,7 @@ writeUInt16LE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的16位无符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -3021,7 +3021,7 @@ writeUInt32BE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的32位无符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -3064,7 +3064,7 @@ writeUInt32LE(value: number, offset?: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的32位无符号整型数据。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -3107,7 +3107,7 @@ writeUIntBE(value: number, offset: number, byteLength: number): number
 
 在FastBuffer对象的offset偏移处写入大端序的无符号数据，字节长度为byteLength。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -3151,7 +3151,7 @@ writeUIntLE(value: number, offset: number, byteLength: number): number
 
 在FastBuffer对象的offset偏移处写入小端序的无符号数据，字节长度为byteLength。
 
-**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

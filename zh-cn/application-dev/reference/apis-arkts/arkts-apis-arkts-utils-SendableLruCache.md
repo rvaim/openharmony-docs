@@ -26,7 +26,7 @@ import { ArkTSUtils } from '@kit.ArkTS';
 
 ## 属性
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -51,7 +51,7 @@ constructor(capacity?: number)
 
 默认构造函数用于创建一个新的SendableLruCache实例，默认容量为64。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -73,7 +73,7 @@ updateCapacity(newCapacity: number): void
 
 将缓存容量设置为指定值。如果缓存中值的总数超过指定容量，将淘汰最少使用的键值对。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -96,7 +96,7 @@ toString(): string
 
 返回对象的字符串表示形式，包含缓存最大容量、查询匹配成功次数、查询匹配失败次数及匹配率等信息。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -124,7 +124,7 @@ getCapacity(): number
 
 获取当前缓存的容量。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -149,7 +149,7 @@ clear(): void
 
 从当前缓存清除所有键值对。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -173,7 +173,7 @@ getCreateCount(): number
 
 获取调用createDefault方法创建对象的次数。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -213,7 +213,7 @@ getMissCount(): number
 
 获取查询值不匹配的次数。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -240,7 +240,7 @@ getRemoveCount(): number
 
 获取缓存键值对的淘汰次数。当缓存数量超过容量限制时，最少使用的键值对将被淘汰。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -268,7 +268,7 @@ getMatchCount(): number
 
 获取查询值匹配成功的次数。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -295,7 +295,7 @@ getPutCount(): number
 
 获取将值添加到缓存的次数。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -321,7 +321,7 @@ isEmpty(): boolean
 
 检查当前缓存是否为空。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -347,7 +347,7 @@ get(key: K): V | undefined
 
 返回键对应的值。如果指定的键不存在于缓存中，将调用createDefault方法；若createDefault返回非undefined值，则将该键值对添加到缓存并返回该值；若createDefault返回undefined，则返回undefined。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -379,7 +379,7 @@ put(key: K, value: V): V
 
 将键值对添加到缓存中，并返回与添加的键关联的值。当缓存中值的数量超过容量时，将淘汰最少使用的键值对。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -411,7 +411,7 @@ values(): V[]
 
 获取当前缓存中所有值的列表，按从最近访问到最少访问的顺序排列。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -439,7 +439,7 @@ keys(): K[]
 
 获取当前缓存中所有键，按从最近访问到最少访问的顺序排列。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -466,7 +466,7 @@ remove(key: K): V | undefined
 
 从当前缓存中删除指定键及其关联值，返回该键关联的值。若键不存在，则返回undefined。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -498,7 +498,7 @@ contains(key: K): boolean
 
 检查当前缓存是否包含指定的键，如果存在，返回true；否则，返回false。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -530,7 +530,7 @@ entries(): IterableIterator&lt;[K,V]&gt;
 
 允许迭代包含在这个对象中的所有键值对，按从最近访问到最少访问的顺序排列。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

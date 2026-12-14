@@ -25,7 +25,7 @@ import { collections } from '@kit.ArkTS';
 
 ## 属性
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -53,7 +53,7 @@ readonly &#91;index: number&#93;: T
 | ----- | ------------------------ |
 | T | ConcatArray给定的元素数据类型。|
 
-**错误码**：
+**错误码：**
 
 以下错误码详细介绍请参考[语言基础类库错误码](errorcode-utils.md)。
 
@@ -74,7 +74,7 @@ join(separator?: string): string
 
 将ConcatArray的所有元素连接成一个字符串，元素之间可以用指定的分隔符分隔。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -103,7 +103,7 @@ slice(start?: number, end?: number): ConcatArray\<T>
 
 返回一个新的ConcatArray，该ConcatArray是原始ConcatArray的切片。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

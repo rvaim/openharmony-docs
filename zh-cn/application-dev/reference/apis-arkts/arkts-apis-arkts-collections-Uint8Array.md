@@ -23,7 +23,7 @@ import { collections } from '@kit.ArkTS';
 
 ## 属性
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -40,7 +40,7 @@ constructor()
 
 构造函数，用于创建一个空ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -63,7 +63,7 @@ constructor(length: number)
 
 构造函数，用于创建一个指定长度的ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -94,7 +94,7 @@ constructor(elements: Iterable\<number>)
 
 构造函数，以Iterable创建一个ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -126,7 +126,7 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 
 构造函数，以ArrayLike或ArkTS ArrayBuffer创建一个ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -172,7 +172,7 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 
 构造函数，以ArrayBuffer创建一个ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -207,7 +207,7 @@ static from(arrayLike: ArrayLike\<number>): Uint8Array
 
 从一个ArrayLike中创建一个ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -234,7 +234,7 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 从一个ArrayLike中创建一个ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -278,7 +278,7 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 从一个可迭代对象中创建一个ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -317,7 +317,7 @@ static of(...items: number[]): Uint8Array
 
 通过可变数量的参数创建一个新的ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -346,7 +346,7 @@ toString(): string
 
 ArkTS Uint8Array转换为字符串，返回一个由所有元素以逗号分隔拼接而成的字符串。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -379,7 +379,7 @@ toLocaleString(): string
 
 根据当前应用的系统地区，将每个元素转换为本地化字符串，并使用逗号按顺序拼接成结果字符串。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -412,7 +412,7 @@ copyWithin(target: number, start: number, end?: number): Uint8Array
 
 将ArkTS Uint8Array指定范围内的元素依次拷贝到其自身buffer内目标位置，覆盖目标范围内原有数据，并返回修改后的ArkTS Uint8Array。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -452,7 +452,7 @@ some(predicate: TypedArrayPredicateFn\<number, Uint8Array>): boolean
 
 测试ArkTS Uint8Array中是否存在元素满足指定条件，存在则返回true，否则返回false。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -490,7 +490,7 @@ every(predicate: TypedArrayPredicateFn\<number, Uint8Array>): boolean
 
 测试ArkTS Uint8Array中的所有元素是否满足指定条件，全部满足则返回true，否则返回false。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -528,7 +528,7 @@ fill(value: number, start?: number, end?: number): Uint8Array
 
 使用特定值填充替换ArkTS Uint8Array指定范围的全部元素，并返回修改后的ArkTS Uint8Array。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -569,7 +569,7 @@ filter(predicate: TypedArrayPredicateFn\<number, Uint8Array>): Uint8Array
 
 返回一个新ArkTS Uint8Array，其包含满足指定条件的所有元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -607,7 +607,7 @@ find(predicate: TypedArrayPredicateFn\<number, Uint8Array>): number | undefined
 
 返回ArkTS Uint8Array中第一个满足指定条件的元素的值，如果所有元素都不满足，则返回undefined。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -645,7 +645,7 @@ findIndex(predicate: TypedArrayPredicateFn\<number, Uint8Array>): number
 
 返回ArkTS Uint8Array中第一个满足指定条件的元素索引，如果所有元素都不满足，则返回-1。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -682,7 +682,7 @@ forEach(callbackFn: TypedArrayForEachCallback\<number, Uint8Array>): void
 
 对ArkTS Uint8Array中的每个元素按顺序执行提供的回调函数，该方法无返回值。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -716,7 +716,7 @@ indexOf(searchElement: number, fromIndex?: number): number
 
 返回在ArkTS Uint8Array中给定元素的第一个索引，如果该元素未找到，则返回-1。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -758,7 +758,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 
 返回ArkTS Uint8Array实例中最后一次出现给定元素的索引，如果该元素未找到，则返回-1。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -799,7 +799,7 @@ join(separator?: string): string
 
 将ArkTS Uint8Array的所有元素拼接成一个字符串，元素之间使用指定的分隔符分隔。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -836,7 +836,7 @@ map(callbackFn: TypedArrayMapCallback\<number, Uint8Array>): Uint8Array
 
 对ArkTS Uint8Array中的每个元素应用指定的回调函数，并使用结果创建一个新的ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -873,7 +873,7 @@ reduce(callbackFn: TypedArrayReduceCallback\<number, number, Uint8Array>): numbe
 
 对ArkTS Uint8Array中的每个元素执行归约函数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -911,7 +911,7 @@ reduceRight(callbackFn: TypedArrayReduceCallback\<number, number, Uint8Array>): 
 
 反向遍历ArkTS Uint8Array，对ArkTS Uint8Array中的每个元素执行归约函数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -948,7 +948,7 @@ reduce(callbackFn: TypedArrayReduceCallback\<number, number, Uint8Array>, initia
 
 对ArkTS Uint8Array中的每个元素执行归约函数，接收初始值作为首次调用参数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -988,7 +988,7 @@ reduceRight\<U = number>(callbackFn: TypedArrayReduceCallback\<U, number, Uint8A
 
 反向遍历ArkTS Uint8Array，对其中的每个元素执行归约函数，且接收一个初始值作为归约函数首次调用的参数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1026,7 +1026,7 @@ reduce\<U>(callbackFn: TypedArrayReduceCallback\<U, number, Uint8Array>, initial
 
 对ArkTS Uint8Array中的每个元素执行归约函数，且接收一个初始值作为归约函数首次调用的参数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1065,7 +1065,7 @@ reverse(): Uint8Array
 
 反转ArkTS Uint8Array中元素的顺序，并返回反转后的ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1096,7 +1096,7 @@ set(array: ArrayLike\<number>, offset?: number): void
 
 将传入的ArrayLike元素依次写入到ArkTS Uint8Array中，从起始位置开始依次替换原有元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1128,7 +1128,7 @@ slice(start?: number, end?: number): Uint8Array
 
 返回一个新的ArkTS Uint8Array对象，其拷贝了原ArkTS Uint8Array指定范围的内容。和[subarray](#subarray)不同，本方法生成的是独立副本，不会影响原ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1168,7 +1168,7 @@ sort(compareFn?: TypedArrayCompareFn\<number>): Uint8Array
 
 对ArkTS Uint8Array进行排序，并返回排序后的ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1207,7 +1207,7 @@ subarray(begin?: number, end?: number): Uint8Array
 
 从指定的位置截取数组，返回一个新的、基于相同ArkTS ArrayBuffer的ArkTS Uint8Array对象。和[slice](#slice)不同，本方法生成的不是独立副本，会影响原ArkTS Uint8Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1246,7 +1246,7 @@ at(index: number): number | undefined
 
 返回指定下标的元素，如果不存在，则返回undefined。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1284,7 +1284,7 @@ includes(searchElement: number, fromIndex?: number): boolean
 
 判断ArkTS Uint8Array是否包含特定元素，包含则返回true，否则返回false。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1323,7 +1323,7 @@ entries(): IterableIterator\<[number, number]>
 
 返回一个新的迭代器对象，该对象包含ArkTS Uint8Array中每个元素的键值对。迭代器遍历期间不能使用会改变ArkTS Uint8Array数组内容的方法。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1357,7 +1357,7 @@ keys(): IterableIterator\<number>
 
 返回一个新的迭代器对象，该对象包含ArkTS Uint8Array中每个元素的键（下标）。迭代器遍历期间不能使用会改变ArkTS Uint8Array数组内容的方法。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1391,7 +1391,7 @@ values(): IterableIterator\<number>
 
 返回一个新的迭代器对象，该对象包含ArkTS Uint8Array中每个元素的值。迭代器遍历期间不能使用会改变ArkTS Uint8Array数组内容的方法。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1430,7 +1430,7 @@ for (const value of iterator) {
 >
 > 本接口不支持在.ets文件中使用（和本文中其他迭代器方法不同，其他迭代器方法没有此限制）。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1464,7 +1464,7 @@ for (let item of uint8Array) {
 
 返回ArkTS Uint8Array指定索引位置的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

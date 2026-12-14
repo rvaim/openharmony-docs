@@ -25,7 +25,7 @@ import { collections } from '@kit.ArkTS';
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 | 名称   | 类型   | 只读 | 可选 | 说明              |
 | ------ | ------ | ---- | ---- | ----------------|
@@ -42,7 +42,7 @@ constructor()
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **错误码：**
 
@@ -63,7 +63,7 @@ constructor(length: number)
 
 构造函数，用于创建一个指定长度的ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -94,7 +94,7 @@ constructor(elements: Iterable\<number>)
 
 构造函数，以Iterable创建一个ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -126,7 +126,7 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 
 构造函数，以ArrayLike或ArkTS ArrayBuffer创建一个ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -172,7 +172,7 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 
 构造函数，以ArrayBuffer创建一个ArkTS Uint32Array对象。Uint32Array与传入的ArrayBuffer共享同一份底层数据。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -207,7 +207,7 @@ static from(arrayLike: ArrayLike\<number>): Uint32Array
 
 从一个ArrayLike中创建一个ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -234,7 +234,7 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 从一个ArrayLike中创建一个ArkTS Uint32Array对象，通过映射函数对每个元素进行转换。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -278,7 +278,7 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 从一个可迭代对象中创建一个ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -317,7 +317,7 @@ static of(...items: number[]): Uint32Array
 
 通过可变数量的参数创建一个新的ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -346,7 +346,7 @@ toString(): string
 
 将ArkTS Uint32Array转换为字符串。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -379,7 +379,7 @@ toLocaleString(): string
 
 根据当前应用的系统地区获取符合当前文化习惯的数字表示形式，让每个元素调用自己的toLocaleString方法把数字转换为字符串，然后使用逗号将每个元素的结果字符串按照顺序拼接成字符串。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -412,7 +412,7 @@ copyWithin(target: number, start: number, end?: number): Uint32Array
 
 将ArkTS Uint32Array指定范围内的元素依次拷贝到目标位置。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -452,7 +452,7 @@ some(predicate: TypedArrayPredicateFn\<number, Uint32Array>): boolean
 
 测试ArkTS Uint32Array中是否存在满足指定条件的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -490,7 +490,7 @@ every(predicate: TypedArrayPredicateFn\<number, Uint32Array>): boolean
 
 测试ArkTS Uint32Array中的所有元素是否满足指定条件。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -528,7 +528,7 @@ fill(value: number, start?: number, end?: number): Uint32Array
 
 使用特定值填充ArkTS Uint32Array指定范围的全部元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -569,7 +569,7 @@ filter(predicate: TypedArrayPredicateFn\<number, Uint32Array>): Uint32Array
 
 返回一个新ArkTS Uint32Array，其包含满足指定条件的所有元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -607,7 +607,7 @@ find(predicate: TypedArrayPredicateFn\<number, Uint32Array>): number | undefined
 
 返回ArkTS Uint32Array中第一个满足指定条件的元素的值，如果所有元素都不满足，则返回undefined。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -645,7 +645,7 @@ findIndex(predicate: TypedArrayPredicateFn\<number, Uint32Array>): number
 
 返回ArkTS Uint32Array中第一个满足指定条件的元素索引，如果所有元素都不满足，则返回-1。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -682,7 +682,7 @@ forEach(callbackFn: TypedArrayForEachCallback\<number, Uint32Array>): void
 
 对ArkTS Uint32Array中的每个元素执行提供的回调函数。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -716,7 +716,7 @@ indexOf(searchElement: number, fromIndex?: number): number
 
 返回在ArkTS Uint32Array中给定元素的第一个索引，如果不存在，则返回-1。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -758,7 +758,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 
 返回ArkTS Uint32Array实例中最后一次出现searchElement的索引，如果不包含该元素，则返回-1。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -799,7 +799,7 @@ join(separator?: string): string
 
 将ArkTS Uint32Array的所有元素拼接成一个字符串，元素之间使用指定的分隔符分隔。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -836,7 +836,7 @@ map(callbackFn: TypedArrayMapCallback\<number, Uint32Array>): Uint32Array
 
 对ArkTS Uint32Array中的每个元素应用指定的回调函数，并使用结果创建一个新的ArkTS Uint32Array对象。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -873,7 +873,7 @@ reduce(callbackFn: TypedArrayReduceCallback\<number, number, Uint32Array>): numb
 
 对每个元素执行归约函数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -911,7 +911,7 @@ reduceRight(callbackFn: TypedArrayReduceCallback\<number, number, Uint32Array>):
 
 反向遍历ArkTS Uint32Array，对每个元素执行归约函数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -948,7 +948,7 @@ reduce(callbackFn: TypedArrayReduceCallback\<number, number, Uint32Array>, initi
 
 对每个元素执行归约函数，接收初始值作为首次调用参数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -988,7 +988,7 @@ reduceRight\<U = number>(callbackFn: TypedArrayReduceCallback\<U, number, Uint32
 
 反向遍历ArkTS Uint32Array，对每个元素执行归约函数，接收初始值作为首次调用参数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1026,7 +1026,7 @@ reduce\<U>(callbackFn: TypedArrayReduceCallback\<U, number, Uint32Array>, initia
 
 对每个元素执行归约函数，接收初始值作为首次调用参数，并返回最终的归约结果。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1065,7 +1065,7 @@ reverse(): Uint32Array
 
 原地反转ArkTS Uint32Array的元素顺序（修改原数组），并返回修改后的原数组引用。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1096,7 +1096,7 @@ set(array: ArrayLike\<number>, offset?: number): void
 
 将传入的ArrayLike元素依次写入到指定的起始位置。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1128,7 +1128,7 @@ slice(start?: number, end?: number): Uint32Array
 
 返回一个新的ArkTS Uint32Array对象，其包含原ArkTS Uint32Array指定范围的内容。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1168,7 +1168,7 @@ sort(compareFn?: TypedArrayCompareFn\<number>): Uint32Array
 
 原地对ArkTS Uint32Array进行排序（修改原数组），并返回排序后的原数组引用。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1207,7 +1207,7 @@ subarray(begin?: number, end?: number): Uint32Array
 
 从指定的位置截取数组，返回一个新的、基于相同ArkTS ArrayBuffer的ArkTS Uint32Array对象。修改返回的subarray或原始ArkTS Uint32Array会互相影响，因为它们共享同一份底层[ArrayBuffer](arkts-apis-arkts-collections-ArrayBuffer.md)数据。如需创建独立副本，请使用[slice()](#slice)方法。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1246,7 +1246,7 @@ at(index: number): number | undefined
 
 返回指定下标的元素，如果不存在，则返回undefined。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1284,7 +1284,7 @@ includes(searchElement: number, fromIndex?: number): boolean
 
 判断ArkTS Uint32Array是否包含特定元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1324,7 +1324,7 @@ entries(): IterableIterator\<[number, number]>
 
 返回一个新的迭代器对象，该对象包含ArkTS Uint32Array中每个元素的键值对。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1358,7 +1358,7 @@ keys(): IterableIterator\<number>
 
 返回一个新的迭代器对象，该对象包含ArkTS Uint32Array中每个元素的键（下标）。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1392,7 +1392,7 @@ values(): IterableIterator\<number>
 
 返回一个新的迭代器对象，该对象包含ArkTS Uint32Array中每个元素的值。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1431,7 +1431,7 @@ for (const value of iterator) {
 >
 > 本接口不支持在.ets文件中使用。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1465,7 +1465,7 @@ for (let item of uint32Array) {
 
 返回ArkTS Uint32Array指定索引位置的元素。
 
-**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
