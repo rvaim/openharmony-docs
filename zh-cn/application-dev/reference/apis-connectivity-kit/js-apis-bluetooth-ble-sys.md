@@ -7,13 +7,12 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，支持发起BLE扫描、发送BLE广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的连接和传输数据。适用于智能穿戴设备、健康监测、物联网设备互联等低功耗短距离无线通信场景，有助于降低设备功耗、延长续航时间。
+本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，首批接口包括基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的写特征值方法。适用于需要与低功耗蓝牙设备进行GATT数据写入交互的场景，帮助应用在完成特征值写入后获取server端响应信息，提升数据传输的可靠性与可追溯性。
 
 > **说明：**
 >
 > - 本模块首批接口从API version 23开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > - 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.bluetooth.ble (蓝牙ble模块)](js-apis-bluetooth-ble.md)。
-> - 接口中涉及的[UUID](../../connectivity/bluetooth/terminology.md#uuid)服务，可以通过工具函数[util.generateRandomUUID](../apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)生成。
 
 
 
@@ -25,7 +24,7 @@ import { ble } from '@kit.ConnectivityKit';
 
 ## GattClientDevice
 
-GATT客户端类，提供了和服务端进行连接和数据传输等操作方法。
+GATT client端类，提供了和server端进行连接和数据传输等操作方法。
 
 - 使用该类的方法前，需通过[createGattClientDevice](js-apis-bluetooth-ble.md#blecreategattclientdevice)方法构造该类的实例。
 - 通过创建不同的该类实例，可以管理多路GATT连接。
@@ -34,7 +33,7 @@ GATT客户端类，提供了和服务端进行连接和数据传输等操作方�
 
 writeCharacteristicValueWithContext(characteristic: BLECharacteristic, writeType: GattWriteType): Promise&lt;GattRspContext&gt;
 
-client端向指定的server端特征值写入数据，适用于需要获取server端写入响应信息的应用场景（如设备配置指令下发、健康数据同步等）。使用Promise异步回调。<br>
+client端向指定的server端特征值写入数据。使用Promise异步回调。<br>
 - 与[writeCharacteristicValue](js-apis-bluetooth-ble.md#writecharacteristicvalue)接口不同，此接口新增了返回server端响应信息的功能。在完成特征值写入操作后，调用方可以获取本端接收到server端回复消息的时间戳等信息。
 - 为获取server端的响应信息，此接口仅支持writeType为[WRITE](js-apis-bluetooth-ble.md#gattwritetype)的写入模式。
 - 需要先调用[getServices](js-apis-bluetooth-ble.md#getservices)，获取到server端所有支持的能力，且这些能力中需包含指定的入参特征值UUID；否则会写入失败。<br>
@@ -83,9 +82,7 @@ client端向指定的server端特征值写入数据，适用于需要获取serve
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let descriptors: Array<ble.BLEDescriptor> = [];
+let descriptors: Array<ble.BLEDescriptor>  = [];
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 0; // 以Client Characteristic Configuration描述符为例，表示bit0、bit1均为0，notification和indication均不开启
@@ -99,16 +96,14 @@ let cccV = new Uint8Array(bufferCCC);
 cccV[0] = 1;
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
-  characteristicValue: bufferCCC, descriptors: descriptors};
+  characteristicValue: bufferCCC, descriptors:descriptors};
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValueWithContext(characteristic, ble.GattWriteType.WRITE).then((rspContext: ble.GattRspContext) => {
         console.info('timestamp is: ' + rspContext.timestamp);
-    }, (err: BusinessError) => {
-        console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
     });
 } catch (err) {
-    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -136,55 +131,4 @@ client端调用[writeCharacteristicValueWithContext](#writecharacteristicvaluewi
 
 | 名称                                     | 类型    | 只读 | 可选  | 说明                                                         |
 | ------------------------------------------ | -------- | ---- | ---- | ------------------------------------------------------------ |
-| irk<sup>23+</sup> | Uint8Array | 否 | 是 | 默认值为空，表示不按IRK过滤广播报文。通过蓝牙设备地址解析密钥（Identity Resolving Key, IRK）过滤携带可解析私有地址([BluetoothRawAddressType](./js-apis-bluetooth-common.md#bluetoothrawaddresstype23))的BLE广播报文。<br>蓝牙设备的可解析私有地址会随时间变化，若已知该设备的IRK和Public类型地址或者Static Random类型的地址，即可过滤同一个蓝牙设备在不同时间发出的BLE广播报文。<br>使用本参数时，必须同时通过[ScanFilter](js-apis-bluetooth-ble.md#scanfilter)中的address参数指定地址和地址类型等信息。其中，地址必须为有效的Public类型地址或Static Random类型地址，[addressType](js-apis-bluetooth-common.md#bluetoothaddresstype)必须设置为REAL，[rawAddressType](js-apis-bluetooth-common.md#bluetoothrawaddresstype23)必须根据address的实际情况进行设置，否则将无法正确过滤携带可解析私有地址的BLE广播报文。<br>**系统接口**：此接口为系统接口。|
-
-
-## ScanOptions
-
-BLE扫描的配置参数。
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-| 名称 | 类型 | 只读 | 可选 | 说明 |
-| ---- | ---- | ---- | ---- | ---- |
-| scanEnhanceMode | [ScanEnhanceMode](#scanenhancemode) | 否 | 是 | 配置扫描增强模式。<br>**起始版本**：26.0.0<br>**系统接口**：此接口为系统接口。 |
-
-
-## ScanEnhanceMode
-
-描述扫描增强模式的配置。
-
-**起始版本**：26.0.0
-
-**系统接口**：此接口为系统接口。
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-| 名称 | 类型 | 只读 | 可选 | 说明 |
-| ---- | ---- | ---- | ---- | ---- |
-| enhanceMode | [EnhanceMode](#enhancemode) | 否 | 否 | 扫描增强的模式。 |
-| timeout | number | 否 | 否 | 扫描增强的持续时间。取值范围为全体整数。 |
-
-
-## EnhanceMode
-
-枚举，高性能扫描模式配置。
-
-**起始版本**：26.0.0
-
-**系统接口**：此接口为系统接口。
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-| 名称 | 值 | 说明 |
-| ---- | ---- | ---- |
-| BLE_SCAN_ENHANCE_MODE_BALANCED | 0 | 平衡扫描性能和蓝牙其他业务性能。 |
-| BLE_SCAN_ENHANCE_MODE_MEDIUM | 1 | 尽量保障扫描性能，对蓝牙其他业务性能有一定影响。 |
-| BLE_SCAN_ENHANCE_MODE_FAST | 2 | 优先保障扫描速度，对蓝牙其他业务有一定影响。 |
-| BLE_SCAN_ENHANCE_MODE_ULTRA_FAST | 3 | 全力保障扫描速度，对蓝牙其他业务有较大影响。 |
+| irk<sup>23+</sup> | Uint8Array | 否 | 是 | 通过蓝牙设备地址解析密钥（Identity Resolving Key, IRK）过滤携带可解析私有地址([BluetoothRawAddressType](./js-apis-bluetooth-common.md#bluetoothrawaddresstype23))的BLE广播报文。<br>蓝牙设备的可解析私有地址会随时间变化，若已知该设备的IRK和Public类型地址或者Static Random类型的地址，即可过滤同一个蓝牙设备在不同时间发出的BLE广播报文。<br>使用本参数时，必须同时通过[ScanFilter](js-apis-bluetooth-ble.md#scanfilter)中的address参数指定地址和地址类型等信息。其中，地址必须为有效的Public类型地址或Static Random类型地址，[addressType](js-apis-bluetooth-common.md#bluetoothaddresstype)必须设置为REAL，[rawAddressType](js-apis-bluetooth-common.md#bluetoothrawaddresstype23)必须根据address的实际情况进行设置，否则将无法正确过滤携带可解析私有地址的BLE广播报文。<br>**系统接口**：此接口为系统接口。|
