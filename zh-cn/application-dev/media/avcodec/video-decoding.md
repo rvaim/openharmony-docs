@@ -298,10 +298,10 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
    注册回调函数指针集合OH_AVCodecCallback，包括：
 
-   - OH_AVCodecOnError解码器运行错误，返回的错误码详情请参见：[OH_AVCodecOnError](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror)。
-   - OH_AVCodecOnStreamChanged码流信息变化回调，解码输入码流的分辨率发生变化时触发。
-   - OH_AVCodecOnNeedInputBuffer运行过程中需要新的输入数据，即解码器已准备好，可以输入数据。
-   - OH_AVCodecOnNewOutputBuffer运行过程中产生了新的输出数据，即解码完成。
+   - OH_AVCodecOnError()解码器运行错误，返回的错误码详情请参见：[OH_AVCodecOnError()](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror)。
+   - OH_AVCodecOnStreamChanged()码流信息变化回调，解码输入码流的分辨率发生变化时触发。
+   - OH_AVCodecOnNeedInputBuffer()运行过程中需要新的输入数据，即解码器已准备好，可以输入数据。
+   - OH_AVCodecOnNewOutputBuffer()运行过程中产生了新的输出数据，即解码完成。
 
    开发者可以通过处理该回调报告的信息，确保解码器正常运转。
 
@@ -643,7 +643,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
     送入输入队列进行解码，以下示例中bufferInfo的成员变量：
 
-    - buffer：回调函数OnNeedInputBuffer传入的参数，用于存放帧数据，可以通过[OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取输入码流虚拟地址。
+    - buffer：回调函数OnNeedInputBuffer传入的参数，用于存放帧数据，可以通过[OH_AVBuffer_GetAddr()](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取输入码流虚拟地址。
     - bufferIndex：回调函数OnNeedInputBuffer传入的参数，与buffer唯一对应的标识。
     - attr：帧数据的配置信息，包含输入尺寸（size）、偏移量（offset）、时间戳（pts）、缓冲区标记（flags），获取方式可以参考[音视频解封装](./audio-video-demuxer.md)“步骤-9：开始解封装，循环获取sample”。flags的类别，请参考[OH_AVCodecBufferFlags](../../reference/apis-avcodec-kit/capi-native-avbuffer-info-h.md#oh_avcodecbufferflags)。
 
@@ -697,7 +697,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     以下示例中，变量说明：
     - bufferInfo的成员变量：
       - bufferIndex：回调函数OnNewOutputBuffer传入的参数，与buffer唯一对应的标识。
-      - buffer：回调函数OnNewOutputBuffer传入的参数，Surface模式开发者无法通过[OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取图像虚拟地址。
+      - buffer：回调函数OnNewOutputBuffer传入的参数，Surface模式开发者无法通过[OH_AVBuffer_GetAddr()](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取图像虚拟地址。
     - timeStamp：由开发者结合业务指定显示时间。
     - render：true表示送显，false表示只释放不送显。
 
@@ -753,8 +753,8 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
     > **注意：**
     >
-    > 1. 如果要获取buffer的属性，如pixel_format、stride等可通过调用[OH_NativeWindow_NativeWindowHandleOpt](../../reference/apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)接口获取。
-    > 2. 显示并释放解码帧时，推荐优先调用[OH_VideoDecoder_RenderOutputBufferAtTime](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_renderoutputbufferattime)接口。
+    > 1. 如果要获取buffer的属性，如pixel_format、stride等可通过调用[OH_NativeWindow_NativeWindowHandleOpt()](../../reference/apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)接口获取。
+    > 2. 显示并释放解码帧时，推荐优先调用[OH_VideoDecoder_RenderOutputBufferAtTime()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_renderoutputbufferattime)接口。
 
 13. （可选）调用OH_VideoDecoder_Flush()刷新解码器。
 
@@ -946,7 +946,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
    注册回调函数指针集合OH_AVCodecCallback，包括：
 
-   - OH_AVCodecOnError解码器运行错误，返回的错误码详情请参见：[OH_AVCodecOnError](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror)。
+   - OH_AVCodecOnError()解码器运行错误，返回的错误码详情请参见：[OH_AVCodecOnError()](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror)。
    - OH_AVCodecOnStreamChanged码流信息变化回调，解码输入码流的分辨率发生变化时触发。
    - OH_AVCodecOnNeedInputBuffer运行过程中需要新的输入数据，即解码器已准备好，可以输入数据。
    - OH_AVCodecOnNewOutputBuffer运行过程中产生了新的输出数据，即解码完成。
@@ -1286,7 +1286,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     以下示例中，变量说明：
 
     - bufferIndex：回调函数OnNewOutputBuffer传入的参数，与buffer唯一对应的标识。
-    - bufferAddr：回调buffer对应的地址，可以通过[OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取回调buffer的虚拟地址。
+    - bufferAddr：回调buffer对应的地址，可以通过[OH_AVBuffer_GetAddr()](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取回调buffer的虚拟地址。
 
     <!-- @[decoder_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
 
