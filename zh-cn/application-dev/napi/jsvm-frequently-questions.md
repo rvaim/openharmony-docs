@@ -22,7 +22,7 @@ status: active
 
 ## 程序崩溃类
 
-1. Q：在`OH_JSVM_RunScript`或`OH_JSVM_CallFunction`时crash，调用栈顶层为`SetReturnValue`。
+1. Q：在`OH_JSVM_RunScript()`或`OH_JSVM_CallFunction()`时crash，调用栈顶层为`SetReturnValue`。
 
    ```txt
    #00 pc 0000000000c68ef0 /system/lib64/ndk/libjsvm.so(v8impl::(anonymous namespace)::FunctionCallbackWrapper::SetReturnValue(JSVM_Value__*)+16)
@@ -80,11 +80,11 @@ status: active
 
    在上述示例代码中，JS引擎实例在函数结束前被关闭，因此可以直接使用栈上的`param`。
 
-3. Q：`OH_JSVM_ReferenceRef`、`OH_JSVM_ReferenceUnref`、`OH_JSVM_CreateReference`、`OH_JSVM_DeleteReference`时程序崩溃。
+3. Q：`OH_JSVM_ReferenceRef()`、`OH_JSVM_ReferenceUnref()`、`OH_JSVM_CreateReference()`、`OH_JSVM_DeleteReference()`时程序崩溃。
 
    A：检查是否同时有多个线程持有和释放`JSVM_Ref`，见[多线程共享引擎实例](jsvm-guidelines.md#多线程共享引擎实例)。
 
-4. Q：在虚拟机引擎实例中创建JS类型实例崩溃（如`OH_JSVM_CreateDouble`），调用栈如下：
+4. Q：在虚拟机引擎实例中创建JS类型实例崩溃（如`OH_JSVM_CreateDouble()`），调用栈如下：
 
    ```txt
    #00 pc 0000000001d209e4/system/lib64/ndk/libjsvm.so(v8::base::OS::Abort()+28)
@@ -171,21 +171,21 @@ status: active
 
    a) 信号为SIGTRAP(TRAP_BRKPT)，为v8内部断言主动crash。
 
-   b) 栈顶在libv8_shared.so的Deserializer反序列化流程中，中间出现ReadObject/ReadNewObject等数据读取动作，底层为jsvm compile调用，如OH_JSVM_CompileScriptWithOrigin。
+   b) 栈顶在libv8_shared.so的Deserializer反序列化流程中，中间出现ReadObject/ReadNewObject等数据读取动作，底层为jsvm compile调用，如OH_JSVM_CompileScriptWithOrigin()。
 
    c) 发生在应用升级/系统OTA等更新场景，进程存活时间很短，拉起很快即crash。
 
 ## JSVM-API执行失败类
 
-1. Q：`OH_JSVM_GetCbInfo`无法获取JS函数参数。
+1. Q：`OH_JSVM_GetCbInfo()`无法获取JS函数参数。
 
    A：检查函数传递的参数是否正确，见[获取JS传入参数及其数量](jsvm-guidelines.md#获取js传入参数及其数量)。
 
-2. Q：`OH_JSVM_CreateFunction`等函数调用失败，返回值为`JSVM_PENDING_EXCEPTION`。
+2. Q：`OH_JSVM_CreateFunction()`等函数调用失败，返回值为`JSVM_PENDING_EXCEPTION`。
 
-   A：`JSVM_PENDING_EXCEPTION`表明当前虚拟机环境中存在未处理的异常，可能是由于本次调用产生的`JS`异常，也可能是之前调用产生的未被清理的异常。可以通过在函数调用前插入`OH_JSVM_GetAndClearLastException`排查之前是否有未清除的异常。如果为之前的未清理异常，检查是否有JSVM接口调用未处理异常返回值；如果是本次产生的异常，需清理异常，避免影响后续的函数调用。获取并清理异常的函数为`OH_JSVM_GetAndClearLastException`。
+   A：`JSVM_PENDING_EXCEPTION`表明当前虚拟机环境中存在未处理的异常，可能是由于本次调用产生的`JS`异常，也可能是之前调用产生的未被清理的异常。可以通过在函数调用前插入`OH_JSVM_GetAndClearLastException()`排查之前是否有未清除的异常。如果为之前的未清理异常，检查是否有JSVM接口调用未处理异常返回值；如果是本次产生的异常，需清理异常，避免影响后续的函数调用。获取并清理异常的函数为`OH_JSVM_GetAndClearLastException()`。
 
-3. Q：JS执行时无法找到`OH_JSVM_DefineClass`定义的类。
+3. Q：JS执行时无法找到`OH_JSVM_DefineClass()`定义的类。
 
    A：检查是否将定义的类绑定到上下文中，见[上下文绑定对象](jsvm-guidelines.md#上下文绑定对象)。
 
