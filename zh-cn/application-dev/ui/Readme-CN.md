@@ -133,7 +133,7 @@
     - [Router切换Navigation](arkts-router-to-navigation.md)
     - [组件导航和页面路由常见问题](arkts-navigation-faq.md)
   - 选项卡 (Tabs)<!--arkts-navigation-tabs-->
-    - [Tabs概述](arkts-navigation-tabs.md)
+    - [Tabs概述](arkts-navigation-tabs-overview.md)
     - [设置Tabs布局方式](arkts-navigation-tabs-layout.md)
     - [设置Tabs增强侧边导航栏](arkts-navigation-tabs-sidebar.md)<!--RP16-->
     - [Tabs典型场景开发指导](arkts-navigation-tabs-guide.md)<!--RP16End-->
