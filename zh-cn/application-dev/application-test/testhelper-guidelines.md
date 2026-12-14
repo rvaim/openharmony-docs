@@ -82,8 +82,8 @@ Commands:
   set-pastedata <text>     Set pasteboard text content
   clear-pastedata    Clear pasteboard content
   hide-keyboard      Hide input method keyboard
-  get-fontname <font-path> Get font name from font file (/data/local/* files only)
-  install-font <font-path>  Install font from font file (/data/local/* files only)
+  get-fontname <font-path> Get font name from font file (/data/local/tmp/* files only)
+  install-font <font-path>  Install font from font file (/data/local/tmp/* files only)
   uninstall-font <font-name>  Uninstall font by font name
   set-viewmode <dark|light>  Set view mode (dark or light)
   enable-location-mock     Enable location mock functionality

@@ -51,7 +51,7 @@ UI测试是在<!--RP14-->[单元测试](unittest-guidelines.md)<!--RP14End-->基
 
 1. 在main > ets > pages文件夹下编写clickToAfter.ets页面代码，作为被测示例demo。
     
-    <!-- @[clickToAfter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/main/ets/pages/ClickToAfter.ets) --> 
+    <!-- @[ClickToAfter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/main/ets/pages/ClickToAfter.ets) --> 
     
     ``` TypeScript
     @Entry

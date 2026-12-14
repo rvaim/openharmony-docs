@@ -288,8 +288,8 @@ export default function abilityTest() {
 |  beforeEach        | 在测试套内定义一个预置条件，在每条测试用例开始前执行，执行次数与it定义的测试用例数一致。          |
 | beforeEachIt | 在测试套内定义一个单元预置条件，在每条测试用例开始前执行。<br/>外层测试套定义的beforeEachIt会在内部测试套中的测试用例执行前执行。<br/>**说明**：从@ohos/hypium 1.0.25版本开始支持。 |
 |  afterEach         | 在测试套内定义一个单元清理条件，在每条测试用例结束后执行，执行次数与it定义的测试用例数一致。          |
-| afterEachIt | 在测试套内定义一个单元预置条件，在每条测试用例结束后执行。<br/>外层测试套定义的afterEachIt会在内部测试套中的测试用例执行结束后执行。<br/>**说明**：从@ohos/hypium 1.0.25版本开始支持。 |
-|  afterAll          | 在测试套内定义一个清理条件，在所有测试用例结束后执行且仅执行一次。                        |
+| afterEachIt | 在测试套内定义一个单元清理条件，在每条测试用例结束后执行。<br/>外层测试套定义的afterEachIt会在内部测试套中的测试用例执行结束后执行。<br/>**说明**：从@ohos/hypium 1.0.25版本开始支持。 |
+|  afterAll          | 在测试套内定义一个单元清理条件，在所有测试用例结束后执行且仅执行一次。                        |
 |  beforeItSpecified | 在测试套内定义一个单元预置条件，仅在指定测试用例开始前执行。<br>**说明**：从@ohos/hypium 1.0.15版本开始支持。 |
 |  afterItSpecified  | 在测试套内定义一个单元清理条件，仅在指定测试用例结束后执行。<br>**说明**：从@ohos/hypium 1.0.15版本开始支持。 |
 |  expect            | 支持bool类型判断等多种断言能力。                        |
@@ -1327,7 +1327,7 @@ export default function isMockedTest() {
       "it": "testDataDriverAsync"
     },
       {
-        "it": "testDataDriverParam",
+        "it": "testDataDriver",
         "stress": 2,
         "params":[
           {
@@ -1344,7 +1344,7 @@ export default function isMockedTest() {
 
 | 配置项名称 | 功能                                  | 必填 |
 | :--------- | :------------------------------------ | ---- |
-|  "suite"    | 测试套配置。                         | 是   |
+|  "suites"    | 测试套配置。                         | 是   |
 |  "describe"    | 测试套名称。                       | 是   |
 |  "items" | 测试用例。                         | 是   |
 |  "it"       | 测试用例名称。                       | 是   |
