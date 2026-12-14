@@ -56,7 +56,7 @@ Tabs({ barPosition: BarPosition.End }) {
 ``` TypeScript
 Tabs({ barPosition: BarPosition.Start }) {
   // TabContent的内容:关注、视频、游戏、数码、科技、体育、影视
-  // ···
+  // ...
 }
 ```
 
