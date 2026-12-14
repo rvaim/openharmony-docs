@@ -36,8 +36,8 @@
 | -- | -- | -- |
 | [OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType](#oh_arkui_nativemodule_uiinfocollection_interactioneventtype) | OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType | 定义可监听的UI交互事件类型。<br>各枚举值均为位标志，用于构造传给[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)的eventMask。 |
 | [OH_ArkUI_NativeModule_UIAgentTreeType](#oh_arkui_nativemodule_uiagenttreetype) | OH_ArkUI_NativeModule_UIAgentTreeType | 定义UI树采集类型的枚举。 |
-| [OH_ArkUI_NativeModule_UIContentChangeEventCategory](#oh_arkui_nativemodule_uicontentchangeeventcategory) | OH_ArkUI_NativeModule_UIContentChangeEventCategory | 定义UI内容变化事件类别的枚举。 |
-| [OH_ArkUI_NativeModule_UIContentChangeIgnoreType](#oh_arkui_nativemodule_uicontentchangeignoretype) | OH_ArkUI_NativeModule_UIContentChangeIgnoreType | 定义可忽略的UI内容变化事件类型。 |
+| [OH_ArkUI_NativeModule_UIContentChangeEventCategory](#oh_arkui_nativemodule_uicontentchangeeventcategory) | OH_ArkUI_NativeModule_UIContentChangeEventCategory | 定义ArkUI内容变化事件类别的枚举。 |
+| [OH_ArkUI_NativeModule_UIContentChangeIgnoreType](#oh_arkui_nativemodule_uicontentchangeignoretype) | OH_ArkUI_NativeModule_UIContentChangeIgnoreType | 定义可忽略的ArkUI内容变化事件类型。 |
 | [OH_ArkUI_NativeModule_UIContentChangeEventType](#oh_arkui_nativemodule_uicontentchangeeventtype) | OH_ArkUI_NativeModule_UIContentChangeEventType | 定义ArkUI内容变化事件类型的枚举。 |
 
 ### 函数
@@ -46,7 +46,7 @@
 | -- | -- | -- |
 | [typedef void (\*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback) | OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback | 定义接收感知到的交互事件的回调类型。<br>回调通过借用的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象接收事件数据，不取得该对象的所有权。对象仅在本次回调执行期间有效，回调不得保留或销毁该对象。事件数据中的所有位置坐标均相对于屏幕（显示器），单位为物理像素（px）。事件数据顶层始终包含schemaVersion字段。顶层结构为{ "schemaVersion": 1, "type": "\<event type\>", ... }。<br>各事件类型对应的字段见[OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback)。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(ArkUI_ContextHandle uiContext, uint32_t eventMask, uint32_t *registerID, OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback callback, void *userData)](#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver) | - | 注册UI交互事件观察者。<br>观察者仅接收eventMask指定类型的事件回调。同一个UI实例可以注册多个观察者。使用相同的callback和userData组合重复注册，会创建一个新的独立观察者，并分配新的注册ID。<br>不再使用观察者时，必须调用[OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver)注销回调。 |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID)](#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) | - | 注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。<br>该函数不是线程安全的，不能在非主线程中调用。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID)](#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) | - | 注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。<br>该函数不是线程安全的，不能在非UI线程中调用。 |
 | [typedef void (\*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiagentjsoncallback) | OH_ArkUI_NativeModule_UIAgentJsonCallback | 定义异步JSON树采集请求完成时调用的回调函数类型。<br>每个被接受的请求均在UI线程上触发且仅触发一次回调。仅当errorCode为[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，回调才会接收非NULL的JSON对象并取得其所有权。调用方必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放该对象。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestCreate(OH_ArkUI_NativeModule_UIAgentTreeType treeType, OH_ArkUI_NativeModule_UIAgentTreeRequest **request)](#oh_arkui_nativemodule_uiagenttreerequestcreate) | - | 创建UI树采集请求。 |
 | [void OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy(OH_ArkUI_NativeModule_UIAgentTreeRequest *request)](#oh_arkui_nativemodule_uiagenttreerequestdestroy) | - | 销毁UI树采集请求对象。 |
@@ -123,7 +123,7 @@ enum OH_ArkUI_NativeModule_UIAgentTreeType
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_FULL = 0 | 采集完整UI树，包括不可见、透明、离屏及被遮挡的节点。 |
-| OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE = 1 | 采集经过可见性、裁剪、离屏和遮挡过滤后的可见UI树。 |
+| OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE = 1 | 采集经过可见性、裁剪、离屏和完全透明节点过滤后的可见UI树。遮挡过滤默认不启用，可通过采集请求选项开启。 |
 
 ### OH_ArkUI_NativeModule_UIContentChangeEventCategory
 
@@ -133,7 +133,7 @@ enum OH_ArkUI_NativeModule_UIContentChangeEventCategory
 
 **描述：**
 
-定义UI内容变化事件类别的枚举。
+定义ArkUI内容变化事件类别的枚举。
 
 **起始版本：** 26.1.0
 
@@ -152,7 +152,7 @@ enum OH_ArkUI_NativeModule_UIContentChangeIgnoreType
 
 **描述：**
 
-定义可忽略的UI内容变化事件类型。
+定义可忽略的ArkUI内容变化事件类型。
 
 **起始版本：** 26.1.0
 
@@ -249,7 +249,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObser
 
 **描述：**
 
-注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。<br>该函数不是线程安全的，不能在非主线程中调用。
+注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。<br>该函数不是线程安全的，不能在非UI线程中调用。
 
 **起始版本：** 26.1.0
 
@@ -796,7 +796,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetImagesByNodeIdAsync(ArkUI_ContextHandle
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [入参] 用于处理请求的ArkUI上下文，不能为NULL。 |
+| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [入参] 用于处理请求的UI上下文，不能为NULL。 |
 | const int32_t* nodeIds | [入参] 指向节点ID数组首元素的指针。数组包含count个互不重复的ArkUI节点ID，指针不能为NULL。 |
 | uint32_t count | [入参] 节点ID的数量，有效范围为(0, 20]。 |
 | [OH_ArkUI_NativeModule_ImageCollectionCallback](capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectioncallback) callback | [入参] 用于接收结果的回调函数，不能为NULL。 |
