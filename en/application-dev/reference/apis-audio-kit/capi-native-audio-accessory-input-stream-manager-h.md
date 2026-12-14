@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=76dba591da3b1ca00caa48d453ba22adfc0e601c translatedAt=2026-11-30T12:37:31.470Z pushedAt=2026-12-02T11:22:53.172Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3b1b348024adfbfeb850943edcd75d7e79fac0ec translatedAt=2026-12-11T09:56:42.570Z pushedAt=2026-12-14T02:44:30.114Z nl=1 -->
 
 ## Overview
 
@@ -152,7 +152,7 @@ Trigger timing: triggered when the input stream is releasing resources. This is 
 | Name | Description |
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory to which this input stream belongs. |
-| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle to the input stream (recording/capture stream) to be released. |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Input stream handle to be released. |
 
 **Return**
 
@@ -180,7 +180,7 @@ Trigger timing: triggered when the system needs to obtain the current latency va
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory to which this input stream belongs. |
 | [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Input stream handle. |
-| int32_t *latency | Output parameter, which returns the latency value in milliseconds (ms). |
+| int32_t *latency | [out] Latency, in milliseconds (ms). |
 
 **Return**
 
@@ -208,14 +208,14 @@ Trigger timing: triggered when the system needs to obtain the current capture po
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory (external audio device) to which this input stream belongs. |
 | [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Input stream handle. |
-| int64_t *framePosition | Output parameter, which returns the total number of audio frames captured since the last successful start of this input stream. |
-| int64_t *timestamp | Output parameter, which returns the capture timestamp corresponding to framePosition.<br>The timestamp must use the CLOCK_MONOTONIC time base, in nanoseconds (ns),<br>indicating the point in time when the audio frame was captured. |
+| int64_t *framePosition | [out] Total number of audio frames captured since this input stream is sucessfully started last time. |
+| int64_t *timestamp | [out] Capture timestamp corresponding to **framePosition**.<br>The timestamp must use the **CLOCK_MONOTONIC** time base, in nanoseconds (ns).<br>This parameter indicates the time when the audio frame was captured. |
 
 **Return**
 
 | Type | Description |
 | -- | -- |
-| bool | true: the frame position is obtained successfully.<br>false: the frame position fails to be obtained. |
+| bool | **true**: the capture position is obtained successfully.<br>**false**: the capture position fails to be obtained. |
 
 ### OH_AudioAccessoryInputStreamManager_RegisterStartCallback()
 
@@ -404,7 +404,7 @@ Concurrent calls to this function on the same input stream are not supported. It
 
 | Type | Description |
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | Result code.<br>AUDIOCOMMON_RESULT_SUCCESS: function execution succeeds.<br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM: parameter is null.<br>AUDIOCOMMON_RESULT_ERROR_FRAME_LENGTH_MISMATCH: audio data frame length does not match the current input stream configuration.<br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE: input stream is not started or the required stream callbacks are not all registered.<br>AUDIOCOMMON_RESULT_ERROR_SYSTEM: audio service process is dead. |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | **AUDIOCOMMON_RESULT_SUCCESS**: The operation is successful.<br>**AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: The parameter is null.<br>**AUDIOCOMMON_RESULT_ERROR_FRAME_LENGTH_MISMATCH**: The audio data frame length does not match the current input stream configuration.<br>**AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE**: The input stream is not started, the required stream callbacks are not all registered, or the function is called concurrently with the stop or release callback of the same input stream and the stop or release operation completes first.<br>**AUDIOCOMMON_RESULT_ERROR_SYSTEM**: The audio service process is dead. |
 
 ### OH_AudioAccessoryInputStreamManager_GetWritableSize()
 
@@ -428,7 +428,7 @@ Obtains the writable size of the audio accessory input stream buffer.
 | Name | Description |
 | -- | -- |
 | [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Pointer to the input stream handle. |
-| uint32_t *writableSize | Output parameter, which returns the writable size, in bytes. |
+| uint32_t *writableSize | [out] Writable size, in bytes. |
 
 **Return**
 

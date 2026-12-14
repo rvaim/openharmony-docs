@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=17e174502c598422c01a3c341642fded9a75c0a2 translatedAt=2026-11-30T12:40:44.290Z pushedAt=2026-12-03T07:42:57.804Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1ffc6630638068cfbd1bdc8b1bdabc4cb94b876f translatedAt=2026-12-11T09:58:53.723Z pushedAt=2026-12-14T03:40:44.447Z nl=1 -->
 
 ## Overview
 
@@ -35,13 +35,13 @@ Declares the APIs related to the audio stream manager.<br> The APIs in this file
 | -- | -- |
 | [OH_AudioCommon_Result OH_AudioManager_GetAudioStreamManager(OH_AudioStreamManager **streamManager)](#oh_audiomanager_getaudiostreammanager) | Obtains the audio stream manager handle. |
 | [OH_AudioCommon_Result OH_AudioStreamManager_GetDirectPlaybackSupport(OH_AudioStreamManager *audioStreamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage, OH_AudioStream_DirectPlaybackMode *directPlaybackMode)](#oh_audiostreammanager_getdirectplaybacksupport) | Obtains the direct playback mode through a route supported by the current audio stream. |
-| [OH_AudioCommon_Result OH_AudioStreamManager_IsAcousticEchoCancelerSupported(OH_AudioStreamManager *streamManager, OH_AudioStream_SourceType sourceType, bool *supported)](#oh_audiostreammanager_isacousticechocancelersupported) | Queries whether the specified recording stream type usage scenario supports acoustic echo cancellation. |
-| [bool OH_AudioStreamManager_IsFastPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_isfastplaybacksupported) | Queries whether the current device supports low-latency playback for the specified audio stream information and usage scenario. |
-| [bool OH_AudioStreamManager_IsFastRecordingSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_SourceType source)](#oh_audiostreammanager_isfastrecordingsupported) | Queries whether the current device supports low-latency recording for the specified audio stream information and usage scenario. |
-| [bool OH_AudioStreamManager_IsIntelligentNoiseReductionEnabledForCurrentDevice(OH_AudioStreamManager *streamManager, OH_AudioStream_SourceType source)](#oh_audiostreammanager_isintelligentnoisereductionenabledforcurrentdevice) | Queries whether intelligent noise reduction is enabled for the specified recording stream type. |
-| [bool OH_AudioStreamManager_IsMultichannelPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_ismultichannelplaybacksupported) | Queries whether the current device supports multichannel playback for the specified audio stream information and usage scenario. |
-| [bool OH_AudioStreamManager_IsDirectPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_isdirectplaybacksupported) | Queries whether the current device supports direct playback for the specified audio stream information and usage scenario. |
-| [bool OH_AudioStreamManager_IsOffloadPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_isoffloadplaybacksupported) | Queries whether the current device supports low-power playback for the specified audio stream information and usage scenario. |
+| [OH_AudioCommon_Result OH_AudioStreamManager_IsAcousticEchoCancelerSupported(OH_AudioStreamManager *streamManager, OH_AudioStream_SourceType sourceType, bool *supported)](#oh_audiostreammanager_isacousticechocancelersupported) | Checks whether the specified recording stream type usage scenario supports acoustic echo cancellation. |
+| [bool OH_AudioStreamManager_IsFastPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_isfastplaybacksupported) | Checks whether the current device supports low-latency playback for the specified audio stream information and usage scenario. |
+| [bool OH_AudioStreamManager_IsFastRecordingSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_SourceType source)](#oh_audiostreammanager_isfastrecordingsupported) | Checks whether the current device supports low-latency recording for the specified audio stream information and usage scenario. |
+| [bool OH_AudioStreamManager_IsIntelligentNoiseReductionEnabledForCurrentDevice(OH_AudioStreamManager *streamManager, OH_AudioStream_SourceType source)](#oh_audiostreammanager_isintelligentnoisereductionenabledforcurrentdevice) | Checks whether intelligent noise reduction is enabled for the specified recording stream type. |
+| [bool OH_AudioStreamManager_IsMultichannelPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_ismultichannelplaybacksupported) | Checks whether the current device supports multichannel playback for the specified audio stream information and usage scenario. |
+| [bool OH_AudioStreamManager_IsDirectPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_isdirectplaybacksupported) | Checks whether the current device supports direct playback for the specified audio stream information and usage scenario. |
+| [bool OH_AudioStreamManager_IsOffloadPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage)](#oh_audiostreammanager_isoffloadplaybacksupported) | Checks whether the current device supports low-power playback for the specified audio stream information and usage scenario. |
 | [OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastPlaybackSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage, bool *supported)](#oh_audiostreammanager_isultrafastplaybacksupported) | Checks whether the device supports ultra-low latency playback for the specified audio stream information and usage scenario. |
 | [OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastRecordingSupported(OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_SourceType source, bool *supported)](#oh_audiostreammanager_isultrafastrecordingsupported) | Checks whether the device supports ultra-low latency recording for the specified audio stream information and usage scenario. |
 
@@ -106,7 +106,7 @@ OH_AudioCommon_Result OH_AudioStreamManager_IsAcousticEchoCancelerSupported(OH_A
 
 **Description**
 
-Queries whether the specified recording stream type usage scenario supports acoustic echo cancellation.
+Checks whether the specified recording stream type usage scenario supports acoustic echo cancellation.
 
 **Since:** 20
 
@@ -132,7 +132,7 @@ bool OH_AudioStreamManager_IsFastPlaybackSupported(OH_AudioStreamManager *stream
 
 **Description**
 
-Queries whether the current device supports low-latency playback for the specified audio stream information and usage scenario.
+Checks whether the current device supports low-latency playback for the specified audio stream information and usage scenario.
 
 **Since:** 20
 
@@ -158,7 +158,7 @@ bool OH_AudioStreamManager_IsFastRecordingSupported(OH_AudioStreamManager *strea
 
 **Description**
 
-Queries whether the current device supports low-latency recording for the specified audio stream information and usage scenario.
+Checks whether the current device supports low-latency recording for the specified audio stream information and usage scenario.
 
 **Since:** 20
 
@@ -184,7 +184,7 @@ bool OH_AudioStreamManager_IsIntelligentNoiseReductionEnabledForCurrentDevice(OH
 
 **Description**
 
-Queries whether the intelligent noise reduction switch is enabled for the specified recording stream type.
+Checks whether the intelligent noise reduction switch is enabled for the specified recording stream type.
 
 **Since:** 21
 
@@ -209,7 +209,7 @@ bool OH_AudioStreamManager_IsMultichannelPlaybackSupported(OH_AudioStreamManager
 
 **Description**
 
-Queries whether the current device supports multichannel playback for the specified audio stream information and usage scenario.
+Checks whether the current device supports multichannel playback for the specified audio stream information and usage scenario.
 
 **Since:** 26.0.0
 
@@ -235,7 +235,7 @@ bool OH_AudioStreamManager_IsDirectPlaybackSupported(OH_AudioStreamManager *stre
 
 **Description**
 
-Queries whether the current device supports direct playback for the specified audio stream information and usage scenario.
+Checks whether the current device supports direct playback for the specified audio stream information and usage scenario.
 
 **Since:** 26.0.0
 
@@ -261,7 +261,7 @@ bool OH_AudioStreamManager_IsOffloadPlaybackSupported(OH_AudioStreamManager *str
 
 **Description**
 
-Queries whether the current device supports low-power playback for the specified audio stream information and usage scenario.
+Checks whether the current device supports low-power playback for the specified audio stream information and usage scenario.
 
 **Since:** 26.0.0
 

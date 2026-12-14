@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-07T02:24:30.664Z pushedAt=2026-12-07T02:41:41.002Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ef2a87aba77001f877b530a4ad91dada141bd6d7 translatedAt=2026-12-11T09:56:23.689Z pushedAt=2026-12-11T10:46:56.192Z nl=1 -->
 
 > **NOTE**
 >
@@ -561,7 +561,7 @@ Enumerates the internal recording modes (recording audio from applications on th
 | :--- | :--- | :--- |
 | MODE_DEFAULT | 0x0 | Default mode. Most audio streams are recorded, excluding the prompt streams and privacy streams.|
 | MODE_MEDIA | 0x1 | Media mode. Media, voice messages, and audio streams of unknown types are recorded.|
-| MODE_EXCLUDING_SELF | 0x8000 | Self-exclusion mode. All audio streams except for those played by the application itself are recorded.|
+| MODE_EXCLUDING_SELF | 0x8000 | Excluding self mode. The audio played by the process that initiates internal recording is not recorded. |
 
 ## PlaybackCaptureStartState
 
