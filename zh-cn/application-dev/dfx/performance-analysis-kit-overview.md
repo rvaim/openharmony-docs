@@ -28,7 +28,7 @@ Performance Analysis Kit承载着HarmonyOS DFX子系统面向应用开发者提�
 
 - [功耗检测](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/power-detection)，提供开发者检测应用功耗异常的能力，如CPU高负载检测。
 
-- [性能检测](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/perf-detection)，提供开发者检测应用性能异常的能力，如应用启动耗时检测、滑动丢帧检测等。
+- [性能检测](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/perf-detection)，提供开发者检测应用性能异常的能力，如应用启动耗时检测、滑动卡顿检测等。
 
 - [日志打印](hilog-guidelines-arkts.md)，提供开发者记录和获取流水日志的能力。
 
