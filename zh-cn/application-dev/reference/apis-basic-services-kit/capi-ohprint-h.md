@@ -80,8 +80,8 @@
 | [Print_ErrorCode OH_Print_LaunchPrinterManager()](#oh_print_launchprintermanager) | -                              | 此API用于启动系统的打印机管理窗口。                            |
 | [Print_ErrorCode OH_Print_QueryPrinterProperties(const char *printerId, const Print_StringList *propertyKeyList, Print_PropertyList *propertyList)](#oh_print_queryprinterproperties) | -                              | 此API用于根据属性关键字列表查询对应的打印机属性值。            |
 | [void OH_Print_ReleasePrinterProperties(Print_PropertyList *propertyList)](#oh_print_releaseprinterproperties) | -                              | 此API用于释放属性列表内存。                          |
-| [Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList)](#oh_print_updateprinterpropertiesdeprecated) | -                              | 此API用于根据属性键值对列表设置打印机属性。<br>从API version 12开始支持，从API version 26.1.0开始废弃。 |
-| [Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList)](#oh_print_restoreprinterpropertiesdeprecated) | -                              | 此API用于根据属性关键字列表将打印机属性恢复为默认设置。<br>从API version 12开始支持，从API version 26.1.0开始废弃。 |
+| [Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList)](#oh_print_updateprinterpropertiesdeprecated) | -                              | 此API用于根据属性键值对列表设置打印机属性。<br>从API版本12开始支持，从API版本26.1.0开始废弃。 |
+| [Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList)](#oh_print_restoreprinterpropertiesdeprecated) | -                              | 此API用于根据属性关键字列表将打印机属性恢复为默认设置。<br>从API版本12开始支持，从API版本26.1.0开始废弃。 |
 | [Print_ErrorCode OH_Print_StartPrintByNative(const char *printJobName, Print_PrintDocCallback printDocCallback, void *context)](#oh_print_startprintbynative) | -                              | 此API用于启动系统打印应用。                            |
 | [typedef void(*OH_Print_OnJobStateChanged)(const char *jobId, OH_Print_JobState state)](#oh_print_onjobstatechanged) | OH_Print_OnJobStateChanged                              | 打印任务状态回调。                            |
 | [Print_ErrorCode OH_Print_StartPrintWithJobStateCallback(const Print_PrintJob *printJob, OH_Print_OnJobStateChanged jobStateChangedCb)](#oh_print_startprintwithjobstatecallback) | -                              | 此API用于下发打印任务，并附带任务状态变更回调功能。                            |
@@ -776,7 +776,7 @@ Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Pr
 
 > **说明：**
 >
-> 从API version 12开始支持，从API version 26.1.0开始废弃。
+> 从API版本12开始支持，从API版本26.1.0开始废弃。
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -809,7 +809,7 @@ Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const P
 
 > **说明：**
 >
-> 从API version 12开始支持，从API version 26.1.0开始废弃。
+> 从API版本12开始支持，从API版本26.1.0开始废弃。
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
