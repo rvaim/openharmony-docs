@@ -46,15 +46,17 @@
 
    示例函数`CollectPageText`使用目标页面的上下文句柄`context`发起采集。调用前将输出指针`pageText`初始化为`nullptr`。采集失败时直接返回[错误码](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)，成功时调用步骤2中的`ReadAndReleasePageText`读取并释放结果。
 
+   <!-- @[ui_agent_get_page_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
+
    ``` C++
    #include <arkui/ui_info_collection.h>
    #include <arkui/ui_json_wrapper.h>
    #include <memory>
    #include <string>
 
-   ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json);
+   static ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json);
 
-   ArkUI_ErrorCode CollectPageText(ArkUI_ContextHandle context, std::string& json)
+   static ArkUI_ErrorCode CollectPageText(ArkUI_ContextHandle context, std::string& json)
    {
        json.clear();
        OH_ArkUI_NativeModule_UIJsonWrapper* pageText = nullptr;
@@ -70,8 +72,10 @@
 
    `ReadAndReleasePageText`按UTF-8字节数将只读JSON字符串复制到`json`中。函数返回时，`std::unique_ptr`自动调用`OH_ArkUI_NativeModule_UIJsonWrapperDestroy`释放封装对象。调用方可继续使用`json`，无需再次释放封装对象。
 
+   <!-- @[ui_page_text_read_and_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
+
    ``` C++
-   ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json)
+   static ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json)
    {
        auto destroy = OH_ArkUI_NativeModule_UIJsonWrapperDestroy;
        std::unique_ptr<OH_ArkUI_NativeModule_UIJsonWrapper, decltype(destroy)> result(pageText, destroy);
@@ -87,16 +91,16 @@
 
 3. 在UI线程调用采集函数并处理结果。
 
-   以下代码可放在按钮点击回调中，`context`为[采集前准备](#采集前准备)中获取的上下文句柄。`HandleError`和`ParsePageText`由应用自行实现。`HandleError`根据错误码处理采集失败的情况。`ParsePageText`解析JSON，确认`schemaVersion`为1且`texts`为数组后，逐项读取`id`、`rect`和`content`。
+   以下代码节选自Native回调。`context`是目标页面的上下文句柄，`env`是桥接传入的Node-API环境。示例的辅助函数`ThrowError`向ArkTS抛出带错误码的异常。采集成功后，可按[采集结果示例](#采集结果示例)解析`json`。
+
+   <!-- @[ui_page_text_collect_in_ui](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
 
    ``` C++
    std::string json;
-   ArkUI_ErrorCode code = CollectPageText(context, json);
-   if (code != ARKUI_ERROR_CODE_NO_ERROR) {
-       HandleError(code);
-       return;
+   const auto collectCode = CollectPageText(context, json);
+   if (collectCode != ARKUI_ERROR_CODE_NO_ERROR) {
+       return ThrowError(env, collectCode, "Cannot collect page text.");
    }
-   ParsePageText(json);
    ```
 
 ## 采集结果示例
