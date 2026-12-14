@@ -64,7 +64,7 @@ message set after Welcome
 
 在下面的示例中，开发者对`this.inner.value`的赋值无法触发```Text(`Child: inner value: ${this.inner.value}`)```组件的刷新，在遇到这个问题时，应该从以下方面排查当前赋值操作是否是可被观察。
   - [\@Watch](./arkts-watch.md)的监听函数是否执行。
-  - 如果状态变量为复杂类型且需要观察其属性的赋值变化，开发者还可以通过[getTarget](./arkts-new-getTarget.md)来判断当前变量是否可观察。
+  - 如果状态变量为对象类型或内置类型（Array、Map、Set、Date）且需要观察其属性的赋值变化，开发者还可以通过[getTarget](./arkts-new-getTarget.md)来判断当前变量是否可观察。
   - 使用DevEco Studio的Profiler工具观察此次赋值是否有状态变量变化的上报，具体使用方法见[状态管理Profiler调优能力](../ui-inspector-profiler.md#状态管理profiler调优能力)。
 ``` TypeScript
 import { UIUtils } from '@kit.ArkUI';
