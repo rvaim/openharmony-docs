@@ -36,7 +36,7 @@ Tabs组件支持底部导航、顶部导航、侧边导航三种布局方式，�
 ``` TypeScript
 Tabs({ barPosition: BarPosition.End }) {
   // TabContent的内容：首页、发现、推荐、我的
-  // ···
+  // ...
 }
 ```
 
