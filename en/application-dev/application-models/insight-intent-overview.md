@@ -1,11 +1,19 @@
+---
+kits: ["Ability Kit"]
+description: "Provides an overview of the intent framework, including its scenarios, basic concepts, and running mechanism, and compares the applicable versions and characteristics of the two intent development methods: configuration file development and decorator development."
+keywords: [intent framework, intent parameter, intent entity, running mechanism, configuration file development, decorator development, system entry]
+doctype: guide
+status: active
+---
 # InsightIntent Framework Overview
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @linjunjie6-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=a1d9e9480675783d1b3e40efa6d0d69b49968592 translatedAt=2026-12-09T08:01:51.168Z pushedAt=2026-12-10T11:07:27.623Z nl=1 -->
 
 ## When to Use
 The InsightIntent framework empowers you to seamlessly integrate core functionalities of your application into the system's entry points as intents. This integration allows users to conveniently access and use these functionalities through system-wide triggers like voice assistants or auto-select cards.

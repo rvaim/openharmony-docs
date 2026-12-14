@@ -18,22 +18,21 @@
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. 调用[cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11)创建证书链对象。
+2. 调用[cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11)创建证书链对象。
 
-3. 调用[cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert)创建X.509证书对象。
+3. 调用[cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert-1)创建X.509证书对象。
 
-4. 调用[cert.createX509CRL](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11)创建X.509证书吊销列表对象。
+4. 调用[cert.createX509CRL()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11-1)创建X.509证书吊销列表对象。
 
 5. 构造[cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11)证书链校验参数对象。
 
-6. 调用[x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)，传入证书链校验参数，进行证书链校验。
+6. 调用[x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)，传入证书链校验参数，进行证书链校验。
 
 本地仅校验终端实体证书的吊销状态示例：
 
 <!-- @[create-only-check-leaf-cert-revocate-object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateOnlyCheckLeafCertRevocateObject.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -50,7 +49,7 @@ async function createCertChain(certData: string): Promise<cert.X509CertChain> {
   // 证书二进制数据，需业务自行赋值。
   let encodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
 
@@ -69,7 +68,7 @@ async function createCert(certData: string): Promise<cert.X509Cert> {
   // 证书二进制数据，需业务自行赋值。
   let encodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
 
@@ -136,13 +135,13 @@ async function doTestLeafCertCrlCheck() {
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. 调用[cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11)创建证书链对象。
+2. 调用[cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11)创建证书链对象。
 
-3. 调用[cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert)创建X.509证书对象。
+3. 调用[cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert-1)创建X.509证书对象。
 
 4. 构造[cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11)证书链校验参数。
 
-5. 调用[x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)，传入证书链校验参数，进行证书链校验。
+5. 调用[x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)，传入证书链校验参数，进行证书链校验。
 
 > **说明：**
 >
@@ -153,7 +152,6 @@ async function doTestLeafCertCrlCheck() {
 <!-- @[create-online-check-intermediate-certificateonly-object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateOnlineCheckIntermediateCertificateonlyObject.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -170,7 +168,7 @@ async function createCertChain(certData: string): Promise<cert.X509CertChain> {
   // 证书二进制数据，需业务自行赋值。
   let encodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
 
@@ -188,7 +186,7 @@ async function createCert(certData: string): Promise<cert.X509Cert> {
   // 证书二进制数据，需业务自行赋值。
   let encodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
 
@@ -225,7 +223,6 @@ async function doTestCaCheck() {
     console.error(`x509CertChain validate failed: errCode: ${e.code}, message: ${e.message}`);
   }
 }
-
 ```
 
 
@@ -240,20 +237,19 @@ async function doTestCaCheck() {
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
-2. 调用[cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11-2)创建证书链对象。
+2. 调用[cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11-2)创建证书链对象。
 
-3. 调用[cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert)创建X.509证书对象。
+3. 调用[cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert-1)创建X.509证书对象。
 
-4. 构造`cert.CertChainValidationParameters`证书链校验参数，配置`revocationCheckParam`为`RevocationCheckOptions.REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR`，以忽略网络不可达的情况。
+4. 构造`cert.CertChainValidationParameters`证书链校验参数，配置`revocationCheckParam`的`options`为`RevocationCheckOptions.REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR`和`RevocationCheckOptions.REVOCATION_CHECK_OPTION_ACCESS_NETWORK`，以忽略网络不可达的情况。
 
-5. 调用[certChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)，传入证书链校验参数，进行证书链校验。
+5. 调用[certChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)，传入证书链校验参数，进行证书链校验。
 
 在线CRL检查忽略网络不可达异常示例：
 
 <!-- @[ignore-network-unreachable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/IgnoreNetworkUnreachable.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -268,7 +264,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   // 证书二进制数据，需业务自行赋值。
   let encodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
 
@@ -318,5 +314,4 @@ async function validateCRL() {
     console.error(`X509CertChain validate failed: errCode: ${e.code}, message: ${e.message}`);
   }
 }
-
 ```

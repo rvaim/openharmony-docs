@@ -78,13 +78,13 @@ struct Index {
               };
               childProcessManager.startArkChildProcess("entry/ets/process/DemoProcess.ets", args, options)
                 .then((pid) => {
-                  console.info(`startChildProcess success, pid: ${pid}`);
+                  console.info(`startArkChildProcess success, pid: ${pid}`);
                 })
                 .catch((err: BusinessError) => {
-                  console.error(`startChildProcess business error, errorCode: ${err.code}, errorMsg:${err.message}`);
+                  console.error(`startArkChildProcess business error, errorCode: ${err.code}, errorMsg:${err.message}`);
                 });
             } catch (err) {
-              console.error(`startChildProcess error, errorCode: ${err.code}, errorMsg:${err.message}`);
+              console.error(`startArkChildProcess error, errorCode: ${err.code}, errorMsg:${err.message}`);
             }
           });
       }

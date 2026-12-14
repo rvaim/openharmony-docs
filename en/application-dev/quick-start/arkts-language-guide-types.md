@@ -1,21 +1,21 @@
 ---
 kits: ["ArkTS Kit"]
-description: "ArkTS built-in and custom types, covering type aliases, union types, type operators, subtype relationships, type guards, and type assertions."
-keywords: [ArkTS, types, built-in types, type aliases, union types, type guards, type assertions]
+description: "Introduces built-in and custom ArkTS types, including type aliases, union types, nullable types and null safety, utility types, subtype relationships, type guards, type assertions, and type safety."
+keywords: [ArkTS, type system, built-in types, type aliases, union types, nullable types, type guards, type assertions, type safety]
 doctype: guide
 status: active
 ---
 
-# Types
+# Type System
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @jokerxd-liu-->
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.444Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
-Types constrain the possible values and operations of variables, parameters, and return values. ArkTS strengthens static checking and null safety on top of TypeScript's type system. This topic describes built-in and custom types, differences between value and reference types, type operators, subtype relationships, type guards, and type assertions.
+Types constrain the possible values and operations of variables, parameters, and return values. ArkTS strengthens static checking and null safety on top of TypeScript's type system. This topic describes built-in and custom types, differences between value and reference types, utility types, subtype relationships, the benefits of type safety, type guards, and type assertions.
 
 ## Built-in Types
 
@@ -26,14 +26,16 @@ Built-in types are predefined by the language and can be used without importing 
 | `number` | Numeric values, with a unified representation for integers and floating-point numbers |
 | `boolean` | Logical values: `true` or `false` |
 | `string` | Strings |
+| `bigint` | Arbitrary-precision integers |
 | `void` | No function return value |
 | `null` / `undefined` | Null / undefined values |
 | Literal types | Specific literal values used as types |
 | `object` / `Object` | Non-primitive types / root type of all non-null types |
+| `never` | A value that can never occur, such as the return value of a function that always throws an exception |
 
 ### number, boolean, string
 
-`number` represents IEEE 754 double-precision floating-point numbers (64-bit), with no separate integer type. It supports decimal, hexadecimal, binary, and octal literals. `boolean` represents logical values produced by comparison and logical operations. `string` represents strings. For details, see [Strings](arkts-language-guide-strings.md).
+`number` represents 64-bit IEEE 754 double-precision floating-point values, with no separate integer type. It supports decimal, hexadecimal, binary, and octal literals. `boolean` represents a logical value produced by comparisons and logical operations. To avoid JavaScript-style type confusion, ArkTS does not allow implicit conversion between `boolean` and other types in assignments or arguments. Template string interpolation such as `${true}` renders a Boolean value as text and does not count as implicit conversion here. Use Boolean expressions directly in conditions rather than mixing Boolean values with other types. `string` represents text. For details, see [Strings](arkts-language-guide-strings.md).
 
 <!-- @[builtin_primitive_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -50,6 +52,30 @@ let enabled: boolean = true;
 let appName: string = 'ArkTS';
 ```
 
+### bigint
+
+The `bigint` type represents arbitrary-precision integers. Literals have an `n` suffix and support very large integer calculations: `bigValue` stores a very large integer without losing precision, and `nextValue` adds to it precisely. `bigint` and `number` cannot be mixed directly in arithmetic; use `BigInt()` for explicit conversion. This type supports integer arithmetic only, not fractional values.
+
+<!-- @[bigint_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
+
+``` TypeScript
+let bigValue: bigint = 999999999999999999999999999999999999n;
+console.info(`${bigValue.toString()}`);
+
+let nextValue: bigint = bigValue + 1n;
+console.info(`${nextValue.toString()}`);
+```
+
+<!-- @[bigint_conversion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
+
+``` TypeScript
+let bigintCount: number = 10;
+let preciseCount: bigint = BigInt(bigintCount);
+let total: bigint = preciseCount + 20n;
+```
+
+Some APIs (such as `Date` methods) or annotation fields may not support `bigint`. Check the type constraints in the relevant API documentation before use. Prefer `bigint` for large integers to avoid precision loss with `number`.
+
 ### void
 
 `void` indicates that a function has no return value and is used for functions that perform operations without returning results. It differs from `undefined`: `void` describes a function's return type, while `undefined` indicates an undefined value.
@@ -64,7 +90,7 @@ function log(message: string): void {
 
 ### null and undefined
 
-`null` represents an intentionally assigned null value, while `undefined` indicates an unassigned variable or a missing property. Distinguish these meanings explicitly. Prefer `undefined` for an absent value and use `null` only when null semantics are explicitly needed. ArkTS enables null safety by default: `null` and `undefined` cannot be assigned to non-nullable types (`let name: string = null` is a compilation error). Before accessing nullable values, use a null check, optional chaining (?.), or nullish coalescing (??). For details, see [Basics](arkts-language-guide-basics.md).
+`null` represents an intentionally assigned null value, while `undefined` indicates an unassigned variable or a missing property. Distinguish these meanings explicitly. Prefer `undefined` for an absent value and use `null` only when null semantics are explicitly needed. ArkTS enables null safety by default: `null` and `undefined` cannot be assigned to non-nullable types (`let name: string = null` is a compilation error). Before accessing nullable values, use a null check, optional chaining (?.), or nullish coalescing (??). For details, see [Basic Operators](arkts-language-guide-basic-operators.md).
 
 <!-- @[null_undefined_types_basic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -81,6 +107,24 @@ interface NullableUserProfile {
 let nullableUser: NullableUserProfile = { name: 'Alice' };
 ```
 
+<!-- @[null_undefined_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
+
+``` TypeScript
+// number: unified representation for integers and floating-point numbers.
+let empty: null = null;
+let nullUndefData: string | null = null;
+
+// boolean: logical values.
+let missing: undefined = undefined;
+let optional: string | undefined = undefined;
+
+// string: strings.
+let nickname: string | null = null;     // Explicitly indicates no nickname.
+let title: string | undefined;          // May not be provided.
+```
+
+Nullable types (`T | null`/`T | undefined`) and optional properties both express that a value may be absent. `?` is a property declaration modifier (`name?: string`), whereas a nullable type is an explicit union type annotation (`name: string | null`).
+
 ### Literal Types
 
 Literal types use values themselves as types, restricting variables to specific literal values. They are often combined with union types to constrain possible values. Constants declared with `const` are inferred as literal types; for example, `const pi = 3.14` is inferred as `3.14`.
@@ -92,6 +136,10 @@ type TaskState = 'pending' | 'running' | 'done';
 
 let state: TaskState = 'pending';
 // state = 'finished'; // Compilation error: 'finished' is not a member of TaskState.
+
+// Constants declared with const are inferred as literal types.
+const pi = 3.14; // Inferred as the literal type 3.14.
+let piValue: number = pi; // A literal type can be assigned to number.
 ```
 
 ### object and Object
@@ -106,7 +154,7 @@ interface Point {
   y: number;
 }
 
-// object: non-primitive types.
+// object: A non-primitive type.
 let point: Point = { x: 1, y: 2 };
 let ref: object = point;
 
@@ -120,7 +168,50 @@ if (typeof boxed === 'string') {
 }
 ```
 
-ArkTS also provides types such as `never` (values that never occur, such as the return type of a function that always throws), `bigint` (arbitrary-precision integers), and arrays (`T[]`). For details, see [Basics](arkts-language-guide-basics.md) and [Collection Types](arkts-language-guide-collection-types.md).
+### never
+
+The `never` type represents values that never occur. It is commonly used as the return type of functions that always throw exceptions or loop indefinitely.
+
+<!-- @[never_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
+
+``` TypeScript
+function fail(message: string): never {
+  throw new Error(message);
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${value}`);
+}
+
+interface NevCircle {
+  kind: 'circle';
+  radius: number;
+}
+
+interface NevSquare {
+  kind: 'square';
+  sideLength: number;
+}
+
+type NevShape = NevCircle | NevSquare;
+
+function nevShapeArea(shape: NevShape): number {
+  switch (shape.kind) {
+    case 'circle':
+      return Math.PI * shape.radius * shape.radius;
+    case 'square':
+      return shape.sideLength * shape.sideLength;
+    default:
+      // Compilation fails here if a new union member is not covered by a case.
+      const _check: never = shape;
+      return _check;
+  }
+}
+```
+
+`never` is commonly used for functions that always throw and never return, and for exhaustiveness checks. In the `default` branch of a `switch`, assign the discriminated value to a `never` variable (for example, `const _check: never = value;`), or pass it to a function such as `assertNever` whose parameter type is `never`. If the cases do not cover all union members, the value cannot be assigned to `never`, and the compiler reports an error, ensuring exhaustive coverage.
+
+For details about declaring, iterating over, and working with arrays (`T[]`), which are built-in reference types, see [Collection Types](arkts-language-guide-collection-types.md).
 
 ## Custom Types
 
@@ -128,12 +219,12 @@ Combine built-in types or declare new types to model business data. Type aliases
 
 ### Type Aliases
 
-A type alias uses `type` to give an existing type a new name without creating a new type. It commonly provides meaningful names for complex types such as union and function types, or business-specific names for primitive types.
+A type alias uses `type` to give an existing type a new name without creating a new type. Aliases can give complex types such as unions and function types meaningful names, or give primitive types names that reflect their role in the application.
 
 <!-- @[type_alias_basic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
 ``` TypeScript
-// Alias a primitive type to clarify its meaning.
+// Give a primitive type a meaningful alias.
 type AccountId = number;
 let accountId: AccountId = 1001;
 
@@ -246,7 +337,7 @@ For details, see [Classes](arkts-language-guide-classes.md).
 
 ## Value Types and Reference Types
 
-ArkTS types fall into two categories by memory allocation and access. Value types (primitive types such as `number`, `boolean`, `string`, `null`, and `undefined`) store values directly, and assignment copies the values themselves. Reference types (objects, arrays, class instances, functions, and so on) store object references; assignment copies the reference, so multiple variables point to the same object.
+ArkTS types fall into two groups based on how values are stored and accessed. Value types, including primitives such as `number`, `boolean`, `string`, `null`, and `undefined`, store the value directly and copy it on assignment. Reference types such as objects, arrays, class instances, and functions store a reference. Assignment copies the reference, so multiple variables can refer to the same object.
 
 ### Differences in Assignment Behavior
 
@@ -274,7 +365,7 @@ console.info(`${scoreA.value}`); // 95 (scoreA also changes)
 
 ### Effects of State Changes on the Original Object
 
-Changes to object state through any reference are visible through all references to that object. The same applies to function arguments: for reference types, changes inside the function affect the original object's state; for value types, the function operates only on a copy and does not affect the external variable. To copy an object instead of sharing a reference, use a shallow or deep copy. For details, see [Classes](arkts-language-guide-classes.md#basic-concepts).
+Changes to object state through any reference are visible through all references to that object. The same applies to function arguments: for reference types, changes inside the function affect the original object's state; for value types, the function operates only on a copy and does not affect the external variable. To copy an object instead of sharing a reference, use a shallow or deep copy. For details, see [Classes](arkts-language-guide-classes.md#class-definition).
 
 <!-- @[value_reference_mutation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -303,13 +394,13 @@ double(count);
 console.info(`${count}`); // 10 (unchanged)
 ```
 
-## Type Operators
+## Utility Types
 
-ArkTS supports a small set of utility types for transforming existing types: `Partial<T>`, `Required<T>`, `Readonly<T>`, and `Record<K, V>`. Other TypeScript utility types, such as `Pick<T, K>` and `Omit<T, K>`, are not supported. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#some-utility-types-are-not-supported).
+ArkTS supports a small set of utility types for transforming existing types: only `Partial<T>`, `Required<T>`, `Readonly<T>`, and `Record<K, V>`. Other utility types, such as `Pick<T, K>` and `Omit<T, K>`, are not supported.
 
 ### Partial and Required
 
-`Partial<T>` makes all properties of `T` optional and suits objects representing partial updates. `Required<T>` makes all properties of `T` required. The generic argument `T` of `Partial<T>` must be a class or interface type.
+`Partial<T>` makes every property of `T` optional and is useful for partial updates. `Required<T>` makes every property of `T` required. The `T` in `Partial<T>` must be a class or interface type.
 
 <!-- @[partial_required_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -350,7 +441,7 @@ let config: Readonly<AppConfig> = { appId: 'com.example.app', version: '1.0.0' }
 
 ### Record
 
-`Record<K, V>` maps key type `K` to value type `V` and suits key-value structures. Indexed access to a `Record` object's value produces a union type that includes `undefined`. For more uses of `Record`, see [Collection Types](arkts-language-guide-collection-types.md).
+`Record<K, V>` maps key type `K` to value type `V` and suits key-value structures. The key type `K` can only be `string` or `number`. Indexed access to a `Record` object's value produces a union type that includes `undefined`. For more uses of `Record`, see [Collection Types](arkts-language-guide-collection-types.md).
 
 <!-- @[record_type_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -371,11 +462,11 @@ TypeScript type operations such as intersection types, conditional types, mapped
 
 ## Subtyping
 
-If any value of type `S` can be safely assigned to a variable of type `T`, `S` is a subtype of `T`. ArkTS does not support structural typing (duck typing): the compiler does not determine compatibility by comparing type structures. Subtype relationships are based on explicit inheritance and `implements` relationships. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#structural-typing-is-not-supported).
+If any value of type `S` can be safely assigned to a variable of type `T`, `S` is a subtype of `T`. ArkTS does not support structural typing (duck typing): the compiler does not determine compatibility by comparing type structures. Subtype relationships are based on explicit inheritance and `implements` relationships.
 
 ### Parent and Child Classes
 
-A subclass is a subtype of its parent class. A subclass instance can be implicitly assigned to a parent-type variable (upcasting), after which only members declared in the parent are accessible. Assigning a parent-type variable to a subclass variable (downcasting) is not type-safe and requires an `as` assertion. Check the actual type with `instanceof` first.
+A subclass is a subtype of its parent class. A subclass instance can be implicitly assigned to a parent-type variable (upcasting), after which only members declared in the parent are accessible. Assigning a parent-type variable to a subclass variable (downcasting) is not type-safe. Within an `instanceof` guard, the variable is automatically narrowed to the subtype and can be assigned directly (see below). Outside the guard, an `as` assertion is required; first checking the actual type with `instanceof` is recommended.
 
 <!-- @[subtype_class_hierarchy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -414,7 +505,7 @@ creature.speak(); // 'Buddy makes a sound'
 // Downcasting: check the actual type first.
 if (creature instanceof Hound) {
   let myHound: Hound = creature; // Automatically narrowed within the guarded branch.
-  myHound.bark();            // 'Buddy barks: Woof!'
+  myHound.bark(); // 'Buddy barks: Woof!'
 }
 ```
 
@@ -461,9 +552,44 @@ id = displayName;    // OK: string is a subtype of string | number.
 // displayName = id; // Compilation error: string | number is not a subtype of string.
 ```
 
+## Type Safety
+
+Type safety catches type errors at compile time, reducing runtime errors that are hard to diagnose. The compiler rejects mismatched assignments, such as assigning a `string` to a `number` variable, and calls with incompatible argument types.
+
+<!-- @[ts_type_mismatch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Basics.ts) -->
+
+``` TypeScript
+let typeCheckAge: number = 25;
+typeCheckAge = 'text';  // Compilation error: type mismatch.
+
+function typeCheckAdd(a: number, b: number): number {
+  return a + b;
+}
+
+typeCheckAdd(1, 2);      // Correct
+typeCheckAdd(1, '2');    // Compilation error
+```
+
+Type safety detects errors at compile time and prevents runtime crashes. It also improves code readability, makes refactoring safer, and enables code completion in DevEco Studio.
+
 ## Type Guards
 
 Type guards check a value's actual type at runtime and narrow a union to a specific type at compile time. In a branch where the guard holds, type-specific members can be accessed directly without an assertion. Unlike assertions, guards perform actual runtime checks and provide a safer way to narrow types.
+
+### Control Flow Inference
+
+The compiler tracks type changes along control flow branches such as `if`/`else`, `switch`, and loops. It narrows variables to more specific types within branches and takes their union when branches merge. The `typeof` and `instanceof` guards described below rely on this mechanism.
+
+<!-- @[type_inference_control_flow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
+
+``` TypeScript
+let tiValue: string | number = 'hello';
+if (typeof tiValue === 'string') {
+  console.info(tiValue.toUpperCase()); // tiValue is narrowed to string here.
+} else {
+  console.info(`${tiValue}`);          // tiValue is narrowed to number here.
+}
+```
 
 ### typeof Type Guard
 
@@ -487,8 +613,8 @@ function typeGuardProcessValue(value: string | number | boolean): void {
   }
 }
 
-typeGuardProcessValue('Hello');  // String length: 5, Uppercase: HELLO
-typeGuardProcessValue(42);       // Number: 42.00, Square: 1764
+typeGuardProcessValue('Hello');  // Output two lines: String length: 5 / Uppercase: HELLO
+typeGuardProcessValue(42);       // Output two lines: Number: 42.00 / Square: 1764
 typeGuardProcessValue(true);     // Boolean: True
 ```
 
@@ -544,7 +670,7 @@ makeSound(myCat); // Pet name: Whiskers, Whiskers meows: Meow!
 
 ## Type Assertions
 
-A type assertion tells the compiler to treat a value as a specified type. In ArkTS, `as` is the only assertion syntax (`value as Type`); TypeScript's angle-bracket syntax `<Type>value` is not supported. For details, see [TypeScript to ArkTS Cookbook](typescript-to-arkts-migration-guide.md#only-the-as-t-syntax-is-supported-for-type-casting).
+A type assertion tells the compiler to treat a value as a specified type. In ArkTS, `as` is the only type assertion syntax (`value as Type`); the angle-bracket syntax `<Type>value` is not supported. For potentially nullish values, the non-null assertion operator (`!`) asserts that the value is neither `null` nor `undefined`. For its usage and restrictions, see [Non-Null Assertion Operator](arkts-language-guide-basic-operators.md#non-null-assertion-operator).
 
 ### as Keyword Syntax
 
@@ -560,10 +686,10 @@ interface UserInfo {
 
 let user: UserInfo = { id: 1, name: 'Alice' };
 
-// Upcasting: implicit conversion from subtype to supertype.
+// Upcast implicitly from a subtype to its supertype.
 let obj: Object = user;
 
-// Downcasting: use an as assertion from supertype to subtype.
+// Downcast from a supertype to a subtype with an as assertion.
 let restored: UserInfo = obj as UserInfo;
 console.info(`${restored.name}`); // 'Alice'
 
@@ -592,18 +718,28 @@ console.info(`${num.toFixed(2)}`); // 123.00
 
 ### Constraints on Type Assertions
 
-Type assertions have two constraints: at compile time, assertions between unrelated types are prohibited; at runtime, a mismatch between the asserted and actual types throws `ClassCastException`. Prefer type guards for narrowing, since no assertion is needed within a guarded branch. If an assertion is necessary, first ensure that the actual type matches the asserted type.
+Type assertions have two constraints. At compile time, you cannot assert between unrelated types. At runtime, if the asserted type does not match the value, calling a method specific to the asserted type raises an error, while accessing a property returns `undefined`. Prefer type guards, which narrow the type without an assertion inside the guarded branch. If you need an assertion, first make sure that the actual type matches it.
 
-<!-- @[assertion_runtime_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/TypeConversion.ts) -->
+<!-- @[assertion_runtime_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
 ``` TypeScript
-let checkValue: Object = 'hello';
+class ShapeBase {
+  public name: string = 'shape';
+}
 
-// Throws ClassCastException at runtime: the actual string type does not match the asserted number type.
-// let wrong: number = checkValue as number;
+class RoundShape extends ShapeBase {
+  public draw(): void {
+    console.info(`draw ${this.name}`);
+  }
+}
 
-// Correct approach: check the actual type first.
-if (typeof checkValue === 'string') {
-  console.info(`${checkValue.length}`); // 5
+let checkShape: ShapeBase = new ShapeBase();
+
+let wrongCircle: RoundShape = checkShape as RoundShape;
+// wrongCircle.draw(); // Runtime error: calling a RoundShape member fails the runtime type check.
+
+// Correct approach: check the actual type before access.
+if (checkShape instanceof RoundShape) {
+  checkShape.draw();
 }
 ```

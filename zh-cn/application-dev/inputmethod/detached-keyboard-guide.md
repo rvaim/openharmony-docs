@@ -8,7 +8,7 @@
 
 ## 场景介绍
 
-在大屏设备（折叠屏展开态、平板）上，用户双手握持设备两侧打字时，传统底部固定键盘无法满足舒适的握持体验。分离键盘（FLAG_DETACHED）将软键盘左右分离、中间镂空，双手自然落在分离键盘上，中间区域可显示更多应用内容。
+从API版本26.1.0开始，支持输入法应用适配分离态键盘。在大屏设备（折叠屏展开态、平板）上，用户双手握持设备两侧打字时，传统底部固定键盘无法满足舒适的握持体验。分离键盘（FLAG_DETACHED）将软键盘左右分离、中间镂空，双手自然落在分离键盘上，中间区域可显示更多应用内容。
 
 本指南在已实现一个输入法应用的前提下，介绍如何适配分离键盘，包括切换面板到分离态、设置分离态UI布局、设置分离态热区、拖动分离态键盘、切换回固定态等功能。
 
@@ -16,7 +16,7 @@
 
 分离态键盘从API版本26.1.0开始支持。在输入法应用已经创建面板的情况下，可以切换面板状态到分离态，分离态键盘面板宽度会自动调整为屏幕宽度，只能纵向移动。
 
-## 框架原理
+## 实现原理
 
 - 输入法应用可以调用[changeFlag](../reference/apis-ime-kit/js-apis-inputmethodengine.md#changeflag10)或[updatePanelRectSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updatepanelrectsync)将面板切换至分离态。
 - 分离态下，面板宽度强制等于屏幕宽度，面板仅可纵向移动（[moveTo](../reference/apis-ime-kit/js-apis-inputmethodengine.md#moveto10)仅y生效），支持[startMoving](../reference/apis-ime-kit/js-apis-inputmethodengine.md#startmoving15)拖动。

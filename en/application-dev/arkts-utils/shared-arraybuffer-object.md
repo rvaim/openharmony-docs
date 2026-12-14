@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Describes the shared memory capability of the SharedArrayBuffer object: multiple threads can directly access the same memory region to avoid data copying, suitable for cross-thread sharing scenarios with large data volumes, supports Atomics atomic operations to ensure concurrent access safety, and includes usage examples."
-keywords: [SharedArrayBuffer, shared memory, multithreaded data sharing, Atomics atomic operations, zero-copy, binary data, inter-thread communication]
+kits: ["ArkTS Kit"]
+description: "Introduces the shared memory capability of the SharedArrayBuffer object: multiple threads can directly access the same memory region to avoid data copying, which is suitable for cross-thread sharing of large data volumes. It supports Atomics atomic operations to ensure concurrency access safety, and includes usage examples."
+keywords: [SharedArrayBuffer, shared memory, multithreaded data sharing, Atomics atomic operation, zero-copy, binary data, inter-thread communication]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:44:58.532Z pushedAt=2026-11-09T09:09:27.067Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:04:07.926Z pushedAt=2026-12-11T09:18:17.519Z nl=1 -->
 
 A SharedArrayBuffer object contains a block of native memory, and its JS object wrapper is allocated in the local heap of the virtual machine. It allows sharing native memory across concurrent instances but requires the use of the Atomics class to access and modify the shared native memory, thereby preventing data races. It is suitable for sharing state or data among multiple concurrent instances. The following figure shows the communication process.
 
@@ -22,7 +22,7 @@ A SharedArrayBuffer object contains a block of native memory, and its JS object 
 
 ## Usage Example
 
-The following is an example of using TaskPool to pass an Int32Array object:
+The following example uses TaskPool to pass an Int32Array, demonstrating how SharedArrayBuffer serves as a shared memory carrier:
 
 <!-- @[example_pass_obj](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/CommunicationObjects/entry/src/main/ets/managers/SharedArrayBufferObject.ets) -->
 

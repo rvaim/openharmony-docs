@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=92567145241181b97abe57e944e177355e50f4eb translatedAt=2026-09-03T03:46:43.728Z pushedAt=2026-09-07T03:49:24.341Z -->
+<!-- md-trans-meta sourceCommit=d66d19ea19af412cf41e4ebff6df2a2a41f8ccd3 translatedAt=2026-12-07T11:46:27.199Z pushedAt=2026-12-08T02:10:49.991Z nl=1 -->
 
 As a child component of the [Text](ts-basic-components-text.md) component, the **ContainerSpan** component is used to manage the background colors and rounded corners of multiple [Span](ts-basic-components-span.md) and [ImageSpan](ts-basic-components-imagespan.md) components in a unified manner. It applies to scenarios where a unified background style needs to be set for a combination of text segments and images.
 
@@ -37,7 +37,7 @@ textBackgroundStyle(style: TextBackgroundStyle)
 
 Sets the text background style. Child components inherit this attribute value when they do not set it. When this API is not used, the default background color is **Color.Transparent** and the default corner radius is 0.
 
->**NOTE**
+> **NOTE**
 >
 > This API can be called within [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) since API version 12.
 
@@ -45,7 +45,7 @@ Sets the text background style. Child components inherit this attribute value wh
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                               | Mandatory| Description                                                        |
 | ------ | --------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -61,7 +61,7 @@ Creates an attribute modifier.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                               | Mandatory| Description                                                        |
 | ------ | --------------------------------------------------- | ---- | ------------------------------------------------------------ |

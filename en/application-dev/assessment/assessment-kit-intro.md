@@ -6,7 +6,7 @@
 <!--Designer: @weredust-->
 <!--Tester: @weredust-->
 <!--Adviser: @weredust-->
-<!-- md-trans-meta sourceCommit=e08b782e047bc74d72cd4a65f028995738f89576 translatedAt=2026-11-23T09:02:32.682Z pushedAt=2026-11-24T11:23:55.428Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5a23ced368576f1cc6f78cf2bfe322acfbb0d195 translatedAt=2026-12-09T09:16:33.102Z pushedAt=2026-12-11T11:02:39.676Z nl=1 -->
 
 Starting from API version 26.0.1, Automatic Scene Configuration Kit (scenario configuration service) provides applications with scenario-based system capability configuration and control. The configuration and control are implemented by the system on the system side. Applications do not need to implement interception logic themselves, and they also cannot bypass or self-lift the restrictions. This Kit currently carries the above capabilities through the Assessment Management (assessment) module, targeting business scenarios such as online exams and training assessment that require guaranteeing process fairness. The entire control process requires user confirmation or is perceivable by the user.
 
@@ -29,6 +29,7 @@ Starting from API version 26.0.1, Automatic Scene Configuration Kit (scenario co
 ## Constraints
 
 - The capabilities of this Kit can be used only under the Stage model.
+- This Kit does not allow individual users to access it.
 - Supported devices: Phone | PC/2in1 | Tablet.
 - Calling the capabilities of this Kit requires applying for restricted permissions. For permission information, approval rules, and module-level specifications, see [Assessment Management Development Guide](assessment-guide.md#constraints).
 
@@ -39,4 +40,5 @@ Starting from API version 26.0.1, Automatic Scene Configuration Kit (scenario co
 
 ## Relationship with Development Guides
 
-This document describes what Automatic Scene Configuration Kit is, the modules it provides, and the kit-level constraints. The [Assessment Management Development Guide](assessment-guide.md) explains how to use the Assessment Management module, including module-level constraints and limitations, the development process, API descriptions, sample code, debugging and verification, and FAQs. The [Automatic Scene Configuration Kit Glossary](assessment-glossary.md) unifies the terminology used across this document set. For API signatures and error codes, see [@ohos.customization.assessment (Assessment Management)](../reference/apis-assessment-kit/js-apis-customization-assessment.md) and [Assessment Management Error Codes](../reference/apis-assessment-kit/errorcode-assessment.md) under `../reference/apis-assessment-kit/`.
+This document describes what Automatic Scene Configuration Kit is, the modules it provides, and the kit-level constraints. The [Assessment Management Development Guide](assessment-guide.md) explains how to use the Assessment Management module, including module-level constraints and limitations, the development process, API descriptions, sample code, debugging and verification, and FAQs. The [Automatic Scene Configuration Kit Glossary](assessment-glossary.md) unifies the terminology used across this document set. For API signatures and error codes, see [@ohos.customization.assessment (Assessment Management)](../reference/apis-assessment-kit/js-apis-customization-assessment.md) and Assessment Management Error Codes.
+

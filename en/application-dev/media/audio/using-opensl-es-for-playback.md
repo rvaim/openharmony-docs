@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Learn about the OpenSL ES implementation and supported APIs on OpenHarmony. OpenSL ES capability extensions are limited; use OHAudio for audio playback instead."
+keywords: [OpenSL ES, audio playback, embedded audio, playback API, API migration]
+doctype: guide
+status: not_recommended
+---
 # Using OpenSL ES for Audio Playback (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0cf67759e96d4b345d5571260842bb37abb8e452 translatedAt=2026-10-22T03:47:03.051Z pushedAt=2026-10-22T07:36:33.627Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47702f825b10108fbdd5ec552679e381b13b9867 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 OpenSL ES, short for Open Sound Library for Embedded Systems, is an embedded, cross-platform, free audio processing library. It provides standardized, high-performance, low-latency APIs for app developers on embedded mobile multimedia devices. The Native API of OpenHarmony is implemented based on the [OpenSL ES](https://www.khronos.org/opensles/) 1.0.1 API specification developed by the [Khronos Group](https://www.khronos.org/). Developers can use the relevant APIs on OpenHarmony through &lt;SLES/OpenSLES.h&gt; and &lt;SLES/OpenSLES_OpenHarmony.h&gt;.
 
@@ -182,3 +189,8 @@ Refer to the sample code below to play an audio file.
    (*pcmPlayerObject)->Destroy(pcmPlayerObject);
    (*engineObject)->Destroy(engineObject);
    ```
+
+## Related Resources
+
+- [Switching from OpenSL ES to OHAudio (C/C++)](replace-opensles-by-ohaudio.md)
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)

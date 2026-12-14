@@ -6,16 +6,16 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e4a729e2951f54b08b3693b6ed4f5d013e3ff840 translatedAt=2026-11-20T03:29:31.364Z pushedAt=2026-11-20T06:47:52.696Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9aa35a6f2588b95c0d0b61ce9c5535ee9394f32f translatedAt=2026-12-11T07:59:04.846Z pushedAt=2026-12-11T08:03:10.088Z nl=1 -->
 
-Starting from API version 26.0.0, HUKS supports offline anonymous key attestation. This API is used to attest the validity of a key in a network-free environment. Compared with online anonymous key attestation, it does not require a network connection within the validity period of the offline certificate, so offline anonymous key attestation is recommended. The offline certificate is issued by a third-level CA in this process and is valid for one month.
+Starting from API version 26.0.0, HUKS supports offline anonymous key attestation. This API is used to attest the validity of a key in a network-free environment. Compared with online anonymous key attestation, it does not require a network connection within the validity period of the offline certificate, so offline anonymous key attestation is recommended. The offline certificate is issued by a third-level CA and is valid for one month.
 
 > **NOTE**
 >
-> - Offline anonymous key attestation depends on the network. You need to periodically connect to the network to use this API to update the offline certificate.
+> - Offline anonymous key attestation depends on the network and requires periodically connecting to the network to use this API to update the offline certificate.
 > - Offline anonymous key attestation requires the local time to be accurate. Otherwise, the peer may fail to verify the certificate due to expiration.
 
-## Development Procedure
+## How to Develop
 
 1. Set a key alias. For details about the naming rules, see [Key Generation Overview and Algorithm Specifications](huks-key-generation-overview.md).
 

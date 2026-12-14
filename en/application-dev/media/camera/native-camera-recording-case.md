@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=f77bcdbb4a211b5eca20e17030f1064cfd136d1b translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c3fde5b07667b3ecfe102da83a6713c46ebf4933 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
@@ -334,7 +334,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Stop success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %{public}d.", ret);
         }
 
         // Release the camera input stream.
@@ -342,7 +342,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CameraInput_Close success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Close failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Close failed. %{public}d.", ret);
         }
 
         // Release the preview output stream.
@@ -350,7 +350,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_PreviewOutput_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_PreviewOutput_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_PreviewOutput_Release failed. %{public}d.", ret);
         }
 
         // Release the video output stream.
@@ -358,7 +358,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_VideoOutput_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Release failed. %{public}d.", ret);
         }
 
         // Release the session.
@@ -366,7 +366,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Release failed. %{public}d.", ret);
         }
 
         // Release the resources.

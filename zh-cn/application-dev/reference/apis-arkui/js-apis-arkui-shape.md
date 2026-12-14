@@ -237,7 +237,7 @@ radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): RectSha
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、右下、左下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 **返回值：**
 
@@ -318,7 +318,7 @@ struct AnimatableRectShapeExample {
   }
 }
 ```
-![animatableRectShape](./figures/animatable_rect_shape.gif)
+![animatableRectShape](./figures/animatable-rect-shape.gif)
 
 ### radiusWidth
 
@@ -390,7 +390,7 @@ radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): Animata
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、右下、左下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 **返回值：**
 

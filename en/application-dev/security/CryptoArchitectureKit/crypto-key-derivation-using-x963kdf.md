@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:57:29.157Z pushedAt=2026-11-28T01:24:48.347Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:56:51.533Z pushedAt=2026-12-10T03:37:55.187Z nl=1 -->
 
 Starting from API version 22, the algorithm library supports key derivation using this algorithm.
 
@@ -22,12 +22,12 @@ For details about the corresponding algorithm specifications, see [X963KDF](cryp
    - **key**: original key material.
 
       If the string type is used, pass in the data used for key derivation instead of the string type such as HexString or Base64. In addition, ensure that the string is encoded in UTF-8 format. Otherwise, the derived key may be different from what you expected.
-   - info: optional context and application-related information, which can be empty and is used to extend short keys.
+   - **info**: optional context and application-related information. It can be empty but must be passed, and is used to extend a short key.
    - **keySize**: length of the key to derive, in bytes. The value must be a positive integer.
 
-2. Call [cryptoFramework.createKdf](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter **'X963KDF|SHA256'** to create a **Kdf** object. The key derivation algorithm is **X963KDF**, and HMAC algorithm is **SHA256**.
+2. Call [cryptoFramework.createKdf()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter **'X963KDF|SHA256'** to create a **Kdf** object. The key derivation algorithm is **X963KDF**, and HMAC algorithm is **SHA256**.
 
-3. Call [Kdf.generateSecret](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **X963KdfSpec** object to generate a derived key.
+3. Call [Kdf.generateSecret()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **X963KdfSpec** object to generate a derived key.
 
    The following table lists how **Kdf.generateSecret** delivers the return value.
 

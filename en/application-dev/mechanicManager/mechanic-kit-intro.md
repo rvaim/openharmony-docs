@@ -1,14 +1,15 @@
 # About This Kit
 <!--Kit: Mechanic Kit-->
 <!--Subsystem: Mechanic-->
-<!--Owner: @hobbycao-->
-<!--Designer: @saga2025-->
-<!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Owner: @qxqxqxqxqx-->
+<!--Designer: @peter__1024-->
+<!--Tester: @Aullar-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=e5ea3de9c8e665c04a69c9f2a4444b873c44f6cb translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Mechanic Kit is a set of APIs provided by `mechanicManager`. Starting from API version 20, applications can use Mechanic Kit to control mechanic devices. Mechanic Kit offers a complete integration solution for third-party mechanic devices, supporting interaction between mobile phones and devices such as gimbals.
 
-Functions provided by Mechanic Kit include device connection management and object tracking<!--Del-->, as well as status monitoring and precise control<!--Del-->, helping developers to build high-quality device interaction applications.
+Mechanic Kit uses the `mechanicManager` module to manage device connections and track targets<!--Del-->, as well as monitor status and control devices precisely<!--DelEnd-->.
 
 Through Mechanic Kit, your applications can control and interact with mechanic devices, providing functions such as connection management, control, and monitoring.
 

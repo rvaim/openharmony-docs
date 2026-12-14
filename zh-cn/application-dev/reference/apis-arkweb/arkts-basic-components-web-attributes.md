@@ -3048,7 +3048,6 @@ struct SelectionMenuLongPress {
           .style({ strokeWidth: 3, enableSmoothEffect: true })
           .backgroundColor(Color.White)
           .opacity(this.progressVisible?1:0)
-          .backgroundColor(Color.White)
       }.alignContent(Alignment.Bottom)
       Web({src:$$.url,controller: new webview.WebviewController()})
         .javaScriptAccess(true)
@@ -3577,7 +3576,7 @@ decoration:{
 
 当enableDataDetector设置为true且[copyOptions](#copyoptions11)设置为CopyOptions.LocalDevice时，AI菜单功能将被激活。此时，在网页中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)中的url（打开链接）、email（新建邮件）、phoneNumber（呼叫）、address（导航至该位置）、dateTime（新建日程提醒）。
 
-AI菜单生效时，需在选中范围内，包括一个完整的AI实体，才能展示对应的选项。该菜单项与[TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)中的askAI菜单项不同时出现。
+AI菜单生效时，需在选中范围内，包括一个完整的AI实体，即邮件、电话、网址、日期、地址等才能展示对应的选项。该菜单项与[TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)中的askAI菜单项不同时出现。
 
 示例使用场景详见[使用Web组件的智能分词能力](../../web/web-data-detector.md)。
 
@@ -4036,7 +4035,7 @@ blankScreenDetectionConfig(detectConfig: BlankScreenDetectionConfig)
 
 enableBlankScreenMonitor(enable: boolean)
 
-设置是否开启白屏检测。开启白屏检测后，Web组件检测到白屏时会触发回调[onMonitoredBlankScreen](./arkts-basic-components-web-events.md#onmonitoredblankscreen)。当属性没有显式调用时，默认关闭白屏检测。
+设置是否开启白屏监控。开启白屏监控后，监测到白屏并完成根因归因时会触发回调[onMonitoredBlankScreen](./arkts-basic-components-web-events.md#onmonitoredblankscreen)。当属性没有显式调用时，默认关闭白屏监控。
 
 **起始版本：** 26.0.1
 
@@ -4048,7 +4047,7 @@ enableBlankScreenMonitor(enable: boolean)
 
 | 参数名        | 类型    | 必填   | 说明          |
 | ---------- | ------- | ---- | ------------- |
-| enable | boolean | 是 | 是否开启白屏检测。true表示开启，false表示关闭。 |
+| enable | boolean | 是 | 是否开启白屏监控。true表示开启，false表示关闭。 |
 
 **示例：**
 

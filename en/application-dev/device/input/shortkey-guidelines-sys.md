@@ -1,4 +1,4 @@
-# Preset Global Hotkey Development (for System Applications Only)
+# Preset System Global Hotkeys (for System Applications Only)
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -6,7 +6,7 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=26e441a4148b38f5526167518497cfd2bec6e930 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=09ee29b563f1a6616405bb91b97f202252709be4 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## When to Use
 

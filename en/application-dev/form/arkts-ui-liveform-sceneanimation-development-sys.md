@@ -5,9 +5,9 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=3d88c7ae24e860f42daeed81a30fca056541e740 translatedAt=2026-11-03T07:51:08.458Z pushedAt=2026-11-03T07:51:08.458Z -->
+<!-- md-trans-meta sourceCommit=8f2c4cc6cfb136028dcae0f2746442b04e19c6c8 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
-For details about the development guidelines of scene-based widgets, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two extended capabilities: gesture suspension configuration and long-term widget activation.
+Scene-based widgets are supported since API version 20. For development guidance, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two additional capabilities: **disabling gestures** and **keeping a widget active for an extended period**.
 
 ## Gesture Suspension Configuration
 For [scene-based interactive cards](arkts-ui-liveform-sceneanimation-development.md), operations such as long-pressing and dragging on the home screen will interrupt the current animation, causing the card to revert to the inactive state. However, system applications can cancel this limitation by configuring [disabledDesktopBehaviors](arkts-ui-widget-configuration.md#sceneanimationparams-field) in the **form_config.json** file, ensuring smooth animations within the interactive target of the activated card. If no configuration is performed, the system does not intercept any valid gesture operations on the home screen by default. Once gestures are intercepted, the corresponding gesture events are handled by the LiveFormExtensionAbility.
@@ -196,7 +196,7 @@ The following table lists the key APIs for a scene-based widget.
           console.info(`data: ${JSON.stringify(data)}, status: ${status}`);
           await that.handleFormStatus(status);
         } catch (e) {
-          console.info(`sth wrong when handleMessage, code: ${e.code}, message: ${e.message}`);
+          console.error(`sth wrong when handleMessage, code: ${e.code}, message: ${e.message}`);
         }
       }
 
@@ -476,11 +476,11 @@ The following table lists the key APIs for a scene-based widget.
           formProvider.activateSceneAnimation(formId).then(() => {
             console.info('activateSceneAnimation succeed');
           }).catch((error: BusinessError) => {
-            console.info(`activateSceneAnimation catch error` +
+            console.error(`activateSceneAnimation catch error` +
               `, code: ${error.code}, message: ${error.message}`);
           })
         } catch (e) {
-          console.info(`activateSceneAnimation call requestOverflow catch error` +
+          console.error(`activateSceneAnimation call catch error` +
             `, code: ${e.code}, message: ${e.message}`);
         }
       }

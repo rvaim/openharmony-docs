@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.361Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -63,7 +63,7 @@ CPP code:
 // napi_is_arraybuffer
 static napi_value IsArrayBuffer(napi_env env, napi_callback_info info)
 {
-    // Obtain a parameter.
+    // Obtain the parameter passed in.
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
@@ -192,9 +192,9 @@ try {
   let buffer = typedArray.buffer;
   let result = testNapi.getArrayBufferInfo(buffer) as testNapi.ArrayBufferInfo;
   let resBuffer = new Uint8Array(result.buffer);
-  hilog.info(0x0000, 'testTag', 'Test Node-API get_arrayBuffer_info byteLength: %{public}d buffer: %{public}s', result.byteLength, JSON.stringify(resBuffer));
+  hilog.info(0x0000, 'testTag', 'Test Node-API napi_get_arraybuffer_info byteLength: %{public}d buffer: %{public}s', result.byteLength, JSON.stringify(resBuffer));
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API get_arrayBuffer_info error: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_arraybuffer_info error: %{public}s', error.message);
 }
 ```
 
@@ -206,9 +206,13 @@ Test Node-API napi_get_arraybuffer_info byteLength: 5 buffer: {"0":1,"1":2,"2":3
 
 Call **napi_detach_arraybuffer** to detach the underlying data from an **ArrayBuffer** object.
 
+The example in the **napi_is_detached_arraybuffer** section shows how to use both APIs: call **napi_detach_arraybuffer** to detach an ArrayBuffer, then call **napi_is_detached_arraybuffer** to check whether it was detached.
+
 ### napi_is_detached_arraybuffer
 
 Call **napi_is_detached_arraybuffer** to check whether an **ArrayBuffer** object has been detached.
+
+The following example uses **napi_detach_arraybuffer** to detach an ArrayBuffer and **napi_is_detached_arraybuffer** to check the result.
 
 CPP code:
 
@@ -228,7 +232,7 @@ static napi_value DetachedArrayBuffer(napi_env env, napi_callback_info info)
     return arrayBuffer;
 }
 
-// napi_is_detach_arraybuffer
+// napi_is_detached_arraybuffer
 static napi_value IsDetachedArrayBuffer(napi_env env, napi_callback_info info)
 {
     // Call napi_is_detached_arraybuffer to check whether the specified ArrayBuffer object has been detached.

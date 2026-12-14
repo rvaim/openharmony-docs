@@ -6,7 +6,7 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=f2af545c246f936c8ef3293100dc9e0e1fc9326d translatedAt=2026-10-31T06:53:40.771Z pushedAt=2026-10-31T08:57:32.040Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:06:31.992Z pushedAt=2026-12-10T02:53:47.374Z nl=1 -->
 
 ## Adding Dependencies
 
@@ -64,7 +64,7 @@ To trigger the backup and restore of application data, see [Accessing Backup and
 
 ### Available APIs
 
-You can call **OH_Asset_QuerySyncResult** to query the sync result of assets. For more information, see the API reference.
+Starting from API version 20, the system provides [OH_Asset_QuerySyncResult()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_querysyncresult) for querying the result of asset synchronization.
 
 The following table describes the attributes for querying an asset.
 

@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-11-03T04:04:15.490Z pushedAt=2026-11-04T03:11:46.968Z nl=1 -->
+<!-- md-trans-meta sourceCommit=349e692a7960f5fd0dc486c2565b26bc6ba234fa translatedAt=2026-12-11T10:00:08.195Z pushedAt=2026-12-14T06:34:53.971Z nl=1 -->
 
 ## Overview
 
@@ -31,6 +31,7 @@ The file declares the functions related to an audio renderer.
 | [OH_AudioStream_Result OH_AudioRenderer_Start(OH_AudioRenderer* renderer)](#oh_audiorenderer_start) | - | Starts an audio renderer.|
 | [OH_AudioStream_Result OH_AudioRenderer_Pause(OH_AudioRenderer* renderer)](#oh_audiorenderer_pause) | - | Pauses an audio renderer.|
 | [OH_AudioStream_Result OH_AudioRenderer_Stop(OH_AudioRenderer* renderer)](#oh_audiorenderer_stop) | - | Stops an audio renderer.|
+| [OH_AudioStream_Result OH_AudioRenderer_Standby(OH_AudioRenderer* renderer, bool on)](#oh_audiorenderer_standby) | - | Enters or exits the audio standby state. |
 | [OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer* renderer)](#oh_audiorenderer_flush) | - | Clears audio data in the buffer.|
 | [OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer* renderer, OH_AudioStream_State* state)](#oh_audiorenderer_getcurrentstate) | - | Obtains the state of an audio renderer.|
 | [OH_AudioStream_Result OH_AudioRenderer_GetSamplingRate(OH_AudioRenderer* renderer, int32_t* rate)](#oh_audiorenderer_getsamplingrate) | - | Obtains the sampling rate of an audio renderer.|
@@ -166,6 +167,43 @@ Stops an audio renderer.
 | Type| Description|
 | -- | -- |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: The **renderer** parameter is nullptr.<br>         **AUDIOSTREAM_ERROR_ILLEGAL_STATE**: The execution status is abnormal.|
+
+### OH_AudioRenderer_Standby()
+
+```c
+OH_AudioStream_Result OH_AudioRenderer_Standby(OH_AudioRenderer* renderer, bool on)
+```
+
+**Description**
+
+Enters or exits the audio standby state.
+
+The standby state is mainly used when there is no data for a short period during audio playback, for example, when streaming media playback is waiting for network download.
+
+After entering the standby state, the audio path remains unchanged. Only the loop thread that requests data from the application is paused, and actively written data is not received. Data that has been written to the system continues to be played.
+
+This API can be called to enter the standby state only when the renderer is in the [AUDIOSTREAM_STATE_RUNNING](capi-native-audiostream-base-h.md#oh_audiostream_state) state. The API can be called again to exit the standby state only when the renderer is in the standby state.
+
+In the standby state, [OH_AudioRenderer_Pause](#oh_audiorenderer_pause), [OH_AudioRenderer_Stop](#oh_audiorenderer_stop), and [OH_AudioRenderer_Release](#oh_audiorenderer_release) can also be called directly to stop playback, but [OH_AudioRenderer_Start](#oh_audiorenderer_start) cannot be called.
+
+> **NOTE**
+>
+> This API does not change the state obtained through [OH_AudioRenderer_GetCurrentState](#oh_audiorenderer_getcurrentstate).
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Pointer to the audio playback stream created by [OH_AudioStreamBuilder_GenerateRenderer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer). |
+| bool on | Whether to enter or exit the standby state. The value **true** means to enter, and **false** means to exit. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The API is called successfully.<br>**AUDIOSTREAM_ERROR_INVALID_PARAM**: The builder parameter is a null pointer.<br>**AUDIOSTREAM_ERROR_ILLEGAL_STATE**: 1. The standby state cannot be entered when the stream is not in the running state. 2. The standby state cannot be exited when the stream is not in the standby state. |
 
 ### OH_AudioRenderer_Flush()
 
@@ -834,7 +872,7 @@ Sets the silent mode in concurrent playback for an audio renderer.<br> If the si
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: The **renderer** parameter is nullptr.|
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_ILLEGAL_STATE**: It is not allowed to set the mute mode of the current audio stream. |
 
 ### OH_AudioRenderer_GetSilentModeAndMixWithOthers()
 
@@ -859,7 +897,7 @@ Checks whether the silent mode in concurrent playback is enabled for an audio re
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: The **renderer** parameter is nullptr.|
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>       **AUDIOSTREAM_ERROR_SYSTEM**: System error. |
 
 ### OH_AudioRenderer_SetDefaultOutputDevice()
 
@@ -983,7 +1021,7 @@ OH_AudioStream_Result OH_AudioRenderer_SetLoudnessGain(OH_AudioRenderer* rendere
 
 **Description**
 
-Sets the loudness of audio playback. The default loudness value is 0.0 dB. The audio stream playback type must be one of the following: Music: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MUSIC;<br> movies or videos: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MOVIE;<br> audiobooks (including books, crosstalk, and storytelling), audio news, podcasts, and others: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_AUDIOBOOK.<br> The latency mode of the audio stream must be [OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode).AUDIOSTREAM_LATENCY_MODE_NORMAL.<br> Loudness settings are not supported for high-definition audio channels.<br> Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer length.<br> You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
+Sets the loudness of audio playback. The default loudness value is 0.0 dB. The audio stream playback type must be one of the following: music: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MUSIC;<br> movies or videos: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MOVIE;<br> audiobooks (including books, crosstalk, and storytelling), audio news, podcasts, and others: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_AUDIOBOOK.<br> The latency mode of the audio stream must be [OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode).AUDIOSTREAM_LATENCY_MODE_NORMAL.<br> Loudness settings are not supported for high-definition audio channels.<br> Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer size.<br> You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
 
 **Since**: 20
 
@@ -1051,6 +1089,10 @@ Defines a function pointer to the callback used to write audio data. Unlike **OH
 | Type| Description|
 | -- | -- |
 | int32_t | Length of the valid audio data actually filled by the application. The return value must be within [0, audioDataSize].<br> If the return value is less than 0, the system adjusts it to 0. If the return value is greater than audioDataSize, the system adjusts it to audioDataSize.<br> Note that the return value must be an integer multiple of the size of a single sample.<br> For example, for dual-channel S16 audio data, it must be an integer multiple of 4 (2 * 16 / 8).<br> Otherwise, playback noise may occur. |
+
+**See also**
+
+[OH_AudioRenderer_OnWriteDataCallback()](capi-native-audiostream-base-h.md#oh_audiorenderer_onwritedatacallback)
 
 ### OH_AudioRenderer_GetLatency()
 

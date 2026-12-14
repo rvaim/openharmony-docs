@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.235Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Concurrent programming allows multiple tasks to make progress without blocking the UI main thread, improving app performance and responsiveness. ArkTS provides asynchronous concurrency (`Promise`, `async`/`await`) for lightweight tasks such as single I/O operations, and multithreaded concurrency (`TaskPool`, `Worker`) for time-consuming tasks such as CPU-intensive computation.
 
@@ -30,7 +30,7 @@ For an overview of concurrency capabilities, see [Concurrency Overview](../arkts
 ArkTS provides two concurrency strategies for different task characteristics:
 
 - **Asynchronous concurrency**: Asynchronous code pauses when it needs to wait and resumes later. Only one piece of code executes at a time. This suits single I/O tasks such as network requests and file reads and writes. ArkTS provides this capability through `Promise` and `async`/`await`.
-- **Multithreaded concurrency**: Multiple pieces of code can execute simultaneously. The UI main thread continues responding to user actions while background threads perform time-consuming operations. This suits compute-intensive or long-running tasks such as image encoding and decoding and data processing. ArkTS provides this capability through `TaskPool` and `Worker`.
+- **Multithreaded concurrency**: Multiple pieces of code can run at the same time. The UI main thread remains responsive while background threads handle time-consuming operations. Use this approach for CPU-intensive or long-running work such as image encoding and decoding or data processing. ArkTS provides `TaskPool` and `Worker` for this purpose.
 
 ## Asynchronous Concurrency
 
@@ -59,7 +59,7 @@ async function loadMessage(): Promise<void> {
   }
 }
 
-loadMessage();  // Top-level await is not supported. This call returns a Promise without waiting for completion.
+loadMessage(); // Top-level await is not supported. This call returns a Promise without waiting for completion.
 ```
 
 The final `loadMessage()` call has no `await`: `await` is supported only inside `async` functions, not at module top level. Calling an asynchronous function at top level therefore does not await the returned `Promise`, and execution continues without waiting for completion. By contrast, `await fetchMessage()` inside `loadMessage` waits for the `Promise` and obtains its result before continuing.
@@ -74,7 +74,7 @@ A `Promise` represents the eventual result of an asynchronous operation. It star
 
 ``` TypeScript
 // Create a Promise using the constructor.
-let basicPromise = new Promise<string>((resolve, reject) => {
+let basicPromise = new Promise<string>((resolve: (value: string) => void, reject: (reason: Error) => void) => {
   let success = true;
   if (success) {
     resolve('Operation succeeded');
@@ -110,8 +110,8 @@ Promise.race([fastPromise, slowPromise])
   .then((value: string): void => console.info(`${value}`)); // 'fast'
 
 // Promise.allSettled(): wait for all tasks and collect results regardless of success or failure.
-Promise.allSettled([Promise.resolve('ok'), Promise.reject(new Error('bad'))])
-  .then((results): void => {
+Promise.allSettled([Promise.resolve<string>('ok'), Promise.reject(new Error('bad'))])
+  .then((results: PromiseSettledResult<string>[]): void => {
     results.forEach((result): void => {
       console.info(`${result.status}`);
     });
@@ -169,7 +169,7 @@ To use `Worker`, create an instance in the host thread, send messages to the Wor
 <!-- @[worker_basic_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/WorkerUsage.ts) -->
 
 ``` TypeScript
-// WorkerUsage.ets
+// WorkerUsage.ts
 import { worker, MessageEvents } from '@kit.ArkTS';
 
 // Use Worker to perform time-consuming tasks in a background thread.
@@ -209,18 +209,19 @@ workerPort.onmessage = (e: MessageEvents): void => {
     // Send results back through postMessage for the host thread to process and update the UI.
     workerPort.postMessage('success');
   }
-}
+};
 
 // Callback for errors in the Worker thread.
 workerPort.onerror = (err: ErrorEvent): void => {
   console.error(`MyWorker error: ${err.message}`);
-}
+};
 ```
 
 Observe the following constraints when using Worker threads:
 
-- **No UI operations**: UI operations must run in the main thread. Operating the UI from a Worker thread may cause display errors or crashes. Send results to the host thread through `postMessage` when UI updates are needed.
-- **Isolated thread memory**: Worker and host threads have separate runtime environments and memory. A Worker thread cannot directly access host-thread objects. Data passed between threads must be serializable (such as primitive types and plain objects) or shareable Sendable objects. Functions, circular references, and special objects such as `Promise` and `Error` cannot be passed (except settled `Promise` objects).
+- **No UI operations**: Perform UI operations on the UI main thread. Operating on the UI from a Worker thread can cause unexpected behavior or a crash. To update the UI, call `postMessage()` to send results to the host thread. If the host is not the UI main thread, such as with nested Workers, forward the results through each level until they reach the UI main thread, then update the UI.
+- **Isolated thread memory**: Worker and host threads have separate runtime environments and memory. A Worker thread cannot directly access host-thread objects. Data passed between threads must be serializable (such as primitive types and plain objects) or shareable Sendable objects. Functions, circular references, and special objects such as `Promise` and `Error` cannot be passed.
+- **Promise transfer rules**: `Promise` objects themselves cannot be transferred across threads. Only a `Promise` in the `fulfilled` state is resolved to its result (the value passed to `resolve`) and returned, and this result must still be serializable. A `pending` or `rejected` `Promise` causes the task to fail; the value passed to `reject` is not returned as a result. For details, see [TaskPool Overview](../arkts-utils/taskpool-introduction.md).
 - **Startup overhead and thread limits**: Starting each `Worker` incurs memory overhead. Prefer reuse over frequent creation and destruction. Memory permitting, a process supports up to 64 simultaneous Worker threads, and their total combined with runtimes created by `napi_create_ark_runtime` must not exceed 80. The actual available number adjusts dynamically based on memory usage.
 
 For details about how `Worker` operates and how to create it, see [Worker Overview](../arkts-utils/worker-introduction.md).
@@ -304,5 +305,7 @@ async function useSendable(): Promise<void> {
 
 useSendable();
 ```
+
+Sharing Sendable objects by reference does not automatically ensure thread safety. Concurrent reads and writes to the same Sendable object from multiple threads can cause data races. In this example, the host thread uses `await` to wait for the child-thread task to finish before reading `counter.count`, ensuring that no concurrent writes occur. If multiple threads need concurrent read and write access to the same Sendable object, synchronize their execution order with `await` or protect the data with synchronization mechanisms such as [asynchronous locks](../arkts-utils/arkts-async-lock-introduction.md) (`ArkTSUtils.locks.AsyncLock`).
 
 For inter-thread communication methods, see [Inter-Thread Communication Overview](../arkts-utils/interthread-communication-overview.md). For Sendable object constraints and more examples, see [Sendable Object Overview](../arkts-utils/arkts-sendable.md).

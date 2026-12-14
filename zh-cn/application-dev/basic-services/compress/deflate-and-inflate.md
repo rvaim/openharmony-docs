@@ -384,11 +384,11 @@
 
 采用gzip格式，针对一个未知大小的缓冲区中的数据，使用接口[deflate()](../../reference/apis-basic-services-kit/js-apis-zlib.md#deflate12)将从一个原始输入流中读取的数据进行压缩，使用接口[inflate()](../../reference/apis-basic-services-kit/js-apis-zlib.md#inflate12)将从一个压缩输入流中读取的数据进行解压，示例代码如下。
 
-  <!-- @[deflate_and_inflate_005](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/bmsSample/DeflateAndInflate/entry/src/main/ets/pages4/Index.ets)  -->
+  <!-- @[deflate_and_inflate_005](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/bmsSample/DeflateAndInflate/entry/src/main/ets/pages4/Index.ets)  --> 
   
   ``` TypeScript
   import { fileIo as fs} from '@kit.CoreFileKit';
-  import { zlib } from '@kit.BasicServicesKit';
+  import { BusinessError, zlib } from '@kit.BasicServicesKit';
   
   @Entry
   @Component
@@ -404,6 +404,8 @@
             console.info('deflateGzipFile success');
             fs.closeSync(inFile.fd);
             fs.closeSync(outFile.fd);
+          }).catch((error: BusinessError) => {
+            console.error(`deflateGzipFile failed, code: ${error.code}, message: ${error.message}`);
           })
         })
   
@@ -416,6 +418,8 @@
             console.info('inflateGzipFile success');
             fs.closeSync(inFile.fd);
             fs.closeSync(outFile.fd);
+          }).catch((error: BusinessError) => {
+            console.error(`inflateGzipFile failed, code: ${error.code}, message: ${error.message}`);
           })
         })
       }
@@ -485,7 +489,7 @@
     } while (flush != zlib.CompressFlushMode.FINISH); // 循环从文件中读取数据，直到数据全部读取
     try {
       // 释放资源
-      zip.deflateEnd(strm);
+      await zip.deflateEnd(strm);
     } catch (err) {
       console.error('deflateEnd err: ' + JSON.stringify(err));
     }
@@ -553,7 +557,7 @@
     } while (status != zlib.ReturnStatus.STREAM_END.valueOf())  // 循环从文件中读取数据，直到数据全部读取
     try {
       // 释放资源
-      zip.inflateEnd(strm);
+      await zip.inflateEnd(strm);
     } catch (err) {
       console.error('inflateEnd err: ' + JSON.stringify(err));
     }

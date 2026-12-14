@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark programming language"]
+kits: ["ArkTS Kit / Ark programming language"]
 description: "Provides guidance on using Worker to develop resident tasks: a Worker continuously executes tasks until the host thread sends a termination command. The example demonstrates automatic Worker creation, start and stop command interaction, and task execution, suitable for services that require long-term background running. It also provides guidance on Worker quantity planning and reuse."
 keywords: [resident task, Worker, ThreadWorker, resident thread, start and stop commands, background running, lifecycle management, Worker reuse, Worker quantity planning]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=3621e01243307de1ff4f06e11dd17a074cf484af translatedAt=2026-11-06T10:41:52.192Z pushedAt=2026-11-12T09:09:39.673Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:00:00.464Z pushedAt=2026-12-11T09:10:55.627Z nl=1 -->
 
 This topic describes how to use Worker to execute a resident task. Worker continuously executes the task until it receives a termination command from the host thread.
 

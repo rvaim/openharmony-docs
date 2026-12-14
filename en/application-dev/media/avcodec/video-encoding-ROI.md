@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Describes ROI video encoding, which allocates more bitstream resources to important regions such as faces and license plates to preserve their quality within limited bandwidth. Supports configuration through NativeBuffer metadata and encoder input callbacks."
-keywords: [ROI encoding, region of interest, DeltaQp, NativeBuffer metadata, per-frame delivery, live streaming, video calls, security surveillance, face region]
+keywords: [ROI encoding, ROI region, DeltaQp, NativeBuffer metadata, per-frame delivery, live streaming, video calls, security surveillance, face region]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=75a2c3e9f72396952a89950f3f36a78407fa2619 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=39056086060db9be5d9e2443a43a241276f6d2e4 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 ## Basic Concepts
 
@@ -235,35 +235,36 @@ The development procedure is as follows:
    <!-- @[roi_buffer_roi_assembly](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
    ``` C++
-   if (currentRoiStr.empty()) {
-       return "";
-   }
-   uint32_t roiCount = 0;
-   OH_AVErrCode roiRet = OH_VideoMetadata_GetRoiCount(currentRoiStr.c_str(), &roiCount);
-   if (roiRet != AV_ERR_OK || roiCount == 0) {
-       return "";
-   }
-   std::vector<OH_AVFormat*> parsedFormats(roiCount, nullptr);
-   uint32_t actualCount = 0;
-   roiRet = OH_VideoMetadata_ParseRoiString(currentRoiStr.c_str(), parsedFormats.data(),
-                                            roiCount, &actualCount);
-   if (roiRet != AV_ERR_OK || actualCount == 0) {
-       return "";
-   }
-   char *assembledStr = nullptr;
-   for (uint32_t i = 0; i < actualCount; i++) {
-       if (parsedFormats[i] != nullptr) {
-           OH_AVFormat_SetIntValue(parsedFormats[i], OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP,
-               ROI_DELTA_QP);
-           OH_VideoMetadata_AppendRoiString(&assembledStr, parsedFormats[i]);
-           OH_AVFormat_Destroy(parsedFormats[i]);
-           parsedFormats[i] = nullptr;
+   std::string RenderThread::AssembleRoiString(const std::string &currentRoiStr)
+   {
+       if (currentRoiStr.empty()) {
+           return ";";
        }
-   }
-   std::string result;
-   if (assembledStr != nullptr) {
-       result = std::string(assembledStr);
+       uint32_t roiCount = 0;
+       OH_AVErrCode roiRet = OH_VideoMetadata_GetRoiCount(currentRoiStr.c_str(), &roiCount);
+       if (roiRet != AV_ERR_OK || roiCount == 0) {
+           return ";";
+       }
+       std::vector<OH_AVFormat*> parsedFormats(roiCount, nullptr);
+       uint32_t actualCount = 0;
+       roiRet = OH_VideoMetadata_ParseRoiString(currentRoiStr.c_str(), parsedFormats.data(),
+                                                roiCount, &actualCount);
+       if (roiRet != AV_ERR_OK || actualCount == 0) {
+           return ";";
+       }
+       char *assembledStr = nullptr;
+       for (uint32_t i = 0; i < actualCount; i++) {
+           if (parsedFormats[i] != nullptr) {
+               OH_AVFormat_SetIntValue(parsedFormats[i], OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP,
+                   ROI_DELTA_QP);
+               OH_VideoMetadata_AppendRoiString(&assembledStr, parsedFormats[i]);
+               OH_AVFormat_Destroy(parsedFormats[i]);
+               parsedFormats[i] = nullptr;
+           }
+       }
+       std::string result = assembledStr != nullptr ? assembledStr : ";";
        free(assembledStr);
+       return result;
    }
    ```
 
@@ -297,7 +298,7 @@ The development procedure is as follows:
 
    > **NOTE**
    >
-   > When no ROI region is detected in the camera frame, `assembledRoiStr` is an empty string. The NativeBuffer metadata configuration method does not support empty strings. You need to write a string without position information (such as "Clear" or ";"). For details, see [Effectiveness Mechanism](#effectiveness-mechanism).
+   > If no valid ROI configuration can be assembled, `AssembleRoiString` returns `";"`. After you write this value to the current frame's NativeBuffer metadata, the encoder encodes the frame normally. For details, see [Effectiveness Mechanism](#effectiveness-mechanism).
 
 6. Submit the buffer to the encoder and release resources.
 
@@ -513,4 +514,3 @@ The development procedure is as follows:
    > - After the ROI configuration is complete, you also need to fill the input buffer with frame pixel data and send it to the encoder through `OH_VideoEncoder_PushInputBuffer`. This is not elaborated here. For details, see the description of [Buffer mode](video-encoding.md#buffer-mode) in asynchronous-mode video encoding.
    > - `OH_AVBuffer_GetParameter` returns a copy of the parameters. You must call `OH_AVBuffer_SetParameter` to write it back for the ROI configuration to take effect, and call `OH_AVFormat_Destroy` to release it after use.
    > - The PTS synchronization mechanism of RoiQueue and the clearing process when ROI is disabled are the same as described in [Surface Mode: Encoding Input Parameter Callback](#surface-mode-encoding-input-parameter-callback).
-

@@ -1009,3 +1009,35 @@ type ProcessData = _ProcessData.default
 | 类型 | 说明 |
 | --- | --- |
 | _[ProcessData](js-apis-inner-application-processData.md).default | 进程数据。 |
+
+## FocusedApplicationObserver
+
+type FocusedApplicationObserver = _FocusedApplicationObserver
+
+获焦应用监听器，可以作为入参传入[onFocusedApplicationChanged](#appmanageronfocusedapplicationchanged)方法，监听获焦应用变化。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+| 类型 | 说明 |
+| --- | --- |
+| _[FocusedApplicationObserver](js-apis-inner-application-focusedApplicationObserver.md) | 获焦应用监听器。 |
+
+## FocusedApplicationInfo
+
+type FocusedApplicationInfo = _FocusedApplicationInfo
+
+定义获焦应用变化时上报的获焦应用信息。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+| 类型 | 说明 |
+| --- | --- |
+| _[FocusedApplicationInfo](js-apis-inner-application-focusedApplicationInfo.md) | 获焦应用信息。 |
