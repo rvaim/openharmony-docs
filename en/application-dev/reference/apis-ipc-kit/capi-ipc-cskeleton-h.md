@@ -5,7 +5,7 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1fab66f2cd6c66ccd6fc4e1604e3d9463df008b5 translatedAt=2026-12-03T12:15:09.774Z pushedAt=2026-12-14T03:14:33.298Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1fab66f2cd6c66ccd6fc4e1604e3d9463df008b5 translatedAt=2026-12-03T12:15:09.774Z pushedAt=2026-12-14T07:05:40.304Z nl=1 -->
 
 ## Overview
 
@@ -288,7 +288,7 @@ Sets the caller credential information to the IPC context. This function restore
 
 | Name| Description|
 | ------ | ---- |
-| const char *identity | Pointer to the caller credential, which cannot be empty. The value is returned by [OH_IPCSkeleton_ResetCallingIdentity()](#oh_ipcskeleton_resetcallingidentity). This function and [OH_IPCSkeleton_ResetCallingIdentity()](#oh_ipcskeleton_resetcallingidentity) must be used in pairs.. |
+| const char *identity | Pointer to the caller credential, which cannot be empty. The value is returned by [OH_IPCSkeleton_ResetCallingIdentity()](#oh_ipcskeleton_resetcallingidentity). This function and [OH_IPCSkeleton_ResetCallingIdentity()](#oh_ipcskeleton_resetcallingidentity) must be used in pairs. |
 
 **Returns**
 
