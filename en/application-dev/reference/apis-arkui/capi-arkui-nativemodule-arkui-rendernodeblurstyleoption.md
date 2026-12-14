@@ -12,7 +12,7 @@ typedef struct ArkUI_RenderBlurStyleOption ArkUI_RenderBlurStyleOption
 
 ## Overview
 
-Defines a blur style configuration.
+Defines a blur style.
 
 **Since:** 26.0.0
 

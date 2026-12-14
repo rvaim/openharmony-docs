@@ -124,7 +124,7 @@ Enumerates the UI tree collection types.
 | Value | Description |
 | -- | -- |
 | OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_FULL = 0 | Collects the complete UI tree, including invisible, transparent, off-screen, and occluded nodes. |
-| OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE = 1 | Collects the visible UI tree after visibility, clipping, off-screen, and fully transparent node filtering. Occlusion filtering is disabled by default and can be enabled through a request option. |
+| OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE = 1 | Collects the visible UI tree after visibility, clipping, off-screen, and occlusion filtering. |
 
 ### OH_ArkUI_NativeModule_UIContentChangeEventCategory
 
@@ -797,7 +797,7 @@ Asynchronously collects the images corresponding to the specified ArkUI node IDs
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [Input parameter] UI context used to process the request. It cannot be **NULL**. |
+| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [Input parameter] ArkUI context used to process the request. It cannot be **NULL**. |
 | const int32_t* nodeIds | [Input parameter] Pointer to the first element of the node ID array. The array contains **count** non-duplicate ArkUI node IDs. The pointer cannot be **NULL**. |
 | uint32_t count | [Input parameter] Number of node IDs. The valid range is (0, 20]. |
 | [OH_ArkUI_NativeModule_ImageCollectionCallback](capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectioncallback) callback | [Input parameter] Callback used to receive the result. It cannot be **NULL**. |

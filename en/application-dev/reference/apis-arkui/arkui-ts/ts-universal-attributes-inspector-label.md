@@ -29,7 +29,7 @@ Sets the inspector label of a component. If not set, the component inspector lab
 
 | Name   | Type      | Required | Description                       |
 | ------ | -------- | -----|---------------------- |
-| label  | string \| undefined  |  Yes  | Inspector label of the component. It must be unique within the entire application so that nodes can be accurately located and distinguished during debugging. Passing undefined clears the inspector label. |
+| label  | string \| undefined  |  Yes  | Inspector label of the component. It must be unique within the entire application so that nodes can be accurately located and distinguished during debugging. When this API is called multiple times on the same component, the label set later overwrites the previous one. Passing undefined clears the inspector label. The inspector label is an empty string by default. |
 
 **Return value**
 
