@@ -6,7 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T03:57:51.557Z pushedAt=2026-10-30T07:31:23.572Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:03:58.962Z pushedAt=2026-12-10T08:32:49.531Z nl=1 -->
+
+Starting from API version 20, SM2 asymmetric key encryption and decryption is supported.
 
 For the corresponding algorithm specifications, see [Asymmetric Encryption and Decryption Algorithm Specifications: SM2](crypto-encryption-decryption.md#sm2).
 
@@ -17,25 +19,25 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 **Encryption**
 
-1. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate an asymmetric key pair (**keyPair**) of the SM2_256 type. The **keyPair** object includes a public key (**PubKey**) and a private key (**PriKey**).
+1. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) and [OH_CryptoAsymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate) to generate an asymmetric key pair (**keyPair**) of the SM2_256 type. The **keyPair** object includes a public key (**PubKey**) and a private key (**PriKey**).
 
    For details about how to generate an SM2 asymmetric key pair, refer to the following example and also see [Asymmetric Key Generation and Conversion Specifications: SM2](crypto-key-generation-conversion.md#sm2) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly-ndk.md). Note that the reference documents may differ from the current example in input parameters. Pay attention to these differences when reading.
 
-2. Call [OH_CryptoAsymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) with the string parameter **'SM2_256|SM3'** to create a **Cipher** instance for encryption and decryption. The key type is **SM2_256**, and the digest algorithm is **SM3**.
+2. Call [OH_CryptoAsymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) with the string parameter **'SM2_256|SM3'** to create a **Cipher** instance for encryption and decryption. The key type is **SM2_256**, and the digest algorithm is **SM3**.
 
-3. Call [OH_CryptoAsymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**keyPair**).
+3. Call [OH_CryptoAsymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**keyPair**).
 
-4. Call [OH_CryptoAsymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) and pass the plaintext to obtain the encrypted data.
+4. Call [OH_CryptoAsymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) and pass the plaintext to obtain the encrypted data.
 
    The output of **OH_CryptoAsymCipher_Final** may be **NULL**. To avoid exceptions, always check whether the result is **NULL** before accessing specific data.
 
 **Decryption**
 
-1. If SM2 is used, the **Cipher** instance cannot be initialized repeatedly. Call [OH_CryptoAsymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) to create a new **Cipher** instance.
+1. If SM2 is used, the **Cipher** instance cannot be initialized repeatedly. Call [OH_CryptoAsymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_create) to create a new **Cipher** instance.
 
-2. Call [OH_CryptoAsymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the key for decryption (**keyPair**).
+2. Call [OH_CryptoAsymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the key for decryption (**keyPair**).
 
-3. Call [OH_CryptoAsymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) and pass the ciphertext to obtain the decrypted data.
+3. Call [OH_CryptoAsymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-cipher-h.md#oh_cryptoasymcipher_final) and pass the ciphertext to obtain the decrypted data.
 
 <!-- @[encrypt_decrypt_sm2_asymkey](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceCpp/entry/src/main/cpp/types/project/sm2/SM2EncryptionDecryption.cpp) -->
 
@@ -46,7 +48,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <vector>
 #include <string>
 
-static std::vector<uint8_t> doTestSm2Enc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
+static std::vector<uint8_t> DoTestSm2Enc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
 {
     std::vector<uint8_t> cipherText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -77,7 +79,7 @@ static std::vector<uint8_t> doTestSm2Enc(OH_CryptoKeyPair *keyPair, std::vector<
     return cipherText;
 }
 
-static std::vector<uint8_t> doTestSm2Dec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
+static std::vector<uint8_t> DoTestSm2Dec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
 {
     std::vector<uint8_t> decryptText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -108,7 +110,7 @@ static std::vector<uint8_t> doTestSm2Dec(OH_CryptoKeyPair *keyPair, std::vector<
     return decryptText;
 }
 
-OH_Crypto_ErrCode doTestSm2EncMessage()
+OH_Crypto_ErrCode DoTestSm2EncMessage()
 {
     OH_CryptoAsymKeyGenerator *keyGen = nullptr;
     OH_Crypto_ErrCode ret = OH_CryptoAsymKeyGenerator_Create("SM2_256", &keyGen);
@@ -124,8 +126,8 @@ OH_Crypto_ErrCode doTestSm2EncMessage()
 
     std::string message = "This is a test";
     std::vector<uint8_t> plainText(message.begin(), message.end());
-    std::vector<uint8_t> cipherText = doTestSm2Enc(keyPair, plainText);
-    std::vector<uint8_t> decryptText = doTestSm2Dec(keyPair, cipherText);
+    std::vector<uint8_t> cipherText = DoTestSm2Enc(keyPair, plainText);
+    std::vector<uint8_t> decryptText = DoTestSm2Dec(keyPair, cipherText);
 
     if ((plainText.size() != decryptText.size()) ||
         (!std::equal(plainText.begin(), plainText.end(), decryptText.begin()))) {

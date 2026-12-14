@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark programming language"]
-description: "Provides multi-threaded development guidance for synchronous tasks: for synchronous tasks that may block the UI main thread, this document demonstrates two approaches—using TaskPool to process synchronous tasks and using Worker to process interrelated synchronous tasks—to prevent synchronous calls from causing application lag."
-keywords: [synchronous task, TaskPool, Worker, main thread blocking, application lag, interrelated tasks, multi-threaded processing]
+kits: ["ArkTS Kit"]
+description: "Provides multithreaded development guidance for synchronous tasks: for synchronous tasks that block the UI main thread, demonstrates two approaches, using TaskPool to handle synchronous tasks and using Worker to handle associated synchronous tasks, to avoid application lag caused by synchronous calls."
+keywords: [synchronous task, TaskPool, Worker, main thread blocking, application lag, associated task, multithreaded processing]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:47:37.229Z pushedAt=2026-11-12T13:32:21.559Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:05:38.589Z pushedAt=2026-12-11T09:18:55.960Z nl=1 -->
 
 
 Synchronous tasks ensure that tasks are executed in a specific order and according to specific rules through collaboration and synchronization among multiple threads (for example, using locks to prevent data races), thereby guaranteeing data correctness and correct program execution.

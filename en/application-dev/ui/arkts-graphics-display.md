@@ -5,7 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3654f4a79d004e1e17dc3f1434ce0a66893a5bd9 translatedAt=2026-11-28T06:14:30.178Z pushedAt=2026-11-30T11:30:39.411Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4232cc53cc25acfd734666cba7c7b953ee36ce76 translatedAt=2026-12-10T06:38:08.540Z pushedAt=2026-12-10T11:21:27.636Z nl=1 -->
 
 More often than not, you may need to display images in your application, for example, icons in buttons, online images, and local images. In such cases, the **Image** component is used, which supports multiple image formats (including PNG, JPG, and JPEG), excluding APNG and SVGA. For details about the supported formats and usage, see [Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md).
 
@@ -799,7 +799,10 @@ Generally, the image loading process is performed asynchronously to avoid blocki
 
 This example uses the [enableAnalyzer](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#enableanalyzer11) API to enable image AI analysis.
 <!--RP4-->
-```ts
+
+<!-- @[enable_analyzer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/EnableAnalyzer.ets) -->
+
+``` TypeScript
 import { image } from '@kit.ImageKit';
 
 @Entry
@@ -814,7 +817,7 @@ struct ImageExample4 {
 
   async aboutToAppear() {
     // $r('app.media.app_icon') needs to be replaced with the developer's required image resource file.
-    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.app_icon'));
+    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.startIcon'));
   }
 
   build() {

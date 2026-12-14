@@ -6,13 +6,13 @@
 <!--Designer: @zw_feifei-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @ningningW-->
-<!-- md-trans-meta sourceCommit=04bad975bcc9ad59c0c4cef3d7cb7f16e5683616 translatedAt=2026-12-03T07:29:34.975Z nl=1 -->
+<!-- md-trans-meta sourceCommit=159fb3ef4aae9a1e995cdff6dd2558e0c91db9d4 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 ## How It Works
 
 You can add multiple languages in the **Language & region** area in **Settings**. The list formed by multiple languages is called a language list, and the first language in the list is called the system language. Locales are divided based on the locale ID.
 
-When you set or switch the system language, the system checks whether the [extended parameter](i18n-locale-culture.md#how-it-works) matches the system language. If they do not match, the system deletes the extended parameter. For example, if the current system language is **ar** and the local numeral system is **arab**, the local numeral system will be changed to **mymr** once you switch the system language to **my**. If you switch the language to Chinese, the Arabic numeral system is used because local numerals are not supported. Meanwhile, the extended parameter associated with the numeral system is removed.
+When you set or switch the system language, the system checks whether the [extended parameter](i18n-locale-culture.md#how-it-works) matches the system language. If they do not match, the system deletes the extended parameter. For example, if the current system language is **ar** and the local numeral system is **arab**, switching the system language to Burmese (**my**) changes the local numeral system to **mymr**. If you switch the language to Chinese, the Arabic numeral system is used because local numerals are not supported. Meanwhile, the extended parameter associated with the numeral system is removed.
 
 Since API version 21, you can also use the **param get persist.global.language** command of the [param tool](../tools/param-tool.md#get) to obtain the system language.
 

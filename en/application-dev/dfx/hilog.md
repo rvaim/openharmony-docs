@@ -6,7 +6,7 @@
 <!--Designer: @milkbread123-->
 <!--Tester: @yufeifei-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=8a6b11fea7973c7d62e9681bda45dfb291a66cde translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a8751119a309a2bb71ceafcd827708e28ffbd8d7 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 HiLog is a log system that provides logging for the system framework, services, and applications to record information on user operations and system running status. You can run the hilog commands to query related log information.
 
@@ -107,6 +107,7 @@ If the HiLog API is called in the service code, HiLog logs are generated during 
 | -m | --stream | &lt;algorithm&gt; | Persist mode control. |
 | - | - | none | Persist without compression. |
 | - | - | zlib | Persist using the zlib compression algorithm. The persist file has the .gz extension. |
+| - | - | zstd | Persist using the zstd compression algorithm. The output file has the .zst extension. |
 | -j | --jobid | &lt;jobid&gt; | Set the persist task ID. |
 | -p | --privacy | &lt;on/off&gt; | Control the log privacy switch during system debugging. |
 | - | - | on | Turn on the privacy switch, displaying &lt;private&gt;. |

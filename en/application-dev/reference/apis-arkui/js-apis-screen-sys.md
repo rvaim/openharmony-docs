@@ -1,11 +1,11 @@
 # @ohos.screen (Screen) (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
-<!--Owner: @oh_wangxk; @logn-->
-<!--Designer: @hejunfei1991-->
-<!--Tester: @qinliwen0417-->
+<!--Owner: @oh_wangxk-->
+<!--Designer: @wulong158-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=6cdd905d6b7ce4c352f929e5cee241a6049b1f5a translatedAt=2026-09-01T03:30:03.774Z pushedAt=2026-09-02T03:53:45.647Z -->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:29:28.311Z pushedAt=2026-12-07T11:14:42.313Z nl=1 -->
 
 The module implements basic screen management. You can use the APIs of this module to obtain a Screen object, listen for screen changes, and create and destroy virtual screens. Applicable to scenarios such as multi-screen display management and screen casting, this module helps you manage all [physical screens](../../displaymanager/display-terminology.md#physical-screen) in a unified manner, improving the multi-screen collaboration experience and display capabilities.
 
@@ -78,7 +78,7 @@ Obtains all screen objects. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.WindowManager.WindowManager.Core
 
-**Return value**
+**Return value** 
 
 | Type                                         | Description                                     |
 | --------------------------------------------- | ----------------------------------------- |
@@ -181,7 +181,7 @@ Obtains all screen objects. This API uses a promise to return the result.
 | -------- | --------------------------------------------------- | ---- | -------------------------------------- |
 | isNeedUnused | boolean | No  | Whether to provide unused screen objects. The value **true** indicates to provide unused screen objects, and **false** indicates the opposite.<br>The default value is **false**.|
 
-**Return value**
+**Return value** 
 
 | Type                                         | Description                                     |
 | --------------------------------------------- | ----------------------------------------- |
@@ -604,7 +604,7 @@ Creates a virtual screen. This API uses a promise to return the result.
 
 **Required permissions**: ohos.permission.CAPTURE_SCREEN
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                       | Mandatory| Description                    |
 | ------- | ------------------------------------------- | ---- | ------------------------ |
@@ -1135,16 +1135,20 @@ setMultiScreenMode(primaryScreenId: number, secondaryScreenId: number, secondary
 
 Sets the display mode (mirror or extended) of the secondary screen. This API uses a promise to return the result. If both **primaryScreenId** and **secondaryScreenId** are set to **0**, the content is displayed only on the secondary screen.
 
+For devices without a built-in screen, a maximum of two extended screens can exist simultaneously. For devices with a built-in screen, only one extended screen can exist at a time, and a wired extended screen takes priority over a wireless extended screen.
+
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.WindowManager.WindowManager.Core
+
+**Device behavior differences**: This API can be called properly on PCs/2-in-1 devices and in [desktop mode](../../windowmanager/window-terminology.md#desktop-mode) on other devices, but returns error code 1400003 on other devices or in other modes.
 
 **Parameters**
 
 | Name      | Type                | Mandatory| Description               |
 | ------------ | ------------------- | ---- |--------------------|
-| primaryScreenId   | number           | Yes  | ID of the primary screen. The value must be a non-negative integer. Floating-point numbers are rounded down.|
-| secondaryScreenId | number           | Yes | ID of the secondary screen. The value must be a non-negative integer. Floating-point numbers are rounded down.|
+| primaryScreenId   | number           | Yes  | Port ID of the primary screen. The value must be a non-negative integer. If the input number contains a decimal part, it is rounded down. The correct screen port ID can be obtained from the **rsid** attribute of [Screen](#attributes) and used as the input parameter.|
+| secondaryScreenId | number           | Yes  | Port ID of the secondary screen. The value must be a non-negative integer. If the input number contains a decimal part, it is rounded down. The correct screen port ID can be obtained from the **rsid** attribute of [Screen](#attributes) and used as the input parameter.|
 | secondaryScreenMode | [MultiScreenMode](#multiscreenmode13)  | Yes | Display mode of the secondary screen.|
 
 **Return value**
@@ -1394,7 +1398,7 @@ class ExpandOption {
 let mainScreenOption: ExpandOption = { screenId: 0, startX: 0, startY: 0 };
 let otherScreenOption: ExpandOption = { screenId: 1, startX: 1080, startY: 0 };
 let expandOptionArray : ExpandOption[] = [ mainScreenOption, otherScreenOption ];
-// Set the screen to extend mode.
+// Set the screen to extended mode.
 screen.makeExpand(expandOptionArray, (err: BusinessError, data: number) => {
   const errCode: number = err.code;
   if (errCode) {
@@ -1455,7 +1459,7 @@ class ExpandOption {
 let mainScreenOption: ExpandOption = { screenId: 0, startX: 0, startY: 0 };
 let otherScreenOption: ExpandOption = { screenId: 1, startX: 1080, startY: 0 };
 let expandOptionArray : ExpandOption[] = [ mainScreenOption, otherScreenOption ];
-// Set the screen to extend mode.
+// Set the screen to extended mode.
 screen.makeExpand(expandOptionArray).then((data: number) => {
   console.info(`Succeeded in expanding the screen. Data: ${data}`);
 }).catch((err: BusinessError) => {
@@ -1501,7 +1505,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the screen ID through getAllScreens().
 let expandScreenIds: Array<number> = [1, 2, 3]; // ID array of extended screens.
-// Stop the extend mode.
+// Stop the extended mode.
 screen.stopExpand(expandScreenIds, (err: BusinessError) => {
   const errCode: number = err.code;
   if (errCode) {
@@ -1554,7 +1558,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let expandScreenIds: Array<number> = [1, 2, 3]; // ID array of extended screens.
-// Stop the extend mode.
+// Stop the extended mode.
 screen.stopExpand(expandScreenIds).then(() => {
   console.info('Succeeded in stopping expand screens.');
 }).catch((err: BusinessError) => {
@@ -1587,7 +1591,7 @@ Enumerates the display modes of screens.
 | Name             | Value | Description                           |
 | ------------------ | ---- | -------------------------------- |
 | SCREEN_MIRROR      | 0    | Mirror mode.|
-| SCREEN_EXTEND      | 1    | Extend mode.|
+| SCREEN_EXTEND      | 1    | Extended mode.|
 
 ## MultiScreenPositionOptions<sup>13+</sup>
 

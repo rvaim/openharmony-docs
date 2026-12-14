@@ -6,7 +6,7 @@
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=dae07bc72ee4ef27b045faec3285bdaeab66aab3 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9877e0f71f9a0d6cbc5855c6f930ad79342fa0a6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Introduction
 
@@ -162,7 +162,7 @@ You can use the HiAppEvent APIs described above to configure stack sampling para
 
    The following examples show **logType** values **0**, **1**, and **2** for the **configEventPolicy** API.
 
-   1. **logType=0**, used to sample stacks or traces. Only **autoStopSampling** needs to be configured. Default values are used for other parameters.
+   1. **logType=0**, used to sample stacks or traces. Only **autoStopSampling** needs to be configured. Default values are used for other parameters. Since API version 26.1.0, set **enableEventHandlerDump** to collect information about the EventHandler task queue.
 
       <!-- @[MainThreadJank_Type0_Policy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
       
@@ -170,7 +170,8 @@ You can use the HiAppEvent APIs described above to configure stack sampling para
       let policy: hiAppEvent.EventPolicy = {
         'mainThreadJankPolicy' : {
           'logType': 0, // Type of logs to collect.
-          'autoStopSampling': true // Stop sampling when jank ends.
+          'autoStopSampling': true, // Stop sampling when jank ends.
+          'enableEventHandlerDump': true // Enable collection of EventHandler task queue information. Supported since API version 26.1.0.
         }
       };
       hiAppEvent.configEventPolicy(policy).then(() => {
@@ -192,7 +193,8 @@ You can use the HiAppEvent APIs described above to configure stack sampling para
           'ignoreStartupTime': 11, // Time during startup for which main thread jank detection is ignored.
           'sampleCount': 20, // Number of main thread jank samplings.
           'reportTimesPerApp': 3, // Number of main thread jank sampling reports.
-          'autoStopSampling': true // Stop sampling when jank ends.
+          'autoStopSampling': true, // Stop sampling when jank ends.
+          'enableEventHandlerDump': true // Enable collection of EventHandler task queue information. Supported since API version 26.1.0.
         }
       };
       hiAppEvent.configEventPolicy(policy).then(() => {
@@ -351,7 +353,7 @@ Since API version 22, **name** can be **EVENT_MAIN_THREAD_JANK_V2**. In this cas
 >
 > All configuration items in **config** are optional. If they are not configured or are empty, default values are used.
 >
-> When **MAIN_THREAD_JANK_PARAM_LOG_TYPE** is **"0"**, only **MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING** needs to be set. Default values are used for other configuration items.
+> When **MAIN_THREAD_JANK_PARAM_LOG_TYPE** is **"0"**, only **MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING** needs to be set. Default values are used for other configuration items. Since API version 26.1.0, set **MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP** to collect information about the EventHandler task queue.
 >
 > When **MAIN_THREAD_JANK_PARAM_LOG_TYPE** is **"2"**, other configuration items do not take effect and do not need to be set.
 >
@@ -367,6 +369,7 @@ The following value ranges are described based on the converted variable types.
 | MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT | const char\* | No| Number of samplings for main thread jank. When the system detects that the task execution duration of the current main thread reaches the sampling threshold and exceeds the sampling limit, it starts periodically collecting stacks, once at each interval, for a total of **MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT** times.<br>Default value: **10**.<br>Minimum value: **1**. The maximum value must be dynamically calculated together with the custom **MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL**. Formula: **MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT &lt;= (2500 / MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL - 4)**.|
 | MAIN_THREAD_JANK_PARAM_REPORT_TIMES_PER_APP | const char\* | No| Number of reports for main thread jank stack sampling within the lifecycle of a PID for the same application. It can be configured only once within one lifecycle.<br>Default value: **1**, unit: times.<br>When **Developer options** is enabled, the range is [1, 3] per hour.<br>When **Developer options** is disabled, the range is [1, 3] per day.|
 | MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING | const char\* | No| Whether to automatically stop main thread stack sampling when a main thread jank event ends.<br>**true**: Sampling stops when jank ends or when the configured sampling count is reached.<br>**false**: Sampling stops only when the configured sampling count is reached.<br>Default value: **false**.|
+| MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP | const char\* | No | Whether to collect information about the EventHandler task queue when the main thread times out.<br>**true**: Enables collection.<br>**false**: Disables collection.<br>Default value: **false**.<br>Takes effect only if **MAIN_THREAD_JANK_PARAM_LOG_TYPE** is **"0"** or **"1"**, not **"2"**.<br>**Since:** 26.1.0 |
 
 1. **MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT**:
 
@@ -403,6 +406,7 @@ The following value ranges are described based on the converted variable types.
       HiAppEvent_Config* config = OH_HiAppEvent_CreateConfig();
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_LOG_TYPE, "0");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING, "true");
+      OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP, "true"); // Supported since API version 26.1.0.
       int ret = OH_HiAppEvent_SetEventConfig(EVENT_MAIN_THREAD_JANK_V2, config);
       if (ret == HIAPPEVENT_SUCCESS) {
           OH_LOG_INFO(LogType::LOG_APP, "Setting default value successfully.");
@@ -424,6 +428,7 @@ The following value ranges are described based on the converted variable types.
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT, "21");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_REPORT_TIMES_PER_APP, "3");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING, "true");
+      OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP, "true"); // Supported since API version 26.1.0.
 
       int ret = OH_HiAppEvent_SetEventConfig(EVENT_MAIN_THREAD_JANK_V2, config);
       if (ret == HIAPPEVENT_SUCCESS) {

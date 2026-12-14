@@ -6,11 +6,11 @@
 <!--Designer: @skye_you-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:53:50.878Z pushedAt=2026-10-31T09:00:43.233Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:06:37.563Z pushedAt=2026-12-10T02:54:06.792Z nl=1 -->
 
 ## Available APIs
 
-You can use [OH_Asset_Update](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_update) to update an asset.
+You can use [OH_Asset_Update()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_update) to update an asset.
 
 The following table describes the attributes for updating an asset.
 

@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces ASON parsing and generation capabilities: supports mutual conversion between JSON strings and Sendable objects. The resulting Sendable objects can be passed between concurrent tasks with high performance, suitable for development scenarios involving cross-thread transfer of structured data."
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Introduces ASON parsing and generation capabilities: supports mutual conversion between JSON strings and Sendable objects. The resulting Sendable objects can be passed across concurrent tasks with high performance, suitable for development scenarios involving cross-thread transfer of structured data."
 keywords: [ASON, parsing and generation, serialization, deserialization, JSON string, Sendable object, cross-thread transfer, structured data]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:24:38.065Z pushedAt=2026-11-09T09:08:04.736Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:41:39.890Z pushedAt=2026-12-10T11:40:58.208Z nl=1 -->
 
 The [ASON](../reference/apis-arkts/arkts-apis-arkts-utils-ASON.md) tool is similar to the JSON tool provided by JS. JSON is used to serialize (stringify) and deserialize (parse) JS objects. ASON provides the serialization and deserialization capabilities for [Sendable objects](arkts-sendable.md). You can use the ASON.stringify method to convert an object into a string, and use the ASON.parse method to convert a string into a Sendable object, thereby implementing high-performance reference passing of objects between concurrent tasks.
 

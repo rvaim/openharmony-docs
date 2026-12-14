@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Overview of the types and characteristics of inter-thread communication objects: the transfer methods and applicable scenarios of ordinary objects, container class objects, ArrayBuffer, SharedArrayBuffer, Transferable objects, and Sendable objects, as well as constraints such as the 16MB limit for a single serialization, to guide the selection of communication objects."
-keywords: [inter-thread communication objects, ordinary objects, container class objects, ArrayBuffer, SharedArrayBuffer, Transferable objects, Sendable objects, serialization limit, multithreading]
+kits: ["ArkTS Kit"]
+description: "Overview of the types and characteristics of inter-thread communication objects: the transmission methods and applicable scenarios of ordinary objects, container objects, ArrayBuffer, SharedArrayBuffer, Transferable objects, and Sendable objects, as well as constraints such as the 16MB one-time serialization restriction, to guide the selection of communication objects."
+keywords: [inter-thread communication object, ordinary object, container object, ArrayBuffer, SharedArrayBuffer, Transferable object, Sendable object, serialization restriction, multithreading]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:44:39.553Z pushedAt=2026-11-12T09:16:04.116Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:03:01.636Z pushedAt=2026-12-11T09:18:11.030Z nl=1 -->
 
 In multithreaded concurrency scenarios, such as creating background threads via TaskPool or Worker, data interaction between different threads is necessary. Due to memory isolation between threads, inter-thread communication objects must implement value copying or memory sharing through serialization.
 

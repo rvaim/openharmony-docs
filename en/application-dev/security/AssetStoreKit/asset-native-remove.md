@@ -6,11 +6,11 @@
 <!--Designer: @skye_you-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:53:03.184Z pushedAt=2026-10-31T08:56:44.433Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:05:47.700Z pushedAt=2026-12-10T02:53:33.316Z nl=1 -->
 
 ## Available APIs
 
-You can use [OH_Asset_Remove](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_remove) to remove an asset.
+You can use [OH_Asset_Remove()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_remove) to remove an asset.
 
 The following table describes the asset attributes.
 
@@ -34,10 +34,10 @@ The following table describes the asset attributes.
 | ASSET_TAG_DATA_LABEL_NORMAL_2   | Type: uint8[], length: 1-2048 bytes.                           | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
 | ASSET_TAG_DATA_LABEL_NORMAL_3   | Type: uint8[], length: 1-2048 bytes.                           | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
 | ASSET_TAG_DATA_LABEL_NORMAL_4   | Type: uint8[], length: 1-2048 bytes.                           | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
-| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
+| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+| ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: uint8[]<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
 | ASSET_TAG_REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: bool| No| Whether to remove the encrypted data of service customized supplementary information. The value **true** means to remove the encrypted data of service customized supplementary information; the value **false** means to remove the non-encrypted data of service customized supplementary information. Default value: **false**.|
 | ASSET_TAG_GROUP_ID<sup>18+</sup> | Type: Uint8[]<br>Length: 7-127 bytes| No| Group to which the asset to be removed belongs. By default, this parameter is not specified.|
 

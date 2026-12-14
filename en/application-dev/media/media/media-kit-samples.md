@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=340b97ec406a889eaba3b079caf13ae5052ff9bb translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cf8899e4dd47284af677834de5ce2e275f700a8a translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 | Category | Sample | Language | Scenario |
 | -------- | -------- | -------- | -------- |
@@ -24,7 +24,7 @@ status: active
 | External video subtitles | [AVPlayerArkTSSubtitle](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSSubtitle) | ArkTS | Uses AVPlayer to configure external subtitles and play a video, demonstrating addSubtitleFromFd and subtitleUpdate callbacks. |
 | Short audio playback | [SoundPoolArkTS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/SoundPool/SoundPoolArkTS) | ArkTS | Uses SoundPool for low-latency short audio playback, demonstrating one load followed by multiple playbacks. |
 | Audio/video recording | [AVRecorder](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVRecorder/AVRecorder) | ArkTS | Uses AVRecorder to record audio and video, demonstrating the complete recording state machine. |
-| Metadata extraction | [AVMetadataExtractorArkTS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS) | ArkTS | Uses AVMetadataExtractor to extract metadata from audio resources. |
+| Metadata extraction | [AVMetadataExtractorArkTS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS) | ArkTS | Uses AVMetadataExtractor to extract metadata from audio and video resources. |
 | Video thumbnails | [AVImageGeneratorArkTS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS) | ArkTS | Uses AVImageGenerator to obtain thumbnails from video resources. |
 | Video transcoding | [AVTranscoderArkTS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVTranscoder/AVTranscoderArkTS) | ArkTS | Uses AVTranscoder for video transcoding, demonstrating the complete start, pause, resume, and completion workflow. |
 | Asynchronous transcoding | [AsyncTranscoder](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder) | ArkTS | Uses a Worker thread to run AVTranscoder video transcoding asynchronously. |
@@ -35,4 +35,4 @@ status: active
 | Screen capture | [ScreenCaptureSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample) | ArkTS, C/C++ | Uses AVScreenCapture for screen recording, covering file output, window-level capture, rectangular area capture, and custom capture scenarios. |
 | Metadata extraction | [AVMetadataExtractorNDK](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorNDK) | C/C++ | Uses AVMetadataExtractor to extract metadata from audio resources. |
 | Video thumbnails | [AVImageGeneratorNDK](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK) | C/C++ | Uses AVImageGenerator to obtain thumbnails from video resources. |
-| Video transcoding | [AVTranscoderNDK](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVTranscoder/AVTranscoderNDK) | C/C++ | Uses AVTranscoder (C/C++) for video transcoding, demonstrating the complete start, pause, resume, and completion workflow. |
+| Video transcoding | [AVTranscoderNDK](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVTranscoder/AVTranscoderNDK) | C/C++ | Uses AVTranscoder to demonstrate starting, pausing, resuming, and completing video transcoding. |

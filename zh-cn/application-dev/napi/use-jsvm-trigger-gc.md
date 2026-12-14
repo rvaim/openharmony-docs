@@ -18,6 +18,8 @@ status: active
 
 JSVM-API提供了注册回调函数的能力，用于监测JavaScript虚拟机的内存GC。开发者可以在垃圾回收前后添加自定义逻辑，从而在垃圾回收时执行优化、调试或性能监控操作。
 
+从API版本18开始，支持通过[OH_JSVM_AddHandlerForGC](../reference/common/capi-jsvm-h.md#oh_jsvm_addhandlerforgc)与[OH_JSVM_RemoveHandlerForGC](../reference/common/capi-jsvm-h.md#oh_jsvm_removehandlerforgc)注册和移除在垃圾回收前后触发的自定义回调。
+
 ## 基本概念
 
 在JavaScript中，内存的垃圾回收是自动进行的，用户并不直接感知JavaScript虚拟机的GC行为。每次GC执行之前，JS引擎会先进入一个"Prologue"阶段。每次GC执行之后，JS引擎会进入一个"Epilogue"阶段。"Prologue"阶段是GC的初始阶段，主要目标是做一些准备工作，以确保垃圾回收能够顺利进行。"Epilogue"阶段则是垃圾回收的最终清理和整理，确保内存恢复到一个正常的状态，并为下一次分配做好准备。在这两个阶段，JS引擎会分别调用用户提前注册的函数。用户可以在"Prologue"阶段所执行的注册函数中暂停某些任务、记录内存使用情况、执行性能调优等。在"Epilogue"阶段所执行的注册函数中，也可以去记录GC后的内存状态、启动后续的任务等等。

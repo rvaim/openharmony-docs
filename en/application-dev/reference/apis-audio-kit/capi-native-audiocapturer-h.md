@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a74403fdd5f4513130cafbc46cc102d2b9292e7c translatedAt=2026-12-07T02:24:51.671Z pushedAt=2026-12-07T02:45:57.353Z nl=1 -->
+<!-- md-trans-meta sourceCommit=41397363f333a4584d3c69a91da2a864c700d123 translatedAt=2026-12-11T09:59:49.162Z pushedAt=2026-12-14T06:33:58.747Z nl=1 -->
 
 ## Overview
 
@@ -829,6 +829,94 @@ When the number of supported modes exceeds the input parameter **inModeArraySize
 | Type | Description |
 | -- | -- |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: **capturer** is nullptr, **noiseReductionModeArray** is nullptr, or **outModeArraySize** is nullptr.<br>         **AUDIOSTREAM_ERROR_SERVICE_DIED**: The audio service process dies. |
+
+### OH_AudioCapturer_OnNoiseReductionModeChangeCallback()
+
+```c
+typedef void (*OH_AudioCapturer_OnNoiseReductionModeChangeCallback)(OH_AudioCapturer* capturer, void* userData, OH_Audio_NoiseReductionModeChangeInfo* changeInfo)
+```
+
+**Description**
+
+Callback for the noise reduction mode change event of the recording stream.
+
+A noise reduction mode change may be triggered when the user manually switches the mode using the system recording control panel, when an application sets the mode by calling [OH_AudioCapturer_SetNoiseReductionMode()](#oh_audiocapturer_setnoisereductionmode), or when the system adjusts the noise reduction mode due to an input device change or conflict between concurrent recording streams. For details about the reasons, see [OH_Audio_NoiseReductionModeChangeReason](capi-native-audio-common-h.md#oh_audio_noisereductionmodechangereason).
+
+This callback is triggered when the noise reduction mode of the recording stream changes. It is suitable for application scenarios that require real-time tracking of the noise reduction mode. In the callback, the application can decide whether to disable its own superimposed noise reduction algorithm based on the change reason, so as to obtain the best end-to-end noise reduction experience.
+
+**Constraints:** The callback runs on the audio service thread. Do not call **AudioCapturer** APIs in the callback to avoid deadlock.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md)* capturer | Pointer to the audio stream instance that triggers the callback. |
+| void* userData | Pointer to the custom user data passed in when the callback is registered. |
+| [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md)* changeInfo | Pointer to the noise reduction mode change information. This memory is managed by the system and is valid only during the callback. |
+
+
+### OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback()
+
+```c
+OH_AudioStream_Result OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer, OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback, void* userData)
+```
+
+**Description**
+
+Registers a callback for noise reduction mode changes of the recording stream. After the callback is successfully registered, the callback is triggered when the noise reduction mode changes.
+
+This API applies to scenarios such as live streaming, microphone recording, video recording, VoIP, and voice messages that require real-time perception of noise reduction mode changes. After the callback is successfully registered, the application can learn of noise reduction mode changes in a timely manner via the callback, facilitating dynamic adjustment of the noise reduction policy.
+
+**Constraint:** When callbacks are registered multiple times using different objects, all subscriptions are retained, and the callbacks are invoked in the order of subscription.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md)* capturer | Pointer to an audio capturer instance created by calling [OH_AudioStreamBuilder_GenerateCapturer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer). |
+| [OH_AudioCapturer_OnNoiseReductionModeChangeCallback](#oh_audiocapturer_onnoisereductionmodechangecallback) callback | Callback used to receive the noise reduction mode change event. |
+| void* userData | Pointer to the custom user data, which is passed to the application when the callback is invoked. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) |  **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: The **capturer** or **callback** parameter is nullptr. |
+
+
+### OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback()
+
+```c
+OH_AudioStream_Result OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer, OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback)
+```
+
+**Description**
+
+Unregisters the callback for noise reduction mode changes of the recording stream. After unregistration, the application no longer receives noise reduction mode change events.
+
+When the application no longer needs to perceive noise reduction mode changes, it can call this API to unregister the callback.
+
+**Constraint:** When a non-null **callback** is passed in, only the callback specified by this parameter is unregistered. When a null pointer is passed in, all registered callbacks for noise reduction mode changes are unregistered.
+
+**Since:** 26.1.0
+
+**Parameters:**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md)* capturer | Pointer to an audio capturer instance, which is created by calling [OH_AudioStreamBuilder_GenerateCapturer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer). |
+| [OH_AudioCapturer_OnNoiseReductionModeChangeCallback](#oh_audiocapturer_onnoisereductionmodechangecallback) callback | Registered callback. When a null pointer is passed in, all registered callbacks for noise reduction mode changes are unregistered. |
+
+**Returns:**
+
+| Type | Description |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: The **capturer** parameter is nullptr. |
+
 
 ### OH_AudioCapturer_SensitiveRecordPermitCallback()
 

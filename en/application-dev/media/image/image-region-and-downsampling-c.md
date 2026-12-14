@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes region decoding and downsampling in C/C++. Use cropRegion to decode part of an image and desiredSize to set the output size, reducing native memory usage and decoding time for large images."
+keywords: [region decoding, downsampling decoding, cropRegion, desiredSize, large image preview, partial decoding, SetCropRegion, memory optimization]
+doctype: guide
+status: active
+---
+
 # Image Region Decoding and Downsampling (C/C++)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6390c7092d7c521347e2f8699be33d9cd3458eb0 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2b59e2cbb03fb8fe62624662bcd8c86a709c64b7 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 When processing large images, directly decoding the entire image may cause excessive memory usage and long decoding time for an app. Region decoding and downsampling can effectively optimize these scenarios:
 
@@ -85,7 +93,7 @@ For parameter details, see [OH_DecodingOptions](../../reference/apis-image-kit/c
 
 ### How to Develop
 
-1. Create an `OH_ImageSourceNative` instance by referring to [Using Image_NativeModule to Decode Images](image-source-c.md).
+1. Refer to [Using Image_NativeModule to Decode Images](image-source-c.md) to create an `OH_ImageSourceNative` instance.
 
 2. Set the `desiredSize` parameter to perform downsampling.
 
@@ -139,7 +147,7 @@ For details about the parameter, see [Image_CropAndScaleStrategy](../../referenc
 
 ### How to Develop
 
-1. Create an `OH_ImageSourceNative` instance by referring to [Using Image_NativeModule to Decode Images](image-source-c.md).
+1. Refer to [Using Image_NativeModule to Decode Images](image-source-c.md) to create an `OH_ImageSourceNative` instance.
 
 2. Set the `cropRegion`, `desiredSize`, and `cropAndScaleStrategy` parameters.
 
@@ -187,5 +195,5 @@ For details about the parameter, see [Image_CropAndScaleStrategy](../../referenc
 
 ## Notes
 
-- When setting both `cropRegion` and `desiredSize`, you are advised to set `cropAndScaleStrategy` to `IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST` to ensure consistent decoding results.
+- If you set both `cropRegion` and `desiredSize`, you must also set `cropAndScaleStrategy`. Use `IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST` for consistent decoding results.
 - For images whose raw pixel memory exceeds 2 GB, you are advised to use downsampling to avoid memory overflow.

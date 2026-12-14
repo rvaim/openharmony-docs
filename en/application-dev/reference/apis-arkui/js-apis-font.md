@@ -1,12 +1,11 @@
 # @ohos.font (Custom Font Registration)
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hddgzw-->
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8a65b118b29a0c9d1936c3b96f0e90c33fab49ab translatedAt=2026-09-01T03:16:21.087Z pushedAt=2026-09-01T10:49:23.841Z -->
+<!-- md-trans-meta sourceCommit=d522686e9af45ce3e6a73e24892114a450ee98ce translatedAt=2026-12-04T11:21:53.156Z pushedAt=2026-12-07T06:15:27.042Z nl=1 -->
 
 This module provides capabilities such as registering custom fonts and obtaining the system font list, font details, and system font configuration. It is applicable to scenarios where applications need to use custom font styles (such as brand and icon fonts) or obtain system font information. By using this module, you can unify brand fonts, improve the aesthetics and consistency of the user interface, and meet diverse design requirements.
 
@@ -14,9 +13,9 @@ This module provides capabilities such as registering custom fonts and obtaining
 >
 > - The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
-> - The functionality of this module depends on UI context. This means that the APIs of this module cannot be used where [the UI context is ambiguous](../../ui/arkts-global-interface.md#ambiguous-ui-context). For details, see [UIContext](arkts-apis-uicontext-uicontext.md).
+> - The functionality of this module depends on UI context. This means that the APIs of this module cannot be used where [the UI context is ambiguous](../../ui/arkts-global-interface.md#ambiguous-ui-context). For details, see [UIContext](./arkts-apis-uicontext-uicontext.md).
 >
-> - You are advised to use the [loadFontSync](../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync) API of the font engine to register custom fonts.
+> - You are advised to use [@ohos.graphics.text (Text)](../apis-arkgraphics2d/js-apis-graphics-text.md) of the graphic module.
 
 ## Modules to Import
 
@@ -31,6 +30,8 @@ registerFont(options: FontOptions): void
 Registers a custom font with the font manager.
 
 This API is asynchronous and does not support concurrent calls.
+
+You are advised to use the [loadFontSync()](../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync) API of the font engine to register the custom font.
 
 > **NOTE**
 >
@@ -126,7 +127,6 @@ struct FontExample {
   }
 }
 ```
-
 > **NOTE**
 >
 > To use custom fonts globally in an application, register the fonts through the [windowStage.loadContent](arkts-apis-window-Window.md#loadcontent9) API in the [onWindowStageCreate](../apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate) lifecycle callback in the **EntryAbility.ets** file.
@@ -141,7 +141,7 @@ Obtains this system font list.
 
 This API only takes effect on PCs/2-in-1 devices and returns an empty array on other devices.
 
-You are advised to use the [getSystemFontFullNamesByType](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14) API to obtain the latest system-supported font list data.
+You are advised to use the [getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14) API to obtain the latest system-supported font list data.
 
 > **NOTE**
 >
@@ -196,6 +196,8 @@ struct FontExample {
 getFontByName(fontName: string): FontInfo
 
 Obtains information about a system font based on the font name.
+
+You are advised to use the [getFontDescriptorByFullName()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetfontdescriptorbyfullname14) API to obtain the font information of the specified font type.
 
 > **NOTE**
 >
@@ -298,7 +300,6 @@ This API only supports obtaining the information in the configuration file, and 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
-
 | Type            | Description                         |
 | ---------------- | ---------------------------- |
 | [UIFontConfig](#uifontconfig11)     | UI font configuration of the system, including the font directory, generic font group, and fallback font group.          |
@@ -312,7 +313,6 @@ UI font configuration of the system.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
 | Name           | Type   | Read-Only| Optional | Description                      |
 | -------------- | ------- | ------------------------- | ------- | ------------------------- |
 | fontDir        | Array\<string>  | No | No | List of paths where the system font files are located. Each array element is an absolute system path.      |
@@ -328,7 +328,6 @@ Defines a list of supported generic font families.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
 | Name           | Type   | Read-Only| Optional | Description                      |
 | -------------- | ------- | ------------------------- | ------------------------- | ------------------------- |
 | family        | string | No| No| Font family name, which is the value of **family** specified in the font file.     |
@@ -344,7 +343,6 @@ Defines a list of fallback generic font families.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
 | Name           | Type   | Read-Only| Optional | Description                      |
 | -------------- | ------- | ------------------------- | ------------------------- | ------------------------- |
 | fontSetName  | string | No | No | Name of the font family corresponding to the fallback font group. If **fontSetName** is set to **""**, the fallback font group can be used for all font families.      |
@@ -359,7 +357,6 @@ Defines font alias configuration information.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
 | Name           | Type   | Read-Only| Optional | Description                      |
 | -------------- | ------- | ------- | ------------------------- | ------------------------- |
 | name          | string  | No| No| Alias name.     |
@@ -374,7 +371,6 @@ Provides a mapping list between the original weight value of a font and the actu
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
 | Name           | Type   | Read-Only| Optional | Description                      |
 | -------------- | ------- | ------- | ------------------------- | ------------------------- |
 | weight        | number  | No  | No  | Original weight value of the font.<br>The value options can be **50**, **80**, **100**, and **200**.      |
@@ -389,7 +385,6 @@ Provides the fallback font of the font set.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
 | Name           | Type   | Read-Only| Optional | Description                      |
 | -------------- | ------- | ------- | ------------------------- | ------------------------- |
 | language       | string  | No | No | Language type supported by the font family. The language format is a BCP47 tag (for example, **"zh-Hans"** indicates Simplified Chinese, and **"en"** indicates English).    |

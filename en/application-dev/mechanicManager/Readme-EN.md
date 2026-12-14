@@ -4,8 +4,8 @@
 <!--Owner: @qxqxqxqxqx-->
 <!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=d7af508a4fbc5914470cd44431993df51eb74e5b translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=e6c435b5ffcc996df76a573fe119c0c28885e54e translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 - [About This Kit](mechanic-kit-intro.md)
 - [Object Tracking Photography Development](camera-tracking-guide.md)

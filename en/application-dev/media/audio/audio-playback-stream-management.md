@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 An audio playback application must notice audio stream state changes and perform corresponding operations. For example, when detecting that an audio stream is being played or paused, the application must change the UI display of the **Play** button.
 
@@ -126,3 +126,7 @@ For details about the APIs, see [AudioStreamManager](../../reference/apis-audio-
        });
    }
    ```
+
+## Related Resources
+
+- [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)

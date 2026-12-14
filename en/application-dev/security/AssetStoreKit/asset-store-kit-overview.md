@@ -6,13 +6,13 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=b80d55e627b5b3d9392a44aba8c63f4d5cc9e13f translatedAt=2026-11-20T09:18:36.678Z pushedAt=2026-11-23T07:55:52.238Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:07:29.072Z pushedAt=2026-12-10T02:56:34.229Z nl=1 -->
 
 Asset Store Kit (ASSET for short) provides secure storage and management of short sensitive data. Such short sensitive data includes but is not limited to passwords (accounts/passwords), tokens (application credentials), and other critical plaintext such as bank card numbers.
 
 The asset storage service provides secure storage capabilities mainly in the following aspects:
 
-- **Execution in a secure environment:** The encryption/decryption of assets and access control verification are performed in a secure environment (such as a trusted execution environment). The AES256-GCM algorithm is used for encryption, and the keys are stored in the [universal keystore](../UniversalKeystoreKit/huks-overview.md), ensuring that sensitive user data is not leaked.
+- **Execution in a secure environment:** The encryption/decryption of assets and access control verification are performed in a secure environment (such as a trusted execution environment). The AES256-GCM algorithm is used for encryption, and the keys are stored in the [Universal Keystore Kit](../UniversalKeystoreKit/huks-overview.md), ensuring that sensitive user data is not leaked.
 - **Identity isolation:** Asset Store Kit verifies the application identity (the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) of the application) to ensure that an application can only read or modify its own data and cannot read or modify the data of other applications. Applications in the same group can access each other's data. For details, see [Managing Assets in a Group (ArkTS)](asset-js-group-access-control.md)/[Managing Assets in a Group (C/C++)](asset-native-group-access-control.md).
 - **Access control:** Supports multi-dimensional access control policies based on the owner, group, lock screen status, screen lock password setting status, and user authentication.
 
@@ -22,7 +22,7 @@ The ASSET data storage structure is shown in the following figure:
 
 ## Basic Concepts
 
-The secure storage of assets depends on the underlying [universal keystore](../UniversalKeystoreKit/huks-overview.md). Specifically, the encryption/decryption of assets and access control verification are performed by the universal keystore in a secure environment (such as a trusted execution environment). Even if the system is compromised, sensitive user data is not leaked.
+The secure storage of assets depends on the underlying [universal keystore](../UniversalKeystoreKit/huks-overview.md). Specifically, the encryption/decryption of assets and access control verification are performed by the Universal Keystore Kit in a secure environment (such as a trusted execution environment). Even if the system is compromised, sensitive user data is not leaked.
 
 The AES256-GCM algorithm is used to encrypt and decrypt assets. The following access control mechanisms are used to protect assets against unauthorized access:
 
@@ -42,7 +42,7 @@ The AES256-GCM algorithm is used to encrypt and decrypt assets. The following ac
   - **DEVICE_UNLOCKED**: allows access to assets only when the device is unlocked.
 
 - **Access control based on the setting of the lock screen password**: This mechanism allows assets to be accessed only after a lock screen password is set. By default, it is disabled.
-  - If this mechanism is enabled, assets can be accessed only after the user sets a screen lock password.
+  - If this mechanism is enabled, assets can be accessed only after the user sets a lock screen password.
 
 - **Access control based on user authentication**: This mechanism allows assets to be accessed only after a successful user identity authentication. By default, it is disabled.
   - If this mechanism is enabled, assets can be accessed only after a successful user identity authentication.
@@ -92,8 +92,8 @@ The AES256-GCM algorithm is used to encrypt and decrypt assets. The following ac
 ## Data Lifecycle
 
 Assets are deleted only in the following scenarios:
-- When an application proactively calls `remove` to delete assets, the data that meets the conditions is deleted. For details, see [Deleting Assets (ArkTS)](asset-js-remove.md)/[Deleting Assets (C/C++)](asset-native-remove.md).
-- When an application is uninstalled, the asset storage service clears the corresponding data. Data with the [IS_PERSISTENT](../../reference/apis-asset-store-kit/js-apis-asset.md#tag) attribute set to `true` is retained.
+- When a service actively calls [remove()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetremove) to delete assets, the data that meets the conditions is deleted. For details, see the [Deleting Critical Assets (ArkTS)](asset-js-remove.md)/[Deleting Critical Assets (C/C++)](asset-native-remove.md) development guide.
+- When an application is uninstalled, the Asset Store Kit clears the corresponding data. Data with the [IS_PERSISTENT](../../reference/apis-asset-store-kit/js-apis-asset.md#tag) attribute set to `true` is retained.
     - For API version 21 and later: Non-group data stored in ASSET is cleared. Group data is cleared only when all applications in the group are uninstalled.
     - For API version 20 and earlier: Both non-group and group data stored in ASSET are cleared.
 - When a system sub-user is deleted, all data of that user in ASSET is cleared.

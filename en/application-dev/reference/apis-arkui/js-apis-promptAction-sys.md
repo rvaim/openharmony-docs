@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=92ef81dbe8297efb31b45d1ef5f3b35fef6cd4fc translatedAt=2026-09-01T03:26:03.040Z pushedAt=2026-09-02T02:29:20.694Z -->
+<!-- md-trans-meta sourceCommit=8373999722a4e142b6e04cfa9e8267e53d682e28 translatedAt=2026-12-04T11:27:27.020Z pushedAt=2026-12-07T07:25:33.349Z nl=1 -->
 
 The **PromptAction** module provides APIs for creating and showing toasts, dialog boxes, and action menus. This module is applicable to scenarios where you need to display messages to users, obtain user confirmation, or provide operation options. It allows you to quickly implement pop-up interaction without the need for custom components, ensuring a consistent UI style.
 
@@ -67,3 +67,101 @@ Describes the options for showing the dialog box.
 | --------------------------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | distortionMode | [DistortionMode](./arkui-ts/ts-appendix-enums-sys.md#distortionmode) | No| Yes| Non-linear animation mode for a dialog box with the system material.<br>**Default value**: DistortionMode.DISTORTION_AUTO<br>**System API**: This is a system API.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
 | edgeLightMode | [EdgeLightMode](./arkui-ts/ts-appendix-enums-sys.md#edgelightmode) | No| Yes| Flowing light animation mode for a dialog box with the system material.<br>**Default value**: EdgeLightMode.EDGELIGHT_AUTO<br>**System API**: This is a system API.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
+
+## Example
+
+### Example 1: Setting the Immersive Material, Non-linear Deformation, and Flowing Light for a Text Dialog Box
+
+This example shows how to use [showDialog](./js-apis-promptAction.md#showdialogoptions) to set **systemMaterial** in [ShowDialogOptions](#showdialogoptions), as well as the non-linear distortion [distortionMode](#showdialogoptions) and flowing light [edgeLightMode](#showdialogoptions), both of which are set to **AUTO** mode (which takes effect adaptively based on the device computing power level and the immersive light configuration in system settings).
+
+Since API version 26.0.0, the **distortionMode** and **edgeLightMode** attributes are added to [ShowDialogOptions](#showdialogoptions).
+
+```ts
+import { uiMaterial } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct ShowDialogExample {
+  build() {
+    Column() {
+      Button("showDialog")
+        .margin(20)
+        .onClick(() => {
+          this.getUIContext().getPromptAction().showDialog({
+            title: 'showDialog Title',
+            message: 'showDialog Text',
+            buttons: [
+              { text: 'button1', color: '#0000ff' },
+              { text: 'button2', color: '#0000ff' }
+            ],
+            // Set the immersive material.
+            systemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.ULTRA_THICK }),
+            // Adapt the non-linear distortion.
+            distortionMode: DistortionMode.DISTORTION_AUTO,
+            // Adapt the flowing light.
+            edgeLightMode: EdgeLightMode.EDGELIGHT_AUTO,
+          });
+        })
+    }
+    .height('100%')
+    .width('100%')
+    .backgroundColor(Color.Gray)
+  }
+}
+```
+
+The following figure shows the strong effect on a high-computing-power device with the immersive material, non-linear distortion, and flowing light set.
+
+![ShowDialogExample](./arkui-ts/figures/showDialog_material.gif)
+
+The following figure shows the strong effect on a high-computing-power device without the immersive material, non-linear distortion, or flowing light set.
+
+![ShowDialogNoExample](./arkui-ts/figures/showDialog_nomaterial.gif)
+
+### Example 2: Setting the Immersive Material, Non-linear Deformation, and Flowing Light for an Action Menu
+
+This example shows how to use [showActionMenu](./arkts-apis-uicontext-promptaction.md#showactionmenu11) to set **systemMaterial** in [ActionMenuOptions](#actionmenuoptions), as well as the non-linear deformation [distortionMode](#actionmenuoptions) and flowing light [edgeLightMode](#actionmenuoptions), both of which are set to **AUTO** mode (which takes effect adaptively based on the device computing power level and the immersive light configuration in system settings).
+
+Since API version 26.0.0, the **distortionMode** and **edgeLightMode** attributes are added to [ActionMenuOptions](#actionmenuoptions).
+
+```ts
+import { uiMaterial } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct ShowActionMenuExample {
+  build() {
+    Column() {
+      Button("showActionMenu")
+        .margin(20)
+        .onClick(() => {
+          this.getUIContext().getPromptAction().showActionMenu({
+            title: 'showActionMenu Title',
+            buttons: [
+              { text: 'button1', color: '#0000ff' },
+              { text: 'button2', color: '#0000ff' },
+              { text: 'button3', color: '#0000ff' }
+            ],
+            // Set the immersive material.
+            systemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.ULTRA_THICK }),
+            // Adapt the non-linear distortion.
+            distortionMode: DistortionMode.DISTORTION_AUTO,
+            // Adapt the flowing light.
+            edgeLightMode: EdgeLightMode.EDGELIGHT_AUTO,
+          });
+        })
+    }
+    .height('100%')
+    .width('100%')
+    .backgroundColor(Color.Gray)
+  }
+}
+```
+
+The following figure shows the strong effect on a high-computing-power device with the immersive material, non-linear distortion, and flowing light set.
+
+![ShowActionMenuExample](./arkui-ts/figures/ActionMenu_material.gif)
+
+The following figure shows the strong effect on a high-computing-power device without the immersive material, non-linear distortion, or flowing light set.
+
+![ShowActionMenuNoExample](./arkui-ts/figures/ActionMenu_nomaterial.gif)

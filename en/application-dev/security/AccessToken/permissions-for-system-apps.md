@@ -443,6 +443,20 @@ Allows an application to call the API for restoring factory settings.
 
 **Valid since**: 8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+Allows a system service or application to connect with embodied robotics kits (MechanicKit).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 Allows a system application to forcibly restore a device to its factory settings, which cannot be interrupted.
@@ -7060,20 +7074,6 @@ Allows the private space application to mount public directories from the main s
 
 **Valid since**: 20
 
-## ohos.permission.MOUNT_HDCDEBUG_PATH
-
-Allows an application to mount hdc debugging paths.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Valid since**: 20
-
 ## ohos.permission.ACCESS_CAMERA_SCENARIOS_CARD
 
 Allows an application to access the remote photography card services.
@@ -7590,34 +7590,6 @@ Allows a system application to connect to the Agent.
 
 **Valid since**: 24
 
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-Allows a system application to read application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-Allows a system application to modify application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
-
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
 Allows a system application to read the spam shield settings.
@@ -7929,20 +7901,6 @@ Allows an application to deliver, control, and query tasks through the asset cac
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 24
-
-## ohos.permission.DCAS_OTA_PERMISSION
-
-Allows an application and a service to access the device-side model deployment management.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
 
 **Valid since**: 24
 
@@ -10035,6 +9993,20 @@ Allows an application to manage mouse cursor styles.
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs
+
+**Since**: 26.1.0
+
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+Allows an application to use the ECG measurement subscription capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
 
 **Since**: 26.1.0
 

@@ -1,10 +1,12 @@
 # @system.configuration (Application Configuration)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-12-04T11:32:09.260Z pushedAt=2026-12-08T01:32:22.219Z nl=2 -->
+
 > **NOTE**
 > - The APIs of this module are no longer maintained since API version 7. You are advised to use [@ohos.i18n](../apis-localization-kit/js-apis-i18n.md) and [@ohos.intl](../apis-localization-kit/js-apis-intl.md) instead.
 >
@@ -24,7 +26,7 @@ import Configuration from '@system.configuration';
 
 static getLocale(): LocaleResponse
 
-Obtains the current locale of the application, which is the same as the system locale.
+Obtains the current locale (language, country/region, and text layout direction) of the application, which is the same as the system locale.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -47,7 +49,7 @@ ArkTS example:
   }
   ```
 
-JS example:
+HML example:
 ```xml
 <!-- xxx.hml -->
 <div class="container">
@@ -114,11 +116,6 @@ JS example:
     width: 100%;
     height: 35px;
 }
-.label {
-    font-size: 24px;
-    height: 40px;
-    color: #aaaaaa;
-}
 .value {
     font-size: 24px;
     height: 40px;
@@ -155,7 +152,7 @@ export default {
             this.language = localeInfo.language || 'Unknown';
             this.countryOrRegion = localeInfo.countryOrRegion || 'Unknown';
             this.dir = localeInfo.dir || 'Unknown';
-            
+
             this.displayLanguage = this.getDisplayLanguage(this.language);
             this.displayRegion = this.getDisplayRegion(this.countryOrRegion);
             this.displayDir = this.getDisplayDirection(this.dir);

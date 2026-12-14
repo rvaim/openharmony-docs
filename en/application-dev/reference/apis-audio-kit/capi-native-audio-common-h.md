@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=96c2f543d580d0d2b2dabb53953551af3ab0252e translatedAt=2026-11-03T03:48:23.919Z pushedAt=2026-11-04T03:11:46.942Z nl=1 -->
+<!-- md-trans-meta sourceCommit=349e692a7960f5fd0dc486c2565b26bc6ba234fa translatedAt=2026-12-11T09:57:51.499Z pushedAt=2026-12-14T03:13:15.874Z nl=1 -->
 
 ## Overview
 
@@ -118,5 +118,25 @@ Defines the recording noise reduction mode.
 | AUDIO_NOISE_REDUCTION_MODE_FIDELITY = 0 | Fidelity mode, with no noise reduction applied.|
 | AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS = 1 | Pure vocals mode, with strong noise reduction.|
 | AUDIO_NOISE_REDUCTION_MODE_STANDARD = 2 | Standard mode, with weak noise reduction.|
+
+### OH_Audio_NoiseReductionModeChangeReason
+
+```c
+enum OH_Audio_NoiseReductionModeChangeReason
+```
+
+**Description**
+
+Enumerates the reasons for noise reduction mode changes of a recording stream.
+
+**Since:** 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0 | The user manually switches the noise reduction mode using the system recording control panel, causing the noise reduction mode to change. |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1 | The application calls the **OH_AudioCapturer_SetNoiseReductionMode** API to set the noise reduction mode, causing the noise reduction mode to change. |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2 | The change of the audio input device causes the noise reduction mode to change. |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3 | A conflict between concurrent recording streams causes the noise reduction mode to change. |
+
 
 

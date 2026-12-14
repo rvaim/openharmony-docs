@@ -467,7 +467,7 @@ addHiddenSettingsMenu(admin: Want, menusToHidden: Array\<SettingsMenu>): void
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
-**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+**设备行为差异：** 在API版本26.1.0之前，该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。<br>从API版本26.1.0开始，该接口在PC/2in1设备，Phone和Tablet设备中可正常调用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -529,7 +529,7 @@ removeHiddenSettingsMenu(admin: Want, menusToHidden: Array\<SettingsMenu>): void
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
-**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+**设备行为差异：** 在API版本26.1.0之前，该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。<br>从API版本26.1.0开始，该接口在PC/2in1设备，Phone和Tablet设备中可正常调用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -590,7 +590,7 @@ getHiddenSettingsMenu(admin: Want): Array\<SettingsMenu>
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
-**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+**设备行为差异：** 在API版本26.1.0之前，该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。<br>从API版本26.1.0开始，该接口在PC/2in1设备，Phone和Tablet设备中可正常调用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -701,6 +701,100 @@ try {
   console.info(`Succeeded in setting switch status.`);
 } catch (err) {
   console.error(`Failed to set switch status. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## deviceSettings.setEnterpriseDisplayInfo
+
+setEnterpriseDisplayInfo(displayInfo: DisPlayInfo): void
+
+设置企业展示信息。设置后，锁屏与设置首页按本接口设置的规则展示企业定制文案（企业名称）。可通过[getEnterpriseDisplayInfo](#devicesettingsgetenterprisedisplayinfo)查询当前企业展示信息。
+
+<!--RP1--><!--RP1End-->
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| displayInfo | [DisPlayInfo](#displayinfo) | 是 | 企业展示信息，其中enterpriseName字段为JSON文本，用于定义不同语言下的企业名称，以实现国际化的展示。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+try {
+  let displayInfo: deviceSettings.DisPlayInfo = {
+    enterpriseName: '{"default":"zh-Hans","zh-Hans":"有限公司","zh-Hant":"範例企業","en":"ExampleCorp","bo":"ExampleBo","ug":"ExampleUg"}'
+  };
+  deviceSettings.setEnterpriseDisplayInfo(displayInfo);
+  console.info(`Succeeded in setting enterprise display info.`);
+} catch (err) {
+  console.error(`Failed to set enterprise display info. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## deviceSettings.getEnterpriseDisplayInfo
+
+getEnterpriseDisplayInfo(): DisPlayInfo
+
+获取企业展示信息，即锁屏与设置首页展示的企业定制文案（企业名称）。可通过[setEnterpriseDisplayInfo](#devicesettingssetenterprisedisplayinfo)设置企业展示信息。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [DisPlayInfo](#displayinfo) | 企业展示信息，enterpriseName字段为JSON文本，用于获取企业信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+try {
+  let displayInfo: deviceSettings.DisPlayInfo = deviceSettings.getEnterpriseDisplayInfo();
+  console.info(`Succeeded in getting enterprise display info, info: ${JSON.stringify(displayInfo)}`);
+} catch (err) {
+  console.error(`Failed to get enterprise display info. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -1221,10 +1315,10 @@ async function getQuickToggleList(): Promise<void> {
 | WIFI_PROXY_SETTINGS         | 2      | WLAN 代理。 |
 | WIFI_IP_SETTINGS            | 3      | WLAN IP 。 |
 | BLUETOOTH                   | 4      | 星闪和蓝牙/蓝牙。 |
-| NETWORK                     | 5      | 网络。 |
-| MOBILE_NETWORK              | 6      | 移动网络。 |
-| SUPER_DEVICE                | 7      | 多设备协同-超级终端。 |
-| MORE_CONNECTIVITY_OPTIONS   | 8      | 多设备协同。 |
+| NETWORK                     | 5      | 网络。 当前仅支持PC/2in1设备使用。|
+| MOBILE_NETWORK              | 6      | 移动网络。 当前仅支持手机、平板设备使用。|
+| SUPER_DEVICE                | 7      | 多设备协同-超级终端。 当前仅支持手机、平板设备使用。|
+| MORE_CONNECTIVITY_OPTIONS   | 8      | 多设备协同。 当前仅支持手机、平板设备使用。|
 | HOME_SCREEN_STYLE           | 9      | 桌面和个性化。 |
 | DISPLAY_BRIGHTNESS          | 10     | 显示和亮度。 |
 | SOUND_VIBRATION             | 11     | 声音和振动。 |
@@ -1236,29 +1330,55 @@ async function getQuickToggleList(): Promise<void> {
 | PRIVACY_AND_SECURITY        | 17     | 隐私和安全。 |
 | DIGITAL_BALANCE             | 18     | 健康使用设备。 |
 | SMART_ASSISTANT             | 19     | 智能助手。 |
-| ACCESSIBILITY               | 20     | 关怀和无障碍。 |
+| ACCESSIBILITY               | 20     | 关怀和无障碍。 当前仅支持手机、平板设备使用。|
 | SYSTEM                      | 21     | 系统。 |
-| ABOUT_DEVICE                | 22     | 关于本机。 |
-| SYSTEM_NAVIGATION           | 23     | 系统-系统导航。 |
+| ABOUT_DEVICE                | 22     | 关于本机。 当前仅支持手机、平板设备使用。|
+| SYSTEM_NAVIGATION           | 23     | 系统-系统导航。 当前仅支持手机、平板设备使用。|
 | LANGUAGE_REGION             | 24     | 系统-语言和地区。 |
-| INPUT_METHODS               | 25     | 系统-输入法。 |
+| INPUT_METHODS               | 25     | 系统-输入法。 当前仅支持手机、平板设备使用。|
 | DATE_TIME                   | 26     | 系统-日期和时间。 |
 | DATA_CLONE                  | 27     | 系统-数据克隆。 |
 | BACKUP_SETTINGS             | 28     | 系统-备份和恢复。 |
 | RESET                       | 29     | 系统-重置。 |
-| SUPERHUB                    | 30     | 系统-中转站。 |
+| SUPERHUB                    | 30     | 系统-中转站。 当前仅支持手机、平板设备使用。|
 | USER_EXPERIENCE             | 31     | 系统-用户体验改进计划。 |
-| SCREEN_CAST                 | 32     | 多设备协同-无线投屏。 |
-| PRINTERS_SCANNERS           | 33     | 打印机和扫描仪。 |
-| MOBILE_DATA                 | 34     | 移动网络-移动数据。 |
-| PERSONAL_HOTSPOT            | 35     | 移动网络-个人热点。 |
-| SIM_MANAGEMENT              | 36     | 移动网络-SIM卡管理。 |
-| AIRPLANE_MODE               | 37     | 移动网络-飞行模式。 |
-| MANAGE_DATA_USAGE           | 38     | 移动网络-流量管理。 |
-| VPN_SETTINGS                | 39     | 移动网络-VPN。 |
-| TEXT_DISPLAY_SIZE           | 40     | 显示和亮度-字体大小和界面缩放。 |
+| SCREEN_CAST                 | 32     | 多设备协同-无线投屏。 当前仅支持手机、平板设备使用。|
+| PRINTERS_SCANNERS           | 33     | 打印机和扫描仪。 当前仅支持PC/2in1设备使用。|
+| MOBILE_DATA                 | 34     | 移动网络-移动数据。 当前仅支持手机、平板设备使用。|
+| PERSONAL_HOTSPOT            | 35     | 移动网络-个人热点。 当前仅支持手机、平板设备使用。|
+| SIM_MANAGEMENT              | 36     | 移动网络-SIM卡管理。 当前仅支持手机、平板设备使用。|
+| AIRPLANE_MODE               | 37     | 移动网络-飞行模式。 在PC/2in1设备上为 网络-飞行模式。|
+| MANAGE_DATA_USAGE           | 38     | 移动网络-流量管理。 当前仅支持手机、平板设备使用。|
+| VPN_SETTINGS                | 39     | 移动网络-VPN。 在PC/2in1设备上为 网络-VPN。|
+| TEXT_DISPLAY_SIZE           | 40     | 显示和亮度-字体大小和界面缩放。 当前仅支持手机、平板设备使用。|
 | APP_DUPLICATOR              | 41     | 系统-应用分身。 |
-| SEARCH                      | 42     | 搜索。 |
+| SEARCH                      | 42     | 搜索。 当前仅支持手机、平板设备使用。|
+| FONT_MANAGE                 | 43     | 系统-字体安装和管理。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| USER                        | 44     | 用户。 当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WIFI_SWITCH                 | 45     | WLAN-WLAN。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WLAN_SECURITY_CHECK         | 46     | WLAN-WLAN安全检测。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| BLUETOOTH_NEARLINK          | 47     | 星闪和蓝牙-星闪。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| BLUETOOTH_SWITCH            | 48     | 星闪和蓝牙-蓝牙。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_LOCAL_AI_MANAGER     | 49     | 系统-本地AI模型管理。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_ENTERPRISE_DEVICES_APPS | 50  | 系统-企业设备和应用管理。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_MANAGE_ENTERPRISE_SPACES | 51 | 系统-企业空间管理。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_SMART_TEXT_SELECTION | 52     | 系统-智慧划词。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_SHORTCUTS_GESTURES   | 53     | 系统-快捷启动和手势。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_DEVELOPER_OPTIONS    | 54     | 系统-开发者选项。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| SYSTEM_CERTIFICATION_LOGOS  | 55     | 系统-认证标志。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WALLET_PAY                  | 56     | 钱包和支付。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| MEETIME_COMMUNICATIONS      | 57     | 畅连通信。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| KEYBOARD                    | 58     | 键盘。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| MOUSE                       | 59     | 鼠标。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| TOUCHPAD                    | 60     | 触摸板。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| STYLUS                      | 61     | 手写笔。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WLAN_NETWORK_WLAN           | 62     | 网络-WLAN。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WLAN_ETHERNET               | 63     | 网络-以太网。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WLAN_PROXY_SETTING          | 64     | 网络-代理。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| WLAN_VPN                    | 65     | 网络-VPN。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| USER_SETTINGS               | 66     | 用户-用户设置。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| USER_ADD_USER_BUTTON_KEY    | 67     | 用户-添加电脑用户。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
+| USER_ADD_DOMAIN_USER_BUTTON_KEY | 68 | 用户-添加企业服务器。当前仅支持PC/2in1设备使用。 <br>**起始版本**：26.1.0 |
 
 ## SwitchKey
 
@@ -1384,3 +1504,17 @@ async function getQuickToggleList(): Promise<void> {
 | HEART_RATE_MEASUREMENT | 45 | 心率测量。当前仅支持手机设备使用。 |
 | VIRTUAL_TOUCHPAD | 46 | 虚拟触控板。当前仅支持平板设备使用。 |
 | SELECT_TO_SPEAK | 47 | 智慧播报。当前仅支持手机、平板设备使用。 |
+
+## DisPlayInfo
+
+企业展示信息。用于设置/查询锁屏与设置首页展示的企业定制文案（企业名称）。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| enterpriseName | string | 否 | 否 | 企业名称，其值为按语言分别配置的JSON文本。`{"default":"zh-Hans","zh-Hans":"企业","zh-Hant":"企業","en":"ExampleCorp","bo":"ExampleBo","ug":"ExampleUg"}`。<br>当前仅支持上述5种语言，default为必填字段，表示默认语言；zh-Hans表示简体中文，zh-Hant表示繁体中文，en表示英语，bo表示藏语，ug表示维吾尔语。<br>JSON文本最大长度为4096字符，设置的企业名称长度为1~30个字符。 |

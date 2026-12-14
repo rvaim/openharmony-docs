@@ -9,11 +9,11 @@ status: active
 # Recording Concurrency Strategy Description
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @funny_sunix-->
+<!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d480eee3223e1f9d7e25ebd69962c15303a2b92b translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=d181b58d3a7f6dd498131c2d64c4de4519765665 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 The audio source of an audio input is typically audio data captured by a built-in microphone, an external device, or a remote distributed device, but it may also be audio data sent by other apps to the system for playback. Based on the audio source, audio inputs are classified into two categories: internal recording audio input and external recording audio input.
 
