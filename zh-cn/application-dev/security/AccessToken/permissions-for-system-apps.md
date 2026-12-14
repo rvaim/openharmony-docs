@@ -443,6 +443,20 @@
 
 **起始版本**：8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+允许系统服务或系统应用发起与具身机械的连接。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 允许系统应用强制恢复设备至出厂设置，中途无法打断。
