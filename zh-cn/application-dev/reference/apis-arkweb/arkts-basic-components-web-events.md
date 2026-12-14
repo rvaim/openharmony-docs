@@ -5643,6 +5643,10 @@ onMicrophoneCaptureStateChange(callback: OnMicrophoneCaptureStateChangeCallback)
     aboutToAppear(): void {
       let context: Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
       atManager.requestPermissionsFromUser(context, ['ohos.permission.MICROPHONE'], (err: BusinessError, data: PermissionRequestResult) => {
+        if (err) {
+          console.error(`requestPermissionsFromUser failed, Code: ${err.code}, Message: ${err.message}`);
+          return;
+        }
         console.info('data:' + JSON.stringify(data));
         console.info('data permissions:' + data.permissions);
         console.info('data authResults:' + data.authResults);
