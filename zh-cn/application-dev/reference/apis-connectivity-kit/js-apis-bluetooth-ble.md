@@ -3210,9 +3210,9 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
         gattClient.getDeviceName((err: BusinessError, data: string)=> {
             if (err) {
                 console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
-                return;
+            } else {
+                console.info('device name: ' + JSON.stringify(data));
             }
-            console.info('device name: ' + JSON.stringify(data));
         });
     }
 }
@@ -4129,9 +4129,9 @@ try {
     gattClient.getRssiValue((err: BusinessError, data: number)=> {
         if (err) {
             console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
-            return;
+        } else {
+            console.info('rssi value: ' + JSON.stringify(data));
         }
-        console.info('rssi value: ' + JSON.stringify(data));
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);

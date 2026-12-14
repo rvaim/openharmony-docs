@@ -66,10 +66,10 @@ try {
     connection.pairCredibleDevice('11:22:33:44:55:66', connection.BluetoothTransport
         .TRANSPORT_BR_EDR, (err: BusinessError) => {
         if (err) {
-            console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-            return;
+            console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+        } else {
+            console.info('pairCredibleDevice success');
         }
-        console.info('pairCredibleDevice success');
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -176,9 +176,9 @@ try {
     connection.getLocalProfileUuids((err: BusinessError, data: Array<connection.ProfileUuids>) => {
         if (err) {
             console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
-            return;
+        } else {
+            console.info('getLocalProfileUuids, data: ' + JSON.stringify(data));
         }
-        console.info('getLocalProfileUuids, data: ' + JSON.stringify(data));
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -278,10 +278,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     connection.disconnectAllowedProfiles('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
-            console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-            return;
+            console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+        } else {
+            console.info('disconnectAllowedProfiles success');
         }
-        console.info('disconnectAllowedProfiles success');
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -738,10 +738,10 @@ try {
     connection.startPairOutOfBand('11:22:33:44:55:66', transport, null, oobData).then(() => {
         console.info('startPairOutOfBand success');
     }, (err: BusinessError) => {
-        console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+        console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
     });
 } catch (err) {
-    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
 ```
 
