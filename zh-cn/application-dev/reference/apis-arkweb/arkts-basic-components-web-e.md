@@ -677,7 +677,7 @@ WebView中输入法沉浸模式，用于控制软键盘的显示风格，帮助�
 
 | 名称 | 值 | 说明 |
 | ------- | -- | ---------- |
-| MENU_COPY_LINK | 11 | 复制指向高亮文本链接菜单项。 |
+| MENU_COPY_LINK | 11 | 复制指向高亮文本的链接菜单项。 |
 
 ## WebHandednessFollowMode
 

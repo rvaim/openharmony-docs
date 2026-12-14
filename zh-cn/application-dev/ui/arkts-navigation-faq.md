@@ -1,4 +1,4 @@
-# Navigation常见问题
+# 组件导航和页面路由常见问题
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @huangxiaolinabc-->

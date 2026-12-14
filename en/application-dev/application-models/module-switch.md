@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @wkljy-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=9dc7d46e30a06bb4ba3bf8a4a074cbf67858fce9 translatedAt=2026-12-09T08:06:21.410Z pushedAt=2026-12-10T11:16:54.988Z nl=1 -->
 
 When switching an application from the [FA model](ability-terminology.md#fa-model) to the [stage model](ability-terminology.md#stage-model), migrate the configurations under **module** in the **config.json** file to **module** in the **module.json5** file.
 
@@ -54,7 +55,7 @@ When switching an application from the [FA model](ability-terminology.md#fa-mode
 
 | Example in the FA Model| Example in the Stage Model|
 | -------- | -------- |
-| "metaData": {<br>    "customizeDate": [{<br>        "name": "label",<br>        "value": "string",<br>        "extra": "$string:label",<br>    }]<br>} | "metaData": [{<br>    "name": "label",<br>    "value": "string",<br>    "resource": "$string:label",<br>}] |
+| "metaData": {<br/>    "customizeData": [{<br/>        "name": "label",<br/>        "value": "string",<br/>        "extra": "$string:label",<br/>    }]<br/>} | "metaData": [{<br/>    "name": "label",<br/>    "value": "string",<br/>    "resource": "$string:label",<br/>}] |
 
 
 **Table 5** abilities comparison

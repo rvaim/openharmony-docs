@@ -5,6 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=34fe1d6e01c790d69a02ff62c7235fcb9e5f3dd8 translatedAt=2026-12-07T12:03:10.113Z pushedAt=2026-12-08T08:43:34.904Z nl=1 -->
 
 The **Progress** component represents a progress indicator that displays the progress of content loading or an operation. It supports multiple styles, such as linear, ring, circle, and capsule, and allows for custom colors, gradient effects, and animations. It is applicable to scenarios where the progress status needs to be displayed, such as file download, data loading, and task processing. With various styles and animation configurations, the progress can be quickly visualized, improving user experience.
 
@@ -29,7 +30,7 @@ Creates a progress indicator.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -37,7 +38,7 @@ Creates a progress indicator.
 
 ## ProgressOptions
 
-Defines progress bar options.
+Defines progress indicator options.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -94,13 +95,13 @@ Defines the mapping between progress indicators and styles.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name       | Type                                     |
-| --------- | ---------------------------------------- |
-| [ProgressType.Linear] | [LinearStyleOptions](#linearstyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; |
-| [ProgressType.Ring] | [RingStyleOptions](#ringstyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; |
-| [ProgressType.Eclipse] | [EclipseStyleOptions](#eclipsestyleoptions10)&nbsp;  \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; |
-| [ProgressType.ScaleRing] | [ScaleRingStyleOptions](#scaleringstyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; |
-| [ProgressType.Capsule] | [CapsuleStyleOptions](#capsulestyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; |
+| Name                        | Type                                | Read-Only | Optional | Description                                     |
+| -------------------------- | ----------------------------------- | ---- | ---- | ---------------------------------------- |
+| [ProgressType.Linear] | [LinearStyleOptions](#linearstyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; | No | No | Style of the linear progress indicator. |
+| [ProgressType.Ring] | [RingStyleOptions](#ringstyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; | No | No | Style of the ring progress indicator without scale. |
+| [ProgressType.Eclipse] | [EclipseStyleOptions](#eclipsestyleoptions10)&nbsp;  \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; | No | No | Style of the eclipse progress indicator. |
+| [ProgressType.ScaleRing] | [ScaleRingStyleOptions](#scaleringstyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; | No | No | Style of the ring progress indicator with scale. |
+| [ProgressType.Capsule] | [CapsuleStyleOptions](#capsulestyleoptions10)&nbsp; \| &nbsp;[ProgressStyleOptions](#progressstyleoptions8)&nbsp; | No | No | Style of the capsule progress indicator. |
 
 ## Attributes
 
@@ -122,7 +123,7 @@ Current progress. Values less than 0 are adjusted to **0**, and values greater t
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description        |
 | ------ | ------ | ---- | ------------ |
@@ -144,7 +145,7 @@ Since API version 10, [LinearGradient](ts-basic-components-datapanel.md#lineargr
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -162,7 +163,7 @@ Sets the component style.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -202,7 +203,7 @@ Sets whether to enable privacy-sensitive mode.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                     | Mandatory| Description                                                 |
 | ------ | --------------------------------------------------------- | ---- | ----------------------------------------------------- |

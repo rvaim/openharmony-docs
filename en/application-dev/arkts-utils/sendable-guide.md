@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces typical use scenarios of Sendable objects: transferring large data across concurrent instances by reference to avoid serialization deep copy overhead, and passing class instance objects with methods across concurrent instances, with ready-to-reference development examples."
-keywords: [Sendable use scenarios, large data transfer, pass-by-reference, instance objects with methods, deep copy optimization, cross-concurrent instance, shared objects]
+kits: ["ArkTS Kit"]
+description: "Introduces the typical use scenarios of Sendable objects: passing large data across concurrent instances by reference to avoid the deep copy overhead of serialization, and passing class instance objects with methods across concurrent instances, with ready-to-reference development examples."
+keywords: [Sendable use scenarios, large data transfer, pass by reference, instance objects with methods, deep copy optimization, across concurrent instances, shared objects]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:43:52.864Z pushedAt=2026-11-12T09:10:26.912Z nl=2 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:01:37.167Z pushedAt=2026-12-11T09:17:27.970Z nl=2 -->
 
 Sendable objects are passed by reference across concurrent instances by default. This approach is more efficient than serialization and does not lose class member methods. Therefore, Sendable is particularly useful in two scenarios:
 

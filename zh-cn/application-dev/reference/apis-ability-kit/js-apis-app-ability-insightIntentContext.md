@@ -30,7 +30,7 @@ import { InsightIntentContext } from '@kit.AbilityKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | instanceId<sup>23+</sup> | number | 否 | 否 | 意图实例唯一ID。用于通过[insightIntentProvider.sendExecuteResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendexecuteresult)和[insightIntentProvider.sendIntentResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendintentresult)返回指定意图的执行结果。|
-| insightIntentExecutionInfo | [insightIntent.InsightIntentExecutionInfo](./js-apis-app-ability-insightIntent.md#insightintentexecutioninfo) | 是 | 是 | 表示意图执行信息。<br>**起始版本：** 26.1.0 |
+| insightIntentExecutionInfo | [insightIntent.InsightIntentExecutionInfo](./js-apis-app-ability-insightIntent.md#insightintentexecutioninfo) | 是 | 是 | 表示意图执行信息。<br>**起始版本：** 26.1.0<br>**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 **示例：**
 
@@ -69,6 +69,26 @@ import { InsightIntentContext } from '@kit.AbilityKit';
     }
   }
   ```
+
+## InsightIntentContext.isExecutionCancelled
+
+isExecutionCancelled(): boolean
+
+检查当前意图执行是否已被取消。仅适用于声明了“可取消”能力的意图，否则恒返回false。在通过[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)注册的监听器无法及时响应的场景下（例如执行入口内的同步循环或清理路径），实现方可通过轮询本接口来感知取消状态。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| boolean | 表示本次意图执行是否已被取消。true：本次意图执行已被取消或收到取消请求；false：本次意图执行未被取消，未声明可取消能力的执行恒返回false。 |
 
 ## InsightIntentContext.startAbility
 

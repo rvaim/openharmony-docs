@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Describes how to statically load Native modules (so libraries) using ES6 import syntax, supporting named import, default import, namespace import, and indirect import, suitable for introducing C/C++ module capabilities in ArkTS."
 keywords: [ArkTS, Native module, import, static loading, so library, named import, default import, namespace import, indirect import]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=da641289f51d20c4f9fd6f0614d722cdc941f200 translatedAt=2026-11-06T10:18:00.104Z pushedAt=2026-11-09T09:02:51.492Z nl=1 -->
+<!-- md-trans-meta sourceCommit=49ad885ed21be0c8eadab4966eea1878c9642c6f translatedAt=2026-12-09T08:32:09.290Z pushedAt=2026-12-10T11:40:48.556Z nl=1 -->
 
 In the ES6 (ECMAScript 6.0) module design, using the import syntax to load content exported by other files is a syntax rule defined by the ECMA specification. To support developers in using this feature to import content exported by Native modules (so), ArkTS has made relevant adaptations and provides the following three supported writing styles: direct import, indirect import, and dynamic import.
 

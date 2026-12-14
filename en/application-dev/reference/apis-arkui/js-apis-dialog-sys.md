@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=51534fa41ffec87e6176054d656d6bbabe84aba6 translatedAt=2026-09-01T03:15:01.956Z pushedAt=2026-09-01T07:48:52.774Z -->
+<!-- md-trans-meta sourceCommit=55df9c11d6d7c450cc6d9d1ac7b0b998394459f6 translatedAt=2026-12-04T11:17:07.357Z pushedAt=2026-12-07T03:09:39.228Z nl=1 -->
 
 A dialog box is one of the important ways for an application to interact with users. It is used to display prompt information, or obtain user confirmation or selection in key operation scenarios. This module provides unified `Dialog` type declarations, including dialog box options, button configuration, worksheet items, and enums such as the dialog box controller, alignment mode, and state. To call specific APIs, use the [DialogPresenter](arkts-apis-uicontext-dialogpresenter.md) object in `UIContext`.
 
@@ -34,4 +34,3 @@ Provides basic options shared by all dialog boxes, defining common attributes su
 | distortionMode | [DistortionMode](./arkui-ts/ts-appendix-enums-sys.md#distortionmode) | No   | Yes   | Nonlinear animation mode of the dialog box under the system material.<br/>Default value: **DistortionMode.DISTORTION_AUTO**<br/>**System API:** This is a system API. |
 | edgeLightMode  | [EdgeLightMode](./arkui-ts/ts-appendix-enums-sys.md#edgelightmode) | No   | Yes   | Edge light animation mode of the dialog box under the system material.<br/>Default value: **EdgeLightMode.EDGELIGHT_AUTO**<br/>**System API:** This is a system API. |
 
-<!--no_check-->

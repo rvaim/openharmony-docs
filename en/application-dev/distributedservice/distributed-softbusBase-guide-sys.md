@@ -4,8 +4,8 @@
 <!--Owner: @Lucky-M-->
 <!--Designer: @Lucky-M-->
 <!--Tester: @openharmony_ci-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=bb06d48ffd09cec15bac07e5655514b0f914eef4 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=d6cd4948ef4daf84d93739752de8b22048de6cd2 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 
@@ -35,8 +35,8 @@ Ensure that Bluetooth is enabled on the devices participating in perception.
 
 ### Setting Up the Environment
 
-1. Install [DevEco Studio](https://developer.huawei.com/consumer/en/download/deveco-studio) 4.1 or later on the development PC.
-2. Update the public SDK to API version 26.0.1 or later. For details, see [OpenHarmony SDK Upgrade Assistant](../tools/openharmony_sdk_upgrade_assistant.md).
+1. Install [DevEco Studio](https://developer.huawei.com/consumer/en/download/deveco-studio) 26.0.0 or later on the development PC.
+2. Update the full SDK to API version 26.0.1 or later. For details, see [OpenHarmony SDK Upgrade Assistant](../tools/openharmony-sdk-upgrade-assistant.md).
 3. Connect the test device to the development PC using a USB cable.
 4. Ensure that Bluetooth is enabled on the device.
 

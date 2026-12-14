@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to decode HDR images using the Image_NativeModule C APIs. Use the PixelMap or Picture decoding path to obtain HDR or SDR results, and obtain a GainMap to compose an HDR image for native processing."
+keywords: [HDR decoding, Image_NativeModule, high dynamic range, SDR, GainMap, Picture, HDR composition, dynamic range, JPEG]
+doctype: guide
+status: active
+---
+
 # Decoding HDR Images Using Image_NativeModule
 
 <!--Kit: Image Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=02a76210ad9a480aced53e2ee2f43b01791ed8f2 translatedAt=2026-07-22T07:46:59.942Z pushedAt=2026-07-22T08:40:50.510Z -->
+<!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 You can use `Image_NativeModule` to decode HDR images, obtain the dynamic range information of the decoding result, and process HDR images, SDR images, and `Picture` objects with `GainMap` auxiliary images based on service requirements.
 
@@ -98,7 +106,7 @@ When creating a Native C++ app in DevEco Studio, the generated project includes 
 
    <!-- @[define_hdrColorSpaceClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/imageKits.h) -->
 
-   ``` C
+   ``` C++
    class ImageHdrColorSpaceNative {
    public:
        OH_ImageSourceNative *source = nullptr;

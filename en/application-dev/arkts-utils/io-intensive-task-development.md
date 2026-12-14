@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Provides development guidance for I/O intensive tasks: the key to tasks such as frequent disk reads/writes and network communication lies in I/O efficiency. Using frequent system file reads/writes as an example, this guide demonstrates multi-threaded concurrent processing based on TaskPool to avoid blocking other tasks in the thread."
 keywords: [I/O intensive task, file read/write, disk I/O, network communication, TaskPool, multi-threaded concurrency, I/O efficiency]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:35:30.497Z pushedAt=2026-11-12T06:39:14.711Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:51:51.927Z pushedAt=2026-12-11T08:00:38.831Z nl=1 -->
 
 
 I/O intensive tasks are those requiring frequent I/O operations such as disk read/write and network communication. While asynchronous concurrency can address the thread blocking issue for single I/O tasks, it falls short in the case of I/O intensive tasks. This is where multithreaded concurrency comes into play.

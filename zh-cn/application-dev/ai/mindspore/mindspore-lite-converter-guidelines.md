@@ -38,7 +38,7 @@ MindSpore Lite AI模型部署流程是：
    - 系统环境：Linux x86_64，推荐使用Ubuntu 18.04.02LTS。
    - C++编译依赖：
      -  GCC >= 7.3.0
-     -  CMake >= 3.18.3
+     -  CMake >= 3.22.3
      -  Git >= 2.28.0
 
 2. 取[MindSpore Lite源码](https://gitcode.com/openharmony/third_party_mindspore)。MindSpore Lite完整源码位于：`mindspore-src/source/`。

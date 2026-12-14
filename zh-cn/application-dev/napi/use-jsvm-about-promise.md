@@ -18,6 +18,8 @@ status: active
 
 使用JSVM-API接口处理异步操作。异步操作是指需要一定时间才能完成的操作，例如从网络下载数据或读取大型文件。与同步操作不同，异步操作不会阻塞主线程，而是会在后台执行。当异步操作完成后，事件循环将把它放入任务队列中，等待主线程空闲时执行。
 
+从API版本18开始，支持通过[OH_JSVM_PromiseRegisterHandler](../reference/common/capi-jsvm-h.md#oh_jsvm_promiseregisterhandler)为Promise注册兑现或拒绝后的回调，等效于调用原生的`Promise.then()`或`Promise.catch()`。
+
 ## 基本概念
 
 Promise是JavaScript中用来处理异步操作的对象，Promise有pending（待定）、fulfilled（已兑现）和rejected（已拒绝）三种状态，Promise的初始状态是pending，resolve函数可以使其状态从pending变为fulfilled（已兑现），reject函数可以使其状态从pending变为rejected（已拒绝），一旦兑现或拒绝Promise的状态将不能更改。下面是一些基本概念：
