@@ -2628,8 +2628,8 @@ installFont(path: string): Promise&lt;void&gt;
 **示例：**
 
 ```ts
-import { systemManager } from '@kit.MDMKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { systemManager } from '@kit.MDMKit';
 
 // 需根据实际情况进行替换
 let fontPath: string = 'font_path';
@@ -2646,8 +2646,6 @@ uninstallFont(fullName: string): Promise&lt;void&gt;
 
 根据字体名称从系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
 
-可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取用户安装的字体列表数据。
-
 **起始版本：** 26.1.0
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
@@ -2660,7 +2658,7 @@ uninstallFont(fullName: string): Promise&lt;void&gt;
 
 | 参数名   | 类型     | 必填   | 说明    |
 | ----- | ------ | ---- | ----- |
-| fullName | string | 是    | 需要卸载的字体名称，可通过打开`.ttf`、`.ttc`和`.otf`字体文件获取。<br>字体名称区分大小写，请确保与实际字体名称完全一致。 |
+| fullName | string | 是    | 需要卸载的字体名称，可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取用户安装的字体列表数据。 |
 
 **返回值：**
 
@@ -2684,15 +2682,21 @@ uninstallFont(fullName: string): Promise&lt;void&gt;
 **示例：**
 
 ```ts
-import { systemManager } from '@kit.MDMKit';
+import { text } from '@kit.ArkGraphics2D';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { systemManager } from '@kit.MDMKit';
 
-// 需根据实际情况进行替换
-let fontName: string = 'font_name';
-systemManager.uninstallFont(fontName).then(() => {
-  console.info('Succeeded uninstallFont.');
+text.getSystemFontFullNamesByType(text.SystemFontType.INSTALLED).then((fontFullNames: Array<string>) => {
+  if (fontFullNames.length > 0) {
+    let fontName: string = fontFullNames[0];
+    systemManager.uninstallFont(fontName).then(() => {
+      console.info('Succeeded uninstallFont.');
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
+    });
+  }
 }).catch((err: BusinessError) => {
-  console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
+    console.error(`Failed to getSystemFontFullNamesByType. Code is ${err.code}, message is ${err.message}`);
 });
 ```
 
