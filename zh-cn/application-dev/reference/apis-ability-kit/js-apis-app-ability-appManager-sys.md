@@ -847,7 +847,7 @@ try {
 
 killProcessesByBundleName(bundleName: string, callback: AsyncCallback\<void>): void
 
-通过Bundle名称终止主应用的进程。使用callback异步回调。
+通过Bundle名称终止所有用户下主应用的进程。使用callback异步回调。
 
 > **说明：**
 >
@@ -909,7 +909,7 @@ try {
 
 killProcessesByBundleName(bundleName: string): Promise\<void>
 
-通过Bundle名称终止主应用的进程。使用Promise异步回调。
+通过Bundle名称终止所有用户下主应用的进程。使用Promise异步回调。
 
 > **说明：**
 >
