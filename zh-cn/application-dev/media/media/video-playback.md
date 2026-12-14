@@ -337,7 +337,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->
    
    ``` TypeScript
-   // 更换URL。
    let url = '';
    if (this.avPlayer == null) {
        return;
