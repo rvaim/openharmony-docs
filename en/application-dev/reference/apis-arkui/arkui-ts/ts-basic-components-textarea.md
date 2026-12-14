@@ -3635,3 +3635,4 @@ The display effect may vary depending on the device sizes and is for reference o
 
 ![textAreaOrphanCharOptimization](figures/textAreaOrphanCharOptimization.png)
 
+<!--no_check-->
