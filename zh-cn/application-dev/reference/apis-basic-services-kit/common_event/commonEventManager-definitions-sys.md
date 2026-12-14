@@ -884,6 +884,6 @@ PC场景在有扩展数据磁盘场景下，表示特定卷是否为可使用的
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.RECEIVE_SMS（该权限仅系统应用可申请）
+**订阅者所需权限：** ohos.permission.RECEIVE_MMS（该权限仅系统应用可申请）
 
 **取值：** "usual.event.SMS_WAPPUSH_RECEIVE_COMPLETED"
