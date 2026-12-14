@@ -53,6 +53,7 @@
 拖拽回调函数可以接收[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)对象。通过该对象发出拖拽事件，其中包含了拖拽行为的详细信息，以及拖出时组件向系统提供的数据等。
 
 通过[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)支持的get方法可以获取拖拽行为的详细信息。下表展示了在相应的拖拽回调中，这些get方法是否能够返回有效数据。
+
 | 回调事件 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop | onDragEnd |
 | - | - | - | - | - | - | - |
 | getData         |—|—|—|—| 支持 |—|
@@ -69,17 +70,23 @@
 | getDragSource       | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
 | isRemote            | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
 | getGlobalDisplayX/Y | 支持 | 支持 | 支持 | 支持 | 支持 |—|
-| behavior        |—|—|—|—|—| 支持 |
 
 [DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)支持相关set方法向系统传递信息，这些信息部分会影响系统对UI或数据的处理方式。下表列出了set方法应该在回调的哪个阶段执行才会被系统接收并处理。
+
 | 回调事件 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop |
 | - | - | - | - | - | - |
-| useCustomDropAnimation |—|—|—|—| 支持 |
 | setData                | 支持 |—|—|—|—|
 | setResult              | 支持，可通过set failed或cancel来阻止拖拽发起 | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd  | 支持，作为最终结果传递给onDragEnd |
 | setDataLoadParams      | 支持 |—|—|—|—|
-| behavior               |—| 支持 | 支持 | 支持 | 支持 |
 | setDragWindowVisible   | 支持，设置为false时拖拽发起跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示 | 支持 | 支持 | 不生效 | 不生效 |
+
+除上述方法外，[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)还提供了以下属性。下表列出了这些属性在相应拖拽回调中设置或读取时是否生效。
+
+| 属性 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop | onDragEnd |
+| - | - | - | - | - | - | - |
+| useCustomDropAnimation |—|—|—|—| 设置生效 |—|
+| autoHideComponentUniqueIds | 设置生效 |—|—|—|—|—|
+| dragBehavior |—| 设置生效 | 设置生效 | 设置生效 | 设置生效 | 读取有效 |
 
 ## 拖拽背板图
 
@@ -945,11 +952,11 @@ export struct DropAnimationExample {
    .onClick(() => {
      this.isSelectedGrid[idx] = !this.isSelectedGrid[idx];
      if (this.isSelectedGrid[idx]) {
-       let data: UDC.Image = new UDC.Image();
+       let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
        // '/resource/image.jpeg'需要替换为开发者所需的图像资源文件
        data.uri = '/resource/image.jpeg';
        if (!this.unifiedData) {
-         this.unifiedData = new UDC.UnifiedData(data);
+         this.unifiedData = new unifiedDataChannel.UnifiedData(data);
        }
        this.unifiedData.addRecord(data);
        this.numberBadge++;
@@ -965,11 +972,11 @@ export struct DropAnimationExample {
        this.numberBadge--;
        for (let i = 0; i < this.isSelectedGrid.length; i++) {
          if (this.isSelectedGrid[i] === true) {
-           let data: UDC.Image = new UDC.Image();
+           let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
            // '/resource/image.jpeg'需要替换为开发者所需的图像资源文件
            data.uri = '/resource/image.jpeg';
            if (!this.unifiedData) {
-             this.unifiedData = new UDC.UnifiedData(data);
+             this.unifiedData = new unifiedDataChannel.UnifiedData(data);
            }
            this.unifiedData.addRecord(data);
          }
@@ -1017,7 +1024,7 @@ export struct DropAnimationExample {
 
 ``` TypeScript
 import { image } from '@kit.ImageKit';
-import { unifiedDataChannel as UDC } from '@kit.ArkData';
+import { unifiedDataChannel } from '@kit.ArkData';
 import { dragController } from '@kit.ArkUI';
 
 @Entry
@@ -1081,11 +1088,11 @@ struct GridEts {
             if (this.isSelectedGrid[i] === false) {
               this.numberBadge++;
               this.isSelectedGrid[i] = true;
-              let data: UDC.Image = new UDC.Image();
+              let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
               // '/resource/image.jpeg'需要替换为开发者所需的图像资源文件
               data.uri = '/resource/image.jpeg';
               if (!this.unifiedData) {
-                this.unifiedData = new UDC.UnifiedData(data);
+                this.unifiedData = new unifiedDataChannel.UnifiedData(data);
               }
               this.unifiedData.addRecord(data);
               let gridItemName = 'grid' + i;
@@ -1122,11 +1129,11 @@ struct GridEts {
           .onClick(() => {
             this.isSelectedGrid[idx] = !this.isSelectedGrid[idx];
             if (this.isSelectedGrid[idx]) {
-              let data: UDC.Image = new UDC.Image();
+              let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
               // '/resource/image.jpeg'需要替换为开发者所需的图像资源文件
               data.uri = '/resource/image.jpeg';
               if (!this.unifiedData) {
-                this.unifiedData = new UDC.UnifiedData(data);
+                this.unifiedData = new unifiedDataChannel.UnifiedData(data);
               }
               this.unifiedData.addRecord(data);
               this.numberBadge++;
@@ -1142,11 +1149,11 @@ struct GridEts {
               this.numberBadge--;
               for (let i = 0; i < this.isSelectedGrid.length; i++) {
                 if (this.isSelectedGrid[i] === true) {
-                  let data: UDC.Image = new UDC.Image();
+                  let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
                   // '/resource/image.jpeg'需要替换为开发者所需的图像资源文件
                   data.uri = '/resource/image.jpeg';
                   if (!this.unifiedData) {
-                    this.unifiedData = new UDC.UnifiedData(data);
+                    this.unifiedData = new unifiedDataChannel.UnifiedData(data);
                   }
                   this.unifiedData.addRecord(data);
                 }
