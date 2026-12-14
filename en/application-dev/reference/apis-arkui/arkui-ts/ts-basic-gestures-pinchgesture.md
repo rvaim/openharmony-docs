@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=22f08c7b2a38a36648571dd50b7fc7eb8ad585b6 translatedAt=2026-12-09T11:36:15.988Z pushedAt=2026-12-14T10:40:25.405Z nl=1 -->
+<!-- md-trans-meta sourceCommit=22f08c7b2a38a36648571dd50b7fc7eb8ad585b6 translatedAt=2026-12-09T11:36:15.988Z pushedAt=2026-12-14T11:54:55.044Z nl=1 -->
 
 **PinchGesture** is used to trigger a pinch gesture, which is commonly used to implement scaling interactions for objects such as images and page content. By default, two fingers are used. You can use the **fingers** parameter to set the number of fingers involved in gesture calculation, with a value range of 2 to 5. The number of fingers that actually trigger the gesture can be greater than the value of the **fingers** parameter, but only the first fingers that touch down, equal in number to the **fingers** parameter value, are involved in gesture calculation. The minimum recognition distance is 5 vp. On devices that support mouse and keyboard input, the pinch gesture can also be triggered by pressing "Ctrl" and scrolling the mouse wheel.
 
@@ -16,7 +16,7 @@
 >  After a pinch gesture is successfully triggered, lift the fingers until the trigger conditions are no longer met. When the conditions are met again, the pinch gesture can be triggered again.
 
 
-## Interfaces
+## APIs
 
 ### PinchGesture
 

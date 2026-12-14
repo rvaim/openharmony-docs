@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=22f08c7b2a38a36648571dd50b7fc7eb8ad585b6 translatedAt=2026-12-09T11:31:02.146Z pushedAt=2026-12-14T10:17:57.972Z nl=1 -->
+<!-- md-trans-meta sourceCommit=22f08c7b2a38a36648571dd50b7fc7eb8ad585b6 translatedAt=2026-12-09T11:31:02.146Z pushedAt=2026-12-14T11:56:12.801Z nl=1 -->
 
 **LongPressGesture** is used to trigger a long press gesture. This gesture requires one or more fingers to be held down for a specified duration, which is 500 ms by default and can be adjusted using the **duration** parameter. This component is suitable for scenarios where component interaction needs to be triggered by a user's long press operation.
 
@@ -141,7 +141,7 @@ Registers the callback for long press gesture cancellation. This callback is tri
 
 | Name| Type                                      | Mandatory| Description                        |
 | ------ | ------------------------------------------ | ---- | ---------------------------- |
-| event  |  Callback\<[GestureEvent](ts-gesture-common.md#gestureevent)\> | Yes   | Callback invoked when the long press is cancel after the long press gesture is recognized successfully, used to receive the **GestureEvent** gesture event information. |
+| event  |  Callback\<[GestureEvent](ts-gesture-common.md#gestureevent)\> | Yes   | Callback invoked when the long press is canceled after the long press gesture is recognized successfully, used to receive the **GestureEvent** gesture event information. |
 
 ## Example
 

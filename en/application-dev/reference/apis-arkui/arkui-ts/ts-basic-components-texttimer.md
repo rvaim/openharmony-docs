@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester:@jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=34fe1d6e01c790d69a02ff62c7235fcb9e5f3dd8 translatedAt=2026-12-09T11:24:47.092Z pushedAt=2026-12-14T07:57:59.363Z nl=1 -->
+<!-- md-trans-meta sourceCommit=34fe1d6e01c790d69a02ff62c7235fcb9e5f3dd8 translatedAt=2026-12-09T11:24:47.092Z pushedAt=2026-12-14T11:53:17.230Z nl=1 -->
 
 **TextTimer** is a component that displays timing information in text format and controls the timer state. It supports both count-up and countdown modes and allows custom display formats. It is suitable for scenarios that need to show the passage of time, such as stopwatches and event countdowns. It is commonly used in countdown scenarios, such as exam countdowns, limited-time activities, and sports timing.
 
@@ -23,7 +23,7 @@ Not supported
 
 TextTimer(options?: TextTimerOptions)
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -33,7 +33,7 @@ TextTimer(options?: TextTimerOptions)
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| options | [TextTimerOptions](#texttimeroptions)| No | Component parameter that displays timing information through text and controls the timer state. Pass this parameter when you need to customize the timer configuration (for example, set the countdown switch, timing duration, initial time, controller, and so on); if it is not passed, the default configuration of TextTimerOptions is used.<br>The default value inherits from [TextTimerOptions](#texttimeroptions). |
+| options | [TextTimerOptions](#texttimeroptions)| No | Component parameters that display timing information through text and control the timer state. Pass this parameter when you need to customize the timer configuration (for example, set the countdown switch, timing duration, initial time, controller, and so on); if it is not passed, the default configuration of TextTimerOptions is used.<br>The default value inherits from [TextTimerOptions](#texttimeroptions). |
 
 ## TextTimerOptions
 
@@ -43,10 +43,10 @@ Sets the options used to build the **TextTimer** component.
 
 | Name  | Type    | Read-Only| Optional| Description                  |
 | ----------- | -------- | -------- | -------- | -------- |
-| isCountDown | boolean  | No  | Yes  | Countdown switch.<br>true: The timer counts down, for example, from 30 seconds to 0 seconds.<br>false: The timer counts up, for example, from 0 seconds to 30 seconds.<br>Default value: **false** <br>**Widget capability:** Since API version 10, this API is supported in ArkTS widgets.<br>**Atomic service API:** Since API version 11, this API is supported in atomic services. |
-| count       | number   | No  | Yes  | Initial time of the timer, in milliseconds. This parameter takes effect when isCountDown is true.<br>Default value: 60000<br>Value range: (0, 86400000), that is, no more than 24 hours. If the value is out of the range, the default value is used.<br>**Widget capability:** Since API version 10, this API is supported in ArkTS widgets.<br>**Atomic service API:** Since API version 11, this API is supported in atomic services. |
-| controller | [TextTimerController](#texttimercontroller) | No | Yes | Controller of the TextTimer, used to start, pause, and reset the timer programmatically. If this parameter is not passed, the timer can still be displayed normally but its state cannot be controlled through code.<br>**Widget capability:** Since API version 10, this API is supported in ArkTS widgets.<br>**Atomic service API:** Since API version 11, this API is supported in atomic services. |
-| startTime | number | No | Yes | Initial time of the timer in count-up mode. This parameter takes effect only when isCountDown is false.<br>Value range: [−2147483648, 2147483647].<br>Default value: 0 <br>Unit: ms <br>When the value is negative, the timer starts counting from the negative value and continues counting toward positive values after passing 0.<br>**Since:** 26.0.0 <br>**Model restriction:** This API can be used only in the stage model.<br>**Widget capability:** Since API version 26.0.0, this API is supported in ArkTS widgets.<br>**Atomic service API:** Since API version 26.0.0, this API is supported in atomic services. |
+| isCountDown | boolean  | No  | Yes  | Countdown switch.<br>**true**: The timer counts down, for example, from 30 seconds to 0 seconds.<br>**false**: The timer counts up, for example, from 0 seconds to 30 seconds.<br>Default value: **false** <br>**Widget capability:** This API is supported in ArkTS widgets since API version 10.<br>**Atomic service API:** This API is supported in atomic services since API version 11. |
+| count       | number   | No  | Yes  | Initial time of the timer, in milliseconds. This parameter takes effect when **isCountDown** is set to **true**.<br>Default value: **60000**<br>Value range: (0, 86400000), that is, no more than 24 hours. If the value is out of the range, the default value is used.<br>**Widget capability:** This API is supported in ArkTS widgets since API version 10.<br>**Atomic service API:** This API is supported in atomic services since API version 11. |
+| controller | [TextTimerController](#texttimercontroller) | No | Yes | Controller of **TextTimer**, used to start, pause, and reset the timer programmatically. If this parameter is not passed, the timer can still be displayed normally but its state cannot be controlled through code.<br>**Widget capability:** This API is supported in ArkTS widgets since API version 10.<br>**Atomic service API:** This API is supported in atomic services since API version 11. |
+| startTime | number | No | Yes | Initial time of the timer in count-up mode. This parameter takes effect only when **isCountDown** is set to **false**.<br>Value range: [−2147483648, 2147483647].<br>Default value: **0** <br>Unit: ms <br>When the value is negative, the timer starts counting from the negative value and continues counting toward positive values after passing **0**.<br>**Since:** 26.0.0 <br>**Model restriction:** This API can be used only in the stage model.<br>**Widget capability:** This API is supported in ArkTS widgets since API version 26.0.0.<br>**Atomic service API:** This API is supported in atomic services since API version 26.0.0. |
 
 ## Attributes
 
@@ -60,7 +60,7 @@ Sets the custom time format, which must contain at least one of the following ke
 
 The timer update frequency is processed based on the minimum unit of **format**. For example, when **format** is set to **'HH:mm'**, the update frequency is one minute. When a high-precision **format** (for example, one containing **SS**) is set, the intervals of the **onTimer** callback may be uneven.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -70,7 +70,7 @@ The timer update frequency is processed based on the minimum unit of **format**.
 
 | Name| Type  | Mandatory| Description                                  |
 | ------ | ------ | ---- | -------------------------------------- |
-| value  | string | Yes   | Custom time format displayed by the timer. It must contain at least one of the keywords HH, mm, ss, or SS.<br>Default value: 'HH:mm:ss.SS' |
+| value  | string | Yes   | Custom time format displayed by the timer. It must contain at least one of the keywords HH, mm, ss, or SS.<br>Default value: **'HH:mm:ss.SS'** |
 
 
 ### fontColor
@@ -79,7 +79,7 @@ fontColor(value: ResourceColor)
 
 Sets the font color.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -97,7 +97,7 @@ fontSize(value: Length)
 
 Sets the font size.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -107,7 +107,7 @@ Sets the font size.
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
-| value  | [Length](ts-types.md#length) | Yes  | Font size.<br>Default value: 16fp<br>When value is of the number type in Length, the unit is fp. When value is of the string type in Length, if the set value does not start with a digit, it is processed as 0fp; if the set value starts with a digit, and the content after the digit contains characters other than [pixel units](ts-pixel-units.md) (such as letters and special symbols), the numeric part at the beginning of the string is used, with the unit being fp.<br>For example, when the set value is "abc", the value is 0fp; when the set value is "10vp", the value is 10vp; when the set value is "10vp11abc", the value is 10fp. Percentage strings are not supported. |
+| value  | [Length](ts-types.md#length) | Yes  | Font size.<br>Default value: **16fp**<br>When the value is of the number type in **Length**, the unit is fp. When the value is of the string type in **Length**, if the set value does not start with a digit, it is processed as **0fp**; if the set value starts with a digit, and the content after the digit contains characters other than [pixel units](ts-pixel-units.md) (such as letters and special symbols), the numeric part at the beginning of the string is used, with the unit being fp.<br>For example, when the set value is **"abc"**, the value is **0fp**; when the set value is **"10vp"**, the value is **10vp**; when the set value is **"10vp11abc"**, the value is **10fp**. Percentage strings are not supported. |
 
 ### fontStyle
 
@@ -115,7 +115,7 @@ fontStyle(value: FontStyle)
 
 Sets the font style.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -133,7 +133,7 @@ fontWeight(value: number | FontWeight | ResourceStr)
 
 Sets the font weight of the text. If the value is too large, the text in different fonts may be truncated.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -143,7 +143,7 @@ Sets the font weight of the text. If the value is too large, the text in differe
 
 | Name| Type | Mandatory| Description     |
 | ------ | ---------- | ------ | ----------------- |
-| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Font weight of the text. For the number type, the value range is [100, 900], with an interval of 100. A larger value indicates a heavier font weight. The default value for a number outside the value range is 400. For the [ResourceStr](ts-types.md#resourcestr) type, only the string form of the number value is supported, for example, "400", as well as "bold", "bolder", "lighter", "regular", and "medium", which correspond to the respective enum values in FontWeight.<br>Default value: FontWeight.Normal <br>Since API version 20, the Resource type is supported.|
+| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Font weight of the text. For the number type, the value range is [100, 900], with an interval of 100. A larger value indicates a heavier font weight. The default value for a number outside the value range is **400**. For the [ResourceStr](ts-types.md#resourcestr) type, only the string form of the number value is supported, for example, **"400"**, as well as **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the respective enumerated values in **FontWeight**.<br>Default value: **FontWeight.Normal** <br>The Resource type is supported since API version 20.|
 
 ### fontFamily
 
@@ -151,7 +151,7 @@ fontFamily(value: ResourceStr)
 
 Sets the font family.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -161,7 +161,7 @@ Sets the font family.
 
 | Name| Type                                  | Mandatory| Description                                                        |
 | ------ | -------------------------------------- | ---- | ------------------------------------------------------------ |
-| value  | [ResourceStr](ts-types.md#resourcestr) | Yes  | Font family. The default font is **'HarmonyOS Sans'**.<br>The 'HarmonyOS Sans' font and [registered custom fonts](../js-apis-font.md) are supported for applications.<br>Only the 'HarmonyOS Sans' font is supported for widgets.|
+| value  | [ResourceStr](ts-types.md#resourcestr) | Yes  | Font family. The default font is **'HarmonyOS Sans'**.<br>The **'HarmonyOS Sans'** font and [registered custom fonts](../js-apis-font.md) are supported for applications.<br>Only the **'HarmonyOS Sans'** font is supported for widgets.|
 
 ### textShadow<sup>11+</sup>
 
@@ -211,7 +211,7 @@ onTimer(event:&nbsp;(utc:&nbsp;number,&nbsp;elapsedTime:&nbsp;number)&nbsp;=&gt;
 
 Triggered when the time text changes. This event is not triggered in the locked-screen state or the application background state. When the component is invisible (not in the locked-screen state or the application background state), the UI time change stops, but this event is still triggered normally. When a high-precision [format](#format) (**SS**) is set, the callback intervals may be uneven, and the time intervals between two adjacent callbacks may differ.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -228,7 +228,7 @@ Triggered when the time text changes. This event is not triggered in the locked-
 
 Defines the controller for controlling the **TextTimer** component. A **TextTimer** component can only be bound to one controller, and the relevant commands can only be called after the component has been created. A **TextTimerController** can control only the last **TextTimer** component bound to it.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -246,7 +246,7 @@ constructor()
 
 A constructor used to create a **TextTimerController** object.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -258,7 +258,7 @@ start()
 
 Starts the timer. This API must be called after the **TextTimer** component is created and the controller is bound.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -270,7 +270,7 @@ pause()
 
 Pauses the timer. This API must be called after the component is created.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -282,7 +282,7 @@ reset()
 
 Resets the timer. This API must be called after the component is created.
 
-**Widget capability**: Since API version 10, this API is supported in ArkTS widgets.
+**Widget capability**: This API is supported in ArkTS widgets since API version 10.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -300,11 +300,11 @@ You need a custom class to implement the **ContentModifier** API.
 
 | Name| Type   |  Read-Only |  Optional  |  Description             |
 | ------ | ------ | ------ | ------ |-------------------------------- |
-| count | number | No | No | Initial time of the timer, in milliseconds. This parameter takes effect when isCountDown is set to true.<br>Default Value: 60000<br>Value Range: (0, 86400000), that is, no more than 24 hours. If the value is out of the range, the default value is used.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
-| isCountDown | boolean | No | No | Whether to count down.<br>true: The timer counts down, for example, from 30 seconds~0 seconds; false: The timer counts up, for example, from 0 seconds~30 seconds.<br>Default Value: false<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
-| started | boolean | No | No | Whether the timer has started.<br>true: The timer has started; false: The timer has not started.<br>Default Value: false<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
-| elapsedTime | number | No | No | Elapsed time of the timer, in the minimum unit of the configured format.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
-| startTime | number | No | Yes | Initial time of the timer in the count-up mode. This parameter takes effect only when isCountDown is set to false.<br>Value Range: [-2147483648, 2147483647]. Negative values are supported.<br>Default Value: 0<br>Unit: ms<br>When the value is negative, the timer starts counting from the negative value, passes 0, and then continues counting toward positive values.<br>**Since:** 26.0.0<br>**Atomic service API:** Since API version 26.0.0, this API is supported in atomic services. |
+| count | number | No | No | Initial time of the timer, in milliseconds. This parameter takes effect when **isCountDown** is set to **true**.<br>Default value: **60000**<br>Value range: (0, 86400000), that is, no more than 24 hours. If the value is out of the range, the default value is used.<br>**Atomic service API:** This API is supported in atomic services since API version 12. |
+| isCountDown | boolean | No | No | Whether to count down.<br>**true**: The timer counts down, for example, from 30 seconds to 0 seconds; **false**: The timer counts up, for example, from 0 seconds to 30 seconds.<br>Default value: false<br>**Atomic service API:** This API is supported in atomic services since API version 12. |
+| started | boolean | No | No | Whether the timer has started.<br>**true**: The timer has started; **false**: The timer has not started.<br>Default value: **false**<br>**Atomic service API:** This API is supported in atomic services since API version 12. |
+| elapsedTime | number | No | No | Elapsed time of the timer, in the minimum unit of the configured format.<br>**Atomic service API:** This API is supported in atomic services since API version 12. |
+| startTime | number | No | Yes | Initial time of the timer in the count-up mode. This parameter takes effect only when isCountDown is set to false.<br>Value range: [-2147483648, 2147483647]. Negative values are supported.<br>Default value: **0**<br>Unit: ms<br>When the value is negative, the timer starts counting from the negative value, passes 0, and then continues counting toward positive values.<br>**Since:** 26.0.0<br>**Atomic service API:** This API is supported in atomic services since API version 26.0.0. |
 
 ## Example
 ### Example 1: Implementing a Text Timer with Start, Pause, and Reset Buttons
