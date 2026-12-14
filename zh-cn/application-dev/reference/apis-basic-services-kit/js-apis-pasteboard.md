@@ -49,20 +49,24 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
 | FILE | 0 | 表示虚拟文件类型。[VirtualFileItem](#virtualfileitem)的type取该值。 |
-| DIR | 1 | 表示虚拟目录类型。[VirtualDirItem](#virtualdiritem)的type取该值。 |
+| DIR | 1 | 表示虚拟文件夹类型。[VirtualDirItem](#virtualdiritem)的type取该值。 |
 
 ## VirtualBaseItem
 
-表示虚拟文件和虚拟目录条目的公共基类。
+表示虚拟文件和虚拟文件夹条目的公共基类。
 
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 ### 属性
 
@@ -72,9 +76,9 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| name | string | 否 | 否 | 文件名或目录名。 |
+| name | string | 否 | 否 | 文件名或文件夹名。 |
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型。[VirtualFileItem](#virtualfileitem)的type为[FILE](#virtualitemtype)，[VirtualDirItem](#virtualdiritem)的type为[DIR](#virtualitemtype)。 |
-| modifyTime | Date | 否 | 否 | 最后一次修改时间。 |
+| modifyTime | Date | 否 | 否 | 最后修改时间。 |
 
 ## VirtualFileItem
 
@@ -86,6 +90,8 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 ### 属性
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
@@ -96,17 +102,19 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | -------- | -------- | -------- | -------- | -------- |
 | id | string | 否 | 否 | 虚拟文件的唯一标识。复制端在**onStat**、**onRead**、**onCancel**回调中通过该标识定位待处理的虚拟文件。 |
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[FILE](#virtualitemtype)。 |
-| size | long | 否 | 是 | 文件大小，单位为字节。该参数可选。若不指定，则复制端必须在**onStat**回调中返回文件大小。 |
+| size | number | 否 | 是 | 文件大小，单位为字节。该参数可选。若不指定，则复制端必须在**onStat**回调中返回文件大小。 |
 
 ## VirtualDirItem
 
-表示虚拟目录的元数据，继承自[VirtualBaseItem](#virtualbaseitem)。通过嵌套的subItems可以描述目录树。
+表示虚拟文件夹的元数据，继承自[VirtualBaseItem](#virtualbaseitem)。通过嵌套的subItems可以描述文件夹树。
 
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 ### 属性
 
@@ -117,7 +125,7 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[DIR](#virtualitemtype)。 |
-| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 目录的子条目。该参数可选。 |
+| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 文件夹的子节点。该参数可选。 |
 
 ## VirtualFileOnStat
 
@@ -131,15 +139,25 @@ type VirtualFileOnStat = (id: string) =&gt; Promise&lt;[VirtualFileItem](#virtua
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | id | string | 是 | 待查询的虚拟文件的唯一标识。 |
 
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;[VirtualFileItem](#virtualfileitem)&gt; | Promise对象，返回虚拟文件的元数据对象。 |
+
 ## VirtualFileOnRead
 
-type VirtualFileOnRead = (id: string, offset: long, length: int) =&gt; Promise&lt;Uint8Array&gt;
+type VirtualFileOnRead = (id: string, offset: number, length: number) =&gt; Promise&lt;Uint8Array&gt;
 
-用于按需读取指定虚拟文件内容的回调类型。粘贴端读取文件内容时，剪贴板通过该回调向复制端按需获取指定区间的数据，从而实现流式读取。
+用于按需读取指定虚拟文件内容的回调类型。
 
 **起始版本：** 26.1.0
 
@@ -147,17 +165,27 @@ type VirtualFileOnRead = (id: string, offset: long, length: int) =&gt; Promise&l
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | id | string | 是 | 待读取的虚拟文件的唯一标识。 |
-| offset | long | 是 | 读取的起始位置，单位为字节。 |
-| length | int | 是 | 读取的数据长度，单位为字节。 |
+| offset | number | 是 | 读取的起始位置，单位为字节。 |
+| length | number | 是 | 读取的数据长度，单位为字节。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;Uint8Array&gt; | Promise对象，返回从offset开始、长度为length的虚拟文件数据。 |
 
 ## VirtualFileOnCancel
 
 type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&gt;
 
-用于取消指定虚拟文件操作的回调类型。粘贴操作取消时，剪贴板通过该回调通知复制端停止相应文件的数据读取。
+用于取消指定虚拟文件操作的回调类型。
 
 **起始版本：** 26.1.0
 
@@ -165,13 +193,23 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | idList | Array&lt;string&gt; | 是 | 待取消操作的虚拟文件的唯一标识列表。 |
 
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
 ## VirtualFileInfo
 
-表示虚拟文件信息，用于流式文件复制。应用通过[createData](#pasteboardcreatedata9)（MIME类型须为[MIMETYPE_TEXT_URI](#常量)）、[createRecord](#pasteboardcreaterecord9)或[addEntry](#addentry14)传入VirtualFileInfo后调用setData，即可完成流式文件复制，无需将文件内容完整放入剪贴板。
+表示虚拟文件信息，用于流式文件复制。应用通过[createData](#pasteboardcreatedata9)（MIME类型须为[MIMETYPE_TEXT_URI](#常量)）、[createRecord](#pasteboardcreaterecord9)、[addRecord](#addrecord9)或[addEntry](#addentry14)传入VirtualFileInfo后调用setData，即可完成流式文件复制，无需将文件内容完整放入剪贴板。
 
 虚拟文件URI由系统在调用setData等复制接口将数据写入剪贴板时生成。通过createData等方式刚创建的PasteData对象中尚未生成虚拟文件URI，须通过[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中，才能获取到有效的虚拟文件URI。
 
@@ -181,6 +219,8 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 ### 属性
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
@@ -189,7 +229,7 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | 否 | 否 | 虚拟文件或虚拟目录的元数据。 |
+| itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | 否 | 否 | 虚拟文件或虚拟文件夹的元数据。 |
 | onStat | [VirtualFileOnStat](#virtualfileonstat) | 否 | 是 | 获取指定虚拟文件元数据的回调。该参数可选。若不指定，当itemInfo为[VirtualFileItem](#virtualfileitem)时，须在复制时通过**size**指定文件大小。 |
 | onRead | [VirtualFileOnRead](#virtualfileonread) | 否 | 否 | 按需读取指定虚拟文件内容的回调。 |
 | onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | 否 | 否 | 取消指定虚拟文件操作的回调。 |
@@ -231,7 +271,7 @@ systemPasteboard.setData(data).then(() => {
 });
 ```
 
-**示例2：** 复制端复制虚拟目录（含子文件和子目录）。
+**示例2：** 复制端复制虚拟文件夹（含子文件和子文件夹）。
 
 ```ts
 import { pasteboard } from '@kit.BasicServicesKit';
