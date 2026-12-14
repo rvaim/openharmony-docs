@@ -4,7 +4,7 @@
 <!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
-<!--Adviser: @Brillianry_Rui-->
+<!--Adviser: @Brilliantry_Rui-->
 <!-- md-trans-meta sourceCommit=6c0164994a10a14b136207cb5de4395e12d7718e translatedAt=2026-12-11T07:03:11.402Z pushedAt=2026-12-11T08:51:57.211Z nl=1 -->
 
 A touchpad raw event is triggered when the user touches the touchpad. It can be used to obtain information such as the percentage position of contact points on the touchpad, the contact point phase, and the touchpad device size. This event is independent of touch, mouse, axis, or system gesture events.It applies to scenarios where the raw contact point data of the touchpad needs to be handled directly and custom touchpad interaction needs to be implemented.
