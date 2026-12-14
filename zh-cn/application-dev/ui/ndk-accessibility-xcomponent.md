@@ -92,7 +92,8 @@
 
 3. 三方框架需要实现如下回调函数。
 
-- 基于指定的节点，查询所需的节点信息
+- 基于指定的节点，查询所需的节点信息。
+
   > **说明：**
   >
   > - 当无障碍系统传入的elementId为-1时，代表其约定的“根节点标识”。三方框架需将该外部标识，映射为自身内部节点树中唯一根节点的ID，以便无障碍系统正确定位到框架的根节点。
@@ -243,7 +244,7 @@
    }
    ```
 
-- 基于指定的节点，查询下一个可聚焦的无障碍节点
+- 基于指定的节点，查询下一个可聚焦的无障碍节点。
 
    <!-- @[abilitycap_three_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AccessibilityCapi/entry/src/main/cpp/manager/AccessibilityManager.cpp) -->
    
@@ -305,7 +306,7 @@
    }
    ```
 
-- 基于指定的节点，查询满足指定组件文本内容的节点信息
+- 基于指定的节点，查询满足指定组件文本内容的节点信息。
 
    <!-- @[abilitycap_four_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AccessibilityCapi/entry/src/main/cpp/manager/AccessibilityManager.cpp) -->
    
@@ -322,7 +323,7 @@
    }
    ```
 
-- 基于指定的节点，查询已经聚焦的节点信息
+- 基于指定的节点，查询已经聚焦的节点信息。
 
    <!-- @[abilitycap_five_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AccessibilityCapi/entry/src/main/cpp/manager/AccessibilityManager.cpp) -->
    
@@ -339,7 +340,7 @@
    }
    ```
 
-- 基于指定的节点，执行指定的操作
+- 基于指定的节点，执行指定的操作。
 
    <!-- @[abilitycap_six_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AccessibilityCapi/entry/src/main/cpp/manager/AccessibilityManager.cpp) -->
    
@@ -456,7 +457,7 @@
    }
    ```
 
-- 基于指定的节点，获取当前文本组件的光标位置
+- 基于指定的节点，获取当前文本组件的光标位置。
 
    <!-- @[abilitycap_eight_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AccessibilityCapi/entry/src/main/cpp/manager/AccessibilityManager.cpp) -->
    

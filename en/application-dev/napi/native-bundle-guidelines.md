@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Describes how to use the Native Bundle C/C++ APIs to obtain information about the calling app, including app information, appId, appIdentifier, entry information, device type, debug mode, and metadata."
+keywords: [NativeBundle, NDK, OH_NativeBundle, appId, appIdentifier, app information, device type, debug mode]
+doctype: guide
+status: active
+---
 # Native Bundle Development
 
 <!--Kit: Ability Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-11-09T08:52:17.313Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## When to Use
 

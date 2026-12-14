@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the Array, Map, Set, TypedArray, and other types of the ArkTS shared container (@arkts.collections) and their reference passing mechanism across concurrent instances, suitable for high-performance transfer of large amounts of data in multithreaded scenarios such as TaskPool and Worker, and compares their behavioral differences with native APIs."
 keywords: [shared container, ArkTS container set, arkts.collections, Sendable, Array, Map, ArrayBuffer, cross-thread data transfer, reference passing, async lock, fail-fast, behavioral difference comparison]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:15:01.945Z pushedAt=2026-11-09T08:49:57.459Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:29:55.158Z pushedAt=2026-12-11T03:14:36.576Z nl=1 -->
 
 ## ArkTS Collections
 

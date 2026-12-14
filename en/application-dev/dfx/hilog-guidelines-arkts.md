@@ -6,9 +6,10 @@
 <!--Designer: @milkbread123-->
 <!--Tester: @yufeifei-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=dc655e6395c7b7043d69f321d97f334b4b91f3b5 translatedAt=2026-07-30T03:02:29.931Z pushedAt=2026-07-30T08:28:05.895Z -->
+<!-- md-trans-meta sourceCommit=d758582f41a05c3fa1602801ef902c9f3473f3f9 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 During application development, you can log from application's key code. Through logs, you can find out how the application is running. For example, the logs can tell you whether the application is running properly, and whether the code execution sequence and logic branch are correct.
+
 
 To print logs, you can use HiLog or Console APIs. This topic focuses on how to use HiLog APIs. For details about the Console APIs, see [Console](../reference/common/js-apis-logs.md).
 
@@ -108,7 +109,6 @@ Add a tap event to the button so that a log is printed when the button is tapped
    The sample code is as follows:
 
    <!-- @[HiLog_ArkTS](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/Hilog/entry/src/main/ets/pages/Index.ets) -->
-
    ``` TypeScript
    import { hilog } from '@kit.PerformanceAnalysisKit';
    // ...
@@ -166,7 +166,7 @@ Add a tap event to the button so that a log is printed when the button is tapped
              .height('5%')
              // Bind the onClick event to the button. When the button is tapped, a log is printed. Note: A release HAP package cannot print DEBUG-level logs by default.
              .onClick(() => {
-               // Set the log output type to SHARE_SANDBOX_WITH_CONSOLE to output to both the public sandbox and the console.
+               // Set the log output type. SHARE_SANDBOX_WITH_CONSOLE sends logs to both the shared sandbox and the console.
                hilog.setOutputType(hilog.OutputType.SHARE_SANDBOX_WITH_CONSOLE);
                let lastType = hilog.getOutputType();
                hilog.info(0xFF00, 'testTag', 'current log type:%{public}d', lastType);

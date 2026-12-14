@@ -9,7 +9,7 @@
 ## 概述
 
 <!--RP1-->
-在状态管理框架的迭代演进中，先后推出了[状态管理V1](./arkts-state.md)（简称V1）和[状态管理V2](./arkts-new-local.md)（简称V2）。V1侧重于组件层级的状态管理，例如，需要开发者通过[\@ObjectLink](./arkts-observed-and-objectlink.md)逐层拆解嵌套类以使深层次数据具备观测能力。V2则实现了能力升级，增强了对数据对象的深度观察与管理能力，例如，V2的[\@Monitor](./arkts-new-monitor.md)不仅能够感知变化后的数据，还能获取变化前的数据。通过V2版本，开发者可以更灵活地操控数据与状态，实现更高效的UI刷新，提升开发体验与应用性能。
+在状态管理框架的迭代演进中，先后推出了[状态管理V1](./arkts-state-management-overview.md#状态管理v1)（简称V1）和[状态管理V2](./arkts-state-management-overview.md#状态管理v2)（简称V2）。V1侧重于组件层级的状态管理，例如，需要开发者通过[\@ObjectLink](./arkts-observed-and-objectlink.md)逐层拆解嵌套类以使深层次数据具备观测能力。V2则实现了能力升级，增强了对数据对象的深度观察与管理能力，例如，V2的[\@Monitor](./arkts-new-monitor.md)不仅能够感知变化后的数据，还能获取变化前的数据。通过V2版本，开发者可以更灵活地操控数据与状态，实现更高效的UI刷新，提升开发体验与应用性能。
 <!--RP1End-->
 
 <!--RP2-->
@@ -17,7 +17,7 @@
 <!--RP2End-->
 
 
-## V1V2使用指引
+## V1与V2使用指引
 
 针对V1与V2的使用，建议依据应用需求选择。鉴于V2为V1的增强版本，且正持续迭代优化，功能上更推荐新开发时使用。主要参考策略如下：
 
@@ -39,7 +39,7 @@
 | -------- | -------- | -------- |
 | [\@Component](./arkts-create-custom-components.md#component) | [\@ComponentV2](./arkts-create-custom-components.md#componentv2) | \@Component为搭配V1状态变量使用的自定义组件装饰器。<br/>\@ComponentV2为搭配V2状态变量使用的自定义组件装饰器。 |
 | [\@State](./arkts-state.md) | 无外部初始化：[\@Local](./arkts-new-local.md)<br/>外部初始化一次：[\@Param](./arkts-new-param.md)、[\@Once](./arkts-new-once.md) | \@State和\@Local类似都是数据源的概念，在不需要外部传入初始化时，可直接迁移。如果需要外部传入初始化，则可以迁移为\@Param \@Once。详情见迁移场景--[\@State->\@Local](./arkts-v1-v2-migration-inner-component.md#state---local)。如果使用滚动组件关联的[WaterFlowSections](../../reference/apis-arkui/arkui-ts/ts-container-waterflow.md#waterflowsections12)/[ChildrenMainSize](../../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#childrenmainsize12对象说明)，需要使用[makeObserved](./arkts-new-makeObserved.md)，详情见迁移场景--[滚动组件](./arkts-v1-v2-migration-inner-object.md#滚动组件)。 |
-| [\@Prop](./arkts-prop.md) | [\@Param](./arkts-new-param.md) | \@Prop和\@Param类似都是自定义组件参数的概念。当输入参数为复杂类型时，\@Prop为深拷贝，\@Param为引用。详情见迁移场景--[@Prop -> @Param](./arkts-v1-v2-migration-inner-component.md#prop---param)。 |
+| [\@Prop](./arkts-prop.md) | [\@Param](./arkts-new-param.md) | \@Prop和\@Param类似都是自定义组件参数的概念。当输入参数为对象类型和内置类型（Array、Map、Set、Date）时，\@Prop为深拷贝，\@Param为引用。详情见迁移场景--[@Prop -> @Param](./arkts-v1-v2-migration-inner-component.md#prop---param)。 |
 | [\@Link](./arkts-link.md) | [\@Param](./arkts-new-param.md)、[@Event](./arkts-new-event.md) | \@Link是框架自己封装实现的双向同步，对于V2开发者可以通过\@Param\@Event自己实现双向同步。详情见迁移场景--[\@Link -> \@Param/\@Event](./arkts-v1-v2-migration-inner-component.md#link---paramevent)。 |
 | [\@Observed](./arkts-observed-and-objectlink.md) | [\@ObservedV2](./arkts-new-observedV2-and-trace.md) | 表明当前对象为可观察对象。但两者能力并不相同。<br/>\@Observed可观察第一层的属性，需要搭配[\@ObjectLink](./arkts-observed-and-objectlink.md)使用才能生效。<br/>\@ObservedV2本身无观察能力，仅代表当前class可被观察，如果要观察其属性，需要搭配\@Trace使用。详情见迁移场景---[@ObjectLink/@Observed/@Track -> @ObservedV2/@Trace](./arkts-v1-v2-migration-inner-class.md#objectlinkobservedtrack---observedv2trace)。 |
 | [\@ObjectLink](./arkts-observed-and-objectlink.md) | [\@ObservedV2](./arkts-new-observedV2-and-trace.md)、[\@Trace](./arkts-new-observedV2-and-trace.md) | 直接兼容，\@ObjectLink需要被\@Observed装饰的class的实例初始化，主要应用于观察嵌套类场景。在状态管理V2中可以使用\@ObservedV2\@Trace。详情见迁移场景---[@ObjectLink/@Observed/@Track -> @ObservedV2/@Trace](./arkts-v1-v2-migration-inner-class.md#objectlinkobservedtrack---observedv2trace)。 |

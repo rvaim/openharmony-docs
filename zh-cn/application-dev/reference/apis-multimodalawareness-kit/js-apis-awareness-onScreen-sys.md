@@ -147,6 +147,10 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |PrivacyWindow|监听是否有隐私窗口。<br> **起始版本：** 26.1.0|
     |ModalDialog|监听是否有系统模态弹窗。<br> **起始版本：** 26.1.0|
     |SystemNotification|监听是否有系统通知。<br> **起始版本：** 26.1.0|
+    |MagicPointerClick|灵动光标点选，获取点选区域内的感知信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的灵动光标能力，否则返回错误码34000001。<br> **起始版本：** 26.1.0|
+    |MagicPointerAreaSelect|灵动光标框选，获取框选区域内的感知信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的灵动光标能力，否则返回错误码34000001。<br> **起始版本：** 26.1.0|
+    |SceneModel|调用场景分类模型。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等灵动光标能力项使用，单独请求返回错误码34000001。<br> **起始版本：** 26.1.0|
+    |FullScreenshot|获取全屏截图。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等灵动光标能力项使用，单独请求返回错误码34000001。<br> **起始版本：** 26.1.0|
 
   * groupId支持能力列表<br>
     按业务场景预设的一组能力集合。可统一订阅业务场景，如下：
@@ -162,6 +166,7 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |StateAwareness|PrivacyWindow|监听是否有隐私窗口。|
     |StateAwareness|ModalDialog|监听是否有系统模态弹窗。|
     |StateAwareness|SystemNotification|监听是否有系统通知。|
+    |MagicPointer|无|灵动光标悬停感知。|
 
 ## OnscreenAwarenessOptions<sup>23+</sup>
 
@@ -420,7 +425,7 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、2in1、PC中可正常调用（2in1、PC设备下需满足groupId为MagicPointer），在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
  
@@ -470,6 +475,29 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
    }
    ```
 
+**MagicPointer（灵动光标悬停感知）示例**：
+
+需设置groupId为'MagicPointer'。订阅成功后，鼠标悬停命中页面组件时会触发回调，返回命中信息
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  groupId: 'MagicPointer'
+}
+
+try {
+  onScreen.subscribe(onscreenAwarenessCap, (info: onScreen.OnscreenAwarenessInfo[]) => {
+    if (info[0]?.items != undefined) {
+      for (const item of info[0].items) {
+        console.info(`MagicPointer type: ${item.itemInfo.type}, componentId: ${item.itemInfo.componentId}, `
+          + `componentBounds: ${item.itemInfo.componentBounds}`);
+      }
+    }
+  });
+} catch (err) {
+  console.error(`subscribe failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## onScreen.unsubscribe<sup>23+</sup>
 
 unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwarenessInfo[]&gt;): void
@@ -483,7 +511,7 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用（2in1、PC设备下需满足groupId为MagicPointer），在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -519,6 +547,22 @@ try {
   onScreen.unsubscribe(onscreenAwarenessCap, (info: onScreen.OnscreenAwarenessInfo[]) => {
     console.info(`unsubscribe resultCode: ${info[0].resultCode}`);
   });
+} catch (err) {
+  console.error(`unsubscribe failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+**MagicPointer（关闭灵动光标悬停感知）示例**：
+
+需设置groupId为'MagicPointer'。解订阅成功后，会停止触发回调。
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  groupId: 'MagicPointer'
+}
+
+try {
+  onScreen.unsubscribe(onscreenAwarenessCap);
 } catch (err) {
   console.error(`unsubscribe failed, Code: ${err.code}, message: ${err.message}`);
 }
@@ -769,19 +813,19 @@ try {
 import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   capList: [
-    'InjectEvent',    // （必填字段）注入事件能力：表示当前业务需要使用事件注入（如按键、点击、返回等系统事件注入）。
+    'InjectEvent',    // （必填字段）注入事件能力：表示当前业务需要使用事件注入（如按键、点击、返回等系统事件注入，或进行控件级/窗口级指令注入）。
   ]
 }
 
 let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
   parameters: {
-     // （必填字段）注入事件命令，用于向系统注入按键/操作事件。
+     // （必填字段）注入事件命令，用于向系统注入按键/操作事件，或进行控件级/窗口级指令注入。
     "InjectEvent": {
-       // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含组件类型、执行动作、参数。
-      "injectEvent": '{"componentType":"","action":"back","params":{}}',
-      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
-      "windowId": 1,      // （可选）窗口ID：指定注入事件的目标窗口，必须大于等于1。
-      "displayId": -1     // （可选）显示设备ID：-1表示使用默认显示设备。
+       // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含执行动作和参数。
+      "injectEvent": '{"action":"click","params":{}}',
+      "compId": ["76bb84e194ba634a"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
+      "windowId": 1009,   // （可选）窗口ID：指定注入事件的目标窗口。
+      "displayId": -1     // （可选）显示设备ID：指定注入事件的目标显示设备。
     }
   }
 }
@@ -874,6 +918,78 @@ try {
   console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
 }
 ```
+**InjectEvent 示例字段说明**：
+
+当 `capList` 包含 `InjectEvent` 时，`parameters` 中 `"InjectEvent"` 对象用于向系统注入按键/点击/滚轮/移动等屏幕事件。该对象必须包含 `injectEvent` 字段（JSON 字符串格式，描述具体动作），其余字段用于指定注入目标。
+
+| 字段名 | 类型  | 必填  | 说明  |
+| --- | --- | --- | --- |
+| injectEvent | string | 是   | 注入事件的具体内容：JSON 字符串格式，包含 action、params。 |
+| compId | string[] | 否   | 目标组件 ID 数组：控件级为控件 Id，窗口级事件是 `["-1"]`。 |
+| windowId | number | 否   | 窗口 ID：指定注入事件的目标窗口。 |
+| displayId | number | 否   | 显示设备ID：指定注入事件的目标显示设备，-1表示默认显示设备。 |
+
+**窗口级支持的 action 一览**：
+| 字段名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| click | string | 是 | 鼠标点击（左/中/右/前进/后退键）、click count、modifier key；关键参数：coordinates、button、click_count、modifier |
+| press_key | string | 是 | 单键 / 组合键、按下时长；关键参数：key、hold_ms |
+| wheel_scroll | string | 是 | 滚轮滚动格数（引擎换算角度）、modifier；关键参数：delta、modifier、coordinates |
+| press_and_move | string | 是 | 从 (x, y) 移动到 (x1, y1)，窗口内坐标，触控/鼠标方式；关键参数：from、to、input_type |
+
+**窗口级ts示例**：
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  capList: [
+    'InjectEvent',  
+  ]
+};
+let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "InjectEvent": {
+      "injectEvent": '{"action":"click","params":{"action_info":{"mode":"auto","coordinates":{"x1":640,"y1":360},"button":"left","click_count":1,"modifier":["ctrl","alt"]}}}',
+      "compId": ["-1"],    
+      "windowId":1009,     
+      "displayId": -1 
+    }
+  }
+};
+try {
+  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.interact(onscreenAwarenessCap, onscreenAwarenessOptions);
+  console.info(`interact resultCode: ${info[0].resultCode}`);
+} catch (err) {
+  console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+**控件级ts示例**：
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  capList: [
+    'InjectEvent',   
+  ]
+};
+let options: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "InjectEvent": {
+      "injectEvent": '{"action":"click","params":{}}',
+      "compId": ["76bb84e194ba634a"],
+      "windowId": 1009, 
+      "displayId": -1
+    }
+  }
+};
+try {
+  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.interact(onscreenAwarenessCap, onscreenAwarenessOptions);
+  console.info(`interact resultCode: ${info[0].resultCode}`);
+} catch (err) {
+  console.error(`interact failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
 ## onScreen.apperceive<sup>23+</sup>
 
 apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): Promise&lt;OnscreenAwarenessInfo[]&gt;
@@ -887,7 +1003,7 @@ apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions)
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用（2in1、PC设备下需满足groupId为MagicPointer），在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -908,6 +1024,8 @@ apperceive接口支持的groupId能力列表，如下：
 |SmartEdge|Todo|获取待办场景的感知信息。|
 |SmartEdge|Activity|获取基础服务的感知信息。|
 |CeliaMemory|Article|获取阅读场景的感知信息。|
+|MagicPointer|MagicPointerClick|获取点选区域内的感知信息。|
+|MagicPointer|MagicPointerAreaSelect|获取框选区域内的感知信息。|
 
 **返回值：**
 
@@ -939,6 +1057,40 @@ try {
   console.info(`apperceive resultCode: ${info[0].resultCode}`);
 } catch (err) {
   console.error(`apperceive failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+**MagicPointerClick（点选）示例**：
+
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+async function apperceiveMagicPointerClick() {
+  let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+    groupId: 'MagicPointer',
+    capList: [
+      'MagicPointerClick',
+      'SceneModel',        // 可选：返回场景分类标签（pageTags）
+      'FullScreenshot',    // 可选：返回全屏截图
+    ]
+  }
+  
+  let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
+    parameters: {
+      "MagicPointerClick": {
+        "windowId": 102,
+        "componentId": "235",
+        "componentBounds": "100,200,300,400"
+      }
+    }
+  }
+  
+  try {
+    let info: onScreen.OnscreenAwarenessInfo[] =
+      await onScreen.apperceive(onscreenAwarenessCap, onscreenAwarenessOptions);
+    console.info(`apperceive click resultCode: ${info[0].resultCode}`);
+  } catch (err) {
+    console.error(`apperceive failed, Code: ${err.code}, message: ${err.message}`);
+  }
 }
 ```
 

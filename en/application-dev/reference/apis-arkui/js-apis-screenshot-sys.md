@@ -2,10 +2,10 @@
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @oh_wangxk-->
-<!--Designer: @logn; @wulong158-->
-<!--Tester: @qinliwen0417-->
+<!--Designer: @wulong158-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=6cdd905d6b7ce4c352f929e5cee241a6049b1f5a translatedAt=2026-09-01T03:29:30.284Z pushedAt=2026-09-02T03:48:56.469Z -->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:30:04.015Z pushedAt=2026-12-07T11:16:01.837Z nl=1 -->
 
 The **Screenshot** module provides APIs for you to set information such as the region to capture and the size of the screen region when capturing a screen. It serves scenarios such as screen content sharing, feedback, and test verification. Supporting common and HDR screenshot capture modes, this module provides features such as region selection, rotation, multi-screen, and screenshot capture notifications, helping you flexibly obtain screen content.
 
@@ -31,7 +31,7 @@ Describes the screenshot options.
 | Name                | Type         |  Read-Only|  Optional| Description                                                        |
 | ---------------------- | ------------- | ---- | ---- | ------------------------------------------------------------ |
 | screenRect             | [Rect](js-apis-screenshot.md#rect) | No | Yes| Region of the screen to capture. If no value is passed, the region of the logical screen associated with the specified display ID is returned.                      |
-| imageSize              | [Size](#size) | No| Yes | Size of the captured image. If no value is passed, the size of the logical screen associated with the specified display ID is returned. If **screenRect** is smaller than **imageSize**, the image is stretched to **imageSize**; otherwise, it is compressed to **imageSize**.                      |
+| imageSize              | [Size](#size) | No| Yes | Size of the image to capture. If no value is passed, the size of the logical screen associated with the specified display ID is returned. If **screenRect** is smaller than **imageSize**, the image is stretched to **imageSize**; otherwise, it is compressed to **imageSize**.                      |
 | rotation               | number        | No  | Yes | Angle to rotate the captured image, in degrees. Currently only **0** is supported, and the default value is **0**. If other values are passed, the default value is used.     |
 | displayId<sup>8+</sup> | number        | No| Yes | ID of the [display](js-apis-display.md#display) device on which the screen region is to be captured. The value must be an integer. The default value is **0**.|
 | isNotificationNeeded<sup>14+</sup>| boolean        | No | Yes| Whether to send a notification after a snapshot is captured. **true** to send, **false** otherwise. The default value is **true**. Such a notification can be listened for through [captureStatusChange](js-apis-display.md#displayoncapturestatuschange12).  |

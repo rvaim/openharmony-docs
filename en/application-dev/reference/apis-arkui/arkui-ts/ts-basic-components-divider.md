@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-09-03T03:53:30.367Z pushedAt=2026-09-07T08:56:56.473Z -->
+<!-- md-trans-meta sourceCommit=a780e2242893faa750a827bee4d61bd61c69f408 translatedAt=2026-12-07T11:49:32.207Z pushedAt=2026-12-08T02:58:13.604Z nl=1 -->
 
 The **Divider** component is used to separate content blocks and content elements.
 
@@ -93,7 +93,7 @@ Sets the stroke width of the divider. This attribute can be dynamically set usin
 
 | Name| Type                      | Mandatory| Description                                                        |
 | ------ | -------------------------- | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;string | Yes   | Stroke width of the divider.<br/>Default value: **1px**  <br />Invalid values are treated as the default value. <br/>Unit: vp |
+| value  | number&nbsp;\|&nbsp;string | Yes   | Stroke width of the divider.<br/>Default value: **1px**  <br />Invalid values are treated as the default value. <br/>Default unit: vp |
 
 ### lineCap
 

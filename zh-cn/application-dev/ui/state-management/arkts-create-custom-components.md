@@ -221,7 +221,7 @@ struct ParentComponent {
 
 ### build()函数
 
-build()函数用于定义自定义组件的声明式UI描述，自定义组件必须定义build()函数。
+build()函数用于定义自定义组件的声明式UI描述，自定义组件必须定义build()函数。若build()函数构建耗时较长（如深层嵌套、大量子组件），可启用[自定义组件异步加载](arkts-custom-components-async-load.md)（从API版本26.1.0开始支持），将实际内容的构建推迟至首帧之后的空闲时段执行，避免挤占帧内渲染预算。
 
   <!-- @[Declarative_UI_description](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/createCustomComponents/entry/src/main/ets/component/BuildFunction.ets) -->   
   
@@ -285,7 +285,7 @@ build()函数用于定义自定义组件的声明式UI描述，自定义组件�
 | [@State](arkts-state.md) | 必选 | 可选，传入非undefined值时使用传入值，否则使用本地默认值。 |
 | [@Prop](arkts-prop.md) | 可选 | 可选，无本地默认值时必选，传入非undefined值时使用传入值，否则使用本地默认值。 |
 | [@Link](arkts-link.md) | 不支持 | 必选，需传入状态变量。 |
-| [@ObjectLink](arkts-observed-and-objectlink.md) | 不支持 | 必选，需传入[@Observed](arkts-observed-and-objectlink.md)装饰的class实例（API version 19起可传入复杂类型）。 |
+| [@ObjectLink](arkts-observed-and-objectlink.md) | 不支持 | 必选，需传入[@Observed](arkts-observed-and-objectlink.md)装饰的class实例（API version 19起可传入class，interface和内置类型：Array、Map、Set、Date）。 |
 | [@Provide](arkts-provide-and-consume.md) | 必选 | 可选，传入非undefined值时使用传入值，否则使用本地默认值。 |
 | [@Consume](arkts-provide-and-consume.md) | 不支持（API version 20起可选） | 不支持，通过别名/变量名匹配\@Provide初始化。 |
 | [@StorageProp](arkts-appstorage.md#storageprop) | 必选 | 不支持，通过[AppStorage](arkts-appstorage.md)对应key初始化。 |

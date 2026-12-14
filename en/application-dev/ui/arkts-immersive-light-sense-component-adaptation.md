@@ -1,11 +1,11 @@
 # Adapting Components to Immersive Lighting
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @H-xinwei-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=2656c2ee0ea5118ed379145a0aee24d107f2be1f translatedAt=2026-11-28T06:19:03.011Z pushedAt=2026-11-30T11:38:12.502Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:40:06.855Z pushedAt=2026-12-10T11:21:25.032Z nl=1 -->
 
 This document categorizes components into four major scenarios: navigation components, popup components, button and selection components, and other components. It systematically describes how each component enables immersive lighting through the app-level switch and component-level configuration, covering the visual effects, setting methods, and adaptation points of immersive lighting, to help developers quickly complete component adaptation for immersive lighting.
 
@@ -101,7 +101,7 @@ Component-level enablement: The dialog box supports setting the immersive lighti
 - The popup opened by the [CalendarPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-calendarpicker.md) component currently does not support enabling the immersive lighting effect. The immersive lighting effect set through universal attributes is reflected on the CalendarPicker component itself.
 - The immersive lighting effect of the [CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md), [DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md), [TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md), and [TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md) components is the same as that of CustomDialog.
 
-For the effect of enabling immersive light sensing on the component, see [Example 8: Setting the Immersive Light Effect of the Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#example-8-setting-the-immersive-light-effect-of-a-dialog-box), [Example 13: Setting the Immersive Light Effect of a Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#example-13-setting-the-immersive-light-effect-of-a-dialog-box), and [Example 8: Setting the Immersive Light Effect of a Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#example-8-setting-the-immersive-light-effect-of-a-dialog-box).
+For the effect of enabling immersive light sensing on the component, see [Example 8: Setting the Immersive Light Effect of the Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md), [Example 13: Setting the Immersive Light Effect of a Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md), and [Example 8: Setting the Immersive Light Effect of a Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md).
 
 ### Half-modal (bindSheet)
 
@@ -204,5 +204,3 @@ For the effect of enabling immersive lighting for the component, see [Example 8:
 ## Other Components
 
 Other components all support the universal attribute [systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial) to set the immersive system material, and the effect follows the effective rules of the universal attribute, for example, [layout containers](arkts-layout-development-overview.md) and [scroll containers](arkts-list-grid-development-overview.md). The effective area is the Navigation/NavDestination title bar, or the bottom TabBar whose barPosition is BarPosition.End in a horizontal Tabs. For common issues after enablement, see [Immersive Lighting FAQs](arkts-immersive-light-sense-faq.md).
-
-<!--no_check-->

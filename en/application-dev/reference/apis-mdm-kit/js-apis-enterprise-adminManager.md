@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e6566e1e6d71ba79155072f015b0201715b0cb40 translatedAt=2026-11-03T04:48:00.714Z pushedAt=2026-11-03T12:08:25.514Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e4d1218a16451ba02bb900954bc5f995e3395a9e translatedAt=2026-12-09T01:21:32.178Z pushedAt=2026-12-11T01:55:54.754Z nl=1 -->
 
 The **adminManager** module provides administrator permission management capabilities for enterprise MDM applications, including enabling or disabling administrator permissions, subscribing to events, delegating applications, and granting permissions.
 
@@ -426,7 +426,7 @@ Enables the device administrator application to open a page for the BYOD adminis
 | admin | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes   | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.|
 | type  | [AdminType](#admintype15)             | Yes   | Type of the activated device administrator application. Only the **ADMIN_TYPE_BYOD** type is supported. |
 | context  | [common.Context](../apis-ability-kit/js-apis-app-ability-common.md#context) | Yes| Context information of the administrator application.|
-| parameters  | Record\<string, string> | Yes | Custom parameter information. The Key value must include "activateId", and can include "customizedInfo" and "localDeactivationPolicy".<br/>- activateId: project activation ID.<br/>- customizedInfo: enterprise-defined custom information.<br/>- localDeactivationPolicy: local delayed deactivation time (unit: hour). The duration passed in on the device side must be less than or equal to the duration configured on the cloud side; otherwise, activation fails and an invalid activation parameter is reported. The actual effective value is based on the duration passed in on the device side. This is supported since API version 22.<!--RP1--><!--RP1End--> |
+| parameters  | Record\<string, string> | Yes | Custom parameter information, where the Key value must contain "activateId" and can contain "customizedInfo" and "localDeactivationPolicy".<br/>- **activateId**: project activation ID.<br/>- **customizedInfo**: enterprise-defined information.<br/>- **localDeactivationPolicy**: local delayed deactivation time (unit: hour). The duration passed in by the device side must be less than or equal to the duration configured on the cloud side. Otherwise, activation fails and an invalid activation parameter is reported. The actual effective duration is based on the duration passed in by the device side. This parameter is supported since API version 22. |
 
 **Error codes**
 
@@ -469,7 +469,7 @@ try {
 
 enableDeviceAdmin(admin: Want): Promise&lt;void&gt;
 
-Enables a [DA](../../mdm/mdm-kit-term.md#device-admin-da) application by a [SDA](../../mdm/mdm-kit-term.md#super-device-admin-sda) application. This API uses a promise to return the result. After the API is successfully called, the specified DA application is enabled and granted device management capabilities. This API can be called only by super device administrator applications.
+Enables a [DA](../../mdm/mdm-kit-term.md#super-device-admin-sda) application by a [SDA](../../mdm/mdm-kit-term.md#device-admin-da) application. This API uses a promise to return the result. After the API is successfully called, the specified DA application is enabled and granted device management capabilities. This API can be called only by super device administrator applications.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_DEVICE_ADMIN
 
@@ -526,7 +526,7 @@ adminManager.enableDeviceAdmin(wantTemp).catch((err: BusinessError) => {
 
 disableDeviceAdmin(admin: Want): Promise&lt;void&gt;
 
-Disables a [DA](../../mdm/mdm-kit-term.md#device-admin-da) application by a [SDA](../../mdm/mdm-kit-term.md#super-device-admin-sda) application. This API uses a promise to return the result. After this API is called successfully, the specified device administrator application is disabled and no longer has the device management capability. This API can be called only by super device administrator applications.
+Disables a [DA](../../mdm/mdm-kit-term.md#super-device-admin-sda) application by a [SDA](../../mdm/mdm-kit-term.md#device-admin-da) application. This API uses a promise to return the result. After this API is called successfully, the specified device administrator application is disabled and no longer has the device management capability. This API can be called only by super device administrator applications.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_DEVICE_ADMIN
 
@@ -582,7 +582,7 @@ adminManager.disableDeviceAdmin(wantTemp).catch((err: BusinessError) => {
 
 enableSelfDeviceAdmin(admin: Want, credential: string): void
 
-Allows an MDM application to enable itself in scenarios where it is not pre-enabled on the enterprise device. This API supports enablement of the MDM application itself only, and cannot be used to enable other MDM applications. The supported enablement types include super device administrator application and normal device administrator application.
+On an enterprise device, when the MDM application is not pre-activated, the MDM application can implement self-activation through this API. <!--RP2--><!--RP2End-->This API only supports activating the MDM application itself and does not support activating other MDM applications; the supported activation types include the super device management application and the normal device management application.
 
 <!--RP1--><!--RP1End-->
 
@@ -721,6 +721,186 @@ try {
 }
 ```
 
+## adminManager.subscribeSmsEvent
+
+subscribeSmsEvent(): void
+
+Subscribes to SMS event listening. After the call succeeds, when the device receives an SMS, the subscribed device management application receives the SMS content through the [EnterpriseAdminExtensionAbility.onSmsReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onsmsreceived) callback. The subscription can be canceled through [unsubscribeSmsEvent](#adminmanagerunsubscribesmsevent).
+
+> **NOTE**
+>
+> Repeatedly calling this API to subscribe to SMS events does not throw an error, and repeated subscription takes effect only once.
+> After the device management application is deactivated, its SMS event subscription automatically becomes invalid.
+> The subscription remains after device restart, and there is no need to resubscribe.
+> Multiple device management applications subscribe independently and do not affect each other.
+>
+> Before integrating and using this capability, you need to inform users in the privacy policy of the types of personal information collected (SMS content and phone number), the purpose of use, and the privacy policy link, and obtain user consent or other lawful basis.
+> The SMS content received by this API is sensitive user data. When this API is called for the first time to subscribe to SMS events, the system sends a sensitive content access notification to the device user, informing the user that the enterprise device management application is receiving SMS content. It is recommended that enterprise administrators inform end users in advance.
+
+**Since:** 26.1.0
+
+**Permission required:** ohos.permission.ENTERPRISE_RECEIVE_SMS
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Device behavior differences:** This API can be called normally on Phone and Tablet devices. If it is called on other devices, error code 801 is returned.
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeSmsEvent();
+  console.info('Succeeded in subscribing SMS event.');
+} catch (err) {
+  console.error(`Failed to subscribe SMS event. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## adminManager.unsubscribeSmsEvent
+
+unsubscribeSmsEvent(): void
+
+Unsubscribes from SMS event listening. After the call succeeds, the device management application will no longer receive SMS event notifications. SMS events can be subscribed to through [subscribeSmsEvent](#adminmanagersubscribesmsevent).
+
+**Since:** 26.1.0
+
+**Permission required:** ohos.permission.ENTERPRISE_RECEIVE_SMS
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Device behavior differences:** This API can be called normally on Phone and Tablet devices. If it is called on other devices, error code 801 is returned.
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+
+try {
+  adminManager.unsubscribeSmsEvent();
+  console.info('Succeeded in unsubscribing SMS event.');
+} catch (err) {
+  console.error(`Failed to unsubscribe SMS event. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## adminManager.subscribeNotificationEvent
+
+subscribeNotificationEvent(): void
+
+Subscribes to the notification arrival event. After the call succeeds, when a notification arrives, the subscribed device management application receives the notification information through the [EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived) callback. The subscription can be canceled through [unsubscribeNotificationEvent](#adminmanagerunsubscribenotificationevent).
+
+> **NOTE**
+>
+> 1. Repeatedly calling this API to subscribe to the notification arrival event does not throw an error, and repeated subscription takes effect only once.
+>
+> 2. After the device management application is deactivated, its notification arrival event subscription automatically becomes invalid.
+>
+> 3. The subscription remains after device restart, and there is no need to resubscribe.
+>
+> 4. Multiple device management applications subscribe independently and do not affect each other.
+>
+> 5. For live view notifications, the callback is triggered again each time the content is updated, and this API does not perform deduplication.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Error codes**
+
+For details about the following errors, see [enterprise device management error code](errorcode-enterpriseDeviceManager.md) and [universal error code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeNotificationEvent();
+  console.info('Succeeded in subscribing notification event.');
+} catch (err) {
+  console.error(`Failed to subscribe notification event. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## adminManager.unsubscribeNotificationEvent
+
+unsubscribeNotificationEvent(): void
+
+Unsubscribes from the notification arrival event. After the call succeeds, the device management application will no longer receive the notification arrival event. Calling this API when not subscribed does not throw an error.
+
+**Since:** 26.1.0
+
+**Permission required:** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Error codes**
+
+For details about the following error codes, see [enterprise device management error code](errorcode-enterpriseDeviceManager.md) and [universal error code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+
+try {
+  adminManager.unsubscribeNotificationEvent();
+  console.info('Succeeded in unsubscribing notification event.');
+} catch (err) {
+  console.error(`Failed to unsubscribe notification event. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## ManagedEvent
 
 Enumerates the system management events that can be subscribed to.
@@ -741,6 +921,7 @@ Enumerates the system management events that can be subscribed to.
 | MANAGED_EVENT_BOOT_COMPLETED<sup>24+</sup>  | 9    | Device startup is complete.<br>**Model restriction**: This API can be used only in the stage model.|
 | MANAGED_EVENT_BUNDLE_UPDATED                | 10    | Application update event.<br>**Since:** 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
 | MANAGED_EVENT_POLICIES_CHANGED                | 11    | Policy change event. Only super device administrator applications can subscribe to this event. If other types of device administrator applications attempt to subscribe, error code 9200002 is returned.<br>**Since:** 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
+| MANAGED_EVENT_PASSWORD_FAILED                 | 13    | Event indicating that lock screen password authentication failed.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model. |
 
 ## AdminType<sup>15+</sup>
 

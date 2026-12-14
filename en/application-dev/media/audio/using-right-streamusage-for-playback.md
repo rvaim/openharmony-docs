@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Learn how StreamUsage affects volume, audio focus, device selection, and playback paths, and select the appropriate playback stream type for each scenario."
+keywords: [StreamUsage, playback stream type, volume management, focus strategy, device selection, playback path, playback scenario]
+doctype: guide
+status: active
+---
 # Choosing the Right Playback Stream Type
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T04:14:08.102Z pushedAt=2026-09-18T10:33:38.027Z -->
+<!-- md-trans-meta sourceCommit=b71426355e60644e174f8bafebdb62c7e63195d6 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 The playback stream type is defined by [StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) and describes the purpose of audio playback. The system manages volume, audio focus, and output device based on the playback stream type, and selects an audio channel in combination with audio stream parameters. To ensure that audio behavior meets expectations, you should choose an appropriate `StreamUsage` based on the actual playback scenario.
 
@@ -93,3 +100,8 @@ You can use the query APIs provided by AudioStreamManager to check whether the d
 >
 > - Audio channel support depends on the hardware capabilities and system configuration of the device, and varies by device.
 > - The result returned by the query API only indicates whether the system supports the corresponding audio channel under the specified parameters. The actual channel used must be determined based on the current running status and resource configuration of the system.
+
+## Related Resources
+
+- [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)

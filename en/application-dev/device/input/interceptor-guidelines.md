@@ -1,4 +1,4 @@
-# Event Interception Development (C/C++)
+# Intercepting Input Events (C/C++)
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -6,7 +6,7 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ef82cca841698662683ced0e7b548e38614518fe translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=d80230af964c5bba2ce513835d7401f385ae970b translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Introduction
 

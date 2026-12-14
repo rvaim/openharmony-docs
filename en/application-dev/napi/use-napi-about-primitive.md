@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.380Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -35,7 +35,7 @@ The following table lists the APIs for converting data between ArkTS and C/C++ t
 | napi_coerce_to_object | Forcibly converts an ArkTS value to an ArkTS object.|
 | napi_coerce_to_string | Forcibly converts an ArkTS value to an ArkTS string.|
 | napi_get_boolean | Obtains the ArkTS Boolean value based on the given C Boolean value.|
-| napi_get_value_bool | Obtains the C/C++ equivalent of the given ArkTS Boolean value.|
+| napi_get_value_bool | Obtains the C/C++ Boolean value equivalent to the given ArkTS Boolean value. |
 | napi_get_global | Obtains an ArkTS global object so that it can be accessed and manipulated in C/C++.|
 | napi_get_null | Obtains the ArkTS **null**.|
 | napi_get_undefined | Obtains the ArkTS **undefined**.|

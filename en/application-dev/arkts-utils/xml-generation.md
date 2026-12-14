@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Describes how to generate XML using XmlSerializer: build a well-formed XML document by writing tags, attributes, and text, covering development steps and precautions, applicable to XML content generation scenarios such as configuration files and data exchange messages."
 keywords: [XML generation, XmlSerializer, tag writing, attribute setting, document building, data exchange]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:54:27.828Z pushedAt=2026-11-09T09:10:02.998Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:15:14.893Z pushedAt=2026-12-10T11:42:08.662Z nl=1 -->
 
 
 XML is a widely supported data exchange format used by various systems and applications. For example, web services often transmit structured data in XML format.

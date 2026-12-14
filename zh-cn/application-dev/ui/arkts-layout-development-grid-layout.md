@@ -33,7 +33,7 @@
 
 | 断点名称 | 取值范围（vp）        | 设备描述      |
 | ---- | --------------- | --------- |
-| xs   | [0,&nbsp;320）   | 最小宽度类型设备。 |
+| xs   | [0,&nbsp;320)   | 最小宽度类型设备。 |
 | sm   | [320,&nbsp;600) | 小宽度类型设备。  |
 | md   | [600,&nbsp;840) | 中等宽度类型设备。 |
 | lg   | [840,&nbsp;+∞)  | 大宽度类型设备。  |
@@ -281,7 +281,7 @@ columns支持number和[GridRowColumnOption](../reference/apis-arkui/arkui-ts/ts-
 
     ![gridRow2](figures/gridRow2.gif)
 
-  仅部分设置sm、md的栅格列数，未配置的xs、lg、xl、xxl设备根据栅格列数补全（见[GridRowColumnOption](../reference/apis-arkui/arkui-ts/ts-container-gridrow.md#gridrowcolumnoption)）取默认值。
+  仅部分设置sm、md的栅格列数，未配置的xs、lg、xl、xxl设备根据栅格列数补全（见[GridRowColumnOption](../reference/apis-arkui/arkui-ts/ts-container-gridrow.md#gridrowcolumnoption)）：API版本20之前，lg、xl、xxl设备取相邻较小断点md的栅格列数补全，xs设备因无相邻较小断点，以默认栅格列数12补全；从API版本20开始，lg、xl、xxl设备仍取相邻较小断点md的栅格列数补全，xs设备取相邻较大断点sm的栅格列数补全。
 
 
 ### 排列方向

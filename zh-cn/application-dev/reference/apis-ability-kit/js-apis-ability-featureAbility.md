@@ -353,7 +353,11 @@ featureAbility.terminateSelfWithResult(
     },
   },
   (error) => {
-    console.error(`error: ${JSON.stringify(error)}`);
+    if (error && error.code !== 0) {
+      console.error(`terminateSelfWithResult failed, code: ${error.code}, message: ${error.message}`);
+    } else {
+      console.info('terminateSelfWithResult success');
+    }
   }
 );
 ```
@@ -600,9 +604,13 @@ import { featureAbility } from '@kit.AbilityKit';
 // 停止当前的Ability
 featureAbility.terminateSelf(
   (error) => {
-    console.error(`error: ${JSON.stringify(error)}`);
+    if (error && error.code !== 0) {
+      console.error(`terminateSelf failed, code: ${error.code}, message: ${error.message}`);
+    } else {
+      console.info('terminateSelf success');
+    }
   }
-)
+);
 ```
 
 ## featureAbility.terminateSelf<sup>7+</sup>

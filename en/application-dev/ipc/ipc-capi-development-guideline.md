@@ -2,10 +2,10 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211@luodonghui0157-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=275c0ec1fd5330f05ceab239fae7855ffdf9f4a0 translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3446c2779d125a50e740164c72136c15d30a22ba translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
@@ -149,8 +149,15 @@ static void OnNativeChildProcessStarted(int errCode, OHIPCRemoteProxy *remotePro
 
 void CreateNativeChildProcess()
 {
+    // Create the child process configuration object.
+    Ability_ChildProcessConfigs *configs = OH_Ability_CreateChildProcessConfigs();
+    // Set the child process name.
+    OH_Ability_ChildProcessConfigs_SetProcessName(configs, "childprocess_ipc");
     // The first parameter libchildprocesssample.so is the name of the dynamic link library that implements the necessary export functions of the child process.
-    int32_t ret = OH_Ability_CreateNativeChildProcess("libchildprocesssample.so", OnNativeChildProcessStarted);
+    Ability_NativeChildProcess_ErrCode ret = OH_Ability_CreateNativeChildProcessWithConfigs("libchildprocesssample.so",
+        configs, OnNativeChildProcessStarted);
+    // Destroy the configs object after use to prevent memory leaks.
+    OH_Ability_DestroyChildProcessConfigs(configs);
     if (ret != NCP_NO_ERROR) {
         // Exception handling when the child process is not started normally.
         // ...
@@ -347,7 +354,7 @@ int IpcStub::OnRemoteRequest(uint32_t code, const OHIPCParcel *data, OHIPCParcel
 
 void* IpcStub::OnIpcMemAlloc(int32_t len)
 {
-    // limit ipc memory alloc size to 128 bytes
+    // Limit IPC memory allocation to 128 bytes.
     if (len > 128) {
         return nullptr;
     }

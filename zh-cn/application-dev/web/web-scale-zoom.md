@@ -55,7 +55,7 @@ struct WebComponent {
 
 ### 启用/禁用手势强制缩放
 
-通过属性[forceEnableZoom](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#forceenablezoom21)控制网页强制缩放功能，当设置为`true`时，手势缩放行为不受`minimum-scale`和`maximum-scale`以及`user-scalable=no`的限制。
+从API版本21开始，通过属性[forceEnableZoom](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#forceenablezoom21)控制网页强制缩放功能，当设置为`true`时，手势缩放行为不受`minimum-scale`和`maximum-scale`以及`user-scalable=no`的限制。
 
 ### 启用/禁用网页键盘鼠标缩放
 

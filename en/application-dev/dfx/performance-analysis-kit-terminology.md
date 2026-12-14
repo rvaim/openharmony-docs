@@ -6,9 +6,17 @@
 <!--Designer: @liyueric-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0253a942a73e47e58445cf9590580798ffb3ed2d translatedAt=2026-08-21T03:21:28.462Z pushedAt=2026-08-21T10:27:13.092Z -->
+<!-- md-trans-meta sourceCommit=e78823c6f4d910841514168ed16761a3d9e7a9bc translatedAt=2026-12-11T06:24:03.526Z nl=2 -->
 
 ## General
+
+### Applications of the Debug Version
+
+An application of the debug version is built in [debug mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
+
+### Applications of the Release Version
+
+An application of the release version is built in [release mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
 
 ### Log Version
 
@@ -22,14 +30,6 @@ A nolog version is a system version with logging disabled. It does not record in
 
 On the device, you can go to **Settings** > **About phone** > **Software version** to check the version. The nolog version does not end with **log**. For example, **BRA-AL00 5.0.0.36 (C00E15R4P92)** is a nolog version.
 
-### Applications of the Debug Version
-
-An application of the debug version is built in [debug mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
-
-### Applications of the Release Version
-
-An application of the release version is built in [release mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
-
 ## Stability
 
 ### AppFreeze
@@ -39,6 +39,10 @@ AppFreeze (application freeze) means that an application does not respond to use
 ### ASan
 
 Address Sanitizer (ASan) is a memory address sanitizer that detects invalid address access.
+
+### Call Stack
+
+Call stack records the sequence of function calls for the thread, from its start up to the current point (such as the crash or freeze). For details, see [Call stack frame](cppcrash-guidelines.md#common-faults) and [JS hybrid stack frame](cppcrash-guidelines.md#common-faults).
 
 ### CPP Crash
 
@@ -75,33 +79,33 @@ ThreadSanitizer (TSan) is a tool for detecting data races.
 
 Undefined Behavior Sanitizer (UBSan) detects undefined behavior in code, enabling developers to locate and fix the underlying defects at runtime.
 
-### Call Stack
-
-Call stack records the sequence of function calls for the thread, from its start up to the current point (such as the crash or freeze). For details, see [Call stack frame](cppcrash-guidelines.md#common-faults) and [JS hybrid stack frame](cppcrash-guidelines.md#common-faults).
-
 ## Performance
 
-### Frame Loss
+### Frame Drop
 
-Frame loss refers to the issue that the frame rate is lower than expected due to insufficient system performance, hardware limitations, or software problems during video playback, game rendering, or image collection, resulting in frame freezing or data loss. From a technical perspective, frame loss indicates that the device cannot draw frames at the refresh rate because the drawing duration of a single frame exceeds 1000 ms/refresh rate. When the single-frame drawing duration exceeds the refresh cycle of the display device (for example, 16.7 ms per frame), frame loss occurs.
+Frame drops occur when insufficient system performance, hardware limitations, or software problems cause the frame rate to fall below expectations during video playback, game rendering, or image collection. This can result in frame freezing or data loss. The device cannot draw frames at the display's refresh rate when drawing a single frame takes more than 1000 ms divided by the refresh rate. For example, if drawing a frame takes longer than the display's 16.7 ms refresh interval, a frame drop occurs.
 
 ## Power Consumption
-
-### HWC
-
-Hardware Composer (HWC) is a dedicated hardware-assisted system used for overlaying multiple graphics layers for display.
-
-### Foreground Tasks
-
-A foreground task is an application or service that is being used, visible on the UI, and preferentially occupies system resources.
 
 ### Background Tasks
 
 A background task is an operation or service that an application performs in the background while its UI is not operated, such as downloading, synchronizing, or playing music.
 
+### Foreground Tasks
+
+A foreground task is an application or service that is being used, visible on the UI, and preferentially occupies system resources.
+
 ### Frame Rate
 
 Frame rate refers to the number of image frames displayed or processed per second.
+
+### HWC
+
+Hardware Composer (HWC) is a dedicated hardware-assisted system used for overlaying multiple graphics layers for display.
+
+### Invisible Animation
+
+Invisible animation indicates an animation that is not directly visible to users but is used to enhance interaction feedback or state transition, such as a swiping animation during page switching.
 
 ### LTPO
 
@@ -111,15 +115,31 @@ Low Temperature Polycrystalline Oxide (LTPO) is a driving technology for OLED ba
 
 Redundant drawing indicates that a layer is blocked or repeatedly rendered on the UI. As a result, the system performs invalid drawing on the same pixel for multiple times, wasting GPU resources and causing frame freeze.
 
-### Invisible Animation
-
-Invisible animation indicates an animation that is not directly visible to users but is used to enhance interaction feedback or state transition, such as a swiping animation during page switching.
-
 ## Memory
 
-### VSS
+### Anonymous Pages
 
-Virtual Set Size (VSS) indicates the size of the virtual memory of a process, including all memory areas mapped to the address space of the process, regardless of whether these areas actually exist in the physical memory.
+Anonymous pages are memory pages that do not correspond to any specific file and are typically created through stack or heap allocations.
+
+### Clean Pages
+
+Clean pages are those that are not modified or are already in sync with their corresponding data on disk.
+
+### Dirty Pages
+
+Dirty pages are cache pages that are modified but not written to disks.
+
+### File-Backed Pages
+
+File-backed pages are data pages mapped from specific files, such as program texts and shared libraries.
+
+### minidump
+
+A mini dump file generated when a process crashes, containing information such as registers, threads, and stack memory at the time of the crash. The system supports backtracking up to 400 threads.
+
+### NMD
+
+Native Malloc Detail (NMD) indicates the jemalloc snapshot details of a process.
 
 ### PSS
 
@@ -129,26 +149,6 @@ Proportional Set Size (PSS) indicates the total physical memory occupied by a pr
 
 Resident Set Size (RSS) indicates the size of physical memory that is currently resident for a process.
 
-### Dirty Pages
+### VSS
 
-Dirty pages are cache pages that are modified but not written to disks.
-
-### Clean Pages
-
-Clean pages are those that are not modified or are already in sync with their corresponding data on disk.
-
-### Anonymous Pages
-
-Anonymous pages are memory pages that do not correspond to any specific file and are typically created through stack or heap allocations.
-
-### File-Backed Pages
-
-File-backed pages are data pages mapped from specific files, such as program texts and shared libraries.
-
-### NMD
-
-Native Malloc Detail (NMD) indicates the jemalloc snapshot details of a process.
-
-### minidump
-
-A mini dump file generated when a process crashes, containing information such as registers, threads, and stack memory at the time of the crash. The system supports backtracking up to 400 threads.
+Virtual Set Size (VSS) indicates the size of the virtual memory of a process, including all memory areas mapped to the address space of the process, regardless of whether these areas actually exist in the physical memory.

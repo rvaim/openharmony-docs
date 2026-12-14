@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=c95dea2f082a4b082b1b0c66d57d48fa739793e9 translatedAt=2026-12-09T07:42:25.684Z pushedAt=2026-12-10T09:27:04.721Z nl=1 -->
 
 ## Overview
 
@@ -20,7 +21,7 @@ In this example, the party that provides the [AutoFillExtensionAbility](../refer
 
 ## Available APIs
 
-The table below describes the main APIs related to the auto-fill service. For details about other APIs, see [AutoFillRequest](../reference/apis-ability-kit/js-apis-inner-application-autoFillRequest-sys.md) and [AutoFillExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-autoFillExtensionAbility-sys.md).
+The table below describes the main APIs related to the autofill feature. For details about other APIs, see [AutoFillRequest (autofill request)](../reference/apis-ability-kit/js-apis-inner-application-autoFillRequest-sys.md) and [AutoFillExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-autoFillExtensionAbility-sys.md).
 
 | API                                                    | Description                                                        |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -134,7 +135,7 @@ Before implementing auto-fill for accounts and passwords, manually create an Aut
       import { autoFillManager } from '@kit.AbilityKit';
 
       // Assemble the data to be populated to viewData and use the onSuccess callback to return the data to the client for auto-fill.
-      function successFunc(data: autoFillManager.ViewData, target: string, fillCallback?: autoFillManager.FillRequestCallback) {
+      function SuccessFunc(data: autoFillManager.ViewData, target: string, fillCallback?: autoFillManager.FillRequestCallback) {
         console.info(`data.pageNodeInfos.length`, data.pageNodeInfos.length);
         for (let i = 0; i < data.pageNodeInfos.length; i++) {
           console.info(`data.pageNodeInfos[i].isFocus`, data.pageNodeInfos[i].isFocus);
@@ -187,7 +188,7 @@ Before implementing auto-fill for accounts and passwords, manually create an Aut
               Column() {
                 List({ space: 10, initialIndex: 0 }) {
                   ListItem() {
-                    Text('15501212262')
+                    Text('155xxxxxxxx')
                       .width('100%')
                       .height(40)
                       .fontSize(16)
@@ -197,7 +198,7 @@ Before implementing auto-fill for accounts and passwords, manually create an Aut
                   .onClick(() => {
                     if (this.viewData != undefined) {
                       // Populate the selected account and password in the client.
-                      successFunc(this.viewData, '15501212262', this.fillCallback);
+                      SuccessFunc(this.viewData, '155xxxxxxxx', this.fillCallback);
                     }
                   })
                 }
@@ -304,7 +305,7 @@ Before implementing auto-fill for accounts and passwords, manually create an Aut
 
 ### Implementing Scenario-specific Auto-Fill
 
-For details about the types of scenario-specific auto-fill, see [AutoFillType](../reference/apis-ability-kit/js-apis-inner-application-autoFillType-sys.md).
+For the specific types of contextual autofill, see [AutoFillType (autofill type)](../reference/apis-ability-kit/js-apis-inner-application-autoFillType-sys.md).
 
 Before implementing scenario-specific auto-fill, you need to create a SmartAutoFillExtensionAbility object in the DevEco Studio project.
 
@@ -504,3 +505,4 @@ struct Index {
   }
 }
 ```
+

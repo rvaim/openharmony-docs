@@ -1,11 +1,19 @@
+---
+kits: ["ArkTS Kit"]
+description: "Covers memory leaks caused by unreleased napi_ref references or a nonzero napi_threadsafe_function reference count. It explains how to detect leaks with the Allocation tool and fix them with environment cleanup hooks."
+keywords: [Node-API, memory leaks, napi_ref, napi_threadsafe_function, Allocation tool, napi_handle_scope, env_cleanup_hook, reference counting]
+doctype: faq
+status: active
+---
+
 # FAQs About Memory Leaks
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
 <!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=cafe730c03f95c1273b115a81e96d29ade5b9ef8 translatedAt=2026-11-09T08:52:17.306Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3c06847f05c6154f9d2766df2050031a219b3d6e translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Is there any mechanism to check whether napi_ref leaks
 

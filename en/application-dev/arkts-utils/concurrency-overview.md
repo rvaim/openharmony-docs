@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Overview of the ArkTS concurrency capability system: asynchronous concurrency, based on Promise and async/await, is suitable for single I/O tasks; multithreaded concurrency, based on TaskPool and Worker, is suitable for time-consuming, long-time, and resident task scenarios. It also introduces the different transfer methods of inter-thread communication objects."
 keywords: [concurrency overview, asynchronous concurrency, multithreaded concurrency, Promise, TaskPool, Worker, time-consuming task, inter-thread communication]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:29:17.818Z pushedAt=2026-11-12T02:59:04.822Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:47:09.212Z pushedAt=2026-12-11T07:32:03.967Z nl=1 -->
 
 Concurrency refers to the situation where multiple tasks are executed at the same time. On a multi-core device, tasks can be executed concurrently on different CPUs. On single-core devices, while multiple tasks are not executed at the same time, the CPU can switch between tasks when one is idle or performing I/O operations, thereby optimizing CPU resource utilization.
 

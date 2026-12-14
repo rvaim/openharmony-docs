@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.443Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 A string is a basic type that represents text data. ArkTS provides a rich set of string operation methods and supports features such as template strings and Unicode handling.
 
@@ -33,7 +33,7 @@ let double: string = "World";
 let template: string = `ArkTS`;
 ```
 
-Single quotes are the most common form. Double quotes are functionally identical to single quotes (single quotes are recommended) and are mainly used for JSON data or strings that contain single quotes. Template strings (backticks) support more features such as interpolation and multiline text.
+Single quotes are the most common form. Double quotes are functionally identical to single quotes and differ only in style. They are mainly used for JSON data or strings containing single quotes. Template strings (backticks) support more features such as interpolation and multiline text.
 
 ### Special Characters in String Literals
 
@@ -113,7 +113,7 @@ let functionCall: string = `${Math.max(a, b)}`; // '20'
 let result: string = `${a > b ? 'greater' : 'less'}`;  // 'less'
 
 // Does not support complex statements
-let invalid: string = `${if (a > b) { 'yes' }}`;  // Compilation error.
+let invalid: string = `${if (a > b) { 'yes' }}`;  // Compilation error: ${} accepts only expressions; if is a statement, not an expression.
 
 // Nested template string.
 let outer: string = `Outer: ${`Inner: ${a}`}`;  // 'Outer: Inner: 10'
@@ -131,8 +131,8 @@ function hello() {
 }
 `;
 
-// Escape backticks and $.
-let escaped: string = `Price: \$100`;
+// Escape backticks and ${.
+let escaped: string = `Price: \${100}`;
 let backtick: string = `Use \`backticks\``;
 ```
 
@@ -154,7 +154,7 @@ console.info(`${modified}`);  // 'HELLO'
 original[0] = 'J';  // Compilation error
 ```
 
-### Declaring Mutable Strings
+### Declaring Reassignable Bindings with let
 
 Use `let` to declare a string variable that can be reassigned. This is suitable for scenarios such as dynamically building content, updating state at runtime, processing messages, and receiving user input.
 
@@ -171,9 +171,9 @@ text += ' Part 2';
 
 Both reassignment and `+=` concatenation create a new string object; the string object itself is immutable.
 
-### Declaring Immutable Strings
+### Declaring Non-Reassignable Bindings with const
 
-Use `const` to declare a string constant and ensure that its value is not reassigned. This applies to immutable information such as configuration constants (for example, the app name and version number), fixed messages, and API endpoints. Uppercase naming (for example, `const APP_NAME`) is recommended, with centralized definitions and type annotations for easier management.
+Use `const` to declare a non-reassignable string binding, ensuring that the variable always refers to the same string. This applies to immutable information such as configuration constants (for example, the app name and version number), fixed messages, and API endpoints. Uppercase naming (for example, `const APP_NAME`) is recommended, with centralized definitions and type annotations for easier management.
 
 <!-- @[ts_string_constant](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Strings.ts) -->
 
@@ -186,7 +186,7 @@ APP_NAME = 'NewApp';  // Compilation error: cannot reassign
 
 ## Common String Operations
 
-Common string operations include concatenation, length, indexing, substrings, comparison, case conversion, searching, replacement, padding, and regular expression matching.
+Common string operations include concatenation, length, indexing, substring extraction, comparison, case conversion, searching, replacement, padding, and regular expression matching. Some of the methods described here were introduced in ES2015 or later. ArkTS supports all the methods described here.
 
 ### String Concatenation
 
@@ -280,7 +280,7 @@ console.info(`${countCharacters('😀').toString()}`);  // 1 (length is 2, but t
 
 ### String Indexing
 
-Use an index or `charAt` to access a character at a specified position, and `indexOf`/`lastIndexOf` to locate substrings. `charAt` and indexed access retrieve a single character, while `charCodeAt` retrieves a character code:
+Use an index or `charAt()` to obtain a character at a particular position, `indexOf()` or `lastIndexOf()` to locate a substring, and `charCodeAt()` to obtain a character's code unit. Index access has the static type `string` for any index. An out-of-bounds index returns `undefined` at runtime; check for it before using the result. In contrast, `charAt()` returns an empty string for an out-of-bounds index:
 
 <!-- @[string_indexing](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -292,11 +292,11 @@ let first: string = indexText[0];           // 'H'
 let fifth: string = indexText[4];           // 'o'
 let last: string = indexText[indexText.length - 1];  // 'd'
 
-// Use the charAt method.
+// charAt method
 let second: string = indexText.charAt(1);   // 'e'
 
-// Access out of bounds.
-let outOfBounds: string | undefined = indexText[100];  // undefined
+// Out-of-bounds access.
+let outOfBounds: string = indexText[100];  // undefined at runtime, but the static type is string.
 let outOfBounds2: string = indexText.charAt(100);      // '' (empty string)
 ```
 
@@ -373,7 +373,7 @@ let charFromCode: string = String.fromCharCode(72);  // 'H'
 
 ### Substrings
 
-Substring operations extract, find, and replace text fragments. Use `substring` and `slice` to extract string segments, and `split` to split a string into an array. **Key differences**: `substring` automatically swaps arguments when needed (for example, `substring(5, 0)` is equivalent to `substring(0, 5)`) and treats negative arguments as 0. `slice` does not swap arguments and supports negative indexes counted from the end.
+Substring operations extract, find, or replace part of a string. `substring()` and `slice()` extract part of a string, and `split()` separates the string into an array. **Key difference between `substring()` and `slice()`**: `substring()` swaps arguments if necessary (for example, `substring(5, 0)` is equivalent to `substring(0, 5)`) and treats negative arguments as 0. `slice()` does not swap arguments and accepts negative indices, which count from the end.
 
 <!-- @[substring_extraction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -488,7 +488,7 @@ function hasSuffix(text: string, suffix: string): boolean {
 
 ### String Case Conversion
 
-Use `toUpperCase()` and `toLowerCase()` to convert string case. Indexed string access (such as `text[0]`) returns a `string`, on which string methods can be called directly.
+Use `toUpperCase()` and `toLowerCase()` to convert string case. Indexed string access (such as `text[0]`) has the type `string`, on which string methods can be called directly. Out-of-bounds indexes return `undefined` at runtime.
 
 `toUpperCase()` converts lowercase letters in a string to uppercase:
 
@@ -506,6 +506,9 @@ let firstUpper: string = upperText[0].toUpperCase() + upperText.substring(1);  /
 function capitalizeWords(upperText: string): string {
   let words: string[] = upperText.split(' ');
   let capitalized: string[] = words.map((word: string): string => {
+    if (word.length === 0) {
+      return '';
+    }
     return word[0].toUpperCase() + word.substring(1).toLowerCase();
   });
   return capitalized.join(' ');
@@ -537,93 +540,61 @@ console.info(`${isLowerCase('Hello')}`);  // false
 
 ### Search Methods
 
-Search methods are used to locate the position of a substring or character in a string.
+Search methods locate characters and substrings in a string. For examples of `indexOf()` and `lastIndexOf()`, see [String Indexing](#string-indexing). For examples of `startsWith()` and `endsWith()`, see [String Comparison](#string-comparison).
 
 <!-- @[string_search_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
 let searchText2: string = 'Hello World';
 
-// indexOf: Find the position.
-let pos: number = searchText2.indexOf('World');      // 6
-let lastPos: number = searchText2.lastIndexOf('o');  // 7
-
-// includes: Check whether the string contains the substring.
+// includes: check whether the substring is present.
 let hasWorld: boolean = searchText2.includes('World'); // true
-
-// startsWith: Check whether the string starts with the specified string.
-let startsHello: boolean = searchText2.startsWith('Hello'); // true
-
-// endsWith: checks whether the string ends with the specified string.
-let endsWorld: boolean = searchText2.endsWith('World'); // true
 ```
 
 ### Extraction Methods
 
-Extraction methods are used to obtain a substring within a specified range from a string.
+Extraction methods obtain a range of characters or split a string into an array. For `slice()` and `substring()`, see [Substrings](#substrings). `split()` divides the string at separators and returns a new array of strings, leaving the original string unchanged:
 
-<!-- @[string_slice_split](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
+<!-- @[split_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
-let sliceText: string = 'Hello World';
-
-// slice: Extract a substring.
-let slice: string = sliceText.slice(0, 5);        // 'Hello'
-
-// substring: Extract a substring.
-let substring: string = sliceText.substring(7);    // 'World'
-
-// split: Split into an array.
-let split: string[] = sliceText.split(' ');
-console.info(`[${split.join(', ')}]`);  // '[Hello, World]'
-let splitAll: string[] = sliceText.split('');
-console.info(`[${splitAll.join(', ')}]`);  // '[H, e, l, l, o,  , W, o, r, l, d]'
+// split: Split the string at the separator into an array.
+let splitParts: string[] = 'one,two,three'.split(',');
+console.info(`${splitParts.join(', ')}`); // 'one, two, three'
 ```
 
 ### Modification Methods
 
-Modification methods are used to change the content of a string, such as replacing, splitting, and concatenating.
+These methods return a new string without changing the original: `replaceAll()` replaces all matching substrings, `trim()` removes leading and trailing whitespace, `trimStart()` removes leading whitespace, and `trimEnd()` removes trailing whitespace. For an example of replacing a single match with `replace()`, see [Substrings](#substrings).
 
 <!-- @[string_common_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
-let commonMethodsText: string = 'Hello World';
-
-// replace: Replace.
-let commonMethodsReplaced: string = commonMethodsText.replace('World', 'ArkTS');  // 'Hello ArkTS'
-
-// replaceAll: Replace all (ES2021, supported by ArkTS).
+// replaceAll: replace all occurrences.
 let multiple: string = 'aa bb aa';
 let allReplaced: string = multiple.replaceAll('aa', 'xx');  // 'xx bb xx'
 
-// trim: Remove leading and trailing spaces.
+// trim: remove leading and trailing spaces.
 let trimmed: string = '  Hello ArkTS  '.trim();  // 'Hello ArkTS'
 
-// trimStart: Remove leading spaces.
+// trimStart: remove leading spaces.
 let trimStart: string = '  Hello ArkTS  '.trimStart();  // 'Hello ArkTS  '
 
-// trimEnd: Remove trailing spaces.
+// trimEnd: remove trailing spaces.
 let trimEnd: string = '  Hello ArkTS  '.trimEnd();  // '  Hello ArkTS'
-
-// padStart: Pad on the left.
-let padded: string = '5'.padStart(3, '0');  // '005'
-
-// padEnd: Pad on the right.
-let paddedEnd: string = '5'.padEnd(3, '0'); // '500'
-
-// repeat: Repeat.
-let repeated: string = 'ab'.repeat(3);      // 'ababab'
 ```
 
 ### Other Methods
 
-Strings also provide `localeCompare` to compare two strings. In addition, almost all types can be converted to strings with `toString` (for example, `(42).toString()`), as used in sections such as [bigint Type](arkts-language-guide-basics.md#bigint-type).
+Use `localeCompare()` to compare two strings. Its return value is guaranteed to be negative, zero, or positive, but the actual number depends on the implementation. Compare the result with `< 0`, `=== 0`, or `> 0`, and do not rely on a specific number.
+
+Except for `null` and `undefined`, values can be converted to strings using `toString()`, for example, `(42).toString()`. For a value that may be `null` or `undefined`, check it first or use interpolation with `${value}`. See [bigint](arkts-language-guide-types.md#bigint) for another use of `toString()`.
 
 <!-- @[string_utility_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
 // localeCompare: compare two strings using locale rules, returning a negative number, 0, or a positive number.
-let comparison: number = 'a'.localeCompare('b');     // -1 (a < b)
+let comparison: number = 'a'.localeCompare('b');     // A negative number (a < b; the exact value depends on the implementation).
 let sameComparison: number = 'a'.localeCompare('a');  // 0 (equal)
 ```
 
@@ -657,22 +628,25 @@ Regular expressions match, search, and replace strings. Create them using a `/pa
 <!-- @[string_regex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
-// match: match a regular expression (/quick/ matches the substring 'quick').
+// match: Match a regular expression (the pattern /quick/ matches the substring 'quick').
 let regexText: string = 'The quick brown fox';
 let matches: RegExpMatchArray | null = regexText.match(/quick/);
 
-// search: find the match position (/brown/ finds the first occurrence of 'brown').
+// search: Find the index of a match (the pattern /brown/ finds the first occurrence of 'brown').
 let regexPos: number = regexText.search(/brown/);  // 10
 
-// replace: replace a regular expression match (/fox/ identifies the substring 'fox' to replace).
+// replace: Replace a regular expression match (the pattern /fox/ identifies the substring 'fox' to replace).
 let regexReplaced: string = regexText.replace(/fox/, 'cat');  // 'The quick brown cat'
 
 // split: split using a regular expression (/\d/ uses a single digit as the delimiter).
 let regexParts: string[] = 'a1b2c3d'.split(/\d/);
 console.info(`${regexParts}`);  // 'a,b,c,d'
 
-// matchAll: match globally (ES2020, supported by ArkTS; /\w+/g matches consecutive word characters globally).
+// matchAll: Find all matches (/\w+/g matches every sequence of one or more word characters).
 let allMatches: IterableIterator<RegExpMatchArray> = regexText.matchAll(/\w+/g);
+for (const match of allMatches) {
+  console.info(`${match[0]}`);  // Prints The, quick, brown, and fox in order.
+}
 ```
 
 ## Unicode Representation of Strings
@@ -681,7 +655,7 @@ Unicode encoding represents international characters and supports multiple encod
 
 ### Unicode Scalar Values
 
-A Unicode scalar value is a valid range of Unicode code points, excluding surrogate code points.
+A Unicode scalar value is any Unicode code point other than a surrogate code point (U+D800 through U+DFFF). Valid ranges are U+0000 through U+D7FF and U+E000 through U+10FFFF.
 
 <!-- @[unicode_representation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -738,7 +712,7 @@ console.info(`${unicodeEscaped}`);  // '\u0048\u0065\u006c\u006c\u006f'
 
 ### Unicode Character Handling
 
-A character in a string may consist of multiple UTF-16 code units (for example, an emoji). Use `codePointAt` and `fromCodePoint` to handle complete Unicode code points.
+A character in a string may occupy multiple UTF-16 code units, as an emoji does. Use `codePointAt()` and `fromCodePoint()` to work with complete Unicode code points.
 
 <!-- @[unicode_handling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -752,7 +726,7 @@ if (unicodeCode !== undefined) {
 let unicodeChar: string = String.fromCodePoint(128516);
 console.info(`${unicodeChar}`);  // '😄'
 
-// Iterate by Unicode code points (instead of UTF-16 code units).
+// Iterate over Unicode code points instead of UTF-16 code units.
 let unicodeText2: string = 'a🎉b';
 for (let uc of unicodeText2) {
   console.info(`${uc}`);  // Output in sequence: a, 🎉, b.

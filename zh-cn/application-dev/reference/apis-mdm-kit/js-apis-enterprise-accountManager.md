@@ -658,3 +658,218 @@ accountManager.createNormalOsAccount(wantTemp, "TestAccountName").then((accountI
   console.error(`Failed to create and activate normal os account: code is ${err.code}, message is ${err.message}`);
 });
 ```
+
+## accountManager.connectAppServiceExtensionAbilityByOsAccount
+
+connectAppServiceExtensionAbilityByOsAccount(want: Want, callback: ConnectCallback, accountId: number): Promise&lt;number&gt;
+
+跨系统账号连接AppServiceExtensionAbility。该接口可用于连接运行在指定系统账号下的AppServiceExtensionAbility。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型                                                    | 必填 | 说明                                                         |
+| --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| want      | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 连接AppServiceExtensionAbility的Want信息。                    |
+| callback  | [ConnectCallback](#connectcallback)                     | 是   | 用于接收连接状态变化的回调。                                 |
+| accountId | number                                                  | 是   | 用户账号ID。<br>取值范围：大于等于0。传入设备上不存在的账号ID时，返回错误码9200006。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型             | 说明                                                         |
+| ---------------- | ------------------------------------------------------------ |
+| Promise&lt;number&gt; | Promise对象。返回连接ID。   |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                               |
+| 9200015  | The ability does not exist.                                  |
+| 9200016  | Service timeout.                                             |
+| 9201069  | Failed to connect the AppServiceExtensionAbility.           |
+| 9201070  | Incorrect ability type.                                      |
+| 9201071  | The target ability is invisible.                             |
+| 9201073  | Permission denied to access the target ability.              |
+| 9201074  | The target ability has not been started yet.                 |
+| 9201075  | The target application does not have the AppService permission. |
+| 9201076  | Cross-user connection to AppServiceExtensionAbility is not allowed in private space. |
+
+**示例：**
+
+```ts
+import { accountManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { Want } from '@kit.AbilityKit';
+import { bundleManager } from '@kit.AbilityKit';
+import { rpc } from '@kit.IPCKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'AppServiceExtensionAbility'
+};
+
+let connectCallback: accountManager.ConnectCallback = {
+  onConnect(elementName: bundleManager.ElementName, remote: rpc.IRemoteObject) {
+    // 需根据实际情况进行替换
+    let requestCode: number = 0;
+    let data: rpc.MessageSequence = rpc.MessageSequence.create();
+    let reply: rpc.MessageSequence = rpc.MessageSequence.create();
+    let option: rpc.MessageOption = new rpc.MessageOption();
+    // 在data里面写入参数，以传递字符串为例，需根据实际情况进行替换
+    data.writeString('hello world.');
+    remote.sendMessageRequest(requestCode, data, reply, option).then((result: rpc.RequestResult) => {
+      // 需根据实际情况进行替换
+      if (result.errCode != 0) {
+        console.info(`sendMessageRequest failed: ${result.errCode}`);
+      }
+      // 从reply里读取结果
+      let str = reply.readString();
+      console.info(`sendMessageRequest receive string is: ${str}`);
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to connect app service extension ability. Code: ${err.code}, message: ${err.message}`);
+    });
+    console.info(`onConnect elementName: ${elementName}`);
+  },
+  onDisconnect(elementName: bundleManager.ElementName) {
+    console.info(`onDisconnect elementName: ${elementName}`);
+  }
+};
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+try {
+  accountManager.connectAppServiceExtensionAbilityByOsAccount(wantTemp, connectCallback, accountId)
+    .then((connectionId: number) => {
+      console.info(`Succeeded in connecting app service extension ability, connectionId: ${connectionId}`);
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to connect app service extension ability. Code: ${err.code}, message: ${err.message}`);
+    });
+} catch (err) {
+  console.error(`Failed to connect app service extension ability. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+}
+```
+
+## accountManager.disconnectAppServiceExtensionAbility
+
+disconnectAppServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
+
+断开与AppServiceExtensionAbility的连接。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名       | 类型   | 必填 | 说明                                                         |
+| ------------ | ------ | ---- | ------------------------------------------------------------ |
+| connectionId | number | 是   | 连接ID，由[connectAppServiceExtensionAbilityByOsAccount](#accountmanagerconnectappserviceextensionabilitybyosaccount)接口返回。 |
+
+**返回值：**
+
+| 类型             | 说明                         |
+| ---------------- | ---------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。       |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+| 9201077  | The connection does not exist.                               |
+| 9201078  | Failed to disconnect the AppServiceExtensionAbility.        |
+
+**示例：**
+
+```ts
+import { accountManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let connectionId: number = 1;
+try {
+  accountManager.disconnectAppServiceExtensionAbility(connectionId)
+    .then(() => {
+      console.info(`Succeeded in disconnecting app service extension ability:`);
+    }).catch((err: BusinessError) => {
+    console.error(`Failed to disconnect app service extension ability. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  console.error(`Failed to disconnect app service extension ability. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+}
+```
+
+## ConnectCallback
+
+定义连接AppServiceExtensionAbility时接收连接状态变化的回调。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+### onConnect
+
+onConnect(elementName: bundleManager.ElementName, remote: rpc.IRemoteObject): void
+
+当与AppServiceExtensionAbility的连接建立成功后回调。通过remote参数获取的IRemoteObject实例可用于与目标ability进行跨进程IPC通信。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型   | 必填 | 说明            |
+| ----------- | ------ | ---- | --------------- |
+| elementName | [bundleManager.ElementName](../apis-ability-kit/js-apis-bundleManager-elementName.md) | 是   | 目标ability的ElementName。 |
+| remote      | [rpc.IRemoteObject](../apis-ipc-kit/js-apis-rpc.md#iremoteobject) | 是   | 用于与目标ability进行IPC通信的IRemoteObject实例。 |
+
+### onDisconnect
+
+onDisconnect(elementName: bundleManager.ElementName): void
+
+当与AppServiceExtensionAbility的连接断开时回调。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型   | 必填 | 说明            |
+| ----------- | ------ | ---- | --------------- |
+| elementName | [bundleManager.ElementName](../apis-ability-kit/js-apis-bundleManager-elementName.md) | 是   | 目标ability的ElementName。 |

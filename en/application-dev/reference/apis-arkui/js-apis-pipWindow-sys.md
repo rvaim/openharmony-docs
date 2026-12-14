@@ -3,9 +3,9 @@
 <!--Subsystem: Window-->
 <!--Owner: @betafringe007-->
 <!--Designer: @taoweihua-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=18725a1c910c26a150d1e4b30340bf2eaf450236 translatedAt=2026-09-01T03:21:28.923Z pushedAt=2026-09-02T01:54:14.037Z -->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:25:18.931Z pushedAt=2026-12-07T06:22:09.588Z nl=1 -->
 
 This module provides basic APIs for manipulating Picture in Picture (PiP). For example, you can use the APIs to check whether the PiP feature is supported and create a PiP controller to start or stop a PiP window. In this way, users can continue watching videos in a small window while performing other operations, improving multitasking efficiency. This module is mainly used to display content in a small window (PiP) mode in video playback, video calls, video meetings, in-vehicle video, or in-vehicle navigation.
 

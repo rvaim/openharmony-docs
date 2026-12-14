@@ -5,9 +5,9 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=194c32c9600be375249b1b1fdce08370070d8615 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
+<!-- md-trans-meta sourceCommit=8f2c4cc6cfb136028dcae0f2746442b04e19c6c8 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
-For details about the development guidelines of scene-based widgets, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two extended capabilities: gesture suspension configuration and long-term widget activation.
+Scene-based widgets are supported since API version 20. For development guidance, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two additional capabilities: **disabling gestures** and **keeping a widget active for an extended period**.
 
 ## Gesture Suspension Configuration
 For [scene-based interactive cards](arkts-ui-liveform-sceneanimation-development.md), operations such as long-pressing and dragging on the home screen will interrupt the current animation, causing the card to revert to the inactive state. However, system applications can cancel this limitation by configuring [disabledDesktopBehaviors](arkts-ui-widget-configuration.md#sceneanimationparams-field) in the **form_config.json** file, ensuring smooth animations within the interactive target of the activated card. If no configuration is performed, the system does not intercept any valid gesture operations on the home screen by default. Once gestures are intercepted, the corresponding gesture events are handled by the LiveFormExtensionAbility.
