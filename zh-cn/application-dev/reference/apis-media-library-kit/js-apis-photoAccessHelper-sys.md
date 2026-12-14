@@ -15183,7 +15183,7 @@ try {
 | SIMILARITY\_CLEANING\_TOOL\_TYPE        | 12 | 图库相似清理场景类型。    |
 | EDIT\_RECOMMENDATION\_TOOL\_TYPE        | 13 | 图库主动推荐场景类型。    |
 | AI\_SEARCH\_TOOL\_TYPE        | 14 | 图库智慧搜索场景类型。    |
-| PET\_ORIENTATION\_TOOL\_TYPE        | 15 | 宠物脸部朝向检测类型。用于检测资产中宠物脸部的朝向，检测结果可用于获取宠物脸部正面朝向的图片资产。    |
+| PET\_ORIENTATION\_TOOL\_TYPE        | 15 | 宠物脸部朝向检测类型。用于检测资产中宠物脸部的朝向，检测结果可用于获取宠物脸部正面朝向的图片资产。<br>**起始版本：** 26.1.0    |
 
 ## AnalysisConfig<sup>24+</sup>
 
