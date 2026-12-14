@@ -5,6 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=b8b4794b3c3d5c0d1e8a60dabec4f0be6dbcbe75 translatedAt=2026-12-07T11:56:04.823Z pushedAt=2026-12-08T06:37:45.092Z nl=1 -->
 
 The **Menu** component is a vertical list of items presented to the user. It supports menu items, submenus, icons, and separators, which can be used to display operation options and feature entries.
 
@@ -24,7 +25,7 @@ Menu()
 
 Creates a fixed container for a menu. This API does not have any parameters.
 
-> **NOTE**
+> **NOTE** 
 >
 > - Rules for calculating the width of menus and menu items:
 >
@@ -36,7 +37,7 @@ Creates a fixed container for a menu. This API does not have any parameters.
 >
 >   - The minimum width is 64 vp.
 >
-> - Common attributes that are not supported by **Menu** include the following: attributes [Outline Styling](ts-universal-attributes-outline.md) and the [shadow](ts-universal-attributes-image-effect.md#shadow) attribute.
+> - Universal attributes that are not supported by **Menu** include the following: attributes under [Outline Styling](ts-universal-attributes-outline.md) and the [shadow](ts-universal-attributes-image-effect.md#shadow) attribute.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -62,7 +63,7 @@ Sets the font style of all text within the menu.
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [Font](ts-types.md#font) | Yes  | Font style of all text within the menu.<br>Default value:<br>{<br>      size: '16.0fp',<br>      family: 'HarmonyOS Sans',<br>      weight: FontWeight.Medium,<br>      style: FontStyle.Normal<br>} |
+| value  | [Font](ts-types.md#font) | Yes   | Font style of all text within the menu.<br>Default value:<br>{<br>      size: '16.0fp',<br>      family: 'HarmonyOS Sans',<br>      weight: FontWeight.Medium,<br>      style: FontStyle.Normal<br>} |
 ### fontColor<sup>10+</sup>
 
 fontColor(value: ResourceColor)
@@ -179,7 +180,7 @@ fontSize(value: Length)
 
 Sets the size of all text within the menu.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API is supported since API version 9 and deprecated since API version 10. You are advised to use [font](#font10) instead.
 
@@ -417,7 +418,7 @@ struct Index {
 }
 ```
 
-
+![image](figures/menu-arrow.gif)
 
 ### Example 4: Using the Divider Style
 
@@ -525,5 +526,3 @@ struct Index {
 ```
 
 ![subMenuBuilder](figures/subMenuBuilder.jpg)
-
-<!--no_check-->

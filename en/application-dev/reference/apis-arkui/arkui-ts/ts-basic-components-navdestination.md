@@ -1,18 +1,19 @@
 # NavDestination
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @mayaolll-->
+<!--Owner: @tsj_20201-->
 <!--Designer: @fangzhiyuan1-->
-<!--Tester: @Giacinta-->
+<!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3773c93197f92fca41c91700d9d7214b3dd9913a translatedAt=2026-12-07T12:01:42.571Z pushedAt=2026-12-08T07:47:24.136Z nl=1 -->
 
-**NavDestination** is the root container of a destination page and represents the content area of the [Navigation](ts-basic-components-navigation.md) component.
+**NavDestination** serves as the root container of a child page of [Navigation](ts-basic-components-navigation.md), and is used to display the content area of **Navigation**. It supports customizing title bars and toolbars, managing page lifecycle, configuring system/custom transition animations, and binding with scrollable components for linkage. Use this component when you need to implement multi-page navigation, manage page states, or customize page interaction effects.
 
 > **NOTE**
 >
 > - This component is supported since API version 9. Updates will be marked with a superscript to indicate their earliest API version.
 >
-> - Since API version 11, this component supports the safe area attribute by default, with the default attribute value being **expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])**. You can override this attribute to change the default behavior. In earlier versions, you need to use the [expandSafeArea](ts-universal-attributes-expand-safe-area.md) attribute to implement the safe area feature.
+> - Since API version 11, this component supports the safe area avoidance feature by default (default value: expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])). You can override this attribute to change the default behavior. In earlier versions, you need to use the [expandSafeArea](ts-universal-attributes-expand-safe-area.md#expandsafearea) attribute to implement safe area avoidance.
 >
 > - The **NavDestination** component must be used in conjunction with the **Navigation** component to act as the root node for the navigation destination page. When used alone, it can only function as a standard container component and does not possess any routing-related attributes or capabilities.
 >
@@ -59,12 +60,12 @@ Sets the page title. When the title string is too long: (1) If no subtitle is se
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description      |
 | ------ | ------------------------------------------------------------ | ---- | ---------- |
 | value  | string&nbsp;\|&nbsp;[CustomBuilder](ts-types.md#custombuilder8)&nbsp;\|&nbsp;[NavDestinationCommonTitle](#navdestinationcommontitle)&nbsp;\|&nbsp;[NavDestinationCustomTitle](#navdestinationcustomtitle)&nbsp;\|&nbsp;[Resource<sup>14+</sup>](ts-types.md#resource)  | Yes  | Page title.|
-| options<sup>12+</sup> | [NavigationTitleOptions](ts-basic-components-navigation.md#navigationtitleoptions11) | No  | Title bar options.|
+| options<sup>12+</sup> | [NavigationTitleOptions](ts-basic-components-navigation.md#navigationtitleoptions11) | No  | Title bar options.<br/>Default value: the default title bar configuration is used when this parameter is not set.<br/>**Model restriction:** This API can be used only in the stage model. |
 
 ### hideTitleBar
 
@@ -76,11 +77,11 @@ Specifies whether to hide the title bar.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| value  | boolean | Yes  | Whether to hide the title bar.<br>Default value: **false**.<br>**true**: Hide the title bar.<br>**false**: Show the title bar.|
+| value  | boolean | Yes   | Whether to hide the title bar.<br/>Default value: **false**<br/>**true**: hide the title bar.<br/>**false**: show the title bar. |
 
 ### hideTitleBar<sup>13+</sup>
 
@@ -90,14 +91,38 @@ Specifies whether to hide the title bar. Compared with [hideTitleBar](#hidetitle
 
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
 | hide  | boolean | Yes  | Whether to hide the title bar.<br>Default value: **false**.<br>**true**: Hide the title bar.<br>**false**: Show the title bar.|
 | animated  | boolean | Yes  | Whether to animate the visibility change of the title bar.<br>Default value: **false**.<br>**true**: Animate the visibility change of the title bar.<br>**false**: Do not animate the visibility change of the title bar.|
+
+### fullScreenOverlay
+
+fullScreenOverlay(fullScreenOverlay: Optional&lt;boolean&gt;)
+
+Sets whether **NavDestination** is displayed in full-screen overlay mode.
+
+When this parameter is set to **true**, in the **Navigation** split-view mode, the current page covers the entire **Navigation** container, including the **NavBar** and the content area. This configuration applies to all instances of the current **NavDestination** component. When a page in the route stack is already displayed in full-screen overlay mode, the [DIALOG](#navdestinationmode11) pages pushed onto the stack after it and the [STANDARD](#navdestinationmode11) pages for which **fullScreenOverlay** is not set to **false** also inherit the full-screen overlay display. When this API is not used, the **NavDestination** component is in normal display mode by default and follows the **Navigation** split-view rules.
+
+**Since**: 26.0.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters** 
+
+| Name | Type | Mandatory | Description |
+| ------ | ------- | ---- | ------------------------------------------------------------ |
+| fullScreenOverlay | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes | Whether to display in full-screen overlay mode.<br/>**true**: full-screen overlay mode, covering the entire **Navigation** container.<br/>**false**: normal display mode, following the **Navigation** split-view rules. A **STANDARD** page with this parameter being set to **false** does not inherit the full-screen display.<br/>**undefined**: normal display mode, following the **Navigation** split-view rules. A page with this parameter being set to **undefined** inherits the full-screen display. |
 
 ### toolbarConfiguration<sup>13+</sup>
 
@@ -113,14 +138,16 @@ Sets the content of the toolbar. If this API is not called, the toolbar remains 
 
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type                                                        | Mandatory| Description                                                        |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| toolbarParam | &nbsp;Array&lt;[ToolbarItem](ts-basic-components-navigation.md#toolbaritem10)&gt; &nbsp;\|&nbsp;[CustomBuilder](ts-types.md#custombuilder8) | Yes  | Content of the toolbar.<br>When configured with Array&lt;[ToolbarItem](ts-basic-components-navigation.md#toolbaritem10)&gt;, the toolbar follows the rules below:<br>- Toolbar items are evenly distributed on the bottom toolbar, with text and icons evenly spaced in each content area.<br>- In portrait mode, the toolbar shows a maximum of five icons, with any additional icons placed under an automatically generated **More** icon. In landscape mode, the behavior of the toolbar is determined by the display mode: (1) If the display mode is [Split](ts-basic-components-navigation.md#navigationmode9), the display will remain the same as in portrait mode. (2) If the display mode is [Stack](ts-basic-components-navigation.md#navigationmode9), the toolbar must be used together with Array&lt;[NavigationMenuItem](ts-basic-components-navigation.md#navigationmenuitem)&gt; of the [menus](#menus12) attribute; in this configuration, the bottom toolbar is automatically hidden, and all items on the toolbar are relocated to the menu in the upper right corner of the screen.<br>When configured with [CustomBuilder](ts-types.md#custombuilder8), the toolbar does not follow the above rules.|
-| options      | [NavigationToolbarOptions](ts-basic-components-navigation.md#navigationtoolbaroptions11) | No  | Toolbar options. Toolbar options include the background color, background blur style and blur option, background properties, layout mode of the toolbar, as well as whether to hide the toolbar text, and options for the toolbar's more button menu.                                                |
+| toolbarParam | &nbsp;Array&lt;[ToolbarItem](ts-basic-components-navigation.md#toolbaritem10)&gt; &nbsp;\|&nbsp;[CustomBuilder](ts-types.md#custombuilder8) | Yes   | Content of the toolbar.<br>When configured with Array&lt;[ToolbarItem](ts-basic-components-navigation.md#toolbaritem10)&gt;, the toolbar follows the rules below:<br/>- Each item in the bottom toolbar evenly shares the width and is used to display text and icons.<br/>- In portrait mode, the toolbar shows a maximum of five icons, with any additional icons placed under an automatically generated **More** icon. Users can tap the **More** icon to view the remaining content. In landscape mode, the behavior of the toolbar is determined by the display mode: (1) If the display mode is [Split](ts-basic-components-navigation.md#navigationmode9), the display will remain the same as in portrait mode. (2) If the display mode is [Stack](ts-basic-components-navigation.md#navigationmode9), the toolbar must be used together with Array&lt;[NavigationMenuItem](ts-basic-components-navigation.md#navigationmenuitem)&gt; of the [menus](#menus12) attribute; in this configuration, the bottom toolbar is automatically hidden, and all items on the toolbar are relocated to the menu in the upper right corner of the page.<br>When configured with [CustomBuilder](ts-types.md#custombuilder8), the toolbar does not follow the above rules. |
+| options      | [NavigationToolbarOptions](ts-basic-components-navigation.md#navigationtoolbaroptions11) | No   | Toolbar options, used to customize the toolbar display style. They include the background color, background blur style and blur options, background properties, layout mode of the toolbar, as well as whether to hide the toolbar text, and options for the toolbar's more button menu. Pass this parameter when the toolbar style needs to be customized; otherwise, the default toolbar style is used.                                                 |
 
 ### hideToolBar<sup>13+</sup>
 
@@ -130,9 +157,11 @@ Specifies whether to hide the toolbar.
 
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -151,9 +180,11 @@ Sets the mode of the **NavDestination** component. Dynamic modification is not s
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -173,9 +204,11 @@ Sets the icon of the back button on the title bar.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
@@ -195,14 +228,16 @@ Sets the icon and accessibility text for the back button on the title bar.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| icon  | [ResourceStr](ts-types.md#resourcestr)&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp;\|&nbsp;[SymbolGlyphModifier](ts-universal-attributes-attribute-modifier.md)  | Yes  | Icon of the back button on the title bar.|
-| accessibilityText | [ResourceStr](ts-types.md#resourcestr) | No| Accessibility text for the back button.<br>Default value: **back** when the system language is English.|
+| icon  | [ResourceStr](ts-types.md#resourcestr)&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp;\|&nbsp;[SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier)  | Yes  | Icon of the back button in the title bar. |
+| accessibilityText | [ResourceStr](ts-types.md#resourcestr) | No | Accessibility text for the back button.<br/>Default value: **back** when the system language is English. |
 
 ### menus<sup>12+</sup>
 
@@ -218,9 +253,11 @@ Sets the menu items in the upper right corner of the page. If this attribute is 
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
@@ -240,14 +277,16 @@ Sets the menu items in the upper right corner of the page. If this attribute is 
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
 | items  | Array<[NavigationMenuItem](ts-basic-components-navigation.md#navigationmenuitem)&gt;&nbsp;\|&nbsp;[CustomBuilder](ts-types.md#custombuilder8) | Yes  | Menu items in the upper right corner of the page.|
-| options | [NavigationMenuOptions](ts-basic-components-navigation.md#navigationmenuoptions19) | No  | Optional settings for menu items in the upper right corner of the page.|
+| options | [NavigationMenuOptions](ts-basic-components-navigation.md#navigationmenuoptions19) | No  | Menu options in the upper right corner of the page.<br/>Default value: the default menu configuration is used when this parameter is not set. |
 
 ### ignoreLayoutSafeArea<sup>12+</sup>
 
@@ -257,8 +296,7 @@ Ignores the layout safe area by allowing the component to extend into the non-sa
 
 > **NOTE**
 >   
-> - Prerequisites for the **ignoreLayoutSafeArea** attribute to take effect:  
-> When **LayoutSafeAreaType.SYSTEM** is set, the component can extend into the non-safe area if its boundaries overlap with the non-safe area.
+> - Prerequisites for the **ignoreLayoutSafeArea** attribute to take effect: When **LayoutSafeAreaType.SYSTEM** is set, the component can extend into the non-safe area if its boundaries overlap with the non-safe area.
 >   
 > - If the component extends into the non-safe area, events triggered within that area (such as click events) might be intercepted by the system. This allows the system to prioritize responses to system components such as the status bar.
 >
@@ -266,14 +304,16 @@ Ignores the layout safe area by allowing the component to extend into the non-sa
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                              | Mandatory| Description                                                        |
 | ------ | -------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| types  | Array <[LayoutSafeAreaType](ts-universal-attributes-expand-safe-area.md#layoutsafeareatype12)> | No  | Types of non-safe areas to extend into.<br>Default value:<br>[LayoutSafeAreaType.SYSTEM] |
-| edges  | Array <[LayoutSafeAreaEdge](ts-universal-attributes-expand-safe-area.md#layoutsafeareaedge12)> | No  | Edges for expanding the safe area.<br> Default value:<br>[LayoutSafeAreaEdge.TOP, LayoutSafeAreaEdge.BOTTOM]|
+| types  | Array<[LayoutSafeAreaType](ts-universal-attributes-expand-safe-area.md#layoutsafeareatype12)> | No   | Types of non-safe areas to extend into.<br>Default value:<br>[LayoutSafeAreaType.SYSTEM] |
+| edges  | Array<[LayoutSafeAreaEdge](ts-universal-attributes-expand-safe-area.md#layoutsafeareaedge12)> | No   | Edges for expanding the safe area.<br /> Default value:<br />[LayoutSafeAreaEdge.TOP, LayoutSafeAreaEdge.BOTTOM]<br/>By default, the top and bottom edges are expanded to avoid the safe areas of the system status bar and navigation bar.|
 
 ### systemBarStyle<sup>12+</sup>
 
@@ -291,24 +331,28 @@ Sets the style of the system status bar when this **NavDestination** page is dis
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type        | Mandatory| Description              |
 | ------ | -------------- | ---- | ------------------ |
-| style  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[SystemBarStyle](../arkts-apis-window-i.md#systembarstyle12)&gt; | Yes  | Style of the system status bar.|
+| style | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[SystemBarStyle](../arkts-apis-window-i.md#systembarstyle12)&gt; | Yes | Style of the system status bar. After this parameter is set, the system status bar switches to the corresponding style when this **NavDestination** is entered. |
 
 ### systemTransition<sup>14+</sup>
 systemTransition(type: NavigationSystemTransitionType)
 
-Sets the system transition animation of the **NavDestination** component. System transition animations for the title bar and content area can be configured separately.
+Sets the system transition animation of the **NavDestination** component. System transition animations for the title bar and content area can be configured separately. When this attribute is set together with **customTransition**, the attribute set later takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -318,19 +362,21 @@ Sets the system transition animation of the **NavDestination** component. System
 
 recoverable(recoverable: Optional&lt;boolean&gt;)
 
-Sets whether the **NavDestination** component is recoverable. If set to recoverable, when the application process exits unexpectedly and restarts, the **NavDestination** component will be automatically re-created. To use this feature, ensure that the [recoverable](ts-basic-components-navigation.md#recoverable14) attribute is set for the **Navigation** component associated with the **NavDestination** component.
+Sets whether the **NavDestination** component is recoverable. If set to recoverable, the **NavDestination** component can be automatically created when the application process exits abnormally and is cold-started again. This feature requires that the **Navigation** corresponding to the **NavDestination** also has the [recoverable](ts-basic-components-navigation.md#recoverable14) attribute set.
 
 > **NOTE**
 >
 > This API must be used together with the [recoverable](./ts-basic-components-navigation.md#recoverable14) API of **Navigation**.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type        | Mandatory| Description              |
 | ------ | -------------- | ---- | ------------------ |
-| recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes  | Whether the **NavDestination** component is recoverable. By default, it is not recoverable.<br>Default value: **false**.<br>**true**: The **NavDestination** component is recoverable.<br>**false**: The **NavDestination** component is not recoverable.|
+| recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes   | Whether the **NavDestination** component is recoverable. By default, it is recoverable.<br/>Default value: **true**<br/>**true**: The **NavDestination** component is recoverable and must be used together with the **recoverable** attribute of **Navigation**.<br/>**false**: The **NavDestination** component is not recoverable. |
 
 ### bindToScrollable<sup>14+</sup>
 bindToScrollable(scrollers: Array&lt;Scroller&gt;)
@@ -347,13 +393,15 @@ Binds the **NavDestination** component with a scrollable container, which can be
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| scrollers | Array<[Scroller](./ts-container-scroll.md#scroller)> | Yes  | Controller of the target scrollable container.|
+| scrollers | Array<[Scroller](./ts-container-scroll.md#scroller)> | Yes | Controller of the scrollable container component.<br/>This parameter takes effect only when the title bar or toolbar of **NavDestination** is set to visible. |
 
 ### bindToNestedScrollable<sup>14+</sup>
 bindToNestedScrollable(scrollInfos: Array&lt;NestedScrollInfo&gt;)
@@ -370,9 +418,11 @@ Binds the **NavDestination** component with a nested scrollable container, which
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -382,9 +432,11 @@ Binds the **NavDestination** component with a nested scrollable container, which
 
 hideBackButton(hide: Optional&lt;boolean&gt;)
 
-Sets whether to hide the back button in the title bar.
+Sets whether to hide the back button in the title bar. After the back button is hidden, the user can return to the previous page through the system back gesture, the [onBackPressed](#onbackpressed10) callback, or a custom navigation button. This applies to the home page or scenarios where the user is not expected to return through the standard back button.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -407,6 +459,8 @@ Sets a custom transition animation for the **NavDestination** component.
 > - If both this attribute and [systemTransition](#systemtransition14) are set, whichever is set later takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -433,13 +487,15 @@ Sets the display orientation for the **NavDestination** component. After the tra
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| orientation  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[Orientation](#orientation19)&gt; | Yes  | Display orientation to set.|
+| orientation | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[Orientation](#orientation19)&gt; | Yes | Display orientation of the **NavDestination** page. After the transition to the **NavDestination**, the system switches the application's main window to the specified display orientation. |
 
 ### enableStatusBar<sup>19+</sup>
 
@@ -459,14 +515,16 @@ Sets whether to show or hide the system status bar when entering this **NavDesti
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| enabled  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes  | Whether to show or hide the system status bar when entering the current **NavDestination** component.<br>**true**: Show the system status bar.<br>**false**: Hide the system status bar.|
-| animated  | boolean | No  | Whether to animate the visibility change of the system status bar. Default value: **false**.<br>**true**: Animate the visibility change of the system status bar.<br>**false**: Do not animate the visibility change of the system status bar.|
+| enabled  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes   | Whether to show or hide the system status bar after entering this **NavDestination** component.<br/>Default value: **false**<br/>**true**: show the status bar.<br/>**false**: hide the status bar.<br/>**undefined**: do not change the show/hide state of the system status bar. |
+| animated  | boolean | No   | Whether to animate the visibility change of the system status bar.<br/>Default value: **false**<br/>**true**: animate the visibility change of the system status bar.<br/>**false**: do not animate the visibility change of the system status bar. |
 
 ### enableNavigationIndicator<sup>19+</sup>
 
@@ -486,13 +544,15 @@ Sets whether to show or hide the system navigation bar when entering this **NavD
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| enabled  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes  | Whether to show or hide the system navigation bar when entering the current **NavDestination** component.<br>**true**: Show the system navigation bar.<br>**false**: Hide the system navigation bar.|
+| enabled  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes   | Whether to show or hide the system navigation bar after entering this **NavDestination**.<br/>Default value: **false**<br/>**true**: show the system navigation bar.<br/>**false**: hide the system navigation bar.<br/>**undefined**: do not change the show/hide state of the system navigation bar. |
 
 ## NavDestinationMode<sup>11+</sup>
 
@@ -500,16 +560,20 @@ Mode of the **NavDestination** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 | Name  | Value| Description                                    |
 | ---- | --- | ---------------------------------------- |
-| STANDARD | 0 | Standard mode.                      |
-| DIALOG | 1 | The navigation destination is transparent by default. Stack operations do not affect the visibility of underlying **NavDestination** components (lifecycle methods like **onShown** and **onHidden** remain unchanged). Only the **onActive** and **onInactive** lifecycle methods are triggered.<br>Before API version 13, no system transition animation is available by default. System transition animations are supported since API version 13. |
+| STANDARD | 0 | The navigation destination is in standard mode, suitable for common content page scenarios such as list detail pages, settings pages, and form pages. |
+| DIALOG | 1 | The navigation destination is transparent by default. Stack operations do not affect the visibility of the underlying **NavDestination** components (lifecycle methods such as **onShown** and **onHidden** remain unchanged). Only the **onActive** and **onInactive** lifecycle methods are triggered. This mode is suitable for scenarios that require a transparent background or a floating effect, such as pop-up pages, floating prompts, and operation confirmation dialog boxes.<br/>Before API version 13, no system transition animation is available by default. System transition animations are supported since API version 13. |
 
 ## NavigationSystemTransitionType<sup>14+</sup>
 
 Type of the system transition animation.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -529,10 +593,14 @@ Type of the system transition animation.
 > System transition animations for the title bar and content area can be configured separately.
 > 
 > The system transition animation of the title bar is only available for the push and pop animations of navigation destination pages in STANDARD mode, with the following constraints:
-> 1. When **NavigationSystemTransitionType** is set to **TITLE**, only the system transition animation of the title bar is displayed.
-> 2. When **NavigationSystemTransitionType** is set to **CONTENT**, only the system transition animation of the content area is displayed.
 >
-> When **NONE** or **TITLE** is set, no system transition animation is displayed. When **CONTENT** or **DEFAULT** is set, the system transition animation is displayed by default.
+> - When **NavigationSystemTransitionType** is set to **TITLE**, only the system transition animation of the title bar is displayed.
+>
+> - When **NavigationSystemTransitionType** is set to **CONTENT**, only the system transition animation of the content area is displayed.
+>
+> - When **NavigationSystemTransitionType** is set to **NONE**, there is no system transition animation.
+>
+> - When **NavigationSystemTransitionType** is set to **DEFAULT**, the system transition animation is displayed by default.
 
 ## Events
 
@@ -545,6 +613,8 @@ onShown(callback: Callback\<VisibilityChangeReason>)
 Triggered when the navigation destination page is displayed. Starting from API version 21, the callback includes a **VisibilityChangeReason** parameter indicating the cause of the visibility change.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -561,6 +631,8 @@ onHidden(callback: Callback\<VisibilityChangeReason>)
 Triggered when the navigation destination page is hidden. Starting from API version 21, the callback includes a **VisibilityChangeReason** parameter indicating the cause of the visibility change.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -582,6 +654,8 @@ Called when the **NavDestination** component is about to be mounted. The routing
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
@@ -601,6 +675,8 @@ Called when the **NavDestination** component is about to display.
 > This API can be called within [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) since API version 20.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -622,6 +698,8 @@ Called when the **NavDestination** component is about to be hidden.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
@@ -642,6 +720,8 @@ Called when the the **NavDestination** component is about to be unmounted (or wh
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
@@ -656,9 +736,9 @@ onBackPressed(callback:&nbsp;()&nbsp;=&gt;&nbsp;boolean)
 
 This callback takes effect when content exists in the navigation controller bound to the **Navigation** component. Triggered when the back button is pressed.
 
-The value **true** means that the back button logic is overridden, and **false** means that the previous page is displayed.
-
 **Atomic service API**: This API can be used in atomic services since API version 11.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -666,11 +746,11 @@ The value **true** means that the back button logic is overridden, and **false**
 
 | Name  | Type                | Mandatory| Description                                      |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| callback   |  &nbsp;()&nbsp;=&gt;&nbsp;boolean   | Yes  | This callback takes effect when content exists in the navigation controller bound to the **Navigation** component. Triggered when the back button is pressed.|
+| callback   |  &nbsp;()&nbsp;=&gt;&nbsp;boolean   | Yes   | Callback that takes effect when content exists in the navigation controller bound to the **Navigation** component. It is triggered when the back button is pressed.<br/>The value **true** means to override the back key logic, and **false** means to go back to the previous page.|
 
 ### onReady<sup>11+</sup>
 
-onReady(callback:&nbsp;[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)<[NavDestinationContext](#navdestinationcontext11)>)
+onReady(callback:&nbsp;import('../api/@ohos.base').Callback<[NavDestinationContext](#navdestinationcontext11)>)
 
 Triggered when the **NavDestination** component is about to build a child component.
 
@@ -680,13 +760,59 @@ Triggered when the **NavDestination** component is about to build a child compon
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
 | Name  | Type                | Mandatory| Description                                      |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| callback   |  &nbsp;[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)<[NavDestinationContext](#navdestinationcontext11)>   | Yes  | Triggered when the **NavDestination** component is about to build a child component.|
+| callback   |  import('../api/@ohos.base').[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)<[NavDestinationContext](#navdestinationcontext11)>   | Yes   | Triggered when the **NavDestination** component is about to build a child component.|
+
+### onSaveState
+
+onSaveState(callback: Optional&lt;SaveStateCallback&gt;)
+
+Triggered after the [onHidden](#onhidden10) lifecycle of the **NavDestination** page to save the custom state of the current page, so that the state can be restored when the page is rebuilt later.
+
+This callback is used together with the [configuration](./ts-basic-components-navigation.md#configuration) API of **Navigation**. The initial parameters passed in when the page is created are retained separately by **Navigation**, and you only need to return the custom page state in this callback. The returned state object must be serializable. When the page is rebuilt, the saved state is passed in through the [onRestoreState](#onrestorestate) callback.
+
+**Since**: 26.0.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------ | ---- | ---- |
+| callback | [Optional](./ts-universal-attributes-custom-property.md#optionalt)&lt;[SaveStateCallback](#savestatecallback)&gt; | Yes | Callback for saving the page state. |
+
+### onRestoreState
+
+onRestoreState(callback: Optional&lt;RestoreStateCallback&gt;)
+
+Triggered when the **NavDestination** page is rebuilt to restore the custom state of the page.
+
+This callback is used together with the [configuration](./ts-basic-components-navigation.md#configuration) API of **Navigation**. When the page is rebuilt, the system passes the state returned and saved by [onSaveState](#onsavestate) to this callback as an input parameter; if no custom state is saved, the input parameter is null.
+
+**Since**: 26.0.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------ | ---- | ---- |
+| callback | [Optional](./ts-universal-attributes-custom-property.md#optionalt)&lt;[RestoreStateCallback](#restorestatecallback)&gt; | Yes | Callback for restoring the page state. |
 
 ### onResult<sup>15+</sup>
 
@@ -699,6 +825,8 @@ Triggered when the **NavDestination** component returns.
 > This API can be called in [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) since API version 22.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -715,9 +843,17 @@ Triggered when the **NavDestination** component becomes active (on top of the st
 
 > **NOTE**
 >
-> This API can be called in [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) since API version 22.
+> - **onActive** and [onInactive](#oninactive17) are triggered only when the **NavDestination** component switches between the active and inactive states. They are not triggered repeatedly while the **NavDestination** component remains in the same state.
+>
+> - The active state change triggered by page navigation is determined only by the position of the **NavDestination** component in the routing stack, without considering upper-layer special nodes (the half-modal [bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet), the full-modal [bindContentCover](ts-universal-attributes-modal-transition.md#bindcontentcover), [Dialog](../arkts-apis-uicontext-promptaction.md#opencustomdialog12), and [overlay](../arkts-apis-uicontext-overlaymanager.md)).
+>
+> - When an upper-layer overlay node is removed, if other overlay nodes still exist above the **NavDestination** component, the **NavDestination** component remains inactive and **onActive** is not triggered.
+>
+> - Since API version 22, this API can be called in [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier).
 
 **Atomic service API**: This API can be used in atomic services since API version 17.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -734,9 +870,17 @@ Triggered when the **NavDestination** component becomes inactive (not on top of 
 
 > **NOTE**
 >
-> This API can be called in [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) since API version 22.
+> - [onActive](#onactive17) and **onInactive** are triggered only when the **NavDestination** component switches between the active and inactive states. They are not triggered repeatedly while the **NavDestination** component remains in the same state.
+>
+> - The active state change triggered by page navigation is determined only by the position of the **NavDestination** component in the routing stack, without considering upper-layer special nodes (the half-modal [bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet), the full-modal [bindContentCover](ts-universal-attributes-modal-transition.md#bindcontentcover), [Dialog](../arkts-apis-uicontext-promptaction.md#opencustomdialog12), and [overlay](../arkts-apis-uicontext-overlaymanager.md)).
+>
+> - In the **OverlayManager** scenario, merely calling [addComponentContent](../arkts-apis-uicontext-overlaymanager.md#addcomponentcontent12) to add a node does not trigger **onInactive** of the underlying **NavDestination** component. It is triggered only after [showComponentContent](../arkts-apis-uicontext-overlaymanager.md#showcomponentcontent12) is called to display the node.
+>
+> - Since API version 22, this API can be called in [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier).
 
 **Atomic service API**: This API can be used in atomic services since API version 17.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -759,12 +903,54 @@ Triggered when a **NavDestination** page that already exists in the stack is mov
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ---- | ---------------- |
 |callback | [Optional](./ts-universal-attributes-custom-property.md#optionalt)\<[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<ESObject\>\>| Yes| Callback triggered by **onNewParam**, with the parameter being the data passed to the target page during navigation.|
+
+## SaveStateCallback
+
+type SaveStateCallback = () =&gt; Record&lt;string, Object&gt; | null
+
+Callback for saving the page state.
+
+**Since**: 26.0.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Record&lt;string, Object&gt; \| null | Custom page state. The state object must be serializable; otherwise, it will not be saved. Returning **null** indicates that the page state is not saved. |
+
+## RestoreStateCallback
+
+type RestoreStateCallback = (savedState: Record&lt;string, Object&gt; | null) =&gt; void
+
+Callback for restoring the page state.
+
+**Since**: 26.0.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| savedState | Record&lt;string, Object&gt; \| null | Yes | Custom page state saved by [onSaveState](#onsavestate). The value is **null** if no custom state is saved. |
 
 ## NavDestinationCommonTitle
 
@@ -776,8 +962,8 @@ Defines a general title for the **NavDestination** component.
 
 | Name  | Type    | Read-Only| Optional| Description    |
 | ---- | ------ | ---- | ---- | ------ |
-| main | string \| [Resource<sup>14+<sup>](ts-types.md#resource) | No   | No| Main title.|
-| sub  | string \| [Resource<sup>14+<sup>](ts-types.md#resource) | No   | No| Subtitle.|
+| main | string \| [Resource<sup>14+</sup>](ts-types.md#resource) | No    | No | Main title. |
+| sub  | string \| [Resource<sup>14+</sup>](ts-types.md#resource) | No    | No | Subtitle. |
 
 ## NavDestinationCustomTitle
 
@@ -790,11 +976,13 @@ Defines a custom title for the **NavDestination** component.
 | Name     | Type                                      | Read-Only| Optional| Description      |
 | ------- | ---------------------------------------- | ---- | ---- | -------- |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | No   | No| Content of the title bar.|
-| height  | [TitleHeight](ts-appendix-enums.md#titleheight9) \| [Length](ts-types.md#length) | No   | No| Height of the title bar.<br>Value range: [0, +∞)|
+| height  | [TitleHeight](ts-appendix-enums.md#titleheight9) \| [Length](ts-types.md#length) | No    | No | Height of the title bar.<br>Value range: [0, +∞)<br>For details about the unit, see the description of the [Length](ts-types.md#length) type.  |
 
 ## NavDestinationContext<sup>11+</sup>
 
 Defines the context information for the **NavDestination** component.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -803,7 +991,7 @@ Defines the context information for the **NavDestination** component.
 | pathInfo | [NavPathInfo](ts-basic-components-navigation.md#navpathinfo10) | No   | No| Path information of the navigation destination page.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | pathStack  | [NavPathStack](ts-basic-components-navigation.md#navpathstack10) | No   | No| Navigation controller of the current **NavDestination** component.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | navDestinationId<sup>12+</sup> | string | No   | Yes| Unique ID of the current navigation destination page, which is automatically generated by the system and is irrelevant to the universal attribute **id** of the component.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| mode<sup>22+</sup> | [NavDestinationMode](#navdestinationmode11) | No   | Yes| Type of the current **NavDestination**.<br>**Atomic service API**: This API can be used in atomic services since API version 22.|
+| mode<sup>22+</sup> | [NavDestinationMode](#navdestinationmode11) | No    | Yes | Mode of the **NavDestination** component.<br/>Default value: **NavDestinationMode.STANDARD** <br/>**Atomic service API**: This API can be used in atomic services since API version 22. |
 
 ### getConfigInRouteMap<sup>12+</sup>
 
@@ -812,6 +1000,8 @@ getConfigInRouteMap(): RouteMapConfig | undefined
 Obtains the routing configuration of the current **NavDestination** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -828,6 +1018,8 @@ Defines the routing configuration.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 | Name  | Type  | Read-Only| Optional| Description|
@@ -842,6 +1034,8 @@ Provides the information about the nested scrollable containers.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 | Name  | Type  | Read-Only| Optional| Description|
@@ -849,11 +1043,13 @@ Provides the information about the nested scrollable containers.
 | parent | [Scroller](./ts-container-scroll.md#scroller) | No| No| Controller of the target scrollable container.|
 | child | [Scroller](./ts-container-scroll.md#scroller) | No| No| Controller of the scrollable container nested within the target scrollable container. This scrollable container is a child component of the target scrollable container.|
 
-### NavDestinationActiveReason<sup>17+</sup>
+## NavDestinationActiveReason<sup>17+</sup>
 
 Enumerates reasons for the activation state changes of the **NavDestination** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 17.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -866,11 +1062,13 @@ Enumerates reasons for the activation state changes of the **NavDestination** co
 | OVERLAY | 4   | Activation state changes due to the opening or closing of an overlay using **OverlayManager**.|
 | APP_STATE | 5   | Activation state changes due to switching between foreground and background states of the application.|
 
-### VisibilityChangeReason<sup>21+</sup>
+## VisibilityChangeReason<sup>21+</sup>
 
 Enumerates reasons for **NavDestination** visibility changes.
 
 **Atomic service API**: This API can be used in atomic services since API version 21.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -886,14 +1084,16 @@ Defines a custom transition animation for the **NavDestination** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 | Name  | Type  | Read-Only| Optional| Description|
 | ----  | ---   | ---- | ---- |----- |
-| onTransitionEnd | Callback\<void> | No| Yes| Callback triggered when the transition animation ends.|
-| duration | number | No| Yes| Duration of the transition animation.<br>Default value: **1000** (in milliseconds)|
+| onTransitionEnd | Callback\<void\> | No | Yes | Callback triggered when the transition animation ends. |
+| duration | number | No | Yes | Duration of the transition animation.<br/>Value range: [0, +∞)<br/>Default value: **1000** (in ms)<br/>Unit: ms |
 | curve | [Curve](ts-appendix-enums.md#curve) | No| Yes| Curve type of the animation.<br>Default value: [Curve.EaseInOut](ts-appendix-enums.md#curve)|
-| delay | number | No| Yes| Delay of the transition animation. <br>Default value: **0** (in milliseconds)|
+| delay | number | No | Yes | Delay of the transition animation.<br/>Value range: [0, +∞)<br/>Default value: **0** (in ms)<br/>Unit: ms |
 | event | Callback\<void> | No| No| Closure function specifying the transition animation. The system generates the corresponding transition animation based on the modifications to the component's UI state within the closure. For details, see **event** in [animateTo](../arkts-apis-uicontext-uicontext.md#animateto).|
 
 ## NavDestinationTransitionDelegate<sup>15+</sup>
@@ -904,6 +1104,8 @@ Defines the delegate function for custom transition animations of the **NavDesti
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
@@ -911,7 +1113,7 @@ Defines the delegate function for custom transition animations of the **NavDesti
 | Name | Type    | Mandatory| Description                   |
 |------|--------|----|-----------------------|
 | operation | [NavigationOperation](ts-basic-components-navigation.md#navigationoperation11) | Yes | Type of navigation operation for the current page transition.|
-| isEnter | boolean | Yes | Whether the current page is an entry page.<br>**true**: The current page is an entry page.<br>**false**: The current page is not an entry page.|
+| isEnter | boolean | Yes | Whether the current page is an entry page.<br/>**true**: The current page is an entry page. **false**: The current page is not an entry page. |
 
 **Return value**
 
@@ -921,9 +1123,11 @@ Defines the delegate function for custom transition animations of the **NavDesti
 
 ## Orientation<sup>19+</sup>
 
-type Orientation = Orientation
+type Orientation = import('../api/@ohos.window').default.Orientation
 
-Defines an instance object of the Orientation type.
+Defines an instance object of the **Orientation** type.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -931,7 +1135,7 @@ Defines an instance object of the Orientation type.
 
 | Type    | Description      |
 | ------ | ---------- |
-| [Orientation](../arkts-apis-window-e.md#orientation9) | **Orientation** instance.|
+| import('../api/@ohos.window').default.[Orientation](../arkts-apis-window-e.md#orientation9) | **Orientation** instance object, used to specify the display orientation of the page. |
 
 ## Example
 
@@ -970,7 +1174,7 @@ struct MyPageOne {
                   .borderRadius(10)
                   .backgroundColor(Color.Gray)
               }
-            }, (item: string) => item);
+            }, (item: number) => item.toString());
           }.width('100%').height('80%').scrollBar(BarState.Off)
           .nestedScroll({ scrollForward: NestedScrollMode.SELF_FIRST, scrollBackward: NestedScrollMode.SELF_FIRST })
 
@@ -985,7 +1189,7 @@ struct MyPageOne {
                 .borderRadius(10)
                 .backgroundColor(Color.Pink)
             }
-          }, (item: string) => item);
+          }, (item: number) => item.toString());
         }
       }
       .width('100%')
@@ -1031,7 +1235,7 @@ struct MyPageTwo {
               .borderRadius(10)
               .backgroundColor(Color.Gray)
           }
-        }, (item: string) => item);
+        }, (item: number) => item.toString());
       }.width('100%')
     }
     .title('PageTwo', { backgroundColor: Color.Yellow, barStyle: BarStyle.STACK })
@@ -1117,7 +1321,6 @@ declare type voidFunc = () => void;
 @Component
 struct NavDest {
   @State name: string = 'NA';
-  @State destWidth: string = '100%';
   stack: NavPathStack = new NavPathStack();
   @State translateY: string = '0';
 
@@ -1139,7 +1342,7 @@ struct NavDest {
           .height(40)
           .margin(20)
           .onClick(() => {
-            this.stack.pushPath({ name: this.name == 'PageOne' ? "PageTwo" : "PageOne" });
+            this.stack.pushPath({ name: this.name == 'PageOne' ? 'PageTwo' : 'PageOne' });
           })
       }
       .size({ width: '100%', height: '100%' })
@@ -1368,7 +1571,7 @@ struct DestBody {
   build() {
     Column() {
       Column()
-        .width('85')
+        .width(85)
         .height(50)
         .backgroundColor(Color.White)
       Column() {
@@ -1476,7 +1679,9 @@ struct HomeBody {
 
 ### Example 4: Configuring Display Orientation and Status Bar and Navigation Bar Visibility
 
-This example demonstrates how to configure each **NavDestination** component with specific display orientations and control the visibility of the status bar and navigation bar.
+This example demonstrates that each **NavDestination** can configure the page orientation specified by [preferredOrientation](#preferredorientation19) and the visibility of the status bar and navigation bar.
+
+Since API version 19, the **preferredOrientation** attribute is added.
 
 ```ts
 import { window } from '@kit.ArkUI';
@@ -1496,10 +1701,10 @@ struct PortraitPage {
     .width('100%').height('100%')
     .title('PortraitPage')
     .preferredOrientation(window.Orientation.PORTRAIT) // Portrait orientation.
-    .enableStatusBar (true) // Show the status bar.
+    .enableStatusBar(true) // Show the status bar.
     .enableNavigationIndicator(true) // Show the navigation bar.
     .backgroundColor('#ffbaece9')
-    .onResult((result: ESObject)=>{
+    .onResult((result: ESObject) => {
       this.info = result as string;
     })
     .onReady((ctx: NavDestinationContext) => {
@@ -1538,7 +1743,7 @@ struct ExamplePage {
   private stack: NavPathStack = new NavPathStack();
 
   aboutToAppear(): void {
-    this.stack.pushPath({name: "portrait"});
+    this.stack.pushPath({name: 'portrait'});
   }
 
   @Builder
@@ -1562,15 +1767,16 @@ struct ExamplePage {
 ```
 ![navdestination_orientation](figures/navdestination_orientation.gif)
 
-### Example 5: Handling NavDestination onActive and onInActive Lifecycle Events
+### Example 5: Handling NavDestination onActive and onInactive Lifecycle Events
 
 Starting from API version 17, the **NavDestination** component includes the [onActive](#onactive17) and [onInactive](#oninactive17) lifecycle events. This example demonstrates various triggering scenarios for the **onActive** and **onInactive** lifecycle callbacks.
 
 ```ts
 import { promptAction, ComponentContent, OverlayManager } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 class Params {
-  text: string = "";
+  text: string = '';
   offset: Position;
 
   constructor(text: string, offset: Position) {
@@ -1649,16 +1855,16 @@ struct NavDest {
       let onActiveMsg: string = `[activeTest] ${this.name} onActive, reason: ${reason}`;
       console.info(onActiveMsg);
       // Use promptAction.showToast for API version 17, and promptAction.openToast for API version 18 or later.
-      promptAction.openToast({ message: onActiveMsg }).catch(() => {
-        console.info('open toast failed');
+      promptAction.openToast({ message: onActiveMsg }).catch((err: BusinessError) => {
+        console.error(`Failed to open toast. Code: ${err.code}, message: ${err.message}`);
       });
     })
     .onInactive((reason: NavDestinationActiveReason) => {
       let onInActiveMsg: string = `[activeTest] ${this.name} onInactive, reason: ${reason}`;
       console.info(onInActiveMsg);
       // Use promptAction.showToast for API version 17, and promptAction.openToast for API version 18 or later.
-      promptAction.openToast({ message: onInActiveMsg }).catch(() => {
-        console.info('open toast failed');
+      promptAction.openToast({ message: onInActiveMsg }).catch((err: BusinessError) => {
+        console.error(`Failed to open toast. Code: ${err.code}, message: ${err.message}`);
       });
     })
     .onBackPressed(() => {
@@ -1711,7 +1917,7 @@ struct NavBody {
       }
       Column() {
         Row() {
-          Button("open Modal")
+          Button('open Modal')
             .onClick(() => {
               this.isShow = true;
             })
@@ -1726,7 +1932,7 @@ struct NavBody {
                   this.isShow = false;
                 }
               })
-          Button("open BindSheet")
+          Button('open BindSheet')
             .onClick(() => {
               this.isBindSheetShow = true;
             })
@@ -1739,7 +1945,7 @@ struct NavBody {
             })
         }
         Row() {
-          Button("open Dialog")
+          Button('open Dialog')
             .onClick(() => {
               let componentContent = new ComponentContent(
                 this.getUIContext(), wrapBuilder<[Params]>(builderText),
@@ -1748,14 +1954,14 @@ struct NavBody {
                 .then(() => {
                   console.info('[activeTest] open custom dialog success');
                 })
-                .catch(() => {
-                  console.info('[activeTest] open custom dialog failed');
+                .catch((err: BusinessError) => {
+                  console.error(`Failed to open custom dialog. Code: ${err.code}, message: ${err.message}`);
                 })
             })
             .fontColor(Color.Black)
             .backgroundColor('#ccc')
             .margin(5)
-          Button("open Overlay")
+          Button('open Overlay')
             .onClick(() => {
               let componentContent = new ComponentContent(
                 this.getUIContext(), wrapBuilder<[Params]>(builderText),
