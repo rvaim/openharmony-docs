@@ -10,6 +10,14 @@
 
 ## General
 
+### Applications of the Debug Version
+
+An application of the debug version is built in [debug mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
+
+### Applications of the Release Version
+
+An application of the release version is built in [release mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
+
 ### Log Version
 
 A log version refers to the system version where the logging feature is enabled. It records various system running information, including the running status of apps, system error information, and debugging information. You can use hdc or a third-party app to view and analyze the information for debugging and optimization.
@@ -21,14 +29,6 @@ On the device, you can go to **Settings** > **About phone** > **Software version
 A nolog version is a system version with logging disabled. It does not record information generated during system operation, making it relatively lightweight and faster. However, without logging, debugging and optimization can be more difficult for developers.
 
 On the device, you can go to **Settings** > **About phone** > **Software version** to check the version. The nolog version does not end with **log**. For example, **BRA-AL00 5.0.0.36 (C00E15R4P92)** is a nolog version.
-
-### Applications of the Debug Version
-
-An application of the debug version is built in [debug mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
-
-### Applications of the Release Version
-
-An application of the release version is built in [release mode](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916).
 
 ## Stability
 
@@ -87,21 +87,25 @@ Frame drops occur when insufficient system performance, hardware limitations, or
 
 ## Power Consumption
 
-### HWC
+### Background Tasks
 
-Hardware Composer (HWC) is a dedicated hardware-assisted system used for overlaying multiple graphics layers for display.
+A background task is an operation or service that an application performs in the background while its UI is not operated, such as downloading, synchronizing, or playing music.
 
 ### Foreground Tasks
 
 A foreground task is an application or service that is being used, visible on the UI, and preferentially occupies system resources.
 
-### Background Tasks
-
-A background task is an operation or service that an application performs in the background while its UI is not operated, such as downloading, synchronizing, or playing music.
-
 ### Frame Rate
 
 Frame rate refers to the number of image frames displayed or processed per second.
+
+### HWC
+
+Hardware Composer (HWC) is a dedicated hardware-assisted system used for overlaying multiple graphics layers for display.
+
+### Invisible Animation
+
+Invisible animation indicates an animation that is not directly visible to users but is used to enhance interaction feedback or state transition, such as a swiping animation during page switching.
 
 ### LTPO
 
@@ -111,15 +115,31 @@ Low Temperature Polycrystalline Oxide (LTPO) is a driving technology for OLED ba
 
 Redundant drawing indicates that a layer is blocked or repeatedly rendered on the UI. As a result, the system performs invalid drawing on the same pixel for multiple times, wasting GPU resources and causing frame freeze.
 
-### Invisible Animation
-
-Invisible animation indicates an animation that is not directly visible to users but is used to enhance interaction feedback or state transition, such as a swiping animation during page switching.
-
 ## Memory
 
-### VSS
+### Anonymous Pages
 
-Virtual Set Size (VSS) indicates the size of the virtual memory of a process, including all memory areas mapped to the address space of the process, regardless of whether these areas actually exist in the physical memory.
+Anonymous pages are memory pages that do not correspond to any specific file and are typically created through stack or heap allocations.
+
+### Clean Pages
+
+Clean pages are those that are not modified or are already in sync with their corresponding data on disk.
+
+### Dirty Pages
+
+Dirty pages are cache pages that are modified but not written to disks.
+
+### File-Backed Pages
+
+File-backed pages are data pages mapped from specific files, such as program texts and shared libraries.
+
+### minidump
+
+A mini dump file generated when a process crashes, containing information such as registers, threads, and stack memory at the time of the crash. The system supports backtracking up to 400 threads.
+
+### NMD
+
+Native Malloc Detail (NMD) indicates the jemalloc snapshot details of a process.
 
 ### PSS
 
@@ -129,26 +149,6 @@ Proportional Set Size (PSS) indicates the total physical memory occupied by a pr
 
 Resident Set Size (RSS) indicates the size of physical memory that is currently resident for a process.
 
-### Dirty Pages
+### VSS
 
-Dirty pages are cache pages that are modified but not written to disks.
-
-### Clean Pages
-
-Clean pages are those that are not modified or are already in sync with their corresponding data on disk.
-
-### Anonymous Pages
-
-Anonymous pages are memory pages that do not correspond to any specific file and are typically created through stack or heap allocations.
-
-### File-Backed Pages
-
-File-backed pages are data pages mapped from specific files, such as program texts and shared libraries.
-
-### NMD
-
-Native Malloc Detail (NMD) indicates the jemalloc snapshot details of a process.
-
-### minidump
-
-A mini dump file generated when a process crashes, containing information such as registers, threads, and stack memory at the time of the crash. The system supports backtracking up to 400 threads.
+Virtual Set Size (VSS) indicates the size of the virtual memory of a process, including all memory areas mapped to the address space of the process, regardless of whether these areas actually exist in the physical memory.

@@ -3,9 +3,9 @@
 <!--Subsystem: Window-->
 <!--Owner: @chbchb12-->
 <!--Designer: @stupidb-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4e5be674e287f8213e38343ff22d0403ff7ef1a3 translatedAt=2026-09-01T03:17:21.981Z pushedAt=2026-09-02T01:19:40.213Z -->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:23:47.530Z pushedAt=2026-12-07T06:17:35.616Z nl=1 -->
 
 The WindowExtensionContext module provides the context environment for the WindowExtensionAbility. It inherits from [ExtensionContext](../apis-ability-kit/js-apis-inner-application-extensionContext.md).
 
@@ -122,7 +122,7 @@ Starts an ability. This API uses a promise to return the result.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md)  | Required | Want parameter, which carries the information about the ability to start, such as the ability name and bundle name. |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md)  | Yes | Want parameter, which carries the information about the ability to start, such as the ability name and bundle name. |
 | options | [StartOptions](../apis-ability-kit/js-apis-app-ability-startOptions.md) | No| Parameters used for starting the ability.|
 
 **Return value**

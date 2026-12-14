@@ -1,11 +1,11 @@
 # @ohos.uiExtensionHost (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
-<!--Owner: @Pakoo007-->
-<!--Designer: @stupidb-->
-<!--Tester: @qinliwen0417-->
+<!--Owner: @JUGaaab-->
+<!--Designer: @CheryHome-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4e5be674e287f8213e38343ff22d0403ff7ef1a3 translatedAt=2026-09-01T03:38:33.055Z pushedAt=2026-09-02T07:21:53.508Z -->
+<!-- md-trans-meta sourceCommit=2fbbd1677819189f36b49f11b41d7bf1a5e98baa translatedAt=2026-12-04T11:33:27.469Z pushedAt=2026-12-08T01:38:53.963Z nl=1 -->
 
 Intended only for the **UIExtensionComponent** that has process isolation requirements, the **uiExtensionHost** module provides APIs for obtaining the host application window information and information about the component itself.
 
@@ -104,7 +104,7 @@ Subscribes to the event of changes to the area where the host application window
 | type     | string | Yes  | Event type. The value is fixed at **'avoidAreaChange'**, indicating the event of changes to the area where the window cannot be displayed.|
 | callback | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)<{ type: [window.AvoidAreaType](arkts-apis-window-e.md#avoidareatype7), area: [window.AvoidArea](arkts-apis-window-i.md#avoidarea7) }> | Yes| Callback function that receives the information about the current avoid area. The **type** parameter indicates the type of the avoid area, and the **area** parameter indicates the avoid area for the content of the window.|
 
-**Error codes**
+**Error codes** 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Window Error Codes](errorcode-window.md).
 
@@ -149,7 +149,7 @@ Unsubscribes from the event of changes to the area where the host application wi
 | type     | string | Yes  | Event type. The value is fixed at **'avoidAreaChange'**, indicating the event of changes to the area where the window cannot be displayed.|
 | callback | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)<{ type: [window.AvoidAreaType](arkts-apis-window-e.md#avoidareatype7), area: [window.AvoidArea](arkts-apis-window-i.md#avoidarea7) }> | No | Callback used for unsubscription. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled. |
 
-**Error codes**
+**Error codes** 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Window Error Codes](errorcode-window.md).
 
@@ -192,7 +192,7 @@ Subscribes to size change events of the component (**EmbeddedComponent** or **UI
 | type     | string                | Yes  | Event type. The value is fixed at **'windowSizeChange'**, indicating the component (**EmbeddedComponent** or **UIExtensionComponent**) size change events.|
 | callback | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)<[window.Size](arkts-apis-window-i.md#size7)> | Yes  | Callback function that receives the current component size as the input parameter.|
 
-**Error codes**
+**Error codes** 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Window Error Codes](errorcode-window.md).
 
@@ -237,7 +237,7 @@ Unsubscribes from size change events of the component (**EmbeddedComponent** or 
 | type     | string                | Yes  | Event type. The value is fixed at **'windowSizeChange'**, indicating the component (**EmbeddedComponent** or **UIExtensionComponent**) size change events.|
 | callback | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)<[window.Size](arkts-apis-window-i.md#size7)> | No | Callback used for unsubscription. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled. |
 
-**Error codes**
+**Error codes** 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Window Error Codes](errorcode-window.md).
 
@@ -292,7 +292,7 @@ Sets whether to hide non-secure windows. This API uses a promise to return the r
 | ------------------- | ------------------------- |
 | Promise&lt;void&gt; | Promise that returns no value. |
 
-**Error codes**
+**Error codes** 
 
 | ID| Error Message                                                    |
 | -------- | ------------------------------------------------------------ |
@@ -337,6 +337,10 @@ createSubWindowWithOptions(name: string, subWindowOptions: window.SubWindowOptio
 
 Creates a subwindow for this **UIExtensionHostWindowProxy** instance. This API uses a promise to return the result.
 
+When the host of a component (**EmbeddedComponent** or **UIExtensionComponent**) is a system window, the created subwindow is called a system subwindow. The system subwindow supports only the following APIs: [getWindowAvoidArea](arkts-apis-window-Window.md#getwindowavoidarea9), [on('avoidAreaChange)](arkts-apis-window-Window.md#onavoidareachange9), [off('avoidAreaChange)](arkts-apis-window-Window.md#offavoidareachange9), [on('windowSizeChange)](arkts-apis-window-Window.md#onwindowsizechange7), [off('windowSizeChange)](arkts-apis-window-Window.md#offwindowsizechange7), [on('windowRectChange)](arkts-apis-window-Window.md#onwindowrectchange12), and [off('windowRectChange)](arkts-apis-window-Window.md#offwindowrectchange12).
+- Before OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, but returns error code 1300002 on other devices.
+- Since OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, tablets, PCs/2-in-1 devices, and TVs, but returns error code 1300002 on other devices.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **System API**: This is a system API.
@@ -366,7 +370,7 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 | ------- | ------------------------------ |
 | 401 | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified.<br> 2. Incorrect parameters types.<br> 3. Parameter verification failed. |
 | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
-| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed. 2. Internal task error. 3. The subWindow has been created and cannot be created again. 4. It is not allowed to create non-secure window when secure extension exists. |
+| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed; 2. Internal task error; 3. The subWindow has been created and cannot be created again; 4. It is not allowed to create non-secure window when secure extension exists; 5. Subwindow level exceeds the maximum limit. |
 | 1300035 | Creating a subwindow is not allowed in the current context. Possible cause: 1. An AgentUIExtensionAbility cannot create a subwindow. |
 
 **Example**
@@ -422,6 +426,10 @@ createSubWindowWithOptions(name: string, subWindowConfig: window.SubWindowOption
 
 Creates a subwindow under this **UIExtensionHostWindowProxy** instance. You can set **followCreatorLifecycle** to determine whether the subwindow follows the lifecycle of the component (**EmbeddedComponent** or **UIExtensionComponent**). This API uses a promise to return the result.
 
+When the host of a component (**EmbeddedComponent** or **UIExtensionComponent**) is a system window, the created subwindow is called a system subwindow. The system subwindow supports only the following APIs: [getWindowAvoidArea](arkts-apis-window-Window.md#getwindowavoidarea9), [on('avoidAreaChange)](arkts-apis-window-Window.md#onavoidareachange9), [off('avoidAreaChange)](arkts-apis-window-Window.md#offavoidareachange9), [on('windowSizeChange)](arkts-apis-window-Window.md#onwindowsizechange7), [off('windowSizeChange)](arkts-apis-window-Window.md#offwindowsizechange7), [on('windowRectChange)](arkts-apis-window-Window.md#onwindowrectchange12), and [off('windowRectChange)](arkts-apis-window-Window.md#offwindowrectchange12).
+- Before OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, but returns error code 1300002 on other devices.
+- Since OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, tablets, PCs/2-in-1 devices, and TVs, but returns error code 1300002 on other devices.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **System API**: This is a system API.
@@ -451,7 +459,7 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 | ID| Error Message|
 | ------- | ------------------------------ |
 | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
-| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed. 2. Internal task error. 3. The subWindow has been created and cannot be created again. 4. It is not allowed to create non-secure window when secure extension exists. |
+| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed; 2. Internal task error; 3. The subWindow has been created and cannot be created again; 4. It is not allowed to create non-secure window when secure extension exists; 5. Subwindow level exceeds the maximum limit. |
 | 1300035 | Creating a subwindow is not allowed in the current context. Possible cause: 1. An AgentUIExtensionAbility cannot create a subwindow. |
 
 **Example**

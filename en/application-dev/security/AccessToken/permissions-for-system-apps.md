@@ -443,6 +443,20 @@ Allows an application to call the API for restoring factory settings.
 
 **Valid since**: 8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+Allows a system service or application to connect with embodied robotics kits (MechanicKit).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 Allows a system application to forcibly restore a device to its factory settings, which cannot be interrupted.

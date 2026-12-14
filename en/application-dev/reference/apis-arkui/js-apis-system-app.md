@@ -5,8 +5,9 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=2d89ab40148c8e22839f807ddcedcfe23c064435 translatedAt=2026-12-04T11:31:18.470Z pushedAt=2026-12-08T01:29:51.414Z nl=1 -->
 
-> **NOTE**
+> **NOTE** 
 >
 > The initial APIs of this module are supported since API version 3. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
@@ -34,9 +35,9 @@ This API is deprecated since API version 9. You are advised to use [bundleManage
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [AppResponse](#appresponse) | Application response information.|
+| [AppResponse](#appresponse) | **AppResponse** information. |
 
 **Example**
 
@@ -359,7 +360,7 @@ import app, { AppResponse } from '@system.app';
 export default class OnC {
   onCreate() {
     app.setImageFileCacheSize(209715200);
-    // Set the upper limit of the image file cache to 200 MB. (200 × 1024 × 1024 B= 209715200 B = 200 MB).
+    // Set the upper limit of the image file cache to 200 MB. (200 × 1024 × 1024 B= 209715200 B = 200 MB). 
     console.info('Application onCreate');
   }
   onDestroy() {
@@ -448,3 +449,4 @@ Defines the options of the **RequestFullWindow** API.
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | duration | number | Yes| Duration of an animation, in milliseconds.|
+

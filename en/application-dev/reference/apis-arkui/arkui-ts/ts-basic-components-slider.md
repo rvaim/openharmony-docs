@@ -5,7 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=d1b4ee1c18a5a865168b9c5acdec05b37306a484 translatedAt=2026-09-03T12:01:51.306Z pushedAt=2026-09-10T03:45:35.902Z -->
+<!-- md-trans-meta sourceCommit=95bfdf04a764f5a04ee544452f7c570607da4a71 translatedAt=2026-12-07T12:10:03.717Z pushedAt=2026-12-08T10:26:47.316Z nl=1 -->
 
 The **Slider** component is used to quickly adjust settings, such as the volume and brightness. It supports style customization, direction configuration, interaction modes, and accessibility, which helps resolve UI consistency issues and improve development efficiency, thereby enhancing user experience and reducing development costs.
 
@@ -31,7 +31,7 @@ Slider(options?: SliderOptions)
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                   | Mandatory| Description              |
 | ------- | --------------------------------------- | ---- | ------------------ |
@@ -63,13 +63,13 @@ Enumerates the display styles of the slider thumb relative to the track. For det
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name| Description|
-| -------- | -------- |
-| OutSet | The thumb is on the track.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| InSet | The thumb is in the track.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| NONE<sup>12+</sup> | There is no thumb. <br/>**Widget capability:** This API can be used in ArkTS widgets since API version 12.<br/>**Atomic service API:** This API can be used in atomic services since API version 12.<br/>**Model restriction:** This API can be used only in the stage model. |
+| Name | Value | Description |
+| -------- | ----- | -------- |
+| OutSet | 0 | The thumb is on the track.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| InSet | 1 | The thumb is in the track.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| NONE<sup>12+</sup> | 2 | There is no thumb. <br/>**Widget capability**: This API can be used in ArkTS widgets since API version 12.<br/>**Atomic service API**: This API can be used in atomic services since API version 12.<br/>**Model restriction**: This API can be used only in the stage model. |
 
->  **NOTE**
+>  **NOTE** 
 >
 >  - By default, the slider has no padding.
 >  - For horizontal sliders, the default height is 40 vp, the width matches the parent container's width, and the track maintains center alignment. When **SliderStyle.OutSet** is used, it applies 9 vp (half of the [blockSize](#blocksize10) value) margins on both left and right sides. When **SliderStyle.InSet** is used, it enforces 6 vp margins on both left and right sides. Custom padding values will be applied in addition to these default margins and will not override them.
@@ -97,7 +97,7 @@ When **SliderBlockType.SHAPE** is used, **blockColor** sets the color of the thu
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                               |
 | ------ | ------------------------------------------ | ---- | ----------------------------------- |
@@ -123,7 +123,7 @@ When **SliderBlockType.SHAPE** is used, **blockColor** sets the color of the thu
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                               |
 | ------ | ------------------------------------------ | ---- | ----------------------------------- |
@@ -143,7 +143,7 @@ Since API version 12, the **LinearGradient** type can be used to set the gradien
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -163,7 +163,7 @@ Sets the linear gradient background color of the track. Compared with **trackCol
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -181,7 +181,7 @@ Sets the color of the portion of the track between the minimum value and the thu
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -201,7 +201,7 @@ Sets the color of the portion of the track between the minimum value and the thu
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name       | Type                                                        | Mandatory| Description                                                        |
 | ------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -219,7 +219,7 @@ Sets whether to display the step markers.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                      |
 | ------ | ------- | ---- | ------------------------------------------ |
@@ -241,12 +241,12 @@ The drawing area of the tooltip is the overlay of the slider.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name               | Type                                  | Mandatory| Description                                      |
 | --------------------- | -------------------------------------- | ---- | ------------------------------------------ |
 | value                 | boolean                                | Yes  | Whether to display a tooltip when the user drags the slider.<br>**true**: Display a tooltip. **false**: Do not display a tooltip.<br>Default value: **false**|
-| content<sup>10+</sup> | [ResourceStr](ts-types.md#resourcestr) | No   | Text content of the tooltip. When passed in, custom text is displayed (used when a specific format or additional information needs to be shown); when not passed in, the current percentage value is displayed by default.<br/>**Model restriction:** This API can be used only in the stage model.   |
+| content<sup>10+</sup> | [ResourceStr](ts-types.md#resourcestr) | No   | Text content of the tooltip. When passed in, custom text is displayed (used when a specific format or additional information needs to be shown); when not passed in, the current percentage value is displayed by default.   |
 
 ### trackThickness<sup>8+</sup>
 
@@ -268,7 +268,7 @@ When [SliderStyle](#sliderstyle) is set to **OutSet**, if the specified value of
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
@@ -292,7 +292,7 @@ When **SliderBlockType.SHAPE** is used, **blockBorderColor** sets the border col
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                  |
 | ------ | ------------------------------------------ | ---- | -------------------------------------- |
@@ -316,7 +316,7 @@ When **SliderBlockType.SHAPE** is used, **blockBorderWidth** sets the border wid
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description          |
 | ------ | ---------------------------- | ---- | -------------- |
@@ -334,7 +334,7 @@ Sets the step color.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                              |
 | ------ | ------------------------------------------ | ---- | ---------------------------------- |
@@ -352,7 +352,7 @@ Sets the radius of the rounded corner of the track.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                            |
 | ------ | ---------------------------- | ---- | -------------------------------- |
@@ -370,7 +370,7 @@ Set the corner radius of the selected (highlighted) part of the slider.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                            |
 | ------ | ---------------------------- | ---- | -------------------------------- |
@@ -394,7 +394,7 @@ When the slider type is set to **SliderBlockType.SHAPE**, this API sets the size
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                                                        |
 | ------ | -------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -412,7 +412,7 @@ Sets the style of the slider in the block direction.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                           | Mandatory| Description                                                        |
 | ------ | ----------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -430,7 +430,7 @@ Sets the step size (diameter). If the value is 0, the step size is not displayed
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                 |
 | ------ | ---------------------------- | ---- | ------------------------------------- |
@@ -535,7 +535,7 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory | Description                                                                                 |
 | ------ | --------------------------------------------- |-----|-------------------------------------------------------------------------------------|
@@ -632,13 +632,13 @@ minLabel(value: string)
 
 Sets the text content of the minimum value label.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use the **min** attribute in [SliderOptions](#slideroptions) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description    |
 | ------ | ------ | ---- | -------- |
@@ -650,13 +650,13 @@ maxLabel(value: string)
 
 Sets the text content of the maximum value label.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use the **max** attribute of [SliderOptions](#slideroptions) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description    |
 | ------ | ------ | ---- | -------- |
@@ -678,7 +678,7 @@ Constructor of **ColorMetricsLinearGradient**.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type| Mandatory| Description|
 | ------------- | ------- | ---- | -------- |
@@ -859,7 +859,7 @@ A continuous drag action does not trigger the **Click** state.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                                        |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -913,7 +913,7 @@ Defines the callback type used in **SliderConfiguration**.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description             |
 | ------ | ------ | ---------------- | ---------------- |
@@ -1853,7 +1853,7 @@ struct SliderExample {
 
 This example shows how to set the system material of the slider using the universal attribute [systemMaterial](ts-universal-attributes-image-effect.md#systemmaterial), implementing the immersive light effect. After the system material is set, a particle animation effect is generated during the sliding of the slider.
 
-The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
+The illustration in this example shows the strong effect on a high-computing-power device. The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
 
 The **systemMaterial** API is supported since API version 26.0.0.
 
