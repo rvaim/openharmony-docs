@@ -685,7 +685,7 @@ onDatasetChange接口允许开发者一次性通知LazyForEach进行数据添加
 **LazyForEach改变多个数据**  
 ![LazyForEach-Change-MultiData](figures/LazyForEach-Change-MultiData.gif)  
 
-第二个例子，直接给数组赋值，不涉及 splice 操作。operations直接从比较原数组和新数组得到。
+第二个例子，直接给数组赋值，不涉及splice操作。operations直接从比较原数组和新数组得到。
 
 BasicDataSource代码见文档末尾BasicDataSource示例代码: [string类型数组的BasicDataSource代码](#string类型数组的basicdatasource代码)。
 
@@ -779,13 +779,13 @@ struct PreciselyModifyingDataTwo {
    ['Hello a','Hello c','Hello d','Hello b','Hello g','Hello f','Hello e','Hello h','Hello 1','Hello 2','Hello i','Hello j','Hello m','Hello n','Hello o','Hello p','Hello q','Hello r']
    ```
 
-   "Hello b" 从第2项变成第4项，因此第一个 operation 为 `{ type: DataOperationType.MOVE, index: { from: 1, to: 3 } }`。
+   "Hello b"从第2项变成第4项，因此第一个operation为`{ type: DataOperationType.MOVE, index: { from: 1, to: 3 } }`。
 
-   "Hello e" 跟 "Hello g" 对调了，而 "Hello e" 在修改前的原数组中的 index=4，"Hello g" 在修改前的原数组中的 index=6, 因此第二个 operation 为 `{ type: DataOperationType.EXCHANGE, index: { start: 4, end: 6 } }`。
+   "Hello e"跟"Hello g"对调了，而"Hello e"在修改前的原数组中的index=4，"Hello g"在修改前的原数组中的index=6, 因此第二个operation为`{ type: DataOperationType.EXCHANGE, index: { start: 4, end: 6 } }`。
 
-   "Hello 1","Hello 2" 在 "Hello h" 之后插入，而 "Hello h" 在修改前的原数组中的 index=7，因此第三个 operation 为 `{ type: DataOperationType.ADD, index: 8, count: 2 }`。
+   "Hello 1","Hello 2"在"Hello h"之后插入，而"Hello h"在修改前的原数组中的index=7，因此第三个operation为`{ type: DataOperationType.ADD, index: 8, count: 2 }`。
 
-   "Hello k","Hello l" 被删除了，而 "Hello k" 在原数组中的 index=10，因此第四个 operation 为 `{ type: DataOperationType.DELETE, index: 10, count: 2 }`。
+   "Hello k","Hello l"被删除了，而"Hello k"在原数组中的index=10，因此第四个operation为`{ type: DataOperationType.DELETE, index: 10, count: 2 }`。
 
 3. 在同一个`onDatasetChange`批量处理数据时，如果多个`DataOperation`操作同一个`index`，只有第一个`DataOperation`生效。
 4. 部分操作由开发者传入键值，LazyForEach不再重复调用`keyGenerator`获取键值，开发者需保证传入键值的正确性。

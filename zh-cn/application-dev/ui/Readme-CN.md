@@ -155,7 +155,7 @@
     - [文本概述](arkts-text-introduction.md)
     - [文本显示 (Text/Span)](arkts-common-components-text-display.md)
     - [文本输入 (TextInput/TextArea/Search)](arkts-common-components-text-input.md)
-    - [富文本编辑（RichEditor）](arkts-common-components-richeditor.md)
+    - [富文本编辑 (RichEditor)](arkts-common-components-richeditor.md)
     - [图标小符号 (SymbolGlyph/SymbolSpan)](arkts-common-components-symbol.md)
     - [属性字符串 (StyledString/MutableStyledString)](arkts-styled-string.md)
     - [图文混排](arkts-text-image-layout.md)
@@ -190,18 +190,18 @@
        - [弹出框迁移指导](arkui-dialog-migration-guide.md)
      - 菜单<!--arkts-use-menu-->
        - [菜单概述](arkts-menu-overview.md)
-       - [菜单控制（Menu）](arkts-popup-and-menu-components-menu.md)
+       - [菜单控制 (Menu)](arkts-popup-and-menu-components-menu.md)
        - [不依赖UI组件的全局菜单 (openMenu)](arkts-popup-and-menu-components-uicontext-menu.md)
      - 气泡提示<!--arkts-use-popup-->
        - [气泡提示概述](arkts-popup-overview.md)
-       - [气泡提示（Popup）](arkts-popup-and-menu-components-popup.md)
+       - [气泡提示 (Popup)](arkts-popup-and-menu-components-popup.md)
        - [不依赖UI组件的全局气泡提示 (openPopup)](arkts-popup-and-menu-components-uicontext-popup.md)
      - 绑定模态页面<!--arkts-bind-modal-->
         - [绑定模态页面概述](arkts-modal-overview.md)
-        - [绑定半模态页面（bindSheet）](arkts-sheet-page.md)
-        - [绑定全模态页面（bindContentCover）](arkts-contentcover-page.md)
-     - [即时反馈（Toast）](arkts-create-toast.md)
-     - [设置浮层（OverlayManager）](arkts-create-overlaymanager.md)<!--RP9--><!--RP9End-->
+        - [绑定半模态页面 (bindSheet)](arkts-sheet-page.md)
+        - [绑定全模态页面 (bindContentCover)](arkts-contentcover-page.md)
+     - [即时反馈 (Toast)](arkts-create-toast.md)
+     - [设置浮层 (OverlayManager)](arkts-create-overlaymanager.md)<!--RP9--><!--RP9End-->
      - [弹窗跟手](arkts-ui-handedness.md)
    - 沉浸光感<!--arkts-immersive-light-sense-->
     - [沉浸光感简介](arkts-immersive-light-sense-overview.md)
@@ -215,7 +215,7 @@
   - 几何图形绘制<!--arkts-draw-graphics-->
     - [几何图形绘制概述](arkts-shape-overview.md)
     - [绘制几何图形 (Shape)](arkts-geometric-shape-drawing.md)
-    - [形状裁剪（clipShape）](arkts-clip-shape.md)
+    - [形状裁剪 (clipShape)](arkts-clip-shape.md)
   - [添加交互响应](arkts-interaction-development-guide-overview.md)
     - [交互响应概述](arkts-interaction-capability-overview.md)
     - [交互基础机制说明](arkts-interaction-basic-principles.md)
@@ -261,7 +261,7 @@
       - [色彩](arkts-color-effect.md)
       - 模糊<!--arkts-blur-->
         - [动态模糊](arkts-blur-effect.md)<!--RP13--><!--RP13End-->
-    - [帧动画（ohos.animator）](arkts-animator.md)<!--RP10--><!--RP10End-->
+    - [帧动画 (ohos.animator)](arkts-animator.md)<!--RP10--><!--RP10End-->
   - 使用自定义能力<!--arkts-user-defined-capabilities-->
     - [自定义能力概述](arkts-user-defined.md)
     - [自定义组合](arkts-user-defined-composition.md)
@@ -288,8 +288,8 @@
     - [应用深浅色适配](ui-dark-light-color-adaptation.md)
     - [设置应用内主题换肤](theme-skinning.md)
   - UI系统场景化能力<!--arkts-ui-system-scenarization-capability-->
-    - [使用UI上下文接口操作界面（UIContext）](arkts-global-interface.md)
-    - [使用组件截图（ComponentSnapshot）](arkts-uicontext-component-snapshot.md)<!--RP15--><!--RP15End-->
+    - [使用UI上下文接口操作界面 (UIContext)](arkts-global-interface.md)
+    - [使用组件截图 (ComponentSnapshot)](arkts-uicontext-component-snapshot.md)<!--RP15--><!--RP15End-->
     - [感知组件可见性](arkts-manage-components-visibility.md)
     - [检查页面布局](arkts-inspector-overview.md)
     - [媒体查询 (@ohos.mediaquery)](arkts-layout-development-media-query.md)
@@ -319,7 +319,7 @@
     - [使用属性字符串](ndk-styled-string.md)
     - [添加输入框文本事件监听](ndk-textarea-event.md)
   - 媒体展示<!--arkts-build-media-ndk-->
-    - [显示图片（Image）](ndk-image-component.md)
+    - [显示图片 (Image)](ndk-image-component.md)
     - [使用滑块视图容器 (Swiper)](ndk-swiper.md)
     - [使用弧形滑块视图容器 (ArcSwiper)](ndk-arc-swiper.md)
   - [构建表单组件](ndk-build-form-components.md)

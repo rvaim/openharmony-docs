@@ -1450,7 +1450,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
 
 下面通过实现搜索设备的简单示例来展示如何通过`onDragSpringLoading`实现提醒和视图切换。
 
-1. 准备一些组件
+1. 准备一些组件。
 
    为了简化示例，准备一个可拖出文字的组件以供用户拖出待搜索的文字，并添加一个按钮控件，用于响应Spring Loading来进一步激活视图。被激活的视图通过[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)实现，内部配置有一个输入框控件用于接收拖拽文本，以及一个文本组件用于展示搜索结果。
 
@@ -1484,7 +1484,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    }
    ```
 
-2. 实现SheetBuilder
+2. 实现SheetBuilder。
 
    实现半模态弹框的UI界面。
 
@@ -1518,7 +1518,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    ```
   
 
-3. 为Button控件添加进入和离开的响应
+3. 为Button控件添加进入和离开的响应。
 
    为了达到提醒效果，为目标组件也增加`onDragEnter`和`onDragLeave`的处理。当用户拖拽文字进入到组件范围时，变化背景色，以提醒用户在此处停留。
 
@@ -1536,7 +1536,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    ```
   
 
-4. 实现Spring Loading响应
+4. 实现Spring Loading响应。
 
    实现一个Spring Loading的响应函数，处理所有状态，如下：
 

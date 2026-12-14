@@ -1,4 +1,4 @@
-# 使用UI上下文接口操作界面（UIContext）
+# 使用UI上下文接口操作界面 (UIContext)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @wangyang2022-->
