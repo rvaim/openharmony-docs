@@ -201,7 +201,7 @@ hdc can work together with other debugging tools. Commonly used tools are as fol
 | [power-shell](../tools/power-shell.md) | Device power state transition tool|
 | [rawheap-translator](../tools/rawheap-translator.md) | rawheap file parsing tool|
 | [uinput](./uinput.md) | Input simulation tool|
-<!--cn--><!--RP1--><!--RP1End--><!--cnEnd-->
+<!--RP1--><!--RP1End-->
 
 ### Obtaining the Help Information
 
