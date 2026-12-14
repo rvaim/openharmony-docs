@@ -1172,7 +1172,7 @@ const OH_WindowManager_WindowInfo* OH_WindowManager_GetWindowInfoByIndex(OH_Wind
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | [in] [OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)返回的窗口信息数组。 |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | [in] 通过[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)获取的窗口信息数组。 |
 | int32_t index | [in] 要检索的窗口信息条目的索引。 |
 
 **返回：**
@@ -1197,7 +1197,7 @@ void OH_WindowManager_ReleaseWindowInfoArray(OH_WindowManager_WindowInfoArray* a
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | [OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)返回的窗口信息数组。该参数为NULL时接口不做任何操作；释放后数组及其条目指针全部失效，不得重复释放。|
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | 通过[OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo)获取的窗口信息数组。该参数为NULL时接口不做任何操作；释放后数组及其条目指针全部失效，不得重复释放。|
 
 ### OH_WindowManager_WindowInfo_GetWindowId()
 
@@ -1407,7 +1407,7 @@ int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* 
 
 **描述**
 
-获取指定窗口信息条目的窗口标题
+获取指定窗口信息条目的窗口标题。
 
 **起始版本：** 26.1.0
 
