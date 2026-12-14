@@ -9,7 +9,7 @@
 
 ## A
 
-### Ability Privilege Level (APL)；能力权限等级
+### Ability Privilege Level (APL)；元能力权限等级
 
 OpenHarmony系统中用于标识应用（Ability）权限层级的机制，定义了应用可访问系统资源和API的范围。
 
@@ -199,7 +199,7 @@ GM/T 0016-2023标准中定义的UKey设备函数接口集。
 
 ## U
 
-### Universal Keystore Kit (HUKS)；通用密钥库服务
+### Universal Keystore Kit (HUKS)；密钥管理服务
 
 OpenHarmony提供的密钥管理服务子系统，为业务/应用提供密钥全生命周期的统一安全操作能力，涵盖密钥生成/导入/删除/证明、加密/解密、签名/验签、密钥协商/派生/封装、访问控制等。
 
@@ -213,7 +213,7 @@ OpenHarmony中负责用户身份认证（如人脸、指纹、PIN）的子系统
 
 ## X
 
-### X.25519；Curve25519 X25519密钥协商算法
+### X25519；X25519密钥协商算法
 
 基于Curve25519曲线的密钥协商算法，密钥长度256比特。
 

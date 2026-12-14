@@ -35,7 +35,7 @@
 | HUKS_TAG_PURPOSE | 枚举值[HuksKeyPurpose](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeypurpose)中的HUKS_KEY_PURPOSE_WRAP。 | 是 | 密钥用途，封装操作的用途为HUKS_KEY_PURPOSE_WRAP。 |
 | HUKS_TAG_AUTH_STORAGE_LEVEL | 枚举值[HuksAuthStorageLevel](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksauthstoragelevel11)，取值为HUKS_AUTH_STORAGE_LEVEL_DE（开机后可访问）、HUKS_AUTH_STORAGE_LEVEL_CE（首次解锁后可访问）、HUKS_AUTH_STORAGE_LEVEL_ECE（解锁状态时可访问）。 | 否 | 密钥安全等级。 |
 
-**sharedKeyParams参数集（sharedKeyAlias非空时必选）：**
+**sharedKeyParams参数集（sharedKeyAlias非空时必填）：**
 
 | 属性名称（Tag） | 属性内容（Value） | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
@@ -78,7 +78,7 @@
 
 | 字段名 | 类型 | 说明 |
 | -------- | -------- | -------- |
-| outData | Uint8Array | 封装后的密文数据。ML-KEM-768对应784字节密文，ML-KEM-1024对应912字节密文。 |
+| outData | Uint8Array | 封装后的密文数据。ML-KEM-768对应1088字节密文，ML-KEM-1024对应1568字节密文。 |
 | sharedSecret | Uint8Array | 共享密钥，长度为32字节。若sharedKeyAlias非空（共享密钥存储到HUKS），此字段为空。 |
 
 ## 约束和限制
@@ -117,7 +117,7 @@
 
 在进行密钥封装前，需确保已有ML-KEM密钥，可参考[密钥生成](huks-key-generation-arkts.md)生成密钥，参考[密钥导出](huks-export-key-arkts.md)导出公钥，参考[明文导入密钥](huks-import-key-in-plaintext-arkts.md)导入对端公钥。
 
-### 共享密钥不托管到HUKS的示例
+### 共享密钥不存储到HUKS的示例
 
 以ML-KEM-768为例，封装时不传入sharedKeyAlias和sharedKeyParams，共享密钥通过返回结果的sharedSecret字段获取。
 
@@ -172,7 +172,7 @@ async function encapsulateAndDecapsulate() {
 }
 ```
 
-### 共享密钥托管到HUKS的示例
+### 共享密钥存储到HUKS的示例
 
 以ML-KEM-768为例，封装和解封装时指定sharedKeyAlias和sharedKeyParams，共享密钥存储到HUKS管理，封装返回结果中sharedSecret为空。
 
