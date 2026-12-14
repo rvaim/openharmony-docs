@@ -693,7 +693,7 @@ result = OH_AVScreenCapture_StopScreenCapture(g_avCapture);
 ``` C++
 result = OH_AVScreenCapture_Release(g_avCapture);
 if (result != AV_SCREEN_CAPTURE_ERR_BASE) {
-    OH_LOG_ERROR(LOG_APP, "StopScreenCapture OH_AVScreenCapture_Release: %{public}d", result);
+    OH_LOG_ERROR(LOG_APP, "OH_AVScreenCapture_Release: %{public}d", result);
 }
 OH_LOG_INFO(LOG_APP, "OH_AVScreenCapture_Release success");
 g_avCapture = nullptr;
