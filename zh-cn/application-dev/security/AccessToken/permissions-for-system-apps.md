@@ -6458,18 +6458,6 @@
 
 **起始版本**：18
 
-## ohos.permission.ANTIFRAUD_VOICE_DETECT
-
-允许系统应用进行语音通话检测。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**起始版本**：23
-
 ## ohos.permission.ACCESS_APP_CLONE_DIR
 
 允许系统应用访问从其他设备复制的安装文件路径。
@@ -7567,6 +7555,20 @@
 **是否支持证书授权**：true
 
 **支持设备**：General
+
+**起始版本**：23
+
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+允许系统应用进行语音通话检测。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
 
 **起始版本**：23
 

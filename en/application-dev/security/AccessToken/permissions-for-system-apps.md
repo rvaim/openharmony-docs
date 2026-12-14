@@ -6460,18 +6460,6 @@ Allows a system application to use model download APIs.
 
 **Since**: 18
 
-## ohos.permission.ANTIFRAUD_VOICE_DETECT
-
-Allows a system application to perform voice call anti-fraud detection.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Since**: 23
-
 ## ohos.permission.ACCESS_APP_CLONE_DIR
 
 Allows a system application to access the installation file path copied from another device.
@@ -7557,6 +7545,20 @@ Allows a system application to subscribe to the restore end event of the backup 
 **Supported devices**: general devices
 
 **Since**: 23
+
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+Allows a system application to perform voice anti-fraud detection.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 23
 
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
