@@ -8742,7 +8742,7 @@ Allows a system application to report feature usage status to Smart Reminders.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.0.0
 
