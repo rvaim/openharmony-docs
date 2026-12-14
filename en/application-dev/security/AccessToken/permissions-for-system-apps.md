@@ -7198,7 +7198,7 @@ Allows a system application to call the upgrade methods to download, update, and
 
 **Supported devices**: general devices
 
-**Since**: 20
+**Valid since**: 20
 
 ## ohos.permission.ACCESS_ANCO_APP_DATA
 
