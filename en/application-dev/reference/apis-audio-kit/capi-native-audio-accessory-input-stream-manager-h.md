@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3b1b348024adfbfeb850943edcd75d7e79fac0ec translatedAt=2026-12-11T09:56:42.570Z pushedAt=2026-12-14T02:44:30.114Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3b1b348024adfbfeb850943edcd75d7e79fac0ec translatedAt=2026-12-11T09:56:42.570Z pushedAt=2026-12-14T06:48:59.184Z nl=1 -->
 
 ## Overview
 
@@ -208,7 +208,7 @@ Trigger timing: triggered when the system needs to obtain the current capture po
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory (external audio device) to which this input stream belongs. |
 | [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Input stream handle. |
-| int64_t *framePosition | [out] Total number of audio frames captured since this input stream is sucessfully started last time. |
+| int64_t *framePosition | [out] Total number of audio frames captured since this input stream is successfully started last time. |
 | int64_t *timestamp | [out] Capture timestamp corresponding to **framePosition**.<br>The timestamp must use the **CLOCK_MONOTONIC** time base, in nanoseconds (ns).<br>This parameter indicates the time when the audio frame was captured. |
 
 **Return**
