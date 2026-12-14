@@ -31,10 +31,10 @@ isOperatorSimCard\(slotId: number, operator: OperatorSimCard\): boolean
 
 **参数：**
 
-| 参数名  | 类型                                     | 必填 | 说明                                |
-| ------ | --------------------------------------- | ---- | ---------------------------------  |
-| slotId | number                                  | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2。<br>取值限定为整数。 |
-| operator | [OperatorSimCard](#operatorsimcard11) | 是   | 运营商卡名称。（当前仅支持中国电信卡）|
+| 参数名  | 类型                                     | 只读|可选 | 说明                                |
+| ------ | ----------------------|----------------- | ---- | ---------------------------------  |
+| slotId | number                                  |否| 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2。<br>取值限定为整数。 |
+| operator | [OperatorSimCard](#operatorsimcard11) | 否| 否   | 运营商卡名称。（当前仅支持中国电信卡）|
 
 **返回值：**
 
@@ -85,10 +85,10 @@ setDefaultVoiceSlotId\(slotId: number, callback: AsyncCallback\<void\>\): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                                         |
-| -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| slotId   | number                    | 是   | SIM卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2<br/>- -1：清除默认配置 |
-| callback | AsyncCallback&lt;void&gt; | 是   | 回调函数。                                                   |
+| 参数名   | 类型                      |  只读|可选 | 说明                                                         |
+| -------- | --------------------|----- | ---- | ------------------------------------------------------------ |
+| slotId   | number         |否           |否   | SIM卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2<br/>- -1：清除默认配置 |
+| callback | AsyncCallback&lt;void&gt; | 否           | 否   | 回调函数。                                                   |
 
 **错误码：**
 
@@ -132,9 +132,9 @@ setDefaultVoiceSlotId\(slotId: number\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| slotId | number | 是   | SIM卡槽ID：<br/>- 0：卡槽1<br/>- 1：卡槽2<br/>- -1：清除默认配置 |
+| 参数名 | 类型   |  只读|可选| 说明                                                         |
+| ------ | ------ | ---- | ----------|-------------------------------------------------- |
+| slotId | number | 否           | 否  | SIM卡槽ID：<br/>- 0：卡槽1<br/>- 1：卡槽2<br/>- -1：清除默认配置 |
 
 **返回值：**
 
@@ -185,11 +185,11 @@ setShowName\(slotId: number, name: string, callback: AsyncCallback\<void\>\): vo
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                   |
-| -------- | ------------------------- | ---- | -------------------------------------- |
-| slotId   | number                    | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| name     | string                    | 是   | SIM卡名称。                              |
-| callback | AsyncCallback&lt;void&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                      | 只读|可选 | 说明                                   |
+| -------- | ------------------------- | ---- | ------------|-------------------------- |
+| slotId   | number                    | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| name     | string                    | 否           | 否    | SIM卡名称。                              |
+| callback | AsyncCallback&lt;void&gt; | 否           | 否  | 回调函数。                             |
 
 **错误码：**
 
@@ -232,10 +232,10 @@ setShowName\(slotId: number, name: string\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| name   | string | 是   | SIM卡名称。                              |
+| 参数名 | 类型   |只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------------|----------------------- |
+| slotId | number | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| name   | string | 否           | 否    | SIM卡名称。                              |
 
 **返回值：**
 
@@ -286,10 +286,10 @@ getShowName\(slotId: number, callback: AsyncCallback\<string\>\): void
 
 **参数：**
 
-| 参数名   | 类型                        | 必填 | 说明                                   |
-| -------- | --------------------------- | ---- | -------------------------------------- |
-| slotId   | number                      | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback&lt;string&gt; | 是   | 回调函数。返回指定卡槽SIM卡的名称。                             |
+| 参数名   | 类型                        | 只读|可选 | 说明                                   |
+| -------- | -------------|-------------- | ---- | -------------------------------------- |
+| slotId   | number                      | 否           | 否     | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback&lt;string&gt; | 否           | 否      | 回调函数。返回指定卡槽SIM卡的名称。                             |
 
 **错误码：**
 
@@ -332,9 +332,9 @@ getShowName\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------|----------------------------- |
+| slotId | number | 否           | 否  | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -384,11 +384,11 @@ setShowNumber\(slotId: number, teleNumber: string, callback: AsyncCallback\<void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                   |
-| -------- | ------------------------- | ---- | -------------------------------------- |
-| slotId   | number                    | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| teleNumber   | string                    | 是   | SIM卡号码。支持数字字符，可包含加号(+)前缀。                              |
-| callback | AsyncCallback&lt;void&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                      | 只读|可选 | 说明                                   |
+| -------- | ------------------------- | ---- | ------------|-------------------------- |
+| slotId   | number                    | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| teleNumber   | string                    | 否           | 否   | SIM卡号码。支持数字字符，可包含加号(+)前缀。                              |
+| callback | AsyncCallback&lt;void&gt; | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -432,10 +432,10 @@ setShowNumber\(slotId: number, teleNumber: string\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| teleNumber | string | 是   | SIM卡号码。                              |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ----------|---------------------------- |
+| slotId | number | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| teleNumber | string | 否           | 否    | SIM卡号码。                              |
 
 **返回值：**
 
@@ -486,10 +486,10 @@ getShowNumber\(slotId: number, callback: AsyncCallback\<string\>): void
 
 **参数：**
 
-| 参数名   | 类型                        | 必填 | 说明                                   |
-| -------- | --------------------------- | ---- | -------------------------------------- |
-| slotId   | number                      | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback&lt;string&gt; | 是   | 回调函数。返回指定卡槽的号码。                             |
+| 参数名   | 类型                        | 只读|可选 | 说明                                   |
+| -------- | --------------------------- | ---- | -----------------|--------------------- |
+| slotId   | number                      |否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback&lt;string&gt; | 否           | 否    | 回调函数。返回指定卡槽的号码。                             |
 
 **错误码：**
 
@@ -532,9 +532,9 @@ getShowNumber\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -----------|--------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -584,10 +584,10 @@ activateSim\(slotId: number, callback: AsyncCallback\<void\>\): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                   |
-| -------- | ------------------------- | ---- | -------------------------------------- |
-| slotId   | number                    | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback&lt;void&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                      | 只读|可选 | 说明                                   |
+| -------- | ------------------------- | ---- | ---------------|----------------------- |
+| slotId   | number                    | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback&lt;void&gt; | 否           | 否 | 回调函数。                             |
 
 **错误码：**
 
@@ -630,9 +630,9 @@ activateSim\(slotId: number\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   |只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------|----------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -682,10 +682,10 @@ deactivateSim\(slotId: number, callback: AsyncCallback\<void\>\): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                   |
-| -------- | ------------------------- | ---- | -------------------------------------- |
-| slotId   | number                    | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback&lt;void&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                      |只读|可选| 说明                                   |
+| -------- | ------------------------- | ---- | ----------------|---------------------- |
+| slotId   | number                    | 否           | 否  | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback&lt;void&gt; | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -728,9 +728,9 @@ deactivateSim\(slotId: number\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -------------|------------------------- |
+| slotId | number | 否           | 否  | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -780,11 +780,11 @@ setLockState\(slotId: number, options: LockInfo, callback: AsyncCallback\<LockSt
 
 **参数：**
 
-| 参数名   | 类型                                                        | 必填 | 说明                                                         |
-| -------- | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| slotId   | number                                                      | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                       |
-| callback | AsyncCallback\<[LockStatusResponse](#lockstatusresponse7)\> | 是   | 回调函数。                                                   |
-| options  | [LockInfo](#lockinfo8)                                      | 是   | 锁信息。<br/>- lockType: [LockType](#locktype8)<br/>- password: string<br/>- state: [LockState](#lockstate8) |
+| 参数名   | 类型                                                        |只读|可选| 说明                                                         |
+| -------- | ------------------------------------------|----------------- | ---- | ------------------------------------------------------------ |
+| slotId   | number                                                      | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                       |
+| callback | AsyncCallback\<[LockStatusResponse](#lockstatusresponse7)\> | 否           | 否   | 回调函数。                                                   |
+| options  | [LockInfo](#lockinfo8)                                      | 否           | 否  | 锁信息。<br/>- lockType: [LockType](#locktype8)<br/>- password: string<br/>- state: [LockState](#lockstate8) |
 
 **错误码：**
 
@@ -833,10 +833,10 @@ setLockState\(slotId: number, options: LockInfo\): Promise\<LockStatusResponse\>
 
 **参数：**
 
-| 参数名  | 类型                   | 必填 | 说明                                                         |
-| ------- | ---------------------- | ---- | ------------------------------------------------------------ |
-| slotId  | number                 | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                       |
-| options | [LockInfo](#lockinfo8) | 是   | 锁信息。<br/>- lockType: [LockType](#locktype8)<br/>- password: string<br/>- state: [LockState](#lockstate8) |
+| 参数名  | 类型                   | 只读|可选 | 说明                                                         |
+| ------- | ---------------------- | ---- | ---------|--------------------------------------------------- |
+| slotId  | number                 | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                       |
+| options | [LockInfo](#lockinfo8) | 否           | 否   | 锁信息。<br/>- lockType: [LockType](#locktype8)<br/>- password: string<br/>- state: [LockState](#lockstate8) |
 
 **返回值：**
 
@@ -892,11 +892,11 @@ getLockState\(slotId: number, lockType: LockType, callback: AsyncCallback\<LockS
 
 **参数：**
 
-| 参数名   | 类型                                      | 必填 | 说明                                    |
-| -------- | ----------------------------------------- | ---- | --------------------------------------- |
-| slotId   | number                                    | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2  |
-| callback | AsyncCallback\<[LockState](#lockstate8)\> | 是   | 回调函数。返回指定卡槽SIM卡的锁状态。<br/>- 0：LOCK_OFF，锁关闭状态<br/>- 1：LOCK_ON，锁开启状态 |
-| lockType  | [LockType](#locktype8)                    | 是   | 锁类型。<br/>- 1: PIN锁<br/>- 2: PIN2锁 |
+| 参数名   | 类型                                      | 只读|可选 | 说明                                    |
+| -------- | -------------------------------|---------- | ---- | --------------------------------------- |
+| slotId   | number                                    | 否           | 否     | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2  |
+| callback | AsyncCallback\<[LockState](#lockstate8)\> |否           | 否   | 回调函数。返回指定卡槽SIM卡的锁状态。<br/>- 0：LOCK_OFF，锁关闭状态<br/>- 1：LOCK_ON，锁开启状态 |
+| lockType  | [LockType](#locktype8)                    | 否           | 否     | 锁类型。<br/>- 1: PIN锁<br/>- 2: PIN2锁 |
 
 **错误码：**
 
@@ -940,10 +940,10 @@ getLockState\(slotId: number, lockType: LockType\): Promise\<LockState\>
 
 **参数：**
 
-| 参数名  | 类型                   | 必填 | 说明                                    |
-| ------- | ---------------------- | ---- | --------------------------------------- |
-| slotId  | number                 | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2  |
-| lockType | [LockType](#locktype8) | 是   | 锁类型。<br/>- 1: PIN锁<br/>- 2: PIN2锁 |
+| 参数名  | 类型                   | 只读|可选 | 说明                                    |
+| ------- | ---------------------- | ---- | -----------|---------------------------- |
+| slotId  | number                 | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2  |
+| lockType | [LockType](#locktype8) | 否           | 否     | 锁类型。<br/>- 1: PIN锁<br/>- 2: PIN2锁 |
 
 **返回值：**
 
@@ -994,12 +994,12 @@ alterPin\(slotId: number, newPin: string, oldPin: string, callback: AsyncCallbac
 
 **参数：**
 
-| 参数名   | 类型                                                        | 必填 | 说明                                   |
-| -------- | ----------------------------------------------------------- | ---- | -------------------------------------- |
-| slotId   | number                                                      | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback\<[LockStatusResponse](#lockstatusresponse7)\> | 是   | 回调函数。                             |
-| newPin   | string                                                      | 是   | 新密码。取值范围为4-8位数字。                               |
-| oldPin   | string                                                      | 是   | 旧密码。                               |
+| 参数名   | 类型                                                        | 只读|可选 | 说明                                   |
+| -------- | --------------------------------------------|--------------- | ---- | -------------------------------------- |
+| slotId   | number                                                      | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback\<[LockStatusResponse](#lockstatusresponse7)\> | 否           | 否  | 回调函数。                             |
+| newPin   | string                                                      | 否           | 否   | 新密码。取值范围为4-8位数字。                               |
+| oldPin   | string                                                      | 否           | 否  | 旧密码。                               |
 
 **错误码：**
 
@@ -1043,11 +1043,11 @@ alterPin\(slotId: number, newPin: string, oldPin: string\): Promise\<LockStatusR
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| newPin | string | 是   | 新密码。                               |
-| oldPin | string | 是   | 旧密码。                               |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -----------|--------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| newPin | string | 否           | 否   | 新密码。                               |
+| oldPin | string | 否           | 否   | 旧密码。                               |
 
 **返回值：**
 
@@ -1098,12 +1098,12 @@ alterPin2\(slotId: number, newPin2: string, oldPin2: string, callback: AsyncCall
 
 **参数：**
 
-| 参数名   | 类型                                                        | 必填 | 说明                                   |
-| -------- | ----------------------------------------------------------- | ---- | -------------------------------------- |
-| slotId   | number                                                      | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback\<[LockStatusResponse](#lockstatusresponse7)\> | 是   | 回调函数。                             |
-| newPin2  | string                                                      | 是   | 新密码。                               |
-| oldPin2  | string                                                      | 是   | 旧密码。                               |
+| 参数名   | 类型                                                        | 只读|可选 | 说明                                   |
+| -------- | --------------------------------------------|--------------- | ---- | -------------------------------------- |
+| slotId   | number                                                      | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback\<[LockStatusResponse](#lockstatusresponse7)\> | 否           | 否    | 回调函数。                             |
+| newPin2  | string                                                      | 否           | 否    | 新密码。                               |
+| oldPin2  | string                                                      |否           | 否    | 旧密码。                               |
 
 **错误码：**
 
@@ -1147,11 +1147,11 @@ alterPin2\(slotId: number, newPin2: string, oldPin2: string\): Promise\<LockStat
 
 **参数：**
 
-| 参数名  | 类型   | 必填 | 说明                                   |
-| ------- | ------ | ---- | -------------------------------------- |
-| slotId  | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| newPin2 | string | 是   | 新密码。                               |
-| oldPin2 | string | 是   | 旧密码。                               |
+| 参数名  | 类型   |只读|可选 | 说明                                   |
+| ------- | ------ | ---- | ---------|----------------------------- |
+| slotId  | number | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| newPin2 | string | 否           | 否    | 新密码。                               |
+| oldPin2 | string | 否           | 否    | 旧密码。                               |
 
 **返回值：**
 
@@ -1202,11 +1202,11 @@ unlockPin\(slotId: number, pin: string, callback: AsyncCallback\<LockStatusRespo
 
 **参数：**
 
-| 参数名   | 类型                                                         | 必填 | 说明                                   |
-| -------- | ------------------------------------------------------------ | ---- | -------------------------------------- |
-| slotId   | number                                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| pin      | string                                                       | 是   | SIM卡密码的解锁密码。取值范围为8位数字。                            |
-| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)> | 是   | 回调函数。                             |
+| 参数名   | 类型                                                         | 只读|可选 | 说明                                   |
+| -------- | ------------------------------------------|------------------ | ---- | -------------------------------------- |
+| slotId   | number                                                       | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| pin      | string                                                       | 否           | 否   | SIM卡密码的解锁密码。取值范围为8位数字。                            |
+| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)> |否           | 否  | 回调函数。                             |
 
 **错误码：**
 
@@ -1251,10 +1251,10 @@ unlockPin\(slotId: number, pin: string\): Promise\<LockStatusResponse\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| pin    | string | 是   | SIM卡的密码。                            |
+| 参数名 | 类型   |  只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ----------|---------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| pin    | string | 否           | 否   | SIM卡的密码。                            |
 
 **返回值：**
 
@@ -1306,12 +1306,12 @@ unlockPuk\(slotId: number, newPin: string, puk: string, callback: AsyncCallback\
 
 **参数：**
 
-| 参数名   | 类型                                                         | 必填 | 说明                                   |
-| -------- | ------------------------------------------------------------ | ---- | -------------------------------------- |
-| slotId   | number                                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| newPin   | string                                                       | 是   | 重置SIM卡的密码。                        |
-| puk      | string                                                       | 是   | SIM卡密码的解锁密码。取值范围为8位数字。                    |
-| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                                                         |  只读|可选 | 说明                                   |
+| -------- | --------------------------------------------|---------------- | ---- | -------------------------------------- |
+| slotId   | number                                                       | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| newPin   | string                                                       |否           | 否   | 重置SIM卡的密码。                        |
+| puk      | string                                                       | 否           | 否    | SIM卡密码的解锁密码。取值范围为8位数字。                    |
+| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)&gt; | 否           | 否    | 回调函数。                             |
 
 **错误码：**
 
@@ -1357,11 +1357,11 @@ unlockPuk\(slotId: number, newPin: string, puk: string\): Promise\<LockStatusRes
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| newPin | string | 是   | 重置SIM卡的密码。                        |
-| puk    | string | 是   | SIM卡密码的解锁密码。                    |
+| 参数名 | 类型   |只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ------------|-------------------------- |
+| slotId | number | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| newPin | string | 否           | 否    | 重置SIM卡的密码。                        |
+| puk    | string | 否           | 否    | SIM卡密码的解锁密码。                    |
 
 **返回值：**
 
@@ -1414,11 +1414,11 @@ unlockPin2\(slotId: number, pin2: string, callback: AsyncCallback\<LockStatusRes
 
 **参数：**
 
-| 参数名   | 类型                                                         | 必填 | 说明                                   |
-| -------- | ------------------------------------------------------------ | ---- | -------------------------------------- |
-| slotId   | number                                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| pin2     | string                                                       | 是   | SIM卡的密码。                            |
-| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                                                         | 只读|可选 | 说明                                   |
+| -------- | -------------------------------------------|----------------- | ---- | -------------------------------------- |
+| slotId   | number                                                       |  否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| pin2     | string                                                       |  否           | 否     | SIM卡的密码。                            |
+| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)&gt; |  否           | 否     | 回调函数。                             |
 
 **错误码：**
 
@@ -1463,10 +1463,10 @@ unlockPin2\(slotId: number, pin2: string\): Promise\<LockStatusResponse\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| pin2   | string | 是   | SIM卡的密码。                            |
+| 参数名 | 类型   |只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------|----------------------------- |
+| slotId | number |  否           | 否     | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| pin2   | string |  否           | 否     | SIM卡的密码。                            |
 
 **返回值：**
 
@@ -1518,12 +1518,12 @@ unlockPuk2\(slotId: number, newPin2: string, puk2: string, callback: AsyncCallba
 
 **参数：**
 
-| 参数名   | 类型                                                         | 必填 | 说明                                   |
-| -------- | ------------------------------------------------------------ | ---- | -------------------------------------- |
-| slotId   | number                                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| newPin2  | string                                                       | 是   | 重置SIM卡的密码。                        |
-| puk2     | string                                                       | 是   | SIM卡密码的解锁密码。                    |
-| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)&gt; | 是   | 回调函数。                             |
+| 参数名   | 类型                                                         | 只读|可选 | 说明                                   |
+| -------- | ---------------------------------------------|--------------- | ---- | -------------------------------------- |
+| slotId   | number                                                       | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| newPin2  | string                                                       | 否           | 否| 重置SIM卡的密码。                        |
+| puk2     | string                                                       | 否           | 否   | SIM卡密码的解锁密码。                    |
+| callback | AsyncCallback&lt;[LockStatusResponse](#lockstatusresponse7)&gt; | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -1569,11 +1569,11 @@ unlockPuk2\(slotId: number, newPin2: string, puk2: string\): Promise\<LockStatus
 
 **参数：**
 
-| 参数名  | 类型   | 必填 | 说明                                   |
-| ------- | ------ | ---- | -------------------------------------- |
-| slotId  | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| newPin2 | string | 是   | 重置SIM卡的密码。                        |
-| puk2    | string | 是   | SIM卡密码的解锁密码。                    |
+| 参数名  | 类型   |只读|可选 | 说明                                   |
+| ------- | ------ | ---- | -----------------|--------------------- |
+| slotId  | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| newPin2 | string | 否           | 否   | 重置SIM卡的密码。                        |
+| puk2    | string | 否           | 否   | SIM卡密码的解锁密码。                    |
 
 **返回值：**
 
@@ -1626,10 +1626,10 @@ getSimIccId\(slotId: number, callback: AsyncCallback\<string\>\): void
 
 **参数：**
 
-| 参数名   | 类型                   | 必填 | 说明                                   |
-| -------- | ---------------------- | ---- | -------------------------------------- |
-| slotId   | number                 | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback<string\> | 是   | 回调函数。                             |
+| 参数名   | 类型                   | 只读|可选 | 说明                                   |
+| -------- | -----------------|----- | ---- | -------------------------------------- |
+| slotId   | number                 | 否           | 否      | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback<string\> |否           | 否      | 回调函数。                             |
 
 **错误码：**
 
@@ -1672,9 +1672,9 @@ getSimIccId\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选  | 说明                                   |
+| ------ | ------ | ---- | ----------|---------------------------- |
+| slotId | number | 否           | 否      | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -1724,10 +1724,10 @@ getVoiceMailIdentifier\(slotId: number, callback: AsyncCallback\<string\>\): voi
 
 **参数：**
 
-| 参数名   | 类型                   | 必填 | 说明                                   |
-| -------- | ---------------------- | ---- | -------------------------------------- |
-| slotId   | number                 | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback<string\> | 是   | 回调函数。                             |
+| 参数名   | 类型                   | 只读|可选  | 说明                                   |
+| -------- | ---------------------- | ---- | ----------|---------------------------- |
+| slotId   | number                 | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback<string\> | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -1770,9 +1770,9 @@ getVoiceMailIdentifier\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -------------|------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -1822,10 +1822,10 @@ getVoiceMailNumber\(slotId: number, callback: AsyncCallback\<string\>): void
 
 **参数：**
 
-| 参数名   | 类型                   | 必填 | 说明                                   |
-| -------- | ---------------------- | ---- | -------------------------------------- |
-| slotId   | number                 | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback<string\> | 是   | 回调函数。                             |
+| 参数名   | 类型                   | 只读|可选 | 说明                                   |
+| -------- | ---------------------- | ---- | ------------|-------------------------- |
+| slotId   | number                 |  否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback<string\> |  否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -1868,9 +1868,9 @@ getVoiceMailNumber\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   |  只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -------------|------------------------- |
+| slotId | number |  否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -1921,12 +1921,12 @@ setVoiceMailInfo\(slotId: number, mailName: string, mailNumber: string, callback
 
 **参数：**
 
-| 参数名     | 类型                 | 必填 | 说明                                   |
-| ---------- | -------------------- | ---- | -------------------------------------- |
-| slotId     | number               | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| mailName   | string               | 是   | 邮件名字。                               |
-| mailNumber | string               | 是   | 语音信箱号码。支持数字字符，可包含加号(+)前缀。                              |
-| callback   | AsyncCallback<void\> | 是   | 回调函数。                             |
+| 参数名     | 类型                 |  只读|可选 | 说明                                   |
+| ---------- | -------------------- | ---- | ------------|-------------------------- |
+| slotId     | number               | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| mailName   | string               | 否           | 否   | 邮件名字。                               |
+| mailNumber | string               | 否           | 否    | 语音信箱号码。支持数字字符，可包含加号(+)前缀。                              |
+| callback   | AsyncCallback<void\> | 否           | 否    | 回调函数。                             |
 
 **错误码：**
 
@@ -1970,11 +1970,11 @@ setVoiceMailInfo\(slotId: number, mailName: string, mailNumber: string\): Promis
 
 **参数：**
 
-| 参数名     | 类型   | 必填 | 说明                                   |
-| ---------- | ------ | ---- | -------------------------------------- |
-| slotId     | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| mailName   | string | 是   | 邮件名字。                               |
-| mailNumber | string | 是   | 邮件号码。                               |
+| 参数名     | 类型   | 只读|可选 | 说明                                   |
+| ---------- | ------ | ---- | ---------|----------------------------- |
+| slotId     | number | 否           | 否    | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| mailName   | string | 否           | 否    | 邮件名字。                               |
+| mailNumber | string | 否           | 否    | 邮件号码。                               |
 
 **返回值：**
 
@@ -2025,10 +2025,10 @@ getSimTelephoneNumber\(slotId: number, callback: AsyncCallback\<string\>\): void
 
 **参数：**
 
-| 参数名   | 类型                   | 必填 | 说明                                   |
-| -------- | ---------------------- | ---- | -------------------------------------- |
-| slotId   | number                 | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback<string\> | 是   | 回调函数。                             |
+| 参数名   | 类型                   | 只读|可选 | 说明                                   |
+| -------- | ---------------------- | ---- | --------|------------------------------ |
+| slotId   | number                 | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback<string\> | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -2071,9 +2071,9 @@ getSimTelephoneNumber\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -------------|------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -2123,10 +2123,10 @@ getSimGid1\(slotId: number, callback: AsyncCallback\<string\>\): void
 
 **参数：**
 
-| 参数名   | 类型                    | 必填 | 说明                                   |
-| -------- | ----------------------- | ---- | -------------------------------------- |
-| slotId   | number                  | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback\<string\> | 是   | 回调函数。                             |
+| 参数名   | 类型                    | 只读|可选 | 说明                                   |
+| -------- | -------------|---------- | ---- | -------------------------------------- |
+| slotId   | number                  | 否           | 否 | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback\<string\> | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -2169,9 +2169,9 @@ getSimGid1\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ------|-------------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -2221,10 +2221,10 @@ getIMSI\(slotId: number, callback: AsyncCallback\<string\>\): void
 
 **参数：**
 
-| 参数名   | 类型                    | 必填 | 说明                                   |
-| -------- | ----------------------- | ---- | -------------------------------------- |
-| slotId   | number                  | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback\<string\> | 是   | 回调函数。                             |
+| 参数名   | 类型                    | 只读|可选 | 说明                                   |
+| -------- | ----------------------- | ---- | ------|-------------------------------- |
+| slotId   | number                  |否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback\<string\> | 否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -2267,9 +2267,9 @@ getIMSI\(slotId: number\): Promise\<string\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------|----------------------------- |
+| slotId | number | 否           | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -2319,10 +2319,10 @@ getOperatorConfigs\(slotId: number, callback: AsyncCallback\<Array\<OperatorConf
 
 **参数：**
 
-| 参数名   | 类型                                                      | 必填 | 说明                                   |
-| -------- | --------------------------------------------------------- | ---- | -------------------------------------- |
-| slotId   | number                                                    | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| callback | AsyncCallback<Array<[OperatorConfig](#operatorconfig8)\>> | 是   | 回调函数。                             |
+| 参数名   | 类型                                                      | 只读|可选 | 说明                                   |
+| -------- | ------------------------------------------|--------------- | ---- | -------------------------------------- |
+| slotId   | number                                                    |  否           | 否  | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| callback | AsyncCallback<Array<[OperatorConfig](#operatorconfig8)\>> |  否           | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -2364,9 +2364,9 @@ getOperatorConfigs\(slotId: number\): Promise\<Array\<OperatorConfig\>\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -----------|--------------------------- |
+| slotId | number |  否    | 否 | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
 
 **返回值：**
 
@@ -2420,11 +2420,11 @@ queryIccDiallingNumbers\(slotId: number, type: ContactType, callback: AsyncCallb
 
 **参数：**
 
-| 参数名   | 类型                                                         | 必填 | 说明                                                       |
-| -------- | ------------------------------------------------------------ | ---- | ---------------------------------------------------------- |
-| slotId   | number                                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type     | [ContactType](#contacttype8)                                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| callback | AsyncCallback<Array<[DiallingNumbersInfo](#diallingnumbersinfo8)\>> | 是   | 回调函数。                                          |
+| 参数名   | 类型                                                         | 只读|可选| 说明                                                       |
+| -------- | ---------------------------------------------|--------------- | ---- | ---------------------------------------------------------- |
+| slotId   | number                                                       |否    | 否 | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type     | [ContactType](#contacttype8)                                 | 否    | 否   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| callback | AsyncCallback<Array<[DiallingNumbersInfo](#diallingnumbersinfo8)\>> | 否    | 否 | 回调函数。                                          |
 
 **错误码：**
 
@@ -2473,10 +2473,10 @@ queryIccDiallingNumbers\(slotId: number, type: ContactType\): Promise\<Array\<Di
 
 **参数：**
 
-| 参数名 | 类型        | 必填 | 说明                                                       |
-| ------ | ----------- | ---- | ---------------------------------------------------------- |
-| slotId | number      | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type   | [ContactType](#contacttype8)  | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| 参数名 | 类型        | 只读|可选 | 说明                                                       |
+| ------ | ----------- | ---- | -----------------|---------------------------------------- |
+| slotId | number      | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type   | [ContactType](#contacttype8)  | 否    | 否   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
 
 **返回值：**
 
@@ -2532,12 +2532,12 @@ addIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 **参数：**
 
-| 参数名          | 类型                                         | 必填 | 说明                                                       |
-| --------------- | -------------------------------------------- | ---- | ---------------------------------------------------------- |
-| slotId          | number                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type            | [ContactType](#contacttype8)                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 是   | 拨号号码信息。                                               |
-| callback        | AsyncCallback<void\>                         | 是   | 回调函数。                                                   |
+| 参数名          | 类型                                         | 只读|可选 | 说明                                                       |
+| --------------- | -------------------------------|------------- | ---- | ---------------------------------------------------------- |
+| slotId          | number                                       |  否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type            | [ContactType](#contacttype8)                 |  否    | 否   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) |  否    | 否  | 拨号号码信息。                                               |
+| callback        | AsyncCallback<void\>                         |  否    | 否   | 回调函数。                                                   |
 
 **错误码：**
 
@@ -2591,11 +2591,11 @@ addIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 **参数：**
 
-| 参数名          | 类型                                         | 必填 | 说明                                                       |
-| --------------- | -------------------------------------------- | ---- | ---------------------------------------------------------- |
-| slotId          | number                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type            | [ContactType](#contacttype8)                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 是   | 拨号号码信息。                                               |
+| 参数名          | 类型                                         | 只读|可选 | 说明                                                       |
+| --------------- | ------------------------------|-------------- | ---- | ---------------------------------------------------------- |
+| slotId          | number                                       | 否    | 否  | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type            | [ContactType](#contacttype8)                 |  否    | 否   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) |  否    | 否   | 拨号号码信息。                                               |
 
 **返回值：**
 
@@ -2655,12 +2655,12 @@ delIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 **参数：**
 
-| 参数名          | 类型                                         | 必填 | 说明                                                       |
-| --------------- | -------------------------------------------- | ---- | ---------------------------------------------------------- |
-| slotId          | number                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type            | [ContactType](#contacttype8)                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 是   | 拨号号码信息。                                               |
-| callback        | AsyncCallback<void\>                         | 是   | 回调函数。                                                   |
+| 参数名          | 类型                                         | 只读|可选 | 说明                                                       |
+| --------------- | ---------------------------------|----------- | ---- | ---------------------------------------------------------- |
+| slotId          | number                                       | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type            | [ContactType](#contacttype8)                 | 否    | 否   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 否    | 否   | 拨号号码信息。                                               |
+| callback        | AsyncCallback<void\>                         | 否    | 否   | 回调函数。                                                   |
 
 **错误码：**
 
@@ -2715,11 +2715,11 @@ delIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 **参数：**
 
-| 参数名          | 类型                                         | 必填 | 说明                                                       |
-| --------------- | -------------------------------------------- | ---- | ---------------------------------------------------------- |
-| slotId          | number                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type            | [ContactType](#contacttype8)                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 是   | 拨号号码信息。                                               |
+| 参数名          | 类型                                         | 只读|可选 | 说明                                                       |
+| --------------- | ------------------------------|-------------- | ---- | ---------------------------------------------------------- |
+| slotId          | number                                       | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type            | [ContactType](#contacttype8)                 | 否    | 否  | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 否    | 否   | 拨号号码信息。                                               |
 
 **返回值：**
 
@@ -2779,12 +2779,12 @@ updateIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Di
 
 **参数：**
 
-| 参数名          | 类型                                         | 必填 | 说明                                                       |
-| --------------- | -------------------------------------------- | ---- | ---------------------------------------------------------- |
-| slotId          | number                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type            | [ContactType](#contacttype8)                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 是   | 拨号号码信息。                                               |
-| callback        | AsyncCallback<void\>                         | 是   | 回调函数。                                                   |
+| 参数名          | 类型                                         | 只读|可选 | 说明                                                       |
+| --------------- | --------------------------------|------------ | ---- | ---------------------------------------------------------- |
+| slotId          | number                                       | 否    | 否      | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type            | [ContactType](#contacttype8)                 | 否    | 否      | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 否    | 否      | 拨号号码信息。                                               |
+| callback        | AsyncCallback<void\>                         | 否    | 否      | 回调函数。                                                   |
 
 **错误码：**
 
@@ -2839,11 +2839,11 @@ updateIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Di
 
 **参数：**
 
-| 参数名          | 类型                                         | 必填 | 说明                                                       |
-| --------------- | -------------------------------------------- | ---- | ---------------------------------------------------------- |
-| slotId          | number                                       | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
-| type            | [ContactType](#contacttype8)                 | 是   | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
-| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 是   | 拨号号码信息。                                               |
+| 参数名          | 类型                                         |只读|可选 | 说明                                                       |
+| --------------- | ------------------------------|-------------- | ---- | ---------------------------------------------------------- |
+| slotId          | number                                       |否    | 否      | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2                     |
+| type            | [ContactType](#contacttype8)                 | 否    | 否      | 联系人类型。<br/>- 1 : GENERAL_CONTACT<br/>- 2 : FIXED_DIALING |
+| diallingNumbers | [DiallingNumbersInfo](#diallingnumbersinfo8) | 否    | 否      | 拨号号码信息。                                               |
 
 **返回值：**
 
@@ -2899,11 +2899,11 @@ sendEnvelopeCmd\(slotId: number, cmd: string, callback: AsyncCallback\<void\>\):
 
 **参数：**
 
-| 参数名   | 类型                 | 必填 | 说明                                   |
-| -------- | -------------------- | ---- | -------------------------------------- |
-| slotId   | number               | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| cmd      | string               | 是   | 命令。取值为十六进制编码的BER-TLV格式APDU命令字符串。                                   |
-| callback | AsyncCallback<void\> | 是   | 回调函数。                                     |
+| 参数名   | 类型                 | 只读|可选 | 说明                                   |
+| -------- | ----------------|---- | ---- | -------------------------------------- |
+| slotId   | number               | 否    | 否        | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| cmd      | string               | 否    | 否       | 命令。取值为十六进制编码的BER-TLV格式APDU命令字符串。                                   |
+| callback | AsyncCallback<void\> | 否    | 否        | 回调函数。                                     |
 
 **错误码：**
 
@@ -2946,10 +2946,10 @@ sendEnvelopeCmd\(slotId: number, cmd: string\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| cmd    | string | 是   | 命令。                                   |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------|----------------------------- |
+| slotId | number | 否    | 否        | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| cmd    | string | 否    | 否        | 命令。                                   |
 
 **返回值：**
 
@@ -2999,11 +2999,11 @@ sendTerminalResponseCmd\(slotId: number, cmd: string, callback: AsyncCallback\<v
 
 **参数：**
 
-| 参数名   | 类型                 | 必填 | 说明                                   |
-| -------- | -------------------- | ---- | -------------------------------------- |
-| slotId   | number               | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| cmd      | string               | 是   | 终端响应命令内容，具体格式遵循3GPP TS 11.14规范。                                   |
-| callback | AsyncCallback<void\> | 是   | 回调函数。                             |
+| 参数名   | 类型                 | 只读|可选 | 说明                                   |
+| -------- | -------------------- | ---- | ---------|----------------------------- |
+| slotId   | number               | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| cmd      | string               | 否    | 否   | 终端响应命令内容，具体格式遵循3GPP TS 11.14规范。                                   |
+| callback | AsyncCallback<void\> | 否    | 否   | 回调函数。                             |
 
 **错误码：**
 
@@ -3046,10 +3046,10 @@ sendTerminalResponseCmd\(slotId: number, cmd: string\): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| cmd    | string | 是   | 终端响应命令内容，具体格式遵循3GPP TS 11.14规范。                                   |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | ---------|----------------------------- |
+| slotId | number | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| cmd    | string | 否    | 否   | 终端响应命令内容，具体格式遵循3GPP TS 11.14规范。                                   |
 
 **返回值：**
 
@@ -3100,11 +3100,11 @@ unlockSimLock\(slotId: number, lockInfo: PersoLockInfo, callback: AsyncCallback\
 
 **参数：**
 
-| 参数名   | 类型                                                       | 必填 | 说明                                   |
-| -------- | ---------------------------------------------------------- | ---- | -------------------------------------- |
-| slotId   | number                                                     | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| lockInfo | [PersoLockInfo](#persolockinfo8)                           | 是   | 定制锁类型信息。                         |
-| callback | AsyncCallback<[LockStatusResponse](#lockstatusresponse7)\> | 是   | 回调函数。                               |
+| 参数名   | 类型                                                       | 只读|可选 | 说明                                   |
+| -------- | ----------------------------------------|------------------ | ---- | -------------------------------------- |
+| slotId   | number                                                     | 否    | 否  | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| lockInfo | [PersoLockInfo](#persolockinfo8)                           | 否    | 否 | 定制锁类型信息。                         |
+| callback | AsyncCallback<[LockStatusResponse](#lockstatusresponse7)\> | 否    | 否  | 回调函数。                               |
 
 **错误码：**
 
@@ -3152,10 +3152,10 @@ unlockSimLock\(slotId: number, lockInfo: PersoLockInfo\): Promise\<LockStatusRes
 
 **参数：**
 
-| 参数名   | 类型                             | 必填 | 说明                                   |
-| -------- | -------------------------------- | ---- | -------------------------------------- |
-| slotId   | number                           | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| lockInfo | [PersoLockInfo](#persolockinfo8) | 是   | 定制锁类型信息。                         |
+| 参数名   | 类型                             |  只读|可选 | 说明                                   |
+| -------- | -------------------------------- | ---- | -----------------|--------------------- |
+| slotId   | number                           | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| lockInfo | [PersoLockInfo](#persolockinfo8) | 否    | 否   | 定制锁类型信息。                         |
 
 **返回值：**
 
@@ -3210,9 +3210,9 @@ getDsdsMode\(callback: AsyncCallback\<DsdsMode\>\): void
 
 **参数：**
 
-| 参数名   | 类型                        | 必填 | 说明       |
-| -------- | --------------------------- | ---- | ---------- |
-| callback | AsyncCallback&lt;[DsdsMode](#dsdsmode11)&gt; | 是   | 回调函数。返回设备支持的DSDS Mode。<br/>- 0：DSDS_MODE_V2<br/>- 1：DSDS_MODE_V3<br/>- 2：DSDS_MODE_V5_TDM<br/>- 3：DSDS_MODE_V5_DSDA |
+| 参数名   | 类型                        |  只读|可选| 说明       |
+| -------- | --------------------|------- | ---- | ---------- |
+| callback | AsyncCallback&lt;[DsdsMode](#dsdsmode11)&gt; | 否    | 否     | 回调函数。返回设备支持的DSDS Mode。<br/>- 0：DSDS_MODE_V2<br/>- 1：DSDS_MODE_V3<br/>- 2：DSDS_MODE_V5_TDM<br/>- 3：DSDS_MODE_V5_DSDA |
 
 **错误码：**
 
@@ -3256,9 +3256,9 @@ getDsdsMode\(\): Promise\<DsdsMode\>
 
 **返回值：**
 
-| 类型              | 说明                                    |
-| ----------------- | --------------------------------------- |
-| Promise\<[DsdsMode](#dsdsmode11)\> | 以Promise形式返回设备支持的DSDS Mode。<br/>- 0：DSDS_MODE_V2<br/>- 1：DSDS_MODE_V3<br/>- 2：DSDS_MODE_V5_TDM<br/>- 3：DSDS_MODE_V5_DSDA |
+|         类型          |  只读|可选 |            说明                         |
+| ----------------- | ------------|----------|----------------- |
+| Promise\<[DsdsMode](#dsdsmode11)\> | 否    | 否  |以Promise形式返回设备支持的DSDS Mode。<br/>- 0：DSDS_MODE_V2<br/>- 1：DSDS_MODE_V3<br/>- 2：DSDS_MODE_V5_TDM<br/>- 3：DSDS_MODE_V5_DSDA |
 
 **错误码：**
 
@@ -3301,11 +3301,11 @@ SIM卡鉴权，用于通过SIM卡完成身份验证（如EAP-SIM/EAP-AKA鉴权�
 
 **参数：**
 
-| 参数名   | 类型                             | 必填 | 说明                                   |
-| -------- | -------------------------------- | ---- | -------------------------------------- |
-| slotId   | number                           | 是   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
-| authType | [AuthType](#authtype14)          | 是   | 身份验证类型。                         |
-| authData | string                           | 是   | 密码或其他认证信息。鉴权数据格式与authType取值相关，需传入对应鉴权类型所需的十六进制编码字符串。                   |
+| 参数名   | 类型                             | 只读|可选 | 说明                                   |
+| -------- | ------------------------|-------- | ---- | -------------------------------------- |
+| slotId   | number                           | 否    | 否   | 卡槽ID。<br/>- 0：卡槽1<br/>- 1：卡槽2 |
+| authType | [AuthType](#authtype14)          | 否    | 否  | 身份验证类型。                         |
+| authData | string                           | 否    | 否   | 密码或其他认证信息。鉴权数据格式与authType取值相关，需传入对应鉴权类型所需的十六进制编码字符串。                   |
 
 **返回值：**
 
@@ -3356,9 +3356,9 @@ getAllSimAccountInfoList(callback: AsyncCallback\<Array\<IccAccountInfo\>\>): vo
 
 **参数：**
 
-| 参数名   | 类型                     | 必填 | 说明                                     |
-| -------- | ------------------------ | ---- | ---------------------------------------- |
-| callback | AsyncCallback&lt;Array&lt;[IccAccountInfo](js-apis-sim.md#iccaccountinfo10)&gt;&gt; | 是   | 回调函数，返回SIM卡账户信息列表。|
+| 参数名   | 类型                     | 只读|可选 | 说明                                     |
+| -------- | ------------------------ | ---- | ----------------|------------------------ |
+| callback | AsyncCallback&lt;Array&lt;[IccAccountInfo](js-apis-sim.md#iccaccountinfo10)&gt;&gt; | 否    | 否   | 回调函数，返回SIM卡账户信息列表。|
 
 **错误码：**
 
@@ -3399,9 +3399,9 @@ getAllSimAccountInfoList(): Promise\<Array\<IccAccountInfo\>\>
 
 **返回值：**
 
-| 类型                  | 说明                               |
-| --------------------- | ---------------------------------- |
-| Promise\<Array\<[IccAccountInfo](js-apis-sim.md#iccaccountinfo10)\>\>| 返回激活的SIM卡账户信息列表。 |
+| 类型             |只读|可选     | 说明                               |
+| -----------|---------- | ---------|------------------------- |
+| Promise\<Array\<[IccAccountInfo](js-apis-sim.md#iccaccountinfo10)\>\>| 否    | 否   | 返回激活的SIM卡账户信息列表。 |
 
 **错误码：**
 
@@ -3447,10 +3447,10 @@ setSimLabelIndex(simId: number, simLabelIndex: number): Promise\<void\>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                   |
-| ------ | ------ | ---- | -------------------------------------- |
-| simId | number | 是   | SIM账户信息标识的simId。<br/>范围：[1, 500]。 |
-| simLabelIndex    | number | 是   | SIM卡的标签索引，用于设置SIM卡在界面上的显示排列位置，值越小显示越靠前。<br/>范围：[1, 10]。                                   |
+| 参数名 | 类型   | 只读|可选 | 说明                                   |
+| ------ | ------ | ---- | -----------|--------------------------- |
+| simId | number | 否    | 否     | SIM账户信息标识的simId。<br/>范围：[1, 500]。 |
+| simLabelIndex    | number | 否    | 否     | SIM卡的标签索引，用于设置SIM卡在界面上的显示排列位置，值越小显示越靠前。<br/>范围：[1, 10]。                                   |
 
 **返回值：**
 
@@ -3539,10 +3539,10 @@ sim.setSimLabelIndex(1, 1).then(() => {
 
 **系统能力**：SystemCapability.Telephony.CoreService
 
-| 名称            | 类型   | 必填 | 说明                  |
-| --------------- | ------ | ---- | --------------------- |
-| result          | number |  是  | 当前操作的结果。      |
-| remain          | number |  否  | 剩余次数（可以为空）。|
+| 名称            | 类型   | 只读|可选  | 说明                  |
+| --------------- | ------ | ---- | -----|---------------- |
+| result          | number |  否    | 否    | 当前操作的结果。      |
+| remain          | number |  否    | 是|剩余次数（可以为空）。|
 
 ## LockInfo<sup>8+</sup>
 
@@ -3552,11 +3552,11 @@ sim.setSimLabelIndex(1, 1).then(() => {
 
 **系统能力**：SystemCapability.Telephony.CoreService
 
-| 名称     |           类型           | 必填 |   说明   |
-| -------- | ------------------------ | ---- | -------- |
-| lockType | [LockType](#locktype8)   |  是  | 锁类型。 |
-| password | string                   |  是  | 密码。仅支持数字字符，长度范围为4-8位。   |
-| state    | [LockState](#lockstate8) |  是  | 锁状态。 |
+| 名称     |           类型           | 只读|可选 |   说明   |
+| -------- | ----------|-------------- | ---- | -------- |
+| lockType | [LockType](#locktype8)   |   否    | 否  | 锁类型。 |
+| password | string                   |   否    | 否  | 密码。仅支持数字字符，长度范围为4-8位。   |
+| state    | [LockState](#lockstate8) |   否    | 否  | 锁状态。 |
 
 ## PersoLockInfo<sup>8+</sup>
 
@@ -3566,10 +3566,10 @@ sim.setSimLabelIndex(1, 1).then(() => {
 
 **系统能力**：SystemCapability.Telephony.CoreService
 
-| 名称     |               类型               | 必填 |      说明     |
-| -------- | -------------------------------- | ---- | ------------- |
-| lockType | [PersoLockType](#persolocktype8) |  是  | 定制锁的类型。|
-| password | string                           |  是  | 密码。        |
+| 名称     |               类型               | 只读|可选 |      说明     |
+| -------- | ---------------------|----------- | ---- | ------------- |
+| lockType | [PersoLockType](#persolocktype8) |   否    | 否  | 定制锁的类型。|
+| password | string                           |   否    | 否  | 密码。        |
 
 
 
@@ -3581,10 +3581,10 @@ sim.setSimLabelIndex(1, 1).then(() => {
 
 **系统能力**：SystemCapability.Telephony.CoreService
 
-| 名称  | 类型   | 必填 | 说明 |
-| ----- | ------ | ---- | ---- |
-| field | string |  是  | 字段。 |
-| value | string |  是  | 值。   |
+| 名称  | 类型   | 只读|可选 | 说明 |
+| ----- | --|---- | ---- | ---- |
+| field | string |    否    | 否    | 字段。 |
+| value | string |    否    | 否   | 值。   |
 
 ## DiallingNumbersInfo<sup>8+</sup>
 
@@ -3594,12 +3594,12 @@ sim.setSimLabelIndex(1, 1).then(() => {
 
 **系统能力**：SystemCapability.Telephony.CoreService
 
-| 名称         | 类型   | 必填 |    说明    |
-| ------------ | ------ | ---- | ---------- |
-| alphaTag     | string |  是  | 标签。     |
-| number       | string |  是  | 号码。支持数字字符及*、#、+等拨号符号。     |
-| recordNumber | number |  否  | 记录编号，如未传入，默认值为undefined。 |
-| pin2         | string |  否  | pin2密码。如未传入，默认值为undefined。 |
+| 名称         | 类型   | 只读|可选 |    说明    |
+| ----|-------- | ------ | ---- | ---------- |
+| alphaTag     | string |   否    | 否    | 标签。     |
+| number       | string |    否    | 否    | 号码。支持数字字符及*、#、+等拨号符号。     |
+| recordNumber | number |    否    | 是   | 记录编号，如未传入，默认值为undefined。 |
+| pin2         | string |    否    | 是    | pin2密码。如未传入，默认值为undefined。 |
 
 ## ContactType<sup>8+</sup>
 
