@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=2a0ddde9263db331f2dc2ddc657792837cb8c53d translatedAt=2026-12-04T11:13:21.756Z pushedAt=2026-12-07T02:15:40.393Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b62162dbe464b6928edba760a9e4ada3c72925db translatedAt=2026-12-14T03:19:00.065Z pushedAt=2026-12-14T06:52:47.820Z nl=1 -->
 
 The **Shape** module provides multiple shape definitions such as **CircleShape**, **EllipseShape**, **PathShape**, **RectShape**, and **AnimatableRectShape**, which can be passed to the [clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12) and [maskShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#maskshape12) APIs to clip and mask components. It is suitable for scenarios where components need to be clipped into specific shapes such as circles, ellipses, or rectangles, or where visual effects are achieved through shape masking, such as avatar clipping and icon masking. Among them, **AnimatableRectShape** supports animating its width, height, and corner radius through [animateTo](arkts-apis-uicontext-uicontext.md#animateto) or [animation](arkui-ts/ts-animatorproperty.md#animation).
 
@@ -238,7 +238,7 @@ Sets the radius of the rectangle border corners. After setting, the arc width an
 
 | Name        | Type                                              | Mandatory| Description                                        |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | Yes | Corner radius of the rectangle shape. Only the first four elements of the array are accepted, which represent the corner radii of the top-left, top-right, bottom-left, and bottom-right corners of the rectangle, respectively.<br>If the type is number, the value range is [0, +∞), and the unit is vp.<br>If the type is string, the value is specified by [Length](arkui-ts/ts-types.md#length), and the unit is vp, px, or fp.<br>If the value is abnormal, 0 vp is used. |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | Yes | Corner radius of the rectangle shape. Only the first four elements of the array are accepted, which represent the corner radii of the top-left, top-right, bottom-right, and bottom-left corners of the rectangle, respectively.<br>If the type is number, the value range is [0, +∞), and the unit is vp.<br>If the type is string, the value is specified by [Length](arkui-ts/ts-types.md#length), and the unit is vp, px, or fp.<br>If the value is abnormal, 0 vp is used. |
 
 **Return value**
 
@@ -264,7 +264,7 @@ constructor(options?: RectShapeOptions \| RoundRectShapeOptions)
 Creates an **AnimatableRectShape** object.
 
 > **NOTE**
-> - In the constructor parameters, **RectShapeOptions.radius**, **RoundRectShapeOptions.radiusWidth**, and **RoundRectShapeOptions.radiusHeight** correspond to the same properties set by the [radius()], [radiusWidth()](#radiuswidth), and [radiusHeight()](#radiusheight) APIs, respectively. The values set by the **radius()**, **radiusWidth()**, and **radiusHeight()** APIs take precedence and override the corresponding property values set in the constructor.
+> - In the constructor parameters, **RectShapeOptions.radius**, **RoundRectShapeOptions.radiusWidth**, and **RoundRectShapeOptions.radiusHeight** correspond to the same properties set by the [radius()](#radius), [radiusWidth()](#radiuswidth), and [radiusHeight()](#radiusheight) APIs, respectively. The values set by the **radius()**, **radiusWidth()**, and **radiusHeight()** APIs take precedence and override the corresponding property values set in the constructor.
 
 **Since**: 26.1.0
 
@@ -319,7 +319,7 @@ struct AnimatableRectShapeExample {
   }
 }
 ```
-![animatableRectShape](./figures/animatable_rect_shape.gif)
+![animatableRectShape](./figures/animatable-rect-shape.gif)
 
 ### radiusWidth
 
@@ -391,7 +391,7 @@ Sets the corner radius of the rectangle shape. After the setting, the arc width 
 
 | Name | Type | Mandatory | Description |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | Yes | Corner radius of the rectangle shape. Only the first four elements of the array are accepted, which represent the corner radii of the top-left, top-right, bottom-left, and bottom-right corners of the rectangle, respectively.<br>If the type is number, the value range is [0, +∞), and the unit is vp.<br>If the type is string, the value is specified by [Length](arkui-ts/ts-types.md#length), and the unit is vp, px, or fp.<br>If the value is abnormal, 0 vp is used. |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | Yes | Corner radius of the rectangle shape. Only the first four elements of the array are accepted, which represent the corner radii of the top-left, top-right, bottom-right, and bottom-left corners of the rectangle, respectively.<br>If the type is number, the value range is [0, +∞), and the unit is vp.<br>If the type is string, the value is specified by [Length](arkui-ts/ts-types.md#length), and the unit is vp, px, or fp.<br>If the value is abnormal, 0 vp is used. |
 
 **Return value**
 
@@ -680,5 +680,3 @@ struct ShapeExample {
 ```
 
 ![shape](figures/shape.png)
-
-<!--no_check-->
