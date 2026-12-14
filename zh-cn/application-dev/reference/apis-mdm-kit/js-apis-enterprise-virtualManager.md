@@ -59,7 +59,6 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 | 9200001 | The application is not an administrator application of the device. |
 | 9200002 | The administrator application does not have permission to manage the device. |
 | 9200006 | The specified account ID is invalid. |
-| 9200012 | Parameter verification failed. |
 | 9200016 | Service timeout. |
 | 9200019 | The policy list has exceeded the limit. |
 
@@ -115,7 +114,6 @@ removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): vo
 | 9200001 | The application is not an administrator application of the device. |
 | 9200002 | The administrator application does not have permission to manage the device. |
 | 9200006 | The specified account ID is invalid. |
-| 9200012 | Parameter verification failed. |
 | 9200016 | Service timeout. |
 | 9200019 | The policy list has exceeded the limit. |
 
@@ -173,7 +171,6 @@ getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 | 9200001 | The application is not an administrator application of the device. |
 | 9200002 | The administrator application does not have permission to manage the device. |
 | 9200006 | The specified account ID is invalid. |
-| 9200012 | Parameter verification failed. |
 | 9200016 | Service timeout. |
 
 **示例：**
