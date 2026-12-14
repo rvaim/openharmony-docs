@@ -189,7 +189,7 @@ export class AVTranscoderDemo {
    > - 写入配置参数时需要注意，prepare()接口的入参avConfig中仅设置转码相关的配置参数。
    > - 支持配置转码的数据格式请参考AVTranscoder[支持的格式](media-kit-intro.md#支持的格式)。
 
-   <!-- @[createTranscoderConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AVTranscoderArkTS/entry/src/main/ets/transcoder/AVTranscoderManager.ets) -->
+   <!-- @[createTranscoderConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AVTranscoderArkTS/entry/src/main/ets/transcoder/AVTranscoderManager.ets) -->  
    
    ``` TypeScript
    private avConfig: media.AVTranscoderConfig = {
