@@ -1229,38 +1229,38 @@ function customFind<T>(arr: T[], predicate: (item: T) => boolean): T | undefined
 // 可选调用函数
 let callback: (() => void) | null = null;
 
-callback?.();  // 不执行（callback为null）
+callback?.(); // 不执行（callback为null）
 
 callback = () => console.info(`Called`);
-callback?.();  // 执行，输出 "Called"
+callback?.(); // 执行，输出 "Called"
 
 // 方法可选调用
 let service: Service | null = null;
 
-service?.processData?.();  // 不执行
+service?.processData?.(); // 不执行
 
 interface Service {
   processData?: () => void;
 }
 
 service = { processData: () => console.info(`Processing`) };
-service?.processData?.();  // 执行
+service?.processData?.(); // 执行
 
 // 回调可选调用
 function triggerEvent(callback?: () => void): void {
-  callback?.();  // 安全调用
+  callback?.(); // 安全调用
 }
 
-triggerEvent();  // 无回调，不执行
-triggerEvent(() => console.info(`Event triggered`));  // 执行回调
+triggerEvent(); // 无回调，不执行
+triggerEvent(() => console.info(`Event triggered`)); // 执行回调
 
 // 对象方法可选调用
 let handler: { onClick?: () => void } | null = null;
 
-handler?.onClick?.();  // 不执行
+handler?.onClick?.(); // 不执行
 
 handler = { onClick: () => console.info(`Clicked`) };
-handler?.onClick?.();  // 执行
+handler?.onClick?.(); // 执行
 ```
 
 ### 可选链调用的使用场景
@@ -1308,7 +1308,7 @@ interface Chain {
 
 let chain: Chain | null = { next: { execute: () => console.info(`Executed`) } };
 
-chain?.next?.execute?.();  // 执行
+chain?.next?.execute?.(); // 执行
 
 // API响应处理
 interface APIResponseData {
@@ -1322,7 +1322,7 @@ interface APIResponse {
 
 let response: APIResponse | null = null;
 
-response?.callback?.();  // 不执行
+response?.callback?.(); // 不执行
 response?.data?.items?.forEach(item => console.info(`${item}`));
 ```
 
