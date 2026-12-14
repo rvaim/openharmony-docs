@@ -413,37 +413,9 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 
 当异步线程发生崩溃后，把提交该异步任务的线程栈也打印出来，帮助定位由于异步任务提交者造成的崩溃问题。崩溃线程的调用栈和其提交线程的调用栈通过SubmitterStacktrace字符串分隔。
 
-**异步线程栈生成原理**
-
-原理示意图如下：
-
-![工作机制说明](figures/submitter_stacktrace.png)
-
-1. 提交线程搜集自身的调用栈信息，保存至进程特定区域内存的异步栈表中。
-
-2. 记录保存后，异步栈表返回唯一标识stackId。
-
-3. 提交线程提交异步任务，并传递标识stackId。
-
-4. 执行线程在执行任务前保存stackId至线程局部存储区中。
-
-5. 执行线程开始执行异步任务。
-
-6. 执行线程在执行异步任务过程中发生崩溃，产生崩溃信号。
-
-7. 信号处理函数通过GetStackId函数获取保存在线程局部存储区中的stackId。
-
-8. 信号处理函数将stackId传递给回栈进程processdump。
-
-9. processdump跨进程读取异步栈表，根据stackId值查询获取提交线程的调用栈信息，填充至故障日志对应的SubmitterStacktrace字段。
-
 > **注意：**
 >
-> 异步线程栈跟踪维测功能默认仅在ARM 64位系统中开启。
->
-> 对于**API version 22**之前版本，**三方和系统应用**通过libuv和ffrt提交异步任务仅debug版本默认开启。
->
-> 对于**API version 22**及之后版本，**三方应用**通过libuv提交异步任务debug和release版本均默认开启，**三方和系统应用**通过ffrt提交异步任务仅debug版本默认开启。
+> 异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。
 
 四种日志均以独立的 `========SubmitterStacktrace========` 段呈现提交者调用栈，该段可出现在崩溃栈之后，也可出现在分配栈或释放栈之后。
 
@@ -466,7 +438,7 @@ WRITE of size 1 at 0x006deedf1a80 thread T77  <- 越界大小
     #2 0x7c24ae3944  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x723944)(ffrt_exec_function_wrapper(void*)+236) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
     #3 0x5a6e70c89c  (/system/lib64/ndk/libffrt.so+0x8c89c)(ffrt::CPUEUTask::Execute()+176) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #4 0x5a6e6cf15c  (/system/lib64/ndk/libffrt.so+0x4f15c)(CoStartEntry(void*)+36) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
-========SubmitterStacktrace========       <- 任务异常时打印任务提交者调用栈
+========SubmitterStacktrace========       <- 异步任务执行线程崩溃时打印提交者调用栈
     #0 0x5a6e727a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #1 0x5a6e6b2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #2 0x7c24ae063c  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x72063c)(XsanRunFfrt(napi_env__*, void (*)())+436) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
@@ -510,7 +482,7 @@ WRITE of size 1 at 0x005aecc9cee0 tags: 1e/00 (ptr/mem) in thread 6644  <- 越�
     #2 0x5aedbd34a8  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x5134a8)(ffrt_exec_function_wrapper(void*)+188) (BuildId: bcfd86af1dc5226cc2f8c57421ccb231ad9dd034)
     #3 0x5a3cd4c89c  (/system/lib64/ndk/libffrt.so+0x8c89c)(ffrt::CPUEUTask::Execute()+176) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #4 0x5a3cd0f15c  (/system/lib64/ndk/libffrt.so+0x4f15c)(CoStartEntry(void*)+36) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
-========SubmitterStacktrace========       <- 任务异常时打印任务提交者调用栈
+========SubmitterStacktrace========       <- 异步任务执行线程崩溃时打印提交者调用栈
     #0 0x5a3cd67a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #1 0x5a3ccf2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #2 0x5aedbd0610  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x510610)(XsanRunFfrt(napi_env__*, void (*)())+324) (BuildId: bcfd86af1dc5226cc2f8c57421ccb231ad9dd034)
@@ -556,7 +528,7 @@ D:/2026.11/dfx_test/entry/src/main/cpp/common/xsan/ubsanAsyncTest.cpp:276:7: run
     #6 0x5a804aecc0  (/system/lib64/ndk/libffrt.so+0xaecc0) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
     #7 0x5a7ef329e8  (/lib/ld-musl-aarch64.so.1+0x1e89e8)(start+236) (BuildId: a7d2ce0205cf0b2f14b203e7d465e16d)
     #8 0x5a7ee04104  (/lib/ld-musl-aarch64.so.1+0xba104) (BuildId: a7d2ce0205cf0b2f14b203e7d465e16d)
-========SubmitterStacktrace========       <- 任务异常时打印任务提交者调用栈
+========SubmitterStacktrace========       <- 异步任务执行线程崩溃时打印提交者调用栈
     #0 0x5b05453dd4  (/system/lib64/platformsdk/libuv.so+0x13dd4)(uv_queue_work_internal+348) (BuildId: b365c1febfc17528ade267949f54155c)
     #1 0x5b09a898b4  (/system/lib64/platformsdk/libace_napi.z.so+0x498b4)(NativeAsyncWork::Queue(NativeEngine*)+372) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
     #2 0x5b09ad71c0  (/system/lib64/platformsdk/libace_napi.z.so+0x971c0)(napi_queue_async_work+32) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
