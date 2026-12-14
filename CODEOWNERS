@@ -418,7 +418,7 @@ zh-cn/application-dev/database/uniform-data-type-descriptors-c.md @jcwen @junath
 zh-cn/application-dev/database/uniform-data-type-descriptors.md @jcwen @junathuawei1 @zph000 @ge-yafang
 zh-cn/application-dev/database/uniform-data-type-list.md @jcwen @junathuawei1 @zph000 @ge-yafang
 zh-cn/application-dev/device/driver/driverdevelopment-overview.md @zgene94 @w00373942 @hu-zhiqiong
-zh-cn/application-dev/device/driver/driverextensionability.md @zgene94 @w00373942 @hu-zhiqiong
+zh-cn/application-dev/device/driver/driverextensionability.md @zgene94 @w00373942 @hu-zhiqiang1
 zh-cn/application-dev/device/driver/environmental-preparation.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/device/driver/externaldevice-faqs.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/device/driver/externaldevice-guidelines.md @zgene94 @w00373942 @hu-zhiqiong
@@ -4158,7 +4158,7 @@ zh-cn/application-dev/reference/apis-driverdevelopment-kit/capi-usbddk-usbinterf
 zh-cn/application-dev/reference/apis-driverdevelopment-kit/capi-usbddk-usbrequestpipe.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/reference/apis-driverdevelopment-kit/capi-usbddk.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/reference/apis-driverdevelopment-kit/errorcode-deviceManager.md @zgene94 @w00373942 @hu-zhiqiong
-zh-cn/application-dev/reference/apis-driverdevelopment-kit/js-apis-app-ability-driverExtensionAbility.md @zgene94 @w00373942 @hu-zhiqiong
+zh-cn/application-dev/reference/apis-driverdevelopment-kit/js-apis-app-ability-driverExtensionAbility.md @zgene94 @w00373942 @hu-zhiqiang1
 zh-cn/application-dev/reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager-sys.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/reference/apis-driverdevelopment-kit/js-apis-inner-application-driverExtensionContext.md @zgene94 @w00373942 @hu-zhiqiong
