@@ -41,7 +41,7 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 ## VirtualItemType
 
-表示虚拟文件的条目类型。
+虚拟文件节点类型枚举。
 
 **起始版本：** 26.1.0
 
@@ -53,12 +53,12 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| FILE | 0 | 表示虚拟文件类型。[VirtualFileItem](#virtualfileitem)的type取该值。 |
-| DIR | 1 | 表示虚拟文件夹类型。[VirtualDirItem](#virtualdiritem)的type取该值。 |
+| FILE | 0 | 文件类型。 |
+| DIR | 1 | 文件夹类型。 |
 
 ## VirtualBaseItem
 
-表示虚拟文件和虚拟文件夹条目的公共基类。
+虚拟文件节点元数据的公共基类，[VirtualFileItem](#virtualfileitem)和[VirtualDirItem](#virtualdiritem)均继承本类型。本类型不支持直接作为[VirtualFileInfo](#virtualfileinfo)的itemInfo传入。
 
 **起始版本：** 26.1.0
 
@@ -77,12 +77,12 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | name | string | 否 | 否 | 文件名或文件夹名。 |
-| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型。[VirtualFileItem](#virtualfileitem)的type为[FILE](#virtualitemtype)，[VirtualDirItem](#virtualdiritem)的type为[DIR](#virtualitemtype)。 |
+| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 节点类型。[VirtualFileItem](#virtualfileitem)的type固定为FILE，[VirtualDirItem](#virtualdiritem)的type固定为DIR。 |
 | modifyTime | Date | 否 | 否 | 最后修改时间。 |
 
 ## VirtualFileItem
 
-表示虚拟文件的元数据，继承自[VirtualBaseItem](#virtualbaseitem)。
+虚拟文件元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为FILE。复制时只需声明文件元数据（如文件名、大小），无需生成完整文件内容，文件内容在粘贴端读取时通过[VirtualFileInfo](#virtualfileinfo)的onRead回调按需提供。
 
 **起始版本：** 26.1.0
 
@@ -100,13 +100,15 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| id | string | 否 | 否 | 虚拟文件的唯一标识。复制端在**onStat**、**onRead**、**onCancel**回调中通过该标识定位待处理的虚拟文件。 |
-| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[FILE](#virtualitemtype)。 |
-| size | number | 否 | 是 | 文件大小，单位为字节。该参数可选。若不指定，则复制端必须在**onStat**回调中返回文件大小。 |
+| id | string | 否 | 否 | 文件唯一标识，用于[onStat](#virtualfileonstat)、[onRead](#virtualfileonread)和[onCancel](#virtualfileoncancel)回调中定位待处理的虚拟文件。 |
+| name | string | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。文件名。 |
+| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。节点类型，固定为FILE。 |
+| modifyTime | Date | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。最后修改时间。 |
+| size | number | 否 | 是 | 文件大小，单位为字节。未填写时，需要通过[onStat](#virtualfileonstat)在运行时返回文件大小信息。 |
 
 ## VirtualDirItem
 
-表示虚拟文件夹的元数据，继承自[VirtualBaseItem](#virtualbaseitem)。通过嵌套的subItems可以描述文件夹树。
+虚拟文件夹元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为DIR。文件夹仅用于组织虚拟文件树的层级结构，粘贴端按目录层级访问其中的文件时，仍会触发对应文件的[onRead](#virtualfileonread)回调获取数据。
 
 **起始版本：** 26.1.0
 
@@ -124,8 +126,10 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[DIR](#virtualitemtype)。 |
-| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 文件夹的子节点。该参数可选。 |
+| name | string | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。文件夹名。 |
+| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。节点类型，固定为DIR。 |
+| modifyTime | Date | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。最后修改时间。 |
+| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 文件夹的子节点，可选参数。 |
 
 ## VirtualFileOnStat
 
@@ -209,9 +213,13 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 ## VirtualFileInfo
 
-表示虚拟文件信息，用于流式文件复制。应用通过[createData](#pasteboardcreatedata9)（MIME类型须为[MIMETYPE_TEXT_URI](#常量)）、[createRecord](#pasteboardcreaterecord9)、[addRecord](#addrecord9)或[addEntry](#addentry14)传入VirtualFileInfo后调用setData，即可完成流式文件复制，无需将文件内容完整放入剪贴板。
+表示虚拟文件信息，用于流式文件复制。
 
-虚拟文件URI由系统在调用setData等复制接口将数据写入剪贴板时生成。通过createData等方式刚创建的PasteData对象中尚未生成虚拟文件URI，须通过[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中，才能获取到有效的虚拟文件URI。
+复制端应用通过[createData](#pasteboardcreatedata9)、[createRecord](#pasteboardcreaterecord9)、[addRecord](#addrecord9)或[addEntry](#addentry14)以URI类型（mimeType为[MIMETYPE_TEXT_URI](#常量)）将VirtualFileInfo写入剪贴板。写入时只需声明文件元数据并注册回调，无需生成完整文件内容，写入剪贴板的操作即时完成，适用于复制大文件时无需等待文件下载或生成完成的场景。
+
+粘贴端应用通过[getData](#getdata9)、[getDataSync](#getdatasync11)获取剪贴板数据后，可通过返回的PasteData的[getPrimaryUri](#getprimaryuri7)或条目的[getData](#getdata14)（type为[MIMETYPE_TEXT_URI](#常量)）获取虚拟文件条目uri属性中的虚拟文件URI，再使用标准文件接口（如[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的open、read、stat等）读取虚拟文件，读取时触发复制端的onRead回调按需返回数据，粘贴端无需针对虚拟文件做任何代码适配。
+
+虚拟文件URI由系统在调用setData等复制接口将数据写入剪贴板时生成。通过[createData](#pasteboardcreatedata9)等方式刚创建的PasteData对象中尚未生成虚拟文件URI，须通过[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中，才能获取到有效的虚拟文件URI。
 
 **起始版本：** 26.1.0
 
@@ -262,19 +270,23 @@ let virtualFile: pasteboard.VirtualFileInfo = {
   }
 };
 
-let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualFile);
-let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-systemPasteboard.setData(data).then(() => {
-  console.info('setData success');
-}).catch((err: BusinessError) => {
-  console.error(`Failed to set PasteData. Code: ${err.code}, message: ${err.message}`);
-});
+async function copyVirtualFile(): Promise<void> {
+  try {
+    let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualFile);
+    let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
+    await systemPasteboard.setData(data);
+    console.info('setData success');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    console.error(`Failed to set PasteData. Code: ${e.code}, message: ${e.message}`);
+  }
+}
 ```
 
 **示例2：** 复制端复制虚拟文件夹（含子文件和子文件夹）。
 
 ```ts
-import { pasteboard } from '@kit.BasicServicesKit';
+import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 
 let fileData = new Uint8Array(1024);
 
@@ -315,9 +327,17 @@ let virtualDir: pasteboard.VirtualFileInfo = {
   }
 };
 
-let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualDir);
-let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-systemPasteboard.setData(data);
+async function copyVirtualDir(): Promise<void> {
+  try {
+    let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualDir);
+    let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
+    await systemPasteboard.setData(data);
+    console.info('setData success');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    console.error(`Failed to set PasteData. Code: ${e.code}, message: ${e.message}`);
+  }
+}
 ```
 
 ## ValueType<sup>9+</sup>
