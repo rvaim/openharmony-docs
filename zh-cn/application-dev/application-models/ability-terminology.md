@@ -21,7 +21,7 @@ App Linking是一种实现应用间跳转的技术，通过系统传入的uri信
 
 应用接续（Application Continuation），也称为"跨端迁移"，指当用户在一个设备上操作某个应用时，可以在另一个设备的同一个应用中快速切换，无缝衔接上一个设备的应用体验。具体是指在用户使用过程中，当使用情景发生变化：之前使用的设备不再适合继续当前任务，或者周围有更合适的设备时，用户可以选择使用新的设备来继续当前的任务。接续完成后，之前设备的应用可退出或保留，用户可以将注意力集中在被启动的设备上，继续执行任务。
 
-### ArkAF；方舟智能开发框架
+### Ark Agentic Framework (ArkAF)；方舟智能开发框架
 
 [ArkAF](./arkaf-overview.md)（Ark Agentic Framework，方舟智能开发框架）是面向智能体时代的应用能力开发框架，提供意图框架、Skill框架和端侧A2A框架三种能力开放机制，帮助开发者将应用能力外化给系统智能体调用，实现应用与智能体的无缝协同。
 
@@ -49,7 +49,7 @@ Context是Stage模型中的上下文基类，它封装了应用程序运行所�
 
 Deep Linking是一种通过链接拉起指定应用的技术，其特点是支持开发者定义任意形式的scheme。然而，由于缺乏对域名的所有权验证机制，存在被其他应用仿冒的风险。这与采用标准HTTPS链接并强制进行域名验证以保障唯一性和安全的App Linking形成显著区别。
 
-### Distributed Ability Manager Service；分布式组件管理服务
+### Distributed Ability Manager Service (DAMS)；分布式组件管理服务
 
 分布式组件管理服务（Distributed Ability Manager Service，简称DAMS），是OpenHarmony元能力（Ability）子系统的核心系统服务之一。其进程名称为 distributedsched，属于分布式任务调度子系统的核心组成部分；该服务使得本地设备能够访问或控制远程设备上的组件（Ability即应用组件），为分布式场景下的应用接续、应用协同和分布式意图提供底层能力支撑。在OpenHarmony内部，该服务也被称为分布式调度服务（Distributed Scheduler Service）。
 
