@@ -1,11 +1,3 @@
----
-kits: ["ArkGraphics 2D / 方舟2D图形服务"]
-description: "汇总ArkGraphics 2D图形相关指南的配套示例代码，覆盖字体、文本测量、文本排版绘制等场景。"
-keywords: [示例代码, 主题字体, 自定义字体, 系统字体, 文本测量, 文本绘制]
-doctype: guide
-status: active
----
-
 # ArkGraphics 2D指南配套示例代码
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
