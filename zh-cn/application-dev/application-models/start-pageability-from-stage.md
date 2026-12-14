@@ -78,7 +78,7 @@ struct Page_StartFAModel {
 
   build() {
     Column() {
-      //...
+      // ...
       List({ initialIndex: 0 }) {
         ListItem() {
           Row() {
