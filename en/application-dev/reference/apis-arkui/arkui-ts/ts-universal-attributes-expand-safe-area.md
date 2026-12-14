@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=69c407040f576942fb168782eab7b193850836b4 translatedAt=2026-11-03T03:19:14.671Z pushedAt=2026-11-13T01:06:00.092Z nl=1 -->
+<!-- md-trans-meta sourceCommit=821e8fc0f25453c38f64a2d2b6bf45daa0649647 translatedAt=2026-12-11T06:46:02.214Z pushedAt=2026-12-11T08:51:57.192Z nl=1 -->
 
 A safe area refers to the display area of a page. By default, the UI developed by developers is laid out within the safe area and does not overlap with the system-defined non-safe areas (such as the status bar and navigation bar). Attribute methods are provided to allow developers to set the drawing content of a component to break through the safe area restrictions:
 - The [expandSafeArea](#expandsafearea) attribute allows a component to extend its drawing area beyond the safe area without changing its layout.
@@ -89,7 +89,7 @@ Enumerates the types for expanding layout safe areas.
 | Name   | Value  | Description                              |
 | ------- | ---- | ---------------------------------- |
 | SYSTEM   |0| Default non-safe area of the system, including the status bar and navigation bar.  |
-| CUTOUT   | 1 | The non-safe area of the device, for example, the notch or punch-hole area. The CUTOUT type does not take effect when no Metadata configuration item is added. |
+| CUTOUT   | 1 | The non-safe area of the device, for example, the notch or cutout area. The CUTOUT type does not take effect when no Metadata configuration item is added. |
 | KEYBOARD |2 |Soft keyboard area.                              |
 
 ## SafeAreaEdge
@@ -163,7 +163,7 @@ Safe area when expanding the component layout. The component layout position and
 
 | Name| Type                                              | Mandatory| Description                                                        |
 | ------ | -------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| types  | Array<[LayoutSafeAreaType](#layoutsafeareatype12)> | No   | Type of the expanded layout safe area.<br>Default value: [LayoutSafeAreaType.SYSTEM], which extends to the system safe area, for example, the status bar, navigation bar, punch-hole area, and component-level safe area ([safeAreaPadding](./ts-universal-attributes-size.md#safeareapadding14)).<br>Invalid value: handled by default. |
+| types  | Array<[LayoutSafeAreaType](#layoutsafeareatype12)> | No   | Type of the expanded layout safe area.<br>Default value: [LayoutSafeAreaType.SYSTEM], which extends to the system safe area, for example, the status bar, navigation bar, cutout area, and component-level safe area ([safeAreaPadding](./ts-universal-attributes-size.md#safeareapadding14)).<br>Invalid value: handled by default. |
 | edges  | Array<[LayoutSafeAreaEdge](#layoutsafeareaedge12)> | No   | Edges of the expanded layout safe area, with mirroring supported.<br>Default value: [LayoutSafeAreaEdge.ALL], which expands all edges of the component.<br>Invalid value: handled by default. |
 
 **Return value**
@@ -433,19 +433,19 @@ struct KeyboardAvoidExample3 {
         Button('OFFSET')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.OFFSET);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
         Button('RESIZE')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
         Button('NONE')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.NONE);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
       }
