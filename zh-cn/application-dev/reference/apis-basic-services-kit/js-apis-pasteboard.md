@@ -251,14 +251,16 @@ import { BusinessError } from '@kit.BasicServicesKit';
 // 待复制的源文件内容（示例中为内存中的数据，实际可为网络流、数据库等按需生成的数据）
 let sourceData = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
 
+// 构造虚拟文件元数据（type为只读字段，默认值为FILE，无须赋值）
+let fileItem: pasteboard.VirtualFileItem = {
+  id: 'file_001',
+  name: 'demo.bin',
+  size: sourceData.length,
+  modifyTime: new Date()
+};
+
 let virtualFile: pasteboard.VirtualFileInfo = {
-  itemInfo: {
-    id: 'file_001',
-    name: 'demo.bin',
-    type: pasteboard.VirtualItemType.FILE,
-    size: sourceData.length,
-    modifyTime: new Date()
-  },
+  itemInfo: fileItem,
   // 按需读取回调：粘贴端读取文件内容时由剪贴板调用
   onRead: (id: string, offset: number, length: number) => {
     return Promise.resolve(sourceData.slice(offset, offset + length));
@@ -290,35 +292,33 @@ import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 
 let fileData = new Uint8Array(1024);
 
+// 构造虚拟文件夹树的各节点（type为只读字段，无须赋值：VirtualFileItem默认值为FILE，VirtualDirItem默认值为DIR）
+let textFile: pasteboard.VirtualFileItem = {
+  id: 'file_001',
+  name: 'a.txt',
+  size: fileData.length,
+  modifyTime: new Date()
+};
+let imageFile: pasteboard.VirtualFileItem = {
+  id: 'file_002',
+  name: 'b.jpg',
+  size: 2048,
+  modifyTime: new Date()
+};
+let imageDir: pasteboard.VirtualDirItem = {
+  name: 'images',
+  modifyTime: new Date(),
+  subItems: [imageFile]
+};
+// 根节点为虚拟文件夹，通过嵌套的subItems描述文件夹树
+let rootDir: pasteboard.VirtualDirItem = {
+  name: 'docs',
+  modifyTime: new Date(),
+  subItems: [textFile, imageDir]
+};
+
 let virtualDir: pasteboard.VirtualFileInfo = {
-  itemInfo: {
-    name: 'docs',
-    type: pasteboard.VirtualItemType.DIR,
-    modifyTime: new Date(),
-    subItems: [
-      {
-        id: 'file_001',
-        name: 'a.txt',
-        type: pasteboard.VirtualItemType.FILE,
-        size: fileData.length,
-        modifyTime: new Date()
-      },
-      {
-        name: 'images',
-        type: pasteboard.VirtualItemType.DIR,
-        modifyTime: new Date(),
-        subItems: [
-          {
-            id: 'file_002',
-            name: 'b.jpg',
-            type: pasteboard.VirtualItemType.FILE,
-            size: 2048,
-            modifyTime: new Date()
-          }
-        ]
-      }
-    ]
-  },
+  itemInfo: rootDir,
   onRead: (id: string, offset: number, length: number) => {
     return Promise.resolve(fileData.slice(offset, offset + length));
   },
@@ -412,14 +412,14 @@ createData(mimeType: string, value: ValueType): PasteData
   ```ts
   // 按需生成的源数据（实际可为网络流、数据库等）
   let sourceData = new Uint8Array([1, 2, 3, 4, 5]);
+  let fileItem: pasteboard.VirtualFileItem = {
+    id: 'file_001',
+    name: 'demo.bin',
+    size: sourceData.length,
+    modifyTime: new Date()
+  };
   let virtualFile: pasteboard.VirtualFileInfo = {
-    itemInfo: {
-      id: 'file_001',
-      name: 'demo.bin',
-      type: pasteboard.VirtualItemType.FILE,
-      size: sourceData.length,
-      modifyTime: new Date()
-    },
+    itemInfo: fileItem,
     onRead: (id: string, offset: number, length: number) => {
       return Promise.resolve(sourceData.slice(offset, offset + length));
     },
