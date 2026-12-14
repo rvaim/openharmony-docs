@@ -45,7 +45,7 @@ import { ComponentContent } from '@kit.ArkUI';
 
 /**
  * SidebarTabsPage：固定侧边栏样式页面。
- * 使用TabBarStyle.SIDEBAR，并配置sidebarHeader/sidebarFooter/sidebarBottomBar/sidebarSearchable。
+ * 使用 TabBarStyle.SIDEBAR，并配置 sidebarHeader / sidebarFooter / sidebarBottomBar / sidebarSearchable。
  */
 @Builder
 function sidebarHeaderBuilder() {
