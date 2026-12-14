@@ -3220,9 +3220,8 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 try {
     gattClient.on('BLEConnectionStateChange', ConnectStateChanged);
     gattClient.connect();
-} catch (error) {
-    const err: BusinessError = error as BusinessError;
-    console.error(`Failed to connect to device. Code: ${err.code}, message: ${err.message}`);
+} catch (err) {
+    console.error(`Failed to connect to device. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 
@@ -4134,9 +4133,8 @@ try {
             console.info(`Succeeded in getting RSSI, RSSI is ${JSON.stringify(data)}.`);
         }
     });
-} catch (error) {
-    const err: BusinessError = error as BusinessError;
-    console.error(`Failed to get RSSI. Code: ${err.code}, message: ${err.message}`);
+} catch (err) {
+    console.error(`Failed to get RSSI. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 

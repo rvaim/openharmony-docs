@@ -71,9 +71,8 @@ try {
             console.info('Succeeded in pairing credible device.');
         }
     });
-} catch (error) {
-    const err: BusinessError = error as BusinessError;
-    console.error(`Failed to pair credible device. Code: ${err.code}, message: ${err.message}`);
+} catch (err) {
+    console.error(`Failed to pair credible device. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 
@@ -181,9 +180,8 @@ try {
             console.info(`Succeeded in getting local profile UUIDs, data is ${JSON.stringify(data)}.`);
         }
     });
-} catch (error) {
-    const err: BusinessError = error as BusinessError;
-    console.error(`Failed to get local profile UUIDs. Code: ${err.code}, message: ${err.message}`);
+} catch (err) {
+    console.error(`Failed to get local profile UUIDs. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 
@@ -285,9 +283,8 @@ try {
             console.info('Succeeded in disconnecting allowed profiles.');
         }
     });
-} catch (error) {
-    const err: BusinessError = error as BusinessError;
-    console.error(`Failed to disconnect allowed profiles. Code: ${err.code}, message: ${err.message}`);
+} catch (err) {
+    console.error(`Failed to disconnect allowed profiles. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 
@@ -743,9 +740,8 @@ try {
     }).catch((err: BusinessError) => {
         console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
     });
-} catch (error) {
-    const err: BusinessError = error as BusinessError;
-    console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
+} catch (err) {
+    console.error(`Failed to start pairing out of band. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 
