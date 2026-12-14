@@ -1,4 +1,4 @@
-# 选项卡 (Tabs)
+# Tabs典型场景开发指导
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @Hu_ZeQi-->
@@ -6,172 +6,13 @@
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
 
-
-当页面信息较多时，为了让用户能够聚焦于当前显示的内容，需要对页面内容进行分类，提高页面空间利用率。[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)组件可以在一个页面内快速实现视图内容的切换，一方面提升查找信息的效率，另一方面精简用户单次获取到的信息量。
-
-## 基本布局
-
-  Tabs组件的页面组成包含两个部分，分别是[TabContent](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md)和[TabBar](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#tabbar)。TabContent是内容页，TabBar是导航页签栏，页面结构如下图所示，根据不同的导航类型，布局会有区别，可以分为底部导航、顶部导航、侧边导航，其导航栏分别位于底部、顶部和侧边。
-
-  **图1** Tabs组件布局示意图  
-
-![tabs-layout](figures/tabs-layout.png)
-
->**说明：**
->
-> - TabContent组件不支持设置通用宽度属性，其宽度默认撑满Tabs父组件。
->
-> - TabContent组件不支持设置通用高度属性，其高度由Tabs父组件高度与TabBar组件高度决定。
-
-
-Tabs使用花括号包裹TabContent，如图2，其中TabContent显示相应的内容页。
-
-
-  **图2** Tabs与TabContent使用  
-
-![tabs-tabscontent](figures/tabs-tabscontent.png)
-
-
-每一个TabContent对应的内容需要有一个页签，可以通过TabContent的tabBar属性进行配置。在如下TabContent组件上设置tabBar属性，可以设置其对应页签中的内容，tabBar作为内容的页签。
-
-<!-- @[basic_layout_displays_one_content](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/TabsLayout.ets) -->
-
-``` TypeScript
-TabContent() {
-  // app.string.homepage_content资源文件中的value值为“首页的内容”
-  Text($r('app.string.homepage_content'))
-    .fontSize(30)
-}
-// app.string.homepage资源文件中的value值为“首页”
-.tabBar($r('app.string.homepage'))
-```
-
-
-设置多个内容时，需在Tabs内按照顺序放置。
-
-<!-- @[basic_layout_displays_many_contents](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/TabsLayout.ets) -->
-
-``` TypeScript
-Tabs() {
-  TabContent() {
-    // app.string.homepage_content资源文件中的value值为“首页的内容”
-    Text($r('app.string.homepage_content'))
-      .fontSize(30)
-  }
-  // app.string.homepage资源文件中的value值为“首页”
-  .tabBar($r('app.string.homepage'))
-
-  TabContent() {
-    // app.string.recommend_content资源文件中的value值为“推荐的内容”
-    Text($r('app.string.recommend_content'))
-      .fontSize(30)
-  }
-  // app.string.recommend资源文件中的value值为“推荐”
-  .tabBar($r('app.string.recommend'))
-
-  TabContent() {
-    // app.string.discover_content资源文件中的value值为“发现的内容”
-    Text($r('app.string.discover_content'))
-      .fontSize(30)
-  }
-  // app.string.discover资源文件中的value值为“发现”
-  .tabBar($r('app.string.discover'))
-
-  TabContent() {
-    // app.string.mine_content资源文件中的value值为“我的内容”
-    Text($r('app.string.mine_content'))
-      .fontSize(30)
-  }
-  // app.string.mine资源文件中的value值为“我的”
-  .tabBar($r('app.string.mine'))
-}
-```
-
-
-## 底部导航
-
-底部导航是应用中最常见的一种导航方式。底部导航位于应用一级页面的底部，用户打开应用，能够分清整个应用的功能分类，以及页签对应的内容，并且其位于底部更加方便用户单手操作。底部导航一般作为应用的主导航形式存在，其作用是将用户关心的内容按照功能进行分类，迎合用户使用习惯，方便在不同模块间的内容切换。
-
-
-  **图3** 底部导航栏  
-
-![底部导航](figures/底部导航.gif)
-
-
-导航栏位置使用Tabs的[barPosition](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#tabsoptions15)属性进行设置。默认情况下，导航栏位于顶部，此时，barPosition为BarPosition.Start。设置为底部导航时，需要将barPosition设置为BarPosition.End。
-
-
-<!-- @[bottom_navigation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/BottomTabBar.ets) -->
-
-``` TypeScript
-Tabs({ barPosition: BarPosition.End }) {
-  // TabContent的内容：首页、发现、推荐、我的
-  // ···
-}
-```
-
-底部导航栏可通过设置TabContent的[BottomTabBarStyle](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#bottomtabbarstyle9)来实现底部页签样式，详细示例请参考：[示例8（设置底部页签使用symbol图标）](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#示例8设置底部页签使用symbol图标)。
-
-
-## 顶部导航
-
-当内容分类较多，用户对不同内容的浏览概率相差不大，需要经常快速切换时，一般采用顶部导航模式进行设计，作为对底部导航内容的进一步划分，常见一些资讯类应用对内容的分类为关注、视频、数码，或者主题应用中对主题进行进一步划分为图片、视频、字体等。
-
-  **图4** 顶部导航栏  
-
-![顶部导航](figures/顶部导航.gif)
-
-
-<!-- @[top_navigation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/TopTabBar.ets) -->
-
-``` TypeScript
-Tabs({ barPosition: BarPosition.Start }) {
-  // TabContent的内容:关注、视频、游戏、数码、科技、体育、影视
-  // ···
-}
-```
-
-
-## 侧边导航
-
-侧边导航是应用较为少见的一种导航模式，更多适用于横屏界面，用于对应用进行导航操作，由于用户的视觉习惯是从左到右，侧边导航栏默认为左侧侧边栏。
-
-
-  **图5** 侧边导航栏  
-
-![侧边导航](figures/侧边导航.png)
-
-
-实现侧边导航栏需要将Tabs的[vertical](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#vertical)属性设置为true，vertical默认值为false，表明内容页和导航栏垂直方向排列。
-
-
-
-<!-- @[side_navigation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/SideTabBar.ets) -->
-
-``` TypeScript
-  Tabs({ barPosition: BarPosition.Start }) {
-    // TabContent的内容:首页、发现、推荐、我的
-    // ···
-  }
-// ···
-  .vertical(true)
-  .barWidth(100)
-  .barHeight(200)
-```
-
-
->**说明：**
->
-> - vertical为false时，tabbar的宽度默认为撑满屏幕的宽度，需要设置[barWidth](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barwidth)为合适值。
->
-> - vertical为true时，tabbar的高度默认为实际内容的高度，需要设置[barHeight](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barheight)为合适值。
-
+Tabs组件是ArkUI中常用的内容切换容器，提供了丰富的导航栏样式和交互能力。为帮助开发者更好地掌握Tabs组件在各类典型场景下的使用方法，本文从实际开发需求出发，汇总了导航栏样式、切换交互、页面缓存等典型场景的开发指导与代码示例。
 
 ## 限制导航栏的滑动切换
 
   默认情况下，导航栏都支持滑动切换，在一些内容信息量需要进行多级分类的页面，如支持底部导航+顶部导航组合的情况下，底部导航栏的滑动效果与顶部导航出现冲突，此时需要限制底部导航的滑动，避免引起不好的用户体验。
   
-  **图6** 限制底部导航栏滑动  
+  **图1** 限制底部导航栏滑动
 
 ![限制导航](figures/限制导航.gif)
 
@@ -181,25 +22,25 @@ Tabs({ barPosition: BarPosition.Start }) {
 <!-- @[swipe_locked_tab_bar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/SwipeLockedTabBar.ets) -->
 
 ``` TypeScript
-  Tabs({ barPosition: BarPosition.End }) {
-    TabContent() {
-      Column() {
-        Tabs() {
-          // 顶部导航栏内容
-        // ···
-        }
+Tabs({ barPosition: BarPosition.End }) {
+  TabContent() {
+    Column() {
+      Tabs() {
+        // 顶部导航栏内容
+        // ...
       }
-      .backgroundColor('#ff08a8f1')
-      .width('100%')
     }
-    // app.string.homepage资源文件中的value值为“首页”
-    .tabBar($r('app.string.homepage'))
-
-    // 其他TabContent内容：发现、推荐、我的
-    // ···
+    .backgroundColor('#ff08a8f1')
+    .width('100%')
   }
-// ···
-  .scrollable(false)
+  // app.string.homepage资源文件中的value值为“首页”
+  .tabBar($r('app.string.homepage'))
+
+  // 其他TabContent内容：发现、推荐、我的
+  // ...
+}
+// ...
+.scrollable(false)
 ```
 
 
@@ -208,7 +49,7 @@ Tabs({ barPosition: BarPosition.Start }) {
 当内容分类较为固定且不具有拓展性时，例如底部导航内容分类一般固定，分类数量一般在3-5个，此时使用固定导航栏。固定导航栏不可滚动，无法被拖拽滚动，内容均分tabBar的宽度。
 
 
-  **图7** 固定导航栏 
+  **图2** 固定导航栏 
 
 ![固定导航](figures/固定导航.gif)
 
@@ -220,7 +61,7 @@ Tabs的[barMode](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barmode10
 ``` TypeScript
 Tabs({ barPosition: BarPosition.End }) {
   // TabContent的内容：首页、发现、推荐、我的
-  // ···
+  // ...
 }
 .barMode(BarMode.Fixed)
 ```
@@ -231,7 +72,7 @@ Tabs({ barPosition: BarPosition.End }) {
 滚动导航栏可以用于顶部导航栏或者侧边导航栏的设置，内容分类较多，屏幕宽度无法容纳所有分类页签的情况下，需要使用可滚动的导航栏，支持用户点击和滑动来加载隐藏的页签内容。
 
 
-  **图8** 可滚动导航栏  
+  **图3** 可滚动导航栏
 
 ![滚动导航](figures/滚动导航.gif)
 
@@ -243,7 +84,7 @@ Tabs({ barPosition: BarPosition.End }) {
 ``` TypeScript
 Tabs({ barPosition: BarPosition.Start }) {
   // TabContent的内容：关注、视频、游戏、数码、科技、体育、影视、人文、艺术、自然、军事
-  // ···
+  // ...
 }
 .barMode(BarMode.Scrollable)
 ```
@@ -254,7 +95,7 @@ Tabs({ barPosition: BarPosition.Start }) {
 对于底部导航栏，一般作为应用主页面功能区分，为了更好的用户体验，会组合文字以及对应语义图标表示页签内容，这种情况下，需要自定义导航页签的样式。
 
 
-  **图9** 自定义导航栏  
+  **图4** 自定义导航栏
 
 ![custom-navigation-bar](figures/custom-navigation-bar.png)
 
@@ -308,11 +149,11 @@ TabContent() {
 在不使用自定义导航栏时，默认的Tabs会实现切换逻辑。在使用了自定义导航栏后，默认的Tabs仅实现滑动内容页和点击页签时内容页的切换逻辑，页签切换逻辑需要自行实现。即用户滑动内容页和点击页签时，页签栏需要同步切换至内容页对应的页签。
 
 
-  **图10** 内容页和页签不联动  
+  **图5** 内容页和页签不联动
 
 ![内容页和页签不联动](figures/tabcontent_tabbar_not_sync.gif)
 
-从API version 18开始，支持使用Tabs提供的[onSelected](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#onselected18)事件方法，监听索引index的变化，并将选中元素的index值传递给selectIndex，实现页签的切换。
+从API版本 18开始，支持使用Tabs提供的[onSelected](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#onselected18)事件方法，监听索引index的变化，并将选中元素的index值传递给selectIndex，实现页签的切换。
 
 <!-- @[content_page_tab_linkage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/ContentPageNoAndTabLinkage.ets) -->
 
@@ -378,7 +219,7 @@ export struct ContentPageNoAndTabLinkage {
   }
 }
 ```
-  **图11** 内容页和页签联动  
+  **图6** 内容页和页签联动
 
 ![内容页和页签联动](figures/tabcontent_tabbar_sync.gif)
 
@@ -431,7 +272,7 @@ export struct ContentPageNoAndTabLinkage {
                 })
 ```
   
-  **图12** 切换指定页签    
+  **图7** 切换指定页签
 
 ![切换指定页签](figures/TabsChange.gif)
 
@@ -451,7 +292,7 @@ Tabs({ barPosition: BarPosition.End, index: this.currentIndex, controller: this.
   return true;
 })
 ```
-  **图13** 支持开发者自定义页面切换拦截事件 
+  **图8** 支持开发者自定义页面切换拦截事件
 
 ![TabsChange3](figures/TabsChange3.gif)
 
@@ -463,7 +304,7 @@ Tabs({ barPosition: BarPosition.End, index: this.currentIndex, controller: this.
 >
 > 弹窗只适用于底部页签[BottomTabBarStyle](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#bottomtabbarstyle9)。
 
-**图14** 在适老化场景下通过长按底部页签显示适老化弹窗。
+**图9** 在适老化场景下通过长按底部页签显示适老化弹窗。
 
 <!--RP2-->
 ![适老化弹窗](figures/tabs11.png)
@@ -632,7 +473,7 @@ export struct AgeFriendlyTabs {
 
 ## 控制页面缓存数
 
-从API version 19开始，开发者可以通过[cachedMaxCount](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#cachedmaxcount19)接口，设置子组件的最大缓存个数和缓存模式。默认情况下Tabs创建时会一次性预加载所有TabContent，而且已加载的页面不会释放，可能会带来性能内存问题。此时可以设置[cachedMaxCount](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#cachedmaxcount19)属性控制缓存的页面数量，设置此属性后不会进行页面预加载，使用懒加载机制（仅切换到页面时才加载），当切换页面时根据所设置的[TabsCacheMode](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#tabscachemode19枚举说明)决定保留缓存或者释放页面。
+从API版本 19开始，开发者可以通过[cachedMaxCount](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#cachedmaxcount19)接口，设置子组件的最大缓存个数和缓存模式。默认情况下Tabs创建时会一次性预加载所有TabContent，而且已加载的页面不会释放，可能会带来性能内存问题。此时可以设置[cachedMaxCount](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#cachedmaxcount19)属性控制缓存的页面数量，设置此属性后不会进行页面预加载，使用懒加载机制（仅切换到页面时才加载），当切换页面时根据所设置的[TabsCacheMode](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#tabscachemode19枚举说明)决定保留缓存或者释放页面。
 
 >  **说明：** 
 >
@@ -642,7 +483,7 @@ export struct AgeFriendlyTabs {
 >
 > - 存在翻页动画时，从页面1直接切换到页面3，翻页动画会包含页面2，页面2也会被加载，如果此时页面2不在缓存范围内，页面切换完成后会立马释放。
 
-**图15** 在页面缓存场景下通过点击yellow按键切换界面。
+**图10** 在页面缓存场景下通过点击yellow按键切换界面。
 
 ![cachedMaxCount2](figures/cachedMaxCount1.gif)
 <!-- @[number_of_caches_tabBar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/NumberOfCachesTabBar.ets) -->
@@ -706,27 +547,27 @@ struct MyComponent {
 ```
 基于以上示例代码为例，不同场景下的缓存策略如下：
 
-1. 如图16所示，使用默认翻页动画，CACHE_BOTH_SIDE模式，n设置为2，点击TabBar切换到yellow页，TabContent1\~3被缓存。再切换到red页，TabContent1、2释放，TabContent3\~5被缓存。
+1. 如图11所示，使用默认翻页动画，CACHE_BOTH_SIDE模式，n设置为2，点击TabBar切换到yellow页，TabContent1\~3被缓存。再切换到red页，TabContent1、2释放，TabContent3\~5被缓存。
 
-   **图16** 默认翻页动画，CACHE_BOTH_SIDE模式示意图
+   **图11** 默认翻页动画，CACHE_BOTH_SIDE模式示意图
 
    ![cachedMaxCount1](figures/cachedMaxCount1.png)
 
-2. 如图17所示，使用默认翻页动画，CACHE_LATEST_SWITCHED模式，n设置为2，点击TabBar切换到yellow页，TabContent1、3被缓存，TabContent2释放。再切换到red页，TabContent1、3、5被缓存，TabContent4释放。
+2. 如图12所示，使用默认翻页动画，CACHE_LATEST_SWITCHED模式，n设置为2，点击TabBar切换到yellow页，TabContent1、3被缓存，TabContent2释放。再切换到red页，TabContent1、3、5被缓存，TabContent4释放。
 
-   **图17** 默认翻页动画，CACHE_LATEST_SWITCHED模式示意图
+   **图12** 默认翻页动画，CACHE_LATEST_SWITCHED模式示意图
 
    ![cachedMaxCount2](figures/cachedMaxCount2.png)
 
-3. 如图18所示，关闭翻页动画，CACHE_BOTH_SIDE模式，n设置为2，点击TabBar切换到yellow页，TabContent1、3被缓存。再切换到red页，TabContent3、5被缓存，TabContent1释放。
+3. 如图13所示，关闭翻页动画，CACHE_BOTH_SIDE模式，n设置为2，点击TabBar切换到yellow页，TabContent1、3被缓存。再切换到red页，TabContent3、5被缓存，TabContent1释放。
 
-   **图18** 关闭翻页动画，CACHE_BOTH_SIDE模式示意图
+   **图13** 关闭翻页动画，CACHE_BOTH_SIDE模式示意图
 
    ![cachedMaxCount3](figures/cachedMaxCount3.png)
 
-4. 如图19所示，关闭翻页动画，CACHE_LATEST_SWITCHED模式，n设置为2，点击TabBar切换到yellow页，TabContent1、3被缓存。再切换到red页，TabContent1、3、5被缓存。
+4. 如图14所示，关闭翻页动画，CACHE_LATEST_SWITCHED模式，n设置为2，点击TabBar切换到yellow页，TabContent1、3被缓存。再切换到red页，TabContent1、3、5被缓存。
 
-   **图19** 关闭翻页动画，CACHE_LATEST_SWITCHED模式示意图
+   **图14** 关闭翻页动画，CACHE_LATEST_SWITCHED模式示意图
 
    ![cachedMaxCount4](figures/cachedMaxCount4.png)
 
