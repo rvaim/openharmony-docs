@@ -729,7 +729,7 @@ getThumbnail(size?: image.Size): Promise&lt;image.PixelMap&gt;
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 14000011 | MediaLibrary inner fail. Possible causes: <br>The current album object is invalid, the photoAccessHelper.getAlbums() or createAlbum(). |
+| 14000011 | MediaLibrary inner fail. |
 
 **示例：**
 
