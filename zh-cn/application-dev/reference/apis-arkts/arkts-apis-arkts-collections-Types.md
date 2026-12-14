@@ -7,9 +7,9 @@
 <!--Adviser: @k1ngqaquuu-->
 > **说明：**
 >
-> 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
+> - 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
 
 ## ISendable
 
@@ -17,7 +17,7 @@ type ISendable = lang.ISendable
 
 ISendable是所有Sendable类型（除`null`和`undefined`）的父类型。自身没有定义任何必需实现的方法和属性。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -30,7 +30,7 @@ type ArrayFromMapFn<FromElementType, ToElementType> = (value: FromElementType, i
 
 ArkTS Array映射函数类型，被Array类的[from](arkts-apis-arkts-collections-Array.md#from18)接口使用。
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -52,7 +52,7 @@ type ArrayPredicateFn<ElementType, ArrayType> = (value: ElementType, index: numb
 
 ArkTS Array断言函数类型，被Array类的[some](arkts-apis-arkts-collections-Array.md#some18)和[every](arkts-apis-arkts-collections-Array.md#every18)接口使用，用来判断数组元素是否满足测试条件。
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -75,7 +75,7 @@ type ArrayReduceCallback<AccType, ElementType, ArrayType> = (previousValue: AccT
 
 ArkTS Array归约函数类型，被Array类的[reduceRight](arkts-apis-arkts-collections-Array.md#reduceright18)接口使用。
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -125,7 +125,7 @@ type TypedArrayFromMapFn\<FromElementType, ToElementType> = (value: FromElementT
 
 ArkTS TypedArray映射函数类型，被TypedArray类的from()接口使用。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -147,7 +147,7 @@ type TypedArrayPredicateFn\<ElementType, ArrayType> = (value: ElementType, index
 
 ArkTS TypedArray断言函数类型，被TypedArray类的some()、every()、filter()、find()和findIndex()接口使用。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -170,7 +170,7 @@ type TypedArrayForEachCallback\<ElementType, ArrayType> = (value: ElementType, i
 
 ArkTS TypedArray遍历函数类型，被TypedArray类的forEach()接口使用。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -187,7 +187,7 @@ type TypedArrayMapCallback\<ElementType, ArrayType> = (value: ElementType, index
 
 ArkTS TypedArray映射函数类型，被TypedArray类的map()接口使用。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -210,7 +210,7 @@ type TypedArrayReduceCallback\<AccType, ElementType, ArrayType> = (previousValue
 
 ArkTS TypedArray归约函数类型，被TypedArray类的reduce()和reduceRight()接口使用。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -234,7 +234,7 @@ type TypedArrayCompareFn\<ElementType> = (first: ElementType, second: ElementTyp
 
 ArkTS TypedArray排序函数类型，被TypedArray类的sort()接口使用。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 

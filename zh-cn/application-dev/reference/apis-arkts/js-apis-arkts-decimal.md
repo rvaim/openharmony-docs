@@ -10,9 +10,9 @@ Decimal用于提供任意精度数学运算的能力，支持任意精度浮点�
 
 > **说明：**
 >
-> 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
+> - 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
 
 ## 导入模块
 
@@ -28,7 +28,7 @@ type Value = string | number | Decimal
 
 取值可以是下列类型中的任意一种。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -46,7 +46,7 @@ type Rounding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 
 取值可以是下列类型中的任意一种。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -70,7 +70,7 @@ type Modulo = Rounding | 9
 
 取值可以是下列类型中的任意一种。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -83,7 +83,7 @@ type Modulo = Rounding | 9
 
 用于设置Decimal的配置属性，可使用[Decimal.set](#set)方法进行配置。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -105,7 +105,7 @@ type Modulo = Rounding | 9
 
 ### 属性
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -117,7 +117,7 @@ type Modulo = Rounding | 9
 
 ### 常量
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -140,7 +140,7 @@ constructor(n: Value)
 
 Decimal的构造函数。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -171,7 +171,7 @@ abs(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的绝对值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -194,7 +194,7 @@ floor(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal向负无穷方向舍入得到的结果。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -217,7 +217,7 @@ ceil(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal向正无穷方向舍入得到的结果。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -240,7 +240,7 @@ trunc(): Decimal
 
 返回一个新的Decimal对象，其值是将此Decimal截断为整数部分。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -263,7 +263,7 @@ clamp(min: Value, max: Value): Decimal
 
 返回一个将Decimal值限制在min到max范围内的Decimal对象。如果值大于max，返回max；如果值小于min，返回min；否则，返回原值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -311,7 +311,7 @@ add(n: Value): Decimal
 返回一个新的Decimal对象，其值是将此Decimal的值加上n。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -349,7 +349,7 @@ sub(n: Value): Decimal
 返回一个新的Decimal对象，其值是将此Decimal的值减去n。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -387,7 +387,7 @@ mul(n: Value): Decimal
 返回一个新的Decimal对象，其值是将此Decimal的值乘以n。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -425,7 +425,7 @@ div(n: Value): Decimal
 返回一个新的Decimal对象，其值是将此Decimal的值除以n。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -463,7 +463,7 @@ mod(n: Value): Decimal
 返回一个新的Decimal对象，其值是将此Decimal的值除以n后的模。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -501,7 +501,7 @@ sqrt(): Decimal
 返回一个新的Decimal对象，其值是当前Decimal的平方根。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -525,7 +525,7 @@ cbrt(): Decimal
 返回一个新的Decimal对象，其值是当前Decimal对象的立方根。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -549,7 +549,7 @@ pow(n: Value): Decimal
 返回一个新的Decimal对象，其值是这个Decimal值的n次幂。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -588,7 +588,7 @@ exp(): Decimal
 返回一个新的Decimal对象，其值是此Decimal值的自然指数。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -620,7 +620,7 @@ log(n: Value): Decimal
 返回一个对数运算后的Decimal对象，其值是以n为底的此Decimal的对数值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -659,7 +659,7 @@ ln(): Decimal
 返回一个新的Decimal对象，其值是此Decimal值的自然对数。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -690,7 +690,7 @@ cos(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的余弦值。输入值以弧度为单位。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -713,7 +713,7 @@ sin(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的正弦值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -736,7 +736,7 @@ tan(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的正切值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -759,7 +759,7 @@ cosh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的双曲余弦值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -782,7 +782,7 @@ sinh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的双曲正弦值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -805,7 +805,7 @@ tanh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的双曲正切值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -828,7 +828,7 @@ acos(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的反余弦值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -859,7 +859,7 @@ asin(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的反正弦值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -890,7 +890,7 @@ atan(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal的反正切值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -921,7 +921,7 @@ acosh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal值的反双曲余弦。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -952,7 +952,7 @@ asinh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal值的反双曲正弦。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -983,7 +983,7 @@ atanh(): Decimal
 
 返回一个新的Decimal对象，其值是此Decimal值的反双曲正切。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1014,7 +1014,7 @@ comparedTo(n: Value): number
 
 返回该Decimal与比较值的比较结果。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1056,7 +1056,7 @@ equals(n: Value): boolean
 
 返回该Decimal是否等于比较值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1094,7 +1094,7 @@ greaterThan(n: Value): boolean
 
 返回该Decimal是否大于比较值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1132,7 +1132,7 @@ greaterThanOrEqualTo(n: Value): boolean
 
 返回该Decimal是否大于等于比较值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1170,7 +1170,7 @@ lessThan(n: Value): boolean
 
 返回该Decimal是否小于比较值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1208,7 +1208,7 @@ lessThanOrEqualTo(n: Value): boolean
 
 返回该Decimal是否小于等于比较值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1246,7 +1246,7 @@ isFinite(): boolean
 
 返回该Decimal是否为有限值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1270,7 +1270,7 @@ isInteger(): boolean
 
 返回该Decimal是否为整数。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1294,7 +1294,7 @@ isNaN(): boolean
 
 返回该Decimal是否为无效值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1318,7 +1318,7 @@ isNegative(): boolean
 
 返回该Decimal是否为负数（区分正负零）。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1346,7 +1346,7 @@ isPositive(): boolean
 
 返回该Decimal是否为正数（区分正负零）。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1374,7 +1374,7 @@ isZero(): boolean
 
 返回该Decimal是否为0或是-0。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1399,7 +1399,7 @@ dividedToIntegerBy(n: Value): Decimal
 返回该Decimal除以n后获得的整数部分。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1438,7 +1438,7 @@ negate(): Decimal
 
 对Decimal值进行取负操作（乘以-1）。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1463,7 +1463,7 @@ toBinary(): string
 将Decimal转换为二进制表示的字符串。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1489,7 +1489,7 @@ toBinary(significantDigits: number): string
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1527,7 +1527,7 @@ toBinary(significantDigits: number, rounding: Rounding): string
 
 将Decimal转换为二进制表示的字符串，并可按照significantDigits设置有效数字，以及按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1567,7 +1567,7 @@ toOctal(): string
 转换为八进制表示的字符串。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1593,7 +1593,7 @@ toOctal(significantDigits: number): string
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1631,7 +1631,7 @@ toOctal(significantDigits: number, rounding: Rounding): string
 
 转换为八进制表示的字符串，可按照significantDigits设置有效数字，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1671,7 +1671,7 @@ toHexadecimal(): string
 转换为十六进制表示的字符串。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1697,7 +1697,7 @@ toHexadecimal(significantDigits: number): string
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1735,7 +1735,7 @@ toHexadecimal(significantDigits: number, rounding: Rounding): string
 
 转换为十六进制表示的字符串，可按照significantDigits设置有效数字，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1774,7 +1774,7 @@ toDecimalPlaces(): Decimal
 
 返回一个保留小数点后指定位数的Decimal对象，不进行小数的舍入。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1800,7 +1800,7 @@ toDecimalPlaces(decimalPlaces: number): Decimal
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1838,7 +1838,7 @@ toDecimalPlaces(decimalPlaces: number, rounding: Rounding): Decimal
 
 返回一个保留小数点后指定位数的Decimal对象，可按照decimalPlaces设置小数位数，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1878,7 +1878,7 @@ toExponential(): string
 
 将数值转换为指数表示法的字符串，不进行小数部分的舍入。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1904,7 +1904,7 @@ toExponential(decimalPlaces: number): string
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1944,7 +1944,7 @@ toExponential(decimalPlaces: number, rounding: Rounding): string
 
 转换为按照指数表示法显示的字符串，可按照decimalPlaces设置小数位数，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -1983,7 +1983,7 @@ toFixed(): string
 
 将数值转换为十进制定点模式表示的字符串，不进行小数的舍入。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2009,7 +2009,7 @@ toFixed(decimalPlaces: number): string
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2049,7 +2049,7 @@ toFixed(decimalPlaces: number, rounding: Rounding): string
 
 将数值转换为十进制定点模式表示的字符串，可按照decimalPlaces设置小数位数，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2088,7 +2088,7 @@ toFraction(): Decimal[]
 
 转换为分数表示的数。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2112,7 +2112,7 @@ toFraction(maxDenominator: Value): Decimal[]
 
 将数值转换为分数表示的数，可以通过maxDenominator设置最大分母值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2154,7 +2154,7 @@ toNearest(n: Value): Decimal
 
 返回一个新的Decimal对象，其值为指定值n的整数倍中最接近原Decimal值的值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2192,7 +2192,7 @@ toNearest(n: Value, rounding: Rounding): Decimal
 
 返回一个新的Decimal对象，其值为指定值n的整数倍中最接近原Decimal值的值，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2233,7 +2233,7 @@ toPrecision(): string
 将Decimal对象转换为字符串。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2259,7 +2259,7 @@ toPrecision(significantDigits: number): string
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2298,7 +2298,7 @@ toPrecision(significantDigits: number, rounding: Rounding): string
 
 转换为字符串，可按照significantDigits设置有效数字，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2338,7 +2338,7 @@ toSignificantDigits(): Decimal
 返回一个按照保留有效数字的转换的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2364,7 +2364,7 @@ toSignificantDigits(significantDigits: number): Decimal
 
 使用[DecimalConfig.rounding](#decimalconfig)的值设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2402,7 +2402,7 @@ toSignificantDigits(significantDigits: number, rounding: Rounding): Decimal
 
 返回一个按照保留有效数字的转换的Decimal对象，可按照significantDigits设置有效数字，可按照rounding设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2441,7 +2441,7 @@ toNumber(): number
 
 将值转换为number类型。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2465,7 +2465,7 @@ toString(): string
 
 返回一个字符串，表示此 Decimal 的值，如果此 Decimal 的正指数等于或大于[toExpPos](#decimalconfig)，或负指数等于或小于[toExpNeg](#decimalconfig)，则将返回指数表示法。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2498,7 +2498,7 @@ valueOf(): string
 
 返回一个字符串，表示此 Decimal 的值，负零包含负号。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2522,7 +2522,7 @@ decimalPlaces(): number
 
 返回Decimal对象的小数位数。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2546,7 +2546,7 @@ precision(): number
 
 返回Decimal对象的有效数字位数。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2570,7 +2570,7 @@ precision(includeZeros: boolean | number): number
 
 返回Decimal对象的有效数字位数，通过includeZeros判断是否计算整数部分的尾随零。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2609,7 +2609,7 @@ static abs(n: Value): Decimal
 
 返回一个新的Decimal对象，Decimal的值为参数n的绝对值。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2646,7 +2646,7 @@ static floor(n: Value): Decimal
 
 返回一个新的Decimal对象，其值为参数n向负无穷方向舍入得到的结果。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2683,7 +2683,7 @@ static ceil(n: Value): Decimal
 
 返回一个新的Decimal对象，其值为参数n向正无穷方向舍入得到的结果。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2720,7 +2720,7 @@ static trunc(n: Value): Decimal
 
 返回一个新的Decimal对象，其值是将参数n截断为整数部分。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2757,7 +2757,7 @@ static clamp(n: Value, min: Value, max: Value): Decimal
 
 返回一个值为将参数n的值限制在min到max范围内的Decimal对象，当n大于max时返回max，当n小于min时返回min，在范围内返回值不变。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2798,7 +2798,7 @@ static add(x: Value, y: Value): Decimal
 返回一个值为x加y的和的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2837,7 +2837,7 @@ static sum(...n: Value[]): Decimal
 返回一个值为数组元素和的Decimal对象。该接口用于对参数求和，当无入参时会抛出运行时异常。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2875,7 +2875,7 @@ static sub(x: Value, y: Value): Decimal
 返回一个值为x减y的差的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2914,7 +2914,7 @@ static mul(x: Value, y: Value): Decimal
 返回一个值为x乘以y的积的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2953,7 +2953,7 @@ static div(x: Value, y: Value): Decimal
 返回一个值为x除以y的商的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -2993,7 +2993,7 @@ static mod(x: Value, y: Value): Decimal
 返回一个新的Decimal对象，其值是x除以y的模。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3032,7 +3032,7 @@ static sqrt(n: Value): Decimal
 返回一个值为n的平方根的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3070,7 +3070,7 @@ static cbrt(n: Value): Decimal
 返回一个值为n的立方根的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3107,7 +3107,7 @@ static pow(base: Value, exponent: Value): Decimal
 
 返回一个值为base的exponent次幂的Decimal对象，按照[DecimalConfig.precision](#decimalconfig)设置有效位数，按照[DecimalConfig.rounding](#decimalconfig)设置舍入模式。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3147,7 +3147,7 @@ static exp(n: Value): Decimal
 返回一个值为n的自然指数的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3186,7 +3186,7 @@ static log(n: Value, base: Value): Decimal
 返回一个以base为底n的对数的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3226,7 +3226,7 @@ static ln(n: Value): Decimal
 返回一个值为n的自然对数的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3265,7 +3265,7 @@ static log2(n: Value): Decimal
 返回一个以2为底n的对数的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3304,7 +3304,7 @@ static log10(n: Value): Decimal
 返回一个以10为底n的对数的Decimal对象。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3343,7 +3343,7 @@ static cos(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的余弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3381,7 +3381,7 @@ static sin(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的正弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3419,7 +3419,7 @@ static tan(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的正切值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3457,7 +3457,7 @@ static cosh(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的双曲余弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3495,7 +3495,7 @@ static sinh(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的双曲正弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3533,7 +3533,7 @@ static tanh(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的双曲正切值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3571,7 +3571,7 @@ static acos(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的反余弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3610,7 +3610,7 @@ static asin(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的反正弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3649,7 +3649,7 @@ static atan(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的反正切值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3688,7 +3688,7 @@ static acosh(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的反双曲余弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3727,7 +3727,7 @@ static asinh(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的反双曲正弦值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3766,7 +3766,7 @@ static atanh(n: Value): Decimal
 返回一个新的Decimal对象，其值是n的反双曲正切值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3805,7 +3805,7 @@ static atan2(y: Value, x: Value): Decimal
 返回一个新的Decimal对象，其值是为-π到π范围内的y/x反正切值。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3845,7 +3845,7 @@ static hypot(...n: Value[]): Decimal
 返回一个新的Decimal对象，其值是参数平方和的平方根。无入参时默认返回0。
 
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3882,7 +3882,7 @@ static max(...n: Value[]): Decimal
 
 返回一个值为所有参数中最大值的Decimal对象。该接口用于求参数中的最大值，当无入参时会发生运行时异常。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3919,7 +3919,7 @@ static min(...n: Value[]): Decimal
 
 返回一个值为所有参数中最小值的Decimal对象。该接口用于求参数中的最小值，当无入参时会发生运行时异常。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3956,7 +3956,7 @@ static random(): Decimal
 
 返回一个值为大于等于0小于1的随机值的Decimal对象。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -3986,7 +3986,7 @@ static random(significantDigits: number): Decimal
 
 返回一个值为大于等于0小于1的随机值的Decimal对象，随机值保留significantDigits位有效数字。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -4023,7 +4023,7 @@ static sign(n: Value): number
 
 根据参数的值进行判断返回对应的值：当n>0返回1，当n<0返回-1，当n==0返回0，否则返回NaN。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -4083,7 +4083,7 @@ static round(n: Value): Decimal
 
 返回一个新的Decimal对象，其值是使用[DecimalConfig.rounding](#decimalconfig)模式舍入为整数的n。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 
@@ -4121,7 +4121,7 @@ static set(config: DecimalConfig):void
 
 用于设置Decimal的配置属性，通过set设置的属性是全局生效的。
 
-**原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Utils.Lang
 

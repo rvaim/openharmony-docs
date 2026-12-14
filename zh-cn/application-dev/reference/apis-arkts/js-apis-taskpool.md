@@ -24,7 +24,7 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 ## 导入模块
 
@@ -39,7 +39,7 @@ execute(func: Function, ...args: Object[]): Promise\<Object>
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -87,7 +87,7 @@ execute<A extends Array\<Object>, R>(func: (...args: A) => R | Promise\<R>, ...a
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 13开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -157,7 +157,7 @@ execute(task: Task, priority?: Priority): Promise\<Object>
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -229,7 +229,7 @@ execute(task: Task, configs: Configs): Promise\<Object>
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 24开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -292,7 +292,7 @@ execute任务的类型校验与GenericsTask的构造类型相关联，参数类�
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 13开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -365,7 +365,7 @@ execute任务的类型校验与GenericsTask的构造类型相关联，参数类�
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 24开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -426,7 +426,7 @@ execute(group: TaskGroup, priority?: Priority): Promise<Object[]>
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -494,7 +494,7 @@ configs配置里可以指定任务组执行的超时时间和优先级。指定�
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 24开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -560,7 +560,7 @@ executeDelayed(delayTime: number, task: Task, priority?: Priority): Promise\<Obj
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -620,7 +620,7 @@ executeDelayed任务的类型校验与GenericsTask的构造类型相关联，参
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 13开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -682,7 +682,7 @@ executePeriodically(period: number, task: Task, priority?: Priority): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -758,7 +758,7 @@ executePeriodically任务的类型校验与GenericsTask的构造类型相关联�
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 13开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -837,7 +837,7 @@ cancel(task: Task): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -920,7 +920,7 @@ cancel(group: TaskGroup): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -990,7 +990,7 @@ cancel(taskId: number): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1057,7 +1057,7 @@ terminateTask(longTask: LongTask): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1097,7 +1097,7 @@ isConcurrent(func: Function): boolean
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1129,7 +1129,7 @@ getTaskPoolInfo(): TaskPoolInfo
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **返回值：**
 
@@ -1158,7 +1158,7 @@ getTask(taskId: number, taskName?: string): Task | undefined
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 22开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1218,10 +1218,10 @@ function dealTask() {
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| HIGH   | 0    | 任务为高优先级。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| MEDIUM | 1 | 任务为中优先级。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| LOW | 2 | 任务为低优先级。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| IDLE<sup>12+</sup> | 3 | 任务为后台任务。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
+| HIGH   | 0    | 任务为高优先级。<br/>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。 |
+| MEDIUM | 1 | 任务为中优先级。<br/>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。 |
+| LOW | 2 | 任务为低优先级。<br/>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。 |
+| IDLE<sup>12+</sup> | 3 | 任务为后台任务。<br/>**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。 |
 
 **示例：**
 
@@ -1269,13 +1269,13 @@ for (let i: number = 0; i < taskArray.length; i+=4) { // 4: 每次执行4个任�
 
 | 名称                 | 类型       | 只读 | 可选 | 说明                                                         |
 | -------------------- | --------- | ---- | ---- | ------------------------------------------------------------ |
-| function             | Function  | 否   | 否   | 待执行的函数，必须使用[@Concurrent装饰器](../../arkts-utils/taskpool-introduction.md#concurrent装饰器)装饰，支持的函数返回值类型请参考[序列化支持类型](#序列化支持类型)。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
-| arguments            | Object[]  | 否   | 是   | 创建任务传入函数所需的参数，支持的参数类型请参考[序列化支持类型](#序列化支持类型)。默认值为undefined。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
-| name<sup>11+</sup>   | string    | 否   | 否   | 创建任务时指定的任务名称。不建议修改此值。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
-| taskId<sup>18+</sup>   | number    | 否   | 否   | 任务的ID。系统默认提供全局唯一值，不建议修改此值。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
-| totalDuration<sup>11+</sup>  | number    | 否   | 否   | 执行任务总耗时。单位：ms。不建议修改此值。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| ioDuration<sup>11+</sup>     | number    | 否   | 否   | 执行任务异步IO耗时。单位：ms。不建议修改此值。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
-| cpuDuration<sup>11+</sup>    | number    | 否   | 否   | 执行任务CPU耗时。单位：ms。不建议修改此值。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+| function             | Function  | 否   | 否   | 待执行的函数，必须使用[@Concurrent装饰器](../../arkts-utils/taskpool-introduction.md#concurrent装饰器)装饰，支持的函数返回值类型请参考[序列化支持类型](#序列化支持类型)。<br>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。|
+| arguments            | Object[]  | 否   | 是   | 创建任务传入函数所需的参数，支持的参数类型请参考[序列化支持类型](#序列化支持类型)。默认值为undefined。<br>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。|
+| name<sup>11+</sup>   | string    | 否   | 否   | 创建任务时指定的任务名称。不建议修改此值。<br>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。|
+| taskId<sup>18+</sup>   | number    | 否   | 否   | 任务的ID。系统默认提供全局唯一值，不建议修改此值。<br>**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。|
+| totalDuration<sup>11+</sup>  | number    | 否   | 否   | 执行任务总耗时。单位：ms。不建议修改此值。<br>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。 |
+| ioDuration<sup>11+</sup>     | number    | 否   | 否   | 执行任务异步IO耗时。单位：ms。不建议修改此值。<br>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。|
+| cpuDuration<sup>11+</sup>    | number    | 否   | 否   | 执行任务CPU耗时。单位：ms。不建议修改此值。<br>**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。|
 
 ### constructor
 
@@ -1285,7 +1285,7 @@ Task的构造函数。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1322,7 +1322,7 @@ Task的构造函数用于创建任务，并可指定任务名称。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1362,7 +1362,7 @@ static isCanceled(): boolean
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **返回值：**
 
@@ -1437,7 +1437,7 @@ setTransferList(transfer?: ArrayBuffer[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1502,7 +1502,7 @@ setCloneList(cloneList: Object[] | ArrayBuffer[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1664,7 +1664,7 @@ static sendData(...args: Object[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1753,7 +1753,7 @@ onReceiveData(callback?: Function): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1796,7 +1796,7 @@ addDependency(...tasks: Task[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1855,7 +1855,7 @@ removeDependency(...tasks: Task[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1919,7 +1919,7 @@ onEnqueued(callback: CallbackFunction): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -1967,7 +1967,7 @@ onStartExecution(callback: CallbackFunction): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2014,7 +2014,7 @@ onExecutionFailed(callback: CallbackFunctionWithError): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2064,7 +2064,7 @@ onExecutionSucceeded(callback: CallbackFunction): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2111,7 +2111,7 @@ isDone(): boolean
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **返回值：**
 
@@ -2160,7 +2160,7 @@ type CallbackFunction = () => void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 
 ## CallbackFunctionWithError<sup>12+</sup>
@@ -2171,7 +2171,7 @@ type CallbackFunctionWithError = (e: Error) => void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2190,7 +2190,7 @@ type CallbackFunctionWithError = (e: Error) => void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **示例：**
 
@@ -2221,7 +2221,7 @@ GenericsTask的构造函数。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 13开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2272,7 +2272,7 @@ GenericsTask的构造函数，可以指定任务名称。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 13开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2320,7 +2320,7 @@ TaskGroup的构造函数。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **示例：**
 
@@ -2336,7 +2336,7 @@ TaskGroup的构造函数，支持指定任务组名称。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2360,7 +2360,7 @@ addTask(func: Function, ...args: Object[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2398,7 +2398,7 @@ addTask(task: Task): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2434,7 +2434,7 @@ taskGroup.addTask(task);
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                         |
 | ---- | ------ | ---- | ---- | ---------------------------- |
@@ -2452,7 +2452,7 @@ SequenceRunner的构造函数。
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2479,7 +2479,7 @@ SequenceRunner的构造函数。构造一个全局串行队列，如果名字相
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2507,7 +2507,7 @@ execute(task: Task): Promise\<Object>
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2584,7 +2584,7 @@ AsyncRunner的构造函数。构造一个非全局的异步队列，即使参数
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2612,7 +2612,7 @@ AsyncRunner的构造函数用于构造一个全局异步队列。如果队列名
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2646,7 +2646,7 @@ execute(task: Task, priority?: Priority): Promise\<Object>
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 18开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -2721,7 +2721,7 @@ async function asyncRunner2() {
 
 **系统能力：**  SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 | 名称      | 值        | 说明          |
 | --------- | -------- | ------------- |
@@ -2742,10 +2742,10 @@ async function asyncRunner2() {
 
 | 名称     | 类型                | 只读 | 可选 | 说明                                                           |
 | -------- | ------------------ | ---- | ---- | ------------------------------------------------------------- |
-| name<sup>12+</sup> | string   | 否   | 否   | 任务的名字，不建议修改此值。<br/> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                                    |
-| taskId   | number             | 否   | 否   | 任务的ID。系统默认提供全局唯一值，不建议修改此值。<br/> **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                                                     |
-| state    | [State](#state10)  | 否   | 否   | 任务的状态。state标识任务的当前状态，不建议修改此值。<br/> **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                                                    |
-| duration | number             | 否   | 是   | 任务执行至当前所用的时间，默认为0，单位：ms。当返回为0时，表示任务未执行；返回为空时，表示没有任务执行。不建议修改此值。<br/> **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。  |
+| name<sup>12+</sup> | string   | 否   | 否   | 任务的名字，不建议修改此值。<br/> **原子化服务API**： 从API version 12开始，该接口支持在原子化服务中使用。                                                    |
+| taskId   | number             | 否   | 否   | 任务的ID。系统默认提供全局唯一值，不建议修改此值。<br/> **原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。                                                     |
+| state    | [State](#state10)  | 否   | 否   | 任务的状态。state标识任务的当前状态，不建议修改此值。<br/> **原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。                                                    |
+| duration | number             | 否   | 是   | 任务执行至当前所用的时间，默认为0，单位：ms。当返回为0时，表示任务未执行；返回为空时，表示没有任务执行。不建议修改此值。<br/> **原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。  |
 
 
 ## ThreadInfo<sup>10+</sup>
@@ -2758,7 +2758,7 @@ async function asyncRunner2() {
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 | 名称     | 类型                    | 只读 | 可选 | 说明                                                      |
 | -------- | ---------------------- | ---- | ---- | -------------------------------------------------------- |
@@ -2776,7 +2776,7 @@ async function asyncRunner2() {
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 11开始，该接口支持在原子化服务中使用。
 
 | 名称          | 类型                              | 只读 | 可选 | 说明                  |
 | ------------- | -------------------------------- | ---- | ---- | -------------------- |
@@ -2793,7 +2793,7 @@ async function asyncRunner2() {
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 20开始，该接口支持在原子化服务中使用。
 
 | 名称     | 类型                | 只读 | 可选 | 说明                                                           |
 | -------- | ------------------ | ---- | ---- | ------------------------------------------------------------- |
@@ -2884,7 +2884,7 @@ function runningCancelError() {
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
+**原子化服务API**： 从API version 24开始，该接口支持在原子化服务中使用。
 
 | 名称     | 类型                | 只读 | 可选 | 说明                                                           |
 | -------- | ------------------ | ---- | ---- | ------------------------------------------------------------- |
