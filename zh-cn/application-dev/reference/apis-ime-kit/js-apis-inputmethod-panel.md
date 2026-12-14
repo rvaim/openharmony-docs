@@ -134,7 +134,7 @@ PanelType使用建议：
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
-| 名称           | 值   | 说明     |                                                     
+| 名称           | 值   | 说明                                                         |
 | -------------- | ---- | ------------------------------------------------------------ |
 | FLAG_FIXED     | 0    | 固定态面板类型。                                             | 
 | FLAG_FLOATING  | 1    | 悬浮态面板类型。                                             | 
