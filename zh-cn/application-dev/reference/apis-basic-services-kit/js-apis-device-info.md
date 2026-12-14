@@ -81,6 +81,210 @@ import { deviceInfo } from '@kit.BasicServicesKit';
 
 <!-- @[JSApiInitDeviceInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/StartUp/Init/deviceinfoExample/entry/src/main/ets/pages/Index.ets) -->   
 
+``` TypeScript
+import { deviceInfo, BusinessError } from '@kit.BasicServicesKit';
+// ...
+let deviceTypeInfo: string = deviceInfo.deviceType;
+// 输出结果：the value of the deviceType is :wearable
+console.info('the value of the deviceType is :' + deviceTypeInfo);
+
+let manufactureInfo: string = deviceInfo.manufacture;
+// 输出结果：the value of the manufactureInfo is :XXXX
+console.info('the value of the manufactureInfo is :' + manufactureInfo);
+
+let brandInfo: string = deviceInfo.brand;
+// 输出结果：the value of the brand is :XXXX
+console.info('the value of the device brand is :' + brandInfo);
+
+let marketNameInfo: string = deviceInfo.marketName;
+// 输出结果：the value of the marketName is :Mate XX
+console.info('the value of the deviceInfo marketName is :' + marketNameInfo);
+
+let productSeriesInfo: string = deviceInfo.productSeries;
+// 输出结果：the value of the productSeries is :TAS
+console.info('the value of the deviceInfo productSeries is :' + productSeriesInfo);
+
+let productModelInfo: string = deviceInfo.productModel;
+// 输出结果：the value of the productModel is :TAS-AL00
+console.info('the value of the deviceInfo productModel is :' + productModelInfo);
+
+let productModelAliasInfo: string = deviceInfo.productModelAlias;
+// 输出结果：the value of the deviceInfo productModelAlias is :TAS-AL00
+console.info('the value of the deviceInfo productModelAlias is :' + productModelAliasInfo);
+
+let softwareModelInfo: string = deviceInfo.softwareModel;
+// 输出结果：the value of the softwareModel is :TAS-AL00
+console.info('the value of the deviceInfo softwareModel is :' + softwareModelInfo);
+
+let hardwareModelInfo: string = deviceInfo.hardwareModel;
+// 输出结果：the value of the hardwareModel is :TASA00CVN1
+console.info('the value of the deviceInfo hardwareModel is :' + hardwareModelInfo);
+
+try {
+  let serialInfo: string = deviceInfo.serial;
+  // 输出结果：the value of the serial is :序列号随设备差异
+  console.info('the value of the deviceInfo serial is :' + serialInfo);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get serial failed, code: ' + err.code + ', message: ' + err.message);
+}
+
+let bootloaderVersionInfo: string = deviceInfo.bootloaderVersion;
+// 输出结果：the value of the bootloaderVersion is :bootloader
+console.info('the value of the deviceInfo bootloaderVersion is :' + bootloaderVersionInfo);
+
+let abiListInfo: string = deviceInfo.abiList;
+// 输出结果：the value of the abiList is :arm64-v8a
+console.info('the value of the deviceInfo abiList is :' + abiListInfo);
+
+let securityPatchTagInfo: string = deviceInfo.securityPatchTag;
+// 输出结果：the value of the securityPatchTag is :2021/01/01
+console.info('the value of the deviceInfo securityPatchTag is :' + securityPatchTagInfo);
+
+let displayVersionInfo: string = deviceInfo.displayVersion;
+// 输出结果：the value of the displayVersion is :XXX X.X.X.X
+console.info('the value of the deviceInfo displayVersion is :' + displayVersionInfo);
+
+let incrementalVersionInfo: string = deviceInfo.incrementalVersion;
+// 输出结果：the value of the incrementalVersion is :default
+console.info('the value of the deviceInfo incrementalVersion is :' + incrementalVersionInfo);
+
+let osReleaseTypeInfo: string = deviceInfo.osReleaseType;
+// 输出结果：the value of the osReleaseType is :Release
+console.info('the value of the deviceInfo osReleaseType is :' + osReleaseTypeInfo);
+
+let osFullNameInfo: string = deviceInfo.osFullName;
+// 输出结果：the value of the osFullName is :OpenHarmony-5.0.0.1
+console.info('the value of the deviceInfo osFullName is :' + osFullNameInfo);
+
+let majorVersionInfo: number = deviceInfo.majorVersion;
+// 输出结果：the value of the majorVersion is :5
+console.info('the value of the deviceInfo majorVersion is :' + majorVersionInfo);
+
+let seniorVersionInfo: number = deviceInfo.seniorVersion;
+// 输出结果：the value of the seniorVersion is :0
+console.info('the value of the deviceInfo seniorVersion is :' + seniorVersionInfo);
+
+let featureVersionInfo: number = deviceInfo.featureVersion;
+// 输出结果：the value of the featureVersion is :0
+console.info('the value of the deviceInfo featureVersion is :' + featureVersionInfo);
+
+let buildVersionInfo: number = deviceInfo.buildVersion;
+// 输出结果：the value of the buildVersion is :1
+console.info('the value of the deviceInfo buildVersion is :' + buildVersionInfo);
+
+let sdkApiVersionInfo: number = deviceInfo.sdkApiVersion;
+// 输出结果：the value of the sdkApiVersion is :12
+console.info('the value of the deviceInfo sdkApiVersion is :' + sdkApiVersionInfo);
+
+let sdkMinorApiVersionInfo: number = deviceInfo.sdkMinorApiVersion;
+// 输出结果：the value of the sdkMinorApiVersion is :0
+console.info('the value of the deviceInfo sdkMinorApiVersion is :' + sdkMinorApiVersionInfo);
+
+let sdkPatchApiVersionInfo: number = deviceInfo.sdkPatchApiVersion;
+// 输出结果：the value of the sdkPatchApiVersion is :0
+console.info('the value of the deviceInfo sdkPatchApiVersion is :' + sdkPatchApiVersionInfo);
+
+let firstApiVersionInfo: number = deviceInfo.firstApiVersion;
+// 输出结果：the value of the firstApiVersion is :3
+console.info('the value of the deviceInfo firstApiVersion is :' + firstApiVersionInfo);
+
+let versionIdInfo: string = deviceInfo.versionId;
+// 输出结果：the value of the versionId is :wearable/XXXX/XXXX/TAS/OpenHarmony-5.0.0.1/XXXX/XXXX/12/default/release:nolog
+console.info('the value of the deviceInfo versionId is :' + versionIdInfo);
+
+let buildTypeInfo: string = deviceInfo.buildType;
+// 输出结果：the value of the buildType is :default
+console.info('the value of the deviceInfo buildType is :' + buildTypeInfo);
+
+let buildUserInfo: string = deviceInfo.buildUser;
+// 输出结果：the value of the buildUser is :default
+console.info('the value of the deviceInfo buildUser is :' + buildUserInfo);
+
+let buildHostInfo: string = deviceInfo.buildHost;
+// 输出结果：the value of the buildHost is :default
+console.info('the value of the deviceInfo buildHost is :' + buildHostInfo);
+
+let buildTimeInfo: string = deviceInfo.buildTime;
+// 输出结果：the value of the buildTime is :default
+console.info('the value of the deviceInfo buildTime is :' + buildTimeInfo);
+
+let buildRootHashInfo: string = deviceInfo.buildRootHash;
+// 输出结果：the value of the buildRootHash is :default
+console.info('the value of the deviceInfo buildRootHash is :' + buildRootHashInfo);
+
+try {
+  let udid: string = deviceInfo.udid;
+  // 输出结果：the value of the udid is :9D6AABD147XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE5536412
+  console.info('the value of the deviceInfo udid is :' + udid);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get udid failed, code: ' + err.code + ', message: ' + err.message);
+}
+
+let distributionOSName: string = deviceInfo.distributionOSName;
+// 输出结果：the value of the distributionOSName is :OpenHarmony
+console.info('the value of the deviceInfo distributionOSName is :' + distributionOSName);
+
+let distributionOSVersion: string = deviceInfo.distributionOSVersion;
+// 输出结果：the value of the distributionOSVersion is :5.0.0
+console.info('the value of the deviceInfo distributionOSVersion is :' + distributionOSVersion);
+
+let distributionOSApiVersion: number = deviceInfo.distributionOSApiVersion;
+// 输出结果：the value of the distributionOSApiVersion is :50001
+console.info('the value of the deviceInfo distributionOSApiVersion is :' + distributionOSApiVersion);
+
+let distributionOSApiName: string = deviceInfo.distributionOSApiName;
+// 输出结果：the value of the deviceInfo distributionOSApiName is :5.0.1
+console.info('the value of the deviceInfo distributionOSApiName is :' + distributionOSApiName);
+
+let distributionOSReleaseType: string = deviceInfo.distributionOSReleaseType;
+// 输出结果：the value of the distributionOSReleaseType is :Release
+console.info('the value of the deviceInfo distributionOSReleaseType is :' + distributionOSReleaseType);
+
+let odid: string = deviceInfo.ODID;
+// 输出结果：the value of the deviceInfo odid is :1234a567-XXXX-XXXX-XXXX-XXXXXXXXXXXX
+console.info('the value of the deviceInfo odid is :' + odid);
+
+try {
+  let diskSN: string = deviceInfo.diskSN;
+  // 输出结果：the value of the deviceInfo diskSN is :2502EM400567
+  console.info('the value of the deviceInfo diskSN is :' + diskSN);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get diskSN failed, code: ' + err.code + ', message: ' + err.message);
+}
+
+let performanceClass: deviceInfo.PerformanceClassLevel = deviceInfo.performanceClass;
+// 输出结果：the value of the deviceInfo performanceClass is :0
+console.info('the value of the deviceInfo performanceClass is :' + performanceClass);
+
+let chipType: string = deviceInfo.chipType;
+// 输出结果：the value of the deviceInfo chipType is :xxxxx
+console.info('the value of the deviceInfo chipType is :' + chipType);
+
+let bootCount: number = deviceInfo.bootCount;
+// 输出结果：the value of the bootCount is :100
+console.info('the value of the deviceInfo bootCount is :' + bootCount);
+
+let deviceColor: string = deviceInfo.deviceColor;
+// 输出结果：the value of the deviceColor is :blue
+console.info('the value of the deviceColor is :' + deviceColor);
+
+let kernelVersion: string = deviceInfo.kernelVersion;
+// 输出结果：the value of the kernelVersion is :HongMeng Kernel 1.0.0
+console.info('the value of the kernelVersion is :' + kernelVersion);
+
+try {
+  let installTime: string = deviceInfo.installTime;
+  // 输出结果：the value of the installTime is :1790784000000
+  console.info('the value of the installTime is :' + installTime);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get installTime failed, code: ' + err.code + ', message: ' + err.message);
+}
+```
+
 ## PerformanceClassLevel<sup>19+</sup>
 
 表示设备能力定级的枚举。
