@@ -5,6 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=5864cce8635f28f77b4a95cd3e2b9b3e5bd231e2 translatedAt=2026-12-09T11:42:55.071Z pushedAt=2026-12-14T11:05:31.663Z nl=1 -->
 
 Scalable Vector Graphics (SVG) is an XML-based vector image format for describing two-dimensional graphics. The [Image](./ts-basic-components-image.md) component supports a subset of the SVG 1.1 specification. The following tags and attributes are supported.
 
@@ -14,19 +15,19 @@ Basic shape elements include the following: \<rect\>, \<circle\>, \<ellipse\>, \
 
 >  **NOTE**
 >
->  Basic elements support the following [common attributes](../arkui-js/js-components-svg-common-attributes.md): **id**, **fill**, **fill-rule**, **fill-opacity**, **stroke**, **stroke-dasharray**, **stroke-dashoffset**, **stroke-opacity**, **stroke-width**, **stroke-linecap**, **stroke-linejoin**, **stroke-miterlimit**, **opacity**, **transform**, **clip-path**, and **clip-rule**. By default, the **transform** attribute supports only translation.
+>  Basic elements support the following [universal attributes](../arkui-js/js-components-svg-common-attributes.md): **id**, **fill**, **fill-rule**, **fill-opacity**, **stroke**, **stroke-dasharray**, **stroke-dashoffset**, **stroke-opacity**, **stroke-width**, **stroke-linecap**, **stroke-linejoin**, **stroke-miterlimit**, **opacity**, **transform**, **clip-path**, and **clip-rule**. By default, the **transform** attribute supports only translation.
 >
 >  Starting from API version 21, when the [supportSvg2](./ts-basic-components-image.md#supportsvg221) attribute of the [Image](./ts-basic-components-image.md) component is set to **true**, the **transform** attribute supports translation, rotation, scaling, skewing, and matrix transformations. For details, see [Enhanced SVG Tag Parsing](ts-image-svg2-capabilities.md).
 
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
-| \<rect\> | Rectangle| **x**: x-axis offset.<br>**y**: y-axis offset.<br>**width**: width.<br>**height**: height.<br>**rx**: corner radius on the x-axis.<br>**ry**: corner radius on the y-axis.|
-| \<circle\> | Circle| **cx**: X coordinate of the circle center.<br> **cy**: Y coordinate of the circle center.<br> **r**: radius of the circle.|
-| \<ellipse\> | Ellipse| **cx**: X coordinate of the ellipse center.<br> **cy**: Y coordinate of the ellipse center.<br> **rx**: x-axis radius.<br> **ry**: y-axis radius.|
-| \<line\> | Line| **x1**: X coordinate of the start point.<br> **y1**: Y coordinate of the start point.<br> **x2**: X coordinate of the end point.<br> **y2**: Y coordinate of the end point.|
+| \<rect\> | Rectangle | **x**: x-axis coordinate of the upper left corner of the rectangle. <br>**y**: y-axis coordinate of the upper left corner of the rectangle.<br>**width**: width. <br>**height**: height.<br>**rx**: corner radius on the x-axis. <br>**ry**: corner radius on the y-axis.|
+| \<circle\> | Circle| **cx**: x-axis coordinate of the circle center.<br> **cy**: y-axis coordinate of the circle center.<br> **r**: radius of the circle.|
+| \<ellipse\> | Ellipse| **cx**: x-axis coordinate of the ellipse center.<br> **cy**: y-axis coordinate of the ellipse center.<br> **rx**: x-axis radius.<br> **ry**: y-axis radius.|
+| \<line\> | Line| **x1**: x-axis coordinate of the start point.<br> **y1**: y-axis coordinate of the start point.<br> **x2**: x-axis coordinate of the end point.<br> **y2**: y-axis coordinate of the end point.|
 | \<polyline\> | Polyline| **points**: vertex coordinates.|
 | \<polygon\> | Polygon| **points**: vertex coordinates.|
-| \<path\> | Path| **d**: path data, which is used to define the path shape. Common commands include **M** (move to), **L** (line to), **H** (horizontal line), **V** (vertical line), **C** (cubic Bezier curve), **S** (smooth cubic Bezier curve), **Q** (quadratic Bezier curve), **T** (smooth quadratic Bezier curve), **A** (arc), and **Z** (close path). Coordinate parameters are separated by spaces or commas.|
+| \<path\> | Path | **d**: path data, used to define the path shape. Supported path commands include **M** (move to), **L** (line to), **H** (horizontal line), **V** (vertical line), **C** (cubic Bezier curve), **S** (smooth cubic Bezier curve), **Q** (quadratic Bezier curve), **T** (smooth quadratic Bezier curve), **A** (arc), **Z** (close path). Coordinate parameters are separated by spaces or commas (,). |
 
 Example: SVG basic shapes with universal attributes
 
@@ -181,20 +182,20 @@ The image elements include the following: \<image\>.
 
 Animation elements include the following: \<animate\> and \<animateTransform\>.
 
->**NOTE**
+>**NOTE** 
 >
 > Currently, only single-element attribute or transformation animations are supported. Nested animations between elements are unavailable.
 
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
-| \<animate\> | Defines a property animation.| **attributeName**: animation attribute. Currently, the following attributes are supported (including but not limited to): **cx**, **cy**, **r**, **fill**, **stroke**, **fill-opacity**, **stroke-opacity**, and **stroke-miterlimit**. The specific animation attributes depend on the target element. For example, **rect** supports **width**, **height**, **x**, **y**, **rx**, and **ry**, while **line** supports **x1**, **y1**, **x2**, and **y2**.<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: animation end state. The default value is **remove**. The value can be **freeze** or **remove**.<br> **calcMode**: interpolation. The default value is **linear**.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the key frame animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is value1;value2;value3.<br> **keySplines**: a set of Bezier control points corresponding to **keyTimes** values. It defines the easing curves between keyframes, with each curve separated by semicolons (;). The format of the two control points on each Bezier curve is **x1 y1 x2 y2** (coordinates are separated by spaces). For example, **0.5 0 0.5 1; 0.5 0 0.5 1;0.5 0 0.5 1**.|
-| \<animateTransform\> | Defines a transformation animation.| **attributeName**: animation property, which is set to **transform**<br>**type**: conversion type. The value can be **translate**, **scale**, **rotate**, **skewX**, and **skewY**.<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: animation end state. The default value is **remove**. The value can be **freeze** or **remove**.<br> **calcMode**: interpolation. The default value is **linear**.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the key frame animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is value1;value2;value3.<br> **keySplines**: a set of Bezier control points corresponding to **keyTimes** values. It defines the easing curves between keyframes, with each curve separated by semicolons (;). The format of the two control points on each Bezier curve is **x1 y1 x2 y2** (coordinates are separated by spaces). For example, **0.5 0 0.5 1; 0.5 0 0.5 1;0.5 0 0.5 1**.|
+| \<animate\> | Defines a property animation.| **attributeName**: animation attribute. Currently, the following attributes are supported (including but not limited to): **cx**, **cy**, **r**, **fill**, **stroke**, **fill-opacity**, **stroke-opacity**, and **stroke-miterlimit**. The specific animation attributes depend on the target element. For example, **rect** supports **width**, **height**, **x**, **y**, **rx**, and **ry**, while **line** supports **x1**, **y1**, **x2**, and **y2**.<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: animation end state. The default value is **remove**. The value can be **freeze** or **remove**.<br> **calcMode**: interpolation. The default value is **linear**.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the keyframe animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is value1;value2;value3.<br> **keySplines**: a set of Bezier control points corresponding to **keyTimes** values. It defines the easing curves between keyframes, with each curve separated by semicolons (;). The format of the two control points on each Bezier curve is **x1 y1 x2 y2** (coordinates are separated by spaces). For example, **0.5 0 0.5 1; 0.5 0 0.5 1;0.5 0 0.5 1**.|
+| \<animateTransform\> | Defines a transformation animation.| **attributeName**: animation attribute, which is set to **transform**<br>**type**: conversion type. The value can be **translate**, **scale**, **rotate**, **skewX**, and **skewY**.<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: animation end state. The default value is **remove**. The value can be **freeze** or **remove**.<br> **calcMode**: interpolation. The default value is **linear**.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the keyframe animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is value1;value2;value3.<br> **keySplines**: a set of Bezier control points corresponding to **keyTimes** values. It defines the easing curves between keyframes, with each curve separated by semicolons (;). The format of the two control points on each Bezier curve is **x1 y1 x2 y2** (coordinates are separated by spaces). For example, **0.5 0 0.5 1; 0.5 0 0.5 1;0.5 0 0.5 1**.|
 
 ## Other Elements
 
 In addition to the tags that identify graphics and images, the following tags are supported: \<svg\>, \<g\>, \<use\>, and \<defs\>.
 
->**NOTE** 
+>**NOTE**  
 > 
 > Supported color formats include: **#rgb**, **#rrggbb**, **rgb()**, **rgba()**, and common color keywords (red, black, blue, and more).
 
@@ -204,3 +205,4 @@ In addition to the tags that identify graphics and images, the following tags ar
 | \<g\> | Groups elements.| **width**: width.<br> **height**: height.<br>**x**: x-axis offset.<br>**y**: y-axis offset, which can be implemented through **translate (x, y)** of the transform attribute. For details, see [Enhanced SVG Tag Parsing](ts-image-svg2-capabilities.md).| fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
 | \<use\> | Reuses existing elements.| **x**: x-axis offset.<br> **y**: y-axis offset.<br> **href**: target element.| fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
 | \<defs\> | Defines reusable objects.| No specific attribute.| fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
+
