@@ -184,6 +184,12 @@ let httpRequest = http.createHttp();
 
 HTTP请求任务。在调用HttpRequest的方法前，需要先通过[createHttp()](#httpcreatehttp)创建一个任务。
 
+> **说明：**
+>
+> 不建议开发者自行实现、继承或重写HttpRequest，也不建议用自定义对象替换[createHttp()](#httpcreatehttp)返回的实例，否则该对象的行为不再由系统实现保证。
+>
+> 若开发者用自定义类实现HttpRequest接口，或重写其中部分方法后作为HttpRequest使用，在升级SDK后需要补充实现新增的成员，否则会出现编译报错。
+
 ### request
 
 request(url: string, callback: AsyncCallback\<HttpResponse\>): void
@@ -790,7 +796,8 @@ requestSync(url: string, options?: HttpRequestOptions): HttpResponse
  >(1) 此接口仅支持接收50MB以内的数据，如果需要接收超过50MB的数据，则需主动在[HttpRequestOptions](#httprequestoptions)的maxLimit中进行设置。<br>
  >(2) 如需传入cookies，请开发者自行在参数options中添加。<br>
  >(3) 若URL包含中文或其他语言，需先调用encodeURL(URL)编码，再发起请求。<br>
- >(4) 此接口为同步接口，会阻塞当前线程直到返回HTTP请求响应结果或错误码。
+ >(4) 此接口为同步接口，会阻塞当前线程直到返回HTTP请求响应结果或错误码。<br>
+ >(5) 本接口从API版本26.0.0开始支持。若开发者自行实现或重写了HttpRequest，在升级SDK后需要补充实现本接口，否则会出现编译报错。
 
 **起始版本：** 26.0.0
 
@@ -908,7 +915,8 @@ enableAutoCookie(enable: boolean): void
 > (2) 当配置由false切换为true后，会在后续调用request接口发起请求时生效，并自动共享Cookie。<br>
 > (3) 当配置由true切换为false时，会清空当前实例内保存的Cookie共享状态。<br>
 > (4) 关于重定向场景的Cookie处理：通过header字段手动配置的Cookie在发生重定向时不会自动发送给重定向后的目标主机，仅服务端通过Set-Cookie下发的Cookie会根据域名规则自动携带。<br>
-> (5) 关于跨域Cookie携带规则：Cookie的自动携带仅在相同域名或相同子域名之间生效，不同域名之间不支持Cookie的自动携带。
+> (5) 关于跨域Cookie携带规则：Cookie的自动携带仅在相同域名或相同子域名之间生效，不同域名之间不支持Cookie的自动携带。<br>
+> (6) 本接口从API版本26.0.0开始支持。若开发者自行实现或重写了HttpRequest，在升级SDK后需要补充实现本接口，否则会出现编译报错。
 
 **起始版本：** 26.0.0
 
