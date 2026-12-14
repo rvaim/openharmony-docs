@@ -1,7 +1,7 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
 description: "介绍如何获取文本行宽、行数、行度量等测量信息，并支持限定区域排版、按坐标查询字符位置及字形与字符范围的相互转换。"
-keywords: [文本测量, 行度量, 文本宽度, 限制区域排版, 字符位置查询, 字形范围, layoutWithConstraints]
+keywords: [文本测量, 行度量, 文本宽度, 限制区域排版, 字符位置查询, 字形范围]
 doctype: guide
 status: active
 ---

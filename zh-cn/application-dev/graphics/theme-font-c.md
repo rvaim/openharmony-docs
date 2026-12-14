@@ -1,7 +1,7 @@
 ---
 kits: ["ArkGraphics 2D / 方舟2D图形服务"]
 description: "介绍C++侧通过OH_Drawing_GetFontCollectionGlobalInstance获取全局字体集绘制主题字体，并配合ArkTS侧响应字体变更事件刷新页面。"
-keywords: [主题字体, 全局字体集, 字体变更事件, 主题字体切换, 跨语言调用]
+keywords: [主题字体, 主题字体切换, 全局字体集, 字体变更事件, 跨语言调用, 页面刷新]
 doctype: guide
 status: active
 ---
