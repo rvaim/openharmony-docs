@@ -481,7 +481,7 @@ status: active
     {
         Ability_NativeChildProcess_ErrCode ret = OH_Ability_KillChildProcess(pid);
         if (ret != NCP_NO_ERROR) {
-            // 子进程未成功杀死的异常处理
+            // 终止子进程失败，进行异常处理
         }
         // ...
     }
@@ -509,9 +509,9 @@ status: active
 
 2. 注册和解注册Native子进程异常退出回调。
 
-    调用[OH_Ability_RegisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_registernativechildprocessexitcallback)注册Native子进程，如果返回值为NCP_NO_ERROR表示注册成功。
+    调用[OH_Ability_RegisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_registernativechildprocessexitcallback)注册Native子进程退出回调，如果返回值为NCP_NO_ERROR表示注册成功。
 
-    调用[OH_Ability_UnregisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_unregisternativechildprocessexitcallback)解注册Native子进程，如果返回值为NCP_NO_ERROR表示解注册成功。
+    调用[OH_Ability_UnregisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_unregisternativechildprocessexitcallback)解注册Native子进程退出回调，如果返回值为NCP_NO_ERROR表示解注册成功。
 
     <!-- @[register_native_child_process_exit](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessExit/entry/src/main/cpp/MainProcessFile.cpp) -->
     
