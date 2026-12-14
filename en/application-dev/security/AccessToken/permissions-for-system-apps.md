@@ -8732,6 +8732,20 @@ Allows a system application to access the file cache path of the file transfer s
 
 **Valid since**: 26.0.0
 
+## ohos.permission.UPDATE_TIPS_STATUS
+
+Allows a system application to report feature usage status to Smart Reminders.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: Phone | PC/2in1 | Tablet
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.CONTROL_IMAGEVIDEO_ANALYSIS
 
 Allows an application to trigger smart analysis for assets.
