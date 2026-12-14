@@ -872,13 +872,25 @@ onPrepareToTerminateAsync(): Promise\<boolean>
 
 ```ts
 import { UIAbility } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 export default class EntryAbility extends UIAbility {
-  async onPrepareToTerminateAsync(): Promise<boolean> {
-    await new Promise<boolean>((res, rej) => {
-      setTimeout(res, 2000); // 延时2秒
+  // 自定义：弹出确认框，等待用户选择是否确认关闭
+  showTerminateConfirmDialog(): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      // 此处为自定义弹框逻辑，如使用AlertDialog或自定义弹窗组件询问用户是否确认关闭
+      resolve(false); // 此处以用户未确认为例，实际业务中由用户操作决定
     });
-    return true; // 已定义预关闭操作后，返回true表示UIAbility取消关闭
+  }
+
+  async onPrepareToTerminateAsync(): Promise<boolean> {
+    try {
+      let confirmed: boolean = await this.showTerminateConfirmDialog(); // 等待用户完成预关闭操作（超时10秒未响应将被强制关闭）
+      return !confirmed; // 用户确认关闭时返回false，UIAbility继续关闭；返回true表示UIAbility取消关闭
+    } catch (err) {
+      console.error(`Failed to onPrepareToTerminateAsync. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+      return false; // 异常时不阻塞关闭流程，UIAbility继续关闭
+    }
   }
 }
 ```
