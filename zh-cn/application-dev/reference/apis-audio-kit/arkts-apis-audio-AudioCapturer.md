@@ -10,12 +10,12 @@
 
 在使用AudioCapturer的接口之前，需先通过[createAudioCapturer](arkts-apis-audio-f.md#audiocreateaudiocapturer8)获取AudioCapturer实例。
 
-**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
-
 > **说明：**
 >
 > - 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > - 本Interface首批接口从API version 8开始支持。
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 ## 导入模块
 
