@@ -411,23 +411,25 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 
 ### 异步线程栈跟踪故障场景日志规格
 
-从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-Asan支持异步栈、ArkTs栈缝合以及函数名解析。当异步线程发生地址越界后，把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题。异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
+从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-Asan支持异步栈、ArkTS栈缝合以及函数名解析。当异步线程发生地址越界后，会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题。
+
+异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
 
 以下是一份ASan故障日志的核心内容。
 
 ```text
 ...
- ========SubmitterStacktrace========       <- 异步任务执行线程崩溃时打印提交者调用栈
- 	     #0 0x5a3cd67a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
- 	     #1 0x5a3ccf2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)  <- 函数名解析
- 	     #2 0x5aedbd0610  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x510610)(XsanRunFfrt(napi_env__*, void (*)())+324) (BuildId: bcfd86af1dc5226cc2f8c57421ccb231ad9dd034)
- 	     #3 0x5aedbd04b4  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x5104b4)(TriggerHWASanStackOverflowFfrt(napi_env__*, napi_callback_info__*)+92) (BuildId: bcfd86af1dc5226cc2f8c57421ccb231ad9dd034)
- 	     #4 0x5ad14b2170  (/system/lib64/platformsdk/libace_napi.z.so+0x72170)(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+288) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
- 	     #5 0x5ae58a5020  (/system/lib64/module/arkcompiler/stub.an+0xd93020)(RTStub_PushCallArgsAndDispatchNative+36)
- 	     #6 0x5ae57386a4  (/system/lib64/module/arkcompiler/stub.an+0xc266a4)(BCStub_HandleCallthis0Imm8V8StwCopy+392)
- 	     #7 anonymous entry (entry/src/main/ets/pages/page_second/page_third_xsan/xsan_vodAdd.ets:357:30)  <- ArkTS源码帧
- 	     #8 0x5acf8b6e9c  (/system/lib64/platformsdk/libark_jsruntime.so+0x336e9c)(panda::ecmascript::JSFunction::Call(panda::ecmascript::EcmaRuntimeCallInfo*)+1336) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
- 	     #9 0x5acf8a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
+========SubmitterStacktrace========       <- 异步任务执行线程地址越界时打印提交者调用栈
+ 	     #0 0x5a6e727a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
+ 	     #1 0x5a6e6b2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)  <- 函数名解析
+ 	     #2 0x7c24ae063c  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x72063c)(XsanRunFfrt(napi_env__*, void (*)())+436) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
+ 	     #3 0x7c24ae1388  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x721388)(TriggerASanHeapOverflowFfrt(napi_env__*, napi_callback_info__*)+28) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
+ 	     #4 0x7af5332170  (/system/lib64/platformsdk/libace_napi.z.so+0x72170)(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+288) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
+ 	     #5 0x7f91637020  (/system/lib64/module/arkcompiler/stub.an+0xd93020)(RTStub_PushCallArgsAndDispatchNative+36)
+ 	     #6 0x7f914ca6a4  (/system/lib64/module/arkcompiler/stub.an+0xc266a4)(BCStub_HandleCallthis0Imm8V8StwCopy+392)
+ 	     #7 anonymous entry (entry/src/main/ets/pages/page_second/page_third_xsan/xsan_vodAdd.ets:455:30)  <- ArkTS源码帧
+ 	     #8 0x7afb6b6e9c  (/system/lib64/platformsdk/libark_jsruntime.so+0x336e9c)(panda::ecmascript::JSFunction::Call(panda::ecmascript::EcmaRuntimeCallInfo*)+1336) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
+ 	     #9 0x7afb6a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
 ...
 ```
 
