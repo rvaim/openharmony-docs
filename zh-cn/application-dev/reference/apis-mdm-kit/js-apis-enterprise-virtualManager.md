@@ -30,7 +30,7 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 > **说明：**
 >
-> 应用运行禁止名单的最大配置数量为200个。
+> 单个用户下的应用运行禁止名单最大配置数量为200个。
 >
 > 若指定应用正在运行，将其加入禁止名单后，系统将立即终止该应用进程。
 >
@@ -48,7 +48,7 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。最大配置数量为200个。 |
+| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。单次配置最大数量为200个，且单用户总量不可超过200个。 |
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
