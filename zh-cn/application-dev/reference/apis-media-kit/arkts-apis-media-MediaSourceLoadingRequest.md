@@ -71,7 +71,7 @@ let num = request?.respondData(uuid, offset, buf);
 
 respondHeader(uuid: number, header?: Record<string, string>, redirectUrl?: string): void
 
-用于应用程序向播放器发送响应头信息，应在第一次调用[respondData](#responddata18)方法之前调用。
+用于应用程序向播放器发送响应头信息，应在第一次调用[respondData()](#responddata18)方法之前调用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

@@ -741,7 +741,7 @@ createAudioPlayer(): AudioPlayer
 同步方式创建音频播放实例。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[createAVPlayer](#mediacreateavplayer9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[createAVPlayer()](#mediacreateavplayer9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioPlayer
 
@@ -764,7 +764,7 @@ createVideoPlayer(callback: AsyncCallback\<VideoPlayer>): void
 异步方式创建视频播放实例，使用callback异步回调。
 
 > **说明：**
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[createAVPlayer](#mediacreateavplayer9)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[createAVPlayer()](#mediacreateavplayer9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.VideoPlayer
 
@@ -797,7 +797,7 @@ createVideoPlayer(): Promise\<VideoPlayer>
 异步方式创建视频播放实例，通过Promise获取返回值。
 
 > **说明：**
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[createAVPlayer](#mediacreateavplayer9-1)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[createAVPlayer()](#mediacreateavplayer9-1)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.VideoPlayer
 
@@ -832,7 +832,7 @@ createAudioRecorder(): AudioRecorder
 创建音频录制的实例来控制音频的录制。一台设备只允许创建一个录制实例。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[createAVRecorder](#mediacreateavrecorder9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[createAVRecorder()](#mediacreateavrecorder9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 

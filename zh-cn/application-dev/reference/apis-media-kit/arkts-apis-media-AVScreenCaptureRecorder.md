@@ -8,7 +8,7 @@
 
 屏幕录制管理类，用于进行屏幕录制，支持录屏初始化、开始/暂停/恢复/停止录制、添加水印、隐私窗口豁免、麦克风开关控制、Picker模式选择和内容自动旋转等功能。适用于需要在应用内完成屏幕录制流程控制的场景，可帮助开发者灵活管理录屏生命周期、保护用户隐私并自定义录制输出。在调用AVScreenCaptureRecorder的方法前，需要先通过[createAVScreenCaptureRecorder()](arkts-apis-media-f.md#mediacreateavscreencapturerecorder12)创建一个AVScreenCaptureRecorder实例。
 
-典型使用流程：createAVScreenCaptureRecorder → init → startRecording → pauseRecording/resumeRecording → stopRecording → release。
+典型使用流程：createAVScreenCaptureRecorder() → init() → startRecording() → pauseRecording()/resumeRecording() → stopRecording() → release()。
 
 > **说明：**
 >
@@ -89,7 +89,7 @@ async function testInit() {
 
 startRecording(): Promise\<void>
 
-开始录屏，在使用前需要先调用[init](#init12)接口。使用Promise异步回调。
+开始录屏，在使用前需要先调用[init()](#init12)接口。使用Promise异步回调。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVScreenCapture
 
@@ -183,7 +183,7 @@ pauseRecording(): Promise\<void>
 
 暂停录屏。使用Promise异步回调。在录制过程中需要临时中断录制时调用此接口，例如用户临时离开或需要切换应用时。
 
-在使用前需要先调用[startRecording](#startrecording12)接口且录屏需处于录制状态。
+在使用前需要先调用[startRecording()](#startrecording12)接口且录屏需处于录制状态。
 
 **起始版本：** 26.0.0
 
@@ -293,7 +293,7 @@ addWatermark(watermark: image.PixelMap, config: WatermarkConfiguration): Promise
 >
 > - 应用最多可添加5个水印。
 >
-> - 需在[startRecording](#startrecording12)接口调用前调用addWatermark接口。
+> - 需在[startRecording()](#startrecording12)接口调用前调用addWatermark()接口。
 
 **起始版本：** 26.0.0
 
@@ -306,7 +306,7 @@ addWatermark(watermark: image.PixelMap, config: WatermarkConfiguration): Promise
 | 参数名 | 类型                                   | 必填 | 说明                       |
 | ------ | -------------------------------------- | ---- | -------------------------- |
 | watermark | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)  | 是   | 水印图像，取值原则：PixelMap对象不能为空。支持透明度设置。图像格式和尺寸要求请参考[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)。 |
-| config | [WatermarkConfiguration](arkts-apis-media-i.md#watermarkconfiguration) | 是   | 配置视频录制水印的相关参数。各字段取值范围请参考WatermarkConfiguration定义。需在调用startRecording接口前设置。 |
+| config | [WatermarkConfiguration](arkts-apis-media-i.md#watermarkconfiguration) | 是   | 配置视频录制水印的相关参数。各字段取值范围请参考WatermarkConfiguration定义。需在调用startRecording()接口前设置。 |
 
 **返回值：**
 
@@ -583,7 +583,7 @@ presentPicker(): Promise\<void>
 
 录屏开始后，调用该接口再次弹出Picker，可动态更新录制源（窗口、屏幕）。使用Promise异步回调。
 
-使用前需要先调用[startRecording](#startrecording12)接口。
+使用前需要先调用[startRecording()](#startrecording12)接口。
 
 > **说明：**
 >
@@ -638,7 +638,7 @@ setContentAutoRotation(enable: boolean): Promise\<void>
 
 > **说明：**
 >
-> 需在[startRecording](#startrecording12)接口调用前调用此接口。
+> 需在[startRecording()](#startrecording12)接口调用前调用此接口。
 
 **起始版本：** 26.0.0
 

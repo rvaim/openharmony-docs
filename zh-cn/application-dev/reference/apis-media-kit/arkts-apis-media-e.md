@@ -236,7 +236,7 @@ Codec MIME类型枚举。
 
 ## SeekMode<sup>8+</sup>
 
-视频播放的Seek模式枚举，可通过seek方法作为参数传递下去。
+视频播放的Seek模式枚举，可通过seek()方法作为参数传递下去。
 
 **系统能力：** SystemCapability.Multimedia.Media.Core
 
@@ -263,7 +263,7 @@ Codec MIME类型枚举。
 
 ## PlaybackSpeed<sup>8+</sup>
 
-视频播放的倍速枚举，可通过setSpeed方法作为参数传递下去。
+视频播放的倍速枚举，可通过setSpeed()方法作为参数传递下去。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

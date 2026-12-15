@@ -38,7 +38,7 @@ import { media } from '@kit.MediaKit';
 | loop<sup>9+</sup>                                   | boolean                                                      | 否   | 否   | 循环播放属性，默认false，设置为true表示循环播放，动态属性。<br/>只允许在prepared、playing或paused状态下设置。<br/>直播状态下不支持设置本属性。<br/>循环播放行为：设置loop=true时，播放至结尾会跳转至开头重播，触发[endOfStream](#onendofstream9)事件；未设置loop或loop=false时，播放至结尾会触发[stateChange](#onstatechange9)事件上报completed状态。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
 | videoScaleType<sup>9+</sup>                         | [VideoScaleType](arkts-apis-media-e.md#videoscaletype9)                           | 否   | 是   | 视频缩放模式，默认VIDEO_SCALE_TYPE_FIT，动态属性。可选值共有三个：VIDEO_SCALE_TYPE_FIT、VIDEO_SCALE_TYPE_FIT_CROP、VIDEO_SCALE_TYPE_SCALED_ASPECT。<br>允许在prepared、playing、paused或completed状态下设置此参数。<br>当需要调整视频显示比例时（如适应不同屏幕尺寸或保持原始比例），也可设置此参数。<br>不设置时使用默认值VIDEO_SCALE_TYPE_FIT。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
 | audioInterruptMode<sup>9+</sup>                     | [audio.InterruptMode](../apis-audio-kit/arkts-apis-audio-e.md#interruptmode9)       | 否   | 是   | 音频焦点模型，默认SHARE_MODE，动态属性。<br/>只允许在prepared、playing、paused或completed状态下设置。<br/>在第一次调用[play()](#play9)之前设置， 以便此后中断模式生效。<br/>音频焦点事件：设置audioInterruptMode后，当多个音视频资源同时播放时，会根据音频焦点模型触发[audioInterrupt](#onaudiointerrupt9)事件。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
-| audioRendererInfo<sup>10+</sup>                     | [audio.AudioRendererInfo](../apis-audio-kit/arkts-apis-audio-i.md#audiorendererinfo8) | 否   | 是   | 设置音频渲染信息。若媒体源包含视频，则usage默认值为STREAM_USAGE_MOVIE，否则usage默认值为STREAM_USAGE_MUSIC。rendererFlags默认值为0。若默认usage不满足需求，则须主动配置[audio.AudioRendererInfo](../apis-audio-kit/arkts-apis-audio-i.md#audiorendererinfo8)。<br/>只允许在**initialized**状态下设置。<br/>在第一次调用[prepare()](#prepare9)之前设置，以便音频渲染器信息在之后生效。<br/>制约关系：- audioRendererInfo的usage变动时，会导致[audioEffectMode](#属性)恢复为默认值。<br/>- 调用[setLoudnessGain](#setloudnessgain21)前需要设置audioRendererInfo，且usage参数必须是STREAM_USAGE_MUSIC、STREAM_USAGE_MOVIE或STREAM_USAGE_AUDIOBOOK。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
+| audioRendererInfo<sup>10+</sup>                     | [audio.AudioRendererInfo](../apis-audio-kit/arkts-apis-audio-i.md#audiorendererinfo8) | 否   | 是   | 设置音频渲染信息。若媒体源包含视频，则usage默认值为STREAM_USAGE_MOVIE，否则usage默认值为STREAM_USAGE_MUSIC。rendererFlags默认值为0。若默认usage不满足需求，则须主动配置[audio.AudioRendererInfo](../apis-audio-kit/arkts-apis-audio-i.md#audiorendererinfo8)。<br/>只允许在**initialized**状态下设置。<br/>在第一次调用[prepare()](#prepare9)之前设置，以便音频渲染器信息在之后生效。<br/>制约关系：- audioRendererInfo的usage变动时，会导致[audioEffectMode](#属性)恢复为默认值。<br/>- 调用[setLoudnessGain()](#setloudnessgain21)前需要设置audioRendererInfo，且usage参数必须是STREAM_USAGE_MUSIC、STREAM_USAGE_MOVIE或STREAM_USAGE_AUDIOBOOK。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
 | audioEffectMode<sup>10+</sup>                       | [audio.AudioEffectMode](../apis-audio-kit/arkts-apis-audio-e.md#audioeffectmode10)  | 否   | 是   | 设置音频音效模式。<br>当需要启用特定音效时设置此参数，不设置时使用默认值EFFECT_DEFAULT（默认音效，适合普通播放场景），动态属性。<br>EFFECT_NONE适合需要原始音频的场景，其他音效模式适合特定的音频处理需求。<br>audioRendererInfo的usage变动时会恢复为默认值，只允许在prepared、playing、paused或completed状态下设置。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
 | state<sup>9+</sup>                                  | [AVPlayerState](arkts-apis-media-t.md#avplayerstate9)                             | 是   | 否   | 音视频播放的状态，全状态有效，可查询参数。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。                  |
 | currentTime<sup>9+</sup>                            | number                                                       | 是   | 否   | 当前播放位置，单位为毫秒（ms），可查询参数。<br/>返回为（-1）表示无效值，prepared、playing、paused或completed状态下有效。<br/>直播场景默认返回（-1）。 <br/>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
@@ -1554,7 +1554,7 @@ getSelectedTracks(): Promise\<Array\<number>>
 
 获取已选择的音视频轨道索引，可以在prepared/playing/paused状态调用。使用Promise异步回调。
 
-getSelectedTracks与getTrackDescription的差异：因为getTrackDescription获取所有轨道的完整信息（MediaDescription数组），getSelectedTracks仅获取已选择的轨道索引（数字数组）。所以需要完整轨道信息时使用getTrackDescription，仅需当前选择索引时使用getSelectedTracks。
+getSelectedTracks()与getTrackDescription()的差异：因为getTrackDescription()获取所有轨道的完整信息（MediaDescription数组），getSelectedTracks()仅获取已选择的轨道索引（数字数组）。所以需要完整轨道信息时使用getTrackDescription()，仅需当前选择索引时使用getSelectedTracks()。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -1736,7 +1736,7 @@ selectTrack(index: number, mode?: SwitchMode): Promise\<void>
 
 | 参数名   | 类型     | 必填 | 说明                 |
 | -------- | -------- | ---- | -------------------- |
-| index | number | 是   | 多音视频资源的轨道索引。该值必须为整数。<br>可通过[getTrackDescription](#gettrackdescription9-1)接口返回的音视频轨道信息[MediaDescription](arkts-apis-media-i.md#mediadescription8)中读取的key为MD_KEY_TRACK_INDEX所对应的值。<br>每个key值的Object类型和范围，请参考[MediaDescriptionKey](arkts-apis-media-e.md#mediadescriptionkey8)对应Key值的说明。 |
+| index | number | 是   | 多音视频资源的轨道索引。该值必须为整数。<br>可通过[getTrackDescription()](#gettrackdescription9-1)接口返回的音视频轨道信息[MediaDescription](arkts-apis-media-i.md#mediadescription8)中读取的key为MD_KEY_TRACK_INDEX所对应的值。<br>每个key值的Object类型和范围，请参考[MediaDescriptionKey](arkts-apis-media-e.md#mediadescriptionkey8)对应Key值的说明。 |
 | mode | [SwitchMode](arkts-apis-media-e.md#switchmode12) | 否 | 切换轨道的模式。仅在DASH和HLS协议网络流视频轨切换时生效，从API版本26.0.0开始支持HLS。SMOOTH表示平滑切换（在片段末尾切换），IMMEDIATE表示立即切换，默认值为SMOOTH。 |
 
 **返回值：**
@@ -1788,7 +1788,7 @@ deselectTrack(index: number): Promise\<void>
 
 使用AVPlayer播放多音轨视频时取消指定音视频轨道播放。可以在prepared/playing/paused状态下调用。使用Promise异步回调。
 
-deselectTrack与selectTrack的差异：因为selectTrack选择指定轨道播放，deselectTrack取消指定轨道播放（恢复到默认轨道）。所以需要切换到特定轨道时使用selectTrack，需要关闭某个轨道时使用deselectTrack。
+deselectTrack()与selectTrack()的差异：因为selectTrack()选择指定轨道播放，deselectTrack()取消指定轨道播放（恢复到默认轨道）。所以需要切换到特定轨道时使用selectTrack()，需要关闭某个轨道时使用deselectTrack()。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -1798,7 +1798,7 @@ deselectTrack与selectTrack的差异：因为selectTrack选择指定轨道播放
 
 | 参数名   | 类型     | 必填 | 说明                 |
 | -------- | -------- | ---- | -------------------- |
-| index | number | 是   | 多音视频资源的轨道索引，来自[getTrackDescription](#gettrackdescription9-1)接口所获取的轨道信息[MediaDescription](arkts-apis-media-i.md#mediadescription8)。 |
+| index | number | 是   | 多音视频资源的轨道索引，来自[getTrackDescription()](#gettrackdescription9-1)接口所获取的轨道信息[MediaDescription](arkts-apis-media-i.md#mediadescription8)。 |
 
 **返回值：**
 
@@ -1975,7 +1975,7 @@ async function test(){
 
 isSeekContinuousSupported() : boolean
 
-查询媒体源是否支持以SEEK_CONTINUOUS模式[SeekMode](arkts-apis-media-e.md#seekmode8)进行[seek](#seek9)，在prepared/playing/paused/completed状态调用返回实际值，其余状态调用返回false。对于不支持SEEK_CONTINUOUS模式进行seek的设备，返回false。
+查询媒体源是否支持以SEEK_CONTINUOUS模式[SeekMode](arkts-apis-media-e.md#seekmode8)进行[seek()](#seek9)，在prepared/playing/paused/completed状态调用返回实际值，其余状态调用返回false。对于不支持SEEK_CONTINUOUS模式进行seek()的设备，返回false。
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
@@ -2001,7 +2001,7 @@ async function test(){
 
 on(type: 'seekDone', callback: Callback\<number>): void
 
-监听[seek](#seek9)方法生效的事件。调用seek方法后，会通过此事件确认是否生效。
+监听[seek()](#seek9)方法生效的事件。调用seek()方法后，会通过此事件确认是否生效。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -2011,7 +2011,7 @@ on(type: 'seekDone', callback: Callback\<number>): void
 
 | 参数名   | 类型     | 必填 | 说明                                                         |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | 是   | seek生效的事件回调类型，支持的事件：'seekDone'，除SEEK_CONTINUOUS外的[SeekMode](arkts-apis-media-e.md#seekmode8)每次调用seek后都会回调此事件。 |
+| type     | string   | 是   | seek生效的事件回调类型，支持的事件：'seekDone'，除SEEK_CONTINUOUS外的[SeekMode](arkts-apis-media-e.md#seekmode8)每次调用seek()后都会回调此事件。 |
 | callback | Callback\<number> | 是   | 回调函数。seek生效的事件回调方法，只会上报用户请求的time位置。<br/>**视频播放：**[SeekMode](arkts-apis-media-e.md#seekmode8)会造成实际跳转位置与用户设置产生偏差，精准位置需要通过currentTime获取，事件回调的time仅代表完成用户某一次请求。 |
 
 **示例：**
@@ -2059,11 +2059,11 @@ setSpeed(speed: PlaybackSpeed): void
 
 设置倍速模式，只能在prepared/playing/paused/completed状态调用，可以通过[on('speedDone')](#onspeeddone9)事件确认是否生效。
 
-setSpeed使用固定的枚举倍速值，适合标准倍速场景；setPlaybackRate支持任意倍速值且取值范围更大，适合自定义倍速场景。两者功能相同。API版本9-19使用setSpeed；API版本20及以上且需要精确倍速控制，使用setPlaybackRate。
+setSpeed()使用固定的枚举倍速值，适合标准倍速场景；setPlaybackRate()支持任意倍速值且取值范围更大，适合自定义倍速场景。两者功能相同。API版本9-19使用setSpeed()；API版本20及以上且需要精确倍速控制，使用setPlaybackRate()。
 
 > **注意：**
 >
-> 直播场景不支持setSpeed。
+> 直播场景不支持setSpeed()。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -2089,7 +2089,7 @@ async function test(){
 
 on(type: 'speedDone', callback: Callback\<number>): void
 
-监听[setSpeed](#setspeed9)方法生效的事件。调用setSpeed方法后，会通过此事件确认是否生效。
+监听[setSpeed()](#setspeed9)方法生效的事件。调用setSpeed()方法后，会通过此事件确认是否生效。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -2099,8 +2099,8 @@ on(type: 'speedDone', callback: Callback\<number>): void
 
 | 参数名   | 类型     | 必填 | 说明                                                         |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | 是   | setSpeed生效的事件回调类型，支持的事件：'speedDone'，每次调用setSpeed后都会回调此事件。 |
-| callback | Callback\<number> | 是   | 回调函数。当setSpeed成功，上报生效的倍速模式，具体见[PlaybackSpeed](arkts-apis-media-e.md#playbackspeed8)。 |
+| type     | string   | 是   | setSpeed生效的事件回调类型，支持的事件：'speedDone'，每次调用setSpeed()后都会回调此事件。 |
+| callback | Callback\<number> | 是   | 回调函数。当setSpeed()成功，上报生效的倍速模式，具体见[PlaybackSpeed](arkts-apis-media-e.md#playbackspeed8)。 |
 
 **示例：**
 
@@ -2129,7 +2129,7 @@ off(type: 'speedDone', callback?: Callback\<number>): void
 | 参数名 | 类型   | 必填 | 说明                                                      |
 | ------ | ------ | ---- | --------------------------------------------------------- |
 | type   | string | 是   | setSpeed生效的事件回调类型，取消注册的事件：'speedDone'。 |
-| callback<sup>12+</sup> | Callback\<number> | 否   | 回调函数。当setSpeed成功，上报生效的倍速模式，具体见[PlaybackSpeed](arkts-apis-media-e.md#playbackspeed8)。如果填写该参数，仅取消注册此回调方法，否则取消注册speedDone事件的所有回调方法。 |
+| callback<sup>12+</sup> | Callback\<number> | 否   | 回调函数。当setSpeed()成功，上报生效的倍速模式，具体见[PlaybackSpeed](arkts-apis-media-e.md#playbackspeed8)。如果填写该参数，仅取消注册此回调方法，否则取消注册speedDone事件的所有回调方法。 |
 
 **示例：**
 
@@ -2149,7 +2149,7 @@ setPlaybackRate(rate: number): void
 
 > **注意：**
 >
-> 直播场景不支持setPlaybackRate。
+> 直播场景不支持setPlaybackRate()。
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
@@ -2209,7 +2209,7 @@ async function test(){
 
 on(type: 'playbackRateDone', callback: OnPlaybackRateDone): void
 
-监听[setPlaybackRate](#setplaybackrate20)方法生效的事件。调用setPlaybackRate方法后，会通过此事件确认是否生效。
+监听[setPlaybackRate()](#setplaybackrate20)方法生效的事件。调用setPlaybackRate()方法后，会通过此事件确认是否生效。
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
@@ -2219,7 +2219,7 @@ on(type: 'playbackRateDone', callback: OnPlaybackRateDone): void
 
 | 参数名   | 类型     | 必填 | 说明                                                         |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | 是   | setPlaybackRate生效的事件回调类型，支持的事件：'playbackRateDone'，每次调用setPlaybackRate后都会回调此事件。 |
+| type     | string   | 是   | setPlaybackRate生效的事件回调类型，支持的事件：'playbackRateDone'，每次调用setPlaybackRate()后都会回调此事件。 |
 | callback | [OnPlaybackRateDone](arkts-apis-media-t.md#onplaybackratedone20) | 是   | setPlaybackRate生效的事件回调方法，上报设置后的播放速率。 |
 
 **示例：**
@@ -2238,7 +2238,7 @@ async function test(){
 
 off(type: 'playbackRateDone', callback?: OnPlaybackRateDone): void
 
-取消监听[setPlaybackRate](#setplaybackrate20)生效的事件。
+取消监听[setPlaybackRate()](#setplaybackrate20)生效的事件。
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
@@ -2414,7 +2414,7 @@ on(type: 'bitrateDone', callback: Callback\<number>): void
 
 | 参数名   | 类型     | 必填 | 说明                                                         |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | 是   | setBitrate生效的事件回调类型，支持的事件：'bitrateDone'，每次调用setBitrate后都会回调此事件。 |
+| type     | string   | 是   | setBitrate生效的事件回调类型，支持的事件：'bitrateDone'，每次调用setBitrate()后都会回调此事件。 |
 | callback | Callback\<number> | 是   | setBitrate生效的事件回调方法，上报生效的比特率。             |
 
 **示例：**
@@ -2460,7 +2460,7 @@ async function test(){
 
 on(type: 'availableBitrates', callback: Callback\<Array\<number>>): void
 
-监听HLS/DASH协议网络流可用的比特率列表，只会在切换prepared状态后上报。<br>使用场景：通过此事件获取可用比特率列表后，可以调用[setBitrate](#setbitrate9)方法指定播放比特率。如果数组长度为0，则不支持指定比特率。
+监听HLS/DASH协议网络流可用的比特率列表，只会在切换prepared状态后上报。<br>使用场景：通过此事件获取可用比特率列表后，可以调用[setBitrate()](#setbitrate9)方法指定播放比特率。如果数组长度为0，则不支持指定比特率。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -2489,7 +2489,7 @@ async function test(){
 
 off(type: 'availableBitrates', callback?: Callback\<Array\<number>>): void
 
-取消监听HLS/DASH协议网络流可用的比特率列表，调用[prepare](#prepare9)后，上报此事件。
+取消监听HLS/DASH协议网络流可用的比特率列表，调用[prepare()](#prepare9)后，上报此事件。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -2517,7 +2517,7 @@ async function test(){
 
 on(type: 'mediaKeySystemInfoUpdate', callback: Callback\<Array\<drm.MediaKeySystemInfo>>): void
 
-当收到此事件时，需要根据事件上报的MediaKeySystemInfo信息创建MediaKeySystem和MediaKeySession对象，并调用[setDecryptionConfig](#setdecryptionconfig11)设置解密配置，否则无法播放DRM加密内容。
+当收到此事件时，需要根据事件上报的MediaKeySystemInfo信息创建MediaKeySystem和MediaKeySession对象，并调用[setDecryptionConfig()](#setdecryptionconfig11)设置解密配置，否则无法播放DRM加密内容。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -2651,7 +2651,7 @@ async function test(){
 
 on(type: 'volumeChange', callback: Callback\<number>): void
 
-监听[setVolume](#setvolume9)方法生效的事件。调用setVolume方法后，会通过此事件确认是否生效。
+监听[setVolume()](#setvolume9)方法生效的事件。调用setVolume()方法后，会通过此事件确认是否生效。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -2661,7 +2661,7 @@ on(type: 'volumeChange', callback: Callback\<number>): void
 
 | 参数名   | 类型     | 必填 | 说明                                                         |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | 是   | setVolume生效的事件回调类型，支持的事件：'volumeChange'，每次调用setVolume后都会回调此事件。 |
+| type     | string   | 是   | setVolume生效的事件回调类型，支持的事件：'volumeChange'，每次调用setVolume()后都会回调此事件。 |
 | callback | Callback\<number> | 是   | setVolume生效的事件回调方法，上报生效的媒体音量。            |
 
 **示例：**
@@ -3550,7 +3550,7 @@ async function test(){
 
 on(type: 'seiMessageReceived', payloadTypes: Array\<number>, callback: OnSeiMessageHandle): void
 
-订阅获取SEI信息事件，仅适用于HTTP-FLV直播，视频流中包含SEI信息时上报。需在prepare之前订阅，当用户重复订阅时，以最后一次订阅的回调接口为准。
+订阅获取SEI信息事件，仅适用于HTTP-FLV直播，视频流中包含SEI信息时上报。需在prepare()之前订阅，当用户重复订阅时，以最后一次订阅的回调接口为准。
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 

@@ -50,7 +50,7 @@ type AVPlayerState = 'idle' | 'initialized' | 'prepared' | 'playing' | 'paused' 
 |           'initialized'           | 资源初始化，在idle 状态设置 url<sup>9+</sup> 或 fdSrc<sup>9+</sup>属性，AVPlayer会进入initialized状态，此时可以配置窗口、音频等静态属性。 |
 |            'prepared'             | 已准备状态，在initialized状态调用[prepare()](arkts-apis-media-AVPlayer.md#prepare9)方法，AVPlayer会进入prepared状态，此时播放引擎的资源已准备就绪。 |
 |             'playing'             | 正在播放状态，在prepared/paused/completed状态调用[play()](arkts-apis-media-AVPlayer.md#play9)方法，AVPlayer会进入playing状态。 |
-|             'paused'              | 暂停状态，在playing状态调用pause方法，AVPlayer会进入paused状态。 |
+|             'paused'              | 暂停状态，在playing状态调用pause()方法，AVPlayer会进入paused状态。 |
 |            'completed'            | 播放至结尾状态，当媒体资源播放至结尾时，如果用户未设置循环播放（loop = true），AVPlayer会进入completed状态，此时调用[play()](arkts-apis-media-AVPlayer.md#play9)会进入playing状态和重播，调用[stop()](arkts-apis-media-AVPlayer.md#stop9)会进入stopped状态。 |
 |             'stopped'             | 停止状态，在prepared/playing/paused/completed状态调用[stop()](arkts-apis-media-AVPlayer.md#stop9)方法，AVPlayer会进入stopped状态，此时播放引擎只会保留属性，但会释放内存资源，可以调用[prepare()](arkts-apis-media-AVPlayer.md#prepare9)重新准备，也可以调用[reset()](arkts-apis-media-AVPlayer.md#reset9)重置，或者调用[release()](arkts-apis-media-AVPlayer.md#release9)彻底销毁。 |
 |            'released'             | 销毁状态，销毁与当前AVPlayer关联的播放引擎，无法再进行状态转换，调用[release()](arkts-apis-media-AVPlayer.md#release9)方法后，会进入released状态，结束流程。 |
