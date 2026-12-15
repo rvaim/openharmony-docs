@@ -314,11 +314,11 @@ The download task is not started yet.
 
 **错误信息**
 
-Failed to register custom schemes.
+Failed to register custom schemes. Custom schemes cannot be registered after the WebView engine has been initialized.
 
 **错误描述**
 
-注册自定义协议失败。
+注册自定义协议失败。ArkWeb引擎初始化之后无法注册自定义协议。
 
 **可能原因**
 
