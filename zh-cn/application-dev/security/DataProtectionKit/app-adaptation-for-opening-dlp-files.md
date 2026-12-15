@@ -243,7 +243,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     
     使用该接口的前置条件：连接DLP凭据服务器。
 
-    3.2.1 如果当前的账号是DLP文档的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文档权限还原为普通文件的能力，调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文档只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
+    3.2.1 如果当前的账号是DLP文件的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文件权限还原为普通文件的能力，调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文件只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
 
     <!-- @[dlp_startDLPManagerForResult](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -266,8 +266,8 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
             hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'res.want' + JSON.stringify(res.want));
           }); // 打开DLP权限管理应用
         } catch (err) {
-          this.result = 'startDLPManagerForResult error' + err.code + err.message;
-          console.error('error', err.code, err.message); // 失败报错
+          this.result = 'startDLPManagerForResult error' + (err as BusinessError).code + (err as BusinessError).message;
+          console.error('error', (err as BusinessError).code, (err as BusinessError).message); // 失败报错
           hilog.error(HILOG_DLP_DOMAIN, HILOG_TAG,
             'error' + (err as BusinessError).code + (err as BusinessError).message);
         }
@@ -809,7 +809,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 ### FUSE文件无法打开
 
-**问题描述**：应用可以打开正常文件，无法打开FUSE文件。
+**问题描述**：应用可以打开普通文件，无法打开FUSE文件。
 
 **解决方法**：
 - 排查是否对want做了特定限制，导致DLP沙箱分身无法获取到FUSE文件。
