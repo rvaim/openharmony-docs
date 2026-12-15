@@ -31,7 +31,7 @@ Data Protection Kit为应用提供了设置防护策略的能力，在用户打�
 
     2.2 设置企业应用防护策略[EnterprisePolicy](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#enterprisepolicy21)（包含属性信息、规则和策略等）。
 
-    2.3 调用[dlpPermission.setEnterprisePolicy](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetenterprisepolicy21)完成防护策略设置。
+    2.3 调用[dlpPermission.setEnterprisePolicy()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetenterprisepolicy21)完成防护策略设置。
 
     <!-- @[dlp_setEnterprisePolicy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -75,7 +75,7 @@ Data Protection Kit为应用提供了设置防护策略的能力，在用户打�
 
 ### 企业应用防护策略格式错误
 
-**问题描述**：调用setEnterprisePolicy时提示策略格式错误。
+**问题描述**：调用[setEnterprisePolicy()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetenterprisepolicy21)时提示策略格式错误。
 
 **解决方法**：
 - policyId和ruleId只允许字母、数字、下划线，长度不超过64字节。
