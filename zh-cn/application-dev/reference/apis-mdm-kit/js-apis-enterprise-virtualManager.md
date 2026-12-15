@@ -30,6 +30,8 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 > **说明：**
 >
+> 应用运行禁止名单的最大配置数量为200个。
+>
 > 若指定应用正在运行，将其加入禁止名单后，系统将立即终止该应用进程。
 >
 > 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
@@ -46,7 +48,7 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。 |
+| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。最大配置数量为200个。 |
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
@@ -83,7 +85,7 @@ function addDisallowedRunningApps(): void {
 
 removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-将应用从指定用户下的应用运行禁止名单中移除。移除后，该应用将允许在指定用户下运行。
+将应用从指定用户下的应用运行禁止名单中移除。移除后，该应用将允许在指定用户下运行。可移除的应用运行禁止名单由[addDisallowedRunningApps](virtualManager.adddisallowedrunningapps)配置。
 
 > **说明：**
 >
@@ -101,7 +103,7 @@ removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): vo
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。 |
+| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。最大配置数量为200个。 |
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
@@ -138,7 +140,7 @@ function removeDisallowedRunningApps(): void {
 
 getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string>
 
-获取指定用户下的应用运行禁止名单。
+获取指定用户下的应用运行禁止名单。应用运行禁止名单由[addDisallowedRunningApps](virtualManager.adddisallowedrunningapps)配置。
 
 **起始版本：** 26.1.0
 
