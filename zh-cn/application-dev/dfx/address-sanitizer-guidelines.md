@@ -36,8 +36,6 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 
 ## 一般故障场景日志规格
 
-日志规格分为两大部分：一般故障场景日志规格与异步线程栈跟踪故障场景日志规格。前者介绍各类检测工具在常规场景下的日志形态，后者介绍越界访问发生在异步任务执行线程上时，日志额外输出的任务提交者调用栈。其中一般故障场景包括 ASan、HWASan、MemDebug、GWP-ASan 四种日志规格。
-
 ### ASan日志规格
 
 ASan日志规格如下，标题头会展示设备信息，故障发生时间，故障进程和故障原因等。日志详细描述了越界访问的地址（0x007fffd59768）、访问大小（WRITE of size 4）、发生的线程和进程信息。通过调用栈，展现了导致此次越界的函数调用路径，列出各个调用层的地址及对应的模块和偏移，帮助开发者快速定位代码位置。日志还提供影子内存（Shadow bytes）跟踪内存状态，帮助确认访问是否合法。同时，日志列出了进程的内存空间映射，帮助分析越界地址所处的具体内存区域。
@@ -424,12 +422,6 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
           #9 0x7afb6a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
 ...
 ```
-
-> **说明：**
->
-> - **异步栈**：`========SubmitterStacktrace========` 段为提交该异步任务的线程调用栈，与崩溃线程的调用栈通过该字符串分隔。
-> - **ArkTS**：`#7` 为 ArkTS 源码帧，展示业务代码的源码位置；`#4`~`#6` 为 NAPI 桥接帧与字节码桩帧，与 `#7` 共同构成 C++ 与 ArkTS 的跨语言调用链。
-> - **函数名解析**：`#1` 展示了函数名解析结果，帧格式为 `#N 0xADDR (/path/lib.so+0xOFF)(FuncName+OFF) (BuildId: xxx)`。
 
 ## AddrSanitizer聚类
 
