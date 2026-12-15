@@ -112,7 +112,7 @@ onBegin(error: AssessmentError): void
 
 onInterrupted(info: AssessmentInterruptInfo): void
 
-评估被中断时的回调。当评估过程因用户取消、超时退出、系统错误、环境异常等原因被中断时触发。
+评估被中断时的回调。当评估过程因超时退出、系统错误、环境异常等原因被中断时触发。
 
 **起始版本：** 26.0.1
 
