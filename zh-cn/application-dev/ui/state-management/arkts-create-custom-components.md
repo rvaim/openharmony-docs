@@ -285,7 +285,7 @@ build()函数用于定义自定义组件的声明式UI描述，自定义组件�
 | [@State](arkts-state.md) | 必选 | 可选，传入非undefined值时使用传入值，否则使用本地默认值。 |
 | [@Prop](arkts-prop.md) | 可选 | 可选，无本地默认值时必选，传入非undefined值时使用传入值，否则使用本地默认值。 |
 | [@Link](arkts-link.md) | 不支持 | 必选，需传入状态变量。 |
-| [@ObjectLink](arkts-observed-and-objectlink.md) | 不支持 | 必选，需传入[@Observed](arkts-observed-and-objectlink.md)装饰的class实例（API version 19起可传入复杂类型）。 |
+| [@ObjectLink](arkts-observed-and-objectlink.md) | 不支持 | 必选，需传入[@Observed](arkts-observed-and-objectlink.md)装饰的class实例（API version 19起可传入class，interface和内置类型：Array、Map、Set、Date）。 |
 | [@Provide](arkts-provide-and-consume.md) | 必选 | 可选，传入非undefined值时使用传入值，否则使用本地默认值。 |
 | [@Consume](arkts-provide-and-consume.md) | 不支持（API version 20起可选） | 不支持，通过别名/变量名匹配\@Provide初始化。 |
 | [@StorageProp](arkts-appstorage.md#storageprop) | 必选 | 不支持，通过[AppStorage](arkts-appstorage.md)对应key初始化。 |

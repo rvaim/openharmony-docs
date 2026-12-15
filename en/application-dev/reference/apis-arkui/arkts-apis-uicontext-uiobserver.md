@@ -6,7 +6,7 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4411ebca9ae11d221073cfa470199e385cdf6bec translatedAt=2026-11-02T12:55:31.202Z pushedAt=2026-11-09T02:06:05.602Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-14T03:19:12.431Z pushedAt=2026-12-14T07:00:36.663Z nl=1 -->
 
 The UIObserver class provides non-intrusive monitoring capabilities for UI component behavior changes. Non-intrusive monitoring means that after registering a callback, you do not need to manually poll or actively query component states; when the target component state changes, the system automatically triggers the callback and returns the updated information. UIObserver supports monitoring various UI behaviors, including Navigation page state changes (NavDestination), scroll events, route page states, screen pixel density changes, draw and layout completion, click events, gesture trigger information, text changes, and component content switching. This class is suitable for scenarios such as page lifecycle monitoring, scroll event handling, and rendering performance optimization.
 
@@ -2604,7 +2604,7 @@ Registers a callback for window size layout breakpoint changes. This enables ada
 | Name      | Type                                                        | Mandatory| Description                                                        |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | type         | string                                                       | Yes  | Event type. The value is fixed at **'windowSizeLayoutBreakpointChange'**, indicating window size layout breakpoint changes.|
-| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)> | Yes  | Callback used to return the result. It carries **WindowSizeLayoutBreakpointInfo** that contains the layout breakpoint enumeration values for the window width and height.|
+| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)\> | Yes   | Callback used to return the result. It carries **WindowSizeLayoutBreakpointInfo** that contains the layout breakpoint enumeration values for the window width and height. |
 
 **Example**
 
@@ -2674,7 +2674,7 @@ Unregisters previously registered window size layout breakpoint change listeners
 | Name      | Type                                          | Mandatory| Description                                                        |
 | ------------ | ---------------------------------------------- | ---- | ------------------------------------------------------------ |
 | type         | string                                         | Yes  | Event type. The value is fixed at **'windowSizeLayoutBreakpointChange'**, indicating window size layout breakpoint changes.|
-| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)>    | No  | Target listener to unregister. If no parameter is provided, all window size layout breakpoint change listeners for the current [UIContext](arkts-apis-uicontext-uicontext.md) are removed.|
+| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)\>    | No   | Target listener to unregister. If no parameter is provided, all window size layout breakpoint change listeners for the current [UIContext](arkts-apis-uicontext-uicontext.md) are removed. |
 
 **Example**
 
@@ -2762,7 +2762,7 @@ Unregister the listener for content switching events of the **Swiper** component
 
 | Name  | Type                        | Mandatory| Description                                                        |
 | -------- | ---------------------------- | ---- | ------------------------------------------------------------ |
-| callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)> | No  | Target listener to unregister. If this parameter is not passed, all listener callbacks for content switch events on all Swiper components are unregistered.|
+| callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)\> | No   | Target listener to unregister. If this parameter is not passed, all listener callbacks for content switch events on all **Swiper** components are unregistered. |
 
 **Example**
 
@@ -3146,4 +3146,44 @@ Removes the listener callback registered using the **onNavDestinationSizeChangeB
 
 See the example for the [onNavDestinationSizeChangeByUniqueId](#onnavdestinationsizechangebyuniqueid23) API.
 
-<!--no_check-->
+## onNodeSensitiveInput
+
+onNodeSensitiveInput(nodeIdentity: NodeIdentity, callback: NodeSensitiveInputCallback): void
+
+Registers a callback for listening to the touch, mouse, or key input of a specified node and triggers the callback before event distribution. User input, agent input, and agent input blocked by [agentControlMode](arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode) can all trigger the listening. Events whose hit test target is a child node are not reported.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | Yes | Identity of the node to listen to. If the node does not exist, the registration does not take effect. |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | Yes | Callback invoked before event distribution. Multiple callbacks can be registered for the same node. |
+
+## offNodeSensitiveInput
+
+offNodeSensitiveInput(nodeIdentity: NodeIdentity, callback?: NodeSensitiveInputCallback): void
+
+Unregisters the callback for listening to the sensitive input event of the specified node.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | Yes | Node identity. |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | No | Callback to unregister. If no value is not passed, all callbacks for listening to the sensitive input event of the node are unregistered. |

@@ -175,7 +175,7 @@
       <!--DelEnd-->
       - [Focus Event](arkui-ts/ts-universal-focus-event.md)
       - [Hover Event](arkui-ts/ts-universal-events-hover.md)
-      - [Component Keyboard Shortcut Event](arkui-ts/ts-universal-events-keyboardshortcut.md)
+      - [Keyboard Shortcut Event](arkui-ts/ts-universal-events-keyboardshortcut.md)
       - [Keyboard Determination Event](arkui-ts/ts-universal-events-onneedsoftkeyboard.md)
     - Interactive Event Dispatch Control<!--event-dispatch-control-->
       - [Custom Event Interception](arkui-ts/ts-universal-attributes-on-touch-intercept.md)

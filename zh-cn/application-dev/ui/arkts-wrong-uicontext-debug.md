@@ -124,11 +124,11 @@
 **问题现象**
 
 当发生以下问题时，可根据上文的关键日志或异常进行判断：
-1. 使用[setStyledString](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#setstyledstring12)方法设置字体大小时，字体大小未发生预期变化。
+1. 使用[setStyledString()](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#setstyledstring12)方法设置字体大小时，字体大小未发生预期变化。
 2. 使用UIContext成员方法时，界面没有响应或显示异常。
 
 **解决措施**
 
 重新获取有效的UIContext对象。可通过以下方式获取：
-- 使用自定义组件的[getUIContext](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取。
+- 使用自定义组件的[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取。
 - 通过窗口的[getUIContext](../reference/apis-arkui/arkts-apis-window-Window.md#getuicontext10)方法获取。

@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022; @jiyujia926-->
 <!--Tester: @sally__; @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=a27c956231184294eea0c5b016465c01db7db248 translatedAt=2026-11-03T03:17:55.976Z pushedAt=2026-11-13T01:06:00.085Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-11T06:44:49.416Z pushedAt=2026-12-11T08:51:57.186Z nl=1 -->
 
 When you want to set custom properties on a component, you can use the custom property setting feature. These custom properties can be obtained on the FrameNode corresponding to the component, facilitating component management based on the custom properties.
 
@@ -17,7 +17,7 @@ When you want to set custom properties on a component, you can use the custom pr
 
 ## customProperty
 
-customProperty(name: string, value: Optional\<Object>): T
+customProperty(name: string, value: Optional\<Object\>): T
 
 Sets a custom property for this component.
 
@@ -36,7 +36,7 @@ Since API 26.0.0, custom components support setting and reading custom propertie
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | name  | string | Yes  | Name of the custom property.|
-| value  | [Optional](#optionalt)\<Object> | Yes  | Value of the custom property.|
+| value  | [Optional](#optionalt)\<Object\> | Yes   | Value of the custom property. |
 
 **Return value**
 
@@ -45,9 +45,9 @@ Since API 26.0.0, custom components support setting and reading custom propertie
 | T | Current component, which can be used for chained calls. |
 
 
-## Optional\<T>
+## Optional\<T\>
 
-type Optional\<T> = T | undefined
+type Optional\<T\> = T | undefined
 
 Defines the Optional type. The value can be **undefined**.
 

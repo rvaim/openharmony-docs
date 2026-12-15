@@ -67,7 +67,7 @@ status: active
        // 设置dataSrc描述符，通过callback从文件中获取资源，写入buffer中。
        let dataSrc: media.AVDataSrcDescriptor = {
          fileSize: fileSize,
-         callback: (buffer, len: number, pos: number) => {
+         callback: (buffer, len: number, pos?: number) => {
            if (buffer == undefined || len == undefined || pos == undefined) {
              console.error(TAG, `dataSrc callback param invalid`);
              return -1;
@@ -111,7 +111,7 @@ status: active
      // 创建AVMetadataExtractor对象。
      let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
      // 调用setUrlSource设置网络点播媒体资源URL，用来获取在线音视频元数据和在线视频缩略图。
-     let url: string = '/test.mp4';
+     let url: string = 'https://example.com/test.mp4';
      let headers: Record<string, string> = {
        'User-Agent' : 'User-Agent-Value'
      };

@@ -1,4 +1,4 @@
-# 菜单控制（Menu）
+# 菜单控制 (Menu)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @sun-xinyan-->

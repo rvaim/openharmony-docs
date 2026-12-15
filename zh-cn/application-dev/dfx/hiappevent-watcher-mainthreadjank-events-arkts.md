@@ -128,45 +128,48 @@
 
    编辑工程中的“entry > src > main > ets  > pages> Index.ets”文件，本示例中设置一个customSample的Button控件，在onClick中实现自定义设置采样栈参数代码，示例代码如下：
 
-   引入头文件。
-    <!-- @[MainThreadJankEvent_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->    
-    
-    ``` TypeScript
-    import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
-    ```
+   导入依赖模块。
+
+   <!-- @[MainThreadJankEvent_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
+   ```
 
    自定义设置采样栈参数。
 
-    <!-- @[MainThreadJank_Set_Event_Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
-    
-    ``` TypeScript
-    Button("customSample", { stateEffect:true, type: ButtonType.Capsule})
-      .width('75%')
-      .height(50)
-      .margin(15)
-      .fontSize(20)
-      .fontWeight(FontWeight.Bold)
-      .onClick(() => {
-        // 在按钮点击函数中进行事件打点，以记录按钮点击事件
-        let params: Record<string, hiAppEvent.ParamType> = {
-          // 事件类型定义， 0-默认值，1-只采样栈 2-只收集trace
-          "log_type": "1",
-          // 超时时间 & 采样间隔
-          "sample_interval": "100",
-          // 忽略启动开始时间
-          "ignore_startup_time": "11",
-          // 采样次数
-          "sample_count": "21",
-          // 事件上报次数定义
-          "report_times_per_app": "3"
-        };
-        hiAppEvent.setEventConfig(hiAppEvent.event.MAIN_THREAD_JANK, params).then(() => {
-          hilog.info(0x0000, 'testTag', `HiAppEvent success to set event params.`)
-        }).catch((err: BusinessError) => {
-          hilog.error(0x0000, 'testTag', `HiAppEvent err.code: ${err.code}, err.message: ${err.message}`)
-        });
-      })
-    ```
+   <!-- @[MainThreadJank_Set_Event_Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   Button('customSample')
+     .type(ButtonType.Capsule)
+     .margin({
+       top: 20
+     })
+     .backgroundColor('#0D9FFB')
+     .width('80%')
+     .height('5%')
+     .onClick(() => {
+     // 在按钮点击函数中进行事件打点，以记录按钮点击事件
+       let params: Record<string, hiAppEvent.ParamType> = {
+         // 事件类型定义， 0-默认值，1-只采样栈 2-只收集trace
+         'log_type': '1',
+         // 超时时间 & 采样间隔
+         'sample_interval': '100',
+         // 忽略启动开始时间
+         'ignore_startup_time': '11',
+         // 采样次数
+         'sample_count': '21',
+         // 事件上报次数定义
+         'report_times_per_app': '3'
+       };
+       hiAppEvent.setEventConfig(hiAppEvent.event.MAIN_THREAD_JANK, params).then(() => {
+         hilog.info(0x0000, 'testTag', `HiAppEvent success to set event params.`)
+       }).catch((err: BusinessError) => {
+         hilog.error(0x0000, 'testTag', `HiAppEvent err.code: ${err.code}, err.message: ${err.message}`)
+       });
+     })
+   ```
 
    触发150ms超时事件。
 
@@ -223,7 +226,7 @@
    > 若开发者使用setEventConfig接口设置自定义设置采样栈参数，系统将**在开发者设定的ignore_startup_time时间后，开始主线程超时事件检测**。
 
    主线程超时触发的条件：在检测任务的间隔内，检测到连续两次超时事件后，才会开启采集堆栈。
-  
+
    用户可以快速点击2~3次触发超时的按钮（如：timeOut350、timeOut150或timeOut500三种不同卡顿场景的按钮），以触发主线程超时事件。
 
 ### 验证观察者是否订阅到主线程超时事件
@@ -233,20 +236,20 @@
    主线程超时事件采样栈示例：
 
    ```text
-    HiAppEvent eventInfo.domain=OS
-    HiAppEvent eventInfo.name=MAIN_THREAD_JANK
-    HiAppEvent eventInfo.eventType=1
-    HiAppEvent eventInfo.params.time=1717593620518
-    HiAppEvent eventInfo.params.bundle_version=1.0.0
-    HiAppEvent eventInfo.params.bundle_name=com.example.main_thread_jank
-    HiAppEvent eventInfo.params.pid=40986
-    HiAppEvent eventInfo.params.uid=20020150
-    HiAppEvent eventInfo.params.begin_time=1717593620016
-    HiAppEvent eventInfo.params.end_time=1717593620518
-    HiAppEvent eventInfo.params.external_log=["/data/storage/el2/log/watchdog/MAIN_THREAD_JANK_20240613211739_40986.XXX"]
-    HiAppEvent eventInfo.params.log_over_limit=false
-    HiAppEvent eventInfo.params.app_start_jiffies_time=XXXX
-    HiAppEvent eventInfo.params.heaviest_stack=XXXX
+   HiAppEvent eventInfo.domain=OS
+   HiAppEvent eventInfo.name=MAIN_THREAD_JANK
+   HiAppEvent eventInfo.eventType=1
+   HiAppEvent eventInfo.params.time=1717593620518
+   HiAppEvent eventInfo.params.bundle_version=1.0.0
+   HiAppEvent eventInfo.params.bundle_name=com.example.main_thread_jank
+   HiAppEvent eventInfo.params.pid=40986
+   HiAppEvent eventInfo.params.uid=20020150
+   HiAppEvent eventInfo.params.begin_time=1717593620016
+   HiAppEvent eventInfo.params.end_time=1717593620518
+   HiAppEvent eventInfo.params.external_log=["/data/storage/el2/log/watchdog/MAIN_THREAD_JANK_20240613211739_40986.XXX"]
+   HiAppEvent eventInfo.params.log_over_limit=false
+   HiAppEvent eventInfo.params.app_start_jiffies_time=XXXX
+   HiAppEvent eventInfo.params.heaviest_stack=XXXX
    ```
 
    主线程超时事件采样trace，与采样栈的结果大致相同，不同的地方：

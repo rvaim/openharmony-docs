@@ -26,7 +26,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 1. 指定密钥别名，密钥别名命名规范参考[密钥生成介绍及算法规格](huks-key-generation-overview.md)。
 
-2. 初始化密钥属性集。需要添加群组密钥标签[OH_HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)、[OH_HUKS_TAG_KEY_OVERRIDE](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，避免密钥被覆盖。
+2. 初始化密钥属性集。需要添加群组密钥标签[OH_HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，推荐使用[OH_HUKS_TAG_KEY_OVERRIDE](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，避免密钥被覆盖。
 
 3. 调用[OH_Huks_GenerateKeyItem](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_generatekeyitem)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
@@ -63,8 +63,6 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 2. 调用[OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置。需要添加群组密钥标签[OH_HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)。
 
 3. 调用[OH_Huks_DeleteKeyItem](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_deletekeyitem)删除密钥，具体请参考[密钥删除](huks-delete-key-ndk.md)。
-
-当密钥废弃不用时，需要调用OH_Huks_DeleteKeyItem删除密钥，具体请参考[密钥删除](huks-delete-key-ndk.md)。
 
 ### 开发示例
 
@@ -701,7 +699,7 @@ OH_Huks_Result InitParamSet(struct OH_Huks_ParamSet **paramSet, const struct OH_
 static const uint32_t DERIVE_KEY_SIZE_32 = 32;
 static const uint32_t DERIVE_KEY_SIZE_256 = 256;
 static const uint32_t DERIVE_KEY_ITERATION = 10000;
-static const uint32_t SALT_SIZE = 7;
+static const uint32_t SALT_SIZE = 8;
 static const char DERIVE_KEY_SALT[SALT_SIZE] = "mysalt1";
 static struct OH_Huks_Blob g_deriveKeyAlias = {(uint32_t)strlen("test_derive"), (uint8_t *)"test_derive"};
 static struct OH_Huks_Blob g_group = {(uint32_t)strlen("ohos.test.group"), (uint8_t *)"ohos.test.group"};
