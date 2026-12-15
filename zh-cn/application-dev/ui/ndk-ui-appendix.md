@@ -690,14 +690,14 @@
 | 标签和操作文字 | 可采集[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)的按钮文字、Chip的标签、ComposeListItem的标题和描述，以及[MenuItem](../reference/apis-arkui/arkui-ts/ts-basic-components-menuitem.md)的内容和辅助文本。 |
 | 导航和页签 | 可采集[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)和NavDestination的标题、菜单和工具栏文字，以及Tabs的页签文字。[ComposeTitleBar](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)的菜单项`label`可采集。[TabTitleBar](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-TabTitleBar.md)可采集页签标题，但不返回菜单图标的说明文字`label`。 |
 | 选项和候选值 | [Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md)可返回当前显示值和已展开的选项文字。DatePicker、TimePicker和TextPicker可返回多项候选文字，不能仅凭文本项顺序判断当前选中值。例如，日期选择器可能同时返回多个月份的文字。 |
-| 组件生成的文字 | 可采集Badge显示的计数文本（如`12+`）、TextClock和TextTimer显示的格式化时间，以及[Progress](../reference/apis-arkui/arkui-ts/ts-basic-components-progress.md)显示的百分比（如`37%`）。[Slider](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md#showtips)的提示气泡显示时，可采集自定义提示文字或默认百分比（如`47%`）。 |
+| 组件生成的文字 | 可采集Badge显示的计数文本（如`12+`）、TextClock和TextTimer显示的格式化时间，以及[Progress](../reference/apis-arkui/arkui-ts/ts-basic-components-progress.md)显示的百分比（如`37%`）。Slider通过[showTips](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md#showtips)显示提示气泡时，可采集自定义提示文字或默认百分比（如`47%`）。 |
 | 容器和自定义内容 | 可采集List、Grid、WaterFlow等容器中的文字，包括列表分组头部、尾部和侧滑操作区中的文字。通过自定义构建函数或`contentModifier`添加的Text也可采集，例如[Gauge](../reference/apis-arkui/arkui-ts/ts-basic-components-gauge.md)的自定义描述和[Checkbox](../reference/apis-arkui/arkui-ts/ts-basic-components-checkbox.md)的自定义指示器文本。 |
 | 背景和浮层 | 使用[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)或[overlay](../reference/apis-arkui/arkui-ts/ts-universal-attributes-overlay.md#overlay)添加的Text可作为单独的文本项返回。给`overlay`直接传入字符串时，若组件有正文，正文和浮层文字会出现在同一个`content`中，以换行符分隔。没有正文的Blank、图形组件和XComponent也可返回浮层文字。 |
-| 菜单、弹窗和提示 | 与目标UI实例关联的菜单、弹窗、半模态和全屏模态页面显示时，可采集其中的标题、正文、按钮文字和自定义文本。例如，按钮绑定的[气泡提示](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)展开后，提示消息和气泡中的按钮文字均可采集。 |
+| 菜单、弹窗和提示 | 与目标UI实例关联的菜单、弹窗、半模态和全屏模态页面显示时，可采集其中的标题、正文、按钮文字和自定义文本。例如，按钮通过[bindPopup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)绑定的气泡提示展开后，提示消息和气泡中的按钮文字均可采集。 |
 
 > **说明**
 >
-> Text使用[textCase](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#textcase)显示大写字母时，采集结果仍可能保留原始大小写。即使页面上只显示了部分文字或使用了[隐私遮罩](../reference/apis-arkui/arkui-ts/ts-universal-attributes-obscured.md#obscured)，采集结果也可能包含完整文本。保存或记录采集结果前，请检查其中是否包含敏感信息。
+> Text使用[textCase](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#textcase)显示大写字母时，采集结果仍可能保留原始大小写。即使页面上只显示了部分文字或通过[obscured](../reference/apis-arkui/arkui-ts/ts-universal-attributes-obscured.md#obscured)设置了隐私遮罩，采集结果也可能包含完整文本。保存或记录采集结果前，请检查其中是否包含敏感信息。
 
 ### 输入和编辑组件
 

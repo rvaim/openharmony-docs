@@ -44,7 +44,7 @@
 
 1. 同步采集页面文本。
 
-   示例函数`CollectPageText`使用目标页面的上下文句柄`context`发起采集。调用前将输出指针`pageText`初始化为`nullptr`。采集失败时直接返回[错误码](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)，成功时调用步骤2中的`ReadAndReleasePageText`读取并释放结果。
+   示例函数`CollectPageText`使用目标页面的上下文句柄`context`发起采集。调用前将输出指针`pageText`初始化为`nullptr`。采集失败时直接返回[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)中定义的错误码，成功时调用步骤2中的`ReadAndReleasePageText`读取并释放结果。
 
    <!-- @[ui_agent_get_page_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
 
