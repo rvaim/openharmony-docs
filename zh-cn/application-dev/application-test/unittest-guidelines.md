@@ -708,7 +708,7 @@ ArgumentMatchers用于用户自定义函数参数，当开发者想基于某类�
 
 | 接口名 | 功能说明    |
 | --- |--------------|
-| matchRegexs | 设定用户传任何符合正则表达式验证的参数，执行的结果都是预期的值，使用ArgumentMatchers.matchRegexs(Regex)方式调用。 |
+| matchRegexs | 设定用户传任何符合正则表达式验证的参数，执行的结果都是预期的值，使用ArgumentMatchers.matchRegexs(RegExp)方式调用。 |
 | notMatchRegexs | 设定用户传任何不符合正则表达式验证的参数，执行的结果都是预期的值，使用ArgumentMatchers.notMatchRegexs(RegExp)方式调用。<br/> **说明**：从@ohos/hypium 1.0.28版本开始支持。 |
 | containSubstring | 设定用户传任何包含特定子串的字符串参数，执行的结果都是预期的值，使用ArgumentMatchers.containSubstring(subString)方式调用。<br/> **说明**：从@ohos/hypium 1.0.28版本开始支持。 |
 | notContainSubstring | 设定用户传任何不包含特定子串的字符串参数，执行的结果都是预期的值，使用ArgumentMatchers.notContainSubstring(subString)方式调用。<br/> **说明**：从@ohos/hypium 1.0.28版本开始支持。 |
