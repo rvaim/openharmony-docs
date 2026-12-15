@@ -2,12 +2,12 @@
 <!--Kit: Notification Kit-->
 <!--Subsystem: Notification-->
 <!--Owner: @HuYueRong-->
-<!--Designer: @dongqingran-->
+<!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=4bb0b56d7d67b2ab3ff0955bce487aba3399fade translatedAt=2026-09-29T11:05:03.540Z pushedAt=2026-09-30T06:54:38.646Z -->
+<!-- md-trans-meta sourceCommit=edb3320883312065400f235e58876baeb51eff57 translatedAt=2026-12-10T08:26:18.981Z nl=1 -->
 
-The system provides APIs for setting the notification badge, which is displayed in the upper right corner of the application icon on the home screen to notify the user of the count of unread notifications.
+The system provides APIs to set and query the notification badge. The badge displays the number of unread notifications in the upper right corner of the application icon on the home screen.
 
 When a new notification arrives, the count on the badge is incremented by 1.
 
@@ -26,16 +26,19 @@ When the badge count is set to a value less than or equal to 0, the badge is cle
 
 - To decrease the count on the badge, call the [setBadgeNumber()](../reference/apis-notification-kit/js-apis-notificationManager.md#notificationmanagersetbadgenumber10) API.
 
+- To get the badge count displayed on the current application's home screen icon, call [getBadgeNumber()](../reference/apis-notification-kit/js-apis-notificationManager.md#notificationmanagergetbadgenumber22). The result is independent of whether notifications or home screen badges are enabled.
+
   | **API**| **Description**|
   | -------- | -------- |
   | setBadgeNumber(badgeNumber: number): Promise\<void\> | Sets the number count on the badge.|
+  | getBadgeNumber(): Promise\<number\> | Obtains the current application's badge count. |
 
 
 ## How to Develop
 
 1. Import the **NotificationManager** module.
 
-   <!-- @[manage_notification_badges_header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Notification-Kit/Notification/entry/src/main/ets/filemanager/ManageNotificationBadges.ets) -->    
+   <!-- @[manage_notification_badges_header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Notification-Kit/Notification/entry/src/main/ets/filemanager/ManageNotificationBadges.ets) -->
    
    ``` TypeScript
    import { notificationManager } from '@kit.NotificationKit';
@@ -77,6 +80,21 @@ When the badge count is set to a value less than or equal to 0, the badge is cle
    }).catch((err: BusinessError) => {
      hilog.error(DOMAIN_NUMBER, TAG,
        `Failed to set badge number. Code is ${err.code}, message is ${err.message}`);
+   });
+   ```
+
+4. Get the count on the badge.
+
+   Call **getBadgeNumber** to get the count displayed on the current application's home screen icon.
+
+   <!-- @[get_badge_count](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Notification-Kit/Notification/entry/src/main/ets/filemanager/ManageNotificationBadges.ets) -->
+   
+   ``` TypeScript
+   notificationManager.getBadgeNumber().then((data: number) => {
+     hilog.info(DOMAIN_NUMBER, TAG, `Succeeded in getting badge number, badgeNumber is ${data}`);
+   }).catch((err: BusinessError) => {
+     hilog.error(DOMAIN_NUMBER, TAG,
+       `Failed to get badge number. Code is ${err.code}, message is ${err.message}`);
    });
    ```
 

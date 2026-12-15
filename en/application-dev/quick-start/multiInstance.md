@@ -1,10 +1,18 @@
+---
+kits: ["Ability Kit"]
+description: "Describes how a 2-in-1 device runs multiple processes of the same app so that users can sign in to multiple accounts while instances share data. Configure multiAppMode in app.json5."
+keywords: [app multi-instance, multiAppMode, multiInstance, multiple processes, multiple accounts, 2-in-1 device, app.json5, home screen icon, data sharing]
+doctype: guide
+status: active
+---
 # Creating an Application Multi-Instance
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Multi-instance allows an application to run on multiple processes so that a user can log in multiple accounts and run the application at the same time without affecting each other. For example, a user can run several social accounts, or primary and secondary game accounts simultaneously without frequent log-in and log-out.
 

@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口创建和销毁ArkTS运行时环境，通过napi_create_ark_runtime在新线程中创建独立运行时并加载ArkTS模块，适用于需要多运行时环境的场景。"
 keywords: [Node-API, ArkTS运行时, napi_create_ark_runtime, napi_destroy_ark_runtime, 运行时环境, 线程创建, 模块加载]
 doctype: guide
@@ -94,7 +94,7 @@ status: active
       .reserved = { 0 },
   };
 
-  extern "C" __attribute__((constructor)) void RegisterQueueWorkModule()
+  extern "C" __attribute__((constructor)) void RegisterEntryModule()
   {
       napi_module_register(&nativeModule);
   }
@@ -130,7 +130,7 @@ status: active
       ret = napi_load_module_with_info(env, "entry/src/main/ets/pages/ObjectUtils", "com.example.myapplication/entry",
                                        &objUtils);
       if (ret != napi_ok) {
-          OH_LOG_INFO(LOG_APP, "Failed to load module");
+          OH_LOG_ERROR(LOG_APP, "Failed to load module");
           napi_close_handle_scope(env, scope);
           napi_destroy_ark_runtime(&env);
           return nullptr;
@@ -156,7 +156,7 @@ status: active
       // 4. 销毁ArkTS环境
       ret = napi_destroy_ark_runtime(&env);
       if (ret != napi_ok) {
-          OH_LOG_INFO(LOG_APP, "Failed to destroy ark runtime");
+          OH_LOG_ERROR(LOG_APP, "Failed to destroy ark runtime");
       }
   
       return nullptr;
@@ -171,7 +171,7 @@ status: active
   }
   ```
 
-- ArkTS导入头文件
+- ArkTS导入模块
   ``` TypeScript
   import testNapi from 'libentry.so';
   ```

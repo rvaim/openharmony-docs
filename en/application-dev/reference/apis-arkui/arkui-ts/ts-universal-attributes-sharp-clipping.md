@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=39ca26def5c22dc659f3dc0b76ef62a29421e77a translatedAt=2026-09-02T12:08:22.466Z -->
+<!-- md-trans-meta sourceCommit=efbd5272bd3f1dd083655cf7e5a18c6725a8427f translatedAt=2026-12-11T06:45:03.059Z pushedAt=2026-12-11T08:51:57.190Z nl=1 -->
 
 Shape clipping changes the visible portion of a component through clipping or masking.
 
@@ -71,7 +71,7 @@ clip(value: boolean | CircleAttribute | EllipseAttribute | PathAttribute | RectA
 
 Clips the current component based on the specified shape, or sets whether to clip based on the edge contour of the current component.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 7 and deprecated since API version 12. You are advised to use [clipShape](#clipshape12) instead.
 
@@ -99,7 +99,7 @@ clipShape(value: CircleShape | EllipseShape | PathShape | RectShape): T
 
 Clips the current component based on the specified shape (which may contain position information), clipping away the areas of the component that extend beyond the shape so that they become invisible. Unlike [maskShape](#maskshape12), **clipShape** clips away the areas of the component that extend beyond the shape (making them invisible), whereas **maskShape** overlays a mask layer of the specified shape on the component.
 
-> **NOTE** 
+> **NOTE**  
 >
 > Different shapes support different ranges of attributes. A path is one type of shape, along with others like ellipses and rectangles.
 >
@@ -133,7 +133,7 @@ clipShape(shape: Optional\<CircleShape | EllipseShape | PathShape | RectShape>):
 
 Clips this component according to the specified shape (which may include position information). Compared with [clipShape<sup>12+</sup>](#clipshape12), this API supports the **undefined** type.
 
-> **NOTE** 
+> **NOTE**  
 >
 > Different shapes support different ranges of attributes. A path is one type of shape, along with others like ellipses and rectangles.
 >
@@ -153,11 +153,47 @@ Clips this component according to the specified shape (which may include positio
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| shape  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[CircleShape](#circleshape12)&nbsp;\|&nbsp;[EllipseShape](#ellipseshape12)&nbsp;\|&nbsp;[PathShape](#pathshape12)&nbsp;\|&nbsp;[RectShape](#rectshape12)> | Yes   | The parameter is a component of the corresponding type, which clips the current component according to the specified shape (the shape can contain position information).<br>**Note:** Clipping does not prevent the clipped area from responding to bound gesture events.<br>When the value of shape is undefined, the mask with the specified shape is removed. |
+| shape  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[CircleShape](#circleshape12)&nbsp;\|&nbsp;[EllipseShape](#ellipseshape12)&nbsp;\|&nbsp;[PathShape](#pathshape12)&nbsp;\|&nbsp;[RectShape](#rectshape12)> | Yes   | Shape by which the component is to be clipped (the shape may include position information).<br>**Note:** Clipping does not cause the clipped region to be unable to respond to bound gesture events.<br>When the value of **shape** is **undefined**, the clipping with the specified shape is removed. |
 
 **Return value**
 
 | Type  | Description                    |
+| ------ | ------------------------ |
+| T | Current component, used for chained calls. |
+
+## clipShape
+
+clipShape(shape: Optional\<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T
+
+Clips the current component according to the specified shape (a shape can contain position information). Compared with [clipShape<sup>18+</sup>](#clipshape18), this API adds support for the [AnimatableRectShape](../js-apis-arkui-shape.md#animatablerectshape) type. Updating **shape** to a different **AnimatableRectShape** object within the [animateTo](../arkts-apis-uicontext-uicontext.md#animateto) or [animation](ts-animatorproperty.md#animation) closure implements the transition animation of the width, height, and rounded corners. Directly updating the parameters of an existing object will not produce a transition animation.
+
+> **NOTE**  
+>
+> - Only switching between two different **AnimatableRectShape** objects supports the transition animation. Switching between an **AnimatableRectShape** object and another shape object, or updating the parameters within an **AnimatableRectShape** object, does not support the transition animation.
+>
+> - Different shapes support different property ranges. A path is a type of shape, and there are also shapes such as an ellipse and a rectangle.
+>
+> - The path shape does not support setting the width and height. For the properties supported by a specific shape, refer to the specific [shape](../js-apis-arkui-shape.md) document.
+>
+> - The [fill](../js-apis-arkui-shape.md#fill) property in a shape does not take effect on the **clipShape** API.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type                                                         | Mandatory | Description                                                         |
+| ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| shape  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[CircleShape](#circleshape12)&nbsp;\|&nbsp;[EllipseShape](#ellipseshape12)&nbsp;\|&nbsp;[PathShape](#pathshape12)&nbsp;\|&nbsp;[RectShape](#rectshape12)&nbsp;\|&nbsp;[AnimatableRectShape](#animatablerectshape)> | Yes   | Shape according to which the component is clipped (a shape can contain position information).<br>**NOTE**<br>Clipping does not cause the clipped area to fail to respond to bound gesture events.<br>When the value of **shape** is **undefined**, restore to no clipping with the specified shape. |
+
+**Return value**
+
+| Type   | Description                     |
 | ------ | ------------------------ |
 | T | Current component, used for chained calls. |
 
@@ -233,6 +269,24 @@ Defines the RectShape type.
 | ------ | ------------------------ |
 | import('../api/@ohos.arkui.shape').[RectShape](../js-apis-arkui-shape.md#rectshape) | Rectangular shape. |
 
+## AnimatableRectShape
+
+type AnimatableRectShape = import('../api/@ohos.arkui.shape').AnimatableRectShape
+
+Imports the **AnimatableRectShape** type object.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Type   | Description                     |
+| ------ | ------------------------ |
+| import('../api/@ohos.arkui.shape').[AnimatableRectShape](../js-apis-arkui-shape.md#animatablerectshape) | Rectangle shape that supports animation. |
+
 ## mask<sup>12+</sup>
 
 mask(value: ProgressMask): T
@@ -273,7 +327,7 @@ Adds a mask with adjustable progress to the component. The mask is overlaid on t
 
 | Name| Type                                                        | Mandatory| Description                            |
 | ------ | ------------------------------------------------------------ | ---- | -------------------------------- |
-| mask | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ProgressMask](#progressmask10)> | Yes | Adds a mask to the current component that allows dynamically setting the progress and color. The maximum value (total) of the mask is set when the ProgressMask object is constructed and cannot be dynamically modified. You can call updateProgress() of the ProgressMask object to update the progress value, updateColor() to update the color, and enableBreathingAnimation() to enable or disable the breathing halo animation.<br>When the value of mask is undefined, the no-progress mask effect is restored. |
+| mask | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ProgressMask](#progressmask10)> | Yes | Adds a mask to the current component that allows dynamically setting the progress and color. The maximum value (total) of the mask is set when the ProgressMask object is constructed and cannot be dynamically modified. You can call updateProgress() of the ProgressMask object to update the progress value, updateColor() to update the color, and enableBreathingAnimation() to enable or disable the breathing animation.<br>When the value of mask is undefined, the no-progress mask effect is restored. |
 
 **Return value**
 
@@ -287,7 +341,7 @@ mask(value: CircleAttribute | EllipseAttribute | PathAttribute | RectAttribute |
 
 Adds a mask of the specified shape or adjustable progress to the component.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 7 and deprecated since API version 12. You are advised to use [maskShape](#maskshape12) instead.
 
@@ -455,7 +509,7 @@ Updates the color of the progress mask.
 
 enableBreathingAnimation(value: boolean): void
 
-Switch for the breathing glow animation when the progress is full. When enabled, a periodic brightening and dimming glow effect appears at the mask edge when the progress is full. When not set, the breathing glow animation is disabled by default.
+Switch for the breathing animation when the progress is full. When enabled, a periodic brightening and dimming glow effect appears at the mask edge when the progress is full. When not set, the breathing animation is disabled by default.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -467,10 +521,10 @@ Switch for the breathing glow animation when the progress is full. When enabled,
 
 | Name| Type                                  | Mandatory| Description        |
 | ------ | ------------------------------------------ | ---- | ---------------- |
-| value  | boolean | Yes   | Whether to enable the breathing halo animation when the progress is full.<br>true: enables the breathing halo animation.<br>false: disables the breathing halo animation. |
+| value  | boolean | Yes   | Whether to enable the breathing animation when the progress is full.<br>true: enables the breathing animation.<br>false: disables the breathing animation. |
 
 
-## Example
+## Examples
 
 ### Example 1: Using Different Clipping Attributes
 
@@ -588,3 +642,4 @@ struct ProgressMaskExample {
 ```
 
 ![progressMask](figures/progressMask.gif)
+<!--no_check-->

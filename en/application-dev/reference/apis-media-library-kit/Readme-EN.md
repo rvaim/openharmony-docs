@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=f7e8c3c2c9aa85bf432d5ecee9e32223a646fd99 translatedAt=2026-12-09T07:53:59.428Z pushedAt=2026-12-09T08:18:12.257Z nl=1 -->
 
 - ArkTS APIs<!--media-library-arkts-->
   - @ohos.file.photoAccessHelper (Album Management)<!--js-apis-photoaccesshelper-->
@@ -12,7 +13,9 @@
     - [Functions](arkts-apis-photoAccessHelper-f.md)
     - [Class (MediaAlbumChangeRequest)](arkts-apis-photoAccessHelper-MediaAlbumChangeRequest.md)
     - [Class (MediaAssetChangeRequest)](arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md)
+    - [Class (MediaAssetsChangeRequest)](arkts-apis-photoAccessHelper-MediaAssetsChangeRequest.md)
     - [Class (MediaAssetManager)](arkts-apis-photoAccessHelper-MediaAssetManager.md)
+    - [Class (SingleFileMovingPhotoUtil)](arkts-apis-photoAccessHelper-SingleFileMovingPhotoUtil.md)
     - [Class (PhotoViewPicker)](arkts-apis-photoAccessHelper-PhotoViewPicker.md)
     - [Classes (Others)](arkts-apis-photoAccessHelper-class.md)
     - [Interface (AbsAlbum)](arkts-apis-photoAccessHelper-AbsAlbum.md)
@@ -59,3 +62,4 @@
     - [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md)
 - Error Codes<!--media-library-errcode-->
   - [Media Library Error Codes](errorcode-medialibrary.md)
+

@@ -2,10 +2,10 @@
 <!--Kit: Notification Kit-->
 <!--Subsystem: Notification-->
 <!--Owner: @HuYueRong-->
-<!--Designer: @dongqingran-->
+<!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=a56d795a51f9068e61c2cc2726ea675f5d93d82a translatedAt=2026-09-29T11:05:55.812Z pushedAt=2026-09-30T06:55:09.746Z -->
+<!-- md-trans-meta sourceCommit=edb3320883312065400f235e58876baeb51eff57 translatedAt=2026-12-10T08:26:18.981Z nl=1 -->
 
 When a user taps a notification to bring the application to the foreground, the application may cancel one, multiple, or all notifications.
 
@@ -55,6 +55,24 @@ The following describes how to cancel a text notification. This procedure is app
    ``` TypeScript
    // After the application is started in the foreground and the message is viewed, call this API to cancel the notification.
    notificationManager.cancel(1, (err: BusinessError) => {
+     if (err) {
+       hilog.error(DOMAIN_NUMBER, TAG,
+         `Failed to cancel notification. Code is ${err.code}, message is ${err.message}`);
+       return;
+     }
+     hilog.info(DOMAIN_NUMBER, TAG, 'Succeeded in canceling notification.');
+   });
+   ```
+
+4. Cancel all notifications.
+
+   Call **cancelAll** to cancel all notifications published by the application at once. For example, call it after the user opens the application's message list and reads all messages.
+
+   <!-- @[cancel_all_notification_content](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Notification-Kit/Notification/entry/src/main/ets/filemanager/CancelNotification.ets) -->
+   
+   ``` TypeScript
+   // Cancel all notifications published by the application.
+   notificationManager.cancelAll((err: BusinessError) => {
      if (err) {
        hilog.error(DOMAIN_NUMBER, TAG,
          `Failed to cancel notification. Code is ${err.code}, message is ${err.message}`);

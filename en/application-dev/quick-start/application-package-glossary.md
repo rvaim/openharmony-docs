@@ -1,73 +1,80 @@
+---
+kits: ["Ability Kit"]
+description: "Defines application package terminology in alphabetical order, including App Pack, Bundle, HAP, HAR, HSP, Module, and integrated HSP."
+keywords: [App Pack, Bundle, HAP, HAR, HSP, Module, integrated HSP, bm]
+doctype: glossary
+status: active
+---
 # Application Package Glossary
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=a7d51ef0abd839b7c37f5201782624f20b7d154b translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 ## A
 
-### APP 
+### Application Package (App Pack)
 
-To release an application to AppGallery, the bundle must be packaged into an .app file, that is, an Application Package (App Pack).
+When an app is released to the AppGallery, it must be packaged into a file with the .app file extension for release. This .app file is called an Application Package (App Pack), which contains all HAP and HSP files of the app as well as the pack.info description file, and serves as the basic unit for release.
+
+## B
+
+### Boot on Pseudo Data (BOPD)
+
+An abnormal device mode used to create a virtual data partition for emergency backup and data recovery when the device cannot start normally.
+
+### Bundle
+
+The collection of all HAP and HSP files in an app. Its bundleName is the unique identifier of the app. A Bundle is packaged into an App Pack before being released to the AppGallery.
+
+### Bundle Manager (bm)
+
+A command-line tool for app package management. It supports operations such as installing, uninstalling, and querying apps.
 
 ## E
 
-### ExtensionAbility 
+### Entry UIAbility
 
-A component that provides extension abilities for specific scenarios (such as service widgets and input methods) in the stage model.
-
-## F
-
-### FA 
-
-Feature Ability, an ability with a UI to interact with users in the FA model.
-
-### FA model
-
-It is the only application development model supported by API version 8 and earlier. Now, the stage model is recommended for application development.
+A UIAbility whose entities under the skills tag contain `"entity.system.home"` and whose actions contain `"ohos.want.action.home"`. It serves as the entry component of an app.
 
 ## H
 
-### HAP 
+### Harmony Ability Package (HAP)
 
-Harmony Ability Package, released with the file name extension .hap, contains all content of an application, including code, resources, third-party libraries, and an application configuration file.
+The basic unit for app installation and running. A HAP file contains all content of an app, including code, resources, third-party libraries, and configuration files, with the .hap file extension. It is classified into entry and feature types and supports independent installation and running.
 
-### HAR 
+### Harmony Archive (HAR)
 
-HarmonyOS Archive, released with the file name extension .har, is a static shared package and can be reused in the compilation state. It can contain code, C++ libraries, resources, and configuration files, and is used to share code and resources.
+A static shared package used for reuse in the compilation state. It can contain code, C++ libraries, resources, and configuration files, with the .har file extension, and is used to share code and resources. It supports sharing within an app and can also be published to OHPM for use by other apps. However, referencing it from multiple packages causes duplicate copies of code and resources.
 
-### HSP 
+### Harmony Shared Package (HSP)
 
-Harmony Shared Package, released with the file name extension .hsp, is a dynamic shared package and can be reused during runtime. It can contain code, C++ libraries, resources, and configuration files, and is used to share code and resources.
+A dynamic shared package reused during runtime. It can contain code, C++ libraries, resources, and configuration files, with the .hsp file extension, and is used to share code and resources. Referencing it from multiple packages does not cause duplicate copies, effectively controlling the app package size.
+
+## I
+
+### Integrated HSP
+
+An intermediate compilation artifact of an in-app HSP, used to resolve the strong coupling between the consumer's `bundleName` and the signature. During build and release, it is not coupled with a specific app bundle name. The toolchain supports automatically replacing the bundle name of the integrated HSP with that of the host app.
 
 ## M
 
 ### Module
 
-A module is a part of an application. Each module has an independent module.json5 configuration file. In a project, Entry, Feature, HSP, and HAR are application modules.
-
-## P
-
-### PA
-
-Particle Ability, an ability without a UI in the FA model. PAs are invoked to implement FA functionalities. For example, a PA runs in the background to provide the computing capability or acts as a data warehouse to provide the data access capability.
+A part of an app. Each module has an independent module.json5 configuration file. In a project, Entry, Feature, HSP, and HAR are all app modules and support independent compilation and feature implementation.
 
 ## S
 
-### Stage model
+### Shared Library
 
-Application model available since API version 9. It provides two types of application components: UIAbility and ExtensionAbility. In this model, classes such as **AbilityStage** and **WindowStage** are provided as the stage of application components and windows. That's why it is named stage model.
+A Library-type module that builds into an HSP file. Its code and resources can be compiled independently and reused by multiple modules at runtime.
 
-## U
+### Static Library
 
-### UIAbility
-
-A component in the stage model used to provide UI capabilities for user interaction. If **entities** under the **skills** tag of a UIAbility contains **"entity.system.home"** and **actions** contains **"ohos.want.action.home"**, the UIAbility is also called the entry UIAbility.
-
-<!--Del-->
-## X
+A Library-type module that builds into a HAR file. Its code and resources are compiled together with the consuming module and reused at build time.<!--Del-->
 
 ### System-level HSP
 

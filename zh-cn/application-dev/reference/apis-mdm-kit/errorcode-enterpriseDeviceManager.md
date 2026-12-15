@@ -112,28 +112,26 @@ Failed to deactivate the administrator application of the device.
 2. 检查解除激活时设备管理应用中指定设备管理元能力组件是否激活过。
 3. 检查调用者是否解除激活自身，设备管理器应用不能解除激活其他设备管理器应用。
 
-<!--Del-->
 ## 9200006 指定的用户ID非法
 
 **错误信息**
 
-The specified user ID is invalid.
+The specified account ID is invalid.
 
 **错误描述**
 
-当应用调用接口设置用户策略，指定的user ID不存在、或DA管理器跨用户设置，则会产生此错误码。
+当应用调用接口设置用户策略，指定的account ID不存在，则会产生此错误码。
 
 **可能原因**
 
 该错误码表示指定的用户ID非法，可能原因如下。
-1. 调用接口设置用户策略，指定的user ID不存在。
-2. DA管理器不允许跨用户设置，指定的user ID和调用者user ID不同。
+1. 调用接口设置用户策略，指定的account ID不存在。
+2. 指定的account ID和调用者account ID不同。
 
 **处理步骤**
 
-1. 检查调用接口中指定的user ID是否是有效的user ID。
-2. 检查调用者user ID和指定设置的user ID是否是同一user ID，DA模式下不允许跨用户设置策略。
-<!--DelEnd-->
+1. 检查调用接口中指定的account ID是否是有效的account ID。
+2. 检查调用者account ID和指定设置的account ID是否是同一account ID。
 
 ## 9200007 系统服务工作异常
 
@@ -392,6 +390,24 @@ The policy list has exceeded the limit.
 **处理步骤**
 
 查看策略可设置的最大范围，根据已设置的策略值，调整输入参数，避免超限。
+
+## 9200020 不支持跨用户配置
+
+**错误信息**
+
+Cross-user configuration is not supported.
+
+**错误描述**
+
+传入了不支持跨用户设置的策略项，会产生此错误码。
+
+**可能原因**
+
+通过接口设置或查询不支持跨用户设置的策略项。
+
+**处理步骤**
+
+检查传入的策略项是否支持跨用户设置。
 
 ## 9201001 管理证书失败
 
@@ -656,13 +672,11 @@ Failed to enable or disable the activation lock.
 
 **可能原因**
 
-<!--RP1-->设备不支持激活锁服务。
-<!--RP1End-->
+非PC/2in1企业设备。
 
 **处理步骤**
 
-<!--RP2-->设备不支持激活锁服务。
-<!--RP2End-->
+请检查是否是PC/2in1企业设备。
 
 ## 9201013 快捷栏中的应用数量已到最大值
 
@@ -1427,3 +1441,425 @@ Invalid external storage mount policy.
 **处理步骤**
 
 先将该外置存储设备卸载，再传入相应的挂载策略进行挂载。
+
+## 9201057 认证令牌无效
+
+**错误信息**
+
+Invalid authentication token.
+
+**错误描述**
+
+当传入的认证令牌无效时，会产生此错误码。
+
+**可能原因**
+
+1. 认证令牌已过期。
+2. 认证令牌被篡改或不满足有效格式。
+
+**处理步骤**
+
+1. 认证令牌已过期：请重新调用用户认证模块完成用户认证，获取新的认证令牌后再调用接口。
+2. 认证令牌被篡改或不满足有效格式：请检查传入的认证令牌是否为用户认证模块认证成功后返回的原始令牌。
+
+## 9201058 认证令牌解析时长超出允许范围
+
+**错误信息**
+
+The authentication token parsing duration is out of the allowed range.
+
+**错误描述**
+
+当认证令牌解析时长（即[allowableDuration](js-apis-enterprise-securityManager.md#securitymanagergetcredentialid)）超出允许范围时，会产生此错误码。
+
+**可能原因**
+
+allowableDuration取值超出允许范围。
+
+**处理步骤**
+
+请检查allowableDuration取值，需大于0且小于等于86400000毫秒。
+
+## 9201059 动态USB管控能力未启用
+
+**错误信息**
+
+Failed to set the state because dynamic USB control is not enabled.
+
+**错误描述**
+
+设备管理应用在未启用动态USB管控的情况下调用依赖该能力的接口时，会产生此错误码。
+
+**可能原因**
+
+动态USB管控能力未启用。
+
+**处理步骤**
+
+先通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
+
+## 9201065 DNS缓存不存在
+
+**错误信息**
+
+DNS cache does not exist.
+
+**错误描述**
+
+当清空指定网络的DNS缓存，而该网络当前没有可清除的DNS缓存时，会产生此错误码。
+
+**可能原因**
+
+1. 该网络尚未发生过域名解析，DNS缓存为空。
+2. 该网络的DNS缓存已被清除，重复调用清除接口时无缓存可清。
+
+**处理步骤**
+
+1. 该错误不影响网络正常访问，调用方可忽略。
+2. 检查传入的netId是否为当前有效网络的ID，netId可以通过获取[NetHandle](../apis-network-kit/js-apis-net-connection.md#nethandle)对象中的netId字段来获得。
+
+## 9201066 系统实况窗通知不允许移除
+
+**错误信息**
+
+The system Live View cannot be deleted.
+
+**错误描述**
+
+调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知为系统实况窗类型，受管控删除通道保护，不允许移除。
+
+**可能原因**
+
+传入的hashcode指向系统实况窗类型的通知。
+
+**处理步骤**
+
+系统实况窗类型的通知由系统管理，不支持通过本接口移除。
+
+## 9201067 仅用户可删的通知不允许移除
+
+**错误信息**
+
+Only the user can delete this notification.
+
+**错误描述**
+
+调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知被标记为仅用户可删，受管控删除通道保护，不允许移除。
+
+**可能原因**
+
+通知的发布方将该通知标记为仅允许用户删除。
+
+**处理步骤**
+
+该通知只能由用户手动清除，不支持通过本接口移除。
+
+## 9201068 通知不存在或已失效
+
+**错误信息**
+
+The notification does not exist.
+
+**错误描述**
+
+调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，指定hashcode对应的通知不存在或已失效。
+
+**可能原因**
+
+1. 该通知已被用户或其他应用清除。
+2. 传入的hashcode不是通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调获取的有效标识符。
+
+**处理步骤**
+
+确认hashcode取自最近的[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调。该通知可能已被清除，无需重复删除。
+
+## 9201069 连接AppServiceExtensionAbility失败
+
+**错误信息**
+
+Failed to connect the AppServiceExtensionAbility.
+
+**错误描述**
+
+当跨系统账号连接AppServiceExtensionAbility失败时，会产生此错误码。
+
+**可能原因**
+
+系统内部连接流程执行异常。
+
+**处理步骤**
+
+稍后重试，若仍失败请重启设备后重试。
+
+## 9201070 ability类型不正确
+
+**错误信息**
+
+Incorrect ability type.
+
+**错误描述**
+
+当连接的目标ability类型不是AppServiceExtensionAbility时，会产生此错误码。
+
+**可能原因**
+
+Want中指定的abilityName对应的ability类型不是AppServiceExtensionAbility。
+
+**处理步骤**
+
+检查Want中的abilityName，确保目标ability类型为AppServiceExtensionAbility。
+
+## 9201071 目标ability不可见
+
+**错误信息**
+
+The target ability is invisible.
+
+**错误描述**
+
+当连接的目标ability处于不可见状态时，会产生此错误码。
+
+**可能原因**
+
+目标AppServiceExtensionAbility在module.json5中配置为不可见（visible为false）。
+
+**处理步骤**
+
+检查目标AppServiceExtensionAbility的配置，确保其在module.json5中visible属性设置为true。
+
+## 9201073 无权限访问目标ability
+
+**错误信息**
+
+Permission denied to access the target ability.
+
+**错误描述**
+
+当没有权限访问目标ability时，会产生此错误码。
+
+**可能原因**
+
+目标AppServiceExtensionAbility设置了访问权限限制，调用方不具备所需权限。
+
+**处理步骤**
+
+检查目标AppServiceExtensionAbility的权限配置，确保调用方已获得访问所需的权限。
+
+## 9201074 目标ability未启动时不允许连接
+
+**错误信息**
+
+The target ability has not been started yet.
+
+**错误描述**
+
+当调用方不在目标组件声明的appIdentifierAllowList列表中，且目标ability尚未启动时，不允许连接，会产生此错误码。
+
+**可能原因**
+
+调用方不在目标AppServiceExtensionAbility声明的appIdentifierAllowList列表中，且目标ability未启动。
+
+**处理步骤**
+
+将调用方的appIdentifier添加到目标AppServiceExtensionAbility的appIdentifierAllowList列表中，或确保目标ability已启动后再连接。
+
+## 9201075 目标应用无AppService权限
+
+**错误信息**
+
+The target application does not have the AppService permission.
+
+**错误描述**
+
+当目标应用未申请AppService相关权限时，会产生此错误码。
+
+**可能原因**
+
+目标应用的module.json5中未声明AppService所需的权限。
+
+**处理步骤**
+
+检查目标应用的权限配置，确保已在module.json5中声明AppService所需权限。
+
+## 9201076 隐私空间下不允许跨用户连接AppServiceExtensionAbility
+
+**错误信息**
+
+Cross-user connection to AppServiceExtensionAbility is not allowed in private space.
+
+**错误描述**
+
+在隐私空间场景下跨用户连接AppServiceExtensionAbility时，会产生此错误码。
+
+**可能原因**
+
+当前设备处于隐私空间，系统不允许在隐私空间中进行跨用户连接。
+
+**处理步骤**
+
+避免在隐私空间场景下调用跨系统账号连接接口。
+
+## 9201077 连接不存在
+
+**错误信息**
+
+The connection does not exist.
+
+**错误描述**
+
+当断开连接时传入的connectionId对应的连接不存在时，会产生此错误码。
+
+**可能原因**
+
+1. connectionId无效或已被重复断开。
+2. 连接已被系统自动断开。
+
+**处理步骤**
+
+1. 检查connectionId是否为connectAppServiceExtensionAbilityByOsAccount接口返回的有效值。
+2. 确保未对同一连接重复调用断开接口。
+
+## 9201078 断开AppServiceExtensionAbility连接失败
+
+**错误信息**
+
+Failed to disconnect the AppServiceExtensionAbility.
+
+**错误描述**
+
+当断开与AppServiceExtensionAbility的连接失败时，会产生此错误码。
+
+**可能原因**
+
+1. 目标AppServiceExtensionAbility已异常退出。
+2. 系统内部断开连接流程执行异常。
+
+**处理步骤**
+
+1. 检查目标AppServiceExtensionAbility的运行状态。
+2. 稍后重试，若仍失败请重启设备后重试。
+
+## 9201081 应用清单校验失败
+
+**错误信息**
+
+Manifest verification failed.
+
+**错误描述**
+
+调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，传入的安装清单校验失败，会产生此错误码。
+
+**可能原因**
+
+该错误码表示传入的安装清单未通过校验，可能原因如下。
+
+1. 安装清单内容不符合In-house应用描述文件的格式要求，例如不是合法的JSON5对象、缺少安装所需的应用信息。
+2. 安装清单中的应用信息与待安装的包体不一致，例如清单中记录的应用包名、版本号与安装包的实际信息不匹配。
+3. 安装清单中记录的模块信息与待安装的模块包体不对应，例如模块名称与清单中约定的模块名不一致、清单记录的模块与实际提交的模块不一致。
+4. moduleInfos中传入的模块名称与应用包名全部不对应，安装任务按未传入模块包体处理，改从安装清单中的下载链接获取包体；若该下载同时失败，上报的将是下载链接的问题，而非模块名称不匹配。
+5. 安装清单与安装包不是同一次发布的产物，例如清单生成后包体被重新构建或重新签名。
+
+**处理步骤**
+
+1. 先根据错误描述信息定位具体校验失败项，再针对性排查。
+2. 确认安装清单为按In-house应用描述文件格式组装的合法内容，且安装所需的应用信息完整。
+3. 确认清单中记录的应用包名、版本号与待安装安装包内的应用信息一致；待安装应用的包名以清单内部的app.bundleName字段为准。
+4. 传入moduleInfos时，确认其中每个模块的名称与清单中约定的模块名一一对应，且各模块包体与清单记录匹配。
+5. 已通过moduleInfos传入包体，而错误描述指向安装清单中的下载链接不可用时，优先回查其中的模块名称是否全部不对应，而非排查下载地址。
+6. 确认安装清单与安装包来自同一次发布；包体重新构建或重新签名后，需重新组装安装清单再发起安装。
+
+## 9201082 安装包校验失败
+
+**错误信息**
+
+Installation package verification failed.
+
+**错误描述**
+
+调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，安装包校验失败，会产生此错误码。
+
+**可能原因**
+
+该错误码表示待安装包的完整性校验未通过，可能原因如下。
+
+1. 安装包文件损坏或内容不完整，例如从企业分发源下载或拷贝过程中被截断。
+2. 安装包与安装清单中记录的校验信息不一致，例如清单生成后包体被替换、重新构建或重新签名。
+3. 通过moduleInfos传入的模块包体与安装包不属于同一应用，或模块包体本身不完整。
+
+**处理步骤**
+
+1. 先根据错误描述信息定位校验失败的具体对象，再针对性排查。
+2. 从企业分发源重新获取安装包及各模块包体，确认文件完整、未被截断或改写。
+3. 核对本地包体的摘要值与安装清单中记录的校验信息是否一致，不一致时以清单所对应版本的包体为准。
+4. 确认安装包与各模块包体来自同一次构建发布，避免混用不同版本或不同渠道的产物。
+5. 包体发生变更后，重新组装安装清单并同步更新其中的校验信息，再发起安装。
+
+## 9201083 安装包分发类型校验失败
+
+**错误信息**
+
+Failed to verify the installation package distribution type.
+
+**错误描述**
+
+调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，安装包的分发类型校验失败，会产生此错误码。
+
+**可能原因**
+
+该错误码表示安装包的分发类型与In-house应用的分发方式不匹配，可能原因如下。
+
+1. 安装包Profile签名文件中的分发类型不是In-house应用对应的分发类型，例如使用了其他分发渠道签名的安装包。
+2. 安装包未按In-house方式完成签名，与安装清单中约定的分发形态不一致。
+3. 传入的包体与安装清单中记录的应用不是同一个应用，混用了其他分发渠道的安装包。
+
+**处理步骤**
+
+1. 确认待安装的包体是企业按In-house方式分发、且Profile签名文件中的分发类型与该分发方式匹配的安装包。
+2. 确认传入的包体与安装清单中记录的是同一应用，未混用来自其他分发渠道的包体。
+3. 若包体来自其他分发渠道，请改用In-house分发渠道产出的安装包后重新发起安装。
+
+## 9201084 安装任务创建失败
+
+**错误信息**
+
+Failed to create the installation task.
+
+**错误描述**
+
+调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，已存在相同的安装任务，或设备上已存在相同或更高版本的应用，会产生此错误码。
+
+**可能原因**
+
+该错误码表示安装任务创建失败，可能原因如下。
+
+1. 同一应用的安装任务正在执行中，前一个任务尚未结束，新的安装请求被拒绝。
+2. 设备上已安装相同版本的应用。
+3. 设备上已安装更高版本的应用，待安装版本低于设备上的现有版本。
+4. 短时间内对同一应用重复发起安装调用，多个请求相互冲突。
+
+**处理步骤**
+
+1. 先根据错误描述信息区分是安装任务重复还是版本不满足，再针对性处理。
+2. 安装任务重复时，等待已存在的安装任务执行完成，收到[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)回调后再重新发起安装。
+3. 版本不满足时，确认待安装应用的版本号高于设备上已安装的版本；确需安装低版本时，先卸载设备上已安装的应用再发起安装。
+4. 避免对同一应用并发发起多次安装调用，应待上一次安装结果回调返回后再提交下一次安装。
+
+## 9201080 网卡不存在
+
+**错误信息**
+
+The network interface does not exist.
+
+**错误描述**
+
+调用[networkManager.getNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagergetnetworkinterfacestate)或[networkManager.setNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)时，传入的网络接口名称不存在。
+
+**可能原因**
+
+1. 传入的网络接口名称有误。
+2. 设备上不存在对应的网络接口。
+
+**处理步骤**
+
+1. 确认传入的网络接口名称正确，可以通过get接口查询。
+2. 确认设备存在对应的网络接口。

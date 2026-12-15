@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / Audio and Video Codec Services"]
+description: "Describes intelligent smooth high-speed playback decoding, which uses motion vectors and a human perception model to discard non-key frames with low perceptual weights before decoding, reducing decoding and rendering loads during high-speed playback. Supports adaptive, full passthrough, and uniform frame retention modes."
+keywords: [intelligent smooth high-speed playback decoding, motion vectors, frame retention modes, adaptive, uniform, high-speed playback, load and temperature reduction, decoding performance optimization]
+doctype: guide
+status: active
+---
+
 # Intelligent Smooth High-Speed Playback Decoding
 
 <!--Kit: AVCodec Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8d7339f7f68611cdea74d68ec9cdc200bbdc0fc4 translatedAt=2026-10-22T04:19:56.006Z pushedAt=2026-10-22T13:51:17.627Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1f7bfa6dfd09fece880b1626681f2383d60167f7 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 ## Overview
 
@@ -45,12 +53,12 @@ This capability takes effect only after you actively deliver the configuration. 
 3. **OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO (retention ratio)**
    - Type: `double`
    - Value range: `[0.01, 1.0]` (for example, `0.5` means retaining 50% of decoded frames).
-   - Description: Takes effect only in UNIFORM mode. When the configured value is out of range or abnormal, the system falls back to a target frame rate of 30 fps by default.
+   - Description: The frame retention ratio takes effect in `UNIFORM` mode. If you set only a valid retention ratio during initialization, the decoder automatically uses `UNIFORM` mode. Out-of-range values are ignored.
 
 ## Constraints
 
 - **Supported formats**: This capability is available only for video decoding and currently supports H.264, H.265, and H.266 video streams.
-- **Invalid parameter handling**: In UNIFORM mode, if the configured retention ratio is invalid or not explicitly specified, the system defaults to a target output frame rate of 30 fps for decoding and display.
+- **Default output frame rate**: In `UNIFORM` mode, if no valid retention ratio is set, the decoder caps the output frame rate at 30 fps by default.
 - **Hardware capability fallback**: Perceptual Adaptive mode relies on the hardware decoder's ability to output motion vector (MV) information. On hardware platforms where MV data cannot be provided, the system automatically triggers a basic fallback strategy at the underlying layer (while still retaining the Perceptual Adaptive mode state externally). In this case, the system can still maintain basic smooth playback, but cannot obtain the optimal benefits based on content awareness.
 - **MV information output**: Perceptual Adaptive mode relies on the MV information output during decoding. The specific configuration requirements vary with the system version.
   - On devices running <!--RP1-->OpenHarmony 7.0.0.109 or later<!--RP1End-->, MV information can be obtained after switching to Perceptual Adaptive mode at runtime, regardless of the frame retention mode configured during initialization. Whether MV information is available still depends on the hardware decoder's support capability.
@@ -70,7 +78,7 @@ The following example starts playback at normal speed and configures the Full Pa
 
 If your service starts playback directly at a high speed, you can also configure the Perceptual Adaptive mode during initialization. In this case, it is recommended to explicitly set `OH_MD_KEY_VIDEO_DECODER_SPEED` to the actual startup speed.
 
-<!-- @[configure_full_baseline](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
+<!-- @[configure_full_baseline](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
 
 ``` C++
 bool ConfigureSmartFluency(OH_AVFormat *format)
@@ -86,7 +94,7 @@ bool ConfigureSmartFluency(OH_AVFormat *format)
 
 The system supports dynamic switching of the frame retention mode at runtime. You can call `OH_VideoDecoder_SetParameter()` to apply the configuration in real time. The timing at which the parameter takes effect follows the standard behavior of this API.
 
-<!-- @[onUserSpeedChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
+<!-- @[onUserSpeedChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
 
 ``` C++
 int32_t VideoDecoder::OnUserSpeedChanged(double targetSpeed)
@@ -134,7 +142,7 @@ In addition to high-speed playback, this capability can also improve performance
 
 **Example (responding to a thermal warning):**
 
-<!-- @[onThermalWarningReceived](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
+<!-- @[onThermalWarningReceived](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
 
 ``` C++
 int32_t VideoDecoder::OnThermalWarningReceived(double ratio)

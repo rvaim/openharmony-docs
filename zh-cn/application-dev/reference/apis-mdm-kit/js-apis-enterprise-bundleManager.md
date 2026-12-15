@@ -465,7 +465,6 @@ import { bundleManager } from '@kit.MDMKit';
 
 try {
   // 参数需根据实际情况进行替换
-  // 参数需根据实际情况进行替换
   let result: Array<string> = bundleManager.getDisallowedInstallBundlesSync(null, 100);
   console.info(`Succeeded in getting disallowed install bundles, result : ${JSON.stringify(result)}`);
 } catch (err) {
@@ -693,7 +692,6 @@ import { bundleManager } from '@kit.MDMKit';
 
 try {
   // 参数需根据实际情况进行替换
-  // 参数需根据实际情况进行替换
   let result: Array<string> = bundleManager.getDisallowedUninstallBundlesSync(null, 100);
   console.info(`Succeeded in getting disallowed uninstall bundles, result : ${JSON.stringify(result)}`);
 } catch (err) {
@@ -767,7 +765,7 @@ bundleManager.uninstall(wantTemp, 'bundleName', 100, true).then(() => {
 
 install(admin: Want, hapFilePaths: Array\<string>, installParam?: InstallParam): Promise\<void>
 
-安装指定路径下的应用包。使用Promise异步回调。<br/>此接口只能安装分发类型为enterprise_mdm（MDM应用）和enterprise_normal（普通企业应用）类型的应用，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。自API版本26.0.0起，建议使用[installForResult](#bundlemanagerinstallforresult)，以获取更详细的错误码返回值。
+安装指定路径下的应用包。<!--RP2--><!--RP2End-->使用Promise异步回调。<br/>此接口只能安装分发类型为enterprise_mdm（MDM应用）和enterprise_normal（普通企业应用）类型的应用，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。自API版本26.0.0起，建议使用[installForResult](#bundlemanagerinstallforresult)，以获取更详细的错误码返回值。
 > **说明：**
 > 
 > 该接口比较耗时，当调用此接口后，后续如果在应用主线程调用其他同步接口时需要等待该接口异步返回。
@@ -860,7 +858,7 @@ bundleManager.install(wantTemp, hapFilePaths, installParam).then(() => {
 
 installForResult(admin: Want, hapFilePaths: Array\<string>, installParam?: InstallParam): Promise\<void\>
 
-安装指定路径下的应用包，并返回安装结果。使用Promise异步回调。<br/>此接口只能安装分发类型为enterprise_mdm（MDM应用）和enterprise_normal（普通企业应用）类型的应用，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。
+安装指定路径下的应用包，并返回安装结果。<!--RP2--><!--RP2End-->使用Promise异步回调。<br/>此接口只能安装分发类型为enterprise_mdm（MDM应用）和enterprise_normal（普通企业应用）类型的应用，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。
 
 > **说明：**
 > 
@@ -1084,6 +1082,11 @@ let bundleInfoGetFlag: number = bundleManager.BundleInfoGetFlag.WITH_APPLICATION
   | bundleManager.BundleInfoGetFlag.WITH_SIGNATURE_INFO;
 bundleManager.getInstalledBundleList(wantTemp, accountId, bundleInfoGetFlag).then((result) => {
   console.info('Succeeded in getting installed bundle list.');
+  // 遍历已安装应用，读取应用UID
+  for (let i = 0; i < result.length; i++) {
+    let appUid: number = result[i].appInfo.appUid;
+    console.info(`bundleName: ${result[i].name}, appUid: ${appUid}`);
+  }
 }).catch((err: BusinessError) => {
   console.error(`Failed to get installed bundle list. Code is ${err.code}, message is ${err.message}`);
 });
@@ -1361,6 +1364,87 @@ try {
 }
 ```
 
+## bundleManager.installInhouseApp
+
+installInhouseApp(appInfo: InhouseAppInfo, accountId: number): Promise\<void\>
+
+为指定用户安装In-house应用<!--RP3--><!--RP3End-->。使用Promise异步回调。
+
+> **说明：**
+>
+> 本接口不支持跨用户安装的场景。
+>
+> 本接口Promise成功返回仅表示安装任务已被受理，不代表应用已安装完成。安装结果通过[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)回调返回。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**设备行为差异：** 该接口在Phone、Tablet和PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**参数：**
+
+| 参数名    | 类型                                            | 必填 | 说明                                                         |
+| --------- | ----------------------------------------------- | ---- | ------------------------------------------------------------ |
+| appInfo   | [InhouseAppInfo](#inhouseappinfo)               | 是   | 待安装的In-house应用信息。                |
+| accountId | number                                          | 是   | 用户账号ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**返回值：**
+
+| 类型                | 说明                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201081  | Manifest verification failed.                                |
+| 9201082  | Installation package verification failed.                    |
+| 9201083  | Failed to verify the installation package distribution type. |
+| 9201084  | Failed to create the installation task.                      |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+import { fileIo as fs } from '@kit.CoreFileKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 需根据实际情况进行替换：manifest为In-house应用的安装清单
+let manifest: Record<string, Object> = {};
+// 需根据实际情况进行替换：hapPath为调用方沙箱内的模块包体文件路径
+let hapPath: string = '/data/storage/el2/base/haps/entry/files/entry.hap';
+let hapFile = fs.openSync(hapPath, fs.OpenMode.READ_ONLY);
+let appInfo: bundleManager.InhouseAppInfo = {
+  manifest: manifest,
+  moduleInfos: [{
+    name: 'entry',
+    fd: hapFile.fd
+  }]
+};
+let accountId: number = 100;
+
+bundleManager.installInhouseApp(appInfo, accountId).then(() => {
+  console.info('Succeeded in submitting the installation task.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to install the inhouse app. Code is ${err.code}, message is ${err.message}`);
+});
+```
+
 ## bundleManager.getInstalledBundleStorageStats
 
 getInstalledBundleStorageStats(admin: Want, bundleNames: Array\<string>, accountId: number): Promise\<Array\<BundleStorageStats>>
@@ -1444,6 +1528,193 @@ bundleManager.getInstalledBundleStorageStats(wantTemp, bundleNames, accountId).t
 ];
 ```
 
+
+## bundleManager.setDefaultApplication
+
+setDefaultApplication(type: DefaultApplicationType, bundleName: string, abilityName: string, accountId: number): void
+
+设置指定用户下某种类型应用的默认应用。设置后，该用户打开此类型的数据或链接时，由该应用处理。可通过[getDefaultApplicationBundleName](#bundlemanagergetdefaultapplicationbundlename)查询该类型当前生效的默认应用。
+
+> **说明：**
+>
+> 1. 设置后用户可以手动设置默认应用，用户设置可覆盖接口的设置。
+>
+> 2. 本接口支持跨用户设置，例如可以在100用户下为101用户设置默认应用，101用户下也可以为100用户设置默认应用。
+>
+> 3. 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                    | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| type        | [DefaultApplicationType](#defaultapplicationtype)       | 是   | 默认应用的类型。                                             |
+| bundleName  | string                                                  | 是   | 应用的包名。取值范围：不能为空字符串。                       |
+| abilityName | string                                                  | 是   | 应用的ability名称。取值范围：不能为空字符串，且必须是bundleName对应应用中已存在的ability。 |
+| accountId   | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+
+let type: bundleManager.DefaultApplicationType = bundleManager.DefaultApplicationType.BROWSER;
+// 需根据实际情况进行替换
+let bundleName: string = 'com.example.mybrowser';
+let abilityName: string = 'com.example.mybrowser.MainAbility';
+let accountId: number = 100;
+
+try {
+  bundleManager.setDefaultApplication(type, bundleName, abilityName, accountId);
+  console.info('Succeeded in setting default application.');
+} catch (err) {
+  console.error(`Failed to set default application. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## bundleManager.getDefaultApplicationBundleName
+
+getDefaultApplicationBundleName(type: DefaultApplicationType, accountId: number): string
+
+获取指定用户下某种类型应用当前生效的默认应用的包名。
+
+> **说明：**
+>
+> 本接口支持跨用户查询，例如可以在100用户下查询101用户的默认应用，101用户下也可以查询100用户的默认应用。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型                                                    | 必填 | 说明                                                         |
+| --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| type      | [DefaultApplicationType](#defaultapplicationtype)       | 是   | 默认应用的类型。                                             |
+| accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型   | 说明                                                         |
+| ------ | ------------------------------------------------------------ |
+| string | 默认应用的包名。若用户已手动修改该类型应用的默认应用，返回用户修改后的应用包名。若该类型尚未设置默认应用，返回空字符串。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+
+let type: bundleManager.DefaultApplicationType = bundleManager.DefaultApplicationType.BROWSER;
+let accountId: number = 100;
+
+try {
+  let bundleName: string = bundleManager.getDefaultApplicationBundleName(type, accountId);
+  console.info(`Succeeded in getting default application bundle name. Result is ${bundleName}`);
+} catch (err) {
+  console.error(`Failed to get default application bundle name. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## bundleManager.installExistedApp
+
+installExistedApp(bundleName: string, accountId: number): Promise&lt;void&gt;
+
+将当前设备上已安装的应用安装到指定用户下，使用Promise异步回调。<br/>此接口只能安装分发类型为enterprise_mdm（MDM应用）、enterprise_normal（普通企业应用）和enterprise（企业应用）类型的应用，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。
+
+> **说明：**
+>
+> 当应用通过[addAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)接口设置了安装允许名单或者通过[addDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)接口设置了安装禁止名单时，调用此接口安装不允许安装的应用时会返回9201023错误码。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                    | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| bundleName  | string                                                  | 是   | 应用的包名。取值范围：不能为空字符串。                       |
+| accountId   | number                                                  | 是   | 用户ID。取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型                | 说明                                                    |
+| ------------------- | ------------------------------------------------------- |
+| Promise&lt;void&gt; | 无返回结果的Promise对象。当应用安装失败时抛出错误。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                               |
+| 9200012  | Parameter verification failed.                               |
+| 9201015  | The application is not installed.                            |
+| 9200016  | Service timeout.                                             |
+| 9201002  | Failed to install the application.                                             |
+| 9201023  | Failed to install the HAP because enterprise device management disallows the installation.                           |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 需根据实际情况进行替换
+let bundleName: string = 'com.example.myapplication';
+let accountId: number = 100;
+
+bundleManager.installExistedApp(bundleName, accountId).then(() => {
+  console.info('Succeeded in installing existed application.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to install existed application. Code is ${err.code}, message is ${err.message}`);
+});
+```
 
 ## InstallParam
 
@@ -1552,6 +1823,7 @@ bundleManager.getInstalledBundleStorageStats(wantTemp, bundleNames, accountId).t
 | appIndex    | number    | 是   | 否   | 应用包的分身索引标识，仅在分身应用中生效。 |
 | installSource    | string    | 是   | 否   | 应用程序的安装来源，支持的取值如下：<br/> - pre-installed表示应用为第一次开机时安装的预置应用。<br/> - ota表示应用为系统升级时新增的预置应用。<br/> - recovery表示卸载后再恢复的预置应用。<br/> - bundleName表示应用由此包名对应的应用安装。<br/> - unknown表示应用安装来源未知。 |
 | releaseType      | string    | 是   | 否   | 标识应用打包时使用的SDK的发布类型。当前SDK的发布类型可能为Canary、Beta、Release，其中Canary和Beta可能通过序号进一步细分，例如Canary1、Canary2、Beta1、Beta2等。开发者可通过对比应用打包依赖的SDK发布类型和OS的发布类型（[deviceInfo.distributionOSReleaseType](../apis-basic-services-kit/js-apis-device-info.md)）来判断兼容性。 |
+| appUid | number | 是 | 否 | 应用程序的UID。当前版本该字段取值与uid相同。<br>**起始版本**：26.1.0|
 
 
 ## Resource<sup>20+</sup>
@@ -1598,4 +1870,58 @@ bundleManager.getInstalledBundleStorageStats(wantTemp, bundleNames, accountId).t
 | bundleName| string         | 否   | 否   | 应用的包名。                 |
 | appSize   | number         | 否   | 否   | 应用安装文件大小，单位为Byte。<br/>应用安装文件保存在以下目录：<br/>/data/storage/el1/bundle         |
 | dataSize  | number         | 否   | 否   | 应用的本地数据、分布式数据和数据库数据大小，单位为Byte。<br/>本地文件保存在以下目录（注意缓存文件目录为以下目录的子目录）：<br/>/data/storage/\${el1-el5}/base<br/>分布式文件保存在以下目录：<br/>/data/storage/el2/distributedfiles<br/>数据库文件保存在以下目录：<br/>/data/storage/\${el1-el5}/database<br/> **说明：**\${el1-el5}指的是[el1，el2，el3，el4，el5目录](../../../application-dev/file-management/app-sandbox-directory.md#应用文件目录与应用文件路径)。 |
+
+## DefaultApplicationType
+
+默认应用的类型。
+
+被设置的应用必须能够打开对应类型的数据，否则无法设置为该类型的默认应用。系统按照应用的ability中`skills`的配置进行判定，各类型的判定要求详见[默认应用类型的判定要求](../../mdm/mdm-kit-appendix.md#默认应用类型的判定要求)。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称      | 值   | 说明                        |
+| --------- | ---- | --------------------------- |
+| BROWSER   | 0    | 浏览器应用。                |
+| IMAGE     | 1    | 图片查看应用。              |
+| AUDIO     | 2    | 音频播放应用。              |
+| VIDEO     | 3    | 视频播放应用。              |
+| PDF       | 4    | PDF查看应用。               |
+| WORD      | 5    | Word文档查看应用。          |
+| EXCEL     | 6    | Excel文档查看应用。         |
+| PPT       | 7    | PPT文档查看应用。           |
+| EMAIL     | 8    | 电子邮件应用。              |
+
+## InhouseAppInfo
+
+In-house应用的安装信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称        | 类型                                                  | 只读 | 可选 | 说明                                                         |
+| ----------- | ----------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| manifest    | Record&lt;string, Object&gt;                            | 否   | 否   | 待安装应用的安装清单，JSON5对象格式，由开发者按企业自有应用发布平台约定的格式自行组装，待安装应用的包名取自清单内部的app.bundleName字段。<!--RP4--><!--RP4End-->|
+| moduleInfos | Array&lt;[InhouseModuleInfo](#inhousemoduleinfo)&gt;   | 否   | 是   | 待安装应用的模块离线包体文件。**不传入该字段**表示在线安装，应用包体文件从安装清单中的下载链接获取；**传入非空数组**表示离线安装，应用包体文件从给定的文件描述符获取，忽略安装清单中的下载链接；**传入空数组**时会安装失败，报9201082错误码。|
+
+## InhouseModuleInfo
+
+In-house应用的模块信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型   | 只读 | 可选 | 说明                                                         |
+| ---- | ------ | ---- | ---- | ------------------------------------------------------------ |
+| name | string | 否   | 否   | 模块名称，为安装清单中约定的模块名，与清单内部的app.modules.name字段保持一致。取值不能为空字符串。|
+| fd   | number | 否   | 否   | 模块包体文件的文件描述符，取值应大于等于0。该值由调用方在自身沙箱内以只读方式打开包体文件获取，即@ohos.file.fs的[openSync](../apis-core-file-kit/js-apis-file-fs.md#fileioopensync)返回的[File](../apis-core-file-kit/js-apis-file-fs.md#file)对象的fd字段。|
 

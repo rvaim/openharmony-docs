@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces spatial rendering effect nodes since API version 23, with fixed placement, rotation, and extension modes that position, dynamically rotate, and extend audio sources in 3D space using a left-handed coordinate system for immersive spatial audio."
+keywords: [OHAudioSuite, spatial audio rendering, EFFECT_NODE_TYPE_SPACE_RENDER, fixed placement, rotation mode, extension mode, left-handed coordinate system, immersive audio, 3D audio]
+doctype: guide
+status: active
+---
+
 # Spatial Audio Rendering (C/C++)
  <!--Kit: Audio Kit-->
  <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
  <!--Designer: @jay-liusong-->
  <!--Tester: @Filger-->
  <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d9d760905c0c2b985a89f8de206fa099e14f74c4 translatedAt=2026-10-22T03:43:31.910Z pushedAt=2026-10-22T07:24:18.107Z nl=1 -->
+<!-- md-trans-meta sourceCommit=acba465a1edfe3b3f89cbbf89da00c5c23b49038 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 23, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides a spatial rendering effect node [EFFECT_NODE_TYPE_SPACE_RENDER](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type), which is used to implement 3D spatial audio rendering capabilities. The node offers three [working modes](audio-suite-space-render.md#working-modes): fixed placement, rotation, and extension. It can position, rotate, and extend audio sources in three-dimensional space, helping you efficiently create immersive spatial audio experiences.
 
@@ -45,8 +53,11 @@ To use the spatial rendering effect node provided by [OHAudioSuite](../../refere
 
 ### Linking the Dynamic Library in the CMake Script
 
-``` cmake
-target_link_libraries(sample PUBLIC libohaudio.so libohaudiosuite.so)
+<!-- @[CMake_lib_suite](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSuiteSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
+target_link_libraries(entry PUBLIC libohaudio.so)
+target_link_libraries(entry PUBLIC libohaudiosuite.so)
 ```
 
 ### Including Header Files

@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=b6f1e82f07f1124235a02ebd2a7f0c3b8249ff5a translatedAt=2026-09-29T09:39:18.418Z pushedAt=2026-10-08T02:39:02.473Z -->
+<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-03T10:52:58.541Z pushedAt=2026-12-08T11:52:50.891Z nl=1 -->
 
 This document provides a list of system-defined common events.
 Common event types are defined in [Support enumeration of the ohos.commonEventManager module](../js-apis-commonEventManager.md#support).
@@ -236,9 +236,12 @@ When an application program containing a skill is installed, updated, or uninsta
 
 > **NOTE** 
 > 
-> By default, an application can only receive the skill change event of its own application.
+> - By default, the app can only receive the skill change events of its own.
 > 
-> After applying for the ohos.permission.MANAGE_SKILL permission, an application can receive the skill change events of its own application and other applications.
+> - After requesting the **ohos.permission.MANAGE_SKILL** permission, the app can receive the skill change events of its own and other applications. <!--Del-->
+> 
+> - For system apps, it is recommended to request the **ohos.permission.MANAGE_SKILL_PRIVILE**GE permission first to receive the skill change events of their own and other applications.
+<!--DelEnd-->
 
 **Since**: 26.0.0
 
@@ -260,7 +263,7 @@ When the youth mode is enabled on a device, the event notification service is tr
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "usual.event.MINORSMODE_ON"
 
@@ -276,7 +279,7 @@ When minor mode is turned off on the device, the event notification service will
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "usual.event.MINORSMODE_OFF"
 
@@ -294,7 +297,7 @@ After the DataShare service is started, the event notification service is trigge
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "usual.event.DATA_SHARE_READY"
 
@@ -316,7 +319,7 @@ When any of the following actions is performed, the event notification service i
 **Value:** "common.event.SPLIT_SCREEN"
 
 
-
+<!--Del-->
 ## Notification Kit
 
 ### COMMON_EVENT_SLOT_CHANGE
@@ -330,7 +333,7 @@ When any of the following actions is performed, the event notification service i
 **Subscriber permission:** ohos.permission.NOTIFICATION_CONTROLLER
 
 **Value:** "usual.event.SLOT_CHANGE"
-
+<!--DelEnd-->
 
 ## Background Tasks Kit
 
@@ -483,7 +486,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_LOGIN"
 
@@ -500,7 +503,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_LOGOUT"
 
@@ -517,7 +520,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_TOKEN_INVALID"
 
@@ -535,7 +538,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_LOGOFF"
 
@@ -1801,7 +1804,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This interface supports since API version 9 and is deprecated since API version 20. You are advised to use [COMMON_EVENT_BLUETOOTH_A2DPSOURCE_CONNECT_STATE_CHANGE](#common_event_bluetooth_a2dpsource_connect_state_change20) instead.
+  > This event is supported since API version 9 and deprecated since API version 20. You are advised to use [COMMON_EVENT_BLUETOOTH_A2DPSOURCE_CONNECT_STATE_CHANGE](#common_event_bluetooth_a2dpsource_connect_state_change20) instead.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1832,7 +1835,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This interface is supported since API version 9 and deprecated since API version 20. You are advised to use [COMMON_EVENT_BLUETOOTH_A2DPSOURCE_AVRCP_CONNECT_STATE_CHANGE](#common_event_bluetooth_a2dpsource_avrcp_connect_state_change20) instead.
+  > This event is supported since API version 9 and deprecated since API version 20. You are advised to use [COMMON_EVENT_BLUETOOTH_A2DPSOURCE_AVRCP_CONNECT_STATE_CHANGE](#common_event_bluetooth_a2dpsource_avrcp_connect_state_change20) instead.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1921,7 +1924,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This interface is supported since API version 9 and deprecated since API version 20. You are advised to use [COMMON_EVENT_BLUETOOTH_REMOTEDEVICE_ACL_STATE_CHANGE](#common_event_bluetooth_remotedevice_acl_state_change20) instead.
+  > This event is supported since API version 9 and deprecated since API version 20. You are advised to use [COMMON_EVENT_BLUETOOTH_REMOTEDEVICE_ACL_STATE_CHANGE](#common_event_bluetooth_remotedevice_acl_state_change20) instead.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2308,7 +2311,7 @@ Indicates the operation of the common event that the name of the device Bluetoot
 
 Required permissions: **ohos.permission.LISTEN_BUNDLE_CHANGE**
 
-**Value**: usual.event.ABILITY_ADDED
+**Value:** common.event.ABILITY_ADDED
 
 
 ### COMMON_EVENT_ABILITY_REMOVED
@@ -2318,7 +2321,7 @@ Required permissions: **ohos.permission.LISTEN_BUNDLE_CHANGE**
 
 **Required permissions:** ohos.permission.LISTEN_BUNDLE_CHANGE
 
-**Value**: usual.event.ABILITY_REMOVED
+**Value:** common.event.ABILITY_REMOVED
 
 
 
@@ -2329,7 +2332,7 @@ Required permissions: **ohos.permission.LISTEN_BUNDLE_CHANGE**
 
 **Required permissions:** ohos.permission.LISTEN_BUNDLE_CHANGE
 
-**Value:** "usual.event.ABILITY_UPDATED"
+**Value:** common.event.ABILITY_UPDATED
 
 
 ### COMMON_EVENT_LOCATION_MODE_STATE_CHANGED
@@ -2486,7 +2489,7 @@ Required permissions: **ohos.permission.LISTEN_BUNDLE_CHANGE**
 
 **Required permissions**: ohos.permission.RECEIVER_STARTUP_COMPLETED (for system applications only)
 
-**Value:** "usual.event.data.FOUNDATION_READY"
+**Value:** common.event.FOUNDATION_READY
 
 
 

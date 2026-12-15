@@ -456,7 +456,7 @@
    textNode->SetTextContent("这是关键帧动画");
    // 设置宽度为120，NUM_120 = 120
    textNode->SetWidth(NUM_120);
-   // 设置高度为120，NUM_120 = 120
+   // 设置高度为50，NUM_50 = 50
    textNode->SetHeight(NUM_50);
    // 创建Button，后续创建的关键帧动画作用在Button组件上
    auto button = std::make_shared<ArkUIButtonNode>();
@@ -539,7 +539,7 @@
            auto delay = OH_ArkUI_KeyframeAnimateOption_GetDelay(option);
            auto iter = OH_ArkUI_KeyframeAnimateOption_GetIterations(option);
            auto expected = OH_ArkUI_KeyframeAnimateOption_GetExpectedFrameRate(option); // 获取关键帧动画参数的期望帧率
-           auto dur0 = OH_ArkUI_KeyframeAnimateOption_GetDuration(option, NUM_1); // NUM_1 = 1
+           auto dur0 = OH_ArkUI_KeyframeAnimateOption_GetDuration(option, NUM_0);
            auto dur1 = OH_ArkUI_KeyframeAnimateOption_GetDuration(option, NUM_1);
            auto curves = OH_ArkUI_KeyframeAnimateOption_GetCurve(option, NUM_1); // 获取关键帧动画某段状态动画曲线
            g_keyframe_text->KeyframeAnimatetoToString(dur0, dur1, delay, iter, *expected);
@@ -657,9 +657,9 @@
        createButton->RegisterNodeEventReceiver(onTouch);
        createButton->SetButtonLabel("create");
        // 创建容器，用于存放Button按键
-       auto buttoColumn = std::make_shared<ArkUIColumnNode>();
-       buttoColumn->SetPadding(NUM_30, false); // 设置布局格式，调整组件内间距，NUM_30 = 30
-       buttoColumn->SetWidth(NUM_300); // NUM_300 = 300
+       auto buttonColumn = std::make_shared<ArkUIColumnNode>();
+       buttonColumn->SetPadding(NUM_30, false); // 设置布局格式，调整组件内间距，NUM_30 = 30
+       buttonColumn->SetWidth(NUM_300); // NUM_300 = 300
        // 创建容器，用于存放playButton按键
        auto playButtonColumn = std::make_shared<ArkUIColumnNode>();
        playButtonColumn->SetPadding(NUM_10, false); // 设置布局格式，调整组件内间距，NUM_10 = 10
@@ -758,17 +758,17 @@
        column->AddChild(g_animator_text);
        column->AddChild(textNode);
        column->AddChild(button);
-       buttoColumn->AddChild(createButton);
+       buttonColumn->AddChild(createButton);
        playButtonColumn->AddChild(playButton);
-       buttoColumn->AddChild(playButtonColumn);
-       buttoColumn->AddChild(finishButton);
+       buttonColumn->AddChild(playButtonColumn);
+       buttonColumn->AddChild(finishButton);
        resetButtonColumn->AddChild(resetButton);
-       buttoColumn->AddChild(resetButtonColumn);
-       buttoColumn->AddChild(pauseButton);
+       buttonColumn->AddChild(resetButtonColumn);
+       buttonColumn->AddChild(pauseButton);
        cancelButtonColumn->AddChild(cancelButton);
-       buttoColumn->AddChild(cancelButtonColumn);
-       buttoColumn->AddChild(reverseButton);
-       column->AddChild(buttoColumn);
+       buttonColumn->AddChild(cancelButtonColumn);
+       buttonColumn->AddChild(reverseButton);
+       column->AddChild(buttonColumn);
        return column;
    }
    ```

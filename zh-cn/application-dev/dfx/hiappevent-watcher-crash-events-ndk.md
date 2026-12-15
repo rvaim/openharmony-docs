@@ -43,7 +43,7 @@
                jsoncpp:    //  放置jsoncpp关联三方库的文件夹
            - types:
                libentry:
-                 - index.d.ts
+                 - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
@@ -57,10 +57,9 @@
 
 3. 在"CMakeLists.txt"文件中，添加源文件和动态库。
 
-   ```cmake
-   add_library(entry SHARED napi_init.cpp)
-   # 新增动态库依赖libhiappevent_ndk.z.so和libhilog_ndk.z.so(日志输出)
-   target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libhiappevent_ndk.z.so)
+   <!-- @[eventsub_cmake_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` cmake
    set(GZ_FILE "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/src/jsoncpp-1.9.6.tar.gz")
    set(DEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../build")
    # 检查是否存在entry/build目录
@@ -68,7 +67,10 @@
    # 解压jsoncpp-1.9.6.tar.gz到entry/build，得到jsoncpp头文件的目录
    execute_process(COMMAND tar -xzf ${GZ_FILE} -C ${DEST_DIR}
        WORKING_DIRECTORY ${DEST_DIR})
-
+   
+   add_library(entry SHARED napi_init.cpp)
+   # 新增动态库依赖libhiappevent_ndk.z.so和libhilog_ndk.z.so(日志输出)
+   target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libhiappevent_ndk.z.so)
    # 新增三方库依赖libjsoncpp.so(解析订阅事件中的json字符串)
    target_link_libraries(entry PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/${OHOS_ARCH}/lib/libjsoncpp.so)
    target_include_directories(entry PRIVATE ${DEST_DIR}/jsoncpp-1.9.6/include/json)
@@ -291,9 +293,9 @@
       }
       ```
 
-6. 将RegisterWatcher注册为ArkTS接口。
+6. 将RegisterWatcherCrashEvent和RegisterWatcherClickCrash注册为ArkTS接口。
 
-   在"napi_init.cpp"文件中，将RegisterWatcher注册为ArkTS接口：
+   在"napi_init.cpp"文件中，将RegisterWatcherCrashEvent和RegisterWatcherClickCrash注册为ArkTS接口：
     <!-- @[Sys_Crash_Event_C++_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
     ``` C++
@@ -312,7 +314,7 @@
     }
     ```
 
-   在"index.d.ts"文件中，定义ArkTS接口：
+   在"Index.d.ts"文件中，定义ArkTS接口：
 
     <!-- @[Sys_Crash_Event_C++_Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/types/libentry/Index.d.ts) -->
     
@@ -323,13 +325,13 @@
 
 7. 在"EntryAbility.ets"文件的onCreate()函数中添加接口调用。
 
-    <!-- @[Sys_Crash_Event_Call_Capi_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
+    <!-- @[Sys_Crash_Event_Call_Capi_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) --> 
     
     ``` TypeScript
     // 在onCreate()函数中添加C API接口调用
-    // 启动时，注册崩溃事件观察者
-    testNapi.registerWatcherClickCrash();
     // 启动时，注册按钮点击事件观察者
+    testNapi.registerWatcherClickCrash();
+    // 启动时，注册崩溃事件观察者
     testNapi.registerWatcherCrashEvent();
     ```
 

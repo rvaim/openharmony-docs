@@ -56,7 +56,7 @@
 
 2. 自定义组件和它的变量将被删除，如果组件有同步的变量（如[@Link](arkts-link.md)、[@Prop](arkts-prop.md)、[@StorageLink](arkts-appstorage.md#storagelink)），将从[状态数据源](arkts-state-management-glossary.md#state-data-source状态数据源)上取消注册。
 
-不建议在生命周期`aboutToDisappear`中使用`async await`。如果在此生命周期中使用异步操作（如 Promise 或回调方法），自定义组件将被保留在Promise的闭包中，直到回调方法执行完毕，这会阻止自定义组件的垃圾回收。
+不建议在生命周期`aboutToDisappear`中使用`async await`。如果在此生命周期中使用异步操作（如Promise或回调方法），自定义组件将被保留在Promise的闭包中，直到回调方法执行完毕，这会阻止自定义组件的垃圾回收。
 
 ## 自定义组件嵌套使用与示例
 
@@ -73,17 +73,17 @@ struct Parent {
   @State showChild: boolean = true;
   @State btnColor: string = '#FF007DFF';
 
-  // 组件生命周期
+  // Parent即将出现时，回调该方法
   aboutToAppear() {
     hilog.info(0x0000, 'testTag', 'Parent aboutToAppear');
   }
 
-  // 组件生命周期
+  // Parent首次渲染触发的build函数执行完成之后，回调该方法
   onDidBuild() {
     hilog.info(0x0000, 'testTag', 'Parent onDidBuild');
   }
 
-  // 组件生命周期
+  // Parent销毁之前，回调该方法
   aboutToDisappear() {
     hilog.info(0x0000, 'testTag', 'Parent aboutToDisappear');
   }
@@ -112,17 +112,17 @@ struct Parent {
 struct Child {
   @State title: string = 'Hello World';
 
-  // 组件生命周期
+  // Child销毁之前，回调该方法
   aboutToDisappear() {
     hilog.info(0x0000, 'testTag', 'Child aboutToDisappear');
   }
 
-  // 组件生命周期
+  // Child首次渲染触发的build函数执行完成之后，回调该方法
   onDidBuild() {
     hilog.info(0x0000, 'testTag', 'Child onDidBuild');
   }
 
-  // 组件生命周期
+  // Child即将出现时，回调该方法
   aboutToAppear() {
     hilog.info(0x0000, 'testTag', 'Child aboutToAppear');
   }

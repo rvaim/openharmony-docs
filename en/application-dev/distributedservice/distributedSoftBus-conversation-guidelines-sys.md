@@ -1,11 +1,11 @@
 # Cross-Device Agent Wake-Up and Message Transmission (for System Applications Only)
 <!--Kit: Distributed Service Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @wangrui7-->
-<!--Designer: @yangyang2-->
+<!--Owner: @michael4096-->
+<!--Designer: @songzhengteng-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=f4d85c5ccaaf75c42bd1b40efa00b5d3993e7161 translatedAt=2026-10-22T14:24:55.298Z pushedAt=2026-10-22T14:26:36.807Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=f9ad8a21f7a19de282aa885e14a364dad6dec9a5 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 
@@ -35,8 +35,8 @@ Ensure that the devices participating in communication are logged in with the sa
 
 ### Environment Setup
 
-1. Install [DevEco Studio](https://developer.huawei.com/consumer/en/download) 4.1 or later on the development PC.
-2. Update the public-SDK to API version 26.0.1 or later. For details, see [Update Guide](../tools/openharmony-sdk-upgrade-assistant.md).
+1. Install [DevEco Studio](https://developer.huawei.com/consumer/en/download/deveco-studio) 26.0.0 or later on the development PC.
+2. Update the full SDK to API version 26.0.1 or later. For details, see [OpenHarmony SDK Upgrade Assistant](../tools/openharmony-sdk-upgrade-assistant.md).
 3. Connect the two debugging devices (device A and device B) to the development PC using USB cables.
 4. Ensure that the two devices have network connections enabled and are logged in with the same account.
 
@@ -53,15 +53,13 @@ The following table describes the commonly used APIs. For details, see [@ohos.di
 
 ## Distributed SoftBus Conversation Development
 
-- The receiving end calls [registerConversationListener()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationregisterconversationlistener) to register a conversation listener and listen for data from trusted devices.
-- The sending end calls [getTrustedDevices()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationgettrusteddevices) to obtain the list of trusted devices, selects a target device, and then calls [postConversationData()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationpostconversationdata) to send conversation data.
-- When data reception is no longer needed, call [unregisterConversationListener()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationunregisterconversationlistener) to unregister the conversation listener.
+- The receiving end calls [conversation.registerConversationListener()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationregisterconversationlistener) to register a conversation listener and listen for data from trusted devices.
+- The sending end calls [conversation.getTrustedDevices()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationgettrusteddevices) to obtain the list of trusted devices, selects a target device, and then calls [conversation.postConversationData()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationpostconversationdata) to send conversation data.
+- When data reception is no longer needed, call [conversation.unregisterConversationListener()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationunregisterconversationlistener) to unregister the conversation listener.
 
 ### Receiver Development
 
 1. Import the required module.
-
-   <!-- @[import_conversation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) -->
 
    ``` TypeScript
    import { conversation } from '@kit.DistributedServiceKit'
@@ -100,63 +98,46 @@ The following table describes the commonly used APIs. For details, see [@ohos.di
 
 3. Define the conversation listener callback function.
 
-   <!-- @[data_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) --> 
-   
    ``` TypeScript
    // Define the message callback.
-   let messageCallback: conversation.DataCallback = (deviceId: string, msg: ArrayBuffer): void => {
-     hilog.info(DOMAIN, TAG, 'Received message from: %{public}s', deviceId);
-     hilog.info(DOMAIN, TAG, 'Message length: %{public}d', msg.byteLength);
-     let bufferView = new Uint8Array(msg);
-     let messageStr = '';
-     for (let i = 0; i < bufferView.length; i++) {
-       messageStr += String.fromCharCode(bufferView[i]);
-     }
-     hilog.info(DOMAIN, TAG, 'Message content: %{public}s', messageStr);
-   }
+    let messageCallback: conversation.DataCallback = (deviceId: string, msg: ArrayBuffer): void => {
+      let bufferView = new Uint8Array(msg);
+      let messageStr = '';
+      for (let i = 0; i < bufferView.length; i++) {
+        messageStr += String.fromCharCode(bufferView[i]);
+      }
+    }
    ```
 
 4. Register the conversation listener to receive data from trusted devices.
 
-   <!-- @[register_listener](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) --> 
-   
    ``` TypeScript
    // Register the listener.
-   registerListener(): void {
-     hilog.info(DOMAIN, TAG, 'registerListener called');
-     try {
-       conversation.registerConversationListener(bundleName, abilityName, messageCallback);
-       hilog.info(DOMAIN, TAG, 'Listener registered for %{public}s/%{public}s', bundleName, abilityName);
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'registerConversationListener error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    registerListener(): void {
+      try {
+        conversation.registerConversationListener(bundleName, abilityName, messageCallback);
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 5. Unregister the conversation listener.
 
-   <!-- @[unregister_listener](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) --> 
-   
    ``` TypeScript
    // Unregister the listener.
-   unregisterListener(): void {
-     hilog.info(DOMAIN, TAG, 'unregisterListener called');
-     try {
-       conversation.unregisterConversationListener(bundleName, abilityName);
-       hilog.info(DOMAIN, TAG, 'Listener unregistered');
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'unregisterConversationListener error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    unregisterListener(): void {
+      try {
+        conversation.unregisterConversationListener(bundleName, abilityName);
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 ### Sender Development
 
 1. Import the required module.
-
-   <!-- @[import_conversation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) -->
 
    ``` TypeScript
    import { conversation } from '@kit.DistributedServiceKit'
@@ -195,57 +176,35 @@ The following table describes the commonly used APIs. For details, see [@ohos.di
 
 3. Obtain the trusted device list and select the target device.
 
-   <!-- @[get_trusted_devices](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) --> 
-   
    ``` TypeScript
-   // Obtain trusted devices.
-   getTrustedDevices(): void {
-     hilog.info(DOMAIN, TAG, 'getTrustedDevices called');
-     try {
-       let devices = conversation.getTrustedDevices() as conversation.DeviceNodeInfo[];
-       if (devices && devices.length > 0) {
-         let deviceInfo = devices.map((d, idx) =>
-           `${idx + 1}. ${d.deviceName} (${d.networkId}) - Type:${d.deviceTypeId} - Nearby:${d.nearby}`
-         ).join('\n');
-         hilog.info(DOMAIN, TAG, 'Found %{public}d devices', devices.length);
-         hilog.info(DOMAIN, TAG, 'Devices list: \n %{public}s', deviceInfo);
-       } else {
-         hilog.info(DOMAIN, TAG, 'Found %{public}d devices', devices.length);
-       }
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'getTrustedDevices error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    // Obtain trusted devices.
+    getTrustedDevices(): void {
+      try {
+        let devices = conversation.getTrustedDevices() as conversation.DeviceNodeInfo[];
+        // Select a target from the trusted device list. Use its networkId or UDID as the deviceId when sending data.
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 4. Send conversation data to the specified device.
 
-   <!-- @[send_message](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedAppDev/DistributedSoftbusConversationDemo/entry/src/main/ets/pages/Index.ets) --> 
-   
    ``` TypeScript
-   // Send a message.
-   sendMessage(): void {
-     hilog.info(DOMAIN, TAG, 'sendMessage called');
-     try {
-       let arrayBuffer = new ArrayBuffer(messageToSend.length);
-       let bufferView = new Uint8Array(arrayBuffer);
-       for (let i = 0; i < messageToSend.length; i++) {
-         bufferView[i] = messageToSend.charCodeAt(i);
-       }
-   
-       conversation.postConversationData(deviceId, bundleName, abilityName, arrayBuffer)
-         .then(() => {
-           hilog.info(DOMAIN, TAG, 'Message sent successfully to %{public}s', deviceId);
-         })
-         .catch((err : BusinessError) => {
-           hilog.error(DOMAIN, TAG, 'sendMessage error: %{public}s - %{public}s', err.code, err.message);
-         });
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'sendMessage error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    // Send a message.
+    sendMessage(): void {
+      try {
+        let arrayBuffer = new ArrayBuffer(messageToSend.length);
+        let bufferView = new Uint8Array(arrayBuffer);
+        for (let i = 0; i < messageToSend.length; i++) {
+          bufferView[i] = messageToSend.charCodeAt(i);
+        }
+
+        conversation.postConversationData(deviceId, bundleName, abilityName, arrayBuffer);
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 <!--no_check-->

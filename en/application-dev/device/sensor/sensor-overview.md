@@ -1,14 +1,14 @@
 # Sensor Overview
-
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2cc3d788470dfc527ff67f0d956b9e3149129ee5 translatedAt=2026-08-20T06:25:22.062Z pushedAt=2026-08-20T13:21:47.746Z -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=8c75259d212592fcf009846edc623807b82243fd translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 ## Sensor Types
+
 
 Sensors are an abstraction of underlying sensor hardware. Your application can access the underlying sensor hardware via the sensors. Using the [@ohos.sensor (Sensor)](../../reference/apis-sensor-service-kit/js-apis-sensor.md) APIs, you can query sensors on your device, subscribe to sensor data, customize algorithms based on sensor data, and develop various sensor-based applications, such as compass, motion-controlled games, and fitness and health applications.
 
@@ -53,6 +53,7 @@ The following modules work cooperatively to implement sensors: Sensor API, Senso
 - Sensor Service: interacts with the HD_IDL module to receive, parse, and distribute data, manages foreground and background policies and sensors of a device, and controls sensor permissions.
 
 - HDF layer: selects proper policies based on the hardware first in first out (FIFO) and frequency, and adapts to different devices.
+
 
 ## Constraints
 

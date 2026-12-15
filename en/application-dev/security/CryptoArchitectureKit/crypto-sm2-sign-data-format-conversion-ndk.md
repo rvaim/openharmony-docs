@@ -1,4 +1,4 @@
-# Converting SM2 Signature Formats (C/C++)
+# SM2 Signature Data Format Conversion (C/C++)
 
 <!--Kit: Crypto Architecture Kit-->
 <!--Subsystem: Security-->
@@ -6,21 +6,25 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fdfc79fd811dbd3830944fd4ada4372911e5c41 translatedAt=2026-08-07T03:33:24.788Z pushedAt=2026-08-10T10:04:11.958Z -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:08:28.296Z pushedAt=2026-12-10T08:34:30.021Z nl=1 -->
 
-HarmonyOS supports the conversion between the DER and R|S formats.
+Starting from API version 20, SM2 signature data format conversion is supported, that is, conversion between the DER format and the (r, s) format. SM2 signature data is usually represented in the (r, s) form, where both r and s are large integers. The DER format is signature data encoded using ASN.1 DER.
 
-You can specify SM2 ciphertext parameters and convert them to DER ciphertext. You can also extract SM2 ciphertext parameters from DER ciphertext.
+You can convert SM2 signature data in the (r, s) format to DER-format signature data, and conversely, parse the (r, s) format signature data from DER-format signature data.
 
-**Converting Ciphertext Parameters to DER Ciphertext**
+## Adding the Dynamic Library in the CMake Script
+```txt
+target_link_libraries(entry PUBLIC libohcrypto.so)
+```
 
-1. Call [OH_CryptoEccSignatureSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_create) to create an [OH_CryptoEccSignatureSpec](../../reference/apis-crypto-architecture-kit/capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) object for setting SM2 ciphertext parameters.
+**Specifying Signature Parameters and Converting to DER Format**
+1. Call [OH_CryptoEccSignatureSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_create) to create an [OH_CryptoEccSignatureSpec](../../reference/apis-crypto-architecture-kit/capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) object for setting SM2 signature parameters.
 
 2. Call [OH_CryptoEccSignatureSpec_SetRAndS](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_setrands) to set the **R** and **S** parameters in the **OH_CryptoEccSignatureSpec** object.
 
-3. Call [OH_CryptoEccSignatureSpec_Encode](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_encode) to obtain the converted DER ciphertext.
+3. Call [OH_CryptoEccSignatureSpec_Encode](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_encode) to obtain the converted DER-format signature data.
 
-4. Call [OH_CryptoEccSignatureSpec_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_destroy) to release the object.
+4. Call [OH_CryptoEccSignatureSpec_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_destroy) to release the object.
 
 <!-- @[sm2_signature_format_conversion_der](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/sm2_signature_format_conversion_der.cpp) -->
 
@@ -72,9 +76,10 @@ OH_Crypto_ErrCode DoTestSm2RStoDER()
 }
 ```
 
+
 **Converting DER Ciphertext to the R and S Parameters**
 
-1. Call [OH_CryptoEccSignatureSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_create) to pass the signature data and create a [OH_CryptoEccSignatureSpec](../../reference/apis-crypto-architecture-kit/capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) object to obtain the converted data.
+1. Call [OH_CryptoEccSignatureSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_create) to pass the signature data and create an [OH_CryptoEccSignatureSpec](../../reference/apis-crypto-architecture-kit/capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) object to obtain the converted data.
 
 2. Call [OH_CryptoEccSignatureSpec_GetRAndS](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_getrands) to obtain the converted **R** and **S** parameters.
 

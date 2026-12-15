@@ -9,7 +9,7 @@
 
 ## 接口介绍
 
-开发者可以查阅API文档，获取关键资产查询接口的详细说明：[OH_Asset_Query](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_query)。
+开发者可以查阅API文档，获取关键资产查询接口的详细说明：[OH_Asset_Query()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_query)。
 
 在查询关键资产时，关键资产属性的内容参数如下表所示：
 
@@ -47,7 +47,7 @@
 
 ## 约束和限制
 
-批量查询出的关键资产需要通过IPC通道传输给业务，受IPC缓冲区大小限制，建议对查询超过40条关键资产时，进行分批查询，且每次查询数量不超过40条。
+批量查询出的关键资产需要通过IPC通道传输给业务，受IPC缓冲区大小限制，查询超过40条关键资产时，建议进行分批查询，且每次查询数量不超过40条。
 
 ## 代码示例
 

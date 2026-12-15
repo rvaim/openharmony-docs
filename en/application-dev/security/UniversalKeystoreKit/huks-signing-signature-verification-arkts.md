@@ -6,6 +6,7 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=6c6f6c05262384003d258f387848fba66494dcf7 translatedAt=2026-12-11T07:59:40.272Z pushedAt=2026-12-11T08:10:53.946Z nl=1 -->
 
 This topic provides signing and signature verification development cases with the following algorithms:
 
@@ -15,6 +16,7 @@ This topic provides signing and signature verification development cases with th
 - The key algorithm is RSA, digest algorithm is SHA-256, and padding mode is PSS. For details, see [RSA/SHA-256/PSS](#rsasha-256pss).
 - The key algorithm is RSA, digest algorithm is SHA-256, and padding mode is PKCS1_V1_5. For details, see [RSA/SHA-256/PKCS1_V1_5](#rsasha-256pkcs1_v1_5).
 - The key algorithm is RSA, digest algorithm is SHA-384, and padding mode is PSS. For details, see [RSA2048/SHA384/PSS](#rsa2048sha384pss).
+- The key algorithm is ML-DSA, which supports pure mode, pre-hash mode, and external μ mode. For details, see [ML-DSA Signature Mode](#ml-dsa-signature-mode)
 <!--RP1--><!--RP1End-->
 
 For details about the scenarios and supported algorithms, see [Supported Algorithms](huks-signing-signature-verification-overview.md#supported-algorithms).
@@ -60,6 +62,7 @@ Alternatively, you can [import a key](huks-key-import-overview.md).
 **Key Deletion**
 
 Use [deleteKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9) to delete the key that is not required. For details, see [Deleting a Key](huks-delete-key-arkts.md).
+
 ## Development Cases
 
 ### ECC256/SHA-256
@@ -98,7 +101,7 @@ function getEccGenerateProperties() {
     value: huks.HuksKeyAlg.HUKS_ALG_ECC
   }, {
     tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
-    value: huks.HuksKeySize.HUKS_AES_KEY_SIZE_256
+    value: huks.HuksKeySize.HUKS_ECC_KEY_SIZE_256
   }, {
     tag: huks.HuksTag.HUKS_TAG_PURPOSE,
     value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN |
@@ -116,7 +119,7 @@ function getEccSignProperties() {
     value: huks.HuksKeyAlg.HUKS_ALG_ECC
   }, {
     tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
-    value: huks.HuksKeySize.HUKS_AES_KEY_SIZE_256
+    value: huks.HuksKeySize.HUKS_ECC_KEY_SIZE_256
   }, {
     tag: huks.HuksTag.HUKS_TAG_PURPOSE,
     value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN
@@ -133,7 +136,7 @@ function getEccVerifyProperties() {
     value: huks.HuksKeyAlg.HUKS_ALG_ECC
   }, {
     tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
-    value: huks.HuksKeySize.HUKS_AES_KEY_SIZE_256
+    value: huks.HuksKeySize.HUKS_ECC_KEY_SIZE_256
   }, {
     tag: huks.HuksTag.HUKS_TAG_PURPOSE,
     value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_VERIFY
@@ -150,8 +153,8 @@ async function generateEccKey(keyAlias: string) {
     properties: genProperties
   }
   await huks.generateKeyItem(keyAlias, options)
-    .then((data) => {
-      console.info(`promise: generate ECC Key success, data = ${JSON.stringify(data)}`);
+    .then(() => {
+      console.info(`promise: generate ECC Key success`);
     }).catch((err: Error) => {
       console.error(`promise: generate ECC Key failed, error: ` + JSON.stringify(err));
       throw (err as Error);
@@ -216,7 +219,7 @@ async function deleteEccKey(keyAlias: string) {
     properties: []
   }
   await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then((data) => {
+    .then(() => {
       console.info(`promise: delete data success`);
     }).catch((err: Error) => {
       console.error(`promise: delete data failed`);
@@ -267,7 +270,7 @@ function getSm2GenerateProperties() {
     value: huks.HuksKeyAlg.HUKS_ALG_SM2
   }, {
     tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
-    value: huks.HuksKeySize.HUKS_AES_KEY_SIZE_256
+    value: huks.HuksKeySize.HUKS_SM2_KEY_SIZE_256
   }, {
     tag: huks.HuksTag.HUKS_TAG_PURPOSE,
     value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN |
@@ -285,7 +288,7 @@ function getSm2SignProperties() {
     value: huks.HuksKeyAlg.HUKS_ALG_SM2
   }, {
     tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
-    value: huks.HuksKeySize.HUKS_AES_KEY_SIZE_256
+    value: huks.HuksKeySize.HUKS_SM2_KEY_SIZE_256
   }, {
     tag: huks.HuksTag.HUKS_TAG_PURPOSE,
     value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN
@@ -302,7 +305,7 @@ function getSm2VerifyProperties() {
     value: huks.HuksKeyAlg.HUKS_ALG_SM2
   }, {
     tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
-    value: huks.HuksKeySize.HUKS_AES_KEY_SIZE_256
+    value: huks.HuksKeySize.HUKS_SM2_KEY_SIZE_256
   }, {
     tag: huks.HuksTag.HUKS_TAG_PURPOSE,
     value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_VERIFY
@@ -319,8 +322,8 @@ async function generateSm2Key(keyAlias: string) {
     properties: genProperties
   }
   await huks.generateKeyItem(keyAlias, options)
-    .then((data) => {
-      console.info(`promise: generate Sm2 Key success, data = ${JSON.stringify(data)}`);
+    .then(() => {
+      console.info(`promise: generate Sm2 Key success`);
     }).catch((err: Error) => {
       console.error(`promise: generate Sm2 Key failed, error: ` + JSON.stringify(err));
       throw (err as Error);
@@ -385,7 +388,7 @@ async function deleteSm2Key(keyAlias: string) {
     properties: []
   }
   await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then((data) => {
+    .then(() => {
       console.info(`promise: delete data success`);
     }).catch((err: Error) => {
       console.error(`promise: delete data failed`);
@@ -557,7 +560,7 @@ async function deleteSm2Key(keyAlias: string) {
     properties: []
   };
   await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then((data) => {
+    .then(() => {
       console.info(`promise: delete data success`);
     }).catch((error: Error) => {
       console.error(`promise: delete data failed`);
@@ -663,8 +666,8 @@ async function generateRsaKey(keyAlias: string) {
     properties: genProperties
   };
   await huks.generateKeyItem(keyAlias, options)
-    .then((data) => {
-      console.info(`promise: generate RSA Key success, data = ${JSON.stringify(data)}`);
+    .then(() => {
+      console.info(`promise: generate RSA Key success`);
     }).catch((err: Error) => {
       console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
       throw (err as Error);
@@ -736,11 +739,8 @@ async function deleteRsaKey(keyAlias: string) {
     properties: []
   }
   await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then((data) => {
+    .then(() => {
       console.info(`promise: delete data success`);
-    }).catch((err: Error) => {
-      console.error(`promise: delete data failed`);
-      throw (err as Error);
     });
 }
 
@@ -841,8 +841,8 @@ async function generateRsaKey(keyAlias: string) {
     properties: genProperties
   }
   await huks.generateKeyItem(keyAlias, options)
-    .then((data) => {
-      console.info(`promise: generate RSA Key success, data = ${JSON.stringify(data)}`);
+    .then(() => {
+      console.info(`promise: generate RSA Key success`);
     }).catch((err: Error) => {
       console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
       throw (err as Error);
@@ -907,7 +907,7 @@ async function deleteRsaKey(keyAlias: string) {
     properties: []
   }
   await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then((data) => {
+    .then(() => {
       console.info(`promise: delete data success`);
     }).catch((err: Error) => {
       console.error(`promise: delete data failed`);
@@ -1019,8 +1019,8 @@ async function generateRsaKey(keyAlias: string) {
     properties: genProperties
   }
   await huks.generateKeyItem(keyAlias, options)
-    .then((data) => {
-      console.info(`promise: generate RSA Key success, data = ${JSON.stringify(data)}`);
+    .then(() => {
+      console.info(`promise: generate RSA Key success`);
     }).catch((err: Error) => {
       console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
       throw (err as Error);
@@ -1085,7 +1085,7 @@ async function deleteRsaKey(keyAlias: string) {
     properties: []
   };
   await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then((data) => {
+    .then(() => {
       console.info(`promise: delete data success`);
     }).catch((err: Error) => {
       console.error(`promise: delete data failed`);
@@ -1102,3 +1102,148 @@ async function testSignVerify() {
 ```
 
 <!--RP2--><!--RP2End-->
+
+### ML-DSA Signature Mode
+
+ML-DSA (44/65/87) supports three signature modes, which are specified by `HUKS_TAG_PQC_SIG_MODE`. For the values, see [HuksPQCSigMode](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukspqcsigmode):
+
+| Mode | inData | Additional Parameter | Description |
+| ---- | ------ | -------- | ---- |
+| HUKS_PQC_SIG_MODE_PURE | Original message M | Optional HUKS_TAG_CONTEXT (≤255 bytes) | Default mode. |
+| HUKS_PQC_SIG_MODE_PREHASH | Digest PH(M) | HUKS_TAG_DIGEST (SHA-256/384/512, SHAKE128/256) + optional context | HashML-DSA. HUKS does not calculate the digest. |
+| HUKS_PQC_SIG_MODE_EXTERNAL_MU | 64-byte μ | None (context is ignored) | μ is calculated by the caller. |
+
+Binding a mode to a key is optional: if `HUKS_TAG_PQC_SIG_MODE` is not passed in when generating or importing a key, the key is not bound to a mode, and any mode can be selected during signing or signature verification (defaulting to pure mode); if it is passed in, the key is bound to that mode, and the same mode must be used for signing and signature verification.
+
+Pre-hash mode example:
+
+<!-- @[key_algorithm_MLDSAPQCMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/KeyUsage/SigningVerification/entry/src/main/ets/pages/MLDSAPQCMode.ets) -->
+
+``` TypeScript
+/*
+ * The key algorithm is `ML-DSA`, the signature mode is pre-hash mode (`preHash`), and the digest algorithm is `SHA256`.
+ */
+import { huks } from '@kit.UniversalKeystoreKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+
+let keyAlias = 'test_mlDsaKeyAlias';
+let handle: number;
+let plaintext = '123456';
+
+function stringToUint8Array(str: string): Uint8Array {
+  let arr: number[] = [];
+  for (let i = 0; i < str.length; i++) {
+    arr.push(str.charCodeAt(i));
+  }
+  return new Uint8Array(arr);
+}
+
+async function generateMlDsaKey(): Promise<void> {
+  let properties: huks.HuksParam[] = [{
+    tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
+    value: huks.HuksKeyAlg.HUKS_ALG_ML_DSA
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
+    value: huks.HuksKeySize.HUKS_ML_DSA_KEY_PARAM_SET_44
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_PURPOSE,
+    value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN |
+    huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_VERIFY
+  }];
+  await huks.generateKeyItem(keyAlias, { properties: properties });
+}
+
+async function sha256Digest(message: string): Promise<Uint8Array> {
+  let md = cryptoFramework.createMd('SHA256');
+  await md.update({ data: stringToUint8Array(message) });
+  let digest = await md.digest();
+  return digest.data;
+}
+
+function getMlDsaSignProperties(): huks.HuksParam[] {
+  let properties: huks.HuksParam[] = [{
+    tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
+    value: huks.HuksKeyAlg.HUKS_ALG_ML_DSA
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
+    value: huks.HuksKeySize.HUKS_ML_DSA_KEY_PARAM_SET_44
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_PURPOSE,
+    value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_PQC_SIG_MODE,
+    value: huks.HuksPQCSigMode.HUKS_PQC_SIG_MODE_PREHASH
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_DIGEST,
+    value: huks.HuksKeyDigest.HUKS_DIGEST_SHA256
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_CONTEXT,
+    value: stringToUint8Array('ml-dsa')
+  }];
+  return properties;
+}
+
+function getMlDsaVerifyProperties(): huks.HuksParam[] {
+  let properties: huks.HuksParam[] = [{
+    tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
+    value: huks.HuksKeyAlg.HUKS_ALG_ML_DSA
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_KEY_SIZE,
+    value: huks.HuksKeySize.HUKS_ML_DSA_KEY_PARAM_SET_44
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_PURPOSE,
+    value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_VERIFY
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_PQC_SIG_MODE,
+    value: huks.HuksPQCSigMode.HUKS_PQC_SIG_MODE_PREHASH
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_DIGEST,
+    value: huks.HuksKeyDigest.HUKS_DIGEST_SHA256
+  }, {
+    tag: huks.HuksTag.HUKS_TAG_CONTEXT,
+    value: stringToUint8Array('ml-dsa')
+  }];
+  return properties;
+}
+
+async function sign(digest: Uint8Array): Promise<Uint8Array> {
+  let options: huks.HuksOptions = {
+    properties: getMlDsaSignProperties(),
+    inData: digest
+  };
+  let session: huks.HuksSessionHandle = await huks.initSession(keyAlias, options);
+  handle = session.handle;
+  let result: huks.HuksReturnResult = await huks.finishSession(handle, options);
+  return result.outData as Uint8Array;
+}
+
+async function verify(digest: Uint8Array, sig: Uint8Array): Promise<void> {
+  let options: huks.HuksOptions = {
+    properties: getMlDsaVerifyProperties(),
+    inData: digest
+  };
+  let session: huks.HuksSessionHandle = await huks.initSession(keyAlias, options);
+  handle = session.handle;
+  await huks.updateSession(handle, options);
+  let verifyOptions: huks.HuksOptions = {
+    properties: getMlDsaVerifyProperties(),
+    inData: sig
+  };
+  await huks.finishSession(handle, verifyOptions);
+}
+
+async function deleteMlDsaKey(): Promise<void> {
+  await huks.deleteKeyItem(keyAlias, { properties: [] });
+}
+
+async function testSignVerify(): Promise<void> {
+  await generateMlDsaKey();
+  let digest: Uint8Array = await sha256Digest(plaintext);
+  let signature: Uint8Array = await sign(digest);
+  await verify(digest, signature);
+  await deleteMlDsaKey();
+}
+```
+
+For the external μ mode, set `HUKS_TAG_PQC_SIG_MODE` to `HUKS_PQC_SIG_MODE_EXTERNAL_MU`, remove `HUKS_TAG_DIGEST`, and pass in the 64-byte μ in `inData`.
+<!--no_check-->

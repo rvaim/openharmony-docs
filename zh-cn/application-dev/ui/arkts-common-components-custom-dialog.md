@@ -1,8 +1,8 @@
 # 基础自定义弹出框 (CustomDialog)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 CustomDialog是自定义弹出框，可用于广告、中奖、警告、软件更新等与用户交互响应操作。开发者可以通过CustomDialogController类显示自定义弹出框。具体用法请参考[自定义弹窗](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)。
@@ -173,137 +173,138 @@ CustomDialog是自定义弹出框，可用于广告、中奖、警告、软件�
 
 
 3. 可通过弹出框中的按钮实现路由跳转，同时获取跳转页面向当前页传入的参数。
-    <!-- @[dialog_interaction_use_button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/DialogInteractionUseButton.ets) -->
-    
-    ``` TypeScript
-    @CustomDialog
-    struct CustomDialogExample {
-      @Link textValue: string;
-      controller?: CustomDialogController;
-      cancel: () => void = () => {
-      }
-      confirm: () => void = () => {
-      }
-    
-      build() {
-        Column({ space: 20 }) {
-          if (this.textValue !== '') {
-            // 请将$r('app.string.the_second_page_is')替换为实际资源文件，在本示例中该资源文件的value值为"第二个页面的内容为"
-            Text($r('app.string.the_second_page_is')+`：${this.textValue}`)
-              .fontSize(20)
-          } else {
-            // 请将$r('app.string.whether_to_get_the_second_page')替换为实际资源文件，在本示例中该资源文件的value值为"是否获取第二个页面的内容"
-            Text($r('app.string.whether_to_get_the_second_page'))
-              .fontSize(20)
-          }
-          Flex({ justifyContent: FlexAlign.SpaceAround }) {
-            Button('cancel')
-              .onClick(() => {
-                if (this.controller !== undefined) {
-                  this.controller.close();
-                  this.cancel();
-                }
-              }).backgroundColor(0xffffff).fontColor(Color.Black)
-            Button('confirm')
-              .onClick(() => {
-                if (this.controller !== undefined && this.textValue !== '') {
-                  this.controller.close();
-                } else if (this.controller !== undefined) {
-                  this.getUIContext().getRouter().pushUrl({
-                    url: 'pages/Index2'
-                  });
-                  this.controller.close();
-                }
-              }).backgroundColor(0xffffff).fontColor(Color.Red)
-          }.margin({ bottom: 10 })
-        }.borderRadius(10).padding({ top: 20 })
-      }
-    }
-    
-    @Entry
-    @Component
-    export struct DialogInteractionUseButton {
-      @State textValue: string = '';
-      dialogController: CustomDialogController | null = new CustomDialogController({
-        builder: CustomDialogExample({
-          cancel: () => {
-            this.onCancel()
-          },
-          confirm: () => {
-            this.onAccept()
-          },
-          textValue: this.textValue
-        })
-      });
-    
-      // 在自定义组件即将析构销毁时将dialogController置空
-      aboutToDisappear() {
-        this.dialogController = null; // 将dialogController置空
-      }
-    
-      onPageShow() {
-        const params = this.getUIContext().getRouter().getParams() as Record<string, string>; // 获取传递过来的参数对象
-        if (params) {
-          this.dialogController?.open();
-          this.textValue = params.info as string; // 获取info属性的值
-        }
-      }
-    
-      onCancel() {
-        hilog.info(DOMAIN, 'testTag', 'Callback when the first button is clicked');
-      }
-    
-      onAccept() {
-        hilog.info(DOMAIN, 'testTag', 'Callback when the second button is clicked');
-      }
-    
-      exitApp() {
-        hilog.info(DOMAIN, 'testTag', 'Click the callback in the blank area');
-      }
-    
-      build() {
-        Column() {
-          NavDestination() {
-            Button('click me')
-              .onClick(() => {
-                if (this.dialogController !== null) {
-                  this.dialogController.open();
-                }
-              }).backgroundColor(0x317aff)
-          }.width('100%').margin({ top: 5 })
-        }
-      }
-    }
-    ```
+   <!-- @[dialog_interaction_use_button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/DialogInteractionUseButton.ets) --> 
+   
+   ``` TypeScript
+   @CustomDialog
+   struct CustomDialogExample {
+     // 数据监听仅支持@Link或@Consume，其他方式如@Prop、@ObjectLink不适用此场景
+     @Link textValue: string;
+     controller?: CustomDialogController;
+     cancel: () => void = () => {
+     }
+     confirm: () => void = () => {
+     }
+   
+     build() {
+       Column({ space: 20 }) {
+         if (this.textValue !== '') {
+           // 请将$r('app.string.the_second_page_is')替换为实际资源文件，在本示例中该资源文件的value值为"第二个页面的内容为"
+           Text($r('app.string.the_second_page_is')+`：${this.textValue}`)
+             .fontSize(20)
+         } else {
+           // 请将$r('app.string.whether_to_get_the_second_page')替换为实际资源文件，在本示例中该资源文件的value值为"是否获取第二个页面的内容"
+           Text($r('app.string.whether_to_get_the_second_page'))
+             .fontSize(20)
+         }
+         Flex({ justifyContent: FlexAlign.SpaceAround }) {
+           Button('cancel')
+             .onClick(() => {
+               if (this.controller !== undefined) {
+                 this.controller.close();
+                 this.cancel();
+               }
+             }).backgroundColor(0xffffff).fontColor(Color.Black)
+           Button('confirm')
+             .onClick(() => {
+               if (this.controller !== undefined && this.textValue !== '') {
+                 this.controller.close();
+               } else if (this.controller !== undefined) {
+                 this.getUIContext().getRouter().pushUrl({
+                   url: 'pages/Index2'
+                 });
+                 this.controller.close();
+               }
+             }).backgroundColor(0xffffff).fontColor(Color.Red)
+         }.margin({ bottom: 10 })
+       }.borderRadius(10).padding({ top: 20 })
+     }
+   }
+   
+   @Entry
+   @Component
+   export struct DialogInteractionUseButton {
+     @State textValue: string = '';
+     dialogController: CustomDialogController | null = new CustomDialogController({
+       builder: CustomDialogExample({
+         cancel: () => {
+           this.onCancel()
+         },
+         confirm: () => {
+           this.onAccept()
+         },
+         textValue: this.textValue
+       })
+     });
+   
+     // 在自定义组件即将析构销毁时将dialogController置空
+     aboutToDisappear() {
+       this.dialogController = null; // 将dialogController置空
+     }
+   
+     onPageShow() {
+       const params = this.getUIContext().getRouter().getParams() as Record<string, string>; // 获取传递过来的参数对象
+       if (params) {
+         this.dialogController?.open();
+         this.textValue = params.info as string; // 获取info属性的值
+       }
+     }
+   
+     onCancel() {
+       hilog.info(DOMAIN, 'testTag', 'Callback when the first button is clicked');
+     }
+   
+     onAccept() {
+       hilog.info(DOMAIN, 'testTag', 'Callback when the second button is clicked');
+     }
+   
+     exitApp() {
+       hilog.info(DOMAIN, 'testTag', 'Click the callback in the blank area');
+     }
+   
+     build() {
+       Column() {
+         NavDestination() {
+           Button('click me')
+             .onClick(() => {
+               if (this.dialogController !== null) {
+                 this.dialogController.open();
+               }
+             }).backgroundColor(0x317aff)
+         }.width('100%').margin({ top: 5 })
+       }
+     }
+   }
+   ```
     
 
-    <!-- @[index_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/IndexNew.ets) -->
-    
-    ``` TypeScript
-    @Entry
-    @Component
-    struct IndexNew {
-      // 请将$r('app.string.click_and_return')替换为实际资源文件，在本示例中该资源文件的value值为"点击返回"
-      @State message: string = $r('app.string.click_and_return');
-    
-      build() {
-        NavDestination() {
-          Column() {
-            Button(this.message)
-              .type(ButtonType.Capsule)
-              .onClick(() => {
-                this.getUIContext().getRouter().back({
-                  url: 'pages/Index',
-                  params: {
-                    info: 'Hello World'
-                  }
-                });
-              })
-          }.width('100%').height('100%').margin({ top: 20 })
-        }
-      }
-    }
-    ```
+   <!-- @[index_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/IndexNew.ets) -->
+   
+   ``` TypeScript
+   @Entry
+   @Component
+   struct IndexNew {
+     // 请将$r('app.string.click_and_return')替换为实际资源文件，在本示例中该资源文件的value值为"点击返回"
+     @State message: string = $r('app.string.click_and_return');
+   
+     build() {
+       NavDestination() {
+         Column() {
+           Button(this.message)
+             .type(ButtonType.Capsule)
+             .onClick(() => {
+               this.getUIContext().getRouter().back({
+                 url: 'pages/Index',
+                 params: {
+                   info: 'Hello World'
+                 }
+               });
+             })
+         }.width('100%').height('100%').margin({ top: 20 })
+       }
+     }
+   }
+   ```
     
    
    ![DialogRouter](figures/DialogRouter.gif)

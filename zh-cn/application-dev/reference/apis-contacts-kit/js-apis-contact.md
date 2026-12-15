@@ -105,9 +105,7 @@ addContact(contact: Contact, callback: AsyncCallback&lt;number&gt;): void
   import { common } from '@kit.AbilityKit';
   import { contact } from '@kit.ContactsKit';
   
-  // 请在组件内获取context。
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  contact.addContact(context, {
+  contact.addContact({
     name: {
       fullName: 'xxx'
     },
@@ -308,8 +306,6 @@ deleteContact(key: string, callback: AsyncCallback&lt;void&gt;): void
 
   // 通过selectContacts接口选择联系人。
   contact.selectContacts().then((data) => {
-    // 请在组件内获取context。
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     // 第一个参数传入选择联系人的key
     contact.deleteContact(data[0].key, (err: BusinessError) => {
       if (err) {
@@ -4326,7 +4322,7 @@ saveToExistingContactViaUI(context: Context, contact: Contact): Promise&lt;numbe
 
 | 类型                  | 说明                                       |
 | --------------------- | ------------------------------------------ |
-| Promise&lt;number&gt; | Promise对象。返回添加的联系人id。 |
+| Promise&lt;number&gt; | Promise对象。返回保存的联系人id。 |
 
 **错误码：**
 
@@ -4896,7 +4892,7 @@ promise.then((data) => {
 | key               | string                                  | 是   | 是   | 联系人的key，由系统自动生成。               |
 | contactAttributes | [ContactAttributes](#contactattributes) | 否   | 是   | 联系人的属性列表，如果为空，则查询联系人的所有属性字段（包括姓名、电话、邮箱等）。                     |
 | emails            | [Email](#email)[]                       | 否   | 是   | 联系人的邮箱地址列表。                 |
-| events<sup>(deprecated)</sup>            | [Event](#eventdeprecated)[]                       | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 7 <br> **废弃版本：** 26.1.0 <br> **替代接口：** significantDates |
+| events<sup>(deprecated)</sup>            | [Event](#eventdeprecated)[]                       | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 7 <br> **废弃版本：** 26.0.1 <br> **替代接口：** significantDates |
 | groups            | [Group](#group)[]                       | 否   | 是   | 联系人的群组列表。<br> **说明**： 添加或更新联系人时，仅支持关联到已有群组，不支持创建新群组。                     |
 | imAddresses       | [ImAddress](#imaddress)[]               | 否   | 是   | 联系人的即时消息地址列表。             |
 | phoneNumbers      | [PhoneNumber](#phonenumber)[]           | 否   | 是   | 联系人的电话号码列表。                 |
@@ -4909,7 +4905,7 @@ promise.then((data) => {
 | nickName          | [NickName](#nickname)                   | 否   | 是   | 联系人的昵称。                         |
 | note              | [Note](#note)                           | 否   | 是   | 联系人的备注。                         |
 | organization      | [Organization](#organization)           | 否   | 是   | 联系人的组织信息。                     |
-| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 26.1.0                    |
+| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 26.0.1 <br> **原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。<br> **模型约束**：此接口仅可在Stage模型下使用。                 |
 
 **示例：**
 
@@ -5064,7 +5060,7 @@ let holder: contact.Holder = {
 
 **起始版本**：7
 
-**废弃版本**：26.1.0
+**废弃版本**：26.0.1
 
 **替代接口**：[SignificantDate](#significantdate)
 
@@ -5301,7 +5297,7 @@ let organization: contact.Organization = {
 | NUM_OTHER_FAX    |  number  | 是   | 否   | 其它传真类型，默认值是13。                                   |
 | NUM_RADIO        |  number  | 是   | 否   | 无线电话类型，默认值是14。                                   |
 | NUM_TELEX        |  number  | 是   | 否   | 电传电话类型，默认值是15。                                   |
-| NUM_TTY_TDD      |  number  | 是   | 否   | 电传打字机(TTY)或测试驱动开发(TDD)电话类型，默认值是16。 |
+| NUM_TTY_TDD      |  number  | 是   | 否   | 电传打字机(TTY)或听障人士电信设备(TDD)电话类型，默认值是16。 |
 | NUM_WORK_MOBILE  |  number  | 是   | 否   | 工作移动电话类型，默认值是17。                               |
 | NUM_WORK_PAGER   |  number  | 是   | 否   | 工作寻呼机电话类型，默认值是18。                             |
 | NUM_ASSISTANT    |  number  | 是   | 否   | 助理电话类型，默认值是19。                                   |
@@ -5388,7 +5384,7 @@ async function SetPortraitPixelMap(photo: image.PixelMap) {
 | city          | string   | 否   | 是   | 联系人所在的城市。         |
 | country       | string   | 否   | 是   | 联系人所在的国家。         |
 | labelName     | string   | 否   | 是   | 邮政地址类型名称。         |
-| neighborhood  | string   | 否   | 是   | 联系人的邻居。             |
+| neighborhood  | string   | 否   | 是   | 联系人所在的街区或社区。             |
 | pobox         | string   | 否   | 是   | 联系人的邮箱。             |
 | postalAddress | string   | 否   | 否   | 联系人的邮政地址。         |
 | postcode      | string   | 否   | 是   | 联系人所在区域的邮政编码。 |
@@ -5596,9 +5592,9 @@ let website: contact.Website = {
 
 联系人重要日期类型枚举。
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
-**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -5616,9 +5612,9 @@ let website: contact.Website = {
 
 联系人重要日期类。
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
-**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 

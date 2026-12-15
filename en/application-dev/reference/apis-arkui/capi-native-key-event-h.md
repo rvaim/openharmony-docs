@@ -1,12 +1,11 @@
 # native_key_event.h
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=307c96700aa31ceaed2d16437f8e9e4fabcbd960 translatedAt=2026-08-21T12:11:03.998Z pushedAt=2026-08-24T11:12:01.936Z -->
+<!-- md-trans-meta sourceCommit=53d2eab19a97943a4dded8267292b72a5ebd706b translatedAt=2026-12-11T03:47:08.090Z pushedAt=2026-12-14T01:47:54.377Z nl=1 -->
 
 ## Overview
 
@@ -34,6 +33,21 @@ Declares the APIs of **NativeKeyEvent** for obtaining the type, key code, key va
 | [ArkUI_KeyEventType](#arkui_keyeventtype) | ArkUI_KeyEventType | Enumerates the types of key events.|
 | [ArkUI_KeySourceType](#arkui_keysourcetype) | ArkUI_KeySourceType | Enumerates the types of input devices that trigger key events.|
 | [ArkUI_KeyIntension](#arkui_keyintension) | ArkUI_KeyIntension | Enumerates the intentions corresponding to key events.|
+| [OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey) | OH_ArkUI_KeyboardShortcutModifierKey | Enumerates the modifier keys supported by keyboard shortcuts. The value is a bit flag and can be combined through bitwise OR operations. |
+| [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) | OH_ArkUI_KeyboardShortcutKeyType | Enumerates the key types supported by keyboard shortcuts. |
+
+### Variables
+
+| Name | Description |
+| -- | -- |
+| ArkUI_KeyIntension OH_ArkUI_KeyIntention | Alias of the key event intention type.<br> The original type name [ArkUI_KeyIntension](#arkui_keyintension) is retained for compatibility with existing APIs.<br>**Since:** 26.1.0 |
+
+### Structs
+
+| Name | typedef Keyword | Description |
+| -- | -- | -- |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md) | OH_ArkUI_KeyboardShortcutKey | Defines the keyboard shortcut key. This struct is used to describe the key type and key value of a shortcut key and to register application-level shortcut keys.<br>Call [OH_ArkUI_KeyboardShortcutKey_Create](#oh_arkui_keyboardshortcutkey_create) to create a key object.<br>After the object is created, call [OH_ArkUI_KeyboardShortcutKey_SetType](#oh_arkui_keyboardshortcutkey_settype) to set the key type to a character key.<br>Call [OH_ArkUI_KeyboardShortcutKey_SetCharacter](#oh_arkui_keyboardshortcutkey_setcharacter) to set the specific character value.<br>After the settings are complete, pass the key object to [OH_ArkUI_ApplicationShortcut_Register](#oh_arkui_applicationshortcut_register) to register the application-level shortcut key.<br>After use, call [OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy) to destroy the key object. |
+| [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md) | OH_ArkUI_ApplicationShortcutCallbackInfo | Defines the callback information when an application-level shortcut is triggered. This object is valid only during callback execution and must not be retained after the callback returns. You can call [OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) to obtain the UI context handle corresponding to the UI instance that triggered the shortcut. |
 
 ### Functions
 
@@ -51,6 +65,29 @@ Declares the APIs of **NativeKeyEvent** for obtaining the type, key code, key va
 | [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsNumLockOn(const ArkUI_UIInputEvent* event, bool* state)](#oh_arkui_keyevent_isnumlockon) | Obtains the state of the NumLock key when the specified key event occurs.|
 | [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsCapsLockOn(const ArkUI_UIInputEvent* event, bool* state)](#oh_arkui_keyevent_iscapslockon) | Obtains the state of the CapsLock key when the specified key event occurs.|
 | [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsScrollLockOn(const ArkUI_UIInputEvent* event, bool* state)](#oh_arkui_keyevent_isscrolllockon) | Obtains the state of the ScrollLock key when the specified key event occurs.|
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_Create(ArkUI_UIInputEvent** event)](#oh_arkui_keyevent_create) | Creates a key event that can be dispatched via [OH_ArkUI_KeyEvent_Dispatch](#oh_arkui_keyevent_dispatch). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_Destroy(ArkUI_UIInputEvent** event)](#oh_arkui_keyevent_destroy) | Destroys the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create) and sets the event pointer to null. When **event** is not null and the event pointer pointed to by **event** is null, this API executes successfully. |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetType(ArkUI_UIInputEvent* event, ArkUI_KeyEventType type)](#oh_arkui_keyevent_settype) | Sets the type of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyCode(ArkUI_UIInputEvent* event, int32_t keyCode)](#oh_arkui_keyevent_setkeycode) | Sets the key code of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyText(ArkUI_UIInputEvent* event, const char* keyText)](#oh_arkui_keyevent_setkeytext) | Sets the key text of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). This API will copy **keyText**. After the API returns, the caller can release or reuse the original string. |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeySource(ArkUI_UIInputEvent* event, ArkUI_KeySourceType keySource)](#oh_arkui_keyevent_setkeysource) | Sets the input device type of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetDeviceId(ArkUI_UIInputEvent* event, int32_t deviceId)](#oh_arkui_keyevent_setdeviceid) | Sets the device ID of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetUnicode(ArkUI_UIInputEvent* event, uint32_t unicode)](#oh_arkui_keyevent_setunicode) | Sets the Unicode code value of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetEventTime(ArkUI_UIInputEvent* event, int64_t timestamp)](#oh_arkui_keyevent_seteventtime) | Sets the occurrence time of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetPressedKeys(ArkUI_UIInputEvent* event, const int32_t* pressedKeyCodes, int32_t length)](#oh_arkui_keyevent_setpressedkeys) | Sets all pressed keys in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). This API will copy **pressedKeyCodes**. After the API returns, the caller can release or reuse the original array. Passing a null pointer to **pressedKeyCodes** and 0 to **length** clears all pressed keys. |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyIntentionCode(ArkUI_UIInputEvent* event, OH_ArkUI_KeyIntention intentionCode)](#oh_arkui_keyevent_setkeyintentioncode) | Sets the intention code of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetNumLockOn(ArkUI_UIInputEvent* event, bool isNumLockOn)](#oh_arkui_keyevent_setnumlockon) | Sets the state of the NumLock key in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetCapsLockOn(ArkUI_UIInputEvent* event, bool isCapsLockOn)](#oh_arkui_keyevent_setcapslockon) | Sets the state of the CapsLock key in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, bool isScrollLockOn)](#oh_arkui_keyevent_setscrolllockon) | Sets the state of the ScrollLock key in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)](#oh_arkui_keyboardshortcutkey_create) | Creates a keyboard shortcut key object. It must be destroyed through [OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy). |
+| [void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)](#oh_arkui_keyboardshortcutkey_destroy) | Destroys a keyboard shortcut key object. |
+| [void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutKeyType type)](#oh_arkui_keyboardshortcutkey_settype) | Sets the type of a keyboard shortcut key. |
+| [OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_gettype) | Obtains the type of a keyboard shortcut key. |
+| [void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)](#oh_arkui_keyboardshortcutkey_setcharacter) | Sets the character value of a character key. |
+| [char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getcharacter) | Obtains the character value of a character key. |
+| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)](#oh_arkui_applicationshortcut_register) | Registers an application-level shortcut key. |
+| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)](#oh_arkui_applicationshortcut_unregister) | Unregisters an application-level shortcut key. |
+| [ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) | Obtains the UI context handle corresponding to the UI instance that triggers the shortcut. |
 
 ## Enum Description
 
@@ -61,6 +98,7 @@ enum ArkUI_KeyCode
 ```
 
 **Description**
+
 
 Enumerates the key codes for key events.
 
@@ -223,6 +261,7 @@ enum ArkUI_KeyEventType
 
 **Description**
 
+
 Enumerates the types of key events.
 
 **Since**: 14
@@ -243,6 +282,7 @@ enum ArkUI_KeySourceType
 
 **Description**
 
+
 Enumerates the types of input devices that trigger key events.
 
 **Since**: 14
@@ -261,6 +301,7 @@ enum ArkUI_KeyIntension
 ```
 
 **Description**
+
 
 Enumerates the intentions corresponding to key events.
 
@@ -294,6 +335,42 @@ Enumerates the intentions corresponding to key events.
 | ARKUI_KEY_INTENTION_CALL = 200 | Answer a call.|
 | ARKUI_KEY_INTENTION_CAMERA = 300 | Take a photo.|
 
+
+### OH_ArkUI_KeyboardShortcutModifierKey
+
+```c
+enum OH_ArkUI_KeyboardShortcutModifierKey
+```
+
+**Description**
+
+Enumerates the modifier keys supported by keyboard shortcuts. The value is a bit flag and can be combined through bitwise OR operations.
+
+**Since**: 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE = 0 | No modifier key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_CTRL = 1 | Ctrl key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT = 2 | Shift key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT = 4 | Alt key. |
+
+### OH_ArkUI_KeyboardShortcutKeyType
+
+```c
+enum OH_ArkUI_KeyboardShortcutKeyType
+```
+
+**Description**
+
+Enumerates the key types supported by keyboard shortcuts.
+
+**Since**: 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER = 0 | Character key. |
+
 ## Function Description
 
 ### OH_ArkUI_KeyEvent_GetType()
@@ -304,9 +381,11 @@ ArkUI_KeyEventType OH_ArkUI_KeyEvent_GetType(const ArkUI_UIInputEvent* event)
 
 **Description**
 
+
 Obtains the type of the specified key event.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -328,9 +407,11 @@ int32_t OH_ArkUI_KeyEvent_GetKeyCode(const ArkUI_UIInputEvent* event)
 
 **Description**
 
+
 Obtains the key code from the specified key event.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -352,9 +433,11 @@ const char *OH_ArkUI_KeyEvent_GetKeyText(const ArkUI_UIInputEvent* event)
 
 **Description**
 
+
 Obtains the key value from the specified key event.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -376,9 +459,11 @@ ArkUI_KeySourceType OH_ArkUI_KeyEvent_GetKeySource(const ArkUI_UIInputEvent* eve
 
 **Description**
 
+
 Obtains the type of input device that triggers the specified key event.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -400,9 +485,11 @@ void OH_ArkUI_KeyEvent_StopPropagation(const ArkUI_UIInputEvent* event, bool sto
 
 **Description**
 
+
 Stops event bubbling in the key event callback. This API applies to scenarios where a child component has already handled a key event in a nested component structure and does not want the parent component to respond to the same key again, for example, stopping the event from bubbling upward when handling custom shortcuts. Unlike **OH_ArkUI_KeyEvent_SetConsumed**, this API controls the bubbling of the event, whereas **OH_ArkUI_KeyEvent_SetConsumed** sets whether the event is consumed by the callback. The two APIs can be used together without affecting each other. You are advised to select the appropriate API based on whether you need to stop bubbling or mark consumption.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -419,9 +506,11 @@ ArkUI_KeyIntension OH_ArkUI_KeyEvent_GetKeyIntensionCode(const ArkUI_UIInputEven
 
 **Description**
 
+
 Obtains the intention code associated with the specified key event.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -443,9 +532,11 @@ uint32_t OH_ArkUI_KeyEvent_GetUnicode(const ArkUI_UIInputEvent* event)
 
 **Description**
 
+
 Obtains the Unicode value of the key. Non-space basic Latin characters in the 0x0021-0x007E range are supported. Characters with a value of 0 are not supported. In the case of key combination, this API returns the Unicode value of the key corresponding to the key event.
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -467,11 +558,13 @@ void OH_ArkUI_KeyEvent_SetConsumed(const ArkUI_UIInputEvent* event, bool isConsu
 
 **Description**
 
+
 Sets whether the event is consumed by the callback in the key event callback. This API applies to scenarios such as shortcut key handling and custom key response of a component, where the event needs to be marked as handled to avoid repeated processing. Unlike **OH_ArkUI_KeyEvent_StopPropagation**, this API marks whether the event is consumed by the current callback rather than controlling event bubbling. To stop the event from bubbling upward, use **OH_ArkUI_KeyEvent_StopPropagation**.
 
 For the process and specific timing of key event triggering, see [Key Event Data Flow](../../ui/arkts-interaction-development-guide-keyboard.md#key-event-data-flow).
 
 **Since**: 14
+
 
 **Parameters**
 
@@ -488,9 +581,11 @@ void OH_ArkUI_KeyEvent_Dispatch(ArkUI_NodeHandle node, const ArkUI_UIInputEvent*
 
 **Description**
 
+
 Dispatches the key event to the specified component node. After this API is called, the key event triggers the key event callback registered on the target node. This API can be used in the key event callback to forward the current key event to the specified component node for secondary processing. Unlike **StopPropagation** and **SetConsumed**, **Dispatch** does not affect the processing state of the current event.
 
 **Since**: 15
+
 
 **Parameters**
 
@@ -507,9 +602,11 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsNumLockOn(const ArkUI_UIInputEvent* event, b
 
 **Description**
 
+
 Obtains the state of the NumLock key when the specified key event occurs.
 
 **Since**: 19
+
 
 **Parameters**
 
@@ -532,9 +629,11 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsCapsLockOn(const ArkUI_UIInputEvent* event, 
 
 **Description**
 
+
 Obtains the state of the CapsLock key when the specified key event occurs.
 
 **Since**: 19
+
 
 **Parameters**
 
@@ -557,9 +656,11 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsScrollLockOn(const ArkUI_UIInputEvent* event
 
 **Description**
 
+
 Obtains the state of the ScrollLock key when the specified key event occurs.
 
 **Since**: 19
+
 
 **Parameters**
 
@@ -573,3 +674,591 @@ Obtains the state of the ScrollLock key when the specified key event occurs.
 | Type| Description|
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs.|
+
+### OH_ArkUI_KeyEvent_Create()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_Create(ArkUI_UIInputEvent** event)
+```
+
+**Description**
+
+Creates a key event that can be dispatched through [OH_ArkUI_KeyEvent_Dispatch](#oh_arkui_keyevent_dispatch).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\*\* event | [Output parameter] Double pointer to the created [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null. On success, the created event is written to **event**. The event is owned by the caller and must be released by calling [OH_ArkUI_KeyEvent_Destroy](#oh_arkui_keyevent_destroy). |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null. |
+
+### OH_ArkUI_KeyEvent_Destroy()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_Destroy(ArkUI_UIInputEvent** event)
+```
+
+**Description**
+
+Destroys the key event created by [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create) and sets the event pointer to null.
+
+This API is successfully executed when **event** is not null and the event pointer pointed to by **event** is null.
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\*\* event | [Input parameter] Double pointer to the [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object to be destroyed. It cannot be null. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null, or the input event is not a key event created by [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetType()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetType(ArkUI_UIInputEvent* event, ArkUI_KeyEventType type)
+```
+
+**Description**
+
+Sets the type of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_KeyEventType](#arkui_keyeventtype) type | [Input parameter] Type of the key event. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetKeyCode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyCode(ArkUI_UIInputEvent* event, int32_t keyCode)
+```
+
+**Description**
+
+Sets the key code of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| int32_t keyCode | [Input parameter] Key code of the key, which is defined by [ArkUI_KeyCode](#arkui_keycode). |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetKeyText()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyText(ArkUI_UIInputEvent* event, const char* keyText)
+```
+
+**Description**
+
+Sets the key text of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+This API will copy **keyText**. After the API returns, the caller can release or reuse the original string.
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| const char* keyText | [Input parameter] Pointer to the null-terminated key text of the key, in UTF-8 encoding. It cannot be null. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetKeySource()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeySource(ArkUI_UIInputEvent* event, ArkUI_KeySourceType keySource)
+```
+
+**Description**
+
+Sets the input device type of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [ArkUI_KeySourceType](#arkui_keysourcetype) keySource | [Input parameter] Input device type. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetDeviceId()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetDeviceId(ArkUI_UIInputEvent* event, int32_t deviceId)
+```
+
+**Description**
+
+Sets the device ID of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| int32_t deviceId | [Input parameter] Device ID, which is the input device identifier assigned by the system. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetUnicode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetUnicode(ArkUI_UIInputEvent* event, uint32_t unicode)
+```
+
+**Description**
+
+Sets the Unicode code value of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| uint32_t unicode | [Input parameter] Unicode code value, which must be a valid Unicode code point. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetEventTime()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetEventTime(ArkUI_UIInputEvent* event, int64_t timestamp)
+```
+
+**Description**
+
+Sets the occurrence time of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| int64_t timestamp | [Input parameter] Event occurrence time, in ns. The time base is the same as that in [OH_ArkUI_UIInputEvent_GetEventTime](capi-ui-input-event-h.md#oh_arkui_uiinputevent_geteventtime). |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetPressedKeys()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetPressedKeys(ArkUI_UIInputEvent* event, const int32_t* pressedKeyCodes, int32_t length)
+```
+
+**Description**
+
+Sets all pressed keys in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+This API will copy **pressedKeyCodes**. After the API returns, the caller can release or reuse the original array. Passing a null pointer to **pressedKeyCodes** and 0 to **length** clears all pressed keys.
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| const int32_t* pressedKeyCodes | [Input parameter] Pointer to the array of key codes of all pressed keys. It can be **nullptr** only when the value of **length** is **0**. The value of each element is defined by [ArkUI_KeyCode](#arkui_keycode). |
+| int32_t length | [Input parameter] Number of elements in **pressedKeyCodes**. It must be greater than or equal to 0. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetKeyIntentionCode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyIntentionCode(ArkUI_UIInputEvent* event, OH_ArkUI_KeyIntention intentionCode)
+```
+
+**Description**
+
+Sets the intention code of the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| [OH_ArkUI_KeyIntention](#variables) intentionCode | [Input parameter] Intention code associated with the key event. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetNumLockOn()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetNumLockOn(ArkUI_UIInputEvent* event, bool isNumLockOn)
+```
+
+**Description**
+
+Sets the state of the NumLock key in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| bool isNumLockOn | [Input parameter] Whether the NumLock key is enabled. The value **true** indicates that the key is enabled, and **false** indicates the opposite. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetCapsLockOn()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetCapsLockOn(ArkUI_UIInputEvent* event, bool isCapsLockOn)
+```
+
+**Description**
+
+Sets the state of the CapsLock key in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| bool isCapsLockOn | [Input parameter] Whether the CapsLock key is enabled. The value **true** indicates that the key is enabled, and **false** indicates the opposite. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_KeyEvent_SetScrollLockOn()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, bool isScrollLockOn)
+```
+
+**Description**
+
+Sets the state of the ScrollLock key in the key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create).
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [Input parameter] Pointer to the target [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) object. It cannot be null and must be a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+| bool isScrollLockOn | [Input parameter] Whether the ScrollLock key is enabled. The value **true** indicates that the key is enabled, and **false** indicates the opposite. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **event** is null or is not a key event created via [OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create). |
+
+### OH_ArkUI_ApplicationShortcutCallback
+
+```c
+typedef void (*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationShortcutCallbackInfo* info, void* userData)
+```
+
+**Description**
+
+Defines the callback invoked when an application-level shortcut key is triggered. The callback is executed synchronously on the UI thread where the UI instance that triggers the shortcut key resides.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)* info | [Input parameter] Pointer to the callback information object when the shortcut key is triggered. It cannot be null. You can obtain the UI context through [OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext). This object is valid only during the callback. |
+| void* userData | [Input parameter] Pointer to the user-defined data passed in when registering the shortcut key. This value is not copied and must remain valid until unregistration. |
+
+### OH_ArkUI_KeyboardShortcutKey_Create()
+
+```c
+OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)
+```
+
+**Description**
+
+Creates a keyboard shortcut key object. It must be destroyed through [OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy).
+
+**Since**: 26.1.0
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* | Pointer to the key object on success; **nullptr** on failure. |
+
+### OH_ArkUI_KeyboardShortcutKey_Destroy()
+
+```c
+void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)
+```
+
+**Description**
+
+Destroys a keyboard shortcut key object and sets the pointer to null.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)** key | [Input parameter] Double pointer to the key object. |
+
+### OH_ArkUI_KeyboardShortcutKey_SetType()
+
+```c
+void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutKeyType type)
+```
+
+**Description**
+
+Sets the type of a keyboard shortcut key.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object. |
+| [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) type | [Input parameter] Key type. |
+
+### OH_ArkUI_KeyboardShortcutKey_GetType()
+
+```c
+OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)
+```
+
+**Description**
+
+Obtains the type of a keyboard shortcut key.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) | Key type. **OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER** is returned if **key** is **nullptr**. |
+
+### OH_ArkUI_KeyboardShortcutKey_SetCharacter()
+
+```c
+void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)
+```
+
+**Description**
+
+Sets the character value of a character key. Before calling this API, set the key type to **OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER** through [OH_ArkUI_KeyboardShortcutKey_SetType](#oh_arkui_keyboardshortcutkey_settype).
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object. |
+| char character | [Input parameter] Single character that can be entered through the keyboard. |
+
+### OH_ArkUI_KeyboardShortcutKey_GetCharacter()
+
+```c
+char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)
+```
+
+**Description**
+
+Obtains the character value of a character key.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| char | Character value. **'\0'** is returned when **key** is **nullptr**. |
+
+### OH_ArkUI_ApplicationShortcut_Register()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)
+```
+
+**Description**
+
+Registers an application-level shortcut key. This API must be called on the UI thread. A shortcut key takes effect globally within the application, and each registration returns a unique registration identifier within the application. Multiple registrations of the same shortcut key are all retained. When the key is pressed, all callbacks that have not been unregistered are triggered.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object, which describes the key type and key value of the shortcut key. It cannot be null. |
+| uint32_t modifierKeys | [Input parameter] Combination of modifier keys, which is the bitwise OR of [OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey). |
+| void* userData | [Input parameter] Pointer to the user-defined data, which is passed back as is when the callback is invoked. This value is not copied and must remain valid until unregistration. |
+| [OH_ArkUI_ApplicationShortcutCallback](#oh_arkui_applicationshortcutcallback) callback | [Input parameter] Callback invoked when the shortcut key is triggered. It cannot be null. |
+| int32_t* registrationId | [Output parameter] Pointer to the registration identifier. It cannot be null. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter is invalid.<br>        Returns [ARKUI_ERROR_CODE_INTERNAL_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if an internal error occurs, for example, the registration identifiers are exhausted. |
+
+### OH_ArkUI_ApplicationShortcut_Unregister()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)
+```
+
+**Description**
+
+Unregisters an application-level shortcut key. This API must be called on the UI thread. It removes only the binding corresponding to the identifier; other bindings are not affected and continue to be triggered normally. If the identifier does not exist or has already been unregistered, no operation is performed.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| int32_t registrationId | [Input parameter] Registration identifier returned when the shortcut key is registered. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful. |
+
+### OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext()
+
+```c
+ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)
+```
+
+**Description**
+
+Obtains the UI context handle corresponding to the UI instance that triggers the shortcut. The lifecycle of this handle is the same as that of [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md).
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)* info | [Input parameter] Pointer to the callback information object. It cannot be null. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) | UI context handle. **nullptr** is returned if **info** is invalid. |
+
+

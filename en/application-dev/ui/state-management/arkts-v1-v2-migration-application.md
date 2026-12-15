@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=f40d976a55afa9474832553b7faba446f7655708 translatedAt=2026-09-21T11:45:11.816Z pushedAt=2026-09-23T09:33:39.458Z -->
+<!-- md-trans-meta sourceCommit=483168b94fb3168415e100d3f4b27be616e09f1d translatedAt=2026-11-28T07:12:31.082Z pushedAt=2026-11-30T11:01:26.493Z nl=1 -->
 
 This guide provides migration instructions for in-application state variables.
 
@@ -14,7 +14,7 @@ This guide provides migration instructions for in-application state variables.
 | -------- | -------- |
 | [LocalStorage](./arkts-localstorage.md) | [@ObservedV2](./arkts-new-observedV2-and-trace.md) [@Trace](./arkts-new-observedV2-and-trace.md) |
 | [AppStorage](./arkts-appstorage.md) | [AppStorageV2](./arkts-new-appstoragev2.md) |
-| [Environment](./arkts-environment.md) | Obtain system environment variables using the **config** property of [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#uiabilitycontext-1).|
+| [Environment](./arkts-environment.md) | Obtain system environment variables using the **config** property of [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#uiabilitycontext-1). |
 | [PersistentStorage](./arkts-persiststorage.md) | [PersistenceV2](./arkts-new-persistencev2.md) |
 | Legacy migration scenarios| \@ObservedV2, \@Trace, [\@Monitor](./arkts-new-monitor.md)|
 
@@ -121,7 +121,7 @@ struct Page2 {
 }
 ```
 
-When using **Navigation**, create a **src/main/resources/base/profile/route_map.json** with **pageSourceFile** set to the actual path to **Page2**. Then, add **"routerMap": "$profile: route_map"** to the **module.json5** file.
+When using Navigation, you need to add the system routing table configuration file src/main/resources/base/profile/router_map.json, replace pageSourceFile with the path of the Page2 page, and add "routerMap": "$profile:router_map" to module.json5.
 
 ```json
 {
@@ -224,7 +224,7 @@ struct Page2 {
 }
 ```
 
-When using **Navigation**, create a **src/main/resources/base/profile/route_map.json** with **pageSourceFile** set to the actual path to **Page2**. Then, add **"routerMap": "$profile: route_map"** to the **module.json5** file.
+When using **Navigation**, you need to add the system routing table configuration file **src/main/resources/base/profile/router_map.json**, replace **pageSourceFile** with the path of the Page2 page, and add **"routerMap": "$profile:router_map"** to **module.json5**.
 
 ```json
 {

@@ -10,7 +10,7 @@
 
 提供NativeModule公共的类型定义。
 
-**引用文件：** <arkui/native_type.h>
+**引用文件：** \<arkui/native_type.h\>
 
 **库：** libace_ndk.z.so
 
@@ -28,22 +28,10 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [ArkUI_Node](capi-arkui-nativemodule-arkui-node-descriptor.md) | - | 定义ArkUI Native组件实例对象，供ArkUI_NodeHandle指针在Native接口中标识和传递组件实例。 |
-| [ArkUI_ContextCallback](capi-arkui-nativemodule-arkui-contextcallback.md) | ArkUI_ContextCallback | 事件回调类型，用于定义回调函数及其用户自定义数据。使用该类型的接口触发回调时，会调用callback，并将userData作为参数传入。 |
-| [ArkUI_NumberValue](capi-arkui-nativemodule-arkui-numbervalue.md) | ArkUI_NumberValue | ArkUI 在 Native 侧使用的数字类型，用于通过统一类型承载浮点、有符号整型和无符号整型数值。 |
 | [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md) | ArkUI_ColorStop | 定义渐变色结构，用于配置组件的渐变效果，支持通过颜色数组与位置数组组合定义多种渐变样式。 |
-| [ArkUI_Rect](capi-arkui-nativemodule-arkui-rect.md) | ArkUI_Rect | 定义遮罩屏蔽区域的范围结构体。 |
-| [ArkUI_IntSize](capi-arkui-nativemodule-arkui-intsize.md) | ArkUI_IntSize | 尺寸类型，用于描述组件的宽高。 |
-| [ArkUI_IntOffset](capi-arkui-nativemodule-arkui-intoffset.md) | ArkUI_IntOffset | 偏移量，用于描述当前组件相对于父组件的位置。|
 | [ArkUI_NativeDialog](capi-arkui-nativemodule-arkui-nativedialog.md) | - | 提供ArkUI在Native侧的自定义弹窗控制器对象定义。 |
-| [ArkUI_LayoutConstraint](capi-arkui-nativemodule-arkui-layoutconstraint.md) | ArkUI_LayoutConstraint | 布局约束，用于组件布局时进行尺寸范围限制。支持设置最小尺寸和最大尺寸约束，约束值为非负浮点数，在组件布局时，系统会根据约束值限定组件的最终尺寸范围，确保布局结果符合约束条件。适用于自定义布局容器时控制子组件的尺寸范围，如瀑布流布局中限制图片卡片的高度、网格布局中限制单元格尺寸，以及需要限制组件尺寸上下限的场景，如图片展示组件限制最大宽度防止拉伸、响应式布局中限制最小尺寸保证可读性。防止组件尺寸超出预期范围，实现更精确的布局控制，提高布局的可预测性和稳定性，增强界面的可控性。 |
-| [ArkUI_DrawContext](capi-arkui-nativemodule-arkui-drawcontext.md) | ArkUI_DrawContext | 定义组件绘制上下文类型结构，用于在自定义组件绘制过程中提供绘制上下文信息，可获取用于绘制的Canvas指针和可绘制区域大小。 |
-| [ArkUI_Node*](capi-arkui-nativemodule-arkui-node8h.md) | ArkUI_NodeHandle | 定义 ArkUI Native 组件实例对象指针，用于在 ArkUI Native 接口中标识和传递组件实例，例如创建、挂载、移除或销毁组件节点。 |
 | [ArkUI_NativeDialog*](capi-arkui-nativemodule-arkui-nativedialog8h.md) | ArkUI_NativeDialogHandle | 定义ArkUI在Native侧的自定义弹窗控制器对象指针。 |
 | [ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md) | ArkUI_GestureCollectInterceptInfo | 定义手势收集拦截信息。 |
-| [ArkUI_Context](capi-arkui-nativemodule-arkui-context.md) | ArkUI_Context | ArkUI native UI 的上下文实例对象，用于表示组件所在页面的 UIContext。其指针类型为 [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md)，开发者可通过 [OH_ArkUI_GetContextByNode](capi-native-node-h.md#oh_arkui_getcontextbynode) 获取对应上下文，并将其作为拖拽操作、动画、UI 任务调度等接口的上下文入参。 |
-| [ArkUI_Context*](capi-arkui-nativemodule-arkui-context8h.md) | ArkUI_ContextHandle | ArkUI 在 Native 侧的上下文实例对象指针，用于表示组件所在页面的 UIContext。开发者可通过[OH_ArkUI_GetContextByNode](capi-native-node-h.md#oh_arkui_getcontextbynode)或[OH_ArkUI_GetContextFromNapiValue](capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)获取该指针，并将其作为 UI 任务调度、动画、焦点控制等接口的上下文入参。 |
-| [ArkUI_NodeContent*](capi-arkui-nativemodule-arkui-nodecontent8h.md) | ArkUI_NodeContentHandle | 定义ArkUI_NodeContent在Native侧的实例对象指针，用于在Native接口中引用和传递NodeContent实例。 |
 | [ArkUI_CustomProperty](capi-arkui-nativemodule-arkui-customproperty.md) | ArkUI_CustomProperty | 定义自定义属性的ArkUI_CustomProperty结构体信息，用于表示组件的自定义属性。通过相关接口，可以为ArkUI组件添加、移除、获取自定义属性，并获取自定义属性的字符串值。 |
 | [ArkUI_HostWindowInfo](capi-arkui-nativemodule-arkui-hostwindowinfo.md) | ArkUI_HostWindowInfo | 定义窗口属性的HostWindowInfo类信息。 |
 | [ArkUI_ActiveChildrenInfo](capi-arkui-nativemodule-arkui-activechildreninfo.md) | ArkUI_ActiveChildrenInfo | 定义ArkUI_ActiveChildrenInfo结构体，用于保存内部活跃状态为`true`的FrameNode子节点信息，支持查询子节点数量和按下标获取子节点。该结构体实例由OH_ArkUI_NodeUtils_GetActiveChildrenInfo生成，使用完毕后必须调用OH_ArkUI_ActiveChildrenInfo_Destroy销毁。 |
@@ -56,6 +44,7 @@
 | [ArkUI_SelectedDragPreviewStyle](capi-arkui-nativemodule-arkui-textselecteddragpreviewstyle.md) | ArkUI_SelectedDragPreviewStyle | 定义选中状态下文本拖拽预览样式，适用于需要在文本拖拽过程中展示选中状态预览效果的场景，可提升用户的拖拽交互体验。 |
 | [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md) | OH_ArkUI_LinearGradientOptions | 定义线性渐变效果选项，用于描述UI组件的线性颜色渐变配置，支持设置渐变方向、角度和颜色配置，帮助开发者实现灵活的线性渐变效果，提升UI视觉呈现能力，适用于需要为组件应用线性渐变样式的场景 |
 | [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md) | OH_ArkUI_RadialGradientOptions | 定义径向渐变选项，适用于UI组件中实现径向渐变效果的场景，可帮助开发者丰富界面的视觉层次。 |
+| [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md) | - | 定义取色结果。 |
 
 ### 枚举
 
@@ -83,6 +72,7 @@
 | [OH_ArkUI_CrossLanguageOperatingStatus](#oh_arkui_crosslanguageoperatingstatus) | OH_ArkUI_CrossLanguageOperatingStatus | 跨语言配置项的节点树操作状态。 |
 | [OH_ArkUI_ArcDirection](#oh_arkui_arcdirection) | OH_ArkUI_ArcDirection | 弧形方向类型枚举。 |
 | [OH_ArkUI_NodeMountPolicy](#oh_arkui_nodemountpolicy) | OH_ArkUI_NodeMountPolicy | 子节点挂载策略类型枚举。 |
+| [OH_ArkUI_ColorSpace](#oh_arkui_colorspace) | OH_ArkUI_ColorSpace | 定义色彩空间枚举。 |
 | [ArkUI_CrownSensitivity](#arkui_crownsensitivity) | ArkUI_CrownSensitivity | 定义表冠灵敏度枚举值。 |
 
 ### 函数
@@ -260,6 +250,10 @@
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t* color)](#oh_arkui_texteditortextstyle_gettextbackgroundcolor) | - | 获取文本样式中的文本背景颜色。 |
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundRadius(OH_ArkUI_TextEditorTextStyle* style, float topLeft, float topRight, float bottomLeft, float bottomRight)](#oh_arkui_texteditortextstyle_settextbackgroundradius) | - | 设置文本样式中文本背景的圆角半径。 |
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundRadius(OH_ArkUI_TextEditorTextStyle* style, float* topLeft, float* topRight, float* bottomLeft, float* bottomRight)](#oh_arkui_texteditortextstyle_gettextbackgroundradius) | - | 获取文本样式中文本背景的圆角半径。 |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float borderWidth)](#oh_arkui_texteditortextstyle_settextbackgroundborderwidth) | - | 设置文本样式中文本背景的边框宽度。 |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float* borderWidth)](#oh_arkui_texteditortextstyle_gettextbackgroundborderwidth) | - | 获取文本样式中文本背景的边框宽度。 |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t borderColor)](#oh_arkui_texteditortextstyle_settextbackgroundbordercolor) | - | 设置文本样式中文本背景的边框颜色。 |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t* borderColor)](#oh_arkui_texteditortextstyle_gettextbackgroundbordercolor) | - | 获取文本样式中文本背景的边框颜色。 |
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorStyledStringController_SetTypingStyle(OH_ArkUI_TextEditorStyledStringController* controller, OH_ArkUI_TextEditorTextStyle* style)](#oh_arkui_texteditorstyledstringcontroller_settypingstyle) | - | 通过属性字符串控制器设置预设输入样式。 |
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorStyledStringController_GetTypingStyle(OH_ArkUI_TextEditorStyledStringController* controller, OH_ArkUI_TextEditorTextStyle* style)](#oh_arkui_texteditorstyledstringcontroller_gettypingstyle) | - | 通过属性字符串控制器获取预设输入样式。 |
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorSelectionMenuOptions_SetSpanType(OH_ArkUI_TextEditorSelectionMenuOptions* options, OH_ArkUI_TextEditorSpanType textEditorSpanType)](#oh_arkui_texteditorselectionmenuoptions_setspantype) | - | 设置文本编辑器中文本选择菜单的span的类型。 |
@@ -309,6 +303,15 @@
 | [void OH_ArkUI_SelectedDragPreviewStyle_Dispose(ArkUI_SelectedDragPreviewStyle* config)](#oh_arkui_selecteddragpreviewstyle_dispose) | - | 销毁选中状态下拖拽文本预览样式对象。 |
 | [void OH_ArkUI_SelectedDragPreviewStyle_SetColor(ArkUI_SelectedDragPreviewStyle* config, uint32_t color)](#oh_arkui_selecteddragpreviewstyle_setcolor) | - | 设置选中态拖拽文本预览样式的背景色。 |
 | [uint32_t OH_ArkUI_SelectedDragPreviewStyle_GetColor(ArkUI_SelectedDragPreviewStyle* config)](#oh_arkui_selecteddragpreviewstyle_getcolor) | - | 获取选中态拖拽文本预览样式的背景色。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getalpha) | - | 获取取色结果的透明度。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getred) | - | 获取取色结果的红色域。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getgreen) | - | 获取取色结果的绿色域。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getblue) | - | 获取取色结果的蓝色域。 |
+| [OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getcolorspace) | - | 获取取色结果的色彩空间。 |
+| [uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_gettimestamp) | - | 获取取色结果的时间戳。 |
+| [float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getbrightness) | - | 获取取色结果的颜色亮度。 |
+| [ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback)](#oh_arkui_colorpickercontroller_pickforresult) | - | 进行全局取色，支持SDR和HDR格式。调用接口后，屏幕上指定的初始位置会出现取色环，并跟随用户手指或手写笔移动。当用户抬起手指或手写笔时，通过回调返回最后一次指向位置的颜色值。 |
+| [typedef void (\*OH_ArkUI_PickForResultCallback)(int32_t errCode, const OH_ArkUI_PickedColorInfo\* result)](#oh_arkui_pickforresultcallback) | OH_ArkUI_PickForResultCallback | 定义取色结果回调。该回调在主线程调用。成功时恰好回调一次，返回取色结果；失败时回调一次，result为空指针。 |
 
 ## 枚举类型说明
 
@@ -365,11 +368,11 @@ enum ArkUI_AccessibilityActionType
 
 | 枚举项 | 描述 |
 | -- | -- |
-| ARKUI_ACCESSIBILITY_ACTION_CLICK = 1 << 0 | 点击操作。 |
-| ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK = 1 << 1 | 长按操作。 |
-| ARKUI_ACCESSIBILITY_ACTION_CUT = 1 << 2 | 剪切操作。 |
-| ARKUI_ACCESSIBILITY_ACTION_COPY = 1 << 3 | 复制操作。 |
-| ARKUI_ACCESSIBILITY_ACTION_PASTE = 1 << 4 | 粘贴操作。 |
+| ARKUI_ACCESSIBILITY_ACTION_CLICK = 1 \<\< 0 | 点击操作。 |
+| ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK = 1 \<\< 1 | 长按操作。 |
+| ARKUI_ACCESSIBILITY_ACTION_CUT = 1 \<\< 2 | 剪切操作。 |
+| ARKUI_ACCESSIBILITY_ACTION_COPY = 1 \<\< 3 | 复制操作。 |
+| ARKUI_ACCESSIBILITY_ACTION_PASTE = 1 \<\< 4 | 粘贴操作。 |
 
 ### ArkUI_BorderStyle
 
@@ -520,8 +523,8 @@ enum ArkUI_SafeAreaType
 | 枚举项 | 描述 |
 | -- | -- |
 | ARKUI_SAFE_AREA_TYPE_SYSTEM = 1 | 系统默认非安全区域，包括状态栏、导航栏，该值为默认值。 |
-| ARKUI_SAFE_AREA_TYPE_CUTOUT = 1 << 1 | 设备的非安全区域，例如刘海屏或挖孔屏区域。 |
-| ARKUI_SAFE_AREA_TYPE_KEYBOARD = 1 << 2 | 软键盘区域。 |
+| ARKUI_SAFE_AREA_TYPE_CUTOUT = 1 \<\< 1 | 设备的非安全区域，例如刘海屏或挖孔屏区域。 |
+| ARKUI_SAFE_AREA_TYPE_KEYBOARD = 1 \<\< 2 | 软键盘区域。 |
 
 ### ArkUI_KeyboardAvoidMode
 
@@ -632,10 +635,10 @@ enum ArkUI_EdgeDirection
 | 枚举项 | 描述 |
 | -- | -- |
 | ARKUI_EDGE_DIRECTION_ALL = 0 | 设置四个方向的内容。 |
-| ARKUI_EDGE_DIRECTION_LEFT = 1 << 0 | 设置左侧方向内容。 |
-| ARKUI_EDGE_DIRECTION_RIGHT = 1 << 1 | 设置右侧方向内容。 |
-| ARKUI_EDGE_DIRECTION_TOP = 1 << 2 | 设置上侧方向内容。 |
-| ARKUI_EDGE_DIRECTION_BOTTOM = 1 << 3 | 设置下侧方向内容。 |
+| ARKUI_EDGE_DIRECTION_LEFT = 1 \<\< 0 | 设置左侧方向内容。 |
+| ARKUI_EDGE_DIRECTION_RIGHT = 1 \<\< 1 | 设置右侧方向内容。 |
+| ARKUI_EDGE_DIRECTION_TOP = 1 \<\< 2 | 设置上侧方向内容。 |
+| ARKUI_EDGE_DIRECTION_BOTTOM = 1 \<\< 3 | 设置下侧方向内容。 |
 
 ### ArkUI_CornerDirection
 
@@ -653,10 +656,10 @@ enum ArkUI_CornerDirection
 | 枚举项 | 描述 |
 | -- | -- |
 | ARKUI_CORNER_DIRECTION_ALL = 0 | 设置四个角度方向的内容。 |
-| ARKUI_CORNER_DIRECTION_TOP_LEFT = 1 << 0 | 设置左上侧方向内容。 |
-| ARKUI_CORNER_DIRECTION_TOP_RIGHT = 1 << 1 | 设置右上侧方向内容。 |
-| ARKUI_CORNER_DIRECTION_BOTTOM_LEFT = 1 << 2 | 设置左下侧方向内容。 |
-| ARKUI_CORNER_DIRECTION_BOTTOM_RIGHT = 1 << 3 | 设置右下侧方向内容。 |
+| ARKUI_CORNER_DIRECTION_TOP_LEFT = 1 \<\< 0 | 设置左上侧方向内容。 |
+| ARKUI_CORNER_DIRECTION_TOP_RIGHT = 1 \<\< 1 | 设置右上侧方向内容。 |
+| ARKUI_CORNER_DIRECTION_BOTTOM_LEFT = 1 \<\< 2 | 设置左下侧方向内容。 |
+| ARKUI_CORNER_DIRECTION_BOTTOM_RIGHT = 1 \<\< 3 | 设置右下侧方向内容。 |
 
 ### ArkUI_MenuPolicy
 
@@ -744,6 +747,49 @@ enum OH_ArkUI_ArcDirection
 | OH_ARKUI_ARCDIRECTION_THREE_CLOCK_DIRECTION = 0 | 3点钟方向。 |
 | OH_ARKUI_ARCDIRECTION_SIX_CLOCK_DIRECTION = 1 | 6点钟方向。 |
 | OH_ARKUI_ARCDIRECTION_NINE_CLOCK_DIRECTION = 2 | 9点钟方向。 |
+
+### OH_ArkUI_ColorSpace
+
+```c
+enum OH_ArkUI_ColorSpace
+```
+
+**描述**
+
+定义色彩空间枚举。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_ARKUI_COLOR_SPACE_UNKNOWN = 0 | 未知的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_ADOBE_RGB = 1 | 基于Adobe RGB的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_DCI_P3 = 2 | DCI-P3数字电影色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_DISPLAY_P3 = 3 | Display P3显示色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_SRGB = 4 | 标准红绿蓝（sRGB）色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_CUSTOM = 5 | 开发者自定义的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT709 = 6 | 色彩空间基于ITU-R BT.709。 |
+| OH_ARKUI_COLOR_SPACE_BT601_EBU = 7 | 色彩空间基于ITU-R BT.601。 |
+| OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C = 8 | 色彩空间基于ITU-R BT.601。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_HLG = 9 | 色彩空间基于ITU-R BT.2020。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_PQ = 10 | 色彩空间基于ITU-R BT.2020。 |
+| OH_ARKUI_COLOR_SPACE_P3_HLG = 11 | 色彩原色为P3_D65、传输特性为HLG、色彩范围为Full的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_P3_PQ = 12 | 色彩原色为P3_D65、传输特性为PQ、色彩范围为Full的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_ADOBE_RGB_LIMIT = 13 | 色彩原色为ADOBE_RGB、传输特性为ADOBE_RGB、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_DISPLAY_P3_LIMIT = 14 | 色彩原色为P3_D65、传输特性为SRGB、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_SRGB_LIMIT = 15 | 色彩原色为SRGB、传输特性为SRGB、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT709_LIMIT = 16 | 色彩原色为BT.709、传输特性为BT.709、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT601_EBU_LIMIT = 17 | 色彩原色为BT.601_P、传输特性为BT.709、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C_LIMIT = 18 | 色彩原色为BT.601_N、传输特性为BT.709、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_HLG_LIMIT = 19 | 色彩原色为BT.2020、传输特性为HLG、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_PQ_LIMIT = 20 | 色彩原色为BT.2020、传输特性为PQ、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_P3_HLG_LIMIT = 21 | 色彩原色为P3_D65、传输特性为HLG、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_P3_PQ_LIMIT = 22 | 色彩原色为P3_D65、传输特性为PQ、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_LINEAR_P3 = 23 | 色彩原色为P3_D65、传输特性为LINEAR的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_LINEAR_SRGB = 24 | 色彩原色为SRGB、传输特性为LINEAR的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_LINEAR_BT2020 = 25 | 色彩原色为BT.2020、传输特性为LINEAR的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_LOG_FULL = 27 | 色彩原色为BT2020、传输特性为PRIV_LOG、色彩范围为Full的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_LOG_LIMIT = 28 | 色彩原色为BT2020、传输特性为PRIV_LOG、色彩范围为LIMIT的色彩空间。 |
 
 ## 函数说明
 
@@ -4963,6 +5009,106 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundRadius(OH_ArkUI_Te
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 返回结果码。<br>         若操作成功，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br>         若参数异常，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
 
+### OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float borderWidth)
+```
+
+**描述**
+
+设置文本样式中文本背景的边框宽度。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [入参] 指向TextEditor组件文本样式的指针。 |
+| float borderWidth | [入参] 文本背景边框宽度。单位为vp。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 返回结果码。<br>         若操作成功，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br>         若参数异常，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
+### OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float* borderWidth)
+```
+
+**描述**
+
+获取文本样式中文本背景的边框宽度。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [入参] 指向TextEditor组件文本样式的指针。 |
+| float* borderWidth | [出参] 指向文本背景边框宽度的指针。单位为vp。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 返回结果码。<br>         若操作成功，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br>         若参数异常，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
+### OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t borderColor)
+```
+
+**描述**
+
+设置文本样式中文本背景的边框颜色。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [入参] 指向TextEditor组件文本样式的指针。 |
+| uint32_t borderColor | [入参] 文本背景边框颜色，0xARGB格式。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 返回结果码。<br>         若操作成功，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br>         若参数异常，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
+### OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t* borderColor)
+```
+
+**描述**
+
+获取文本样式中文本背景的边框颜色。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [入参] 指向TextEditor组件文本样式的指针。 |
+| uint32_t* borderColor | [出参] 指向文本背景边框颜色的指针，0xARGB格式。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 返回结果码。<br>         若操作成功，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br>         若参数异常，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
 ### OH_ArkUI_TextEditorStyledStringController_SetTypingStyle()
 
 ```c
@@ -6123,6 +6269,220 @@ ArkUI_ErrorCode OH_ArkUI_RadialGradientOptions_GetColorStop(const OH_ArkUI_Radia
 | int32_t* writeLength | 实际写入的颜色停止点数量。 |
 
 **返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 操作结果码。<br> 操作成功时，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br> 参数异常时，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
+### OH_ArkUI_PickedColorInfo_GetAlpha()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的透明度。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 透明度，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetRed()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的红色通道像素值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 红色通道像素值，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetGreen()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的绿色通道像素值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 绿色通道像素值，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetBlue()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的蓝色通道像素值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 蓝色通道像素值，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetColorSpace()
+
+```c
+OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的色彩空间。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_ArkUI_ColorSpace](#oh_arkui_colorspace) | 色彩空间。 |
+
+### OH_ArkUI_PickedColorInfo_GetTimestamp()
+
+```c
+uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的时间戳。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint64_t | 时间戳，自系统启动以来经过的时间。<br>单位：ms。 |
+
+### OH_ArkUI_PickedColorInfo_GetBrightness()
+
+```c
+float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的颜色亮度。当取色像素为SDR内容时该值为0，当取色像素为HDR内容时返回颜色亮度。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| float | 颜色亮度，单位：nit。 |
+
+### OH_ArkUI_PickForResultCallback
+
+```c
+typedef void (*OH_ArkUI_PickForResultCallback)(int32_t errCode, const OH_ArkUI_PickedColorInfo* result)
+```
+
+**描述**
+
+定义取色结果回调。该回调在主线程调用。成功时恰好回调一次，返回取色结果；失败时回调一次，result为空指针。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| int32_t errCode | [in] 错误码，取值同[ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)枚举。[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)表示成功；其他值表示失败。 |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* result | [in] 指向取色结果的指针。仅在回调执行期间有效，回调返回后不可保留。当errCode不为[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，该参数为空指针。请通过[OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)的getter函数获取颜色分量。 |
+
+### OH_ArkUI_ColorPickerController_PickForResult()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback)
+```
+
+**描述**
+
+进行全局取色，支持SDR和HDR格式。调用接口后，屏幕上指定的初始位置会出现取色环，并跟随用户手指或手写笔移动。当用户抬起手指或手写笔时，通过回调返回最后一次指向位置的颜色值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| int32_t x | [in] 取色器初始位置的x轴坐标。取值范围：[0, 屏幕的实际宽度]。单位：px。默认值：1/2屏幕宽度。 |
+| int32_t y | [in] 取色器初始位置的y轴坐标。取值范围：[0, 屏幕的实际高度]。单位：px。默认值：1/2屏幕高度。 |
+| bool showValue | [in] 是否实时显示RGB值。true：显示；false：不显示。 |
+| [OH_ArkUI_PickForResultCallback](#oh_arkui_pickforresultcallback) callback | [in] 接收取色结果的回调。 |
+
+**返回值：**
 
 | 类型 | 说明 |
 | -- | -- |

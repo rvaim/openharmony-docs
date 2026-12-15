@@ -1,11 +1,18 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces audio focus and its working mechanism, and describes how to request and release focus with appropriate audio types and handle focus interruption events."
+keywords: [audio focus, focus preemption, audio interruption, concurrent playback, focus event, what is audio focus, short sound playback, silent playback, InterruptEvent]
+doctype: guide
+status: active
+---
 # Introduction to Audio Focus
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @funny_sunix-->
+<!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=99c0f65ab11e80829c9fe89a70bd5d019336366b translatedAt=2026-09-20T02:43:38.532Z pushedAt=2026-09-20T03:14:00.486Z -->
+<!-- md-trans-meta sourceCommit=d33b821a97eb3656ac5e5a531c302741db6232e1 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Audio Focus Overview
 
@@ -26,6 +33,18 @@ To ensure a superior audio focus experience for users, applications should:
 - During playback or recording, [handle audio focus changes](#handling-audio-focus-changes) by monitoring audio focus events, and take appropriate measures when receiving an audio focus interrupt event ([InterruptEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#interruptevent9)).
 
 - To actively manage audio focus, use the APIs related to [audio session management](audio-session-management.md).
+
+### Audio Focus Workflow
+
+The audio focus workflow starts with choosing a stream type. Based on the stream types and the order in which the streams start, the system automatically determines the focus behavior, such as stopping or pausing a stream or lowering its volume. Your app must listen for and respond to interruption callbacks. If the default focus strategy does not meet your needs, use AudioSession to customize the concurrency strategy or change the interruption behavior. The following figure shows the workflow:
+
+![Audio focus workflow](figures/audio-focus-panorama.png)
+
+### Choosing a Stream Type
+
+The playback stream type (StreamUsage) and recording stream type (SourceType) determine the focus strategy when the stream runs alongside other audio streams. Choosing an incorrect stream type can result in unexpected focus behavior.
+
+For details about the stream types, see [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md) and [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md).
 
 ### Requesting Audio Focus
 
@@ -57,27 +76,11 @@ If an app wants to request focus only once and play multiple audio streams conse
    - Condition 1: When app B is silent throughout, it does not interrupt the playback of app A.
    - Condition 2: App B interrupts the playback of app A only when its media stream changes to non-silent data and the volume is greater than 0.
 
-### Releasing Audio Focus
-
-When an application stops playing or recording audio, the system automatically releases audio focus for that audio stream.
-
-For example, when an app [uses AudioRenderer for audio playback (ArkTS)](using-audiorenderer-for-playback.md) and calls [pause](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#pause8), [stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#stop8), or [release](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#release8) of AudioRenderer, the system releases audio focus for it.
-
-After the audio focus is released, other audio streams (for example, streams with reduced volume or paused streams) affected by the audio stream will be resumed.
-
-If an app prefers not to release audio focus immediately when the audio stream stops, it can use the APIs related to [audio session management](audio-session-management.md) to delay the release of audio focus.
-
-If an app has requested focus by activating an [audio session](audio-session-management.md), it must deactivate the AudioSession to release focus.
-
 ### Audio Focus Strategy
 
 When an audio stream requests or releases audio focus, the system manages focus for all audio streams (including playback and recording) based on the audio focus strategy to determine which audio streams can run properly and which need to be interrupted or perform other operations.
 
-The system's default audio focus strategy is determined based on the audio stream type ([StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) for playback streams and [SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8) for recording streams) and the sequence in which the audio streams start.
-
-To prevent unexpected focus changes, accurately set StreamUsage based on the usage of the audio stream before starting playback. For details about each type, see [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md).
-
-Common audio focus scenarios are as follows:
+The system's default audio focus strategy primarily considers the audio stream types and the order in which the streams start. You do not need to configure the strategy. Common audio focus scenarios are as follows:
 
 - When a Movie stream starts playing, the Music stream that is playing will be paused. When the Movie stream ends, the Music stream will not receive any resume notification.
 - When a Navigation stream starts playing, the Music stream that is playing will be ducked. When the Navigation stream ends, the volume of the Music stream will be restored.
@@ -138,6 +141,51 @@ In an audio focus event, applications should pay attention to two key pieces of 
   - **INTERRUPT_HINT_DUCK**: The audio stream should lower its volume but continue playing, defaulting to 20% of the normal volume.
   - **INTERRUPT_HINT_UNDUCK**: The audio stream should return to its normal volume.
 
+### Releasing Audio Focus
+
+When an application stops playing or recording audio, the system automatically releases audio focus for that audio stream.
+
+For example, when an app [uses AudioRenderer for audio playback (ArkTS)](using-audiorenderer-for-playback.md) and calls [pause](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#pause8), [stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#stop8), or [release](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#release8) of AudioRenderer, the system releases audio focus for it.
+
+After the audio focus is released, other audio streams (for example, streams with reduced volume or paused streams) affected by the audio stream will be resumed.
+
+If an app prefers not to release audio focus immediately when the audio stream stops, it can use the APIs related to [audio session management](audio-session-management.md) to delay the release of audio focus.
+
+If an app has requested focus by activating an [audio session](audio-session-management.md), it must deactivate the AudioSession to release focus.
+
+### AudioSession
+
+If the default focus strategy does not meet your needs, use AudioSession to customize the concurrency strategy or change the interruption behavior. AudioSession provides two focus management methods and lets you configure session behavior.
+
+**Two Focus Management Methods**
+
+| Item | Independent Focus Management | Unified Focus Management |
+|---|---|---|
+| When to use | You only need to change the focus strategy. Each audio stream still requests and releases focus independently. | Multiple audio streams need to play without interruption. Keeping focus when switching streams prevents audio leakage or audio from another app resuming unexpectedly. |
+| Typical scenarios | Automatically resuming background music after a short video ends. | Preventing audio leakage when swiping through short videos or keeping multiple VoIP call streams uninterrupted. |
+| Supported stream types | Playback and recording streams. | Playback streams only, excluding types such as STREAM_USAGE_ALARM, STREAM_USAGE_NOTIFICATION, and STREAM_USAGE_ACCESSIBILITY. |
+
+For development steps and code samples, see [Independent Focus Management](audio-session-management.md#independent-focus-management) and [Unified Focus Management](audio-session-management.md#unified-focus-management). When developing with OHAudio (C/C++), see [Activating an Audio Session](using-ohaudio-for-session.md#activating-an-audio-session) and [Requesting Focus by Setting Audio Session Scene Parameters](using-ohaudio-for-session.md#requesting-focus-by-setting-audio-session-scene-parameters).
+
+**Session Behavior**
+
+Under the default strategy, media streams interrupt each other with STOP. An interrupted stream does not receive RESUME and cannot resume automatically. To mute or pause a stream instead of stopping it so that it can resume, configure the session behavior ([AudioSessionBehaviorFlags](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24)):
+
+| Session Behavior | Value | Since | Effect of Interruption | Resume Behavior | Typical Scenarios |
+|---|---|---|---|---|---|
+| [MUTE_WHEN_INTERRUPTED](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24) | 0x00000002 | 24 | The stream is muted and remains in the running state. | The stream is muted on MUTE and unmuted automatically on UNMUTE. | Scenarios where video playback must continue, such as livestreaming or video playback. |
+| [PAUSE_WHEN_INTERRUPTED](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24) | 0x00000004 | 26.0.0 | The stream is paused. | Pause on PAUSE. On RESUME, call start() to resume playback. | Scenarios that require resuming at the point of interruption, such as a music player with a progress bar. |
+
+> **NOTE**
+>
+> These two settings are mutually exclusive. If both are set, only PAUSE_WHEN_INTERRUPTED takes effect. Before using PAUSE_WHEN_INTERRUPTED, call [setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20) to set the scene, or the setting will not take effect. When using MUTE_WHEN_INTERRUPTED, do not manually call stop() or pause() on a recording stream while it is muted due to a call interruption. Once the stream releases focus, it cannot regain it.
+
+You can configure session behavior in either of the following ways:
+- Call AudioSession's [setAudioSessionBehavior](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24). The setting applies to all streams in the session.
+- Call [setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setindependentaudiosessionstrategy24) on AudioRenderer or AudioCapturer. The setting applies only to that stream. You do not need to activate or deactivate AudioSession.
+
+For details, see [Setting Audio Session Behavior](audio-session-management.md#setting-audio-session-behavior).
+
 ### Typical Scenarios
 
 The following table lists typical focus adaptation scenarios.
@@ -149,6 +197,8 @@ The following table lists typical focus adaptation scenarios.
 | Video          | STREAM_USAGE_MOVIE | Alarm        | STREAM_USAGE_ALARM    | When the alarm rings, the video playback pauses.<br>When the alarm ends, the video playback resumes.        | Application A listens for audio focus events. When it receives the INTERRUPT_HINT_PAUSE event, it pauses video playback and updates its UI.<br>When the alarm ends, application A receives the **INTERRUPT_HINT_RESUME** event and restarts the playback.|
 | Music        | STREAM_USAGE_MUSIC | Ringtone    | STREAM_USAGE_RINGTONE | When the phone rings, the music playback pauses.<br>When the call is not connected or the call is connected and then ended, the music playback resumes.| Application A listens for audio focus events. When it receives the INTERRUPT_HINT_PAUSE event, it pauses music playback and updates its UI.<br>When the call ends, application A receives the **INTERRUPT_HINT_RESUME** event and restarts the playback.|
 | Music        | STREAM_USAGE_MUSIC | VoIP call    | STREAM_USAGE_VOICE_COMMUNICATION | When a call is connected, the music playback pauses.<br>When the call ends, the music playback resumes.| Application A listens for audio focus events.<br>When it receives the INTERRUPT_HINT_PAUSE event, it pauses music playback and updates its UI.<br>When the call ends, application A receives the **INTERRUPT_HINT_RESUME** event and restarts the playback.|
+| Music | STREAM_USAGE_MUSIC | Microphone recording | SOURCE_TYPE_MIC | Music pauses when recording starts and resumes when recording ends. | The music app listens for audio focus events. On receiving the INTERRUPT_HINT_PAUSE event, it pauses music playback and updates its UI. When recording ends, it receives the INTERRUPT_HINT_RESUME event and restarts playback. |
+| Video | STREAM_USAGE_MOVIE | Video | STREAM_USAGE_MOVIE | The video started later plays normally. The video started first stops and receives no resume event. | The app playing the first video listens for audio focus events. On receiving the INTERRUPT_HINT_STOP event, it stops video playback and updates its UI. |
 
 **Example of handling audio focus:**
 
@@ -235,6 +285,15 @@ async function onAudioInterrupt(): Promise<void> {
 }
 ```
 
+### Audio Focus Policy Differences on PC/2in1 Devices
+
+On PC/2in1 devices, audio focus policies differ from the general policies in some typical scenarios because PC usage habits differ from those on other devices.
+
+| Audio Type Played First | Recommended Stream Type | Audio Type Played Later | Recommended Stream Type | Policy Differences |
+| -------- | ---------- | ------------ | ---------- | ------------ |
+| Music | STREAM_USAGE_MUSIC | Music | STREAM_USAGE_MUSIC | **General policy**: The music played first stops and receives no resume event.<br>**PC/2in1 policy**: The music played first continues, and both streams play concurrently. |
+| Music | STREAM_USAGE_MUSIC | Microphone recording | SOURCE_TYPE_MIC | **General policy**: Music pauses and receives a resume event when recording ends.<br>**PC/2in1 policy**: Music does not pause automatically. |
+| Video | STREAM_USAGE_MOVIE | Video | STREAM_USAGE_MOVIE | **General policy**: The video played first stops and cannot resume automatically.<br>**PC/2in1 policy**: The video played first continues, and both videos play concurrently. |
 
 ## In-App Focus Management
 
@@ -288,11 +347,12 @@ async toggleStreamB() { // Toggle the playback state of stream B.
     }
   } else { // Stream B is not playing, and the user wants to start it.
     if (this.appControl && this.currentMode === InterruptMode.SHARE_MODE && 
-    this.streamAPlaying) { // Stream A is playing. Pause stream A.
+      this.streamAPlaying) { // Stream A is playing. Pause stream A.
       await this.streamA.pausePlay(); // Pause stream A proactively so that it can be resumed later, instead of letting the system stop it and make it unrecoverable.
       this.streamAPausedByApp = true; // Mark stream A as paused by the application. After stream B stops, stream A must resume automatically.
-      this.promptAction.showToast({ message: $r('app.string.app_control_stream_a_pause'),
-       duration: TOAST_DURATION });
+      this.promptAction.showToast({ 
+        message: $r('app.string.app_control_stream_a_pause'),
+        duration: TOAST_DURATION });
     }
     await this.streamB.startPlay(); // Start the audio output of stream B.
   }

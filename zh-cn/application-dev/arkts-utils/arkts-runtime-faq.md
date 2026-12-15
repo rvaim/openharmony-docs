@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "汇总ArkTS运行时的常见问题与规避方案：涵盖正则运算结果与预期不一致、Async函数内部异常的捕获与定位、Array.flatMap()处理Proxy数组，以及Proxy的handler和JSON.stringify()的replacer中key类型与ECMAScript规范的差异等场景。"
+keywords: [ArkTS运行时常见问题, 正则运算, 规避方案, Async函数异常, unhandledRejection, Array.flatMap, Proxy, TypedArray, 内联缓存, JSON.stringify, parseFloat]
+doctype: faq
+status: active
+---
+
 # ArkTS运行时常见问题
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
@@ -386,7 +394,7 @@ let res = arr3.flatMap(x => x);
 let res = arr3.map(x => x).flat();
 ```
 
-### Proxy的handler对象中key类型与ECMAScript规范定义不一致
+## Proxy的handler对象中key类型与ECMAScript规范定义不一致
 
 在Proxy对象的handler函数中，对于数字类型的key，ArkTS当前实现是采用保持数字类型不变，但是按照ECMAScript规范，应当转为string类型。
 
@@ -479,7 +487,7 @@ let res = arr3.map(x => x).flat();
 >
 > 上述demo中部分语法，如 "3 in px", "delete px[2]", "Reflect.deleteProperty"，在ets文件中不可用。
 
-### JSON.stringify()接口的replacer函数中数组索引的key类型与ECMAScript规范定义不一致
+## JSON.stringify()接口的replacer函数中数组索引的key类型与ECMAScript规范定义不一致
 
 JSON.stringify()接口的replacer函数中，对于数组索引key的类型，ArkTS当前实现是采用保持数字类型不变，但是按照ECMAScript规范，应当转为string类型。
 

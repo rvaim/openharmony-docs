@@ -2,10 +2,11 @@
 
 <!--Kit: Asset Store Kit-->
 <!--Subsystem: Security-->
-<!--Owner: @JeremyXu-->
-<!--Designer: @skye_you-->
+<!--Owner: @HarMonkey-->
+<!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:06:31.992Z pushedAt=2026-12-10T02:53:47.374Z nl=1 -->
 
 ## Adding Dependencies
 
@@ -63,14 +64,14 @@ To trigger the backup and restore of application data, see [Accessing Backup and
 
 ### Available APIs
 
-You can call **OH_Asset_QuerySyncResult** to query the sync result of assets. For more information, see the API reference.
+Starting from API version 20, the system provides [OH_Asset_QuerySyncResult()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_querysyncresult) for querying the result of asset synchronization.
 
 The following table describes the attributes for querying an asset.
 
-| Attribute Name (Asset_Tag)           | Attribute Content (Asset_Value)                                      | Mandatory or Not| Description                                                        |
+| Attribute Name (Asset_Tag)           | Attribute Content (Asset_Value)                                      | Mandatory | Description                                                        |
 | ------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------ |
-| ASSET_TAG_REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: bool| Yes| Whether to query the sync result of the asset whose custom additional information is encrypted. The value **true** means to query the sync result; the value **false** means the opposite. The default value is **false**.|
-| ASSET_TAG_GROUP_ID<sup>18+</sup> | Type: Uint8[]<br>Length: 7-127 bytes| Yes| Group to which the asset to be queried belongs. By default, this parameter is not specified.|
+| ASSET_TAG_REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: bool | No | Whether to query the asset synchronization result for assets whose service-defined additional information is encrypted. **true** indicates to query the synchronization result of assets for which the service-defined additional information is stored in encrypted form. **false** indicates to query the synchronization result of assets for which the service-defined additional information is stored in unencrypted form. The default value is **false**.|
+| ASSET_TAG_GROUP_ID<sup>18+</sup> | Type: Uint8[]<br>Length: 7-127 bytes | Optional | Group to which the assets to be queried belong. By default, the synchronization result of assets that do not belong to any group is queried.|
 
 
 ### Sample Code

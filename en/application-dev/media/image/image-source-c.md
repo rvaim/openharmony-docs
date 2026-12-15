@@ -1,10 +1,19 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to create an ImageSource and decode images using the Image_NativeModule C APIs. Obtain a PixelMap and the image dimensions from JPEG, PNG, HEIF, and professional camera formats for native image processing."
+keywords: [Image_NativeModule, image decoding with C APIs, ImageSourceNative, PixelMap, JPEG, PNG, HEIF, professional camera formats, CR2]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Decode Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @aulight02-->
-<!--Designer: @liyang_bryan-->
+<!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 This topic describes how to create an ImageSource object, obtain the width and height of the PixelMap, and release the ImageSource object.
 
@@ -24,13 +33,13 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
 
 For details about the APIs, see [Image_NativeModule](../../reference/apis-image-kit/capi-image-nativemodule.md).
 
-Create a native C++ application in DevEco Studio. The project created by default contains the **index.ets** file, and a **hello.cpp** or **napi_init.cpp** file is generated in the **entry\src\main\cpp** directory. In this example, the generated file is **hello.cpp**. Implement the C APIs in **hello.cpp**. Refer to the sample code below.
+When creating a Native C++ app in DevEco Studio, the generated project includes an `index.ets` file by default, and a `cpp` file (`hello.cpp` or `napi_init.cpp`; this example uses `hello.cpp` as the file name) is automatically generated in the `entry\src\main\cpp` directory. Implement the C API call logic in `hello.cpp`. The sample code is as follows:
 
 **Example of Using the Decoding APIs**
 
 > **NOTE**
 >
-> Certain APIs are supported only in API version 20 or later. You should select an appropriate API version during development.
+> Some APIs (such as [OH_ImageSourceNative_GetSupportedFormats](../../reference/apis-image-kit/capi-image-source-native-h.md#oh_imagesourcenative_getsupportedformats)) are supported only from API version 20. You need to select an appropriate API version during development.
 
 1. Import the required header files.
 
@@ -105,7 +114,7 @@ Create a native C++ application in DevEco Studio. The project created by default
 
 7. Create an ImageSource instance.
 
-   <!-- @[decodingPixel_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->    
+   <!-- @[decodingPixel_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->     
    
    ``` C++
    // Return the error code.
@@ -122,7 +131,7 @@ Create a native C++ application in DevEco Studio. The project created by default
    napi_value GetSupportedFormats(napi_env env, napi_callback_info info)
    {
        Image_MimeType* mimeType = nullptr;
-       size_t length = 10;
+       size_t length = 0;
        Image_ErrorCode errCode = OH_ImageSourceNative_GetSupportedFormats(&mimeType, &length);
        if (errCode != IMAGE_SUCCESS) {
            OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetSupportedFormats failed, "
@@ -165,7 +174,7 @@ Create a native C++ application in DevEco Studio. The project created by default
      // Create a PixelMap object based on image decoding parameters.
      napi_value CreatePixelMap(napi_env env, napi_callback_info info)
      {
-         // nullptr cannot be passed in to ops. If ops does not need to be set, you do not need to create a PixelMap object.
+         // You can pass nullptr for ops if you do not need to set any decoding options, in which case you do not need to create a decoding options object.
          OH_DecodingOptions *ops = nullptr;
          OH_DecodingOptions_Create(&ops);
          // If **IMAGE_DYNAMIC_RANGE_AUTO** is passed in, the system decodes the image based on the image format and the device capabilities. If the image is HDR and the device supports HDR decoding, the image is decoded into an HDR PixelMap.
@@ -199,7 +208,7 @@ Create a native C++ application in DevEco Studio. The project created by default
 
    - Create a structure object that defines the image information and obtain the image information.
 
-     <!-- @[get_imageInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->     
+     <!-- @[get_imageInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->      
      
      ``` C++
      // Create a structure object that defines the image information and obtain the image information.
@@ -215,8 +224,20 @@ Create a native C++ application in DevEco Studio. The project created by default
          
          uint32_t width;
          uint32_t height;
-         OH_ImageSourceInfo_GetWidth(g_thisImageSource->imageInfo, &width);
-         OH_ImageSourceInfo_GetHeight(g_thisImageSource->imageInfo, &height);
+         errCode = OH_ImageSourceInfo_GetWidth(g_thisImageSource->imageInfo, &width);
+         if (errCode != IMAGE_SUCCESS) {
+             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceInfo_GetWidth failed, errCode: %{public}d.", errCode);
+             OH_ImageSourceInfo_Release(g_thisImageSource->imageInfo);
+             g_thisImageSource->imageInfo = nullptr;
+             return GetJsResult(env, errCode);
+         }
+         errCode = OH_ImageSourceInfo_GetHeight(g_thisImageSource->imageInfo, &height);
+         if (errCode != IMAGE_SUCCESS) {
+             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceInfo_GetHeight failed, errCode: %{public}d.", errCode);
+             OH_ImageSourceInfo_Release(g_thisImageSource->imageInfo);
+             g_thisImageSource->imageInfo = nullptr;
+             return GetJsResult(env, errCode);
+         }
          OH_LOG_INFO(LOG_APP, "OH_ImageSourceNative_GetImageInfo success,"
                     "width: %{public}d, height: %{public}d.", width, height);
          OH_ImageSourceInfo_Release(g_thisImageSource->imageInfo);
@@ -227,7 +248,7 @@ Create a native C++ application in DevEco Studio. The project created by default
 
    - Read and edit Exif data.
 
-     <!-- @[editExif_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->     
+     <!-- @[editExif_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->  
      
      ``` C++
      // Obtain the value of a specified property.
@@ -240,19 +261,27 @@ Create a native C++ application in DevEco Studio. The project created by default
              OH_LOG_ERROR(LOG_APP, "GetImageProperty napi_get_cb_info failed!");
              return GetJsResult(env, IMAGE_BAD_PARAMETER);
          }
-         // Modify the values of the specified properties.
-         char key[MAX_STRING_LENGTH];
-         size_t keySize = MAX_STRING_LENGTH;
-         napi_get_value_string_utf8(env, argValue[0], (char *)key, sizeof(key), &keySize);
+         // Obtain the value of the specified property key.
+         char key[MAX_STRING_LENGTH] = {0};
+         size_t keySize = 0;
+         if (napi_get_value_string_utf8(env, argValue[0], key, sizeof(key), &keySize) != napi_ok) {
+             OH_LOG_ERROR(LOG_APP, "GetImageProperty napi_get_value_string_utf8 failed!");
+             return GetJsResult(env, IMAGE_BAD_PARAMETER);
+         }
+         key[MAX_STRING_LENGTH - 1] = '\0';
          Image_String getKey;
          getKey.data = key;
          getKey.size = keySize;
-         Image_String getValue;
+         Image_String getValue = {nullptr, 0};
          OH_LOG_INFO(LOG_APP, "OH_ImageSourceNative_GetImageProperty key: %{public}s.", getKey.data);
          Image_ErrorCode errCode = OH_ImageSourceNative_GetImagePropertyWithNull(g_thisImageSource->source,
                                                                                  &getKey, &getValue);
          if (errCode != IMAGE_SUCCESS) {
              OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetImageProperty failed, errCode: %{public}d.", errCode);
+             if (getValue.data != nullptr) {
+                 free(getValue.data);
+                 getValue.data = nullptr;
+             }
              return GetJsResult(env, errCode);
          }
          napi_value resultNapi = nullptr;
@@ -275,25 +304,33 @@ Create a native C++ application in DevEco Studio. The project created by default
          }
      
          // Obtain the key to be modified.
-         char key[MAX_STRING_LENGTH];
-         size_t keySize = MAX_STRING_LENGTH;
-         napi_get_value_string_utf8(env, argValue[0], (char *)key, sizeof(key), &keySize);
+         char key[MAX_STRING_LENGTH] = {0};
+         size_t keySize = 0;
+         if (napi_get_value_string_utf8(env, argValue[0], key, sizeof(key), &keySize) != napi_ok) {
+             OH_LOG_ERROR(LOG_APP, "ModifyImageProperty key napi_get_value_string_utf8 failed!");
+             return GetJsResult(env, IMAGE_BAD_PARAMETER);
+         }
+         key[MAX_STRING_LENGTH - 1] = '\0';
          Image_String setKey;
          setKey.data = key;
          setKey.size = keySize;
          OH_LOG_INFO(LOG_APP, "ModifyImageProperty key: %{public}s.", setKey.data);
          
          // Obtain the value to be modified.
-         char value[MAX_STRING_LENGTH];
-         size_t valueSize;
-         napi_get_value_string_utf8(env, argValue[1], (char *)value, MAX_STRING_LENGTH, &valueSize);
+         char value[MAX_STRING_LENGTH] = {0};
+         size_t valueSize = 0;
+         if (napi_get_value_string_utf8(env, argValue[1], value, sizeof(value), &valueSize) != napi_ok) {
+             OH_LOG_ERROR(LOG_APP, "ModifyImageProperty value napi_get_value_string_utf8 failed!");
+             return GetJsResult(env, IMAGE_BAD_PARAMETER);
+         }
+         value[MAX_STRING_LENGTH - 1] = '\0';
          Image_String setValue;
          setValue.data = value;
          setValue.size = valueSize;
          OH_LOG_INFO(LOG_APP, "ModifyImageProperty value: %{public}s.", setValue.data);
      
          Image_ErrorCode errCode = OH_ImageSourceNative_ModifyImageProperty(g_thisImageSource->source, &setKey, &setValue);
-         return ReturnErrorCode(env, errCode, "OH_ImageSourceNative_ModifyImageProperty");
+         return GetJsResult(env, errCode);
      }
      ```
 
@@ -317,7 +354,7 @@ Create a native C++ application in DevEco Studio. The project created by default
 
    - Create a PixelMap list based on image decoding parameters.
 
-     <!-- @[create_pixelmapList](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->            
+     <!-- @[create_pixelmapList](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->             
      
      ``` C++
      // Create a PixelMap list based on image decoding parameters.
@@ -325,12 +362,18 @@ Create a native C++ application in DevEco Studio. The project created by default
      {
          OH_DecodingOptions *opts = nullptr;
          OH_DecodingOptions_Create(&opts);
-         OH_PixelmapNative** resVecPixMap = new OH_PixelmapNative* [g_thisImageSource->frameCnt];
+         OH_PixelmapNative** resVecPixMap = new OH_PixelmapNative* [g_thisImageSource->frameCnt]();
          size_t outSize = g_thisImageSource->frameCnt;
          Image_ErrorCode errCode = OH_ImageSourceNative_CreatePixelmapList(g_thisImageSource->source,
                                                                            opts, resVecPixMap, outSize);
          OH_DecodingOptions_Release(opts);
          opts = nullptr;
+         for (size_t index = 0; index < outSize; index++) {
+             if (resVecPixMap[index] != nullptr) {
+                 OH_PixelmapNative_Release(resVecPixMap[index]);
+                 resVecPixMap[index] = nullptr;
+             }
+         }
          delete[] resVecPixMap;
          return ReturnErrorCode(env, errCode, "OH_ImageSourceNative_CreatePixelmapList");
      }
@@ -338,7 +381,7 @@ Create a native C++ application in DevEco Studio. The project created by default
 
    - Obtain the image delay time list.
 
-     <!-- @[get_delayTimeList](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->       
+     <!-- @[get_delayTimeList](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadImageSource.cpp) -->        
      
      ``` C++
      // Obtain the image delay time list.
@@ -348,7 +391,13 @@ Create a native C++ application in DevEco Studio. The project created by default
          size_t size = g_thisImageSource->frameCnt;
          OH_LOG_INFO(LOG_APP, "GetDelayTimeList size: %{public}zu.", size);
          Image_ErrorCode errCode = OH_ImageSourceNative_GetDelayTimeList(g_thisImageSource->source, delayTimeList, size);
+         if (errCode == IMAGE_SUCCESS) {
+             for (size_t index = 0; index < size; index++) {
+                 OH_LOG_INFO(LOG_APP, "Frame %{public}zu delay time: %{public}d ms.", index, delayTimeList[index]);
+             }
+         }
          delete[] delayTimeList;
+         delayTimeList = nullptr;
          return ReturnErrorCode(env, errCode, "OH_ImageSourceNative_GetDelayTimeList");
      }
      ```
@@ -368,3 +417,10 @@ Create a native C++ application in DevEco Studio. The project created by default
        return ReturnErrorCode(env, errCode, "OH_ImageSourceNative_Release");
    }
    ```
+   
+## Advanced Topics
+
+- **Memory-optimized decoding**: Use DMA memory and YUV pixel format to reduce memory usage and improve decoding performance. For details, see [Image Decoding Memory Optimization (C/C++)](image-allocator-type-c.md).
+- **Region decoding**: Decode a specified region of an image, suitable for partial viewing and crop preview of large images. For details, see [Image Region Decoding and Downsampling (C/C++)](image-region-and-downsampling-c.md).
+- **Downsampling decoding**: Scale the image to the target size directly during decoding, avoiding the performance overhead of post-decode scaling. Suitable for thumbnail generation. For details, see [Image Region Decoding and Downsampling (C/C++)](image-region-and-downsampling-c.md).
+- **Multi-image object decoding**: Decode a Picture object that contains a primary image and auxiliary images, suitable for HDR images and HEIF professional format processing. For details, see [Using Image_NativeModule to Decode Pictures](image-source-picture-c.md).

@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍以主动查询或订阅方式获取合作设备集合内全部成员设备信息的步骤，适用于星闪耳机。"
+keywords: [合作设备集合, CDSM, CDS, createCdsmClient, getCdsmInfo, onCdsmInfoChange, 星闪耳机, 成员设备信息]
+doctype: guide
+status: active
+---
+
 # 获取星闪合作设备集合信息
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -18,7 +26,7 @@
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| createCdsmClient(address: string): CdsmClient | 创建合作设备集合客户端实例。 |
+| createCdsmClient(address: string): CdsmClient | 创建CDSM客户端实例。 |
 | getCdsmInfo(): CdsmInfo | 主动查询合作设备集合里所有成员设备的信息。 |
 | onCdsmInfoChange(callback: Callback&lt;CdsmInfo&gt;): void | 订阅远端设备合作设备集合信息变化事件。使用callback异步回调。 |
 | offCdsmInfoChange(callback?: Callback&lt;CdsmInfo&gt;): void | 取消订阅远端设备合作设备集合信息变化事件。使用callback异步回调。 |
@@ -44,7 +52,7 @@
     let deviceAddress: string;
     ```
 
-3. 创建合作设备集合客户端实例。
+3. 创建CDSM客户端实例。
 
     <!-- @[cdsm_create_client](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/CdsmPage.ets) -->
     

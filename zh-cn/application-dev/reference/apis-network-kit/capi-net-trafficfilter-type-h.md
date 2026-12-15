@@ -85,6 +85,12 @@
 | OH_TRAFFICFILTER_PROTO_ICMP          1 | 协议类型常量：ICMP协议。<br>**起始版本：** 26.0.0 |
 | OH_TRAFFICFILTER_PROTO_ICMPV6        58 | 协议类型常量：ICMPV6协议。<br>**起始版本：** 26.0.0 |
 
+### 函数
+
+| 名称 | typedef关键字 | 描述 |
+| -- | -- | -- |
+| [typedef OH_TrafficFilter_PacketDecision (*OH_TrafficFilter_PacketCallback)(const OH_TrafficFilter_PacketDesc* packet, void* userData)](capi-trafficfilter-oh-trafficfilter-packetcallback.md) | OH_TrafficFilter_PacketCallback | 包过滤回调函数。 |
+
 ## 枚举类型说明
 
 ### OH_TrafficFilter_ErrCode
@@ -109,6 +115,7 @@ enum OH_TrafficFilter_ErrCode
 | OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES = (OH_TRAFFICFILTER_E_BASE + 103) | 规则数量过多。<br>**起始版本：** 26.0.0 |
 | OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE = (OH_TRAFFICFILTER_E_BASE + 104) | Group ID已被占用。<br>**起始版本：** 26.0.0 |
 | OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR = (OH_TRAFFICFILTER_E_BASE + 105) | NFQueue错误（初始化失败或无可用队列）。<br>**起始版本：** 26.0.0 |
+| OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106) | TPROXY错误（未添加UDP规则导致监听套接字未就绪、监听套接字创建或复制失败、资源分配或规则下发失败、服务不可用等）。<br>**起始版本：** 26.1.0 |
 
 ### OH_TrafficFilter_IPMatchType
 

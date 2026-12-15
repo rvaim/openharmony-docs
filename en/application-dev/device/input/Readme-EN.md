@@ -6,15 +6,17 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=deff468b8adbfa4199da5cbe7b6cbc33f2bddb1e translatedAt=2026-06-24T07:41:15.282Z pushedAt=2026-06-25T06:58:25.597Z -->
+<!-- md-trans-meta sourceCommit=1a7379151e41e9c7c2c681d1497b0850330b241b translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 - [About This Kit](input-overview.md)
-- [Input Device Development](inputdevice-guidelines.md)
-- [Preferential Response of System Function Keys](keypressed-guidelines.md)
-- [Mouse Pointer Development](pointerstyle-guidelines.md)<!--Del-->
-- [Input Monitor Development (for System Applications Only)](inputmonitor-guidelines-sys.md)
-- [Event Injection Development (for System Applications Only)](inputeventclient-guidelines-sys.md)
-- [Global Hotkey Development (for System Applications Only)](inputconsumer-guidelines-sys.md)
-- [Preset Global Hotkey Development (for System Applications Only)](shortkey-guidelines-sys.md)<!--DelEnd-->
-- [Event Listening Development (C/C++)](monitor-guidelines.md)
-- [Event Interception Development (C/C++)](interceptor-guidelines.md)
+- [Managing Input Devices](inputdevice-guidelines.md)
+- [Prioritizing System Function Keys](keypressed-guidelines.md)
+- [Setting the Mouse Pointer](pointerstyle-guidelines.md)<!--Del-->
+- [Listening for Input Events (for System Applications Only)](inputmonitor-guidelines-sys.md)
+- [Injecting Input Events (for System Applications Only)](inputeventclient-guidelines-sys.md)
+- [Subscribing to Global Hotkeys (for System Applications Only)](inputconsumer-guidelines-sys.md)
+- [Preset System Global Hotkeys (for System Applications Only)](shortkey-guidelines-sys.md)<!--DelEnd-->
+- [Listening for Input Events (C/C++)](monitor-guidelines.md)
+- [Intercepting Input Events (C/C++)](interceptor-guidelines.md)
+- [Final-Stage Event Interception and Redispatch (C/C++) (PC/2-in-1 Device)](eventhandler-guide.md)
+- [Glossary](input-kit-glossary.md)

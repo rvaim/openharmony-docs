@@ -12,8 +12,6 @@
 >
 > - 该组件从API version 10开始支持。后续版本新增内容，采用上角标单独标记该内容的起始版本。
 >
-> - 本模块接口仅可在Stage模型下使用。
->
 > - 该组件从API版本26.0.0开始支持[WithTheme](./ts-container-with-theme.md)。
 
 
@@ -30,6 +28,8 @@ RichEditor(value: RichEditorOptions)
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -43,6 +43,8 @@ RichEditor(value: RichEditorOptions)
 RichEditor(options: RichEditorStyledStringOptions)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -84,6 +86,8 @@ customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: Ke
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -100,6 +104,8 @@ bindSelectionMenu(spanType: RichEditorSpanType, content: CustomBuilder, response
 设置自定义选择菜单。支持自定义菜单风格和触发条件，适合需要深度自定义菜单的场景。自定义菜单超长时，建议内部嵌套[Scroll](./ts-container-scroll.md)组件使用，避免键盘被遮挡。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -129,6 +135,8 @@ copyOptions不为CopyOptions.None时，长按组件内容，会弹出文本选�
 设置copyOptions为CopyOptions.None时，禁用复制、剪切、翻译、分享、搜索、帮写功能，且不支持拖拽操作，同时[enableDataDetector](#enabledatadetector11)的实体识别菜单和[enableSelectedDataDetector](#enableselecteddatadetector22)的AI菜单功能将受限。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -166,6 +174,8 @@ decoration:{
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -189,6 +199,8 @@ dataDetectorConfig(config: TextDataDetectorConfig)
 2. &nbsp;当A&nbsp;⊄&nbsp;B且B&nbsp;⊄&nbsp;A时，若A.start&nbsp;<&nbsp;B.start，则保留A，反之则保留B。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -214,6 +226,8 @@ AI菜单生效时，选中范围内需包括且仅包括一个完整的AI实体�
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -235,6 +249,8 @@ enablePreviewText(enable: boolean)
 > 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -266,6 +282,8 @@ placeholder(value: ResourceStr, style?: PlaceholderStyle)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -283,6 +301,8 @@ caretColor(value: ResourceColor)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -298,6 +318,8 @@ selectedBackgroundColor(value: ResourceColor)
 设置文本选中高亮颜色。如果未设置不透明度或设置为完全不透明，默认使用20%不透明度。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -323,13 +345,15 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | 是   | 扩展菜单选项。 |
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | 是   | 扩展菜单选项。 |
 
 ### enterKeyType<sup>12+</sup>
 
@@ -340,6 +364,8 @@ enterKeyType(value: EnterKeyType)
 设置后，软键盘回车键的图标和触发行为将根据指定类型变化，不同EnterKeyType对应不同的回车键样式。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -361,6 +387,8 @@ enableKeyboardOnFocus(isEnabled: boolean)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -381,6 +409,8 @@ RichEditor滚动条的显示模式。
 
 **原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -397,6 +427,8 @@ maxLength(maxLength: Optional\<number\>)
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -412,6 +444,8 @@ maxLines(maxLines: Optional\<number\>)
 设置组件可显示的最大行数。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -433,6 +467,8 @@ enableHapticFeedback(isEnabled: boolean)
 
 **原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -451,6 +487,8 @@ keyboardAppearance(appearance: Optional\<KeyboardAppearance\>)
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -466,6 +504,8 @@ stopBackPress(isStopped: Optional&lt;boolean&gt;)
 设置是否阻止返回键传递。适用于编辑内容未保存时阻止返回避免数据丢失、弹窗编辑等需要防止用户误操作退出编辑的场景。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -485,6 +525,8 @@ undoStyle(style: Optional&lt;UndoStyle&gt;)
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -500,6 +542,8 @@ enableAutoSpacing(enable: Optional\<boolean>)
 设置是否开启中文与西文的自动间距。适用于混排中英文内容（如新闻文章、技术文档）等需要改善中西文之间阅读体验的场景。开启后，中文字符与西文字符之间将自动插入间距；关闭后不自动插入间距。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -517,6 +561,8 @@ scrollBarColor(color: Optional\<ColorMetrics>)
 
 **原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -531,7 +577,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。适用于自定义字体行高较小导致文字被裁剪、紧凑排版等场景。不通过该接口设置，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。配置后，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -542,6 +588,8 @@ includeFontPadding(include: Optional\<boolean>)
 ```
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -561,7 +609,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 该接口依赖[RichEditorTextStyle](#richeditortextstyle)的lineHeight属性。当lineHeight设置值小于当前字号下文本渲染出的实际高度时，fallbackLineSpacing属性将生效。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。配置后，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -572,6 +620,8 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 ```
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -597,6 +647,8 @@ compressLeadingPunctuation(enabled: Optional\<boolean>)
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -612,6 +664,8 @@ selectedDragPreviewStyle(value: SelectedDragPreviewStyle | undefined)
 设置拖动预览样式。适用于需要自定义拖拽内容外观的场景，如匹配应用主题风格的拖拽预览效果。
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -633,6 +687,8 @@ singleLine(isEnable: boolean | undefined)
 >
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -718,6 +774,8 @@ onReady(callback:Callback\<void\>)
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -740,6 +798,8 @@ onSelect(callback:Callback\<[RichEditorSelection](#richeditorselection)\>)
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -759,6 +819,8 @@ aboutToIMEInput(callback:Callback\<[RichEditorInsertValue](#richeditorinsertvalu
 使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构建的RichEditor组件不支持该回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -782,6 +844,8 @@ onDidIMEInput(callback:Callback\<TextRange>)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -803,6 +867,8 @@ onIMEInputComplete(callback:Callback\<[RichEditorTextSpanResult](#richeditortext
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -823,6 +889,8 @@ aboutToDelete(callback:Callback\<[RichEditorDeleteValue](#richeditordeletevalue)
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -840,6 +908,8 @@ onDeleteComplete(callback:Callback\<void\>)
 使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构建的RichEditor组件不支持该回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -859,6 +929,8 @@ onPaste(callback: [PasteEventCallback](#pasteeventcallback12) )
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -874,6 +946,8 @@ onSelectionChange(callback:Callback\<[RichEditorRange](#richeditorrange)\>)
 内容选择区域或编辑状态下的光标位置发生变化时，将触发该回调。光标位置变化时，回调中选择区域的起始和终止位置相等。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -891,6 +965,8 @@ onEditingChange(callback: Callback\<boolean\>)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -906,6 +982,8 @@ onSubmit(callback: SubmitCallback)
 按下软键盘输入法回车键时触发该回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -929,6 +1007,8 @@ onWillChange(callback: Callback\<[RichEditorChangeValue](#richeditorchangevalue1
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -951,6 +1031,8 @@ onDidChange(callback: OnDidChangeCallback)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -969,6 +1051,8 @@ onCut(callback: Callback\<CutEvent\>)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -986,6 +1070,8 @@ onCopy(callback: Callback\<CopyEvent\>)
 使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构建的RichEditor组件，默认支持图文的复制。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1010,6 +1096,8 @@ onWillAttachIME(callback: Callback\<IMEClient> \| undefined)
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1021,6 +1109,8 @@ onWillAttachIME(callback: Callback\<IMEClient> \| undefined)
 ## RichEditorInsertValue
 
 插入文本的信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1036,6 +1126,8 @@ onWillAttachIME(callback: Callback\<IMEClient> \| undefined)
 删除操作和被删除内容的信息。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1053,6 +1145,8 @@ onWillAttachIME(callback: Callback\<IMEClient> \| undefined)
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称     | 值     | 说明       |
@@ -1064,6 +1158,8 @@ onWillAttachIME(callback: Callback\<IMEClient> \| undefined)
 ## RichEditorTextSpanResult
 
 文本Span信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1087,6 +1183,8 @@ Span位置信息。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称        | 类型           | 只读 | 可选   | 说明                          |
@@ -1097,6 +1195,8 @@ Span位置信息。
 ## RichEditorSpanType
 
 Span类型信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1111,6 +1211,8 @@ Span类型信息。
 ## RichEditorResponseType<sup>11+</sup>
 
 菜单的响应类型。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1127,6 +1229,8 @@ Span类型信息。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称    | 值     | 说明         |
@@ -1137,6 +1241,8 @@ Span类型信息。
 ## RichEditorTextStyleResult
 
 后端返回的文本样式信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1190,6 +1296,8 @@ RichEditorSymbolSpanStyle和RichEditorSymbolSpanStyleResult中fontWeight的转�
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 25%; 8%; 8%; 49%-->
@@ -1205,21 +1313,24 @@ RichEditorSymbolSpanStyle和RichEditorSymbolSpanStyleResult中fontWeight的转�
 
 后端返回的图片信息。
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称               | 类型                                                                   | 只读 | 可选  | 说明               |
 |------------------|-------------------------------------------------------------------|-----|-------|-----------|
-| spanPosition     | [RichEditorSpanPosition](#richeditorspanposition)                 | 否 | 否   | Span位置。|
-| valuePixelMap    | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)                    | 否 | 是   | 图片内容。|
-| valueResourceStr | [ResourceStr](ts-types.md#resourcestr)                            | 否 | 是   | 图片资源id。|
-| imageStyle       | [RichEditorImageSpanStyleResult](#richeditorimagespanstyleresult) | 否 | 否 | 图片样式。|
-| offsetInSpan     | [number, number] | 否 | 否 | Span里图片的起始和结束位置，取值范围为[起始位置, 结束位置)，结束位置对应的内容不包含在内。|
+| spanPosition     | [RichEditorSpanPosition](#richeditorspanposition)                 | 否 | 否   | Span位置。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+| valuePixelMap    | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)                    | 否 | 是   | 图片内容。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+| valueResourceStr | [ResourceStr](ts-types.md#resourcestr)                            | 否 | 是   | 图片资源id。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+| imageStyle       | [RichEditorImageSpanStyleResult](#richeditorimagespanstyleresult) | 否 | 否 | 图片样式。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+| offsetInSpan     | [number, number] | 否 | 否 | Span里图片的起始和结束位置，取值范围为[起始位置, 结束位置)，结束位置对应的内容不包含在内。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+| imageTag     | string | 否 | 是 | 图片文本标签。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。|
 
 ## RichEditorImageSpanStyleResult
 
 后端返回的图片样式信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1238,6 +1349,8 @@ RichEditorSymbolSpanStyle和RichEditorSymbolSpanStyleResult中fontWeight的转�
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称 |类型 | 只读 | 可选 | 说明|
@@ -1251,6 +1364,8 @@ RichEditor初始化参数。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称         | 类型                                        | 只读 | 可选  | 说明      |
@@ -1263,6 +1378,8 @@ RichEditor初始化参数。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称         | 类型                                       | 只读 | 可选   | 说明      |
@@ -1274,6 +1391,8 @@ RichEditor初始化参数。
 图文变化信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1288,6 +1407,8 @@ RichEditor初始化参数。
 
 RichEditor组件控制器基类。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 ### getCaretOffset<sup>10+</sup>
 
 getCaretOffset(): number
@@ -1297,6 +1418,8 @@ getCaretOffset(): number
 当无法获取光标位置时（例如controller未与组件绑定时），该接口返回-1。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1315,6 +1438,8 @@ setCaretOffset(offset: number): boolean
 当controller未绑定组件或绑定controller的组件被释放时，该接口返回false，设置不成功。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1338,6 +1463,8 @@ closeSelectionMenu(): void
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### getTypingStyle<sup>11+</sup>
@@ -1347,6 +1474,8 @@ getTypingStyle(): RichEditorTextStyle
 获取用户预设的文本样式。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1366,6 +1495,8 @@ setTypingStyle(value: RichEditorTextStyle): void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1381,6 +1512,8 @@ setTypingParagraphStyle(style: RichEditorParagraphStyle): void
 设置用户预设的段落样式。仅在组件内容为空或组件末尾换行后，输入文本生效。当controller未绑定组件或绑定controller的组件被释放时，该接口调用无效。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1410,6 +1543,8 @@ selectionStart和selectionEnd均为-1时表示全选，均为0时可以清空选
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1427,6 +1562,8 @@ isEditing(): boolean
 获取当前富文本的编辑状态。当controller未绑定组件或绑定controller的组件被释放时，返回false。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1446,6 +1583,8 @@ stopEditing(): void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### getLayoutManager<sup>12+</sup>
@@ -1455,6 +1594,8 @@ getLayoutManager(): LayoutManager
 获取布局管理器对象。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1472,6 +1613,8 @@ getPreviewText(): PreviewText
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **返回值：**
@@ -1487,6 +1630,8 @@ getCaretRect(): RectResult | undefined
 返回当前光标与RichEditor组件的相对位置。如果光标不闪烁或controller未绑定组件，返回undefined。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1506,6 +1651,8 @@ deleteBackward(): void
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### setStyledPlaceholder<sup>24+</sup>
@@ -1515,6 +1662,8 @@ setStyledPlaceholder(styledString: StyledString): void
 设置无输入时的属性字符串样式的提示文本。
 
 **原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1534,8 +1683,6 @@ scrollToVisible(range?: TextRange): void
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-**模型约束：** 此接口仅可在Stage模型下使用。
-
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1547,6 +1694,8 @@ scrollToVisible(range?: TextRange): void
 ## RichEditorController
 
 RichEditor组件的控制器，继承自[RichEditorBaseController](#richeditorbasecontroller12)。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 
 > **说明：**
@@ -1566,6 +1715,8 @@ addTextSpan(content: ResourceStr, options?: RichEditorTextSpanOptions): number
 添加文本内容。如果组件光标闪烁，插入后光标位置更新为新插入文本的后面。当controller未绑定组件或绑定controller的组件被释放时，该接口调用无效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1591,6 +1742,8 @@ addImageSpan(value: PixelMap | ResourceStr, options?: RichEditorImageSpanOptions
 该接口为同步接口，在弱网环境下，直接添加网络图片可能会阻塞UI线程造成冻屏问题。不建议直接添加网络图片。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1630,6 +1783,8 @@ addBuilderSpan(value: CustomBuilder, options?: RichEditorBuilderSpanOptions): nu
 通用属性仅支持[size](ts-universal-attributes-size.md#size)、[padding](ts-universal-attributes-size.md#padding)、[margin](ts-universal-attributes-size.md#margin)、[aspectRatio](ts-universal-attributes-layout-constraints.md#aspectratio)、[borderStyle](ts-universal-attributes-border.md#borderstyle)、[borderWidth](ts-universal-attributes-border.md#borderwidth)、[borderColor](ts-universal-attributes-border.md#bordercolor)、[borderRadius](ts-universal-attributes-border.md#borderradius)、[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、[backgroundBlurStyle](ts-universal-attributes-background.md#backgroundblurstyle9)、[opacity](ts-universal-attributes-opacity.md#opacity)、[blur](ts-universal-attributes-image-effect.md#blur)、[backdropBlur](ts-universal-attributes-background.md#backdropblur)、[shadow](ts-universal-attributes-image-effect.md#shadow)、[grayscale](ts-universal-attributes-image-effect.md#grayscale)、[brightness](ts-universal-attributes-image-effect.md#brightness)、[saturate](ts-universal-attributes-image-effect.md#saturate)、[contrast](ts-universal-attributes-image-effect.md#contrast)、[invert](ts-universal-attributes-image-effect.md#invert)、[sepia](ts-universal-attributes-image-effect.md#sepia)、[hueRotate](ts-universal-attributes-image-effect.md#huerotate)、[colorBlend](ts-universal-attributes-image-effect.md#colorblend)、[linearGradientBlur](ts-universal-attributes-image-effect.md#lineargradientblur12)、[clip](ts-universal-attributes-sharp-clipping.md#clip12)、[mask](ts-universal-attributes-sharp-clipping.md#mask12)、[foregroundBlurStyle](ts-universal-attributes-foreground-blur-style.md#foregroundblurstyle)、[accessibilityGroup](ts-universal-attributes-accessibility.md#accessibilitygroup)、[accessibilityText](ts-universal-attributes-accessibility.md#accessibilitytext)、[accessibilityDescription](ts-universal-attributes-accessibility.md#accessibilitydescription)、[accessibilityLevel](ts-universal-attributes-accessibility.md#accessibilitylevel)、[sphericalEffect](ts-universal-attributes-image-effect.md#sphericaleffect12)、[lightUpEffect](ts-universal-attributes-image-effect.md#lightupeffect12)、[pixelStretchEffect](ts-universal-attributes-image-effect.md#pixelstretcheffect12)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1689,6 +1844,8 @@ SymbolSpan暂不支持手势、复制操作和拖拽处理。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1714,6 +1871,8 @@ updateSpanStyle(value: RichEditorUpdateTextSpanStyleOptions | RichEditorUpdateIm
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1734,6 +1893,8 @@ updateParagraphStyle(value: RichEditorParagraphStyleOptions): void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1749,6 +1910,8 @@ getSpans(value?: RichEditorRange): Array<RichEditorImageSpanResult | RichEditorT
 获取span信息。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1804,6 +1967,8 @@ deleteSpans(value?: RichEditorRange): void
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1819,6 +1984,8 @@ getParagraphs(value?: RichEditorRange): Array\<RichEditorParagraphResult>
 获取指定范围的段落信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1842,6 +2009,8 @@ getSelection(): RichEditorSelection
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **返回值：**
@@ -1857,6 +2026,8 @@ fromStyledString(value: StyledString): Array\<RichEditorSpan>
 将属性字符串转换为span信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1888,6 +2059,8 @@ toStyledString(value: RichEditorRange): StyledString
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1915,6 +2088,8 @@ toStyledString(value: RichEditorRange): StyledString
 
 使用属性字符串构建的RichEditor组件的控制器，继承自[RichEditorBaseController](#richeditorbasecontroller12)。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 ### 导入对象
 
 ```ts
@@ -1928,6 +2103,8 @@ getSelection(): RichEditorRange
 获取富文本当前的选中区域范围。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1950,6 +2127,8 @@ setStyledString(styledString: StyledString): void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1965,6 +2144,8 @@ getStyledString(): MutableStyledString
 获取富文本组件显示的属性字符串。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1982,6 +2163,8 @@ onContentChanged(listener: StyledStringChangedListener): void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：**
@@ -1996,6 +2179,8 @@ onContentChanged(listener: StyledStringChangedListener): void
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称        | 类型                                        | 只读 | 可选   | 说明      |
@@ -2008,6 +2193,8 @@ onContentChanged(listener: StyledStringChangedListener): void
 定义RichEditor的范围。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2025,6 +2212,8 @@ onContentChanged(listener: StyledStringChangedListener): void
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## RichEditorUpdateTextSpanStyleOptions
@@ -2032,6 +2221,8 @@ onContentChanged(listener: StyledStringChangedListener): void
 文本样式选项。
 
 继承自[RichEditorSpanStyleOptions](#richeditorspanstyleoptions)。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2048,6 +2239,8 @@ onContentChanged(listener: StyledStringChangedListener): void
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称         | 类型                                        | 只读 | 可选   | 说明                              |
@@ -2061,6 +2254,8 @@ SymbolSpan样式选项。
 继承自[RichEditorSpanStyleOptions](#richeditorspanstyleoptions)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2076,6 +2271,8 @@ SymbolSpan样式选项。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称    | 类型                                       | 只读 | 可选   | 说明                                 |
@@ -2090,6 +2287,8 @@ SymbolSpan样式选项。
 ## RichEditorParagraphStyle<sup>11+</sup>
 
 段落样式。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2109,6 +2308,8 @@ SymbolSpan样式选项。
 
 前导边距占位符，用于表示文本段落左侧与组件边缘之间的距离。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称       | 类型                                      | 只读 | 可选   | 说明             |
@@ -2122,6 +2323,8 @@ SymbolSpan样式选项。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称    | 类型                                        | 只读 | 可选   | 说明      |
@@ -2132,6 +2335,8 @@ SymbolSpan样式选项。
 ## RichEditorTextSpanOptions
 
 添加文本的偏移位置和文本样式信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2147,6 +2352,8 @@ SymbolSpan样式选项。
 ## RichEditorTextStyle
 
 文本样式信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2164,7 +2371,7 @@ SymbolSpan样式选项。
 | letterSpacing<sup>12+</sup> | number \| string             | 否 | 是    | 设置文本字符间距，默认单位为fp。默认值：0。当取值为负值时，文字会发生压缩。 <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | fontFeature<sup>12+</sup> | string | 否 | 是 | 设置文字特性效果，比如数字等宽的特性。如果未设置，默认为变宽数字。设置无效字符保持默认。<br/>格式为：normal \| \<feature-tag-value\><br/>\<feature-tag-value\>的格式为：\<string\> \[ \<integer\> \| on \| off ]<br/>\<feature-tag-value\>的个数可以有多个，中间用','隔开。<br/>例如，使用等宽时钟数字的输入格式为："ss01" on。<br/>Font Feature当前支持的属性见[fontFeature](ts-basic-components-text.md#fontfeature12)属性列表。<br/>设置Font Feature属性，Font Feature是OpenType字体的高级排版能力，如支持连字、数字等宽等特性，一般用在自定义字体中，其能力需要字体本身支持。<br/>更多Font Feature能力介绍可参考[font-feature-settings property](https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop)和[OpenType Features](https://sparanoid.com/lab/opentype-features/)。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | halfLeading<sup>18+</sup> | boolean |否 | 是    | 文本是否将行间距平分至行的顶部与底部。<br/>true表示将行间距平分至行的顶部与底部，false则不平分。<br/>默认值：false。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
-| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明) | 否 | 是    | 文本背景样式。<br />默认值：<br />{<br />  color: Color.Transparent,<br />  radius: 0<br />} <br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
+| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明) | 否 | 是    | 文本背景样式。<br />默认值：<br />{<br />  color: Color.Transparent,<br />  radius: 0,<br />  borderWidth: 0,<br />  borderColor: 跟随字体颜色<br />} <br/>从API版本26.1.0开始，新增borderWidth和borderColor属性。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | strokeWidth<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| number    | 否   | 是 | 文本描边宽度。如果LengthMetrics的unit值是[PERCENT](../js-apis-arkui-graphics.md#lengthunit12)，当前设置不生效，作为0处理。<br>值小于0时为实体字，大于0时为轮廓字，等于0时无描边效果。<br>默认值：0。<br>单位：LengthMetrics类型时跟随LengthMetrics，number类型时是vp。<br>取值范围：(-∞, +∞)<br>与[shaderStyle](#richeditorparagraphstyle11)同时设置时，shaderStyle不生效。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | strokeColor<sup>23+</sup> | [ResourceColor](ts-types.md#resourcecolor)                       | 否   | 是 | 文本描边颜色。<br/>默认值：跟随字体颜色。<br/>设置异常值时跟随字体颜色。<br/>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。 |
 | strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) | 否 | 是 | 文本描边拐角样式。<br/>默认值：StrokeJoinStyle.MITER_JOIN。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
@@ -2174,6 +2381,8 @@ SymbolSpan样式选项。
 设置提示文本的字体样式。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2186,6 +2395,8 @@ SymbolSpan样式选项。
 
 设置图片的偏移位置和图片样式信息。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
@@ -2195,10 +2406,13 @@ SymbolSpan样式选项。
 | imageStyle            | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | 否 | 是    | 图片样式信息。当需要自定义图片的大小、垂直对齐方式、缩放类型等样式时传入此参数；省略时，使用系统默认图片样式。     <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
 | gesture<sup>11+</sup> | [RichEditorGesture](#richeditorgesture11) | 否 | 是    | 行为触发回调。省略时，仅使用系统默认行为。      <br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | onHover<sup>14+</sup> | [OnHoverCallback](#onhovercallback14) | 否 | 是    | 鼠标悬停触发回调。省略时，不执行鼠标悬停回调行为。     <br>**原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。|
+| imageTag | string | 否 | 是    | 图片文本标签。省略时，不设置图片文本标签。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## RichEditorImageSpanStyle
 
 图片样式。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2217,6 +2431,8 @@ SymbolSpan样式选项。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称     | 类型                                       | 只读 | 可选   | 说明                         |
@@ -2229,6 +2445,8 @@ SymbolSpan样式选项。
 组件SymbolSpan样式信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2244,6 +2462,8 @@ SymbolSpan样式选项。
 ## RichEditorBuilderSpanOptions<sup>11+</sup>
 
 设置builder插入的偏移位置和样式。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2304,6 +2524,8 @@ RichEditor span信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 类型   | 说明       |
@@ -2314,6 +2536,8 @@ RichEditor span信息。
 ## SelectionMenuOptions
 
 菜单的选项。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2333,6 +2557,8 @@ RichEditor span信息。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 21%; 8%; 8%; 43%-->
@@ -2346,6 +2572,8 @@ RichEditor span信息。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称            |类型   | 只读 | 可选   | 说明                            |
@@ -2357,6 +2585,8 @@ RichEditor span信息。
 定义用户剪切事件。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2370,6 +2600,8 @@ RichEditor span信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称             | 类型           | 只读 | 可选   | 说明                            |
@@ -2381,6 +2613,8 @@ RichEditor span信息。
 用户手势事件。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2395,6 +2629,8 @@ RichEditor span信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称            | 类型                 | 只读 | 可选   | 说明                               |
@@ -2408,6 +2644,8 @@ type SubmitCallback = (enterKey: EnterKeyType, event: SubmitEvent) => void
 软键盘按下回车键时的回调事件。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2426,6 +2664,8 @@ type MenuOnAppearCallback = (start: number, end: number) => void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -2442,6 +2682,8 @@ type MenuCallback = (start: number, end: number) => void
 自定义选择菜单显示或隐藏时触发的回调事件。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2460,6 +2702,8 @@ type PasteEventCallback = (event?: PasteEvent) => void
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -2476,6 +2720,8 @@ type OnHoverCallback = (status: boolean, event: HoverEvent) => void
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **参数：** 
@@ -2491,6 +2737,8 @@ type OnHoverCallback = (status: boolean, event: HoverEvent) => void
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称                            | 类型                                        | 只读 | 可选   | 说明                     |
@@ -2504,6 +2752,8 @@ type OnHoverCallback = (status: boolean, event: HoverEvent) => void
 图片Span信息。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2519,6 +2769,8 @@ Url信息。
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称    | 类型                                          | 只读 | 可选| 说明    |
@@ -2528,7 +2780,9 @@ Url信息。
 ## 示例
 
 ### 示例1（更新文本样式）
-通过[updateSpanStyle](#updatespanstyle)接口更新已有文本样式，更改样式后，使用[getSpans](#getspans)获取文本新的样式信息。
+该示例通过[updateSpanStyle](#updatespanstyle)接口更新已有文本样式，更改样式后，使用[getSpans](#getspans)获取文本新的样式信息；通过borderWidth和borderColor属性设置文本边框。
+
+从API版本26.1.0开始，[TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明)新增borderWidth和borderColor属性。
 
 ```ts
 // xxx.ets
@@ -2557,10 +2811,13 @@ struct Index {
       .borderWidth(1)
       .borderColor(Color.Red)
       .width("100%")
-      .height("20%")
+      .height("12%")
 
       Row() {
-        Button("更新样式:加粗").onClick(() => {
+        Button("更新样式:加粗")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           // 更新选中文本样式，将字体加粗
           this.controller.updateSpanStyle({
             start: this.start,
@@ -2571,7 +2828,10 @@ struct Index {
             }
           })
         })
-        Button("获取选择内容").onClick(() => {
+        Button("获取选择内容")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           this.content = "";
           // 获取选中范围内的span信息
           this.controller.getSpans({
@@ -2592,7 +2852,10 @@ struct Index {
             }
           })
         })
-        Button("删除选择内容").onClick(() => {
+        Button("删除选择内容")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           // 删除选中范围内的文本和图片内容
           this.controller.deleteSpans({
             start: this.start,
@@ -2603,10 +2866,10 @@ struct Index {
           this.message = "[" + this.start + ", " + this.end + "]";
         })
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
       .width("100%")
       .height("10%")
+      .margin({ top: 10, bottom: 40 })
+      .justifyContent(FlexAlign.Center)
 
       Column() {
         RichEditor(this.options)
@@ -2640,6 +2903,15 @@ struct Index {
                 {
                   fontColor: Color.Black,
                   fontSize: 30
+                }
+              })
+            this.controller.addTextSpan("Text Border",
+              {
+                style:
+                {
+                  fontColor: Color.Black,
+                  fontSize: 30,
+                  textBackgroundStyle: { color: '#33007DFF', radius: 5, borderWidth: 2, borderColor: Color.Blue }
                 }
               })
           })
@@ -2694,13 +2966,10 @@ struct Index {
           .borderWidth(1)
           .borderColor(Color.Green)
           .width("100%")
-          .height("30%")
+          .height("15%")
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
-      .width("100%")
-      .height("70%")
     }
+    .margin(10)
   }
 }
 ```
@@ -2898,9 +3167,10 @@ struct SelectionMenu {
     let sysBoard = pasteboard.getSystemPasteboard();
     let pasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, '');
     if (richEditorSelection.spans && richEditorSelection.spans.length > 0) {
-      let count = richEditorSelection.spans.length;
-      for (let i = count - 1; i >= 0; i--) {
-        let item = richEditorSelection.spans[i]
+      const spans = richEditorSelection.spans;
+      spans.map((_: RichEditorImageSpanResult | RichEditorTextSpanResult, i: number) => i).reverse()
+        .forEach((i: number) => {
+        let item = spans[i]
         if ((item as RichEditorTextSpanResult)?.textStyle) {
           let span = item as RichEditorTextSpanResult;
           let style = span.textStyle;
@@ -2919,7 +3189,7 @@ struct SelectionMenu {
           pasteData.addRecord(data);
           pasteData.setProperty(prop);
         }
-      }
+      })
     }
     sysBoard.clearData()
     sysBoard.setData(pasteData).then(() => {
@@ -2945,7 +3215,7 @@ struct SelectionMenu {
         return;
       }
       let count = data.getRecordCount();
-      for (let i = 0; i < count; i++) {
+      new Array(count).fill(0).map((_: number, i: number) => i).forEach((i: number) => {
         const element = data.getRecord(i);
         let textStyleConfig: RichEditorTextStyle = {
           fontSize: 16,
@@ -2991,7 +3261,7 @@ struct SelectionMenu {
           );
           moveOffset += element.plainText.length;
         }
-      }
+      })
       if (this.controller) {
         this.controller.setCaretOffset(start + moveOffset);
         this.controller.closeSelectionMenu();
@@ -4079,6 +4349,7 @@ struct Index {
 通过[addBuilderSpan](#addbuilderspan11)接口添加用户自定义布局Span。
 
 ``` ts
+// xxx.ets
 @Builder
 function placeholderBuilder2() {
   Row({ space: 2 }) {
@@ -4088,7 +4359,6 @@ function placeholderBuilder2() {
   }.width('20%').height(50).padding(10).backgroundColor(Color.Red)
 }
 
-// xxx.ets
 @Entry
 @Component
 struct Index {
@@ -4460,19 +4730,20 @@ struct Index {
     let allSpans = this.controller.getSpans();
     let result: number[] = [];
     let chipBuilderIndex = 0;
-    for (let spanIndex = 0; spanIndex < allSpans.length; spanIndex++) {
-      if (!this.isBuilderSpanResult(allSpans[spanIndex])) {
-        continue;
+    allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      if (!this.isBuilderSpanResult(span)) {
+        return false;
       }
       if (this.builderArray.length <= chipBuilderIndex) {
-        break;
+        return true;
       }
       if (this.builderArray[chipBuilderIndex].id === builderId) {
-        result = allSpans[spanIndex].spanPosition.spanRange;
-        break;
+        result = span.spanPosition.spanRange;
+        return true;
       }
       chipBuilderIndex++;
-    }
+      return false;
+    });
     return result;
   }
 
@@ -4483,7 +4754,7 @@ struct Index {
   private isBuilderSpanResult(item: RichEditorImageSpanResult | RichEditorTextSpanResult): boolean {
     return typeof (item as RichEditorImageSpanResult)['imageStyle'] != 'undefined'
       && ((item as RichEditorImageSpanResult).valueResourceStr == " "
-      || (item as RichEditorImageSpanResult).valueResourceStr == "");
+        || (item as RichEditorImageSpanResult).valueResourceStr == "");
   }
 
   build() {
@@ -4504,38 +4775,41 @@ struct Index {
       // 添加Builder时，记录builder的相对顺序，以及builder信息
       // getSpans接口valueResourceStr == " "或""的Span是builderSpan，并且会按顺序返回builder
       // 可以根据上面两点，在查询时还原builder信息
-      Button("addImageTextBuilder")
-        .onClick(() => {
-          let insertOffset = this.controller.getCaretOffset();
-          // 'app.media.startIcon'需要替换为开发者所需的图像资源文件。
-          let builder = new BuilderObject('Custom PopUP ' + this.builderId, 'imageTextBuilder', 'app.media.startIcon');
-          this.customBuilder = () => {
-            this.imageTextBuilder(builder);
-          }
-          let addIndex = this.addBuilderByIndex(insertOffset);
-          console.info(TAG, "add imageTextBuilder index = " + addIndex);
-          this.builderArray.splice(addIndex, 0, builder);
-          this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
-          this.builderId++;
-          console.info(TAG, "add imageTextBuilder success");
-        })
-      Button("addChipBuilder")
-        .onClick(() => {
-          let insertOffset = this.controller.getCaretOffset();
-          let builder = new BuilderObject('Hello World ' + this.builderId, 'chipBuilder', '',
-            'chipBuilder' + this.builderId);
-          this.customBuilder = () => {
-            this.chipBuilder(builder);
-          }
-          let addIndex = this.addBuilderByIndex(insertOffset);
-          console.info(TAG, "add addChipBuilder index = " + addIndex);
-          this.builderArray.splice(addIndex, 0, builder);
-          this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
-          this.builderId++;
-          console.info(TAG, "add chipBuilder success");
-        })
+      Row({ space:5 }){
+        Button("addImageTextBuilder")
+          .onClick(() => {
+            let insertOffset = this.controller.getCaretOffset();
+            // 'app.media.startIcon'需要替换为开发者所需的图像资源文件。
+            let builder = new BuilderObject('Custom PopUP ' + this.builderId, 'imageTextBuilder', 'app.media.startIcon');
+            this.customBuilder = () => {
+              this.imageTextBuilder(builder);
+            }
+            let addIndex = this.addBuilderByIndex(insertOffset);
+            console.info(TAG, "add imageTextBuilder index = " + addIndex);
+            this.builderArray.splice(addIndex, 0, builder);
+            this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
+            this.builderId++;
+            console.info(TAG, "add imageTextBuilder success");
+          })
+        Button("addChipBuilder")
+          .onClick(() => {
+            let insertOffset = this.controller.getCaretOffset();
+            let builder = new BuilderObject('Hello World ' + this.builderId, 'chipBuilder', '',
+              'chipBuilder' + this.builderId);
+            this.customBuilder = () => {
+              this.chipBuilder(builder);
+            }
+            let addIndex = this.addBuilderByIndex(insertOffset);
+            console.info(TAG, "add addChipBuilder index = " + addIndex);
+            this.builderArray.splice(addIndex, 0, builder);
+            this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
+            this.builderId++;
+            console.info(TAG, "add chipBuilder success");
+          })
+      }
+      .margin({ top: 5 })
 
-      Row() {
+      Row({ space:5 }) {
         Button("getSpans").onClick(() => {
           console.info(TAG, "getSpans = " + JSON.stringify(this.controller.getSpans()));
           this.content = "";
@@ -4568,9 +4842,9 @@ struct Index {
             } else {
               let imageResult = (item as RichEditorImageSpanResult);
               console.info(TAG, "image span " + imageResult.valueResourceStr + ", index: " +
-              imageResult.spanPosition.spanIndex + ", range: " +
-              imageResult.offsetInSpan[0] + ", " + imageResult.offsetInSpan[1] + ", size: " +
-              imageResult.imageStyle.size[0] + ", " + imageResult.imageStyle.size[1]);
+                imageResult.spanPosition.spanIndex + ", range: " +
+                imageResult.offsetInSpan[0] + ", " + imageResult.offsetInSpan[1] + ", size: " +
+                imageResult.imageStyle.size[0] + ", " + imageResult.imageStyle.size[1]);
             }
           })
         })
@@ -4583,28 +4857,25 @@ struct Index {
             }
             let allSpans = this.controller.getSpans();
             let needRemoveIndex = 0;
-            for (let i = 0; i < allSpans.length; i++) {
-              if (!this.isBuilderSpanResult(allSpans[i])) {
-                continue;
+            allSpans.forEach((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+              if (!this.isBuilderSpanResult(span)) {
+                return;
               }
-              let builderIndex = (allSpans[i] as RichEditorImageSpanResult).spanPosition.spanRange[0];
+              let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanRange[0];
               if (builderIndex < this.start || builderIndex >= this.end) {
                 needRemoveIndex++;
-                continue;
+                return;
               }
               this.indicesToRemove.push(needRemoveIndex);
               needRemoveIndex++;
-            }
+            })
             console.info(TAG, "deleteSpans indicesToRemove = " + this.indicesToRemove.toString());
             this.deleteBuilderByIndices();
             console.info(TAG, "deleteSpans builderArray = " + this.builderArray.length);
             this.controller.deleteSpans({ start: this.start, end: this.end });
           })
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
-      .width("100%")
-      .height("5%")
+      .margin({ top: 5 })
 
       Column() {
         RichEditor(this.option)
@@ -4642,13 +4913,9 @@ struct Index {
   }
 
   private isBuilderAboutToDelete(value: RichEditorDeleteValue): boolean {
-    let flag = false;
-    for (let i = 0; i < value.richEditorDeleteSpans.length; i++) {
-      if (this.isBuilderSpanResult(value.richEditorDeleteSpans[i])) {
-        flag = true;
-        break;
-      }
-    }
+    let flag = value.richEditorDeleteSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      return this.isBuilderSpanResult(span);
+    });
     return flag;
   }
 
@@ -4657,36 +4924,36 @@ struct Index {
       return
     }
     let allSpans = this.controller.getSpans();
-    for (let i = 0; i < value.richEditorDeleteSpans.length; i++) {
+    value.richEditorDeleteSpans.forEach((item: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
       let needRemoveIndex = 0;
-      let item = value.richEditorDeleteSpans[i];
       if (!this.isBuilderSpanResult(item)) {
-        continue;
+        return;
       }
       let aboutToDeleteBuilderIndex = (item as RichEditorImageSpanResult).spanPosition.spanIndex
-      for (let j = 0; j < allSpans.length; j++) {
-        if (!this.isBuilderSpanResult(allSpans[j])) {
-          continue;
+      allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+        if (!this.isBuilderSpanResult(span)) {
+          return false;
         }
-        let builderIndex = (allSpans[j] as RichEditorImageSpanResult).spanPosition.spanIndex
+        let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanIndex
         if (builderIndex == aboutToDeleteBuilderIndex) {
           this.indicesToRemove.push(needRemoveIndex);
-          break;
+          return true;
         }
         needRemoveIndex++;
-      }
-    }
+        return false;
+      })
+    })
   }
 
   private deleteBuilderByIndices(): void {
     let indicesSet: Set<number> = new Set(this.indicesToRemove);
     let newLength = 0;
-    for (let i = 0; i < this.builderArray.length; i++) {
+    this.builderArray.forEach((item: BuilderObject, i: number) => {
       if (!indicesSet.has(i)) {
-        this.builderArray[newLength] = this.builderArray[i];
+        this.builderArray[newLength] = item;
         newLength++;
       }
-    }
+    })
     this.builderArray.length = newLength;
     this.indicesToRemove.length = 0;
   }
@@ -4697,17 +4964,17 @@ struct Index {
     }
     let allSpans = this.controller.getSpans();
     let addIndex = 0;
-    for (let i = 0; i < allSpans.length; i++) {
-      if (!this.isBuilderSpanResult(allSpans[i])) {
-        continue;
+    allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      if (!this.isBuilderSpanResult(span)) {
+        return false;
       }
-      let builderIndex = (allSpans[i] as RichEditorImageSpanResult).spanPosition.spanRange[0];
+      let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanRange[0];
       if (builderIndex < insertOffset) {
         addIndex++;
-        continue;
+        return false;
       }
-      break;
-    }
+      return true;
+    });
     return addIndex;
   }
 }
@@ -6465,35 +6732,109 @@ struct AutoSpacing {
 ```
 ![AutoSpacing](figures/richEditorAutoSpacing.gif)
 
-### 示例32（设置文本选择的AI菜单）
-从API version 22开始，该示例通过[enableSelectedDataDetector](#enableselecteddatadetector22)，配置文本选择AI菜单功能。
+### 示例32（获取图片文本标签）
+
+该示例通过[addImageSpan](#addimagespan)插入带[imageTag](#richeditorimagespanoptions)图片文本标签的表情图片，使用[getSelection](#getselection11)获取选中的图片Span并读取其图片文本标签。
+
+从API版本26.1.0开始，[RichEditorImageSpanOptions](#richeditorimagespanoptions)和[RichEditorImageSpanResult](#richeditorimagespanresult)新增imageTag属性。
 
 ```ts
+// xxx.ets
 @Entry
 @Component
-struct SelectedDataDetectorDemo {
+struct RichEditorImageTagDemo {
   controller: RichEditorController = new RichEditorController();
+  options: RichEditorOptions = { controller: this.controller };
   textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: 20 } };
-  exampleText: string = '示例网址：www.example.com';
+  exampleText: string = 'RichEditor组件';
+  @State tagResult: string = '选中图片后点击按钮获取文本标签';
 
   build() {
     Column() {
-      Row() {
-        RichEditor({ controller: this.controller })
-          .onReady(() => {
-            this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
+      Text(this.tagResult)
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+        .margin({ bottom: 10 })
+
+      RichEditor(this.options)
+        .onReady(() => {
+          this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
+        })
+        .width('80%')
+        .height('15%')
+        .margin(10)
+        .borderWidth(1)
+        .borderColor(Color.Blue)
+
+      Row({ space: 8 }) {
+        Button('微笑表情')
+          .onClick(() => {
+            // $r('app.media.startIcon')为统一占位资源，可替换为开发者所需的表情图片资源。
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '【微笑】',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
           })
-          .copyOptions(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
+        Button('哭泣表情')
+          .onClick(() => {
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '【哭泣】',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
+          })
+        Button('捂脸表情')
+          .onClick(() => {
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '【捂脸】',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
+          })
       }
+      .margin(10)
+
+      Row({ space: 8 }) {
+        Button('选中图片')
+          .onClick(() => {
+            this.controller.setSelection(12, 15, { menuPolicy: MenuPolicy.HIDE });
+          })
+        Button('获取选中图片文本标签')
+          .onClick(() => {
+            let selection = this.controller.getSelection();
+            if (selection === undefined || selection.spans.length === 0) {
+              this.tagResult = '未选中任何内容';
+              return;
+            }
+            let tags: string = '';
+            selection.spans.forEach(item => {
+              if (typeof (item as RichEditorImageSpanResult)['imageStyle'] !== 'undefined') {
+                let imageSpan = item as RichEditorImageSpanResult;
+                if (imageSpan.imageTag !== undefined) {
+                  tags += imageSpan.imageTag;
+                }
+              }
+            });
+            this.tagResult = tags === '' ? '选中的内容不含图片标签' : tags;
+          })
+      }
+      .margin(10)
     }
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+    .height('70%')
   }
 }
 ```
-<!--RP2--><!--RP2End-->
+
+![RichEditorImageTagDemo](figures/richeditor-imagetag.gif)
 
 ### 示例33（设置监听输入法绑定事件）
 从API version 22开始，该示例通过[onWillAttachIME](#onwillattachime22)事件监听输入法绑定事件。
@@ -7293,10 +7634,10 @@ struct RichEditorBuilderSpanPage {
           let spans = this.controller.getRichEditorBuilderSpans();
           if (spans) {
             this.addLog('getRichEditorBuilderSpans() count: ' + spans.length);
-            for (let i = 0; i < spans.length; i++) {
-              this.addLog('  span[' + i + ']: id=' + (spans[i].id ?? 'undefined') + ', offset=' +
-                (spans[i].offset ?? 'undefined'), true);
-            }
+            spans.forEach((span: BuilderSpanInfo, i: number) => {
+              this.addLog('  span[' + i + ']: id=' + (span.id ?? 'undefined') + ', offset=' +
+                (span.offset ?? 'undefined'), true);
+            })
           } else {
             this.addLog('getRichEditorBuilderSpans() => undefined');
           }

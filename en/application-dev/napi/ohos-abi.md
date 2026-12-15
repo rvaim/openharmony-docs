@@ -1,11 +1,21 @@
+---
+kits: ["ArkTS Kit"]
+description: "Defines the basic OHOS application binary interface (ABI) standards for OpenHarmony, including endianness and word size, procedure calling conventions, the C++ ABI, floating-point formats, executable file formats, and supported architectures (armeabi-v7a, arm64-v8a, and x86_64), to ensure application binary compatibility across OpenHarmony devices."
+keywords: ["ABI", "application binary interface", "ELF", "little-endian", "LP64", "Itanium C++ ABI", "IEEE754", "armeabi-v7a", "arm64-v8a"]
+doctype: guide
+status: active
+---
+
 # OpenHarmony ABIs
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @huang_huijin-->
-<!--Designer: @huang_huijin-->
+<!--Owner: @da_wei_li11-->
+<!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
-<!--Adviser: @fang-jinxu-->
+<!--Adviser: @k1ngqaquuu-->
 <!--RP1-->
+<!-- md-trans-meta sourceCommit=8a7b59822a314f3dfd5c939f57adf801dca4dc8b translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
+
 OpenHarmony supports diverse device forms, instruction sets, and operating system kernels. To ensure application compatibility on different OpenHarmony devices, follow the basic OHOS Application Binary Interface (ABI) standards provided in this topic.
 <!--RP1End-->
 ## Byte Order and Word Width
@@ -45,7 +55,7 @@ This section describes the ABIs supported by OpenHarmony and their differences.
 
 armeabi-v7a is developed on the [Application Binary Interface](https://developer.arm.com/Architectures/ABI) and applies to 32-bit ARMv7-A CPUs. It supports ARM processors Cortex-A5, Cortex-A7, Cortex-A8, Cortex-A9, Cortex-A12, Cortex-A15, and Cortex-A17. It also supports ARM32, Thumb-2, and VFPv3-D16 instructions.
 
-This ABI uses **-mfloat-cpu=softfp** to enforce the floating-point rule in function calls. The compiler still uses hardware floating point instructions. Other extensions including Neon are optional in this ABI. For better compatibility, you are advised to use **-mfpu=softvfp** to compile the native libraries.
+This ABI requires **-mfloat-abi=softfp** for floating-point calls. This setting does not determine whether the generated code uses hardware floating-point instructions. Extensions such as Neon are optional for this ABI. For better compatibility, use **-mfpu=vfpv3-d16** when compiling native libraries.
 
 This ABI uses 64-bit long double (IEEE binary64).
 <!--RP2--><!--RP2End-->
@@ -54,7 +64,7 @@ This ABI uses 64-bit long double (IEEE binary64).
 
 arm64-v8a is developed on the *Application Binary Interface (ABI) for the ARM Architecture*. It supports the AArch64 instruction set and the Neon feature by default.
 
-This ABI uses **-mfloat-cpu=softfp** to enforce the floating-point rule in function calls.
+This ABI requires **-mfloat-abi=softfp** for floating-point calls.
 
 This ABI uses 128-bit long double (IEEE binary128).
 
@@ -84,7 +94,9 @@ In the C++ project of OpenHarmony, find the **buildOption/externalNativeOptions*
     }
 }
 ```
-Note: If the **abiFilters** field is not set in DevEco Studio, the default architecture is arm64-v8a.
+> **NOTE**
+>
+> If the **abiFilters** field is not set in DevEco Studio, the default architecture is arm64-v8a.
 ### Setting in .cmake
 
 When you develop native code using the SDK, some common environment variables for cross compilation of OpenHarmony are defined in **build/cmake/ohos.toolchain.cmake**. The **OHOS_ARCH** variable defines the target ABI for build, which can be **arm64-v8a**, **armeabi-v7a**, and **x86_64**.

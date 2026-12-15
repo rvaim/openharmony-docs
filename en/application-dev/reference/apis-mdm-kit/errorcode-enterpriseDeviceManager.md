@@ -5,6 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=e958cbe4c0d2d8e253a115ce8e44c371a84caec8 translatedAt=2026-12-09T01:20:53.997Z pushedAt=2026-12-11T01:55:52.579Z nl=1 -->
 
 > **NOTE**
 >
@@ -112,28 +113,26 @@ The possible causes are as follows:
 2. Check that the specified device administrator ability component of the target device administrator application has been enabled.
 3. Ensure that the device administrator application to be disabled is the caller itself.
 
-<!--Del-->
 ## 9200006 Invalid User ID
 
 **Error Message**
 
-The specified user ID is invalid.
+The specified account ID is invalid.
 
 **Description**
 
-This error code is reported when the specified user ID does not exist or the specified user ID is different from the caller's user ID.
+This error code is generated when an application calls an API to set a user policy and the specified account ID does not exist.
 
 **Possible Causes**
 
 The possible causes are as follows:
-1. The user ID specified for setting a user policy does not exist.
-2. The specified user ID is different from the caller user ID.
+1. The specified account ID does not exist when an API is called to set a user policy.
+2. The specified account ID is different from the caller's account ID.
 
 **Solution**
 
-1. Ensure that the user ID specified for the API is valid.
-2. Ensure that the caller user ID and the specified user ID are the same. If the application is a device administrator application, policies cannot be set across users.
-<!--DelEnd-->
+1. Check whether the account ID specified in the called API is a valid account ID.
+2. Check whether the caller's account ID and the account ID specified for the setting are the same account ID.
 
 ## 9200007 System Ability Error
 
@@ -375,6 +374,42 @@ The device is not an enterprise device.
 
 Ensure that the device is an enterprise device.
 
+## 9200019 Policy List Exceeds the Limit
+
+**Error Message**
+
+The policy list has exceeded the limit.
+
+**Description**
+
+The policy list has exceeded the limit.
+
+**Possible Causes**
+
+The added policy list data exceeds the maximum configurable range.
+
+**Solution**
+
+Check the maximum configurable range of the policy, and adjust the input parameters based on the configured policy values to avoid exceeding the limit.
+
+## 9200020 Cross-User Configuration Not Supported
+
+**Error Message**
+
+Cross-user configuration is not supported.
+
+**Description**
+
+This error code is generated when a policy item that does not support cross-user setting is passed in.
+
+**Possible Causes**
+
+A policy item that does not support cross-user setting is set or queried through an API.
+
+**Solution**
+
+Check whether the passed-in policy item supports cross-user setting.
+
 ## 9201001 Failed to Manage the Certificate
 
 **Error Message**
@@ -412,6 +447,7 @@ If the called API is [bundleManager.install](./js-apis-enterprise-bundleManager.
 2. The operation attempts to install multiple apps with different bundle names.
 3. The application to be installed already exists when the installation parameter flag is 0.
 4. The user ID is invalid.
+5. The application installation package does not contain a valid certificate.
 
 <!--RP3--><!--RP3End-->
 
@@ -637,13 +673,11 @@ Failed to disable or enable the activation lock.
 
 **Possible Causes**
 
-<!--RP1-->The device does not support the activation lock service.
-<!--RP1End-->
+The device is not a PC/2-in-1 enterprise device.
 
 **Solution**
 
-<!--RP2-->Ensure that the device supports the activation lock service.
-<!--RP2End-->
+Check whether the device is a PC/2-in-1 enterprise device.
 
 ## 9201013 Number of Applications in Dock Reaches Maximum
 
@@ -715,7 +749,7 @@ The application to be removed is not in the Dock.
 
 **Solution**
 
-Ensure that the package name of the application to be removed from the Dock is correct.
+Ensure that the bundle name of the application to be removed from the Dock is correct.
 
 ## 9201017 Failed to Enable or Disable the SIM Card
 
@@ -779,7 +813,7 @@ Add the application to another location.
 
 **Error Message**
 
-set default data sim failed.
+Failed to set the default data SIM card. The airplane mode is enabled or no SIM card is inserted.
 
 **Description**
 
@@ -968,7 +1002,7 @@ This error code is reported when the application fails to be installed due to ou
 
 **Possible Causes**
 
-The version of the HAP package to be installed is lower than the version of the installed application.
+The version of the HAP file to be installed is lower than the version of the installed application.
 
 **Solution**
 
@@ -1204,6 +1238,24 @@ The system account of the current type does not support this operation.
 
 Check whether the system account of the current type supports this operation.
 
+## 9201042 Failed to Toggle the Switch State
+
+**Error Message**
+
+Failed to toggle the switch state.
+
+**Description**
+
+This error code is reported when the switch state fails to be toggled.
+
+**Possible Causes**
+
+The Bluetooth, Wi-Fi, NFC, or NearLink related services on the current device are in an abnormal state.
+
+**Solution**
+
+Check whether the device-related services are running properly.
+
 ## 9201043 Prerequisites for Calling the API Not Met
 
 **Error Message**
@@ -1212,7 +1264,7 @@ Prerequisites for the API call have not been satisfied. For example, distributed
 
 **Description**
 
-This error code is reported when the prerequisites for calling the API are not met.
+This error code is reported when an application list that allows distributed bidirectional collaboration is added without disabling the one-way transmission capability between devices.
 
 **Possible Causes**
 
@@ -1248,7 +1300,7 @@ This permission cannot be disallowed.
 
 **Description**
 
-This error code is reported when an attempt is made to disable a specified permission.
+When a permission whose APL level is not normal or system_basic is disabled, this error code occurs.
 
 **Possible Causes**
 
@@ -1266,7 +1318,7 @@ The number of signed-in accounts reaches the upper limit.
 
 **Description**
 
-The number of signed-in system accounts on the current device has reached the upper limit.
+The number of system accounts that have been logged in on the current device reaches the upper limit.
 
 **Possible Causes**
 
@@ -1275,3 +1327,249 @@ The number of created and signed-in system accounts has reached the upper limit.
 **Solution**
 
 Try to sign out unnecessary system accounts and promptly remove system accounts that no longer need to be retained.
+
+## 9201048 Device Operation Failure
+
+**Error Message**
+
+Failed to operate the device.
+
+**Description**
+
+The current device operation failed.
+
+**Possible Causes**
+
+Disk erasure failed.
+
+**Solution**
+
+Erasure failed. Try again.
+
+## 9201052 Session Timeout
+
+**Error Message**
+
+USB key session time out.
+
+**Description**
+
+This error code is returned when the session times out or the authToken expires during third-party custom identity authentication.
+
+**Possible Causes**
+
+1. The session has expired (exceeding 10 minutes) because no operation was performed for a long time after openSession was called.
+2. The authToken obtained through userAuth has exceeded its validity period (10 minutes).
+
+**Solution**
+
+1. Call openSession again to obtain a new session and challenge value.
+2. Initiate user identity authentication again to obtain a new authToken.
+3. Use the new session and authToken to perform the operation again.
+
+## 9201053 The Number of Timers Has Reached the Upper Limit
+
+**Error Message**
+
+The number of timers has reached the upper limit.
+
+**Description**
+
+This error code occurs when the number of exact timers that are simultaneously effective for a device management application exceeds the upper limit (5).
+
+**Possible Causes**
+
+The number of exact timers that are simultaneously effective for a single device management application has exceeded the upper limit of 5.
+
+**Solution**
+
+Destroy the timers that are no longer in use and try again. You can destroy a timer through the [systemManager.destroyExactTimer](./js-apis-enterprise-systemManager.md#systemmanagerdestroyexacttimer) API, and create a new timer after the timer resources are released.
+
+## 9201054 The Specified Timer Does Not Exist or Does Not Belong to the Current Device Management Application
+
+**Error Message**
+
+The specified timer does not exist or does not belong to the current administrator.
+
+**Description**
+
+This error occurs when an operation is performed on a timer that does not exist or on a timer that is not created by the current device management application.
+
+**Possible Causes**
+
+This error code indicates that the specified timer does not exist or does not belong to the current device management application. The possible causes are as follows.
+1. The timer corresponding to the passed timer ID does not exist.
+2. The timer corresponding to the passed timer ID does not belong to the current device management application.
+
+**Solution**
+
+1. Check the passed timer ID to see whether it is correct. The timer ID is returned when the timer is created by the [systemManager.createExactTimer](./js-apis-enterprise-systemManager.md#systemmanagercreateexacttimer) API.
+2. Check whether the passed timer ID belongs to the current device management application. A device management application can operate only the timers created by itself.
+
+## 9201055 Failed to Obtain the USB Serial Number
+
+**Error Message**
+
+Failed to obtain the USB serial number.
+
+**Description**
+
+Failed to obtain the serial number of the specified USB device.
+
+**Possible Causes**
+
+The USB device is not connected or does not support serial number retrieval.
+
+**Solution**
+
+Replug the USB device and try to obtain the serial number again.
+
+## 9201056 Invalid External Storage Mount Policy
+
+**Error Message**
+
+Invalid external storage mount policy.
+
+**Description**
+
+This error code occurs when the mount policy passed in is invalid during external storage device mounting.
+
+**Possible Causes**
+
+1. Switching between different mount policies.
+2. The mount policy passed in is the same as the policy already mounted on the external storage device.
+
+**Solution**
+
+Unmount the external storage device first, and then pass in the corresponding mount policy to mount it.
+
+## 9201057 Invalid Authentication Token
+
+**Error Message**
+
+Invalid authentication token.
+
+**Description**
+
+This error code is generated when the passed-in authentication token is invalid.
+
+**Possible Causes**
+
+1. The authentication token has expired.
+2. The authentication token has been tampered with or does not meet the valid format.
+
+**Solution**
+
+1. The authentication token has expired: Call the user authentication module again to complete user authentication, obtain a new authentication token, and then call the API.
+2. The authentication token has been tampered with or does not meet the valid format: Check whether the passed-in authentication token is the original token returned after successful authentication by the user authentication module.
+
+## 9201058 Authentication Token Parsing Duration Exceeds the Allowed Range
+
+**Error Message**
+
+The authentication token parsing duration is out of the allowed range.
+
+**Description**
+
+This error code is generated when the authentication token parsing duration (that is, [allowableDuration](js-apis-enterprise-securityManager.md#securitymanagergetcredentialid)) exceeds the allowed range.
+
+**Possible Causes**
+
+The value of **allowableDuration** exceeds the allowed range.
+
+**Solution**
+
+Check the value of **allowableDuration**. It must be greater than 0 and less than or equal to 86400000 ms.
+
+## 9201059 Dynamic USB Control Not Enabled
+
+**Error Message**
+
+Failed to set the state because dynamic USB control is not enabled.
+
+**Description**
+
+This error code is generated when a device management application calls an API that depends on the dynamic USB control ability without enabling dynamic USB control.
+
+**Possible Causes**
+
+The dynamic USB control ability is not enabled.
+
+**Solution**
+
+First enable USB interception (enable dynamic USB control) through the [setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable) API, and then call the API that depends on this ability.
+
+## 9201065 DNS Cache Does Not Exist
+
+**Error Message**
+
+DNS cache does not exist.
+
+**Description**
+
+This error code is generated when the DNS cache of a specified network is cleared but the network currently has no DNS cache to clear.
+
+**Possible Causes**
+
+1. The network has not performed domain name resolution, and its DNS cache is empty.
+2. The DNS cache of the network has already been cleared, and no cache is available when the clear API is called repeatedly.
+
+**Solution**
+
+1. This error does not affect normal network access and can be ignored by the caller.
+2. Check whether the passed-in **netId** is the ID of the current valid network. The netId can be obtained from the **netId** field of the [NetHandle](../apis-network-kit/js-apis-net-connection.md#nethandle) object.
+
+## 9201066 System Live View Notification Removal Is Not Allowed
+
+**Error Message**
+
+The system Live View cannot be deleted.
+
+**Description**
+
+When [applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification) is called to delete a notification, the target notification is of the system Live View type and is protected by the controlled deletion channel, so its removal is not allowed.
+
+**Possible Causes**
+
+The passed-in hashcode points to a notification of the system Live View type.
+
+**Solution**
+
+Notifications of the system Live View type are managed by the system and do not support removal through this API.
+
+## 9201067 Notification That Can Be Deleted Only by the User Cannot Be Removed
+
+**Error Message**
+
+Only the user can delete this notification.
+
+**Description**
+
+When [applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification) is called to delete a notification, the target notification is marked as deletable only by the user and is protected by the controlled deletion channel, so it is not allowed to be removed.
+
+**Possible Causes**
+
+The publisher of the notification marks the notification as allowed to be deleted only by the user.
+
+**Solution**
+
+The notification can be cleared only manually by the user and cannot be removed through this API.
+
+## 9201068 Notification Does Not Exist or Is Invalid
+
+**Error Message**
+
+The notification does not exist.
+
+**Description**
+
+When [applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification) is called to delete a notification, the notification corresponding to the specified **hashcode** does not exist or is invalid.
+
+**Possible Causes**
+
+1. The notification has been cleared by the user or another application.
+2. The passed-in **hashcode** is not a valid identifier obtained through the [EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived) callback.
+
+**Solution**
+
+Confirm that the **hashcode** is obtained from the most recent [EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived) callback. The notification may have been cleared, and no duplicate deletion is required.

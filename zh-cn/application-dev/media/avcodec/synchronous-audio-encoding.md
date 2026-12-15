@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / 音视频编解码服务"]
+description: "介绍以主动请求Buffer方式完成同步模式音频编码的开发流程，将PCM数据压缩为AAC、FLAC等格式码流，适用于需要应用主动控制送帧节奏的音频录制与编辑导出场景。"
+keywords: [音频编码, 同步模式, PCM, AAC, 主动请求Buffer, 音频录制, 音频编辑]
+doctype: guide
+status: active
+---
+
 # 同步模式音频编码
 
 <!--Kit: AVCodec Kit-->
@@ -59,19 +67,20 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 ### 开发步骤
 
-1. 添加头文件和命名空间。
+1. 添加所需的头文件。
+
+   <!-- @[AudioEncoder::IncludeHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/include/audio_encoder.h) -->
 
    ```cpp
-   #include <multimedia/player_framework/native_avcodec_audiocodec.h>
-   #include <multimedia/native_audio_channel_layout.h>
-   #include <multimedia/player_framework/native_avcapability.h>
-   #include <multimedia/player_framework/native_avcodec_base.h>
-   #include <multimedia/player_framework/native_avformat.h>
-   #include <multimedia/player_framework/native_avbuffer.h>
-
-   // c++标准库命名空间。
-   using namespace std;
+   #include "multimedia/player_framework/native_avcodec_audiocodec.h"
+   #include "multimedia/player_framework/native_avcapability.h"
+   #include "multimedia/player_framework/native_avbuffer_info.h"
+   #include "multimedia/native_audio_channel_layout.h"
    ```
+
+   > **说明：**
+   >
+   > native_avcodec_base.h（含OH_AVCodecCallback、AVCODEC_BUFFER_FLAGS_\*、AV_ERR_\*及OH_AVBuffer_\*接口）、native_avformat.h、native_averrors.h等由上述头文件传递包含，无需单独引入。
 
 2. 创建编码器实例对象，OH_AVCodec *为编码器实例指针。
 
@@ -79,7 +88,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    - 方法一：通过mime type创建编码器。
 
-   <!-- @[AudioEncoder::Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Create(const std::string &codecMime)
@@ -95,7 +104,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    - 方法二：通过codec name创建编码器。
 
-   <!-- @[AudioEncoder::CreateByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::CreateByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::CreateByName(const std::string &codecMime)
@@ -129,35 +138,33 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    配置前建议先通过OH_AVCapability能力查询接口校验待配置参数是否在编码器支持范围内。同步模式通过OH_MD_KEY_ENABLE_SYNC_MODE开启：需要使用同步模式时，在Configure传入的OH_AVFormat中将OH_MD_KEY_ENABLE_SYNC_MODE设置为1；示例中根据是否使用同步模式决定是否设置该参数。
 
    <!--RP3-->
-   <!-- @[AudioEncoder::Configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Configure(const SampleInfo &sampleInfo)
    {
        CHECK_AND_RETURN_RET_LOG(CodecCapability::ValidateAudioConfiguration(sampleInfo, true),
            AVCODEC_SAMPLE_ERR_ERROR, "Audio encoder configuration is not supported");
-       // 配置对象不被编码器接管；成功配置后由本函数销毁，调用方无需接管。
-       OH_AVFormat *format = OH_AVFormat_Create();
+       // 配置对象不被编码器接管；本函数在成功或失败返回前销毁，调用方无需接管。
+       auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
        CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
-   
+
        // 必选：采样格式、声道数、采样率、码率、声道布局。
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, sampleInfo.audio.audioSampleFormat);
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, sampleInfo.audio.audioChannelCount);
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleInfo.audio.audioSampleRate);
-       OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, sampleInfo.audio.audioBitRate);
-       OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, sampleInfo.audio.audioChannelLayout);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUDIO_SAMPLE_FORMAT, sampleInfo.audio.audioSampleFormat);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUD_CHANNEL_COUNT, sampleInfo.audio.audioChannelCount);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUD_SAMPLE_RATE, sampleInfo.audio.audioSampleRate);
+       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_BITRATE, sampleInfo.audio.audioBitRate);
+       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_CHANNEL_LAYOUT, sampleInfo.audio.audioChannelLayout);
        // 可选：最大输入长度。FLAC、MP3等帧对齐编码器设置后允许输入数据不按帧大小对齐。
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE, sampleInfo.audio.audioMaxInputSize);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_MAX_INPUT_SIZE, sampleInfo.audio.audioMaxInputSize);
        if (sampleInfo.codec.codecSyncMode) {
-           OH_AVFormat_SetIntValue(format, OH_MD_KEY_ENABLE_SYNC_MODE, sampleInfo.codec.codecSyncMode);
+           OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_ENABLE_SYNC_MODE, sampleInfo.codec.codecSyncMode);
        }
-   
+
        // 配置编码器。
-       int ret = OH_AudioCodec_Configure(encoder_, format);
+       int ret = OH_AudioCodec_Configure(encoder_, format.get());
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Config failed, ret: %{public}d", ret);
-       OH_AVFormat_Destroy(format);
-       format = nullptr;
-   
+
        return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
@@ -188,7 +195,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    示例工程将OH_AudioCodec_Prepare()封装在Config()函数中调用：在Config()函数中先完成Configure()配置，之后再调用OH_AudioCodec_Prepare()使编码器就绪。以下为其中Prepare部分的代码：
 
-   <!-- @[AudioEncoder::Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    {
@@ -200,7 +207,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 5. 调用OH_AudioCodec_Start()启动编码器，进入运行态。
 
-   <!-- @[AudioEncoder::Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Start()
@@ -239,68 +246,78 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    主动请求输入buffer：先通过OH_AudioCodec_QueryInputBuffer()查询可用的输入buffer索引，超时返回AV_ERR_TRY_AGAIN_LATER，再通过OH_AudioCodec_GetInputBuffer()获取该输入buffer。
 
-   <!-- @[AudioEncoder::GetInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::GetInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
-   OH_AVBuffer *AudioEncoder::GetInputBuffer(CodecBufferInfo &info, int64_t timeoutUs)
+   int32_t AudioEncoder::GetInputBuffer(CodecBufferInfo &info, int64_t timeoutUs)
    {
-       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, nullptr, "Encoder is null");
-       auto ret = OH_AudioCodec_QueryInputBuffer(encoder_, &info.bufferIndex, timeoutUs);
-       switch (ret) {
-           case AV_ERR_OK: {
-               OH_AVBuffer *buffer = OH_AudioCodec_GetInputBuffer(encoder_, info.bufferIndex);
-               CHECK_AND_RETURN_RET_LOG(buffer != nullptr, nullptr, "Input buffer is null");
-               // 该Buffer只能在PushInputData前填充；提交后所有权回到codec。
-               info.buffer = buffer;
-               return buffer;
-           }
-           case AV_ERR_TRY_AGAIN_LATER: {
-               AVCODEC_SAMPLE_LOGE("Get input buffer timeout.");
-               return nullptr;
-           }
-           default: {
-               return nullptr;
-           }
+       info.buffer = nullptr;
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+       const int32_t ret = OH_AudioCodec_QueryInputBuffer(encoder_, &info.bufferIndex, timeoutUs);
+       if (ret == AV_ERR_TRY_AGAIN_LATER) {
+           AVCODEC_SAMPLE_LOGD("Get input buffer timeout.");
+           return AVCODEC_SAMPLE_ERR_AGAIN;
        }
-       return nullptr;
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Query input buffer failed, ret: %{public}d", ret);
+       OH_AVBuffer *buffer = OH_AudioCodec_GetInputBuffer(encoder_, info.bufferIndex);
+       CHECK_AND_RETURN_RET_LOG(buffer != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Input buffer is null");
+       // Buffer和索引成对保存，调用PushInputBuffer后不能继续访问该Buffer。
+       info.buffer = buffer;
+       return AVCODEC_SAMPLE_ERR_OK;
+   }
+   ```
+
+   数据填充完成后，调用OH_AudioCodec_PushInputBuffer()将待编码PCM送入编码器，输入buffer随索引一并归还给codec：
+
+   <!-- @[AudioEncoder::PushInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   
+   ``` C++
+   int32_t AudioEncoder::PushInputBuffer(CodecBufferInfo &info)
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+       CHECK_AND_RETURN_RET_LOG(info.buffer != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Input buffer is null");
+       int32_t ret = OH_AVBuffer_SetBufferAttr(info.buffer, &info.attr);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Set avbuffer attr failed");
+       ret = OH_AudioCodec_PushInputBuffer(encoder_, info.bufferIndex);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Push input data failed");
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
    需开发者填充完整的输入数据后调用。示例中以麦克风录音（AudioCapturer）作为PCM数据来源，录音数据先写入应用自定义的PCM缓存，攒够一个输入buffer的数据量后填充到编码器输入buffer并送入编码器，同步输入线程示例如下：
 
-   <!-- @[Recorder::AudioEncInputSyncThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/sample/recorder/Recorder.cpp) -->
+   <!-- @[Recorder::AudioEncInputSyncThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/audio/RecorderAudio.cpp) -->
    
    ``` C++
    void Recorder::AudioEncInputSyncThread()
    {
-       while (true) {
-           CHECK_AND_BREAK_LOG(isStarted_, "Audio encoder sync thread out");
-           // 收到EOS后停止提交新输入，但输出线程仍会继续排空已编码样本。
-           if (isEos_.load()) {
-               AVCODEC_SAMPLE_LOGI("Audio input thread received EOS signal, stopping input");
+       while (isStarted_ && !audioInputStopping_) {
+           if (audioEncContext_->hasError.load()) {
+               AbortRecording("Audio codec callback failed");
                break;
            }
-           // 等待缓存凑满一帧；不完整音频数据会造成时长和时间戳异常。
-           if (!WaitForAudioInputFrame(100ms)) {
-               if (!isStarted_ || isEos_.load()) {
-                   break;
-               }
+           if (!WaitForAudioInputFrame(AUDIO_INPUT_SYNC_WAIT)) {
                continue;
            }
-           // 数据充足后才可以申请codec输入Buffer；减少申请成功后因缓存不足无法及时归还的风险。
+           // PCM充足后才取得输入Buffer，同步模式只通过Query/Get获取。
+           std::unique_lock<std::mutex> inputLock(mediaInputMutex_);
+           if (isPaused_ || !isStarted_ || audioInputStopping_) {
+               continue;
+           }
            CodecBufferInfo bufferInfo;
-           bufferInfo.bufferIndex = std::numeric_limits<uint32_t>::max();
-           auto buffer = audioEncoder_->GetInputBuffer(bufferInfo, TIMEOUT_US);
-           if (buffer == nullptr) {
-               if (bufferInfo.bufferIndex != std::numeric_limits<uint32_t>::max()) {
-                   // Query已成功但Get失败时，索引可能仍由应用持有；结束会话交由codec回收。
-                   AbortRecording("Synchronous audio input buffer retrieval failed");
-                   break;
-               }
-               AVCODEC_SAMPLE_LOGW("Get input buffer timeout, retry");
+           const int32_t ret = audioEncoder_->GetInputBuffer(bufferInfo, AUDIO_INPUT_QUERY_TIMEOUT_US);
+           if (!isStarted_) {
+               break;
+           }
+           if (ret == AVCODEC_SAMPLE_ERR_AGAIN) {
                continue;
            }
-           if (!SubmitAudioInputFrame(bufferInfo, buffer, true)) {
+           if (ret != AVCODEC_SAMPLE_ERR_OK) {
+               AbortRecording("Synchronous audio input buffer retrieval failed");
+               break;
+           }
+           if (!SubmitAudioInputFrame(bufferInfo)) {
                break;
            }
        }
@@ -311,35 +328,20 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    结束时需要将flags标识为AVCODEC_BUFFER_FLAGS_EOS，示例中录制结束时获取一个输入buffer，填入长度为0的数据并标识EOS标志后送入编码器。
 
-   <!-- @[AudioEncoder::NotifyEndOfStream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::NotifyEndOfStream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
-   int32_t AudioEncoder::NotifyEndOfStream()
+   int32_t AudioEncoder::NotifyEndOfStream(CodecBufferInfo &bufferInfo)
    {
        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
-   
-       // 使用空输入Buffer携带EOS。即使没有媒体数据也必须提交该Buffer，编码器才会输出尾部数据。
-       CodecBufferInfo bufferInfo;
-       auto buffer = GetInputBuffer(bufferInfo, TIMEOUT_US);
-       if (buffer == nullptr) {
-           AVCODEC_SAMPLE_LOGW("GetInputBuffer for EOS failed");
-           return AVCODEC_SAMPLE_ERR_ERROR;
-       }
-   
+       CHECK_AND_RETURN_RET_LOG(bufferInfo.buffer != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "EOS input buffer is null");
+
        // EOS不包含有效音频字节；调用PushInputBuffer后该Buffer立即归codec管理。
        bufferInfo.attr.size = 0;
+       bufferInfo.attr.offset = 0;
+       bufferInfo.attr.pts = 0;
        bufferInfo.attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
-       int32_t ret = OH_AVBuffer_SetBufferAttr(buffer, &bufferInfo.attr);
-       if (ret != AV_ERR_OK) {
-           AVCODEC_SAMPLE_LOGE("SetBufferAttr for EOS failed, ret: %{public}d", ret);
-           return AVCODEC_SAMPLE_ERR_ERROR;
-       }
-   
-       bufferInfo.buffer = buffer;
-       ret = OH_AudioCodec_PushInputBuffer(encoder_, bufferInfo.bufferIndex);
-       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
-                                "PushInputBuffer for EOS failed, ret: %{public}d", ret);
-       return AVCODEC_SAMPLE_ERR_OK;
+       return PushInputBuffer(bufferInfo);
    }
    ```
 
@@ -351,7 +353,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    获取编码输出：通过OH_AudioCodec_QueryOutputBuffer()查询可用输出buffer。当输入的数据量可以编码出多帧数据时，需要多次调用获取输出缓冲区，才能取完编码后的数据：
 
-   <!-- @[AudioEncoder::GetOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::GetOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::GetOutputBuffer(CodecBufferInfo &info, int64_t timeoutUs)
@@ -362,29 +364,22 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
        OH_AVErrCode ret = OH_AudioCodec_QueryOutputBuffer(encoder_, &info.bufferIndex, timeoutUs);
        if (ret == AV_ERR_TRY_AGAIN_LATER) {
            // 超时，可能输入的数据不足以编码出一帧，或者超时时间设置过短。
-           AVCODEC_SAMPLE_LOGW("Get output buffer timeout.");
-           return AVCODEC_SAMPLE_ERR_AGAIN; // continue;
+           AVCODEC_SAMPLE_LOGD("Get output buffer timeout.");
+           return AVCODEC_SAMPLE_ERR_AGAIN;
        }
        if (ret != AV_ERR_OK) {
            AVCODEC_SAMPLE_LOGE("query output buffer failed, ret: %{public}d", ret);
-           return AVCODEC_SAMPLE_ERR_ERROR; // break;
+           return AVCODEC_SAMPLE_ERR_ERROR;
        }
-   
+
        OH_AVBuffer *outputBuf = OH_AudioCodec_GetOutputBuffer(encoder_, info.bufferIndex);
-       if (outputBuf == nullptr) {
-           // 查询成功后索引已被codec交给应用，异常路径同样需要归还。
-           const int32_t freeRet = OH_AudioCodec_FreeOutputBuffer(encoder_, info.bufferIndex);
-           AVCODEC_SAMPLE_LOGE("Get output buffer failed, free ret: %{public}d", freeRet);
-           return AVCODEC_SAMPLE_ERR_ERROR; // break;
-       }
+       CHECK_AND_RETURN_RET_LOG(outputBuf != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Get output buffer failed");
        ret = OH_AVBuffer_GetBufferAttr(outputBuf, &info.attr);
-       if (ret != AV_ERR_OK) {
-           const int32_t freeRet = OH_AudioCodec_FreeOutputBuffer(encoder_, info.bufferIndex);
-           AVCODEC_SAMPLE_LOGE("Get output buffer attr failed, ret: %{public}d, free ret: %{public}d", ret, freeRet);
-           return AVCODEC_SAMPLE_ERR_ERROR; // break;
-       }
-   
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Get output buffer attr failed, ret: %{public}d", ret);
+
        info.buffer = outputBuf;
+
        if (info.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
            AVCODEC_SAMPLE_LOGI("Out buffer EOS flag detected");
            return AVCODEC_SAMPLE_ERR_OK;
@@ -393,48 +388,87 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    }
    ```
 
-   在取走编码码流后，就应及时调用OH_AudioCodec_FreeOutputBuffer()释放输出buffer。示例中编码输出的码流写入封装模块，假如需要封装成音频文件，可参考[媒体数据封装](audio-video-muxer.md)。同步输出线程示例如下：
+   在取走编码码流后，就应及时调用OH_AudioCodec_FreeOutputBuffer()释放输出buffer。示例中编码输出的码流写入封装模块（写入与释放在ProcessAudioOutputBuffer()中完成），假如需要封装成音频文件，可参考[媒体数据封装](audio-video-muxer.md)。同步输出线程示例如下：
 
-   <!-- @[Recorder::AudioEncOutputSyncThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/sample/recorder/Recorder.cpp) -->
+   <!-- @[AudioEncoder::FreeOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   
+   ``` C++
+   int32_t AudioEncoder::FreeOutputBuffer(const CodecBufferInfo &info)
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+   
+       int32_t ret = AVCODEC_SAMPLE_ERR_OK;
+       ret = OH_AudioCodec_FreeOutputBuffer(encoder_, info.bufferIndex);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Free output data failed");
+       return AVCODEC_SAMPLE_ERR_OK;
+   }
+   ```
+
+   <!-- @[Recorder::AudioEncOutputSyncThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/audio/RecorderAudio.cpp) -->
    
    ``` C++
    void Recorder::AudioEncOutputSyncThread()
    {
-       while (true) {
-           CHECK_AND_BREAK_LOG(isStarted_, "Audio encoder output thread out");
-           CodecBufferInfo bufferInfo;
-           int32_t errCode = audioEncoder_->GetOutputBuffer(bufferInfo, TIMEOUT_US);
-           if (errCode == AVCODEC_SAMPLE_ERR_OK) {
-               AVCODEC_SAMPLE_LOGI("AVCODEC_SAMPLE_ERR_OK");
-           } else if (errCode == AVCODEC_SAMPLE_ERR_END || errCode == AVCODEC_SAMPLE_ERR_ERROR) {
-               AVCODEC_SAMPLE_LOGW("Audio output thread received END or ERROR");
+       while (isStarted_) {
+           if (audioEncContext_->hasError.load()) {
+               AbortRecording("Audio codec callback failed");
                break;
-           } else {
-               AVCODEC_SAMPLE_LOGW("Get output buffer timeout, retry");
+           }
+           CodecBufferInfo bufferInfo;
+           const int32_t ret = audioEncoder_->GetOutputBuffer(bufferInfo, codecBufferTimeoutUs);
+           if (!isStarted_) {
+               if (ret == AVCODEC_SAMPLE_ERR_OK &&
+                   audioEncoder_->FreeOutputBuffer(bufferInfo) != AVCODEC_SAMPLE_ERR_OK) {
+                   failure_.Record("recorder.audio.release", AVCODEC_SAMPLE_ERR_ERROR,
+                       "Return audio output while stopping failed");
+               }
+               break;
+           }
+           if (ret == AVCODEC_SAMPLE_ERR_AGAIN) {
                continue;
            }
-   
-           audioEncContext_->outputFrameCount++;
-           AVCODEC_SAMPLE_LOGW(
-               "Audio Out buffer sync count: %{public}u, size: %{public}d, flag: %{public}u, pts: %{public}" PRId64,
-               audioEncContext_->outputFrameCount, bufferInfo.attr.size, bufferInfo.attr.flags, bufferInfo.attr.pts);
-           // Muxer写入不接管Buffer，写入后仍需显式归还给音频编码器。
-           muxer_->WriteSample(muxer_->GetAudioTrackId(), bufferInfo.buffer,
-                               bufferInfo.attr);
-           int32_t ret = audioEncoder_->FreeOutputData(bufferInfo.bufferIndex);
-           CHECK_AND_BREAK_LOG(ret == AVCODEC_SAMPLE_ERR_OK, "Encoder output thread out");
-           CHECK_AND_BREAK_LOG(!(bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS), "Catch EOS, thread out");
+           if (ret != AVCODEC_SAMPLE_ERR_OK) {
+               AbortRecording("Audio output buffer retrieval failed");
+               break;
+           }
+           if (!ProcessAudioOutputBuffer(bufferInfo)) {
+               break;
+           }
        }
-       // 同步模式仍由视频线程触发释放；音频先结束时，视频仍在使用Muxer。
-       AVCODEC_SAMPLE_LOGI("Audio output thread exited, waiting for video thread to trigger release");
+       FinishAudioOutputThread();
    }
    ```
 
-7. （可选）调用OH_AudioCodec_Reset()重置编码器。
+7. （可选）调用OH_AudioCodec_Flush()刷新编码器。
+
+   调用OH_AudioCodec_Flush()后，编码器处于Flush状态，会将当前编码队列清空。
+
+   此时需要调用OH_AudioCodec_Start()重新开始编码。
+
+   使用情况：
+
+   * 在编码输出buffer属性为AVCODEC_BUFFER_FLAGS_EOS后，若想重新使用相同配置进行编码时，需要调用刷新。
+   * 在执行过程中遇到可继续执行的错误时（即OH_AudioCodec_IsValid()为true）可以调用刷新，然后调用OH_AudioCodec_Start()重新开始编码。
+
+   <!-- @[AudioEncoder::Flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   
+   ``` C++
+   int32_t AudioEncoder::Flush()
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+   
+       // 刷新编码器，清空当前队列，之后需要调用Start()重新开始编码。
+       int32_t ret = OH_AudioCodec_Flush(encoder_);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Flush failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
+   }
+   ```
+
+8. （可选）调用OH_AudioCodec_Reset()重置编码器。
 
    调用OH_AudioCodec_Reset()后，编码器回到初始化状态，重置前获取到的输入/输出buffer都无法继续使用，需先调用OH_AudioCodec_Configure()重新配置，再调用OH_AudioCodec_Start()重新开始编码。启动后重新获取输入/输出buffer。
 
-   <!-- @[AudioEncoder::Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Reset()
@@ -448,45 +482,46 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    }
    ```
 
-8. （可选）调用OH_AudioCodec_Stop()停止编码器。
+9. （可选）调用OH_AudioCodec_Stop()停止编码器。
 
    停止后，可以通过调用OH_AudioCodec_Start()重新进入已启动状态（started）。停止前获取到的输入/输出buffer都无法继续使用，需要在启动后重新获取输入/输出buffer。
 
-   <!-- @[AudioEncoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Stop()
    {
        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
-   
+
        int ret = Flush();
        CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
                                 "Flush failed, ret: %{public}d", ret);
-   
        ret = OH_AudioCodec_Stop(encoder_);
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Stop failed, ret: %{public}d", ret);
        return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
-9. 调用OH_AudioCodec_Destroy()销毁编码器实例，释放资源。
+10. 调用OH_AudioCodec_Destroy()销毁编码器实例，释放资源。
 
-   > **说明：**
-   >
-   > 禁止重复销毁编码器。
+    > **说明：**
+    >
+    > 禁止重复销毁编码器。
 
-   <!-- @[AudioEncoder::Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
-   
-   ``` C++
-   int32_t AudioEncoder::Release()
-   {
-       if (encoder_ != nullptr) {
-           // 销毁前刷新并停止编码器，不可重复destroy。
-           Flush();
-           Stop();
-           OH_AudioCodec_Destroy(encoder_);
-           encoder_ = nullptr;
-       }
-       return AVCODEC_SAMPLE_ERR_OK;
-   }
-   ```
+    <!-- @[AudioEncoder::Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+    
+    ``` C++
+    int32_t AudioEncoder::Release()
+    {
+        if (encoder_ != nullptr) {
+            // 销毁前刷新并停止编码器，不可重复destroy。
+            Flush();
+            Stop();
+            const int32_t ret = OH_AudioCodec_Destroy(encoder_);
+            encoder_ = nullptr;
+            CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+                "Destroy failed, ret: %{public}d", ret);
+        }
+        return AVCODEC_SAMPLE_ERR_OK;
+    }
+    ```

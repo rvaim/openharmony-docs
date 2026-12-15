@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Explains why location information may be unavailable when viewing an image. Media Library Kit redacts sensitive EXIF fields by default. Request the MEDIA_LOCATION permission to access location information."
+keywords: [image location, MEDIA_LOCATION permission, sensitive image data, GPS information, missing location information, redaction, image privacy]
+doctype: faq
+status: active
+---
+
 # Geolocation Information Is Missing from Images
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,6 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Symptom
 
@@ -20,7 +29,7 @@ To protect sensitive information in user images, [Media Library Kit](../photoAcc
 
 ## Solution
 
-After the application requests the [ohos.permissions.MEDIA_LOCATION](../../../security/AccessToken/permissions-for-all-user.md#ohospermissionmedia_location) permission, desensitization is disabled for the application, allowing it to obtain all sensitive information from the image.
+After the app requests the [ohos.permission.MEDIA_LOCATION](../../../security/AccessToken/permissions-for-all-user.md#ohospermissionmedia_location) permission, the desensitization level of the app changes to no desensitization, allowing the app to obtain all sensitive information of the image normally.
 
 **Example**
 
@@ -87,11 +96,11 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 
 For details about geolocation fields and how to use them, see [PropertyKey](../../../reference/apis-image-kit/arkts-apis-image-e.md#propertykey7) in Image Kit.
 
-| Name |  Description|
-| ----- | ---- |
-| GPSLatitude | Image latitude.|
-| GPSLongitude | Image longitude.|
-| GPSTimeStamp | GPS timestamp.|
-| GPSDateStamp | GPS date stamp.|
-| GPSAltitude | Altitude based on **GPSAltitudeRef**.|
-| GPSVersionID | GPS information version.|
+| Name | Value | Description |
+| ----- | ---- | ---- |
+| GPS_LATITUDE | GPSLatitude | Image latitude. |
+| GPS_LONGITUDE | GPSLongitude | Image longitude. |
+| GPS_TIME_STAMP | GPSTimeStamp | GPS timestamp. |
+| GPS_DATE_STAMP | GPSDateStamp | GPS datestamp. |
+| GPS_ALTITUDE | GPSAltitude | Altitude relative to GPSAltitudeRef. |
+| GPS_VERSION_ID | GPSVersionID | GPS information version. |

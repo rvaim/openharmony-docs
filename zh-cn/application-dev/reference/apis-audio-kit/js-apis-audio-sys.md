@@ -406,6 +406,25 @@ audio.createAudioCapturer(audioCapturerOptions, (err, data) => {
 | networkId  | string                              | 否 | 否 | 网络id。 |
 | percentage<sup>23+</sup> | number | 否 | 是 | 音量百分比，取值范围为[0, 100]。|
 
+## VolumeLimitExceededEvent
+
+描述音量超过阈值时的通知事件。收到通知后，应用在继续调整音量前必须通过`confirmVolumeLimitExceeded`发送确认结果。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| uid | number | 否 | 否 | 指示触发音量越限的进程的UID。 |
+| volumeType | [AudioVolumeType](#audiovolumetype) | 否 | 否 | 当前音量类型。 |
+| currentVolume | number | 否 | 否 | 当前音量等级。取值范围在`getMinSystemVolume()`和`getMaxSystemVolume()`获取的值之间。 |
+| volumeThreshold | number | 否 | 否 | 当前音量类型的音量阈值。取值范围在`getMinSystemVolume()`和`getMaxSystemVolume()`获取的值之间。 |
+
 ## ConnectType<sup>9+</sup>
 
 枚举，设备连接类型。
@@ -828,7 +847,48 @@ audioManager.disableSafeMediaVolume().then(() => {
   console.error(`disableSafeMediaVolume fail: ${err.code},${err.message}`);
 });
 ```
+### getSuiteDownloadManager
 
+getSuiteDownloadManager(): AudioSuiteDownloadManager
+
+获取AudioSuiteDownloadManager实例，用于下载音频编创特性。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**返回值：**
+
+| 类型                                           | 说明                          |
+|----------------------------------------------| ----------------------------- |
+| [AudioSuiteDownloadManager](js-apis-audio-sys.md#audiosuitedownloadmanager) | AudioSuiteDownloadManager实例。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202     | Permission verification failed. A non-system application calls a system API. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  console.info(`Succeeded in getting suite download manager.`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to get suite download manager. Code: ${error.code}, message: ${error.message}`);
+}
+```
 ### on('volumeChange')<sup>(deprecated)</sup>
 
 on(type: 'volumeChange', callback: Callback\<VolumeEvent>): void
@@ -1815,6 +1875,175 @@ audioVolumeManager.onVolumePercentageChange(volumePercentageChangeCallback);
 audioVolumeManager.offVolumePercentageChange(volumePercentageChangeCallback);
 ```
 
+### onVolumeLimitExceeded
+
+onVolumeLimitExceeded(callback: Callback\<VolumeLimitExceededEvent>): void
+
+监听当前音量超过音量保护阈值的事件。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[VolumeLimitExceededEvent](#volumelimitexceededevent)> | 是 | 用于获取音量限制事件的回调函数。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
+  console.info(`UID: ${event.uid}`);
+  console.info(`Volume type: ${event.volumeType}`);
+  console.info(`Current volume: ${event.currentVolume}`);
+  console.info(`Volume threshold: ${event.volumeThreshold}`);
+});
+```
+
+### offVolumeLimitExceeded
+
+offVolumeLimitExceeded(callback?: Callback\<VolumeLimitExceededEvent>): void
+
+取消监听当前音量是否超过音量保护阈值。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[VolumeLimitExceededEvent](#volumelimitexceededevent)> | 否 | 用于获取音量限制事件的回调函数。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+let volumeLimitExceededCallback = (event: audio.VolumeLimitExceededEvent) => {
+  console.info(`UID: ${event.uid}`);
+  console.info(`Volume type: ${event.volumeType}`);
+  console.info(`Current volume: ${event.currentVolume}`);
+  console.info(`Volume threshold: ${event.volumeThreshold}`);
+};
+
+audioVolumeManager.onVolumeLimitExceeded(volumeLimitExceededCallback);
+audioVolumeManager.offVolumeLimitExceeded(volumeLimitExceededCallback);
+
+// 取消该事件的所有监听。
+audioVolumeManager.offVolumeLimitExceeded();
+```
+
+### confirmVolumeLimitExceeded
+
+confirmVolumeLimitExceeded(volumeType: AudioVolumeType, result: boolean): void
+
+确认超出音量保护阈值的音量调节结果。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| volumeType | [AudioVolumeType](#audiovolumetype) | 是 | 音频音量类型，不同的音量类型有不同的阈值，volumeType用于标识当前音量类型的阈值。 |
+| result | boolean | 是 | 确认音量调整超出音量保护阈值。true表示超出，false表示未超出。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+| 6800301 | System error. |
+
+**示例：**
+
+```ts
+audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
+  audioVolumeManager.confirmVolumeLimitExceeded(event.volumeType, true);
+});
+```
+
+### factoryResetVolumeParameters
+
+factoryResetVolumeParameters(): Promise&lt;void&gt;
+
+将所有音量设置恢复为出厂默认值。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_AUDIO_CONFIG
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**返回值：**
+
+| 类型                | 说明                          |
+| ------------------- | ----------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 6800301 | Crash or blocking occurs in system process. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+audioVolumeManager.factoryResetVolumeParameters().then(() => {
+  console.info('Succeeded in resetting volume parameters.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to reset volume parameters Code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## AudioVolumeGroupManager<sup>9+</sup>
 
 管理音频组音量。在调用AudioVolumeGroupManager的接口前，需要先通过 [getVolumeGroupManager](arkts-apis-audio-AudioVolumeManager.md#getvolumegroupmanager9) 创建实例。
@@ -2464,7 +2693,7 @@ getSupportedAudioEffectProperty(): Array\<AudioEffectProperty>
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let propertyArray: Array<audio.AudioEffectProperty> = audioStreamManager.getSupportedAudioEffectProperty();
+  let propertyArray: Array<audio.AudioEffectProperty> = audioEffectManager.getSupportedAudioEffectProperty();
   console.info(`The effect modes are: ${propertyArray}`);
 } catch (err) {
   let error = err as BusinessError;
@@ -2817,7 +3046,7 @@ getSoundCardInfo(): Promise\<SoundCardInfo\>
 
 | 类型 | 说明 |
 | ------------------- | ------------------------------ |
-| Promise\<[SoundCardInfo](#soundcardinfo)\> | Promise对象，返回内置声卡信息。 |
+| Promise\<[SoundCardInfo](arkts-apis-audio-AudioDeviceEnhanceManager.md#soundcardinfo)\> | Promise对象，返回内置声卡信息。 |
 
 **错误码：**
 
@@ -2845,25 +3074,740 @@ deviceEnhanceManager.getSoundCardInfo().then((soundCardInfo: audio.SoundCardInfo
 });
 ```
 
-## SoundCardInfo
+## AudioSuiteFeatureType
 
-描述声卡信息。
+枚举，音频编创特性类型。
 
-**起始版本：** 26.0.0
-
-**系统接口：** 此接口为系统接口。
+**起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力：** SystemCapability.Multimedia.Audio.Core
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+| 名称                              |  值     | 说明                                          |
+| :-------------------------------- | :----- | :-------------------------------------------- |
+| AUDIO_DIALOG_ENHANCEMENT          | 0      | 音频中人声对话部分增强。 |
+| AUDIO_CENTER_VOICE_ENHANCEMENT    | 1      | 音频中主体人声部分增强。 |
+| AUDIO_VOICE_ENHANCEMENT           | 2      | 音频中的人声部分增强。 |
+| AUDIO_MUSIC_ENHANCEMENT           | 3      | 音频中的音乐部分增强。 |
+| AUDIO_SOURCE_SEPARATION           | 4      | 音频音源分离。 |
+
+## AudioSuiteFeatureStatus
+
+枚举，音频编创特性状态。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+| 名称                       |  值     | 说明                                          |
+| :------------------------- | :----- | :-------------------------------------------- |
+| INVALID                    | -1     | 无效的状态。 |
+| INITIALIZED                | 0      | 初始化状态。 |
+| VERSION_CHECKING           | 10     | 特性正在检查版本。 |
+| VERSION_CHECK_FAILED       | 11     | 检测版本失败状态。 |
+| VERSION_CHECK_SUCCEEDED    | 12     | 检测版本成功状态。 |
+| DOWNLOADING                | 20     | 正在下载状态。 |
+| DOWNLOAD_PAUSED            | 21     | 下载期间暂停状态。 |
+| DOWNLOAD_FAILED            | 22     | 下载失败状态。 |
+| DOWNLOAD_SUCCEEDED         | 23     | 下载成功状态。 |
+| INSTALLING                 | 30     | 安装状态。 |
+| WAITING_FOR_INSTALLATION   | 31     | 等待安装状态。 |
+| INSTALLATION_FAILED        | 35     | 安装失败状态。 |
+| INSTALLATION_SUCCEEDED     | 36     | 安装成功状态。 |
+| UNINSTALLING               | 40     | 卸载状态。 |
+| WAITING_FOR_UNINSTALLATION | 41     | 等待卸载状态。 |
+| UNINSTALLATION_FAILED      | 42     | 卸载失败状态。 |
+| UNINSTALLATION_SUCCEEDED   | 43     | 卸载成功状态。 |
+
+## NetworkType
+
+枚举，音频编创特性下载的网络类型。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+| 名称                              |  值     | 说明                                          |
+| :-------------------------------- | :----- | :-------------------------------------------- |
+| WIFI                              | 6      | Wi-Fi网络。 |
+| CELLULAR_AND_WIFI                 | 7      | 蜂窝和Wi-Fi网络。 |
+
+## AudioSuiteFeatureStatusInfo
+
+定义音频编创特性的状态信息。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| name | string | 否 | 否 | 声卡名称。 |
-| vendor | string | 否 | 否 | 声卡厂商。 |
-| model | string | 否 | 否 | 声卡型号。 |
-| busAddress | string | 否 | 否 | 声卡总线地址。 |
-| driver | string | 否 | 否 | 声卡驱动信息。 |
+| featureType | [AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype) | 否 | 否 | 特性模块类型。 |
+| status | [AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus) | 否 | 否 | 特性模块状态。 |
+| installPath | string | 否 | 否 | 安装路径。 |
+| progress | number | 否 | 否 | 下载进度，取值范围从0到100。取值限定为整数。 |
+| errorCode | [AudioErrors](arkts-apis-audio-e.md#audioerrors9) | 否 | 否 | 特性进入异常状态后的错误码。<br>如果错误码为6800301，表示系统内部数据库异常或IO异常，与应用调用无关。 |
+
+## AudioSuiteFeatureStatusInfoArray
+
+type AudioSuiteFeatureStatusInfoArray = Array&lt;AudioSuiteFeatureStatusInfo&gt;
+
+定义音频编创特性的状态信息数组。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+| 类型      | 说明                                                            |
+|---------|---------------------------------------------------------------|
+|  Array&lt;[AudioSuiteFeatureStatusInfo](js-apis-audio-sys.md#audiosuitefeaturestatusinfo)&gt; | 数组类型，[AudioSuiteFeatureStatusInfo](js-apis-audio-sys.md#audiosuitefeaturestatusinfo)数组。 |
+
+## AudioSuiteFeatureVersionInfo
+
+定义音频编创特性的版本信息。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| featureType | [AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype) | 否 | 否 | 特性模块类型。 |
+| status | [AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus) | 否 | 否 | 特性模块状态。 |
+| version | string | 否 | 否 | 特性版本。 |
+| size | number | 否 | 否 | 特性模块占用空间大小。单位为：字节。 |
+| errorCode | [AudioErrors](arkts-apis-audio-e.md#audioerrors9) | 否 | 否 | 特性进入异常状态后的错误码。<br>如果错误码为6800301，表示系统内部数据库异常或IO异常，与应用调用无关。 |
+
+## AudioSuiteDownloadManager
+
+提供音频编创特性下载管理能力，包括启动、暂停、取消下载、查询状态、卸载特性功能。需要使用[getSuiteDownloadManager](js-apis-audio-sys.md#getsuitedownloadmanager)获取AudioSuiteDownloadManager实例。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+### isFeatureInstalled
+
+isFeatureInstalled(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;Array&lt;boolean&gt;&gt;
+
+获取指定特性是否已安装。使用Promise异步回调。
+
+此接口仅基于特性本地安装状态查询，不依赖网络环境。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要查询的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型                                                                      | 说明                                    |
+| --------------------------------------------------------------------------| --------------------------------------- |
+| Promise&lt;Array&lt;boolean&gt;&gt;     | Promise对象，返回安装状态数组。每个元素对应于featureTypes中相同索引处的特性。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.isFeatureInstalled(featureTypes).then((featureInstalled: Array<boolean>) => {
+    console.info(`Succeeded in checking feature installed state: ${JSON.stringify(featureInstalled)}.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to check feature installed state. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to check feature installed state. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getFeatureStatus
+
+getFeatureStatus(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;AudioSuiteFeatureStatusInfoArray&gt;
+
+获取指定特性的状态。使用Promise异步回调。
+
+此接口仅基于特性本地安装状态查询，不依赖网络环境。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要查询的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型                                                                      | 说明                                    |
+| --------------------------------------------------------------------------| --------------------------------------- |
+| Promise&lt;[AudioSuiteFeatureStatusInfoArray](js-apis-audio-sys.md#audiosuitefeaturestatusinfoarray)&gt;    | Promise对象，返回特性状态数组。每个元素对应于featureTypes中相同索引处的特性。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.getFeatureStatus(featureTypes).then((featureStatus: audio.AudioSuiteFeatureStatusInfoArray) => {
+    console.info(`Succeeded in getting feature status: ${JSON.stringify(featureStatus)}.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to get feature status. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to get feature status. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getNewVersionInfo
+
+getNewVersionInfo(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;Array&lt;AudioSuiteFeatureVersionInfo&gt;&gt;
+
+获取指定特性的最新版本信息。使用Promise异步回调。
+
+调用此接口前，需确保设备已连接可用网络。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要查询的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型                                                                      | 说明                                    |
+| --------------------------------------------------------------------------| --------------------------------------- |
+| Promise&lt;Array&lt;[AudioSuiteFeatureVersionInfo](js-apis-audio-sys.md#audiosuitefeatureversioninfo)&gt;&gt; | Promise对象，返回版本信息数组。每个元素对应于featureTypes中相同索引处的特性。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+| 6800501 | Required network conditions not met. The current network status is unavailable. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.getNewVersionInfo(featureTypes).then((versionInfos: Array<audio.AudioSuiteFeatureVersionInfo>) => {
+    console.info(`Succeeded in getting new version info: ${JSON.stringify(versionInfos)}.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to get new version info. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to get new version info. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### startDownload
+
+startDownload(featureTypes: Array&lt;AudioSuiteFeatureType&gt;, networkType: NetworkType): Promise&lt;void&gt;
+
+根据指定的网络开始下载特性。使用Promise异步回调。先调用[getNewVersionInfo](js-apis-audio-sys.md#getnewversioninfo)查询新版本；查询成功且状态变为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).VERSION_CHECK_SUCCEEDED后调用本接口，或者在[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOAD_PAUSED状态调用本接口继续下载，调用后状态会变为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOADING。下载成功后自动进入[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).INSTALLING状态。
+
+接口在开始下载后就返回，下载过程中可以通过[onDownloadStatusChange](js-apis-audio-sys.md#ondownloadstatuschange)订阅的下载状态变化事件获取下载进度。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要下载的特性类型。最大长度为5。 |
+| networkType | [NetworkType](js-apis-audio-sys.md#networktype) | 是 | 下载的网络类型。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+| 6800501 | Required network conditions not met. The current network conditions do not match the type specified by networkType. |
+| 6800502 | Insufficient storage space. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.startDownload(featureTypes, audio.NetworkType.WIFI).then(() => {
+    console.info(`Succeeded in starting download.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to start download. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to start download. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### pauseDownload
+
+pauseDownload(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;void&gt;
+
+暂停下载指定特性。使用Promise异步回调。应在特性状态为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOADING后调用，调用后状态会变为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOAD_PAUSED。
+
+当特性状态不为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOADING时调用本接口，接口会返回成功，保持原有状态不变。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要暂停的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.pauseDownload(featureTypes).then(() => {
+    console.info(`Succeeded in pausing download.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to pause download. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to pause download. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### cancelDownload
+
+cancelDownload(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;void&gt;
+
+取消下载指定特性。使用Promise异步回调。应在特性状态为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOADING或[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOAD_PAUSED时调用，调用后状态会变为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).VERSION_CHECK_SUCCEEDED。
+
+当特性状态不为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOADING或[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).DOWNLOAD_PAUSED时调用本接口，接口会返回成功，保持原有状态不变。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要取消的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.cancelDownload(featureTypes).then(() => {
+    console.info(`Succeeded in canceling download.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to cancel download. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to cancel download. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### startBackgroundDownload
+
+startBackgroundDownload(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;void&gt;
+
+开始后台下载特性。使用Promise异步回调。如果当前网络条件为Wi-Fi网络场景，系统音频服务会直接下载特性；如果非Wi-Fi网络，系统音频服务会在切换到Wi-Fi网络后自动进行下载。可以在任意[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus)状态调用。客户端进程退出后，系统音频服务会持续监听网络环境直到任务下载成功。
+
+接口在发送命令后就返回，下载过程中可以通过[onDownloadStatusChange](js-apis-audio-sys.md#ondownloadstatuschange)订阅的下载状态变化事件获取下载进度。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要下载的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.startBackgroundDownload(featureTypes).then(() => {
+    console.info(`Succeeded in starting background download.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to start background download. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to start background download. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### uninstallFeature
+
+uninstallFeature(featureTypes: Array&lt;AudioSuiteFeatureType&gt;): Promise&lt;void&gt;
+
+卸载已下载的特性。使用Promise异步回调。应在特性状态为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).INSTALLATION_SUCCEEDED后调用，调用后状态会变为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).UNINSTALLING则开始卸载。
+
+当特性状态不为[AudioSuiteFeatureStatus](js-apis-audio-sys.md#audiosuitefeaturestatus).INSTALLATION_SUCCEEDED时调用本接口，接口会返回成功，保持原有状态不变。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| featureTypes | Array&lt;[AudioSuiteFeatureType](js-apis-audio-sys.md#audiosuitefeaturetype)&gt; | 是 | 要卸载的特性类型。最大长度为5。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800101 | Parameter verification failed. The value of featureTypes is invalid. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let featureTypes: audio.AudioSuiteFeatureType[] = [
+    audio.AudioSuiteFeatureType.AUDIO_MUSIC_ENHANCEMENT,
+    audio.AudioSuiteFeatureType.AUDIO_SOURCE_SEPARATION
+  ];
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.uninstallFeature(featureTypes).then(() => {
+    console.info(`Succeeded in uninstalling feature.`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to uninstall feature. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to uninstall feature. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### onDownloadStatusChange
+
+onDownloadStatusChange(callback: Callback&lt;AudioSuiteFeatureStatusInfoArray&gt;): void
+
+订阅下载状态变化事件。当任一特性的下载状态、下载进度发生变化时，会触发订阅的回调。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| callback | Callback&lt;[AudioSuiteFeatureStatusInfoArray](js-apis-audio-sys.md#audiosuitefeaturestatusinfoarray)&gt; | 是 | 回调函数，返回变化后的下载状态变化信息数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+  downloadManager.onDownloadStatusChange((statusInfos: audio.AudioSuiteFeatureStatusInfoArray) => {
+    console.info(`Download status changed: ${JSON.stringify(statusInfos)}`);
+  });
+  console.info(`Succeeded in subscribing download status change.`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to subscribe download status change. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### offDownloadStatusChange
+
+offDownloadStatusChange(callback?: Callback&lt;AudioSuiteFeatureStatusInfoArray&gt;): void
+
+取消订阅下载状态变化事件。取消后，系统将不再触发回调。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| callback | Callback&lt;[AudioSuiteFeatureStatusInfoArray](js-apis-audio-sys.md#audiosuitefeaturestatusinfoarray)&gt; | 否 | 需要取消的回调函数，默认值为空。若不设置此参数值，则取消之前在当前进程中订阅的所有回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 6800302 | System service process terminated. |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let downloadManager: audio.AudioSuiteDownloadManager = audio.getAudioManager().getSuiteDownloadManager();
+let callback = (statusInfos: audio.AudioSuiteFeatureStatusInfoArray) => {
+  console.info(`Download status changed: ${JSON.stringify(statusInfos)}`);
+};
+
+try {
+  downloadManager.onDownloadStatusChange(callback);
+  console.info(`Succeeded in subscribing download status change.`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to subscribe download status change. Code: ${error.code}, message: ${error.message}`);
+}
+
+try {
+  downloadManager.offDownloadStatusChange(callback);
+  console.info(`Succeeded in unsubscribing download status change.`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to unsubscribe download status change. Code: ${error.code}, message: ${error.message}`);
+}
+```
 
 ## AudioRoutingManager<sup>9+</sup>
 
@@ -5263,7 +6207,7 @@ audioSpatializationManager.off('headTrackingEnabledChangeForAnyDevice');
 // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
 let headTrackingEnabledChangeForAnyDeviceCallback = (audioSpatialEnabledStateForDevice: audio.AudioSpatialEnabledStateForDevice) => {
   console.info(`deviceDescriptor: ${audioSpatialEnabledStateForDevice.deviceDescriptor}`);
-  console.info(`isSpatializationEnabled: ${audioSpatialEnabledStateForDevice.enabled}`);
+  console.info(`isHeadTrackingEnabled: ${audioSpatialEnabledStateForDevice.enabled}`);
 };
 
 audioSpatializationManager.on('headTrackingEnabledChangeForAnyDevice', headTrackingEnabledChangeForAnyDeviceCallback);

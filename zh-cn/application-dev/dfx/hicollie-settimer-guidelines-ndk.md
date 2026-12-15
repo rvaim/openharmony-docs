@@ -39,12 +39,12 @@
          cpp:
            types:
              libentry:
-               - index.d.ts
+               - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
            entryability:
-             - EntryAbility.ts
+             - EntryAbility.ets
            pages:
              - Index.ets
    ```
@@ -125,7 +125,7 @@
 
 5. 编辑工程中的“entry > src > main > ets > pages > Index.ets”文件。
    
-   引入调用C接口的头文件。
+   导入依赖模块。
 
    <!-- @[EventSub_Index_Capi_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    
@@ -135,7 +135,7 @@
 
    在Index页面新增触发TestHiCollieTimerNdk方法的按钮。
 
-   <!-- @[hicollie_timer_ndk_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) --> 
+   <!-- @[hicollie_timer_interface_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    // 添加点击事件，触发TestHiCollieTimerNdk方法。

@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-12-03T11:43:55.953Z pushedAt=2026-12-08T10:48:18.154Z nl=1 -->
 
 > **NOTE**
 >
@@ -28,7 +29,7 @@ The memory allocation failed.
 **Solution**
 
 1. Check whether the system is running properly.
-2. Check whether the service data is too long. 
+2. Check whether the service data is too long.
 
 ## 19020002 Runtime Error
 
@@ -42,11 +43,15 @@ This error code is reported if an error occurs during running.
 
 **Possible Causes**
 
-An unexpected error occurs.
+1. A memory copy failure occurs in the system.
+2. A null pointer occurs in the system. For example, the certificate chain validator object is null.
+3. Failure to obtain the native object or convert parameters, for example, the NAPI or ANI API call fails.
 
 **Solution**
 
-Check whether the system is running properly.
+1. Check whether the memory space is sufficient, clear the memory, and try again.
+2. The system is abnormal. Try again later or restart the device.
+3. If the problem cannot be located after the preceding checks, collect log information and contact Huawei technical support.
 
 ## 19020003 Parameter Check Failure
 
@@ -197,7 +202,7 @@ The key cannot be used for digital signature.
 
 Check whether the certificate is correct.
 
-## 19030008 Incorrect Private Key Password
+## 19030008 Private Key Password May Be Incorrect
 
 **Error Message**
 
@@ -205,11 +210,11 @@ Maybe wrong password.
 
 **Description**
 
-The password for the private key is incorrect.
+The private key password may be incorrect.
 
 **Possible Causes**
 
-The password for the private key is incorrect.
+The private key password may be incorrect.
 
 **Solution**
 
@@ -461,13 +466,13 @@ The OCSP response data is in an incorrect format, cannot be parsed, or has expir
 
 **Solution**
 
-1. Check whether the OCSP response data is correct.
+Check whether the OCSP response data is correct.
 
 ## 19030022 OCSP Signature Verification Failure
 
 **Error Message**
 
-Failed to verify the OCSP signature. 
+Failed to verify the OCSP signature.
 
 **Description**
 

@@ -5,7 +5,7 @@
 <!--Designer: @dongqingran-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=54656b3da3e41e2ba7f2b57573523f0dbf41c1e3 translatedAt=2026-10-08T09:14:45.662Z pushedAt=2026-10-09T03:03:08.715Z -->
+<!-- md-trans-meta sourceCommit=7cc0ac41fc24bb6d3b1c9732e77b7637ad41a6d6 translatedAt=2026-12-03T11:24:23.353Z pushedAt=2026-12-09T06:30:11.228Z nl=1 -->
 
 > **NOTE**
 >
@@ -38,11 +38,25 @@ let subscribeInfo: commonEventManager.CommonEventSubscribeInfo = {
 subscriber = commonEventManager.createSubscriberSync(subscribeInfo);
 ```
 
+> **NOTE**
+>
+> **Constraints and invalid behavior:**
+> - The data processing and flow control methods of this class (**getCode**, **getData**, **getAbortCommonEvent**, **setCode**, **setData**, **setCodeAndData**, **abortCommonEvent**, **clearAbortCommonEvent**, **finishCommonEvent**, and their corresponding synchronous methods) are valid only when called during the execution of the callback (**onReceiveEvent**) to receive an [ordered common event](../../basic-services/common-event/common-event-glossary.md#ordered-common-event).
+> - When called in the callback to receive an unordered common event, after unsubscribing, or in other contexts, the API does not throw an error, but the call does not take effect:
+>   - Getter methods (**getCode**, **getData**, **getAbortCommonEvent**, and their corresponding synchronous methods) return the default values (**0**, an empty string, and **false**), which are indistinguishable from the actual data.
+>   - Setter and flow control methods (**setCode**, **setData**, **setCodeAndData**, **abortCommonEvent**, **clearAbortCommonEvent**, **finishCommonEvent**, and their corresponding synchronous methods) silently return success, but the setting does not take effect.
+> - The invalid calls mentioned above are only recorded in system logs, and the application cannot perceive them through the return value or error code.
+> - The processing duration of an ordered common event for each subscriber has a 10-second timeout limit. After the timeout, the system will automatically end the processing of the current subscriber and deliver the event to the subscriber with the next highest priority. Subsequent calls to APIs such as **setCode**, **setData**, **setCodeAndData**, and **finishCommonEvent** no longer take effect.
+
 ### getCode
 
 getCode(callback: AsyncCallback\<number>): void
 
 Obtains the result code of an ordered common event. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, the default value **0** is returned through the callback or promise.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -82,6 +96,10 @@ getCode(): Promise\<number>
 
 Obtains the result code of an ordered common event. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, the default value **0** is returned.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -110,6 +128,10 @@ getCodeSync(): number
 
 Obtains the result code of an ordered common event synchronously.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, the default value **0** is returned.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -134,6 +156,11 @@ console.info(`Succeeded in getting code, code is ${JSON.stringify(code)}`);
 setCode(code: number, callback: AsyncCallback\<void>): void
 
 Sets the result code and data of an ordered common event. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -173,6 +200,11 @@ subscriber.setCode(1, (err: BusinessError) => {
 setCode(code: number): Promise\<void>
 
 Sets the result code and data of an ordered common event. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -216,6 +248,11 @@ setCodeSync(code: number): void
 
 Sets the result code of an ordered common event synchronously.
 
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -252,6 +289,10 @@ try {
 getData(callback: AsyncCallback\<string>): void
 
 Obtains the result code of an ordered common event. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, an empty string is returned through the callback or promise by default.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -292,6 +333,10 @@ getData(): Promise\<string>
 
 Obtains the result code of an ordered common event. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, an empty string is returned through the callback or promise by default.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -320,6 +365,10 @@ getDataSync(): string
 
 Obtains the result code of an ordered common event synchronously.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, an empty string is returned.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -344,6 +393,11 @@ console.info(`Succeeded in getting data, data is ${data}`);
 setData(data: string, callback: AsyncCallback\<void>): void
 
 Sets the result code and data of an ordered common event. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -383,6 +437,11 @@ subscriber.setData('publish_data_changed', (err: BusinessError) => {
 setData(data: string): Promise\<void>
 
 Sets the result code and data of an ordered common event. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -426,6 +485,11 @@ setDataSync(data: string): void
 
 Sets the result code of an ordered common event synchronously.
 
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -462,6 +526,11 @@ try {
 setCodeAndData(code: number, data: string, callback: AsyncCallback\<void\>): void
 
 Sets the result code and data of an ordered common event. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -502,6 +571,11 @@ subscriber.setCodeAndData(1, 'publish_data_changed', (err: BusinessError) => {
 setCodeAndData(code: number, data: string): Promise\<void>
 
 Sets the result code and data of an ordered common event. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -546,6 +620,11 @@ setCodeAndDataSync(code: number, data: string): void
 
 Sets the result code of an ordered common event synchronously.
 
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the call times out, the system automatically delivers the event to the subscriber with the next highest priority, and the configured data will not be used.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Notification.CommonEvent
@@ -585,6 +664,10 @@ isOrderedCommonEvent(callback: AsyncCallback\<boolean>): void
 
 Checks whether the current common event is an ordered common event. This API uses an asynchronous callback to return the result.
 
+> **NOTE**
+>
+> This API can accurately reflect the current common event only when it is called in the callback for receiving common events (**onReceiveEvent**). No error is reported when this API is called after the event is unsubscribed from. Instead, **false** is returned through the callback or promise.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Parameters**
@@ -621,6 +704,10 @@ isOrderedCommonEvent(): Promise\<boolean>
 
 Checks whether the current common event is an ordered common event. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can accurately reflect the current common event only when it is called in the callback for receiving common events (**onReceiveEvent**). No error is reported when this API is called after the event is unsubscribed from. Instead, **false** is returned.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -647,6 +734,10 @@ isOrderedCommonEventSync(): boolean
 
 Checks whether the current common event is an ordered common event synchronously.
 
+> **NOTE**
+>
+> This API can accurately reflect the current common event only when it is called in the callback for receiving common events (**onReceiveEvent**). No error is reported when this API is called after the event is unsubscribed from. Instead, **false** is returned through the callback or promise.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -669,6 +760,10 @@ console.info(`isOrderedCommonEventSync ${JSON.stringify(isOrdered)}`);
 isStickyCommonEvent(callback: AsyncCallback\<boolean>): void
 
 Checks whether the current common event is a sticky common event. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> This API can accurately reflect the current common event only when it is called in the callback for receiving common events (**onReceiveEvent**). No error is reported when this API is called outside the callback or after the event is unsubscribed from. However, the result returned through the callback or promise is unreliable.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -706,6 +801,10 @@ isStickyCommonEvent(): Promise\<boolean>
 
 Checks whether the current common event is a sticky common event. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can accurately reflect the current common event only when it is called in the callback for receiving common events (**onReceiveEvent**). No error is reported when this API is called outside the callback or after the event is unsubscribed from. However, the return value is unreliable.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -732,6 +831,10 @@ isStickyCommonEventSync(): boolean
 
 Checks whether the current common event is a sticky common event synchronously.
 
+> **NOTE**
+>
+> This API can accurately reflect the current common event only when it is called in the callback for receiving common events (**onReceiveEvent**). No error is reported when this API is called outside the callback or after the event is unsubscribed from. However, the return value is unreliable.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -754,6 +857,10 @@ console.info(`isStickyCommonEventSync ${JSON.stringify(isSticky)}`);
 abortCommonEvent(callback: AsyncCallback\<void>): void
 
 Aborts an ordered common event. This API is used with [finishCommonEvent](#finishcommonevent9). After the abort, the common event is not sent to the next subscriber. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -798,6 +905,10 @@ abortCommonEvent(): Promise\<void>
 
 Aborts an ordered common event. This API is used with [finishCommonEvent](#finishcommonevent9). After the abort, the common event is not sent to the next subscriber. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -829,6 +940,10 @@ abortCommonEventSync(): void
 
 Aborts an ordered common event synchronously. This API is used with [finishCommonEvent](#finishcommonevent9). After the abort, the common event is not sent to the next subscriber.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Example**
@@ -849,6 +964,10 @@ subscriber.finishCommonEvent().then(() => {
 clearAbortCommonEvent(callback: AsyncCallback\<void>): void
 
 Clears the abort state of an ordered common event. Use this API together with [finishCommonEvent](#finishcommonevent9), and the common event can be passed to the next subscriber. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -893,6 +1012,10 @@ clearAbortCommonEvent(): Promise\<void>
 
 Clears the abort state of an ordered common event. Use this API together with [finishCommonEvent](#finishcommonevent9), and the common event can be passed to the next subscriber. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -924,6 +1047,10 @@ clearAbortCommonEventSync(): void
 
 Clears the abort state of an ordered common event synchronously. Use this API together with [finishCommonEvent](#finishcommonevent9), and the common event can be passed to the next subscriber.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the setting does not take effect.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Example**
@@ -944,6 +1071,10 @@ subscriber.finishCommonEvent().then(() => {
 getAbortCommonEvent(callback: AsyncCallback\<boolean>): void
 
 Checks whether this ordered common event should be aborted. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, the default value **false** is returned through the callback or promise.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -981,6 +1112,10 @@ getAbortCommonEvent(): Promise\<boolean>
 
 Checks whether this ordered common event should be aborted. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, the default value **false** is returned.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Return value**
@@ -1006,6 +1141,10 @@ subscriber.getAbortCommonEvent().then((abortEvent: boolean) => {
 getAbortCommonEventSync(): boolean
 
 Checks whether an ordered common event is aborted synchronously.
+
+> **NOTE**
+>
+> This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. Instead, the default value **false** is returned.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1121,6 +1260,11 @@ finishCommonEvent(callback: AsyncCallback\<void>): void
 
 Finishes this ordered common event. This API uses an asynchronous callback to return the result.
 
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the call does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the processing times out, the system automatically ends the processing for the current subscriber and delivers the event to the subscriber with the next highest priority. The current subscriber will not be notified of the timeout. After that, calling this API will not report an error, but the call will not take effect.
+
 **System capability**: SystemCapability.Notification.CommonEvent
 
 **Parameters**
@@ -1156,6 +1300,11 @@ subscriber.finishCommonEvent((err: BusinessError) => {
 finishCommonEvent(): Promise\<void>
 
 Finishes this ordered common event. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - This API can be called only in the callback for receiving ordered common events. No error is reported when this API is called in the callback for receiving unordered common events or after the event is unsubscribed from. However, the call does not take effect.
+> - The maximum processing duration of an ordered common event for each subscriber is 10 seconds. If the processing times out, the system automatically ends the processing for the current subscriber and delivers the event to the subscriber with the next highest priority. The current subscriber will not be notified of the timeout. After that, calling this API will not report an error, but the call will not take effect.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 

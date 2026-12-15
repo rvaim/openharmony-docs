@@ -6,7 +6,7 @@
 <!--Designer: @pxlstrong-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0eccf7ebed426c6515856583f4203fa316300125 translatedAt=2026-07-30T02:58:14.500Z pushedAt=2026-07-30T07:31:13.833Z -->
+<!-- md-trans-meta sourceCommit=b45a6d10766d29796ae7d51305b393c30437f297 translatedAt=2026-11-03T13:00:53.698Z pushedAt=2026-11-03T13:00:53.698Z nl=1 -->
 
 ## Introduction
 
@@ -64,7 +64,7 @@ The following walks you through on how to subscribe to the ArkWeb fling jank eve
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.duration=${eventInfo.params['duration']}`);
            // Obtain the ID of the web page where jank occurs.
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.web_id=${eventInfo.params['web_id']}`);
-           // Obtain the maximum duration of frame loss during the fling phase.
+           // Obtain the maximum duration of frame drops during the fling phase.
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.max_app_frame_time=${eventInfo.params['max_app_frame_time']}`);
            const webId: number = eventInfo.params['web_id'];
            //webIdToUrlMap is a defined variable that maps webId to URL, used to query the web page where frame drops occur by the web_id obtained from the system side.
@@ -77,20 +77,20 @@ The following walks you through on how to subscribe to the ArkWeb fling jank eve
    });
    ```
 
-3. Add the **ArkWebPage.ets** file to the **entry/src/main/ets/pages** directory of the project, load the web page under **build**, and periodically deliver time-consuming tasks to block the application main thread and trigger frame loss. The sample code is as follows:
+3. Add the **ArkWebPage.ets** file to the **entry/src/main/ets/pages** directory of the project, load the web page under **build**, and periodically deliver time-consuming tasks to block the application main thread and trigger frame drops. The sample code is as follows:
 
    <!-- @[ArkWeb_Fling_Jank_Page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/ArkWebPage.ets) -->
 
    ``` TypeScript
-   import web_webview from '@ohos.web.webview';
-   
+   import {webview} from '@kit.ArkWeb';
+
    // Used to store the mapping between web_id and URL.
    export const webIdToUrlMap = new Map<number, string>();
-   
+
    @Component
    export struct ArkWebPage {
-     controller = new web_webview.WebviewController();
-   
+     controller = new webview.WebviewController();
+
      build() {
        NavDestination() {
          Column() {

@@ -1,12 +1,11 @@
 # Enums (System API)
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e10e7def4863f4f964c4d0cb425b7650081cb83e translatedAt=2026-08-28T01:36:52.810Z pushedAt=2026-08-28T08:22:51.134Z -->
+<!-- md-trans-meta sourceCommit=0e66af90c0c9cc1fa8bafd21199c3a732530faf8 translatedAt=2026-12-10T07:19:49.582Z pushedAt=2026-12-11T06:35:29.762Z nl=1 -->
 
 >**NOTE**
 >
@@ -82,6 +81,7 @@ Enumerates distortion modes.
 | DISTORTION_ENABLED | 1 | The distortion effect is enabled when a system material is applied.|
 | DISTORTION_DISABLED | 2 | The distortion effect is disabled when a system material is applied.|
 
+
 ## EdgeLightMode
 
 Enumerates edge light modes.
@@ -96,6 +96,25 @@ Enumerates edge light modes.
 
 | Name    | Value| Description             |
 | ------ | --- | --------------- |
-| EDGELIGHT_AUTO | 0 | When the material of the [IMMERSIVE](../arkts-apis-uimaterial.md#immersivematerial) type is set, the automatic activation rules of the edge light effect vary with the component type. For components without special instructions at their APIs, the edge light effect is automatically activated based on the device computing power tier and the immersive light sensing configuration in system settings: on high-computing-power devices, the edge light animation is activated when the immersive light sensing configuration is strong or balanced, and is not activated when it is weak; on medium-computing-power devices, the edge light animation is activated when the immersive light sensing configuration is strong, and is not activated when it is balanced or weak; on low-computing-power devices, the edge light effect is not activated. |
+| EDGELIGHT_AUTO | 0 | When the material of the [IMMERSIVE](../arkts-apis-uimaterial.md#immersivematerial) type is set, the automatic activation rules of the edge light effect vary with the component type. For components without special instructions at their APIs, the edge light effect is automatically activated based on the device computing power level and the immersive light sensing configuration in system settings: on high-computing-power devices, the edge light animation is activated when the immersive light sensing configuration is strong or balanced, and is not activated when it is weak; on medium-computing-power devices, the edge light animation is activated when the immersive light sensing configuration is strong, and is not activated when it is balanced or weak; on low-computing-power devices, the edge light effect is not activated. |
 | EDGELIGHT_ENABLED | 1 | The edge light effect is enabled when a system material is applied.|
 | EDGELIGHT_DISABLED | 2 | The edge light effect is disabled when a system material is applied.|
+
+## VibrancyMode
+
+Enumerates vibrancy modes. When enabled, the content is blended with the background while maintaining its own hue, and the content brightness is adjusted according to the selected mode to adapt to a dark or light background.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name     | Value | Description              |
+| ------ | --- | --------------- |
+| DISABLED | 0 | Vibrancy effect is disabled, and the content is displayed in its original color. |
+| AUTO | 1 | Automatic mode. When the system material of the component itself or an ancestor component can automatically invert colors, the result follows the color inversion of the material: the content is brightened when the material color is dark, and darkened when the material color is light. Otherwise, the result follows the dark/light mode of the control: the content is brightened in dark mode and darkened in light mode. |
+| BRIGHTEN | 2 | Brighten mode. While maintaining its own hue, the content is brightened based on the background brightness, which is suitable for a dark background. |
+| DARKEN | 3 | Darken mode. While maintaining its own hue, the content is darkened based on the background brightness, which is suitable for a light background. |

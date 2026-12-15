@@ -1,10 +1,19 @@
+---
+kits: ["ArkTS Kit"]
+description: "How to use JSVM-API functions such as OH_JSVM_GetSymbolToStringTag to obtain native references to 11 JavaScript well-known symbols, including Symbol.toStringTag and Symbol.iterator, for extending object behavior."
+keywords: [OH_JSVM_GetSymbolToStringTag, OH_JSVM_GetSymbolIterator, OH_JSVM_GetSymbolToPrimitive, OH_JSVM_GetSymbolHasInstance, Well-known symbols, Symbol.toStringTag, Symbol.iterator]
+doctype: guide
+status: active
+---
+
 # Working with Well-Known Symbols Using JSVM-API
-<!--Kit: NDK Development-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou; @string_sz-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
-<!--Adviser: @fang-jinxu-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 ## Introduction
 
@@ -82,6 +91,6 @@ const char *srcCallNative = R"JS(wellKnownSymbols();)JS";
 ```
 
 Expected result:
-```
+```txt
 JSVM OH_JSVM_GetSymbolToStringTag result is correct : 1
 ```

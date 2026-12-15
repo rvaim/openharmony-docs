@@ -11,7 +11,7 @@ status: active
 <!--Subsystem: Graphics-->
 <!--Owner: @wh_qwe-->
 <!--Designer: @wh_qwe-->
-<!--Tester: @zhaoxiaoguang2-->
+<!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
 
 当应用页面布局的嵌套程度过深时，应用渲染阶段会存在一些组件的绘制指令被其他组件的绘制指令部分或完全覆盖遮挡的情况，造成冗余的CPU、GPU等计算资源的使用。这种一个屏幕上的像素点被重复绘制了多次的情况被称为过度绘制（Overdraw）。开发者可通过系统提供的过度绘制调试指令，查看引起过度绘制的组件位置及其层级，从而减轻应用渲染时的负载。
@@ -42,7 +42,7 @@ status: active
 
 - 查看是否开启了过度绘制调试功能：
 
-  true表示开启了过度绘制功能，false则表示未开启。
+  true表示开启了过度绘制调试功能，false则表示未开启。
 
   ``` bash
   param get debug.graphic.overdraw

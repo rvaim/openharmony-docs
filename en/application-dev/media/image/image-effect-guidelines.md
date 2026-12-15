@@ -5,14 +5,17 @@
 <!--Designer: @wangshoucheng-->
 <!--Tester: @gengfei-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=69d0086a73e015affed45f54892270f1f923d4ec translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
+
 ## When to Use
 
-The **ImageEffect** class provides a series of APIs for editing an image. You can use the APIs to implement various filter effects on images of different input types (pixel map, native window, native buffer, or URI).
-With the native APIs provided by **ImageEffect**, you can:
+The **ImageEffect** class provides a series of APIs for editing images. You can use the **ImageEffect** APIs to process images of different input types, such as `Pixelmap`, `NativeWindow`, `NativeBuffer`, and `Uri`, to obtain filter effects.
 
-- Add a filter or filter chain, set an input image, and make the filter effective on the image.
-- Customize a filter.
-- Use a system defined filter.
+Common development scenarios for **ImageEffect** are as follows:
+
+- Add a filter or filter chain by using the native APIs provided by **ImageEffect**, set the input image, and apply the filter effect.
+- Register a custom filter to implement a developer-defined filter effect.
+- Use the native APIs provided by **EffectFilter** to quickly implement the processing effect of a single filter.
 
 ## **Available APIs**
 
@@ -22,487 +25,495 @@ For details about the APIs, see [ImageEffect](../../reference/apis-image-kit/cap
 
 **Adding Dynamic Link Libraries**
 
-Add the following libraries to **CMakeLists.txt**.
+Add the following libraries to `CMakeLists.txt`.
 
+<!-- @[image_effect_cmake_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/CMakeLists.txt) -->
 ```txt
 target_link_libraries(entry PUBLIC
-    libace_ndk.z.so
-    libimage_effect.so
-    libpixelmap.so
-    libnative_window.so
-    libnative_buffer.so
+     libace_napi.z.so
+     libpixelmap_ndk.z.so
+     libimage_packer.so
+     libimage_source.so
+     libhilog_ndk.z.so
+     libimage_effect.so
+     libpixelmap.so
+     libnative_window.so
+     libnative_buffer.so
+     ${EGL-lib}
+     ${GLES-lib}
 )
 ```
 
-Add the following dynamic link libraries based on the image type: **libpixelmap.so** for the pixel map type, **libnative_window.so** for the native window type, and **libnative_buffer.so** for the native buffer type.
+Link the dynamic library for the image type you are processing: `libpixelmap.so` for `Pixelmap`, `libnative_window.so` for `NativeWindow`, or `libnative_buffer.so` for `NativeBuffer`. For `Texture` input, also link the EGL and OpenGL ES libraries (`EGL` and `GLESv3`).
 
-**Adding the Header Files**
+**Adding Header Files**
 
+<!-- @[image_effect_include_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
 ```c++
-#include <hilog/log.h>
 #include <multimedia/image_effect/image_effect.h>
 #include <multimedia/image_effect/image_effect_filter.h>
 #include <multimedia/image_effect/image_effect_errors.h>
 ```
 
-### Making a Filter Effective
+### Applying Image Effects with ImageEffect
 
-1. Create an ImageEffect instance.
+1. Create an **ImageEffect** instance.
 
-    ```c++
-    // Create an ImageEffect instance, with the alias set to ImageEdit.
-    OH_ImageEffect *imageEffect = OH_ImageEffect_Create("ImageEdit");
-    ```
+   <!-- @[image_effect_instance_creation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   OH_ImageEffect *imageEffect = OH_ImageEffect_Create("imageEdit");
+   ```
 
-2. Add a filter.
+2. Add an **EffectFilter** filter.
 
-    ```c++
-    // Add a filter to obtain an OH_EffectFilter instance. You can call this API multiple times to add multiple filters to form a filter chain.
-    OH_EffectFilter *filter = OH_ImageEffect_AddFilter(imageEffect, OH_EFFECT_BRIGHTNESS_FILTER);
-    if (filter == nullptr) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_AddFilter fail!");
-        return;
-    }
-    // Set a filter parameter. For example, set the intensity to 50.
-    ImageEffect_Any value = { .dataType = ImageEffect_DataType::EFFECT_DATA_TYPE_FLOAT, .dataValue.floatValue = 50.f };
-    ImageEffect_ErrorCode errorCode = OH_EffectFilter_SetValue(filter, OH_EFFECT_FILTER_INTENSITY_KEY, &value);
-    ```
+   <!-- @[image_effect_add_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   OH_EffectFilter *filter = OH_ImageEffect_AddFilter(imageEffect, filterName);
+   CHECK_AND_RETURN_RET_LOG(filter != nullptr, filter, "OH_ImageEffect_AddFilter fail!");
+   ```
 
 3. Set the data to be processed.
 
-    **Scenario 1: Set the OH_PixelmapNative input type.**
+   **Scenario 1: Set the `OH_PixelmapNative` input type.**
 
-    For details about how to use OH_PixelmapNative, see [PixelMap Data Processing (C/C++)](image-pixelmap-operation-native.md).
+   For details about how to use `OH_PixelmapNative`, see [PixelMap Data Processing (C/C++)](image-pixelmap-operation-native.md).
 
-    ```c++
-    // Set an input pixel map.
-    errorCode = OH_ImageEffect_SetInputPixelmap(imageEffect, inputPixelmap);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetInputPixelmap fail!");
-        return;
-    }
-    
-    // (Optional) Set an output pixel map. If this API is not called, the filter effect directly takes effect on the input pixel map.
-    errorCode = OH_ImageEffect_SetOutputPixelmap(imageEffect, outputPixelmap);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputPixelmap fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_pixelmap_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetInputPixelmap(imageEffectPtr.get(), pixelmapNativePtr.get());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetInputPixelMap fail! errorCode = %{public}d", errorCode);
 
-    **Scenario 2: Set the OH_NativeBuffer input type.**
+   // Set an output pixel map (optional). If this API is not called, the filter effect directly takes effect on the input pixel map.
+   errorCode = OH_ImageEffect_SetOutputPixelmap(imageEffectPtr.get(), pixelmapNativePtr.get());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputPixelmap fail!");
+   ```
 
-    For details about how to use OH_NativeBuffer, see [Native Buffer Development (C/C++)](../../graphics/native-buffer-guidelines.md).
+   **Scenario 2: Set the `OH_NativeBuffer` input type.**
 
-    ```c++
-    // Set an input native buffer.
-    errorCode = OH_ImageEffect_SetInputNativeBuffer(imageEffect, inputNativeBuffer);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetInputNativeBuffer fail!");
-        return;
-    }
-    
-    // (Optional) Set an output native buffer. If this API is not called, the filter effect directly takes effect on the input native buffer.
-    errorCode = OH_ImageEffect_SetOutputNativeBuffer(imageEffect, outputNativeBuffer);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputNativeBuffer fail!");
-        return;
-    }
-    ```
+   For details about how to use `OH_NativeBuffer`, see [Native Buffer Development (C/C++)](../../graphics/native-buffer-guidelines.md).
 
-    **Scenario 3: Set the URI input type.**
+   <!-- @[image_effect_native_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Set an input native buffer.
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetInputNativeBuffer(imageEffect, inputNativeBuffer);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetInputNativeBuffer fail!");
 
-    ```c++
-    // Set an input URI.
-    errorCode = OH_ImageEffect_SetInputUri(imageEffect, inputUri);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetInputUri fail!");
-        return;
-    }
-    // (Optional) Set an output URI. If this API is not called, the filter effect directly takes effect on the input URI.
-    errorCode = OH_ImageEffect_SetOutputUri(imageEffect, outputUri);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputUri fail!");
-        return;
-    }
-    ```
-    **Scenario 4: Set the texture input type.**
+   // Set an output native buffer (optional). If this API is not called, the filter effect directly takes effect on the input native buffer.
+   errorCode = OH_ImageEffect_SetOutputNativeBuffer(imageEffect, outputNativeBuffer);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputNativeBuffer fail!");
+   ```
 
-    In the texture input scenario, the GPU is used for rendering. In this scenario, the application needs to provide a valid OpenGL context environment, set parameters, and perform rendering operations in the correct environment.
-    ```c++
-    // Set the input texture ID.
-    errorCode = OH_ImageEffect_SetInputTextureId(imageEffect, inputTex, ColorSpaceName::SRGB);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetInputTextureId fail!");
-        return;
-    }
+   **Scenario 3: Set the URI input type.**
 
-    // Set the output texture ID. Note that the output texture ID cannot be the same as the input texture ID. Otherwise, rendering exceptions may occur.
-    errorCode = OH_ImageEffect_SetOutputTextureId(imageEffect, outputTex);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputTextureId fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_url](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Set an input URI.
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetInputUri(imageEffectPtr.get(), path.c_str());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetInputPixelMap fail! errorCode = %{public}d", errorCode);
 
-    **Scenario 5: Set the OHNativeWindow input type.**
+   // Set an output URI (optional). If this API is not called, the filter effect directly takes effect on the input URI.
+   errorCode = OH_ImageEffect_SetOutputUri(imageEffect, path.c_str());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputUri fail!");
+   ```
 
-    The following uses camera preview as an example to describe the scenario. The surface ID provided by the **XComponent** for camera preview streams can be converted into an OHNativeWindow instance at the native C++ layer.
+   **Scenario 4: Set the texture input type.**
 
-    For details about how to use the **XComponent**, see [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md).
+   Texture input uses the GPU for high-performance rendering. Provide a valid OpenGL context, and use it to set parameters and render. Include the EGL, OpenGL ES, and color space management headers, such as `#include <EGL/egl.h>`, `#include <GLES3/gl3.h>`, and `#include <native_color_space_manager/native_color_space_manager.h>`.
 
-    For details about how to use the native window module, see [OHNativeWindow](../../reference/apis-arkgraphics2d/capi-nativewindow.md).
+   Texture input is supported starting from API version 20. Create separate input and output textures, for example, by calling `glGenTextures`. Filters process GPU textures directly. Only filters that use texture buffers (`EFFECT_BUFFER_TYPE_TEXTURE`) for both input and output are supported, such as Brightness and Contrast. Exclude filters that require PixelMap information (such as Crop) and custom filters registered to use pixel buffers from the filter chain.
 
-    For details about how to use the camera, see [Camera Preview (C/C++)](../camera/native-camera-preview.md).
+   <!-- @[image_effect_texture_input](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Set the input texture ID.
+   errorCode = OH_ImageEffect_SetInputTextureId(imageEffect, inputTexture->GetName(), ColorSpaceName::SRGB);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetInputTextureId fail! errorCode = %{public}d", errorCode);
 
-    (1) Add an **XComponent** to the .ets file.
+   // Set the output texture ID. Use a different texture from the input to avoid rendering issues.
+   errorCode = OH_ImageEffect_SetOutputTextureId(imageEffect, outputTexture->GetName());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputTextureId fail!");
+   ```
 
-     ```ts
-     XComponent({ 
-         id: 'xcomponentId', 
-         type: 'surface',
-         controller: this.mXComponentController, 
-         libraryname: 'entry'
-     })
-     .onLoad(() => {
-         // Obtain the surface ID of the XComponent.
-         this.mSurfaceId = this.mXComponentController.getXComponentSurfaceId()
- 
-         // Obtain the input surface ID.
-         this.mSurfaceId = imageEffect.getSurfaceId(this.mSurfaceId)
- 
-         // Call the camera API to start preview and transfer the input surface ID to the camera framework.
-         // ...
+   **Scenario 5: Set the `OHNativeWindow` input type.**
+
+   The following uses camera preview as an example to describe the `OHNativeWindow` input scenario. The `SurfaceId` provided by the **XComponent** for camera preview streams can be converted into `OHNativeWindow` at the native C++ layer. A code example is provided below.
+
+   For details about how to use the **XComponent** module, see [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md).
+
+   For details about how to use the native window module, see [OHNativeWindow](../../reference/apis-arkgraphics2d/capi-nativewindow.md).
+
+   For details about how to use the camera, see [Camera Preview (C/C++)](../camera/native-camera-preview.md).
+
+   (1) Add an **XComponent** to `xxx.ets`.
+
+   <!-- @[image_effect_add_xcomponent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/ets/pages/ImageEditPage.ets) -->
+   ```ts
+   XComponent({
+     id: 'xcomponentId',
+     type: XComponentType.SURFACE,
+     controller: this.mXComponentController,
+     libraryname: 'entry'
+   })
+     .onLoad(async () => {
+       // Obtain the SurfaceId of the XComponent.
+       this.mSurfaceId = this.mXComponentController.getXComponentSurfaceId();
+       // Call the native API to obtain the input SurfaceId.
+       this.mSurfaceId = imageEffect.getSurfaceId(this.mSurfaceId);
+       // Call the camera API to start preview and transfer the obtained input SurfaceId to the camera framework.
+       this.startPreview(this.mSurfaceId);
      })
      .width('100%')
      .height('100%')
-     ```
+   ```
 
-    (2) Implement **imageEffect.getSurfaceId** at the native C++ layer.
+   (2) The following shows how **imageEffect.getSurfaceId** is implemented at the native C++ layer.
 
-     ```c++
-     // Create a NativeWindow instance based on the surface ID. Note that the instance must be released by calling OH_NativeWindow_DestoryNativeWindow when it is no longer needed.
-     uint64_t outputSurfaceId;
-     std::istrstream iss(outputSurfaceIdStr);
-     issue >> outputSurfaceId;
-     OHNativeWindow *outputNativeWindow = nullptr;
-     int32_t res = OH_NativeWindow_CreateNativeWindowFromSurfaceId(outputSurfaceId, &outputNativeWindow);
-    if (res != 0) {
-    	OH_LOG_ERROR(LOG_APP, "OH_NativeWindow_CreateNativeWindowFromSurfaceId fail!");
-        return;
-    }
-     
-     // Set an output surface.
-     ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetOutputSurface(imageEffect, outputNativeWindow);
-    if (res != 0) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputSurface fail!");
-        return;
-    }
-     // Obtain the input surface. Note that the obtained inputNativeWindow instance must be released by calling OH_NativeWindow_DestoryNativeWindow when it is no longer needed.
-     OHNativeWindow *inputNativeWindow = nullptr;
-     errorCode = OH_ImageEffect_GetInputSurface(imageEffect, &inputNativeWindow);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_GetInputSurface fail!");
-        return;
-     }
-     
-     // Obtain the surface ID from the inputNativeWindow instance.
-     uint64_t inputSurfaceId = 0;
-     res = OH_NativeWindow_GetSurfaceId(inputNativeWindow, &inputSurfaceId);
-    if (res != 0) {
-    	OH_LOG_ERROR(LOG_APP, "OH_NativeWindow_GetSurfaceId fail!");
-        return;
-     }
-     
-     // Convert the surface ID to a string and return the string.
-     std::string inputSurfaceIdStr = std::to_string(inputSurfaceId);
-     ```
+   <!-- @[image_effect_get_surface_id](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Create a NativeWindow based on the SurfaceId. Note that the created NativeWindow must be released by calling OH_NativeWindow_DestroyNativeWindow when it is no longer needed.
+   uint64_t outputSurfaceId;
+   std::istrstream iss(surfaceId.c_str());
+   iss >> outputSurfaceId;
+   LOG_I("outputSurfaceId %{public}llu", outputSurfaceId);
+   OHNativeWindow *outputNativeWindow = nullptr;
+   int32_t res = OH_NativeWindow_CreateNativeWindowFromSurfaceId(outputSurfaceId, &outputNativeWindow);
+   CHECK_AND_RETURN_RET_LOG(res == 0, result, "OH_NativeWindow_CreateNativeWindowFromSurfaceId fail!");
+
+   OH_ImageEffect *imageEffect = OH_ImageEffect_Create("imageEdit");
+   CHECK_AND_RETURN_RET_LOG(imageEffect != nullptr, result, "OH_ImageEffect_Create fail!");
+
+   ImageEffect_Any runningType;
+   runningType.dataType = ImageEffect_DataType::EFFECT_DATA_TYPE_INT32;
+   runningType.dataValue.int32Value = 1;
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_Configure(imageEffect, "runningType", &runningType);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_Configure fail!");
+
+   // Set the output display surface.
+   errorCode = OH_ImageEffect_SetOutputSurface(imageEffect, outputNativeWindow);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputSurface fail!");
+
+   // Obtain the input surface. Note that the obtained inputNativeWindow must be released by calling OH_NativeWindow_DestroyNativeWindow when it is no longer needed.
+   OHNativeWindow *inputNativeWindow = nullptr;
+   errorCode = OH_ImageEffect_GetInputSurface(imageEffect, &inputNativeWindow);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_GetInputSurface fail!");
+
+   ImageEdit::imageEffect_ = imageEffect;
+
+   // Obtain the SurfaceId from the input NativeWindow.
+   uint64_t inputSurfaceId = 0;
+   res = OH_NativeWindow_GetSurfaceId(inputNativeWindow, &inputSurfaceId);
+   CHECK_AND_RETURN_RET_LOG(res == 0, result, "OH_NativeWindow_GetSurfaceId fail!");
+
+   OH_NativeWindow_DestroyNativeWindow(outputNativeWindow);
+   OH_NativeWindow_DestroyNativeWindow(inputNativeWindow);
+
+   std::string inputSurfaceIdStr = std::to_string(inputSurfaceId);
+   ```
 
 4. Start the image effector.
 
-    ```c++
-    // Start the image effector.
-    errorCode = OH_ImageEffect_Start(imageEffect);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_Start fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   errorCode = OH_ImageEffect_Start(imageEffectPtr.get());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_Start fail! errorCode = %{public}d", errorCode);
+   ```
 
-5. (Optional) Stop the image effector. This operation is required only in the input surface scenario.
+5. Stop the image effect (optional, available only in the input surface scenario).
 
-    ```c++
-    // Stop the image effector.
-    errorCode = OH_ImageEffect_Stop(imageEffect);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_Stop fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Stop the image effector.
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_Stop(imageEffect);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result, "OH_ImageEffect_Stop fail!");
+   ```
 
-6. (Optional) Serialize the image effector.
+6. Serialize the image effector (optional).
 
-    ```c++
-    char *info = nullptr;
-    errorCode = OH_ImageEffect_Save(imageEffect, &info);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_Save fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_save](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Serialize the image effect (optional).
+   char *imageinfo = nullptr;
+   errorCode = OH_ImageEffect_Save(imageEffect, &imageinfo);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result, "OH_ImageEffect_Save fail!");
+   ```
 
-7. Destroy the ImageEffect instance.
+7. Destroy the image effector instance.
 
-    ```c++
-    // Release the ImageEffect instance.
-    errorCode = OH_ImageEffect_Release(imageEffect);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_Release fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_Release(imageEffect);
+   CHECK_AND_RETURN_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, "OH_ImageEffect_Release fail!");
+   ```
 
 ### Customizing a Filter
 
-To implement and register a custom filter, perform the following steps:
+The following steps describe how to implement and register a custom filter:
 
-1. Define **ImageEffect_FilterDelegate**.
+1. Define `ImageEffect_FilterDelegate`.
 
-    ```c++
-    // Image information struct.
-    struct EffectBufferInfo {
-        void *addr = nullptr;
-        int32_t width = 0;
-        int32_t height = 0;
-        int32_t rowSize = 0;
-        ImageEffect_Format format = ImageEffect_Format::EFFECT_PIXEL_FORMAT_UNKNOWN;
-    };
+   <!-- @[image_effect_buffer_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Image information struct.
+   struct EffectBufferInfo {
+       void *addr = nullptr;
+       int32_t width = 0;
+       int32_t height = 0;
+       int32_t rowSize = 0;
+       ImageEffect_Format format = ImageEffect_Format::EFFECT_PIXEL_FORMAT_UNKNOWN;
+   };
+   ```
 
-    // Implement a custom filter.
-    ImageEffect_FilterDelegate filterDelegate = {
-        .setValue = [](OH_EffectFilter *filter, const char *key, const ImageEffect_Any *value) {
-            // Verify the parameters. If the verification is successful, true is returned. Otherwise, false is returned.
-            // ...
-            return true;
-        },
-        .render = [](OH_EffectFilter *filter, OH_EffectBufferInfo *info, OH_EffectFilterDelegate_PushData pushData) {
-            return Render(filter, info, pushData);
-        },
-        .save = [](OH_EffectFilter *filter, char **info) {
-            // Obtain the custom filter parameter. In this example, Brightness is the key of the custom filter.
-            ImageEffect_Any value;
-            ImageEffect_ErrorCode errorCode = OH_EffectFilter_GetValue(filter, "Brightness", &value);
-            if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    			OH_LOG_ERROR(LOG_APP, "OH_EffectFilter_GetValue fail!");
-        		return false;
-    		}
-            
-            // Generate a key-value pair.
-            json values;
-            values["Brightness"] = value.dataValue.floatValue;         
-            json root;
-            root["name"] = "CustomBrightness";
-            root["values"] = values;
-        
-        　　 // Convert the JSON object into the string infoStr.
-            // ...
+   <!-- @[image_effect_custom_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Implement a custom filter.
+   delegateBrightness = {
+       .setValue =
+           [](OH_EffectFilter *filter, const char *key, const ImageEffect_Any *value) {
+               // Verify the parameters. If the verification is successful, true is returned. Otherwise, false is returned.
+               if (value->dataValue.floatValue >= DATA_VALUE_MIN && value->dataValue.floatValue <= DATA_VALUE_MAX) {
+                   return true;
+               } else {
+                   return false;
+               }
+           },
+       .render = [](OH_EffectFilter *filter, OH_EffectBufferInfo *info,
+                    OH_EffectFilterDelegate_PushData pushData) { return RenderBrightness(filter, info, pushData); },
+       .save = SaveFilterBrightness,
+       .restore = [](const char *info) -> OH_EffectFilter * {
+           // Create an OH_EffectFilter instance. In this example, "CustomBrightness" is the name of the custom filter.
+           OH_EffectFilter *filter = OH_EffectFilter_Create("CustomBrightness");
+           CHECK_AND_RETURN_RET_LOG(filter != nullptr, nullptr, "OH_EffectFilter_Create fail!");
+           // Parse the JSON string info to obtain the key and value.
+           std::map<std::string, std::string> parsedJson = Json::Parse(info);
+           if (parsedJson.find("values") != parsedJson.end()) {
+               std::string valuesStr = parsedJson["values"];
+               std::map<std::string, std::string> valuesJson = Json::Parse(valuesStr);
+               if (valuesJson.find("brightness") != valuesJson.end()) {
+                   float brightness =
+                       std::stof(valuesJson["brightness"].substr(1, valuesJson["brightness"].size() - 2));
+                   ImageEffect_Any value;
+                   value.dataType = ImageEffect_DataType::EFFECT_DATA_TYPE_FLOAT;
+                   value.dataValue.floatValue = brightness;
+                   // Set the filter parameter to value, which is parsed from the JSON in info.
+                   LOG_E("brightness value: %{public}f ", value.dataValue.floatValue);
+                   ImageEffect_ErrorCode errorCode = OH_EffectFilter_SetValue(filter, "brightness", &value);
+                   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, nullptr,
+                                            "OH_EffectFilter_SetValue fail!");
+               }
+           }
+           return filter;
+       }};
+   ```
 
-            // Assign a serialized string address to *info.
-            *info = infoStr;
-            return true;
-        },
-        .restore = [](const char *info) {
-            // Create an OH_EffectFilter instance, in which CustomBrightness is the name of the custom filter.
-            OH_EffectFilter *filter = OH_EffectFilter_Create("CustomBrightness");
-            // Parse the JSON string info to obtain the key and value.
-            // ...
-        
-            // Set a filter parameter. value is the parameter parsed based on the JSON string in info.
-            ImageEffect_ErrorCode errorCode = OH_EffectFilter_SetValue(filter, "Brightness", &value);
-            
-            // ...
-            return filter;
-        }
-    };
-    ```
+   The **Render** API can be implemented in the following two scenarios.
 
-    You can implement the **Render** API in two scenarios.
+   **Scenario 1: The custom algorithm can directly modify the pixel data in `info` (for example, the brightness adjustment filter).**
 
-    **Scenario 1: The custom algorithm can directly modify the pixel data in info (for example, the brightness filter).**
+   <!-- @[image_effect_render_brightness](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   bool RenderBrightness(OH_EffectFilter *filter, OH_EffectBufferInfo *info, OH_EffectFilterDelegate_PushData pushData)
+   {
+       // Obtain image details.
+       EffectBufferInfo inputBufferInfo;
+       OH_EffectBufferInfo_GetAddr(info, &inputBufferInfo.addr);
+       OH_EffectBufferInfo_GetWidth(info, &inputBufferInfo.width);
+       OH_EffectBufferInfo_GetHeight(info, &inputBufferInfo.height);
+       OH_EffectBufferInfo_GetRowSize(info, &inputBufferInfo.rowSize);
+       OH_EffectBufferInfo_GetEffectFormat(info, &inputBufferInfo.format);
 
-    ```c++
-    bool Render(OH_EffectFilter *filter, OH_EffectBufferInfo *info, OH_EffectFilterDelegate_PushData pushData)
-    {
-        // Obtain the image information.
-        EffectBufferInfo inputBufferInfo;
-        OH_EffectBufferInfo_GetAddr(info, &inputBufferInfo.addr);
-        OH_EffectBufferInfo_GetWidth(info, &inputBufferInfo.width);
-        OH_EffectBufferInfo_GetHeight(info, &inputBufferInfo.height);
-        OH_EffectBufferInfo_GetRowSize(info, &inputBufferInfo.rowSize);
-        OH_EffectBufferInfo_GetEffectFormat(info, &inputBufferInfo.format);
+       // Call the custom filter algorithm.
+       ApplyCustomBrightnessAlgo(filter, inputBufferInfo);
 
-        // Invoke the custom filter algorithm.
-        ApplyCustomAlgo(inputBufferInfo);
+       // After editing is complete, call pushData to directly pass the original image.
+       pushData(filter, info);
+       return true;
+   }
+   ```
 
-        // After the editing is complete, call pushData to directly transfer the original image.
-        pushData(filter, info);
-        return true;
-    }
-    ```
+   **Scenario 2: The custom algorithm cannot directly modify the pixel data in `info` (for example, the crop filter).**
 
-    **Scenario 2: The custom algorithm cannot directly modify the pixel data in info (for example, the crop filter).**
-
-    ```c++
-    bool Render(OH_EffectFilter *filter, OH_EffectBufferInfo *info, OH_EffectFilterDelegate_PushData pushData)
-    {
-        // Obtain the image information.
-        EffectBufferInfo inputBufferInfo;
-        OH_EffectBufferInfo_GetAddr(info, &inputBufferInfo.addr);
-        OH_EffectBufferInfo_GetWidth(info, &inputBufferInfo.width);
-        OH_EffectBufferInfo_GetHeight(info, &inputBufferInfo.height);
-        OH_EffectBufferInfo_GetRowSize(info, &inputBufferInfo.rowSize);
-        OH_EffectBufferInfo_GetEffectFormat(info, &inputBufferInfo.format);
-
-        // Create output pixel information.
-        EffectBufferInfo outputBufferInfo = CreateOutputBufferInfo(inputBufferInfo);
-
-        // Invoke the custom filter algorithm.
-        ApplyCustomAlgo(inputBufferInfo, outputBufferInfo);
-
-        // Generate outputOhInfo.
-        OH_EffectBufferInfo *outputOhInfo = OH_EffectBufferInfo_Create();
-        OH_EffectBufferInfo_SetAddr(outputOhInfo, outputBufferInfo.addr);
-        OH_EffectBufferInfo_SetWidth(outputOhInfo, outputBufferInfo.width);
-        OH_EffectBufferInfo_SetHeight(outputOhInfo, outputBufferInfo.height);
-        OH_EffectBufferInfo_SetRowSize(outputOhInfo, outputBufferInfo.rowSize);
-        OH_EffectBufferInfo_SetEffectFormat(outputOhInfo, outputBufferInfo.format);
-
-        // Call pushData to transfer outputOhInfo after editing.
-        pushData(filter, outputOhInfo);
-
-        // Release resources.
-        OH_EffectBufferInfo_Release(outputOhInfo);
-        ReleaseOutputBuffer(outputBufferInfo.addr);
-
-        return true;
-    }
-    ```
+   <!-- @[image_effect_render_crop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   bool RenderCrop(OH_EffectFilter *filter, OH_EffectBufferInfo *info, OH_EffectFilterDelegate_PushData pushData)
+   {
+       // Obtain image details.
+       EffectBufferInfo inputBufferInfo;
+       OH_EffectBufferInfo_GetAddr(info, &inputBufferInfo.addr);
+       OH_EffectBufferInfo_GetWidth(info, &inputBufferInfo.width);
+       OH_EffectBufferInfo_GetHeight(info, &inputBufferInfo.height);
+       OH_EffectBufferInfo_GetRowSize(info, &inputBufferInfo.rowSize);
+       OH_EffectBufferInfo_GetEffectFormat(info, &inputBufferInfo.format);
+   
+       // Create output pixel information.
+       EffectBufferInfo outputBufferInfo;
+   
+       // Call the custom filter algorithm.
+       ApplyCustomCropAlgo(filter, inputBufferInfo, outputBufferInfo);
+   
+       // Generate outputOhInfo.
+       OH_EffectBufferInfo *outputOhInfo = OH_EffectBufferInfo_Create();
+       OH_EffectBufferInfo_SetAddr(outputOhInfo, outputBufferInfo.addr);
+       OH_EffectBufferInfo_SetWidth(outputOhInfo, outputBufferInfo.width);
+       OH_EffectBufferInfo_SetHeight(outputOhInfo, outputBufferInfo.height);
+       OH_EffectBufferInfo_SetRowSize(outputOhInfo, outputBufferInfo.rowSize);
+       OH_EffectBufferInfo_SetEffectFormat(outputOhInfo, outputBufferInfo.format);
+   
+       // After editing is complete, call pushData to pass outputOhInfo.
+       pushData(filter, outputOhInfo);
+   
+       // Release resources.
+       OH_EffectBufferInfo_Release(outputOhInfo);
+   
+       return true;
+   }
+   ```
 
 2. Generate custom filter information.
 
-    ```c++
-    // Create an OH_EffectFilterInfo instance.
-    OH_EffectFilterInfo *customFilterInfo = OH_EffectFilterInfo_Create();
-    if (customFilterInfo ==nullptr) {
-    	OH_LOG_ERROR(LOG_APP, "OH_EffectFilter_GetValue fail!");
-        return;
-    }
-    
-    // Set the name of the custom filter.
-    OH_EffectFilterInfo_SetFilterName(customFilterInfo, "CustomBrightness");
-    
-    // Set the buffer types supported by the custom filter.
-    ImageEffect_BufferType bufferTypeArray[] = { ImageEffect_BufferType::EFFECT_BUFFER_TYPE_PIXEL };
-    OH_EffectFilterInfo_SetSupportedBufferTypes(customFilterInfo, sizeof(bufferTypeArray) / sizeof(ImageEffect_BufferType), bufferTypeArray);
-    
-    // Set the pixel formats supported by the custom filter.
-    ImageEffect_Format formatArray[] = { ImageEffect_Format::EFFECT_PIXEL_FORMAT_RGBA8888 };
-    OH_EffectFilterInfo_SetSupportedFormats(customFilterInfo, sizeof(formatArray) / sizeof(ImageEffect_Format), formatArray);
-    ```
+   <!-- @[image_effect_create_custom_filter_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   // Create an OH_EffectFilterInfo instance.
+   OH_EffectFilterInfo *customFilterInfo = OH_EffectFilterInfo_Create();
+   CHECK_AND_RETURN_RET_LOG(customFilterInfo != nullptr, result, "OH_EffectFilterInfo_Create fail!");
+   // Set the custom filter name.
+   OH_EffectFilterInfo_SetFilterName(customFilterInfo, "CustomBrightness");
+   // Set the memory types supported by the custom filter.
+   ImageEffect_BufferType bufferTypeArray[] = {ImageEffect_BufferType::EFFECT_BUFFER_TYPE_PIXEL};
+   OH_EffectFilterInfo_SetSupportedBufferTypes(customFilterInfo,
+       sizeof(bufferTypeArray) / sizeof(ImageEffect_BufferType), bufferTypeArray);
+   // Set the pixel formats supported by the custom filter.
+   ImageEffect_Format formatArray[] = {ImageEffect_Format::EFFECT_PIXEL_FORMAT_RGBA8888};
+   OH_EffectFilterInfo_SetSupportedFormats(customFilterInfo,
+       sizeof(formatArray) / sizeof(ImageEffect_Format), formatArray);
+   ```
 
-3. Register **ImageEffect_FilterDelegate** with the image effector.
+3. Register `ImageEffect_FilterDelegate` with the image effector.
 
-    ```c++
-    // Register the custom filter.
-    ImageEffect_ErrorCode errorCode = OH_EffectFilter_Register(customFilterInfo, &filterDelegate);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_EffectFilter_Register fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_custom_filter_register](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   ImageEffect_ErrorCode errorCode = OH_EffectFilter_Register(customFilterInfo, &delegateBrightness);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_EffectFilter_Register fail! errorCode = %{public}d", errorCode);
+   ```
 
-### Using a System Defined Filter
+### Applying a Single Filter with EffectFilter
 
 1. Create a filter.
 
-    ```c++
-    // Create a filter, for example, a contrast filter.
-    OH_EffectFilter *filter = OH_EffectFilter_Create(OH_EFFECT_CONTRAST_FILTER);
-    ```
+   <!-- @[image_effect_create_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   // Create a filter. For example, create a contrast effector.
+   OH_EffectFilter *filter = OH_EffectFilter_Create(filterName);
+   CHECK_AND_RETURN_LOG(filter != nullptr, "OH_EffectFilter_Create fail!");
+   ```
 
 2. Set a filter parameter.
 
-    ```c++
-    // Set a filter parameter. For example, set the intensity to 50.
-    ImageEffect_Any value = {.dataType = ImageEffect_DataType::EFFECT_DATA_TYPE_FLOAT, .dataValue.floatValue = 50.f};
-    ImageEffect_ErrorCode errorCode = OH_EffectFilter_SetValue(filter, OH_EFFECT_FILTER_INTENSITY_KEY, &value);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_EffectFilter_SetValue fail!");
-        return;
-    }
-    ```
+   <!-- @[image_effect_set_filter_value](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   // Set the filter strength to the value passed in.
+   ImageEffect_Any value;
+   value.dataType = ImageEffect_DataType::EFFECT_DATA_TYPE_FLOAT;
+   value.dataValue.floatValue = static_cast<float>(filterValue);
+   ImageEffect_ErrorCode errorCode = OH_EffectFilter_SetValue(filter, OH_EFFECT_FILTER_INTENSITY_KEY, &value);
+   CHECK_AND_RETURN_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, "OH_EffectFilter_SetValue fail!");
+   ```
 
 3. Make the filter take effect.
 
-    ```c++
-    // Start rendering with the filter.
-    errorCode = OH_EffectFilter_Render(filter, inputPixelmap, outputPixelmap);
-    ```
+   <!-- @[image_effect_filter_render](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   
+   ``` C++
+   // Make the filter take effect.
+   errorCode = OH_EffectFilter_Render(filter, inputPixelmap, outputPixelmap);
+   CHECK_AND_RETURN_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, "OH_EffectFilter_Render fail!");
+   ```
 
 4. Destroy the filter instance.
 
-    ```c++
-    // Destroy the filter instance.
-    errorCode = OH_EffectFilter_Release(filter);
-    ```
+   <!-- @[image_effect_filter_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+   ```c++
+   // Destroy the filter instance.
+   errorCode = OH_EffectFilter_Release(filter);
+   CHECK_AND_RETURN_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, "OH_EffectFilter_Release fail!");
+   ```
 
-### Query Capabilities
+### Querying Capabilities
 
 - Query filter information based on the filter name.
 
-    ```c++
-    // Create an OH_EffectFilterInfo instance.
-    OH_EffectFilterInfo *filterInfo = OH_EffectFilterInfo_Create();
-    if (filterInfo == nullptr) {
-    	OH_LOG_ERROR(LOG_APP, "OH_EffectFilterInfo_Create fail!");
-        return;
-    }
+  <!-- @[image_effect_lookup_filter_info_by_name](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+  ```c++
+  OH_EffectFilterInfo *filterInfo = OH_EffectFilterInfo_Create();
+  // Example: Pass nullptr as format to obtain the size of OH_Formats.
+  ImageEffect_ErrorCode errorCode = OH_EffectFilter_LookupFilterInfo(filterName.c_str(), filterInfo);
+  CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                           "OH_EffectFilter_LookupFilterInfo fail! errorCode = %{public}d", errorCode);
 
-    // Query the filter information based on the filter name.
-    ImageEffect_ErrorCode errorCode = OH_EffectFilter_LookupFilterInfo(OH_EFFECT_BRIGHTNESS_FILTER, filterInfo);
-    if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-    	OH_LOG_ERROR(LOG_APP, "OH_EffectFilter_LookupFilterInfo fail!");
-        return;
-    }
+  char *name = nullptr;
+  OH_EffectFilterInfo_GetFilterName(filterInfo, &name);
 
-    // Obtain the filter name from the filter information.
-    char *name = nullptr;
-    OH_EffectFilterInfo_GetFilterName(filterInfo, &name);
+  uint32_t supportedBufferTypesCount = 0;
+  ImageEffect_BufferType *bufferTypeArray = nullptr;
+  OH_EffectFilterInfo_GetSupportedBufferTypes(filterInfo, &supportedBufferTypesCount, &bufferTypeArray);
 
-    // Obtain the supported buffer types.
-    uint32_t supportedBufferTypesCnt = 0;
-    ImageEffect_BufferType *bufferTypeArray = nullptr;
-    OH_EffectFilterInfo_GetSupportedBufferTypes(filterInfo, &supportedBufferTypesCnt, &bufferTypeArray);
+  uint32_t supportedFormatsCount = 0;
+  ImageEffect_Format *formatArray = nullptr;
+  OH_EffectFilterInfo_GetSupportedFormats(filterInfo, &supportedFormatsCount, &formatArray);
 
-    // Obtain the supported pixel formats.
-    uint32_t supportedFormatsCnt = 0;
-    ImageEffect_Format *formatArray = nullptr;
-    OH_EffectFilterInfo_GetSupportedFormats(filterInfo, supportedFormatsCnt, &formatArray);
+  LOG_I("LookupFilterInfo: name=%{public}s, bufferTypesCount=%{public}d, formatsCount=%{public}d", name,
+        supportedBufferTypesCount, supportedFormatsCount);
 
-    // Destroy the OH_EffectFilterInfo instance.
-    OH_EffectFilterInfo_Release(filterInfo);
-    ```
+  std::string infoStr = CommonUtils::EffectInfoToString(filterInfo);
+  LOG_I("LookupFilterInfo:%{public}s", infoStr.c_str());
+  status = napi_create_string_utf8(env, infoStr.c_str(), strlen(infoStr.c_str()), &result);
+  CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_create_string_utf8 fail!");
+
+  OH_EffectFilterInfo_Release(filterInfo);
+  ```
 
 - Query filters that meet given conditions.
 
-    ```c++
-    // Query all filters. Resources need to be released.
-    ImageEffect_FilterNames *filterNames = OH_EffectFilter_LookupFilters("Default");
-    
-    // ...
-    
-    // Release virtual memory resources by filter names.
-    OH_EffectFilter_ReleaseFilterNames();
-    ```
+  <!-- @[image_effect_lookup_filter_info_by_condition](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
+  ```c++
+  ImageEffect_FilterNames *filterNames = OH_EffectFilter_LookupFilters(key);
+  CHECK_AND_RETURN_RET_LOG(filterNames != nullptr, result, "OH_EffectFilter_LookupFilters fail!");
+
+  std::string res = "size: " + std::to_string(filterNames->size) + std::string(", name: ");
+  for (int i = 0; i < filterNames->size; i++) {
+      res += filterNames->nameList[i];
+      if (i < filterNames->size - 1) {
+          res += " | ";
+      }
+  }
+  status = napi_create_string_utf8(env, res.c_str(), res.size(), &result);
+  // Release the virtual memory resources occupied by FilterNames.
+  OH_EffectFilter_ReleaseFilterNames();
+  ```
+
+## Samples
+
+The following sample is available for ImageEffect development:
+
+- [ImageEffect (API12)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/ImageEffect)
 
 <!--no_check-->

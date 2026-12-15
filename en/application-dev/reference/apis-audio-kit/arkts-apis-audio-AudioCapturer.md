@@ -1,12 +1,11 @@
 # Interface (AudioCapturer)
-
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a560ca455272b87c773fafec048564b7357cd71d translatedAt=2026-08-10T01:22:21.301Z pushedAt=2026-08-10T02:59:26.429Z -->
+<!-- md-trans-meta sourceCommit=349e692a7960f5fd0dc486c2565b26bc6ba234fa translatedAt=2026-12-11T09:56:46.775Z pushedAt=2026-12-11T10:45:54.802Z nl=1 -->
 
 This interface provides APIs for audio capture.
 
@@ -68,6 +67,7 @@ audioCapturer.getCapturerInfo((err: BusinessError, capturerInfo: audio.AudioCapt
   }
 });
 ```
+
 
 ## getCapturerInfo<sup>8+</sup>
 
@@ -330,6 +330,7 @@ audioCapturer.start((err: BusinessError) => {
 });
 ```
 
+
 ## start<sup>8+</sup>
 
 start(): Promise<void\>
@@ -421,6 +422,7 @@ audioCapturer.stop((err: BusinessError) => {
 });
 ```
 
+
 ## stop<sup>8+</sup>
 
 stop(): Promise<void\>
@@ -478,6 +480,7 @@ audioCapturer.release((err: BusinessError) => {
 });
 ```
 
+
 ## release<sup>8+</sup>
 
 release(): Promise<void\>
@@ -502,9 +505,10 @@ audioCapturer.release().then(() => {
   console.info('AudioFrameworkRecLog: Capturer release : SUCCESS');
   console.info(`AudioFrameworkRecLog: AudioCapturer : STATE : ${audioCapturer.state}`);
 }).catch((err: BusinessError) => {
-  console.error(`AudioFrameworkRecLog: Capturer stop: ERROR: ${err}`);
+  console.error(`AudioFrameworkRecLog: Capturer release: ERROR: ${err}`);
 });
 ```
+
 
 ## getAudioTime<sup>8+</sup>
 
@@ -939,7 +943,6 @@ audioCapturer.on('inputDeviceChange', (deviceChangeInfo: audio.AudioDeviceDescri
   console.info(`inputDevice deviceType: ${deviceChangeInfo[0].deviceType}`);
 });
 ```
-
 ## off('inputDeviceChange')<sup>11+</sup>
 
 off(type: 'inputDeviceChange', callback?: Callback\<AudioDeviceDescriptors>): void
@@ -1119,7 +1122,7 @@ audioCapturer.off('markReach', markReachCallback);
 
 on(type: 'periodReach', frame: number, callback: Callback&lt;number&gt;): void
 
-Subscribes to the period reached event, which is triggered each time the number of frames captured reaches the value of the **frame** parameter. In other words, the information is reported periodically. This API uses an asynchronous callback to return the result.
+Listens for the period reach event (triggered when the captured frame count reaches the value of the **frame** parameter, that is, information is reported periodically). This API uses an asynchronous callback.
 
 If **frame** is set to **10**, information is reported every 10 frames collected (for example, the 10th frame, the 20th frame, the 30th frame, and so on).
 
@@ -1420,7 +1423,7 @@ Sets whether to [mute the current audio recording stream when an audio interrupt
 
 | Name    | Type            | Mandatory  | Description                                                     |
 | ---------- |---------------- | ------ |---------------------------------------------------------|
-| muteWhenInterrupted | boolean  | Yes | Whether to mute the current audio recording stream during an audio interruption. **true** to mute, **false** otherwise.|
+| muteWhenInterrupted | boolean  | Yes  | Sets whether to enable the mute interruption mode for the current recording audio stream. The value true means enabled, and false means disabled, keeping the default interruption mode. |
 
 **Return value**
 
@@ -1641,14 +1644,13 @@ Sets the noise reduction mode of the current recording stream. You are advised t
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+For details about the following error codes, see [Audio error codes](errorcode-audio.md).
 
 | ID | Error Message |
 | ------- | --------------------------------------------|
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 6800101 | Parameter verification failed. |
 | 6800103 | Illegal state, audio capturer is in running or released state. |
-| 6800104 | The set mode is not supported. |
+| 6800104 | The setted mode is not supported. |
 | 6800301 | Audio server process died. |
 
 **Example**
@@ -1737,5 +1739,139 @@ try {
 } catch (err) {
   let error = err as BusinessError;
   console.error(`getSupportedNoiseReductionModes failed. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## NoiseReductionModeChangeReason
+
+Enumerates the noise reduction mode change reasons.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Capturer
+
+| Name | Value | Description |
+| :--- | :--- | :--- |
+| USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER | 0 | The user manually switches the noise reduction mode through the system recording control panel, causing a noise reduction mode change. |
+| APP_SETTING | 1 | The application calls the [setNoiseReductionMode](#setnoisereductionmode) API to set the noise reduction mode, causing a noise reduction mode change. |
+| DEVICE_CHANGE | 2 | An audio input device change causes a noise reduction mode change. |
+| STREAM_CONCURRENCY | 3 | A concurrent recording stream conflict causes a noise reduction mode change. |
+
+## NoiseReductionModeChangeInfo
+
+Describes the noise reduction mode change information. This API serves as the callback parameter of [onNoiseReductionModeChanged](#onnoisereductionmodechanged).
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Capturer
+
+| Name | Type | Read-Only | Optional | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| reason | [NoiseReductionModeChangeReason](#noisereductionmodechangereason) | No | No | Reason for the noise reduction mode change. |
+| noiseReductionMode | [NoiseReductionMode](arkts-apis-audio-e.md#noisereductionmode) | No | No | Current noise reduction mode. The default value is [NoiseReductionMode.FIDELITY](arkts-apis-audio-e.md#noisereductionmode). |
+
+## onNoiseReductionModeChanged
+
+onNoiseReductionModeChanged(callback: Callback&lt;NoiseReductionModeChangeInfo&gt;): void
+
+Subscribes to the noise reduction mode change event, which is triggered when the noise reduction mode of the audio capturer changes. The change may be triggered by the user switching through the system recording control panel, by the application calling the [setNoiseReductionMode](#setnoisereductionmode) API, or by the system adjusting the noise reduction mode due to a device change or a recording stream concurrent conflict. For details, see [NoiseReductionModeChangeReason](#noisereductionmodechangereason).
+
+**Since:** 26.1.0
+
+**Use scenarios:** This API applies to scenarios where the application needs to perceive the noise reduction mode change in real time, such as [SOURCE_TYPE_LIVE](arkts-apis-audio-e.md#sourcetype8) live streaming, [SOURCE_TYPE_MIC](arkts-apis-audio-e.md#sourcetype8) recording, [SOURCE_TYPE_CAMCORDER](arkts-apis-audio-e.md#sourcetype8) video recording, [SOURCE_TYPE_VOICE_COMMUNICATION](arkts-apis-audio-e.md#sourcetype8) VoIP, and [SOURCE_TYPE_VOICE_MESSAGE](arkts-apis-audio-e.md#sourcetype8) voice message. After the application perceives the noise reduction mode change, it can decide whether to disable the noise reduction algorithm superimposed by the application as needed, so as to achieve the best end-to-end overall noise reduction experience.
+
+**Constraints:** For multiple subscriptions, if the different callback objects are subscribed to, all callback functions are recorded and invoked in the order of subscription. Do not call AudioCapturer APIs in the callback.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Capturer
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| :--- | :--- | :--- | :--- |
+| callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | Yes | Callback used to return the change information and change reason. |
+
+**Example**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError, Callback } from '@kit.BasicServicesKit';
+
+let audioCapturer: audio.AudioCapturer | undefined = undefined;
+// Note: audioCapturer must be initialized through createAudioCapturer before use.
+
+// Save the callback reference for later unsubscription.
+let noiseReductionCallback: Callback<audio.NoiseReductionModeChangeInfo> = (info: audio.NoiseReductionModeChangeInfo) => {
+  console.info(`Noise reduction mode changed: mode=${info.noiseReductionMode}, reason=${info.reason}`);
+  switch (info.reason) {
+    case audio.NoiseReductionModeChangeReason.USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER:
+      console.info('User changed mode via system record controller panel');
+      break;
+    case audio.NoiseReductionModeChangeReason.DEVICE_CHANGE:
+      console.info('Device changed, consider disabling app-side noise reduction');
+      break;
+    case audio.NoiseReductionModeChangeReason.STREAM_CONCURRENCY:
+      console.info('Stream concurrency detected, mode may be degraded');
+      break;
+    default:
+      break;
+  }
+};
+
+try {
+  audioCapturer.onNoiseReductionModeChanged(noiseReductionCallback);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to register noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## offNoiseReductionModeChanged
+
+offNoiseReductionModeChanged(callback?: Callback&lt;NoiseReductionModeChangeInfo&gt;): void
+
+Unsubscribes from the noise reduction mode change event.
+
+**Since:** 26.1.0
+
+**Usage scenarios:** Called when the application no longer needs to perceive noise reduction mode changes.
+
+**Usage constraint:** If the **callback** parameter is passed in, only the callback specified by the parameter is unregistered; otherwise, all registered callbacks for noise reduction mode changes are unregistered.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Capturer
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| :--- | :--- | :--- | :--- |
+| callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | No | Callback to unregister. If this parameter is not set, all registered callbacks are unregistered. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Note: audioCapturer must be initialized through createAudioCapturer before use.
+// Cancel the specified callback (use the callback reference saved during on registration).
+try {
+  audioCapturer.offNoiseReductionModeChanged(noiseReductionCallback);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to unregister noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+}
+
+// Unregister all registered callbacks.
+try {
+  audioCapturer.offNoiseReductionModeChanged();
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to unregister all noise reduction mode change callbacks. Code: ${error.code}, message: ${error.message}`);
 }
 ```

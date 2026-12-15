@@ -10,6 +10,8 @@
 
 Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和将DLP文件解密还原成原始明文文件的能力。应用无需自定义加密文件格式，只需使用OpenHarmony提供的DLP文件生成和解密能力来对敏感文件实现加密保护。
 
+<!--RP1--><!--RP1End-->
+
 ## 开发步骤
 
 1. 接口所需模块导入。 
@@ -30,7 +32,7 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
     <!-- @[dlp_generateDlpFileForEnterprise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async generateDlpFileForEnterprise() {
+    async generateDlpFileForEnterpriseExample() {
       let fileName: string = 'test.txt';
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {
@@ -85,8 +87,8 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
     <!-- @[dlp_decryptDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async decryptDlpFile() {
-      let fileName = 'test.pptx.dlp';
+    async decryptDlpFileExample() {
+      let fileName = 'test.txt.dlp';
     
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {

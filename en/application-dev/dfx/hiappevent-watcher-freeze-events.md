@@ -1,12 +1,11 @@
 # Application Freeze Event Overview
-
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
 <!--Owner: @Chenyufan466765692-->
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=85aa562299b7054dce3d0e6b2f6a7c9f2482e25f translatedAt=2026-07-30T09:20:53.474Z pushedAt=2026-07-30T12:32:10.712Z -->
+<!-- md-trans-meta sourceCommit=9e2280a3f9b5c2b20c414da60f2338378e8242c4 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 ## Overview
 
@@ -46,19 +45,27 @@ You can enable page transition log collection for app freeze events by setting p
 
 **Parameter Setting Example**
 
-```ts
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog, hiAppEvent } from '@kit.PerformanceAnalysisKit';
+Import the required modules.
 
+<!-- @[AppfreezeConfig_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
+```
+
+<!-- @[SetAppfreeze_Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
 let policy: hiAppEvent.EventPolicy = {
-    "appFreezePolicy" : {
-      "pageSwitchLogEnable": true // Enable page transition log.
+    'appFreezePolicy' : {
+        'pageSwitchLogEnable': true // Enable page switch logging.
     }
 };
 hiAppEvent.configEventPolicy(policy).then(() => {
-    hilog.info(0x0000, 'hiAppEvent', `Set crash config policy successfully.`);
+    hilog.info(0x0000, 'testTag', `Set appfreeze config policy successfully.`);
 }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'hiAppEvent', `Failed to set crash config policy. code: ${err.code}, message: ${err.message}`);
+    hilog.error(0x0000, 'testTag', `Failed to set appfreeze config policy. code: ${err.code}, message: ${err.message}`);
 });
 ```
 
@@ -148,15 +155,15 @@ For details, see [JS hybrid stack frame](cppcrash-guidelines.md#common-faults).
 
 | Name| Type| Description|
 | -------- | -------- | -------- |
-| rss | number | Actual memory usage of the process, in KB. Corresponds to the Process Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| rss | number | Actual memory usage of the process, in KB. Corresponds to the Process Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
 | vss | number | Size of the virtual memory applied by a process from the system, in KB.|
 | pss | number | Size of the physical memory actually used by a process, in KB.|
-| sys_free_mem | number | Free memory size, in KB. Corresponds to the Free value of the Device Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
-| sys_avail_mem | number | Available memory size, in KB. Corresponds to the Available value of the Device Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
-| sys_total_mem | number | Total memory size, in KB. Corresponds to the Total value of the Device Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
-| vm_heap_total_size | number | Total heap memory size of the main virtual machine, in KB. Corresponds to the Total value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
-| vm_heap_used_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in KB. Corresponds to the Used value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
-| vm_heap_shared_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in KB. Corresponds to the Used value of the SharedHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 26.0.0. |
+| sys_free_mem | number | Free memory size, in KB. Corresponds to the Free value of the Device Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| sys_avail_mem | number | Available memory size, in KB. Corresponds to the Available value of the Device Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| sys_total_mem | number | Total memory size, in KB. Corresponds to the Total value of the Device Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| vm_heap_total_size | number | Total heap memory size of the main virtual machine, in bytes. Corresponds to the Total value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
+| vm_heap_used_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in bytes. Corresponds to the Used value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
+| vm_heap_shared_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in bytes. Corresponds to the Used value of the SharedHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 26.0.0. |
 
 ### application_gc_info
 

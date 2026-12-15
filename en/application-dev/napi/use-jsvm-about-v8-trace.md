@@ -1,10 +1,19 @@
+---
+kits: ["ArkTS Kit"]
+description: "How to collect and parse JSVM traces with HiSmartPerf, including enabling web.debug.rcs, capturing traces with hitrace, and filtering RCS_-prefixed events by categories such as compile, runtime, and builtin."
+keywords: [HiSmartPerf, JSVM trace, hitrace, web.debug.rcs, RCS prefix, trace points, performance optimization]
+doctype: guide
+status: active
+---
+
 # Using HiSmartPerf to Collect JSVM Trace
-<!--Kit: NDK Development-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou; @string_sz-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
-<!--Adviser: @fang-jinxu-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 ## Overview
 

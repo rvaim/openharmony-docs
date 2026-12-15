@@ -1,10 +1,18 @@
+---
+kits: ["Ability Kit"]
+description: "Answers common questions about application package development, including how to obtain signing fingerprints, what appId and appIdentifier mean and how to obtain them, and debug signing."
+keywords: [FAQ, signing fingerprint, appId, appIdentifier, bundleManager, getBundleInfoForSelf, bm, certificate, debug signing]
+doctype: faq
+status: active
+---
 # FAQs About Application Packages
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 ## How Do I Obtain the Fingerprint in the Signature Information?
 
@@ -51,10 +59,10 @@ bm dump -n com.example.myapplication | grep fingerprint
 
 **appIdentifier**, generated during application signing, is a field in the <!--RP1-->[profile](../security/app-provision-structure.md)<!--RP1End--> and is the unique identifier of an application. There are two ways to generate an application identifier:
 
-1. Randomly generate the **appIdentifier** field through [automatic signing](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-signing#section18815157237) on DevEco Studio. Signing on different devices or re-signing will result in different values of **appIdentifier**.
+1. Randomly generate the **appIdentifier** field through [automatic signing](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-signing-auto) on DevEco Studio. Signing on different devices or re-signing will result in different values of **appIdentifier**.
 2. <!--RP2-->Manually configure the signature. The **appIdentifier** field here is the same as the **app-identifier** field in the [HarmonyAppProvision configuration file](../security/app-provision-structure.md). For details, see [hapsigner Guide](../security/hapsigntool-guidelines.md).<!--RP2End-->
 
-Therefore, manual signing is recommended in scenarios where **appIdentifier** must remain unchanged, such as cross-device debugging, cross-application interaction debugging, or multi-user development with a shared key. For details, see [Use Cases for Automatic and Manual Signing](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-signing#section54361623194519).
+Therefore, manual signing is recommended in scenarios where **appIdentifier** must remain unchanged, such as cross-device debugging, cross-application interaction debugging, or multi-user development with a shared key. For details, see [Use Cases for Automatic and Manual Signing](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-signing).
 
 ## How Do I Obtain appIdentifier from Application Information?
 
@@ -91,12 +99,15 @@ bm dump -n com.example.myapplication | grep appIdentifier
 
 ![alt text](figures/get_appIdentifier.png)
 
+> **NOTE**
+>
+> If **appIdentifier** is empty, for example because the signing profile is outdated, you can use [appId](#what-is-appid) as the application's unique identifier.
 
 ## What Is appId?
 
 **appId**, the unique identifier of an application, consists of a bundle name, underscore (_), and Base64-encoded public key of the certificate. Since it changes with the public key of the signing certificate, you are advised to use [appIdentifier](#what-is-appidentifier) as the unique identifier of an application.
 
-## How do I obtain appId from application information?
+## How Do I Obtain appId from Application Information?
 
 * You can call [bundleManager.getBundleInfoForSelf](../reference/apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) to obtain the bundle information, which contains the signature information, and signature information in turn contains the **appId**.
 
@@ -147,4 +158,4 @@ bm dump -n ohos.app.hap.myapplication |grep uid
 ```
 ![alt text](figures/get_uid.png)
 
-* You can call [bundleManager.getBundleInfoForSelf](../reference/apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) to obtain the application's own **BundleInfo**. For sample code, see [How do I obtain appIdentifier from application information?](#how-do-i-obtain-appidentifier-from-application-information). The UID can be obtained through **bundleInfo.appInfo.uid**.
+* You can call [bundleManager.getBundleInfoForSelf](../reference/apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) to obtain the application's own **BundleInfo**. For sample code, see [How do I obtain appId from application information?](#how-do-i-obtain-appid-from-application-information). The UID can be obtained through **bundleInfo.appInfo.uid**.<!--RP3--><!--RP3End-->

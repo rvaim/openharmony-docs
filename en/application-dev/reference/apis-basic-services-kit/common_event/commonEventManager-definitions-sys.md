@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=d92fd96c7713dc18450281df98f1c9ed5f77b2c9 translatedAt=2026-09-29T09:38:51.800Z pushedAt=2026-10-08T02:39:02.465Z -->
+<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-03T10:52:49.669Z pushedAt=2026-12-08T11:51:47.517Z nl=1 -->
 
 This topic provides a list of common events defined by the system.
 
@@ -585,7 +585,7 @@ When a device receives an SMS message, the event notification service is trigger
 
 **Required permissions**: ohos.permission.RECEIVE_SMS (for system applications only)
 
-**Value:** usual.event.SMS_RECEIVED_COMPLETED
+**Value:** "usual.event.SMS_RECEIVE_COMPLETED"
 
 
 ### COMMON_EVENT_SMS_EMERGENCY_CB_RECEIVE_COMPLETED<sup>10+</sup>

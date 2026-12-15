@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍高像素（如2亿像素）图片的处理原则与常见问题，涵盖上传、分享、备份等场景下的降采样解码、区域解码、像素格式选择、内存管理及声明高像素原图处理能力的方法。"
+keywords: [高像素图片, 降采样解码, 区域解码, 像素格式, RGBA_8888, RGB_565, 内存管理, AssetCompatibleCapability, 高像素原图]
+doctype: guide
+status: active
+---
+
 # 如何正确处理高像素图片
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -174,11 +182,15 @@ function getImageMimeType(filePath: string): string {
 
 在`target_link_libraries`依赖中添加`libimage_source.so`和`libimage_common.so`。
 
-```cmake
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
+``` Text
 target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 ```
 
-```cpp
+<!-- @[napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/napi_init.cpp) --> 
+
+``` C++
 #include <cstdlib>
 #include <cstring>
 #include <multimedia/image_framework/image/image_source_native.h>
@@ -233,7 +245,7 @@ static char* GetImageMimeType(int32_t fd)
         return nullptr;
     }
 
-    memcpy(result, mime.data, mime.size);
+    memcpy_s(result, mime.size + 1, mime.data, mime.size);
     result[mime.size] = '\0';
 
     OH_ImageSourceInfo_Release(info);
@@ -279,11 +291,15 @@ function isHighPixelImage(fd: number): boolean {
 
 在`target_link_libraries`依赖中添加`libimage_source.so`。
 
-```cmake
-target_link_libraries(entry PUBLIC libimage_source.so)
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
+``` Text
+target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 ```
 
-```cpp
+<!-- @[check_high_resolution_image.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp) --> 
+
+``` C++
 #include <cstdint>
 #include <multimedia/image_framework/image/image_common.h>
 #include <multimedia/image_framework/image/image_source_native.h>

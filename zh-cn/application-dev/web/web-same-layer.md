@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍ArkWeb同层渲染架构，讲解通过embed/object标签与NodeController构建同层组件并处理生命周期与输入事件，适用于地图、输入框等场景。"
+keywords: [同层渲染, embed标签, object标签, enableNativeEmbedMode, registerNativeEmbedRule, onNativeEmbedLifecycleChange, NodeController, BuilderNode, arkwebnativestyle]
+doctype: guide
+status: active
+---
+
 # 同层渲染
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -124,18 +132,18 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
   **图2** 未使用Stack包裹，TextInput的位置错位
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput1.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput1.png)
 
   **图3** 使用Stack包裹，TextInput的位置正常
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput2.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput2.png)
 
 ## Web页面中同层渲染输入框
 在Web页面中，可以使用ArkUI系统的TextInput组件进行同层渲染。此处利用同层渲染展示三个输入框，渲染效果图如下：
 
 **图4** 同层渲染输入框
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-input.png)
+  ![web-same-layer-develop](figures/web-same-layer-input.png)
 
 1. 在Web页面中标记需要同层渲染的HTML标签。
 
@@ -604,6 +612,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
           Stack() {
             ForEach(this.componentIdArr, (componentId: string) => {
               NodeContainer(this.nodeControllerMap.get(componentId))
+                // 同层组件容器应与同层标签的宽高和位置绑定。
                 .position(this.positionMap.get(componentId))
                 .width(this.widthMap.get(componentId))
                 .height(this.heightMap.get(componentId))
@@ -1387,11 +1396,11 @@ struct Page{
   
   未设置arkwebnativestyle的display属性：
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay1.png)
+  ![web-same-layer](figures/web-same-layer-overlay1.png)
 
   设置arkwebnativestyle的display属性：
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay2.png)
+  ![web-same-layer](figures/web-same-layer-overlay2.png)
 
 ## 同层渲染纹理贴图对齐方式
 
@@ -1484,7 +1493,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   @Component
   struct ImageComponent {
     @Prop params: Params
-    private imageOne: Resource = $rawfile('demo.PNG');
+    private imageOne: Resource = $rawfile('demo.png');
     @State src: Resource = this.imageOne
     build() {
       Column(){
@@ -1609,7 +1618,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   ```
  
 ## 常见问题
-### 同层渲染组件被拉伸该如何解决？
+### 同层渲染组件被拉伸的解决方法
 
 - 组件高度过大
 
@@ -1622,34 +1631,51 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 - 自定义组件宽高未指定为同层渲染标签的宽高
 
   自定义的同层渲染组件宽高需要与同层标签的宽高保持一致，示例如下：
-  ```ts
-    @Component
-    struct TextInputComponent {
-      @Prop params: Params
-      @State bkColor: Color = Color.White
-
-      build() {
-        Column() {
-          TextInput({text: '', placeholder: 'please input your word...'})
-            .fontColor(Color.Black)
-        }
-        // 自定义组件中的最外层容器组件宽高应该为同层标签的宽高。
-        .width(this.params.width)
-        .height(this.params.height)
+  <!-- @[text_input_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  
+  ``` TypeScript
+  @Component
+  struct TextInputComponent {
+    @Prop params: Params;
+    @State bkColor: Color = Color.White;
+  
+    build() {
+      Column() {
+        TextInput({text: '', placeholder: 'please input your word...'})
+          .placeholderColor(Color.Gray)
+          .id(this.params?.elementId)
+          .placeholderFont({size: 13, weight: 400})
+          .caretColor(Color.Gray)
+          .fontSize(14)
+          .fontColor(Color.Black)
       }
+      // 自定义组件中的最外层容器组件宽高应该为同层标签的宽高。
+      .width(this.params.width)
+      .height(this.params.height)
     }
+  }
+  
+  // @Builder中为动态组件的具体组件内容。
+  @Builder
+  function textInputBuilder(params:Params) {
+    TextInputComponent({params: params})
+      .backgroundColor(Color.White)
+  }
   ```
 
-### 如何将同层渲染组件捕获到的事件透传到Web前端？
+### 将同层渲染组件捕获到的事件透传到Web前端的方法
 同层渲染手势事件通过[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)设置手势事件消费结果，可以选择系统组件侧或ArkWeb侧消费手势事件。如果要实现系统组件侧和ArkWeb侧同时消费手势事件，可以在[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)中将stopPropagation设置为false，即系统组件侧消费的同时可以将手势事件向上冒泡给ArkWeb。
 
-### 同层渲染页面显示该插件不支持该如何解决？
+### 同层渲染页面显示该插件不支持的解决方法
 
 - 同层渲染开关[enableNativeEmbedMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativeembedmode11)未开启
 
   使用同层渲染技术需要显式开启同层渲染开关
-  ```ts
-  Web({ src: $rawfile("text.html"), controller: this.controller })
+  <!-- @[enable_native_embedmode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  
+  ``` TypeScript
+  Web({src: $rawfile('test2.html'), controller: this.browserTabController})
+  // ...
     // 配置同层渲染开关开启。
     .enableNativeEmbedMode(true)
   ```
@@ -1658,9 +1684,11 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
   如果使用&lt;embed&gt;标签，需要显式书写embed，并且type类型以"native/"开头；如果使用&lt;object&gt;标签，需要注册&lt;object&gt;标签及type类型。
 
-### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位该如何解决？
+### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位的解决方法
 首先，需使用Stack包裹同层组件容器和BuilderNode。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
-```ts
+<!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+
+``` TypeScript
 ForEach(this.componentIdArr, (componentId: string) => {
   NodeContainer(this.nodeControllerMap.get(componentId))
     // 同层组件容器应与同层标签的宽高和位置绑定。

@@ -1,15 +1,23 @@
-# Application Configuration Files (Stage Model)
+---
+kits: ["Ability Kit"]
+description: "Introduces application configuration files in the stage model, describes the contents and purpose of app.json5 and module.json5, and explains how they are merged into module.json at build time."
+keywords: [stage model, app.json5, module.json5, configuration files, application configuration, build, module.json]
+doctype: guide
+status: active
+---
+# Application Configuration Files
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Each application project must have configuration files in its code directory. These configuration files provide basic application information for build tools, operating systems, and application markets.
 
 
-In the code directory of an application project developed in stage model, there are two types of configuration files: one **app.json5** file and one or more **module.json5** files.
+In the code of an application project developed based on the [stage model](../application-models/ability-terminology.md#stage-model), there is an app.json5 configuration file and one or more module.json5 configuration files.
 
 >
 > **NOTE**
@@ -20,7 +28,7 @@ In the code directory of an application project developed in stage model, there 
 The [app.json5](app-configuration-file.md) file contains the following information:
 
 
-- Application-wide configuration, including the bundle name, developer, and version number
+- Application-wide configuration, including the bundle name, vendor, and version number
 
 - Device-specific configuration
 

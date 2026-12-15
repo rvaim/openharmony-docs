@@ -6,7 +6,7 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络等。适用于企业IT管理员对设备网络进行集中管理和安全管控，帮助企业实现网络访问策略统一管理、防止网络攻击和数据泄露、降低网络管理成本。
+本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络、查询共享路径信息、清空指定网络的DNS缓存等。适用于企业IT管理员对设备网络进行集中管理和安全管控，帮助企业实现网络访问策略统一管理、防止网络攻击和数据泄露、降低网络管理成本。
 
 > **说明：**
 >
@@ -296,7 +296,6 @@ isNetworkInterfaceDisabledSync(admin: Want | null, networkInterface: string): bo
 import { networkManager } from '@kit.MDMKit';
 
 try {
-  // 参数需根据实际情况进行替换
   // 参数需根据实际情况进行替换
   let result: boolean = networkManager.isNetworkInterfaceDisabledSync(null, 'eth0');
   console.info(`Succeeded in querying network interface is disabled or not, result : ${result}`);
@@ -1547,6 +1546,222 @@ try {
 }
 ```
 
+## networkManager.clearDnsCache
+
+clearDnsCache(netId: number): void
+
+清空当前用户指定网络Id的DNS缓存。适用于企业域名管控策略调整后需要新策略立即生效的场景，例如变更[域名过滤规则](#networkmanageradddomainfilterrule)名单。缓存清空后，访问网络时需要再次进行域名解析，可能出现轻微延迟现象。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                                         |
+| ------ | ------ | ---- | ------------------------------------------------------------ |
+| netId  | number | 是   | 待清空DNS缓存的网络的NetHandle.netId，取值范围：大于等于0。<br>NetHandle可以通过[getDefaultNetSync](../apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9)或[getAllNetsSync](../apis-network-kit/js-apis-net-connection.md#connectiongetallnetssync10)接口获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201065  | DNS cache does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+import { connection } from '@kit.NetworkKit';
+
+// 需确保设备处于网络连接状态，且已申请ohos.permission.GET_NETWORK_INFO权限
+let netHandle: connection.NetHandle = connection.getDefaultNetSync();
+
+try {
+  networkManager.clearDnsCache(netHandle.netId);
+  console.info('Succeeded in clearing DNS cache.');
+} catch (err) {
+  console.error(`Failed to clear DNS cache. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## networkManager.getSharedList
+
+getSharedList(): Array\<[PathSharedData](#pathshareddata)>
+
+获取设备上所有的共享路径列表。适用于企业管理场景，例如审计设备上的共享文件夹、排查共享路径安全风险、帮助企业掌握设备共享资源状态，防止敏感数据通过共享路径泄露。如果设备上不存在共享路径，返回空数组。如果存在多用户，仅返回当前调用者所在用户的共享路径。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Array\<[PathSharedData](#pathshareddata)> | 返回共享路径信息数组。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+
+try {
+  let sharedList: Array<networkManager.PathSharedData> = networkManager.getSharedList();
+  console.info(`Succeeded in getting shared list, result : ${JSON.stringify(sharedList)}`);
+} catch (err) {
+  console.error(`Failed to get shared list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## networkManager.setNetworkInterfaceState
+
+setNetworkInterfaceState(interfaceName: string, interfaceState: common.NetworkInterfaceState): Promise&lt;void&gt;
+
+设置指定网络接口的状态。适用于企业网络管理场景，例如启用或禁用特定网络接口、实现网络访问控制、优化网络资源分配，帮助企业集中管理网络连接，确保网络访问符合企业安全策略。设置后立即生效，可通过[getNetworkInterfaceState](#networkmanagergetnetworkinterfacestate)查询网络接口最新状态。使用Promise异步回调。
+
+> **说明：**
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                       |
+| ------ | ------ | ---- | ------------------------------------------ |
+| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。用ifconfig/ipconfig获取 |
+| interfaceState | [common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate) | 是   | 要设置的网络接口状态。[NetworkInterfaceState.UP/NetworkInterfaceState.DOWN] |
+
+**返回值：**
+
+| 类型                | 说明                 |
+| ------------------- | -------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201080  | The network interface does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager, common } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 场景：禁用设备上暂不使用的有线网络接口eth0，阻断该接口上的网络通信
+
+// 1. 将eth0网络接口状态设置为DOWN，断开有线网络连接
+networkManager.setNetworkInterfaceState('eth0', common.NetworkInterfaceState.DOWN).then(() => {
+  console.info('Succeeded in setting network interface eth0 down');
+  // 2. 查询eth0网络接口最新状态，验证设置是否生效
+  networkManager.getNetworkInterfaceState('eth0').then((state: common.NetworkInterfaceState) => {
+    console.info(`Network interface eth0 state: ${state}`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to get network interface state. Code: ${err.code}, message is ${err.message}`);
+  });
+}).catch((err: BusinessError) => {
+  console.error(`Failed to set network interface eth0 down. Code: ${err.code}, message is ${err.message}`);
+});
+```
+
+## networkManager.getNetworkInterfaceState
+
+getNetworkInterfaceState(interfaceName: string): Promise&lt;common.NetworkInterfaceState&gt;
+
+获取指定网络接口的状态。适用于企业网络管理场景，例如查询当前网络接口状态、审计网络连接状态、排查网络问题，帮助企业掌握设备网络连接情况，便于对网络资源进行集中管理。设置网络接口状态请使用[setNetworkInterfaceState](#networkmanagersetnetworkinterfacestate)。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                       |
+| ------ | ------ | ---- | ------------------------------------------ |
+| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。用ifconfig/ipconfig获取 |
+
+**返回值：**
+
+| 类型                                                         | 说明                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Promise&lt;[common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate)&gt; | Promise对象。返回指定网络接口的状态，[NetworkInterfaceState.UP/NetworkInterfaceState.DOWN] |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201080  | The network interface does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager, common } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 场景：查询设备有线网络接口eth0的当前状态，排查设备有线网络不通的问题
+networkManager.getNetworkInterfaceState('eth0').then((state: common.NetworkInterfaceState) => {
+  if (state === common.NetworkInterfaceState.UP) {
+    console.info('Network interface eth0 is up');
+  } else {
+    console.info('Network interface eth0 is down');
+  }
+}).catch((err: BusinessError) => {
+  console.error(`Failed to get network interface state. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## FirewallRule
 
 防火墙过滤规则。
@@ -1561,8 +1776,8 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 
 | 名称      | 类型                    | 只读 | 可选 | 说明                                                         |
 | --------- | ----------------------- | ---- | ---- |------------------------------------------------------------ |
-| srcAddr   | string                  | 否   | 是 |IP源地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200 |
-| destAddr  | string                  | 否   | 是 |IP目标地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200 |
+| srcAddr   | string                  | 否   | 是 |IP源地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200。支持所有的IP地址，IPv4设置为0.0.0.0/0，IPv6设置为::/0。 |
+| destAddr  | string                  | 否   | 是 |IP目标地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200。支持所有的IP地址，IPv4设置为0.0.0.0/0，IPv6设置为::/0。 |
 | srcPort   | string                  | 否   | 是 |源端口。                                                     |
 | destPort  | string                  | 否   | 是 |目标端口。                                                   |
 | appUid    | string                  | 否   | 是 |应用uid，可以通过接口[bundleManager.getInstalledBundleList](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20)获取bundleInfo.appInfo.uid。                                                    |
@@ -1676,4 +1891,19 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 | ---- | ---- | -------------- |
 | STATIC  | 0    | 以太网连接静态配置网络信息，设置为该模式时，需要同步设置IP地址、子网掩码、默认网关、DNS服务器。 |
 | DHCP  | 1    | 以太网连接动态配置网络信息，设置为该模式时，由网络中的DHCP服务器自动分配IP地址等信息。  |
+
+## PathSharedData
+
+共享路径数据。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| shareName | string | 否 | 否 | 共享路径名称。 |
+| shareUri | string | 否 | 否 | 共享路径的URI。路径格式如：file://docs/storage/User/currentUser/目录。 |
 

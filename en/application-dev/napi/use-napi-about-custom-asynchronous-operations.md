@@ -1,10 +1,19 @@
+---
+kits: ["ArkTS Kit"]
+description: "Describes custom asynchronous operations using Node-API, supporting Promise and Callback asynchronous models for non-blocking processing of I/O-intensive or compute-intensive tasks."
+keywords: [Node-API, custom asynchronous operations, Promise, Callback, asynchronous models, I/O-intensive, compute-intensive, non-blocking]
+doctype: guide
+status: active
+---
+
 # Customizing Asynchronous Operations Using Node-API
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @fang-jinxu-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -31,17 +40,23 @@ The following table lists the APIs provided by the Node-API module for customizi
 
 If you are just starting out with Node-API, see [Node-API Development Process](use-napi-process.md). The following demonstrates only the C++ and ArkTS code involved in the APIs for customizing async operations.
 
-### napi_async_init and napi_async_destroy
+### napi_async_init, napi_async_destroy
 
 Use **napi_async_init** to create an async context, and use **napi_async_destroy** to destroy an async context. Note that these APIs do not support capabilities related to **async_hook**.
+
+The example in the **napi_open_callback_scope** and **napi_close_callback_scope** section shows how to use **napi_async_init** to create an async resource context and **napi_async_destroy** to destroy it after the async operation ends.
 
 ### napi_make_callback
 
 Use **napi_make_callback** to call and execute an ArkTS callback after an async operation is complete.
 
+For an example of **napi_make_callback**, see the **napi_open_callback_scope** and **napi_close_callback_scope** section below.
+
 ### napi_open_callback_scope, napi_close_callback_scope
 
 Use **napi_open_callback_scope** to create a scope for the callback, and then use **napi_close_callback_scope** to close the scope after the asynchronous operation is complete.
+
+The following example shows a complete custom async operation. Call **napi_async_init** to initialize the async context, **napi_open_callback_scope** to open the callback scope, **napi_make_callback** to invoke the ArkTS callback, **napi_close_callback_scope** to close the scope, and **napi_async_destroy** to destroy the async context.
 
 CPP code:
 
@@ -55,7 +70,7 @@ static constexpr int INT_ARG_3 = 3; // Input parameter index
 
 static napi_value AsynchronousWork(napi_env env, napi_callback_info info)
 {
-    // Initialize an array to hold four parameters.
+    // Accept four arguments.
     size_t argc = 4;
     napi_value args[4] = {nullptr};
     // Obtain parameters from the callback information.
@@ -92,6 +107,8 @@ static napi_value AsynchronousWork(napi_env env, napi_callback_info info)
     if (funcType == napi_function) {
         napi_make_callback(env, context, recv, func, 1, argv, &result);
     } else {
+        napi_async_destroy(env, context);
+        napi_close_callback_scope(env, scope);
         napi_throw_error(env, nullptr, "Unexpected argument type");
         return nullptr;
     }

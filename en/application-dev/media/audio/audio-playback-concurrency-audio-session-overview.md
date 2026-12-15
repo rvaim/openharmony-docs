@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces common scenarios and solutions for concurrent playback and recording interruptions across applications to help select an appropriate audio concurrency solution."
+keywords: [audio focus, audio session, audio concurrency, recording failure, unable to resume, VoIP calls]
+doctype: guide
+status: active
+---
 # Audio Focus and Audio Session Overview
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4cc0edff6acd51eb4f570568307815e72c5fd2c0 translatedAt=2026-10-22T03:41:02.147Z pushedAt=2026-10-22T04:08:11.110Z nl=2 -->
+<!-- md-trans-meta sourceCommit=d181b58d3a7f6dd498131c2d64c4de4519765665 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
  
 When an app plays or records audio, it may encounter audio focus conflicts with other apps or with other audio streams within the same app. This section provides an overview of how these conflicts are handled and explains how to use the system's audio focus management capabilities to resolve audio interruption issues.
@@ -91,7 +98,6 @@ App A is playing music. The user then launches App B, which also starts audio pl
 | Default scenario | Starts a call. | Starts recording. | Recording fails. | - |
 | Solution 1 | No configuration required. | Uses the [setWillMuteWhenInterrupted](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setwillmutewheninterrupted20) API. | Recording can start, but the recorded data is a silent stream. | - |
 | Solution 2 | No configuration required. | Uses the recording API [setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setindependentaudiosessionstrategy24) with `AudioSessionBehaviorFlags` set to `MUTE_WHEN_INTERRUPTED`. | Recording can start, but the recorded data is a silent stream. | Equivalent to Solution 1; Solution 2 is recommended. |
-| Solution 3 | No configuration required. | Uses the recording API [setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setindependentaudiosessionstrategy24) with `AudioSessionBehaviorFlags` set to `PAUSE_WHEN_INTERRUPTED`. | Recording is paused. After App A's call ends, App B receives a `RESUME` event and resumes recording. | - |
 
 ### Scenario 4: Recording Started During Music Playback, Interrupting the Music
 
@@ -112,7 +118,7 @@ App A is playing music while App B plays a notification tone. If the notificatio
 |--|-------|-------|---------|------|
 | Default scenario | Starts music playback. | Plays a notification tone (TTS, media stream). | TTS preempts the focus, and the music stops without recovery. | Both TTS and music are media streams, and the default policy is `STOP`. |
 | Solution 1 | Starts music playback. | Plays the notification tone using the STREAM_USAGE_NOTIFICATION stream type. | The notification plays normally, and the music volume is lowered. After the notification tone ends, the music volume automatically recovers. | - |
-| Solution 2 | Uses the audio recording API [setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setindependentaudiosessionstrategy24) with `AudioSessionBehaviorFlags` set to `MUTE_WHEN_INTERRUPTED`. | No adaptation required. | After App B preempts the focus, App A continues playback in mute mode. After App B finishes the notification announcement, App A resumes. | Resuming playback skips the muted content. This solution is not recommended for scenarios sensitive to the progress bar. |
+| Solution 2 | Uses the audio renderer API [setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setindependentaudiosessionstrategy24) with `AudioSessionBehaviorFlags` set to `MUTE_WHEN_INTERRUPTED`. | No adaptation required. | After App B preempts the focus, App A continues playback in mute mode. After App B finishes the notification announcement, App A resumes. | Resuming playback skips the muted content. This solution is not recommended for scenarios sensitive to the progress bar. |
 | Solution 3 | No adaptation required. | Uses the audio session concurrency policy `CONCURRENCY_MIX_WITH_OTHERS`. | TTS and music play simultaneously without affecting each other. | - |
 
 ### Scenario 6: An App Plays Audio/Video in Mute State, Interrupting Music That Cannot Resume

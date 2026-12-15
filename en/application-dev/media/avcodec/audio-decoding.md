@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / Audio and Video Codec Services"]
+description: "Describes asynchronous audio decoding using Native API callbacks to decode AAC, MP3, and other bitstreams into PCM data for audio playback, rendering, and PCM-based editing."
+keywords: [audio decoding, asynchronous mode, PCM, AAC, MP3, audio playback, audio rendering]
+doctype: guide
+status: active
+---
+
 # Asynchronous Audio Decoding
 
 <!--Kit: AVCodec Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=66c49c549588a50aa036f806393d8098f913c4aa translatedAt=2026-10-22T03:50:49.250Z pushedAt=2026-10-22T10:44:33.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88d1549031d16f797b40dcd3312ebcc36a3472c3 translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 You can call native APIs to perform audio decoding, which decodes media data into PCM streams.
 
@@ -60,14 +68,17 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 1. Add the required header files.
 
+   <!-- @[AudioDecoder::IncludeHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/include/audio_decoder.h) -->
+
    ```cpp
-   #include <multimedia/player_framework/native_avcodec_audiocodec.h>
-   #include <multimedia/native_audio_channel_layout.h>
-   #include <multimedia/player_framework/native_avcapability.h>
-   #include <multimedia/player_framework/native_avcodec_base.h>
-   #include <multimedia/player_framework/native_avformat.h>
-   #include <multimedia/player_framework/native_avbuffer.h>
+   #include "multimedia/player_framework/native_avcodec_audiocodec.h"
+   #include "multimedia/player_framework/native_avcapability.h"
+   #include "multimedia/player_framework/native_avbuffer_info.h"
    ```
+
+   > **NOTE**
+   >
+   > The header files above transitively include `native_avcodec_base.h` (which provides `OH_AVCodecCallback`, `AVCODEC_BUFFER_FLAGS_*`, `AV_ERR_*`, and the `OH_AVBuffer_*` APIs), `native_avformat.h`, and `native_averrors.h`, among others. You do not need to include them separately.
 
 2. Create a decoder instance. In the code snippet below, OH_AVCodec * is the pointer to the decoder instance created.
 
@@ -75,7 +86,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    - Method 1: Create a decoder by MIME type.
 
-   <!-- @[AudioDecoder::Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    int32_t AudioDecoder::Create(const std::string &codecMime)
@@ -91,7 +102,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    - Method 2: Create a decoder by codec name.
 
-   <!-- @[AudioDecoder::CreateByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::CreateByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    int32_t AudioDecoder::CreateByName(const std::string &codecMime)
@@ -123,7 +134,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    >
    > Do not call the decoder APIs or perform time-consuming operations in the callbacks.
 
-   <!-- @[SampleCallback::OnCodecError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnCodecError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnCodecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
@@ -131,13 +142,16 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
        (void)codec;
        auto *codecUserData = static_cast<CodecUserData *>(userData);
        if (codecUserData != nullptr && !codecUserData->isDestroyed.load()) {
+           if (codecUserData->failureDetails != nullptr) {
+               codecUserData->failureDetails->Record("codec.callback", errorCode, "The codec service returned an asynchronous error");
+           }
            codecUserData->SignalError();
        }
        AVCODEC_SAMPLE_LOGE("On codec error, error code: %{public}d", errorCode);
    }
    ```
 
-   <!-- @[SampleCallback::OnCodecFormatChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnCodecFormatChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnCodecFormatChange(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
@@ -161,6 +175,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
        if (OH_AVFormat_GetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, &sampleFormat)) {
            AVCODEC_SAMPLE_LOGI("Audio sample format changed: %{public}d", sampleFormat);
        }
+       // The rendering thread holds a read lock on the same mutex. Acquire a write lock when updating the width, height, stride, and pixel format to prevent readers from seeing an inconsistent frame layout.
        std::unique_lock<std::shared_mutex> codecLock(codecUserData->codecMutex);
        // Obtain the changed video width, height, stride, and so on via format.
        UpdateVideoOutputInfo(format, codecUserData);
@@ -174,7 +189,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    The sample functions serve both audio and video codecs. `UpdateVideoOutputInfo()` updates video information such as the width, height, and pixel format. `UpdateEncoderFirstInputDescription()` in `OnNeedInputBuffer()` obtains the information of the first video encoding frame (it internally calls `OH_VideoEncoder_GetInputDescription()`). Neither of these takes effect in the audio decoding scenario and can be ignored.
 
-   <!-- @[SampleCallback::OnNeedInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnNeedInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
@@ -183,29 +198,22 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
        if (codecUserData == nullptr || codecUserData->isDestroyed.load()) {
            return;
        }
-       if (codec == nullptr || buffer == nullptr) {
-           AVCODEC_SAMPLE_LOGE("Invalid codec input callback argument");
-           codecUserData->SignalError();
+       UpdateEncoderFirstInputDescription(codec, codecUserData);
+       if (codecUserData->hasError.load()) {
            return;
        }
-       UpdateEncoderFirstInputDescription(codec, codecUserData);
        // Send the data buffer of the input frame and its corresponding index to the inputBufferQueue.
        codecUserData->inputBufferQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
    }
    ```
 
-   <!-- @[SampleCallback::OnNewOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnNewOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
    {
        auto *codecUserData = static_cast<CodecUserData *>(userData);
        if (codecUserData == nullptr || codecUserData->isDestroyed.load()) {
-           return;
-       }
-       if (codec == nullptr || buffer == nullptr) {
-           AVCODEC_SAMPLE_LOGE("Invalid codec output callback argument");
-           codecUserData->SignalError();
            return;
        }
        if (codecUserData->isDecFirstFrame) {
@@ -233,7 +241,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    Configure the callbacks:
 
-   <!-- @[AudioDecoder::SetCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::SetCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    int32_t AudioDecoder::SetCallback(CodecUserData *codecUserData)
@@ -260,7 +268,9 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    Add the header files:
 
-   ```c++
+   <!-- @[AudioDecoder::IncludeDrmHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+
+   ``` C++
    #include <multimedia/drm_framework/native_mediakeysystem.h>
    #include <multimedia/drm_framework/native_mediakeysession.h>
    #include <multimedia/drm_framework/native_drm_err.h>
@@ -273,32 +283,33 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    ```
    
    Usage example:
-   ```c++
-   // Create the specified DRM system based on the DRM information, using "com.clearplay.drm" as an example.
-   MediaKeySystem *system = nullptr;
-   int32_t ret = OH_MediaKeySystem_Create("com.clearplay.drm", &system);
-   if (system == nullptr) {
-       printf("create media key system failed");
-       return;
+   <!-- @[AudioDecoder::SetDecryptionConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+
+   ``` C++
+   int32_t AudioDecoder::SetDecryptionConfig()
+   {
+       // Create the specified DRM system based on the DRM information, using "com.clearplay.drm" as an example.
+       MediaKeySystem *system = nullptr;
+       int32_t ret = OH_MediaKeySystem_Create("com.clearplay.drm", &system);
+       CHECK_AND_RETURN_RET_LOG(ret == DRM_ERR_OK && system != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+           "Create media key system failed, ret: %{public}d", ret);
+
+       // Create a decryption session.
+       MediaKeySession *session = nullptr;
+       DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
+       ret = OH_MediaKeySystem_CreateMediaKeySession(system, &contentProtectionLevel, &session);
+       CHECK_AND_RETURN_RET_LOG(ret == DRM_ERR_OK && session != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+           "Create media key session failed, ret: %{public}d", ret);
+
+       // Obtain the license request, set the license response, and so on.
+       // Set the decryption session and secure path flag on the decoder. Audio decryption does not currently support a secure path, so set the flag to false.
+       bool secureAudio = false;
+       ret = OH_AudioCodec_SetDecryptionConfig(decoder_, session, secureAudio);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Set decryption config failed, ret: %{public}d", ret);
+
+       return AVCODEC_SAMPLE_ERR_OK;
    }
-   
-   // Create a decryption session.
-   MediaKeySession *session = nullptr;
-   DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
-   ret = OH_MediaKeySystem_CreateMediaKeySession(system, &contentProtectionLevel, &session);
-   if (ret != DRM_ERR_OK) {
-       // If creation fails, see the DRM API documentation and log information.
-       printf("create media key session failed.");
-       return;
-   }
-   if (session == nullptr) {
-       printf("media key session is nullptr.");
-       return;
-   }
-   // Obtain the license request, set the license response, and so on.
-   // Set the decryption configuration, that is, set the decryption session and the secure channel flag (secure channel is not supported for audio decryption, so set it to false) in the decoder.
-   bool secureAudio = false;
-   ret = OH_AudioCodec_SetDecryptionConfig(audioDec_, session, secureAudio);
    ```
 
 5. Call **OH_AudioCodec_Configure()** to configure the decoder.
@@ -323,7 +334,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    | Vorbis      | 8000 – 192000  |
    | APE         | 1 – 2147483647 |
 
-   <!-- @[AudioDecoder::Configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::Configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    int32_t AudioDecoder::Configure(const SampleInfo &sampleInfo)
@@ -335,32 +346,30 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
                "continue with decoder configure", sampleInfo.audio.audioCodecMime.c_str());
        }
        // format is used only for this Configure call. Destroy it before returning on all failure and success paths.
-       OH_AVFormat *format = OH_AVFormat_Create();
+       auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
        CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
-   
+
        // Required: sample format, channel count, channel layout, and sample rate.
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, SAMPLE_S16LE);
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, sampleInfo.audio.audioChannelCount);
-       OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, sampleInfo.audio.audioChannelLayout);
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleInfo.audio.audioSampleRate);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUDIO_SAMPLE_FORMAT, SAMPLE_S16LE);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUD_CHANNEL_COUNT, sampleInfo.audio.audioChannelCount);
+       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_CHANNEL_LAYOUT, sampleInfo.audio.audioChannelLayout);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUD_SAMPLE_RATE, sampleInfo.audio.audioSampleRate);
        // Optional: synchronous mode. Set it as needed.
        if (sampleInfo.codec.codecSyncMode) {
-           OH_AVFormat_SetIntValue(format, OH_MD_KEY_ENABLE_SYNC_MODE, sampleInfo.codec.codecSyncMode);
+           OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_ENABLE_SYNC_MODE, sampleInfo.codec.codecSyncMode);
        }
-   
+
        // Optional: codec-specific data (codec config), obtained from demuxing. Do not set it if it is unavailable.
        if (sampleInfo.audio.codecConfigLen > 0 &&
            sampleInfo.audio.codecConfig.size() >= sampleInfo.audio.codecConfigLen) {
-           OH_AVFormat_SetBuffer(format, OH_MD_KEY_CODEC_CONFIG, sampleInfo.audio.codecConfig.data(),
+           OH_AVFormat_SetBuffer(format.get(), OH_MD_KEY_CODEC_CONFIG, sampleInfo.audio.codecConfig.data(),
                sampleInfo.audio.codecConfigLen);
        }
-   
+
        // Configure the decoder.
-       int ret = OH_AudioCodec_Configure(decoder_, format);
+       int ret = OH_AudioCodec_Configure(decoder_, format.get());
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Config failed, ret: %{public}d", ret);
-       OH_AVFormat_Destroy(format);
-       format = nullptr;
-   
+
        return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
@@ -369,7 +378,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    In the sample project, `OH_AudioCodec_Prepare()` is wrapped in the `Config()` function. In `Config()`, `Configure()` is first called to complete the configuration and callback registration, and then `OH_AudioCodec_Prepare()` is called to make the decoder ready. The following shows the Prepare part of the code:
 
-   <!-- @[AudioDecoder::Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    {
@@ -381,7 +390,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 7. Call **OH_AudioCodec_Start()** to start the decoder.
 
-   <!-- @[AudioDecoder::Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    int32_t AudioDecoder::Start()
@@ -400,7 +409,9 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    Add the header files.
 
-   ```c++
+   <!-- @[AudioDecoder::IncludeCencHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+
+   ``` C++
    #include <multimedia/player_framework/native_cencinfo.h>
    ```
    Link the dynamic library in the CMake script:
@@ -410,58 +421,62 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    ```
 
    The sample code is as follows:
-   ```c++
-   OH_AVBuffer *buffer = ...; // Input buffer to be decrypted. For details about how to obtain it, see step 9.
-   uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-   uint8_t keyId[] = {
-       0xd4, 0xb2, 0x01, 0xe4, 0x61, 0xc8, 0x98, 0x96,
-       0xcf, 0x05, 0x22, 0x39, 0x8d, 0x09, 0xe6, 0x28};
-   uint32_t ivLen = DRM_KEY_IV_SIZE;
-   uint8_t iv[] = {
-       0xbf, 0x77, 0xed, 0x51, 0x81, 0xde, 0x36, 0x3e,
-       0x52, 0xf7, 0x20, 0x4f, 0x72, 0x14, 0xa3, 0x95};
-   uint32_t encryptedBlockCount = 0;
-   uint32_t skippedBlockCount = 0;
-   uint32_t firstEncryptedOffset = 0;
-   uint32_t subsampleCount = 1;
-   DrmSubsample subsamples[1] = { { .clearHeaderLen = 0x10, .payLoadLen = 0x16 } };
-   // Create a CencInfo instance.
-   OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
-   if (cencInfo == nullptr) {
-       // Handle exceptions.
+   <!-- @[AudioDecoder::SetAVBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+
+   ``` C++
+   void AudioDecoder::SetAVBuffer(OH_AVBuffer *buffer)
+   {
+       uint32_t keyIdLen = DRM_KEY_ID_SIZE;
+       uint8_t keyId[] = {
+           0xd4, 0xb2, 0x01, 0xe4, 0x61, 0xc8, 0x98, 0x96,
+           0xcf, 0x05, 0x22, 0x39, 0x8d, 0x09, 0xe6, 0x28};
+       uint32_t ivLen = DRM_KEY_IV_SIZE;
+       uint8_t iv[] = {
+           0xbf, 0x77, 0xed, 0x51, 0x81, 0xde, 0x36, 0x3e,
+           0x52, 0xf7, 0x20, 0x4f, 0x72, 0x14, 0xa3, 0x95};
+       uint32_t encryptedBlockCount = 0;
+       uint32_t skippedBlockCount = 0;
+       uint32_t firstEncryptedOffset = 0;
+       uint32_t subsampleCount = 1;
+       DrmSubsample subsamples[1] = { { .clearHeaderLen = 0x10, .payLoadLen = 0x16 } };
+       // Create a CencInfo instance.
+       OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+       if (cencInfo == nullptr) {
+           // Handle exceptions.
+       }
+       // Set the decryption algorithm.
+       OH_AVErrCode errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set KeyId and Iv.
+       errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set the sample information.
+       errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
+           subsampleCount, subsamples);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set the mode: KeyId, Iv, and SubSamples have been set.
+       errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set CencInfo to the AVBuffer.
+       errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, buffer);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Destroy the CencInfo instance.
+       errNo = OH_AVCencInfo_Destroy(cencInfo);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       cencInfo = nullptr;
    }
-   // Set the decryption algorithm.
-   OH_AVErrCode errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set KeyId and Iv.
-   errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set the sample information.
-   errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-       subsampleCount, subsamples);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set the mode: KeyId, Iv, and SubSamples have been set.
-   errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set CencInfo to the AVBuffer.
-   errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, buffer);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Destroy the CencInfo instance.
-   errNo = OH_AVCencInfo_Destroy(cencInfo);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   cencInfo = nullptr;
    ```
 
 9. Call **OH_AudioCodec_PushInputBuffer()** to write the data to decode.
@@ -470,7 +485,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    When finished, set the flags to **AVCODEC_BUFFER_FLAGS_EOS**.
 
-   <!-- @[AudioDecoder::PushInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   <!-- @[AudioDecoder::PushInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
    
    ``` C++
    int32_t AudioDecoder::PushInputBuffer(CodecBufferInfo &info)
@@ -487,7 +502,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    In the sample, the data to be decoded is read from the demuxer module. The `pts`, `size`, and `flags` values are written to the buffer attributes by `OH_AVDemuxer_ReadSampleBuffer`. The following shows how the input thread consumes the buffer:
 
-   <!-- @[Player::AudioDecInputThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/sample/player/output/audio/PlayerAudioOutput.cpp) -->
+   <!-- @[Player::AudioDecInputThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/audio/PlayerAudioOutput.cpp) -->
    
    ``` C++
    void Player::AudioDecInputThread()
@@ -522,15 +537,15 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     Once you have retrieved the decoded PCM stream, call **OH_AudioCodec_FreeOutputBuffer()** to free up the data.
 
-    <!-- @[AudioDecoder::FreeOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+    <!-- @[AudioDecoder::FreeOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
     
     ``` C++
-    int32_t AudioDecoder::FreeOutputBuffer(uint32_t bufferIndex, bool render)
+    int32_t AudioDecoder::FreeOutputBuffer(const CodecBufferInfo &info)
     {
         CHECK_AND_RETURN_RET_LOG(decoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Decoder is null");
-    
+
         int32_t ret = AVCODEC_SAMPLE_ERR_OK;
-        ret = OH_AudioCodec_FreeOutputBuffer(decoder_, bufferIndex);
+        ret = OH_AudioCodec_FreeOutputBuffer(decoder_, info.bufferIndex);
         CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Free output data failed");
         return AVCODEC_SAMPLE_ERR_OK;
     }
@@ -538,7 +553,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     The output thread retrieves decoded data from the output buffer queue, takes the PCM data, and releases the buffer in a timely manner. The following shows an example of output consumption:
 
-    <!-- @[AudioOutputPump::ProcessAsyncOutput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/sample/player/output/audio/AudioOutputPump.cpp) -->
+    <!-- @[AudioOutputPump::ProcessAsyncOutput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/audio/AudioOutputPump.cpp) -->
     
     ``` C++
     bool AudioOutputPump::ProcessAsyncOutput()
@@ -576,7 +591,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
     * To use the same decoder configuration after **AVCODEC_BUFFER_FLAGS_EOS** of the output buffer is set, call **OH_AudioCodec_Flush()** to refresh the decoder.
     * If a recoverable error occurs during the execution (**OH_AudioCodec_IsValid()** returns **true**), you can call **OH_AudioCodec_Flush()** to refresh the decoder and then call **OH_AudioCodec_Start()** to start decoding again.
 
-    <!-- @[AudioDecoder::Flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+    <!-- @[AudioDecoder::Flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
     
     ``` C++
     int32_t AudioDecoder::Flush()
@@ -594,7 +609,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     After **OH_AudioCodec_Reset()** is called, the decoder returns to the initialized state. The input and output buffers obtained before the reset cannot be used. You must call **OH_AudioCodec_Configure()** to reconfigure the decoder and then call **OH_AudioCodec_Start()** to start decoding again. Obtain the input and output buffers again after the decoder is started.
 
-    <!-- @[AudioDecoder::Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+    <!-- @[AudioDecoder::Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
     
     ``` C++
     int32_t AudioDecoder::Reset()
@@ -612,7 +627,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     After the decoder is stopped, you can call **OH_AudioCodec_Start()** to start it again. The input and output buffers obtained before the decoder is stopped cannot be reused. You must obtain them again after the decoder is started.
 
-    <!-- @[AudioDecoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+    <!-- @[AudioDecoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
     
     ``` C++
     int32_t AudioDecoder::Stop()
@@ -631,7 +646,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
     >
     > You only need to call this API once.
 
-    <!-- @[AudioDecoder::Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+    <!-- @[AudioDecoder::Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
     
     ``` C++
     int32_t AudioDecoder::Release()
@@ -640,8 +655,10 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
             // Flush and stop the decoder before destroying it. Do not call destroy repeatedly.
             Flush();
             Stop();
-            OH_AudioCodec_Destroy(decoder_);
+            const int32_t ret = OH_AudioCodec_Destroy(decoder_);
             decoder_ = nullptr;
+            CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+                "Destroy failed, ret: %{public}d", ret);
         }
         return AVCODEC_SAMPLE_ERR_OK;
     }

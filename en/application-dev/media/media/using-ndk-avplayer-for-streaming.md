@@ -1,12 +1,19 @@
-# Using AVPlayer to Play Streaming Media (C/C++)
+---
+kits: ["Media Kit / Media Services"]
+description: "Describes end-to-end streaming playback using AVPlayer C/C++ APIs since API version 11, covering HLS, DASH, and HTTP-FLV for native network streaming playback."
+keywords: [AVPlayer, streaming playback, HLS, DASH, HTTP, buffering state, bitrate switching]
+doctype: guide
+status: active
+---
 
+# Using AVPlayer to Play Streaming Media (C/C++)
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia--> 
 <!--Owner: @chennotfound-->
-<!--Designer: @dongyu_dy-->
+<!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=be1284f3fa5fa2a0aa17a86ac585ca0e13c05ae4 translatedAt=2026-07-23T01:17:37.886Z pushedAt=2026-07-23T10:51:41.928Z -->
+<!-- md-trans-meta sourceCommit=67c9f49bf734ff206aa6d8b13859032049fa81e1 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Starting from API version 11, [AVPlayer](../../reference/apis-media-kit/capi-avplayer.md) supports end-to-end playback of streaming media resources. This guide walks you through the complete playback of a streaming media example, covering AVPlayer streaming media playback features.
 
@@ -14,48 +21,44 @@ The complete playback process includes the following steps: creating an AVPlayer
 
 During app development, you can proactively obtain playback process information through AVPlayer's information callback function [OH_AVPlayerOnInfoCallback](../../reference/apis-media-kit/capi-avplayer-base-h.md#oh_avplayeroninfocallback) and error callback function [OH_AVPlayerOnErrorCallback](../../reference/apis-media-kit/capi-avplayer-base-h.md#oh_avplayeronerrorcallback). If the app performs operations when the video player is in an error state, the system may throw exceptions or generate other undefined behaviors.
 
-For detailed state descriptions, see [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate). When playback is in the prepared/playing/paused/completed state, the playback engine is in working state, which consumes a significant amount of system memory. If the client does not use the player temporarily, you can call `reset()` or `release()` to reclaim memory resources and use resources properly.
+For details about the states, see [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate). The playback engine is active in the `AV_PREPARED`, `AV_PLAYING`, `AV_PAUSED`, and `AV_COMPLETED` states and uses a significant amount of memory. When the client does not need the player for a while, call `OH_AVPlayer_Reset()` or `OH_AVPlayer_Release()` to free memory.
 
 **Playback state changes:**
 ![Schematic diagram of playback state changes](figures/playback-status-change-ndk.png)
 
 ## Development Suggestions
 
-This guide only describes how to implement streaming media resource playback. To play local resources, see [Using AVPlayer to Play Videos (C/C++)](using-ndk-avplayer-for-video-playback.md). If your app development involves background playback, playback conflicts, or similar scenarios, refer to the following instructions as needed.
-
-Avoid forced interruption of playback by the system. This feature is only available for ArkTS APIs. To use this feature, see [Using AVPlayer to Play Videos (ArkTS)](video-playback.md).
+This guide covers only streaming media playback. To play local resources, see [Using AVPlayer to Play Videos (C/C++)](using-ndk-avplayer-for-video-playback.md). For background playback conflicts or playback errors, refer to the following recommendations as needed.
 
 - During playback, if the media data being played involves audio, the playback may be interrupted by other apps according to the system audio management policy (see [Handling Audio Focus Changes](../audio/audio-playback-concurrency.md#handling-audio-focus-changes)). You are advised to use [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) to proactively listen for the audio interruption event [AVPlayerOnInfoType](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayeroninfotype)`.AV_INFO_TYPE_INTERRUPT_EVENT`, and handle it accordingly based on the specific information to avoid inconsistencies between the app state and the expected behavior.
-
 - When the device is connected to multiple audio output devices simultaneously, it is recommended to use [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) to proactively listen for the audio output device change event [AVPlayerOnInfoType](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayeroninfotype)`.AV_INFO_TYPE_AUDIO_OUTPUT_DEVICE_CHANGE` and handle it accordingly.
-
 - During playback, the app may encounter exceptions due to internal system issues such as network data download failures or abnormal termination of media services. You are advised to set an error listener callback function through the [OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback) API, and handle different error types accordingly to prevent playback exceptions.
 
 ## How to Develop and Precautions
 
-- Link the dynamic library in the CMake script.
+Link the following dynamic libraries in the CMake script:
 
-  ```C++
-  target_link_libraries(sample PUBLIC libavplayer.so)
-  ```
+<!-- @[target_link_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/CMakeLists.txt) -->
+   
+``` Text
+target_link_libraries(entry PUBLIC 
+    libavplayer.so 
+    libnative_media_core.so 
+    libhilog_ndk.z.so
+)
+```
 
-- When using [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) and [OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback) to set the information listener callback function and error listener callback function, link the following dynamic library in the CMake script.
+Use [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) and [OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback) to set information and error callbacks. Link libnative_media_core.so in the CMake script.
 
-  ```C++
-  target_link_libraries(sample PUBLIC libnative_media_core.so)
-  ```
+Include the following header file to use system logging.
 
-- When using the system log capability, include the following header file.
+<!-- @[hilog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
+   
+``` C++
+#include <hilog/log.h>
+```
 
-  ```C++
-  #include <hilog/log.h>
-  ```
-
-  Link the following dynamic library in the CMake script.
-
-  ```C++
-  target_link_libraries(sample PUBLIC libhilog_ndk.z.so)
-  ```
+Also link libhilog_ndk.z.so in the CMake script.
 
 By including the [avplayer.h](../../reference/apis-media-kit/capi-avplayer-h.md), [avplayer_base.h](../../reference/apis-media-kit/capi-avplayer-base-h.md), and [native_averrors.h](../../reference/apis-avcodec-kit/capi-native-averrors-h.md) header files, you can use the APIs related to streaming media playback.
 
@@ -64,22 +67,22 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 1. Call [OH_AVPlayer_Create()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_create) to create an AVPlayer instance. The AVPlayer is initialized to the [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)`.AV_IDLE` state.
 
    <!-- @[OH_AVPlayer_Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    OH_AVPlayer *player = OH_AVPlayer_Create();
    ```
 
 2. Call [OH_AVPlayer_SetOnInfoCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setoninfocallback) and [OH_AVPlayer_SetOnErrorCallback()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setonerrorcallback) to set the information listener callback and error listener callback for use in full-process scenarios. While obtaining more information, you can also differentiate playback instances by setting `userData`.
 
-   The following table lists supported listener events.
-
+   The following table lists the supported listener callbacks.
+ 
    | Event Type | Description |
    | -------- | -------- |
    | OH_AVPlayerOnInfoCallback | Mandatory event, which listens for process information of the player.<br>The listener must be set when the player is in the `AV_IDLE` state and before the resource setting API is called. If the listener is set after the resource setting API is called, the `OH_AVPlayerOnInfoCallback` events reported during resource setting cannot be received. |
    | OH_AVPlayerOnErrorCallback | Mandatory event, which listens for error information of the player.<br>The listener must be set when the player is in the `AV_IDLE` state and before the resource setting API is called. If the listener is set after the resource setting API is called, the `OH_AVPlayerOnErrorCallback` events reported during resource setting cannot be received. |
 
    <!-- @[OH_AVPlayer_SetOnInfoCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->  
-
+   
    ``` C++
    // Set the callback to listen for information.
    LOG("call OH_AVPlayer_SetOnInfoCallback");
@@ -88,7 +91,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
    ```
 
    <!-- @[OH_AVPlayer_SetOnErrorCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->  
-
+   
    ``` C++
    LOG("call OH_AVPlayer_SetOnErrorCallback");
    ret = OH_AVPlayer_SetOnErrorCallback(player, OHAVPlayerOnErrorCallback, nullptr);
@@ -97,8 +100,8 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 
 3. Call [OH_AVPlayer_SetURLSource()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_seturlsource) to set the URL (supports on-demand and live streaming sources). The AVPlayer enters the [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)`.AV_INITIALIZED` (initialized) state.
 
-   <!-- @[OH_AVPlayer_SetURLSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->  
-
+   <!-- @[OH_AVPlayer_SetURLSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->     
+   
    ``` C++
    LOG("player %{public}s >> URL source", url);
    LOG("call %{public}s", "OH_AVPlayer_SetURLSource");
@@ -109,7 +112,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 4. (Optional) In live streaming scenarios, call [OH_AVPlayer_SetPlaybackStrategy()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setplaybackstrategy) to enable smart frame catching for the AVPlayer.
 
    <!-- @[OH_AVPlayer_SetPlaybackStrategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    void OHAVPlayerSetPlaybackStrategy(OH_AVPlayer *player)
    {
@@ -126,7 +129,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 5. (Optional) Call [OH_AVPlayer_SetAudioRendererInfo()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setaudiorendererinfo) to set the audio stream type for the AVPlayer.
 
    <!-- @[OH_AVPlayer_SetAudioRendererInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    // Set the audio stream type.
    LOG("call %{public}s", "OH_AVPlayer_SetAudioRendererInfo");
@@ -138,7 +141,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 6. (Optional) Call [OH_AVPlayer_SetAudioInterruptMode()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setaudiointerruptmode) to set the audio stream interruption mode for the AVPlayer.
 
    <!-- @[OH_AVPlayer_SetAudioInterruptMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    // Set the audio stream interruption mode.
    LOG("call OH_AVPlayer_SetAudioInterruptMode");
@@ -150,7 +153,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 7. Call [OH_AVPlayer_SetVideoSurface()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setvideosurface) to set the playback window. This function must be called after `SetSource` and before `Prepare`.
 
    <!-- @[OH_AVPlayer_SetVideoSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    ret = OH_AVPlayer_SetVideoSurface(player, context->nativeWindow_);
    LOG("OH_AVPlayer_SetVideoSurface ret:%{public}d", ret);
@@ -159,7 +162,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 8. Call [OH_AVPlayer_Prepare()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_prepare). The AVPlayer enters the [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)`.AV_PREPARED` state, where you can obtain the duration and set the volume.
 
    <!-- @[OH_AVPlayer_Prepare](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    ret = OH_AVPlayer_Prepare(player); // Triggered after the playback source is set.
    if (ret != AV_ERR_OK) {
@@ -171,7 +174,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 9. (Optional) Call [OH_AVPlayer_SetAudioEffectMode()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_setaudioeffectmode) to set the audio effect mode for the AVPlayer.
 
    <!-- @[OH_AVPlayer_SetAudioEffectMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    LOG("AVPlayerState AV_PREPARED");
    ret = OH_AVPlayer_SetAudioEffectMode(player, EFFECT_NONE); // Set the audio effect mode.
@@ -181,7 +184,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 10. Call [OH_AVPlayer_Play()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_play), [OH_AVPlayer_Pause()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_pause), [OH_AVPlayer_Seek()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_seek), and [OH_AVPlayer_Stop()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_stop) to control the playback.
 
     <!-- @[OH_AVPlayer_Play](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+    
     ``` C++
     static napi_value NAPI_Global_Play(napi_env env, napi_callback_info info) {
         int ret = -1;
@@ -199,7 +202,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
     ```
 
     <!-- @[OH_AVPlayer_Pause](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+    
     ``` C++
     static napi_value NAPI_Global_Pause(napi_env env, napi_callback_info info) {
         int ret = 100;
@@ -217,7 +220,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
     ```
 
     <!-- @[OH_AVPlayer_Seek](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+    
     ``` C++
     static napi_value NAPI_Global_Seek(napi_env env, napi_callback_info info) {
         size_t argc = 2;
@@ -259,7 +262,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
     ```
 
     <!-- @[OH_AVPlayer_Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+    
     ``` C++
     static napi_value NAPI_Global_Stop(napi_env env, napi_callback_info info) {
         int ret = 100;
@@ -279,7 +282,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 11. (Optional) Call [OH_AVPlayer_Reset()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_reset) to reset the resource. AVPlayer re-enters the [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)`.AV_IDLE state`, allowing the resource URL to be changed.
 
     <!-- @[OH_AVPlayer_Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+    
     ``` C++
     static napi_value NAPI_Global_Reset(napi_env env, napi_callback_info info) {
         int ret = 100;
@@ -299,7 +302,7 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 12. Call [OH_AVPlayer_Release()](../../reference/apis-media-kit/capi-avplayer-h.md#oh_avplayer_release) to destroy the instance. AVPlayer enters the [AVPlayerState](../../reference/apis-media-kit/capi-avplayer-base-h.md#avplayerstate)`.AV_RELEASED` state and exits playback. Any subsequent operations on the AVPlayer instance will result in undefined behavior, which may cause the app process to crash or the app to exit abnormally.
 
     <!-- @[OH_AVPlayer_Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia/entry/src/main/cpp/napi_init.cpp) -->
-
+    
     ``` C++
     static napi_value NAPI_Global_Release(napi_env env, napi_callback_info info) {
         int ret = -1;
@@ -319,5 +322,4 @@ For detailed API descriptions, see [AVPlayer](../../reference/apis-media-kit/cap
 ## Running the Complete Sample
 
 1. Create a project and download the [sample project](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/AVPlayer/AVPlayerNDKStreamingMedia).
-
 2. Compile the newly created project and run it.

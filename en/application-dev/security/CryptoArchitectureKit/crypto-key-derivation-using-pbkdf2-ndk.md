@@ -6,25 +6,29 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=205f3acb276420a792c1ba70147af638f33c6902 translatedAt=2026-08-07T03:31:58.370Z pushedAt=2026-08-10T09:28:40.887Z -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T02:54:53.839Z pushedAt=2026-12-10T06:50:32.266Z nl=1 -->
+
+Starting from API version 20, PBKDF2 is supported for key derivation.
 
 For details about the corresponding algorithm specifications, see [PBKDF2](crypto-key-derivation-overview.md#pbkdf2).
 
+## Linking Related Dynamic Libraries in the CMake Script
+```txt
+target_link_libraries(entry PUBLIC libohcrypto.so)
+```
+
 ## How to Develop
 
-1. Call [OH_CryptoKdfParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_create) with the string parameter **PBKDF2** to create a key derivation parameter object.
+1. Call [OH_CryptoKdfParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_create) with the string parameter **PBKDF2** to create a key derivation parameter object.
 
-2. Call [OH_CryptoKdfParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_setparam) to set the parameters required by PBKDF2. Example:
-
+2. Call [OH_CryptoKdfParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_setparam) to set the parameters required by PBKDF2. Example:
    - **CRYPTO_KDF_KEY_DATABLOB**: original password used to generate the derived key.
-
    - **CRYPTO_KDF_SALT_DATABLOB**: salt value.
-
    - **CRYPTO_KDF_ITER_COUNT_INT**: number of iterations. The value must be a positive integer.
 
-3. Call [OH_CryptoKdf_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) with the string parameter **PBKDF2|SHA256** to create a key derivation function object.
+3. Call [OH_CryptoKdf_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) with the string parameter **PBKDF2|SHA256** to create a key derivation function object.
 
-4. Call [OH_CryptoKdf_Derive](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) and specify the byte length of the target key.
+4. Call [OH_CryptoKdf_Derive()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) and specify the byte length of the target key.
 
 <!-- @[pbkdf2_test_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyDerivation/PBKDF2Derivation/entry/src/main/cpp/types/project/pbkdf2_test.cpp) -->
 
@@ -34,7 +38,7 @@ For details about the corresponding algorithm specifications, see [PBKDF2](crypt
 #include <cstring>
 #include "file.h"
 
-static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
+static OH_Crypto_ErrCode SetParams(OH_CryptoKdfParams **params)
 {
     char password[] = "123456";
     const char *salt = "saltstring";
@@ -80,7 +84,7 @@ static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestPbkdf2()
+OH_Crypto_ErrCode DoTestPbkdf2()
 {
     // Create a PBKDF2 parameter object.
     OH_CryptoKdfParams *params = nullptr;
@@ -89,7 +93,7 @@ OH_Crypto_ErrCode doTestPbkdf2()
         return ret;
     }
 
-    ret = setParams(&params);
+    ret = SetParams(&params);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
     }

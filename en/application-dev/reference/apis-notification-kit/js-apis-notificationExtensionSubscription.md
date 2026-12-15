@@ -5,13 +5,15 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=d92fd96c7713dc18450281df98f1c9ed5f77b2c9 translatedAt=2026-10-08T02:26:48.065Z pushedAt=2026-10-08T09:35:05.821Z -->
+<!-- md-trans-meta sourceCommit=e332c666a85c6d05213b8e9f2c0aec0129df85ef translatedAt=2026-11-26T12:02:44.849Z pushedAt=2026-11-27T09:24:32.923Z nl=1 -->
 
 This module provides the capabilities for managing notification extensions, including opening the notification extension subscription settings page, subscribing to and unsubscribing from notification extensions, and obtaining and setting the [notification authorization](../../notification/notification-glossary.md#notification-authorization) status.
 
 > **NOTE**
 >
 > The initial APIs of this module are supported since API version 22. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+>
+> Notification extension events subscribed through this module are not delivered through the callbacks of this module's APIs. Instead, they are delivered through the callbacks (such as **onReceiveMessage**) of [NotificationSubscriberExtensionAbility](js-apis-notificationSubscriberExtensionAbility.md), and these callbacks are executed on the main thread of the **ExtensionAbility** instance.
 ## Modules to Import
 
 ```ts
@@ -327,6 +329,108 @@ notificationExtensionSubscription.getUserGrantedEnabledBundles().then((data: not
   console.info(`getUserGrantedEnabledBundles successfully. Data: ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
   console.error(`getUserGrantedEnabledBundles fail, code is ${err.code}, message is ${err.message}`);
+});
+```
+
+## notificationExtensionSubscription.getUserGrantedBundleIcon
+
+getUserGrantedBundleIcon(bundleName: string): Promise\<image.PixelMap\>
+
+Obtains the icons of the applications that are allowed to access device notifications in this application. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability:** SystemCapability.Notification.Notification
+
+**Required permission:** ohos.permission.SUBSCRIBE_NOTIFICATION
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------------------------ | ---- |--------------------|
+| bundleName | string | Yes | Bundle name. |
+
+**Return value**
+
+| Type | Description |
+| ------- |-----------|
+| Promise\<[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)\> | Promise used to return the application icon. |
+
+**Error codes**
+
+For details about the following error codes, see [Universal Error Codes](../errorcode-universal.md) and [Notification Error Codes](errorcode-notification.md).
+
+| ID | Error Message                            |
+| -------- | ----------------------------------- |
+| 201      | Permission denied.     |
+| 801      | Capability not supported. |
+| 1600001  | Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error. 3.Failed to obtain or decode the application icon. |
+| 1600003  | Failed to connect to the service. |
+| 1600022  | The specified bundle is invalid. Possible causes: 1. The application is not in the list. 2. The application is disabled. |
+
+**Example**
+
+```ts
+import { image } from '@kit.ImageKit';
+
+notificationExtensionSubscription.getUserGrantedBundleIcon('com.example.myapplication').then((data: image.PixelMap) => {
+  console.info(`getUserGrantedBundleIcon successfully, pixel bytes number is ${data.getPixelBytesNumber()}`);
+}).catch((err: BusinessError) => {
+  console.error(`getUserGrantedBundleIcon fail, code is ${err.code}, message is ${err.message}`);
+});
+```
+
+## notificationExtensionSubscription.disableUserGrantedByBundle
+
+disableUserGrantedByBundle(bundle: GrantedBundleInfo): Promise\<void\>
+
+Disables the device notification access for a specified application in this application. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**System capability:** SystemCapability.Notification.Notification
+
+**Required permission:** ohos.permission.SUBSCRIBE_NOTIFICATION
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------------------------ | ---- |--------------------|
+| bundle | [GrantedBundleInfo](js-apis-inner-notification-notificationCommonDef.md#grantedbundleinfo22) | Yes | Bundle information of authorized applications. |
+
+**Return value**
+
+| Type     | Description        |
+| ------- |-----------|
+| Promise\<void\> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the following error codes, see [Universal Error Codes](../errorcode-universal.md) and [Notification Error Codes](errorcode-notification.md).
+
+| ID | Error Message                            |
+| -------- | ----------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.     |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 1600001  | Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error. 3.Database operation failed. |
+| 1600003  | Failed to connect to the service. |
+| 1600022  | The specified bundle is invalid. |
+
+**Example**
+
+```ts
+let bundle: notificationExtensionSubscription.GrantedBundleInfo = {
+  bundleName: 'com.example.myapplication',
+  appIndex: 0
+};
+notificationExtensionSubscription.disableUserGrantedByBundle(bundle).then(() => {
+  console.info(`disableUserGrantedByBundle successfully`);
+}).catch((err: BusinessError) => {
+  console.error(`disableUserGrantedByBundle fail, code is ${err.code}, message is ${err.message}`);
 });
 ```
 

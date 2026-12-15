@@ -7,7 +7,7 @@
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
 
-以AES256、RSA1024、SM2和DES64为例，完成加解密。具体的场景介绍及支持的算法规格，请参考[加解密支持的算法](huks-encryption-decryption-overview.md#支持的算法)。
+以AES256、RSA1024和SM2为例，完成加解密。具体的场景介绍及支持的算法规格，请参考[加解密支持的算法](huks-encryption-decryption-overview.md#支持的算法)。
 
 ## 在CMake脚本中链接相关动态库
 ```txt
@@ -34,7 +34,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 3. 调用[OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置。
     
    文档中提供多个示例，当使用不同算法时，请注意配置对应参数。
-   - 使用AES算法加密，选取的分组模式为CBC、填充模式为PKCS7时，参数IV必选，请见开发案例：[AES/CBC/PKCS7](#aescbcpkcs7)。
+   - 使用AES算法加密，选取的分组模式为CBC时，参数IV必选，请见开发案例：[AES/CBC/NoPadding](#aescbcnopadding)。
    - 使用AES算法加密，选取的分组模式为GCM时，参数NONCE可选，AAD可选，请见开发案例：[AES/GCM/NoPadding](#aesgcmnopadding)。
    - 使用AES算法加密，选取的分组模式为CCM时，参数NONCE可选，AAD可选，请见开发案例：[AES/CCM/NoPadding](#aesccmnopadding)。
    - 使用RSA算法加密，需要选择相对应的分组模式、填充模式以及摘要算法DIGEST，请见开发案例：[RSA/ECB/PKCS1_V1_5](#rsaecbpkcs1_v1_5)和[RSA/ECB/OAEP/SHA256](#rsaecboaepsha256)。
@@ -74,7 +74,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 ## 开发案例
 
 
-### AES/CBC/PKCS7
+### AES/CBC/NoPadding
 <!-- @[encrypt_and_decrypt_AESCBCPKCS7_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/KeyUsage/EncryptionDecryption/entry/src/main/cpp/types/projects/napi_aescbcpkcs7.cpp) -->
 
 ``` C++
@@ -318,7 +318,7 @@ static const uint32_t NONCE_SIZE = 12;
 static const uint32_t AAD_SIZE = 16;
 static const uint32_t AE_TAG_SIZE = 16;
 static char AEAD[AE_TAG_SIZE] = {0};
-static char AAD[AAD_SIZE] = "cdcdcdcdcdcdcdc"; // this is a test value, for real use it should be different every time
+static char AAD[AAD_SIZE] = "cdcdcdcdcdcdcdc"; // 此处仅为测试值，实际使用时每次都应不同
 static uint8_t NONCE[NONCE_SIZE] = {0};
 static OH_Crypto_ErrCode ret = genRandomNumber(NONCE_SIZE, NONCE);
 static struct OH_Huks_Param g_genEncDecParams[] = {
@@ -337,12 +337,12 @@ static struct OH_Huks_Param g_encryptParams[] = {
     {.tag = OH_HUKS_TAG_NONCE,
      .blob = {
          .size = NONCE_SIZE,
-         .data = (uint8_t *)NONCE // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)NONCE // 此处仅为测试值，实际使用时每次都应不同
      }},
     {.tag = OH_HUKS_TAG_ASSOCIATED_DATA,
      .blob = {
          .size = AAD_SIZE,
-         .data = (uint8_t *)AAD // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)AAD // 此处仅为测试值，实际使用时每次都应不同
      }}};
 
 static struct OH_Huks_Param g_decryptParams[] = {
@@ -354,17 +354,17 @@ static struct OH_Huks_Param g_decryptParams[] = {
     {.tag = OH_HUKS_TAG_NONCE,
      .blob = {
          .size = NONCE_SIZE,
-         .data = (uint8_t *)NONCE // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)NONCE // 此处仅为测试值，实际使用时每次都应不同
      }},
     {.tag = OH_HUKS_TAG_ASSOCIATED_DATA,
      .blob = {
          .size = AAD_SIZE,
-         .data = (uint8_t *)AAD // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)AAD // 此处仅为测试值，实际使用时每次都应不同
      }},
     {.tag = OH_HUKS_TAG_AE_TAG,
      .blob = {
          .size = AE_TAG_SIZE,
-         .data = (uint8_t *)AEAD // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)AEAD // 此处仅为测试值，实际使用时每次都应不同
      }}};
 
 static const uint32_t AES_GCM_SIZE = 1024;
@@ -489,7 +489,7 @@ napi_value TestAesGcm(napi_env env, napi_callback_info info)
 
 static const uint32_t IV_SIZE = 16;
 static const uint32_t AEAD_TAG_LEN = 14;
-static char IV[IV_SIZE] = { 0 }; // this is a test value, for real use the iv should be different every time.
+static char IV[IV_SIZE] = { 0 }; // 这是一个测试值，真正使用时每次的IV都应该不同
 static char AEAD[AEAD_TAG_LEN] = { 0 };
 static char NONCE[OH_HUKS_AE_NONCE_LEN] = { 0 };
 static struct OH_Huks_Param g_genEncDecParams[] = {
@@ -530,7 +530,7 @@ static struct OH_Huks_Param g_encryptParams[] = {
         .tag = OH_HUKS_TAG_IV,
         .blob = {
             .size = IV_SIZE,
-            .data = (uint8_t *)IV // this is a test value, for real use the iv should be different every time.
+            .data = (uint8_t *)IV // 这是一个测试值，真正使用时每次的IV都应该不同
         }
     }, {
         .tag = OH_HUKS_TAG_NONCE,
@@ -563,7 +563,7 @@ static struct OH_Huks_Param g_decryptParams[] = {
         .tag = OH_HUKS_TAG_IV,
         .blob = {
             .size = IV_SIZE,
-            .data = (uint8_t *)IV // this is a test value, for real use the iv should be different every time. 
+            .data = (uint8_t *)IV // 这是一个测试值，真正使用时每次的IV都应该不同
         }
     }, {
         .tag = OH_HUKS_TAG_NONCE,
@@ -1278,7 +1278,7 @@ static struct OH_Huks_Param g_encryptParams[] = {
     {.tag = OH_HUKS_TAG_IV,
      .blob = {
          .size = IV_SIZE,
-         .data = (uint8_t *)IV // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)IV // 此处仅为测试值，实际使用时每次都应不同
      }}};
 
 static struct OH_Huks_Param g_decryptParams[] = {
@@ -1290,7 +1290,7 @@ static struct OH_Huks_Param g_decryptParams[] = {
     {.tag = OH_HUKS_TAG_IV,
      .blob = {
          .size = IV_SIZE,
-         .data = (uint8_t *)IV // this is a test value, for real use the iv should be different every time
+         .data = (uint8_t *)IV // 此处仅为测试值，实际使用时每次都应不同
      }}};
 
 static const uint32_t DES_CBC_SIZE = 1024;

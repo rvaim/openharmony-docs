@@ -6,10 +6,11 @@
 <!--Designer: @skye_you-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:01:11.798Z pushedAt=2026-12-10T02:09:20.579Z nl=1 -->
 
 ## Available APIs
 
-Since version 26.0.0, the system provides the asynchronous API [batchRemove](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchremove) for you to remove assets in batches.
+Since version 26.0.0, the system provides the asynchronous API [batchRemove()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchremove) for you to remove assets in batches.
 
 The following table describes the attributes of **AssetMap** for removing assets in batches.
 
@@ -52,7 +53,7 @@ A maximum of 100 assets can be removed in batches.
 >
 > The following is an example of using the batch removal API.
 >
-> Before removing an asset, ensure that the asset exists. For details about how to add an asset, see [Adding an Asset](asset-js-add.md). Otherwise, the **NOT_FOUND** error (24000002) is reported.
+> Before deletion, ensure that assets already exist. You can refer to the [guide](asset-js-add.md) to add assets. Otherwise, a NOT_FOUND error (error code 24000002) will be thrown.
 
 Remove two assets whose aliases are demo_alias1 and demo_alias2 in batches.
 
@@ -93,4 +94,3 @@ Remove two assets whose aliases are demo_alias1 and demo_alias2 in batches.
      console.error(`Failed to batch remove Asset. Code is ${err.code}, message is ${err.message}`);
    }
    ```
-<!--no_check-->

@@ -52,11 +52,13 @@
 
 1. 添加动态链接库。
 
-   ```CMake
-   # CMakeLists.txt中添加以下lib
-   libudmf.so
-   libpasteboard.so
-   ```
+    <!-- @[pasteboard_native1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/pasteboard/pasteboard_NDK_sample/entry/src/main/cpp/CMakeLists.txt) -->
+    
+    ``` Text
+    # CMakeLists.txt中添加以下lib
+    target_link_libraries(entry PUBLIC libudmf.so
+        PUBLIC libpasteboard.so)
+    ```
 
 2. 引用头文件。
 
@@ -126,7 +128,7 @@
         // 1. 创建一个剪贴板实例
         OH_Pasteboard* pasteboard = OH_Pasteboard_Create();
         if (pasteboard == nullptr) {
-            OH_LOG_INFO(LOG_APP, "Failed to create pasteboard instance.");
+            OH_LOG_ERROR(LOG_APP, "Failed to create pasteboard instance.");
             napi_value result;
             napi_get_undefined(env, &result);
             return result;
@@ -166,7 +168,7 @@
         int ret = 0;
         OH_UdmfData* udmfData = OH_Pasteboard_GetData(pasteboard, &ret);
         if (udmfData == nullptr) {
-            OH_LOG_INFO(LOG_APP, "Failed to get data from pasteboard.");
+            OH_LOG_ERROR(LOG_APP, "Failed to get data from pasteboard.");
             OH_Pasteboard_Destroy(pasteboard);
             napi_value result;
             napi_get_undefined(env, &result);
@@ -175,7 +177,7 @@
         // 4. 从OH_UdmfData中获取第一个数据记录
         OH_UdmfRecord* record = OH_UdmfData_GetRecord(udmfData, 0);
         if (record == nullptr) {
-            OH_LOG_INFO(LOG_APP, "Failed to get record from udmfData.");
+            OH_LOG_ERROR(LOG_APP, "Failed to get record from udmfData.");
             OH_UdmfData_Destroy(udmfData);
             OH_Pasteboard_Destroy(pasteboard);
             napi_value result;
@@ -185,7 +187,7 @@
         // 5. 从数据记录中获取文本数据内容
         OH_UdsPlainText* plainText = OH_UdsPlainText_Create();
         if (plainText == nullptr) {
-            OH_LOG_INFO(LOG_APP, "Failed to create plain text object.");
+            OH_LOG_ERROR(LOG_APP, "Failed to create plain text object.");
             OH_UdmfData_Destroy(udmfData);
             OH_Pasteboard_Destroy(pasteboard);
             napi_value result;
@@ -195,7 +197,7 @@
         OH_UdmfRecord_GetPlainText(record, plainText);
         const char* content = OH_UdsPlainText_GetContent(plainText);
         if (content == nullptr) {
-            OH_LOG_INFO(LOG_APP, "Failed to get content from plain text.");
+            OH_LOG_ERROR(LOG_APP, "Failed to get content from plain text.");
             OH_UdsPlainText_Destroy(plainText);
             OH_UdmfData_Destroy(udmfData);
             OH_Pasteboard_Destroy(pasteboard);
@@ -217,7 +219,7 @@
         // 1. 创建一个剪贴板实例
         OH_Pasteboard* pasteboard = OH_Pasteboard_Create();
         if (pasteboard == nullptr) {
-            OH_LOG_INFO(LOG_APP, "Failed to create pasteboard instance.");
+            OH_LOG_ERROR(LOG_APP, "Failed to create pasteboard instance.");
             napi_value result;
             napi_get_undefined(env, &result);
             return result;

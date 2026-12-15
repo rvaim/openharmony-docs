@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / Audio and Video Codec Services"]
+description: "Describes dynamically adjusting the display refresh rate and discarding some video frames during playback to reduce display power consumption while maintaining smooth playback, for full-screen playback of high-frame-rate sources."
+keywords: [variable frame rate video, VRR, display refresh rate, dynamic adjustment, low power consumption, high-frame-rate playback, frame dropping, full-screen playback, hardware decoding]
+doctype: guide
+status: active
+---
+
 # Video Variable Frame Rate
 
 <!--Kit: AVCodec Kit-->
@@ -6,15 +14,15 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5f480f231e1dcdff747a41e57f60f399a370f067 translatedAt=2026-10-22T04:18:29.912Z pushedAt=2026-10-22T13:41:05.946Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1ec35f9f89fb554e694d4fa7f6282b515d9a4bdb translatedAt=2026-12-07T06:23:44.094Z nl=1 -->
 
-Starting from API version 15, the video variable refresh rate feature is supported.
+Starting from API version 15, variable refresh rate (VRR) is supported for video playback. VRR dynamically adjusts the screen refresh rate based on the video content to reduce display power consumption while maintaining smooth playback.
 
-With the C APIs related to the video variable refresh rate feature, you can dynamically adjust the screen refresh rate based on the video content during playback. This helps save display power while maintaining smooth video playback.
+Use the C APIs provided by this module to dynamically adjust the screen refresh rate based on the video content for smooth, low-power playback.
 
 ## When to Use
 
-The video variable refresh rate feature is ideal for video sources with high frame rates (>30 fps). For video sources with frame rates at or below 30 fps, a refresh rate of 30 Hz is recommended. The figure below demonstrates the playback of a 60 fps video. The algorithm adjusts the screen refresh rate in real-time based on the video content. If the refresh rate drops below the video frame rate, some frames will be discarded to save power.
+VRR is suitable for video sources with frame rates above 30 fps. For video sources with frame rates at or below 30 fps, a refresh rate of 30 Hz is recommended. The figure below shows a 60 fps video playing while the algorithm adjusts the screen refresh rate in real time based on the video content. When the screen refresh rate falls below the video frame rate, some frames are dropped before display so that the displayed frame rate matches the screen refresh rate, saving power.
 
 ![Video variable refreshrate](figures/video-variable-refreshrate.png)
 

@@ -5,6 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-07T12:08:53.813Z pushedAt=2026-12-08T09:30:39.531Z nl=1 -->
 
 The **Search** component supports configurations such as the search icon, clear button, search button, placeholder text, and custom keyboard. It is applicable to scenarios such as the text box for browser search and in-application search.
 
@@ -51,9 +52,9 @@ Describes the initialization options of the **Search** component.
 <!--Table: 15%; 15%; 10%; 10%; 50%-->
 | Name     | Type        | Read-Only| Optional| Description       |
 | ----------- | ------------- | ---- | ---- | ------------- |
-| value<sup>8+</sup>       | [ResourceStr](ts-types.md#resourcestr)   | No  | Yes| Sets the text input in the search text box. This parameter is passed when you need to set the initial text content of the search box. If this parameter is not passed, the search box is empty.<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>Since API version 18, this parameter supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).<br>**Atomic service API**: This API can be used in atomic services since API version 11.<br>The Resource type is supported since API version 20.|
+| value<sup>8+</sup>       | [ResourceStr](ts-types.md#resourcestr)   | No  | Yes| Text input in the search text box. This parameter is passed when you need to set the initial text content of the search box. If this parameter is not passed, the search box is empty.<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>Since API version 18, this parameter supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).<br>**Atomic service API**: This API can be used in atomic services since API version 11.<br>The Resource type is supported since API version 20.|
 | placeholder<sup>8+</sup> | [ResourceStr](ts-types.md#resourcestr) | No  | Yes| Text displayed when there is no input. This parameter is passed when you need to customize the placeholder text. If this parameter is not passed, the placeholder text is not displayed.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| icon<sup>8+</sup>        | string                                               | No  | Yes| Path to the search icon. By default, the system search icon is used.<br>**NOTE**<br>The icon data source supports both [relative paths](./ts-basic-components-image.md#example-25-displaying-an-image-using-a-relative-path) and network images.<br>- The supported formats include PNG, JPG, BMP, SVG, GIF, pixelmap, and HEIF.<br>- The Base64 string is supported in the following format: The format is **data:image/[png\|jpeg\|bmp\|webp\|heif];base64,[base64 data]**, where **[base64 data]** is a Base64 string.<br>If this attribute and the **searchIcon** attribute are both set, the **searchIcon** attribute takes precedence.<br>The default icon size on wearable devices is 16 vp.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| icon<sup>8+</sup>        | string                                               | No   | Yes | Path to the search icon. By default, the system search icon is used.<br>**NOTE**<br>The icon data source supports both [relative paths](./ts-basic-components-image.md#example-24-displaying-an-image-using-a-relative-path) and network images.<br>-&nbsp;The supported formats include PNG, JPG, BMP, SVG, GIF, PixelMap, and HEIF.<br>-&nbsp;The Base64 string is supported in the following format: **data:image/[png\|jpeg\|bmp\|webp\|heif];base64,[base64 data]**, where **[base64 data]** is a Base64 string.<br>If this attribute and the **searchIcon** attribute are both set, the **searchIcon** attribute takes precedence.<br>The default icon size on wearable devices is 16 vp.<br>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | controller<sup>8+</sup>  | [SearchController](#searchcontroller) | No  | Yes| Controller of the **Search** component. This parameter is passed when you need to use the controller to operate the search box (for example, setting the cursor position or stopping editing). If this parameter is not passed, controller-related methods cannot be used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
 
 ## Attributes
@@ -74,7 +75,7 @@ The default font size on wearable devices is 18 fp.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                 | Mandatory| Description                        |
 | ------ | ----------------------------------------------------- | ---- | ---------------------------- |
@@ -91,7 +92,7 @@ Sets the placeholder text color. If this API is not used, the default placeholde
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                            |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------ |
@@ -113,7 +114,7 @@ The default font size on wearable devices is 18 fp.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                 |
 | ------ | ------------------------ | ---- | --------------------- |
@@ -135,7 +136,7 @@ The default font size on wearable devices is 18 fp.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                  |
 | ------ | ------------------------ | ---- | ---------------------- |
@@ -147,7 +148,7 @@ textAlign(value: TextAlign)
 
 Sets the text alignment mode in the search text box. Currently, the following alignment modes are supported: **TextAlign.Start**, **TextAlign.Center**, **TextAlign.End**, **TextAlign.LEFT**, and **TextAlign.RIGHT**. **TextAlign.JUSTIFY** behaves the same as **TextAlign.Start**. If this API is not used, the default alignment mode is **TextAlign.Start**.
 
->  **NOTE** 
+>  **NOTE**  
 >
 >  **textAlign** only adjusts the overall text layout and does not affect character display order. For character display order adjustment, see [Bidirectional Text Layout and Alignment](../../../ui/arkts-internationalization.md#bidirectional-text-layout-and-alignment).
 
@@ -155,7 +156,7 @@ Sets the text alignment mode in the search text box. Currently, the following al
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                                  |
 | ------ | ------------------------------------------- | ---- | ------------------------------------------------------ |
@@ -197,7 +198,7 @@ Defines the stroke join style of the text. This parameter is valid only when **s
 
 | Name          | Type            | Mandatory| Description                                           |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| strokeJoinStyle         | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | Yes| Text stroke join style.<br>If the value is **undefined**, the value **StrokeJoinStyle.MITER_JOIN** is used. For details, see [StrokeJoinStyle](ts-text-common.md#strokejoinstyle). The stroke join style is a sharp angle.|
+| strokeJoinStyle         | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | Yes | Text stroke join style.<br>If the value is **undefined**, the value **StrokeJoinStyle.MITER_JOIN** is used. For details, see [StrokeJoinStyle](ts-text-common.md#strokejoinstyle). The stroke join style is a sharp angle. |
 
 ### shaderStyle
 
@@ -239,7 +240,7 @@ Dragging is not allowed when **CopyOptions.None** is set.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -259,7 +260,7 @@ The default icon size on wearable devices is 16 vp.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                 | Mandatory| Description              |
 | ------ | ------------------------------------- | ---- | ------------------ |
@@ -277,7 +278,7 @@ Sets the style of the cancel button on the right. For details, see [Example 2: S
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -299,7 +300,7 @@ Sets the font color of the input text. If this API is not set, the default font 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                           |
 | ------ | ------------------------------------------ | ---- | ----------------------------------------------- |
@@ -321,7 +322,7 @@ Sets the caret style. If this API is not used, the default caret width is 2.0 vp
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                               | Mandatory| Description                                                        |
 | ------ | ----------------------------------- | ---- | ------------------------------------------------------------ |
@@ -341,7 +342,7 @@ Since API version 10, the **Search** component is bound to the input method by d
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                           |
 | ------ | ------- | ---- | ----------------------------------------------- |
@@ -359,7 +360,7 @@ Sets whether to hide the system text selection menu. If this API is not used, th
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -576,7 +577,7 @@ For example, the input format for monospaced clock fonts is "ss01" on.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -641,7 +642,7 @@ Sets the indent of the first line text. If this API is not used, the default ind
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                | Mandatory| Description                        |
 | ------ | ----------------------------------- | ---- | ---------------------------- |
@@ -725,11 +726,11 @@ Sets the minimum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number \| [Resource](ts-types.md#resource)> | Yes  | Minimum font scale factor for text. The **undefined** type is supported.<br>Value range: [0, 1]<br>**NOTE**<br>A value less than 0 is handled as **0**. A value greater than 1 is handled as **1**. If **undefined** is set, the original value is retained. Invalid values do not take effect by default.<br>Before use, you need to configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) and [app.json5](../../../quick-start/app-configuration-file.md) files in the project. For details, see [Example 19: Setting the Minimum and Maximum Font Scale Factors](#example-19-setting-the-minimum-and-maximum-font-scale-factors).|
+| scale  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number \| [Resource](ts-types.md#resource) | Yes   | Minimum font scale factor for text. The **undefined** type is supported.<br>Value range: [0, 1]<br>**NOTE**<br>A value less than 0 is handled as **0**. A value greater than 1 is handled as **1**. If **undefined** is set, the original value is retained. Invalid values do not take effect by default.<br>Before use, you need to configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) and [app.json5](../../../quick-start/app-configuration-file.md) files in the project. For details, see [Example 19: Setting the Minimum and Maximum Font Scale Factors](#example-19-setting-the-minimum-and-maximum-font-scale-factors). |
 
 ### maxFontScale<sup>18+</sup>
 
@@ -743,11 +744,11 @@ Sets the maximum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number \| [Resource](ts-types.md#resource)> | Yes  | Maximum font scale factor for text. The **undefined** type is supported.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. If **undefined** is set, the original value is retained. Invalid values do not take effect by default.<br>After the **maxFontScale** attribute is set, the content of the **Search** component can be scaled up to 2 times at most.<br>Before use, you need to configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) and [app.json5](../../../quick-start/app-configuration-file.md) files in the project. For details, see [Example 19: Setting the Minimum and Maximum Font Scale Factors](#example-19-setting-the-minimum-and-maximum-font-scale-factors).|
+| scale  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number \| [Resource](ts-types.md#resource) | Yes   | Maximum font scale factor for text. The **undefined** type is supported.<br>Value range: [1, +∞)<br>**NOTE** <br>A value less than 1 is handled as **1**. If **undefined** is set, the original value is retained. Invalid values do not take effect by default.<br>After the **maxFontScale** attribute is set, the content of the search component can be scaled up to 2 times at most.<br>Before use, you need to configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) and [app.json5](../../../quick-start/app-configuration-file.md) files in the project. For details, see [Example 19: Setting the Minimum and Maximum Font Scale Factors](#example-19-setting-the-minimum-and-maximum-font-scale-factors). |
 
 ### editMenuOptions<sup>12+</sup>
 
@@ -763,11 +764,11 @@ When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | Yes  | Extended menu options, which are used to set the text content, icon, and callback of the custom menu extension items. Use this parameter when you need to add custom options to the text selection menu.|
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | Yes   | Extended menu options, which are used to set the text content, icon, and callback of the custom menu extension items. Use this parameter when you need to add custom options to the text selection menu. |
 
 ### enablePreviewText<sup>12+</sup>
 
@@ -787,7 +788,7 @@ The preview content is defined as a temporary, uncommitted input state. Currentl
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
@@ -815,7 +816,7 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
@@ -877,7 +878,7 @@ Sets the text stroke width. If this API is not used, the default value **0** is 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes  | Text stroke width. If the **unit** attribute of the **LengthMetrics** object is set to **LengthUnit.PERCENT**, the current setting does not take effect and the default value is used.<br>Values < 0: solid text.<br>Values > 0: outlined text.<br>**NOTE**<br>If both **strokeWidth** and [shaderStyle](#shaderstyle) are set, **shaderStyle** does not take effect.<br>[strokeJoinStyle](#strokejoinstyle) takes effect only when [strokeWidth] is used to set the text stroke. |
+| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes   | Text stroke width.<br>Values < 0: solid text.<br>Values > 0: outlined text.<br>**NOTE**<br>If both **strokeWidth** and [shaderStyle](#shaderstyle) are set, **shaderStyle** does not take effect.<br>[strokeJoinStyle](#strokejoinstyle) takes effect only when **strokeWidth** is used to set the text stroke.  |
 
 ### strokeColor<sup>20+</sup>
 
@@ -945,7 +946,7 @@ Sets the drag preview style for text being dragged in the search box.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------ | ---- | ---------------------------------------------------------- |
@@ -999,6 +1000,16 @@ includeFontPadding(include: Optional\<boolean>)
 
 Sets whether to add spacing to the first and last lines to avoid text truncation. If this attribute is not set, no spacing is added by default.
 
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+```json
+"metadata": [
+  {
+    "name": "configTextStyleOptimizeFlagInArkUI",
+    "value": "true"
+  }
+]
+```
+
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -1016,6 +1027,16 @@ Sets whether to add spacing to the first and last lines to avoid text truncation
 fallbackLineSpacing(enabled: Optional\<boolean>)
 
 Adapts the line height to the actual text height for overlapped multi-line text. This API takes effect only when the line height is less than the actual text height. If this API is not set, the line height does not adapt to the actual text height by default.
+
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+```json
+"metadata": [
+  {
+    "name": "configTextStyleOptimizeFlagInArkUI",
+    "value": "true"
+  }
+]
+```
 
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
@@ -1130,7 +1151,7 @@ Called when the search icon, search button, or soft keyboard search button is cl
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                        |
 | ------ | ------ | ---- | ---------------------------- |
@@ -1148,7 +1169,7 @@ Invoked when the search icon, search button, or soft keyboard search button is c
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                         |
 | ------ | ------- | ---- | ----------------------------- |
@@ -1173,7 +1194,7 @@ In this callback, if caret operations are performed, you must adjust the caret l
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                        |
 | ------ | ------ | ---- | ---------------------------- |
@@ -1196,7 +1217,7 @@ Called when a copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description            |
 | --------- | ------- | ---- | ---------------- |
@@ -1223,7 +1244,7 @@ Called before the copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1246,7 +1267,7 @@ Called when a cut operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description            |
 | --------- | ------- | ---- | ---------------- |
@@ -1273,7 +1294,7 @@ Called before the cut operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1289,7 +1310,7 @@ Called when a paste operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 | Name             | Type                                                        | Mandatory| Description                  |
 | ------------------- | ------------------------------------------------------------ | ---- | ---------------------- |
 | callback | [OnPasteCallback](ts-basic-components-textinput.md#onpastecallback18)       | Yes  | Callback used to return the pasted text content.|
@@ -1306,7 +1327,7 @@ Called when the text selection changes or the caret position changes during edit
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type  | Mandatory| Description                                             |
 | -------------- | ------ | ---- | ------------------------------------------------- |
@@ -1324,7 +1345,7 @@ Called when the text content is scrolled.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type  | Mandatory| Description                              |
 | ------------ | ------ | ---- | ---------------------------------- |
@@ -1591,7 +1612,7 @@ Called when the search icon, search button, or soft keyboard search button is cl
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                    |
 | -------- | ------------------------------------------------------------ | ---- | -------------------------------------------------------- |
@@ -2199,9 +2220,7 @@ struct SearchExample {
   }
 }
 ```
-<!--RP2-->
-![searchEditMenuOptions](figures/searchEditMenuOptions-2.png)
-<!--RP2End-->
+![searchEditMenuOptions](figures/searchEditMenuOptions-3.gif)
 
 ### Example 11: Setting a Custom Symbol-Type Cancel Button
 
@@ -3085,33 +3104,5 @@ struct ShaderColorStyle {
 }
 ```
 ![SearchShaderStyle](figures/searchShaderStyle.png)
-
-### Example 32: Setting an AI Menu for Text Selection
-
-This example demonstrates how to configure the AI menu for text selection using the [enableSelectedDataDetector](#enableselecteddatadetector22) API.
-
-The **enableSelectedDataDetector** API is added in API version 22.
-
-```ts
-@Entry
-@Component
-struct SearchExample {
-  exampleText: string ='Example website: www.example.com';
-
-  build() {
-    Column() {
-      Row() {
-        Search({ value: this.exampleText })
-          .copyOption(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
-      }
-    }
-  }
-}
-```
-<!--RP3--><!--RP3End-->
 
 <!--no_check-->

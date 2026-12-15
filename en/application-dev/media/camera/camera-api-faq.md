@@ -1,12 +1,11 @@
 # Camera API Call Sequence Issues
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=45526eba67080b876eb51af31a33be43ae26f701 translatedAt=2026-07-13T13:20:40.435Z pushedAt=2026-07-21T06:47:08.463Z -->
+<!-- md-trans-meta sourceCommit=c17ee2f9bbd2fa129832d75ae9062c1095bcd941 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 ## Symptom
 
@@ -34,10 +33,8 @@ Step 4: After [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-S
 
 ## Solution
 
-1. Before creating an output stream, compare the resolutions specified in the profiles of the input and output streams to ensure that they are consistent.
+1. Before creating the output stream and input stream, compare the resolutions in their profiles to ensure they are consistent.
 
 2. Call most `set` APIs after `commitConfig` is completed. For example, white balance related `set` APIs should be called after session configuration is complete.
 
 3. Call most listener registration APIs after `addInput` is called to ensure that the camera is opened and added to the session before receiving data through callbacks.
-
-For details, see [Photo Capture Practices (ArkTS)](camera-shooting-case.md).

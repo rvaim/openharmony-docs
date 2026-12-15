@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces system performance capabilities such as low latency, low power consumption, audio workgroups, and audio timestamps, and describes audio performance troubleshooting with DevEco Profiler and HiSmartPerf."
+keywords: [audio performance, low latency, low power consumption, audio workgroup, audio timestamp, performance optimization, DevEco Profiler, HiSmartPerf, performance logs]
+doctype: guide
+status: active
+---
 # Enhancing Audio Performance Experience
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=665be589d79a3180083d96aee62f545380893b81 translatedAt=2026-09-18T02:10:30.088Z pushedAt=2026-09-18T07:58:14.486Z -->
+<!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:38.897Z nl=1 -->
 
 During the use of various terminal devices, users have different core performance requirements, such as smoothness, response speed, and power saving, for audio-related features in different scenarios. Typical scenarios include:
 
@@ -76,19 +83,13 @@ This section describes how to use HiSmartPerf to analyze audio playback scenario
 
 1. Enter the CPU trace mode.
 
-<!--Del--> <!--DelEnd-->
-
    Open the HiSmartPerf tool and navigate to the **CPU Trace** page for game performance analysis. Although titled for game performance analysis, the tool is not limited to game scenarios.
 
 2. Configure capture.
 
-<!--Del--> <!--DelEnd-->
-
    The main configuration items include the data file name, buffer capacity, maximum file size, data items, and capture duration. To capture system audio-related data items, select **zaudio**. The capture duration can be adjusted according to the test scenario. Note that the test duration and the number of selected data items will affect the file size and often need to be adjusted simultaneously.
 
 3. Start capture.
-
-<!--Del--> <!--DelEnd-->
 
    After the capture is complete, a message is displayed, indicating that the file is sent back. If the file is large, wait patiently.
 
@@ -145,3 +146,8 @@ For latency-sensitive audio scenarios, avoid excessive data preprocessing. Use t
 ### AV Synchronization Issues
 
 There are two common causes of AV synchronization issues: incorrect timestamp usage and excessive output latency. Analyze the specific situation, especially the relative speeds of audio and video, to identify the root cause.
+
+## Related Resources
+
+- [Audio Workgroup Management](audio-workgroup.md)
+- [Troubleshooting Audio Playback Stuttering and Noise Issues](audio-playback-performance-troubleshooting.md)

@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / Audio and Video Codec Services"]
+description: "Describes using NativeImage to create a temporary Surface and start a video decoder before XComponent or OpenGL post-processing is ready, then redirecting output when the actual consumer is ready to remove decoder creation dependencies."
+keywords: [NativeWindow, NativeImage, Surface, video decoder creation, XComponent, OpenGL post-processing]
+doctype: faq
+status: active
+---
+
 # Concurrently Creating a Video Decoder and Initializing NativeWindow
 
 <!--Kit: AVCodec Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2e205e439bc0f41b94da84e35d75dd910dd5454c translatedAt=2026-10-22T04:00:15.817Z pushedAt=2026-10-22T12:51:19.094Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bf5617b1cf670919208143963c6209d7440d8367 translatedAt=2026-12-07T06:25:45.251Z nl=1 -->
 
 ## When to Use
 

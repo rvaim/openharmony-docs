@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / Audio and Video Codec Services"]
+description: "Describes asynchronous audio encoding using Native API callbacks to compress PCM data into AAC, FLAC, MP3, and other bitstreams for audio recording and file export after editing."
+keywords: [audio encoding, asynchronous mode, PCM, AAC, sampling rate, channel count, audio recording]
+doctype: guide
+status: active
+---
+
 # Asynchronous Audio Encoding
 <!--Kit: AVCodec Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=66c49c549588a50aa036f806393d8098f913c4aa translatedAt=2026-10-22T03:51:19.785Z pushedAt=2026-10-22T11:07:04.795Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d7a2ef16fbd9689a0e6cf9070428f818a796213e translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 You can call native APIs to perform audio encoding, which compresses audio PCM data into a desired format.
 
@@ -59,14 +67,18 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 1. Add the required header files.
 
+   <!-- @[AudioEncoder::IncludeHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/include/audio_encoder.h) -->
+
    ```cpp
-   #include <multimedia/player_framework/native_avcodec_audiocodec.h>
-   #include <multimedia/native_audio_channel_layout.h>
-   #include <multimedia/player_framework/native_avcapability.h>
-   #include <multimedia/player_framework/native_avcodec_base.h>
-   #include <multimedia/player_framework/native_avformat.h>
-   #include <multimedia/player_framework/native_avbuffer.h>
+   #include "multimedia/player_framework/native_avcodec_audiocodec.h"
+   #include "multimedia/player_framework/native_avcapability.h"
+   #include "multimedia/player_framework/native_avbuffer_info.h"
+   #include "multimedia/native_audio_channel_layout.h"
    ```
+
+   > **NOTE**
+   >
+   > The header files above transitively include `native_avcodec_base.h` (which provides `OH_AVCodecCallback`, `AVCODEC_BUFFER_FLAGS_*`, `AV_ERR_*`, and the `OH_AVBuffer_*` APIs), `native_avformat.h`, and `native_averrors.h`, among others. You do not need to include them separately.
 
 2. Create an encoder instance. In the code snippet below, OH_AVCodec * is the pointer to the encoder instance created.
 
@@ -74,7 +86,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    - Method 1: Create an encoder by MIME type.
 
-   <!-- @[AudioEncoder::Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Create(const std::string &codecMime)
@@ -90,7 +102,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    - Method 2: Create an encoder by codec name.
 
-   <!-- @[AudioEncoder::CreateByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::CreateByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::CreateByName(const std::string &codecMime)
@@ -122,7 +134,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    >
    > Do not call the encoder APIs or perform time-consuming operations in the callbacks.
 
-   <!-- @[SampleCallback::OnCodecError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnCodecError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnCodecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
@@ -130,13 +142,16 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
        (void)codec;
        auto *codecUserData = static_cast<CodecUserData *>(userData);
        if (codecUserData != nullptr && !codecUserData->isDestroyed.load()) {
+           if (codecUserData->failureDetails != nullptr) {
+               codecUserData->failureDetails->Record("codec.callback", errorCode, "The codec service returned an asynchronous error");
+           }
            codecUserData->SignalError();
        }
        AVCODEC_SAMPLE_LOGE("On codec error, error code: %{public}d", errorCode);
    }
    ```
 
-   <!-- @[SampleCallback::OnNeedInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnNeedInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
@@ -145,12 +160,10 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
        if (codecUserData == nullptr || codecUserData->isDestroyed.load()) {
            return;
        }
-       if (codec == nullptr || buffer == nullptr) {
-           AVCODEC_SAMPLE_LOGE("Invalid codec input callback argument");
-           codecUserData->SignalError();
+       UpdateEncoderFirstInputDescription(codec, codecUserData);
+       if (codecUserData->hasError.load()) {
            return;
        }
-       UpdateEncoderFirstInputDescription(codec, codecUserData);
        // Push the input frame data buffer and its corresponding index into the inputBufferQueue queue.
        codecUserData->inputBufferQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
    }
@@ -158,18 +171,13 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    The **UpdateEncoderFirstInputDescription()** call in **OnNeedInputBuffer()** obtains the first-frame information for video encoding (it internally calls **OH_VideoEncoder_GetInputDescription()**). It does not take effect in audio encoding scenarios and can be ignored.
 
-   <!-- @[SampleCallback::OnNewOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
+   <!-- @[SampleCallback::OnNewOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp) -->
    
    ``` C++
    void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
    {
        auto *codecUserData = static_cast<CodecUserData *>(userData);
        if (codecUserData == nullptr || codecUserData->isDestroyed.load()) {
-           return;
-       }
-       if (codec == nullptr || buffer == nullptr) {
-           AVCODEC_SAMPLE_LOGE("Invalid codec output callback argument");
-           codecUserData->SignalError();
            return;
        }
        if (codecUserData->isDecFirstFrame) {
@@ -197,7 +205,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    Configure the callbacks:
 
-   <!-- @[AudioEncoder::SetCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::SetCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::SetCallback(CodecUserData *codecUserData)
@@ -233,35 +241,33 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    Before configuration, you are advised to use the **OH_AVCapability** capability query API to verify that the parameters to be configured are within the supported range of the encoder, and then write them to format and call **OH_AudioCodec_Configure()**.
 
    <!--RP4-->
-   <!-- @[AudioEncoder::Configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Configure(const SampleInfo &sampleInfo)
    {
        CHECK_AND_RETURN_RET_LOG(CodecCapability::ValidateAudioConfiguration(sampleInfo, true),
            AVCODEC_SAMPLE_ERR_ERROR, "Audio encoder configuration is not supported");
-       // The configuration object is not taken over by the encoder; after successful configuration, it is destroyed by this function, and the caller does not need to take it over.
-       OH_AVFormat *format = OH_AVFormat_Create();
+       // The encoder does not take ownership of the configuration object. This function destroys it before returning on success or failure, so the caller does not need to manage it.
+       auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
        CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
-   
+
        // Required: sample format, number of channels, sample rate, bit rate, and channel layout.
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, sampleInfo.audio.audioSampleFormat);
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, sampleInfo.audio.audioChannelCount);
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleInfo.audio.audioSampleRate);
-       OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, sampleInfo.audio.audioBitRate);
-       OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, sampleInfo.audio.audioChannelLayout);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUDIO_SAMPLE_FORMAT, sampleInfo.audio.audioSampleFormat);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUD_CHANNEL_COUNT, sampleInfo.audio.audioChannelCount);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_AUD_SAMPLE_RATE, sampleInfo.audio.audioSampleRate);
+       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_BITRATE, sampleInfo.audio.audioBitRate);
+       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_CHANNEL_LAYOUT, sampleInfo.audio.audioChannelLayout);
        // Optional: maximum input length. After being set for frame-aligned encoders such as FLAC and MP3, it allows input data not to be aligned to the frame size.
-       OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE, sampleInfo.audio.audioMaxInputSize);
+       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_MAX_INPUT_SIZE, sampleInfo.audio.audioMaxInputSize);
        if (sampleInfo.codec.codecSyncMode) {
-           OH_AVFormat_SetIntValue(format, OH_MD_KEY_ENABLE_SYNC_MODE, sampleInfo.codec.codecSyncMode);
+           OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_ENABLE_SYNC_MODE, sampleInfo.codec.codecSyncMode);
        }
-   
+
        // Configure the encoder.
-       int ret = OH_AudioCodec_Configure(encoder_, format);
+       int ret = OH_AudioCodec_Configure(encoder_, format.get());
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Config failed, ret: %{public}d", ret);
-       OH_AVFormat_Destroy(format);
-       format = nullptr;
-   
+
        return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
@@ -294,7 +300,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    In the sample project, **OH_AudioCodec_Prepare()** is encapsulated in the **Config()** function: the **Config()** function first completes the **Configure()** configuration and callback registration, and then calls **OH_AudioCodec_Prepare()** to make the encoder ready. The following shows the Prepare part of the code:
 
-   <!-- @[AudioEncoder::Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    {
@@ -306,7 +312,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 6. Call **OH_AudioCodec_Start()** to start the encoder.
 
-   <!-- @[AudioEncoder::Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Start()
@@ -347,10 +353,10 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    >
    > In the case of FLAC encoding, use the table below to set the number of samples based on the sample rate to prevent possible file corruption.
 
-   <!-- @[AudioEncoder::PushInputData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::PushInputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
-   int32_t AudioEncoder::PushInputData(CodecBufferInfo &info)
+   int32_t AudioEncoder::PushInputBuffer(CodecBufferInfo &info)
    {
        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
        CHECK_AND_RETURN_RET_LOG(info.buffer != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Input buffer is null");
@@ -364,25 +370,35 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    In the sample, microphone recording (AudioCapturer) is used as the PCM data source. The recorded data is first written to an application-defined PCM cache. After enough data for one input buffer is accumulated, it is filled into the encoder input buffer and sent to the encoder. The following shows an example of the input thread:
 
-   <!-- @[Recorder::AudioEncInputThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/sample/recorder/Recorder.cpp) -->
+   <!-- @[Recorder::AudioEncInputAsyncThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/audio/RecorderAudio.cpp) -->
    
    ``` C++
-   void Recorder::AudioEncInputThread()
+   void Recorder::AudioEncInputAsyncThread()
    {
-       while (true) {
-           CHECK_AND_BREAK_LOG(!isEos_, "Work done, thread out");
-           CHECK_AND_BREAK_LOG(isStarted_, "Encoder input thread out");
-           if (isStopping_.load()) {
-               std::this_thread::sleep_for(std::chrono::milliseconds(AUDIO_INPUT_STOP_POLL_INTERVAL_MS));
+       while (isStarted_ && !audioInputStopping_) {
+           if (audioEncContext_->hasError.load()) {
+               AbortRecording("Audio codec callback failed");
+               break;
+           }
+           if (!WaitForAudioInputFrame(AUDIO_INPUT_ASYNC_WAIT)) {
                continue;
            }
-           if (!WaitForAudioInputFrame(5s)) {
+           std::unique_lock<std::mutex> inputLock(mediaInputMutex_);
+           if (isPaused_ || !isStarted_ || audioInputStopping_) {
                continue;
            }
-           std::shared_ptr<CodecBufferInfo> bufferInfo = audioEncContext_->inputBufferQueue.Dequeue();
-           std::shared_lock<std::shared_mutex> codecLock(audioEncContext_->codecMutex);
-           CHECK_AND_CONTINUE_LOG(bufferInfo != nullptr, "Audio buffer queue is empty, continue");
-           if (!SubmitAudioInputFrame(*bufferInfo, bufferInfo->buffer, false)) {
+           const auto bufferInfo = audioEncContext_->inputBufferQueue.Dequeue(AUDIO_INPUT_CALLBACK_WAIT_MS);
+           if (audioEncContext_->hasError.load()) {
+               AbortRecording("Audio codec callback failed");
+               break;
+           }
+           if (!isStarted_) {
+               break;
+           }
+           if (bufferInfo == nullptr) {
+               continue;
+           }
+           if (!SubmitAudioInputFrame(*bufferInfo)) {
                break;
            }
        }
@@ -393,35 +409,20 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    At the end, set flags to **AVCODEC_BUFFER_FLAGS_EOS**. In the sample, when recording ends, an input buffer is obtained, filled with zero-length data, marked with the EOS flag, and then sent to the encoder.
 
-   <!-- @[AudioEncoder::NotifyEndOfStream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::NotifyEndOfStream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
-   int32_t AudioEncoder::NotifyEndOfStream()
+   int32_t AudioEncoder::NotifyEndOfStream(CodecBufferInfo &bufferInfo)
    {
        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
-   
-       // Use an empty input buffer to carry EOS. Even if there is no media data, you must submit this buffer so that the encoder outputs the trailing data.
-       CodecBufferInfo bufferInfo;
-       auto buffer = GetInputBuffer(bufferInfo, TIMEOUT_US);
-       if (buffer == nullptr) {
-           AVCODEC_SAMPLE_LOGW("GetInputBuffer for EOS failed");
-           return AVCODEC_SAMPLE_ERR_ERROR;
-       }
-   
+       CHECK_AND_RETURN_RET_LOG(bufferInfo.buffer != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "EOS input buffer is null");
+
        // EOS does not contain valid audio bytes. After PushInputBuffer is called, this buffer is immediately managed by the codec.
        bufferInfo.attr.size = 0;
+       bufferInfo.attr.offset = 0;
+       bufferInfo.attr.pts = 0;
        bufferInfo.attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
-       int32_t ret = OH_AVBuffer_SetBufferAttr(buffer, &bufferInfo.attr);
-       if (ret != AV_ERR_OK) {
-           AVCODEC_SAMPLE_LOGE("SetBufferAttr for EOS failed, ret: %{public}d", ret);
-           return AVCODEC_SAMPLE_ERR_ERROR;
-       }
-   
-       bufferInfo.buffer = buffer;
-       ret = OH_AudioCodec_PushInputBuffer(encoder_, bufferInfo.bufferIndex);
-       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
-                                "PushInputBuffer for EOS failed, ret: %{public}d", ret);
-       return AVCODEC_SAMPLE_ERR_OK;
+       return PushInputBuffer(bufferInfo);
    }
    ```
 
@@ -435,47 +436,47 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    Once you have retrieved the encoded stream, call **OH_AudioCodec_FreeOutputBuffer()** to free up the data.
 
-   <!-- @[AudioEncoder::FreeOutputData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::FreeOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
-   int32_t AudioEncoder::FreeOutputData(uint32_t bufferIndex)
+   int32_t AudioEncoder::FreeOutputBuffer(const CodecBufferInfo &info)
    {
        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
    
        int32_t ret = AVCODEC_SAMPLE_ERR_OK;
-       ret = OH_AudioCodec_FreeOutputBuffer(encoder_, bufferIndex);
+       ret = OH_AudioCodec_FreeOutputBuffer(encoder_, info.bufferIndex);
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Free output data failed");
        return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
-   In the sample, the encoded output stream is written to the muxer module. After a frame is written, the output buffer is released in time. The following shows an example of output consumption:
+   In the sample, `ProcessAudioOutputBuffer()` writes the encoded output stream to the muxer and releases each output buffer promptly after writing the frame. The following shows an example of output consumption:
 
-   <!-- @[Recorder::AudioEncOutputThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/sample/recorder/Recorder.cpp) -->
+   <!-- @[Recorder::AudioEncOutputAsyncThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/audio/RecorderAudio.cpp) -->
    
    ``` C++
-   void Recorder::AudioEncOutputThread()
+   void Recorder::AudioEncOutputAsyncThread()
    {
-       while (true) {
-           CHECK_AND_BREAK_LOG(!isEos_, "Work done, thread out");
-           CHECK_AND_BREAK_LOG(isStarted_, "Work done, thread out");
-   
-           std::shared_ptr<CodecBufferInfo> bufferInfo = audioEncContext_->outputBufferQueue.Dequeue();
-           std::shared_lock<std::shared_mutex> codecLock(audioEncContext_->codecMutex);
-           CHECK_AND_BREAK_LOG(isStarted_, "Work done, thread out");
-           CHECK_AND_CONTINUE_LOG(bufferInfo != nullptr, "Buffer queue is empty, continue");
-   
-           audioEncContext_->outputFrameCount++;
-           AVCODEC_SAMPLE_LOGW(
-               "Audio Out buffer count: %{public}u, size: %{public}d, flag: %{public}u, pts: %{public}" PRId64,
-               audioEncContext_->outputFrameCount, bufferInfo->attr.size, bufferInfo->attr.flags, bufferInfo->attr.pts);
-           // After writing, return it by the same index. When the output queue is exhausted, the audio encoder stops the callback.
-           muxer_->WriteSample(muxer_->GetAudioTrackId(), bufferInfo->buffer,
-                               bufferInfo->attr);
-           int32_t ret = audioEncoder_->FreeOutputData(bufferInfo->bufferIndex);
-           CHECK_AND_BREAK_LOG(ret == AVCODEC_SAMPLE_ERR_OK, "Encoder output thread out");
+       while (isStarted_) {
+           const auto bufferInfo = audioEncContext_->outputBufferQueue.Dequeue();
+           if (!isStarted_ || audioEncContext_->hasError.load()) {
+               if (bufferInfo != nullptr && audioEncoder_->FreeOutputBuffer(*bufferInfo) != AVCODEC_SAMPLE_ERR_OK) {
+                   failure_.Record("recorder.audio.release", AVCODEC_SAMPLE_ERR_ERROR,
+                       "Return audio output while stopping failed");
+               }
+               if (isStarted_) {
+                   AbortRecording("Audio codec callback failed");
+               }
+               break;
+           }
+           if (bufferInfo == nullptr) {
+               continue;
+           }
+           if (!ProcessAudioOutputBuffer(*bufferInfo)) {
+               break;
+           }
        }
-       AVCODEC_SAMPLE_LOGI("Exit, frame count: %{public}u", audioEncContext_->inputFrameCount);
+       FinishAudioOutputThread();
    }
    ```
 
@@ -490,7 +491,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
    * To use the same encoder configuration after **AVCODEC_BUFFER_FLAGS_EOS** of the output buffer is set, call **OH_AudioCodec_Flush()** to refresh the encoder.
    * If a recoverable error occurs during the execution (**OH_AudioCodec_IsValid()** returns **true**), you can call **OH_AudioCodec_Flush()** to refresh the encoder and then call **OH_AudioCodec_Start()** to start encoding again.
 
-   <!-- @[AudioEncoder::Flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+   <!-- @[AudioEncoder::Flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    
    ``` C++
    int32_t AudioEncoder::Flush()
@@ -508,7 +509,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     After **OH_AudioCodec_Reset()** is called, the encoder returns to the initialized state. The input and output buffers obtained before the reset cannot be used. You must call **OH_AudioCodec_Configure()** to reconfigure the encoder and then call **OH_AudioCodec_Start()** to start encoding again. Obtain the input and output buffers again after the encoder is started.
 
-    <!-- @[AudioEncoder::Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+    <!-- @[AudioEncoder::Reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
     
     ``` C++
     int32_t AudioEncoder::Reset()
@@ -526,17 +527,16 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     After the encoder is stopped, you can call **OH_AudioCodec_Start()** to start it again. The input and output buffers obtained before the encoder is stopped cannot be reused. You must obtain them again after the encoder is started.
 
-    <!-- @[AudioEncoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+    <!-- @[AudioEncoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
     
     ``` C++
     int32_t AudioEncoder::Stop()
     {
         CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
-    
+
         int ret = Flush();
         CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
                                  "Flush failed, ret: %{public}d", ret);
-    
         ret = OH_AudioCodec_Stop(encoder_);
         CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Stop failed, ret: %{public}d", ret);
         return AVCODEC_SAMPLE_ERR_OK;
@@ -549,7 +549,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
     >
     > You only need to call this API once.
 
-    <!-- @[AudioEncoder::Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
+    <!-- @[AudioEncoder::Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
     
     ``` C++
     int32_t AudioEncoder::Release()
@@ -558,8 +558,10 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
             // Refresh and stop the encoder before destroying it. Do not call destroy repeatedly.
             Flush();
             Stop();
-            OH_AudioCodec_Destroy(encoder_);
+            const int32_t ret = OH_AudioCodec_Destroy(encoder_);
             encoder_ = nullptr;
+            CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+                "Destroy failed, ret: %{public}d", ret);
         }
         return AVCODEC_SAMPLE_ERR_OK;
     }

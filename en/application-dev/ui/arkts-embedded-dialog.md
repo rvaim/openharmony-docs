@@ -1,12 +1,11 @@
 # Page-Level Dialog Box
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @liyi0309-->
-<!--Designer: @houguobiao-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=d0654055576ab02270c2677e50b67065ca2d2e7e translatedAt=2026-07-30T11:33:48.753Z pushedAt=2026-07-30T12:36:32.178Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:37:12.554Z pushedAt=2026-12-10T11:08:15.233Z nl=2 -->
 
 By default, ArkUI dialog boxes are displayed at the global level, meaning the dialog box node is a subnode of the root node of the page and appears above all route and navigation pages in the application. If a dialog box is not explicitly closed using the **close** API during a route redirection, it will remain visible on the next page.
 
@@ -30,7 +29,7 @@ Set the [levelMode](../reference/apis-arkui/js-apis-promptAction.md#levelmode15)
 
 When the dialog box is displayed, the current page is automatically obtained, and the dialog box node is mounted to this page. As a result, the dialog box appears above all navigation pages under the current page.
 
-<!-- [open_custom_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
+<!-- @[open_custom_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
 
 ``` TypeScript
 this.getUIContext().getPromptAction().openCustomDialog({
@@ -38,32 +37,34 @@ this.getUIContext().getPromptAction().openCustomDialog({
     this.customDialogComponent();
   },
   levelMode: LevelMode.EMBEDDED, // Enable the page-level dialog box.
-  // ···
+  // ...
 })
 ```
 
 To display the dialog box in a specific page, set the [levelUniqueId](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11) attribute in the **options** parameter. This attribute accepts a node ID within the page. When set, the dialog box automatically queries the [Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md) page where the node corresponding to this ID resides, and mounts the dialog box under the [NavDestination](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md) node of the child page.
 
 > **NOTE**
->
+> 
 > - When the **levelMode** parameter is set to **LevelMode.EMBEDDED** but the node corresponding to the ID specified by **levelUniqueId** cannot be found, the page-level capability does not take effect. If the node mapped by **levelUniqueId** exists but no **NavDestination** node is found when traversing upward, the dialog box node is mounted under the **Page** node.
 > - **levelUniqueId** must be set to the **uniqueId** of a [FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md#framenode-1). You are advised to use the [getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12) method of **FrameNode** to obtain the **uniqueId**.
 
 In the following example, a **Text** node is used as a reference node on a specific page. The [getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12) API obtains the node, and the [getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12) API obtains the internal ID of the node, which is then passed as the value of **levelUniqueId**.
 
-<!-- [test_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
+<!-- @[test_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) --> 
 
 ``` TypeScript
 Text(this.message).id('test_text')
+  .fontSize(50)
+  .fontWeight(FontWeight.Bold)
   .onClick(() => {
     const node: FrameNode | null = this.getUIContext().getFrameNodeById('test_text') || null;
     this.getUIContext().getPromptAction().openCustomDialog({
       builder: () => {
         this.customDialogComponent();
       },
-      // ···
       levelMode: LevelMode.EMBEDDED, // Enable the page-level dialog box.
       levelUniqueId: node?.getUniqueId(), // Set the ID of any node on the target page.
+      // ...
     })
       .then((dialogId: number) => {
         customDialogId = dialogId;
@@ -87,7 +88,7 @@ Text(this.message).id('test_text')
       },
       levelMode: LevelMode.EMBEDDED, // Enable the page-level dialog box.
       levelUniqueId: node?.getUniqueId(), // Set the ID of any node on the target page.
-      immersiveMode: ImmersiveMode.EXTEND, // Extend the mask to cover the status bar and navigation bar.
+      immersiveMode: ImmersiveMode.EXTEND, // Set the display mode of the page-level dialog box mask.
     })
       .then((dialogId: number) => {
         customDialogId = dialogId;
@@ -106,8 +107,7 @@ The page-level dialog box interactions follow the interaction policies below:
 ## Complete Example
 
 The following example describes a page-level dialog box in router mode.
-
-<!-- [page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
+<!-- @[page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) --> 
 
 ``` TypeScript
 import { LevelMode, ImmersiveMode } from '@kit.ArkUI';
@@ -135,11 +135,10 @@ function customDialogBuilder(uiContext: UIContext) {
 @Component
 export struct PageLevelDialogBox {
   @State message: string = 'Hello World';
-  private uiContext: UIContext = this.getUIContext();
 
   @Builder
   customDialogComponent() {
-    customDialogBuilder(this.uiContext);
+    customDialogBuilder(this.getUIContext());
   }
 
   build() {
@@ -157,7 +156,7 @@ export struct PageLevelDialogBox {
                 },
                 levelMode: LevelMode.EMBEDDED, // Enable the page-level dialog box.
                 levelUniqueId: node?.getUniqueId(), // Set the ID of any node on the target page.
-                immersiveMode: ImmersiveMode.EXTEND, // Extend the mask to cover the status bar and navigation bar.
+                immersiveMode: ImmersiveMode.EXTEND, // Set the display mode of the page-level dialog box mask.
               })
                 .then((dialogId: number) => {
                   customDialogId = dialogId;
@@ -170,7 +169,6 @@ export struct PageLevelDialogBox {
     }
   }
 }
-
 ```
 
 <!-- @[next](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/Next.ets) -->
@@ -198,16 +196,15 @@ struct Next {
   }
 }
 ```
-
 ![embedded_dialog](figures/embedded_dialog.gif)
 
 The following example describes a page-level dialog box in navigation mode. Before getting started, you need to create and configure the index page and the **router_map.json** file by referring to [Using NavDestination as a Navigation Page in Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#example-16-using-navdestination-as-a-navigation-page-in-navigation). In addition, replace the **PageHome** and **PageOne** components described in the reference document with the **PageLevelDialogInNavigation** and **PageLevelDialogInNavigationTestTwo** components in the following sample code.
 
-<!-- [page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogInNavigation.ets) -->
+<!-- @[page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogInNavigation.ets) --> 
 
 ``` TypeScript
 import { LevelMode, ImmersiveMode } from '@kit.ArkUI';
- 	 
+
 let customDialogId: number = 0;
 
 @Builder
@@ -231,7 +228,6 @@ function customDialogBuilder(uiContext: UIContext, stack: NavPathStack | undefin
 
 @Component
 export struct PageLevelDialogInNavigation {
-  @State info: string = '';
   private stack: NavPathStack | undefined = undefined;
   private uiContext: UIContext = this.getUIContext();
   @State message: string = 'Hello World';
@@ -256,7 +252,7 @@ export struct PageLevelDialogInNavigation {
                 },
                 levelMode: LevelMode.EMBEDDED, // Enable the page-level dialog box.
                 levelUniqueId: node?.getUniqueId(), // Set the ID of any node on the target page.
-                immersiveMode: ImmersiveMode.EXTEND, // Extend the mask to cover the status bar and navigation bar.
+                immersiveMode: ImmersiveMode.EXTEND, // Set the display mode of the page-level dialog box mask.
               }).then((dialogId: number) => {
                 customDialogId = dialogId;
               })

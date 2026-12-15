@@ -3,9 +3,9 @@
 <!--Subsystem: Window-->
 <!--Owner: @fei_1007-->
 <!--Designer: @gcw_sPCsris4-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4e5be674e287f8213e38343ff22d0403ff7ef1a3 translatedAt=2026-08-27T08:50:50.605Z pushedAt=2026-08-28T03:41:58.563Z -->
+<!-- md-trans-meta sourceCommit=2547dab181408a0be74327d89c0a8d212eecf21d translatedAt=2026-12-04T11:40:49.252Z pushedAt=2026-12-07T01:37:51.106Z nl=1 -->
 
 ## Overview
 
@@ -43,7 +43,7 @@ The file declares the window management APIs. You can use the APIs to set and ob
 | [int32_t OH_WindowManager_Snapshot(int32_t windowId, OH_PixelmapNative* pixelMap)](#oh_windowmanager_snapshot) | - | Obtains the snapshot of a window.|
 | [int32_t OH_WindowManager_GetAllWindowLayoutInfoList(int64_t displayId,WindowManager_Rect** windowLayoutInfoList, size_t* windowLayoutInfoSize)](#oh_windowmanager_getallwindowlayoutinfolist) | - | Obtains the layout information array of all windows visible on a display. The layout information is arranged based on the current window stacking order, and the topmost window in the hierarchy is at index 0 of the array.|
 | [void OH_WindowManager_ReleaseAllWindowLayoutInfoList(WindowManager_Rect* windowLayoutInfoList)](#oh_windowmanager_releaseallwindowlayoutinfolist) | - | Releases the memory occupied by a window layout information array.|
-| [int32_t OH_WindowManager_InjectTouchEvent(int32_t windowId, Input_TouchEvent* touchEvent, int32_t windowX, int32_t windowY)](#oh_windowmanager_injecttouchevent) | - | Injects a multimodal touch event into the target window. This function is limited to injecting events into windows that belong to the same process. The injection does not affect window focus or stacking order, nor does it start window dragging. The event is forwarded directly to ArkUI. This function must be called after the target window has completed its UI loading.|
+| [int32_t OH_WindowManager_InjectTouchEvent(int32_t windowId, Input_TouchEvent* touchEvent, int32_t windowX, int32_t windowY)](#oh_windowmanager_injecttouchevent) | - | Injects a multimodal touch event into the target window. This function is limited to injecting events into windows that belong to the same process. The injection does not affect window focus or stacking order, nor does it start window dragging. The event is forwarded directly to ArkUI. This API must be called after the target window has completed its UI loading.|
 | [int32_t OH_WindowManager_GetAllMainWindowInfo(WindowManager_MainWindowInfo** infoList, size_t* mainWindowInfoSize)](#oh_windowmanager_getallmainwindowinfo) | - | Obtains all main window information. |
 | [void OH_WindowManager_ReleaseAllMainWindowInfo(WindowManager_MainWindowInfo* infoList)](#oh_windowmanager_releaseallmainwindowinfo) | - | Releases the memory used by the main window information list.|
 | [typedef void (\*OH_WindowManager_WindowSnapshotCallback)(const OH_PixelmapNative** snapshotPixelMapList, size_t snapshotListSize)](#oh_windowmanager_windowsnapshotcallback) | OH_WindowManager_WindowSnapshotCallback | Defines the callback used for receiving the main window screenshot list.|
@@ -55,6 +55,9 @@ The file declares the window management APIs. You can use the APIs to set and ob
 | [int32_t OH_WindowManager_FrameMetrics_GetInputHandlingDuration(const OH_WindowManager_FrameMetrics* metrics, uint64_t* duration)](#oh_windowmanager_framemetrics_getinputhandlingduration) | - | Obtains the time consumed for gesture handling in this frame.|
 | [int32_t OH_WindowManager_FrameMetrics_GetLayoutMeasureDuration(const OH_WindowManager_FrameMetrics* metrics, uint64_t* duration)](#oh_windowmanager_framemetrics_getlayoutmeasureduration) | - | Obtains the time consumed for layout measurement in this frame.|
 | [int32_t OH_WindowManager_FrameMetrics_GetVsyncTimestamp(const OH_WindowManager_FrameMetrics* metrics, uint64_t* timestamp)](#oh_windowmanager_framemetrics_getvsynctimestamp) | - | Obtains the timestamp when this frame starts.|
+| [int32_t OH_WindowManager_FrameMetrics_GetIntendedVsyncTimestamp(const OH_WindowManager_FrameMetrics *metrics, uint64_t *timestamp)](#oh_windowmanager_framemetrics_getintendedvsynctimestamp) | - | Obtains the intended start timestamp of the current frame. |
+| [int32_t OH_WindowManager_FrameMetrics_GetTotalDuration(const OH_WindowManager_FrameMetrics *metrics, uint64_t *duration)](#oh_windowmanager_framemetrics_gettotalduration) | - | Obtains the total time required to render this frame and send it to the display subsystem. |
+| [int32_t OH_WindowManager_FrameMetrics_GetAnimationDuration(const OH_WindowManager_FrameMetrics *metrics, uint64_t *duration)](#oh_windowmanager_framemetrics_getanimationduration) | - | Obtains the time consumed by executing animation callbacks in a frame. |
 | [int32_t OH_WindowManager_RegisterFrameMetricsMeasuredCallback(int32_t windowId, OH_WindowManager_FrameMetricsMeasuredCallback callback)](#oh_windowmanager_registerframemetricsmeasuredcallback) | - | Registers a callback for window frame metric change events.<br> This API depends on the loading of the window page content. That is, this API can be called only after the **loadContent()** or **setUIContent()** API in ArkTS takes effect.<br> The callback is triggered only when the client UI content is redrawn (for example, page switching, interaction with responsive components, or background color and opacity setting).<br> To unregister the callback, call the [OH_WindowManager_UnregisterFrameMetricsMeasuredCallback](#oh_windowmanager_unregisterframemetricsmeasuredcallback) API.|
 | [int32_t OH_WindowManager_UnregisterFrameMetricsMeasuredCallback(int32_t windowId, OH_WindowManager_FrameMetricsMeasuredCallback callback)](#oh_windowmanager_unregisterframemetricsmeasuredcallback) | - | Unregisters the callback for window frame metric change events.<br> This API depends on the loading of the window page content. That is, this API can be called only after the **loadContent()** or **setUIContent()** API in ArkTS takes effect.<br> To register the callback, call the [OH_WindowManager_RegisterFrameMetricsMeasuredCallback](#oh_windowmanager_registerframemetricsmeasuredcallback) API.|
 | [int32_t OH_WindowManager_DensityInfo_GetDefaultDensity(const OH_WindowManager_DensityInfo* info, float* density)](#oh_windowmanager_densityinfo_getdefaultdensity) | - | Obtains the scale factor of the system default display size of the screen where the window is located.|
@@ -512,7 +515,7 @@ int32_t OH_WindowManager_InjectTouchEvent(int32_t windowId, Input_TouchEvent* to
 
 **Description**
 
-Injects a multimodal touch event into the target window. This function is limited to injecting events into windows that belong to the same process. The injection does not affect window focus or stacking order, nor does it start window dragging. The event is forwarded directly to ArkUI. This function must be called after the target window has completed its UI loading.
+Injects a multimodal touch event into the target window. This function is limited to injecting events into windows that belong to the same process. The injection does not affect window focus or stacking order, nor does it start window dragging. The event is forwarded directly to ArkUI. This API must be called after the target window has completed its UI loading.
 
 **Since**: 20
 
@@ -798,6 +801,81 @@ Obtains the timestamp when this frame starts.
 | Type| Description|
 | -- | -- |
 | int32_t | One of the following result codes:<br> **OK**: The function is successfully called.<br> **WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM**: The parameter is incorrect. The value range of the parameter is improper.<br> For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode).|
+
+### OH_WindowManager_FrameMetrics_GetIntendedVsyncTimestamp()
+
+```c
+int32_t OH_WindowManager_FrameMetrics_GetIntendedVsyncTimestamp(const OH_WindowManager_FrameMetrics *metrics, uint64_t *timestamp)
+```
+
+**Description**
+
+Obtains the intended start timestamp of the current frame.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input parameter] Pointer to the frame rate metric data object, which cannot be null. |
+| uint64_t *timestamp | [Output parameter] Pointer to the intended start timestamp of the current frame, in nanoseconds, which cannot be null. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br> Returns **OK** if the function is successfully called.<br> Returns **WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM** if the parameter is invalid.<br> For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_FrameMetrics_GetTotalDuration()
+
+```c
+int32_t OH_WindowManager_FrameMetrics_GetTotalDuration(const OH_WindowManager_FrameMetrics *metrics, uint64_t *duration)
+```
+
+**Description**
+
+Obtains the total time required to render this frame and send it to the display subsystem.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input] Pointer to the frame rate metric data object, which cannot be null. |
+| uint64_t *duration | [Output] Pointer to the total time required to render this frame and send it to the display subsystem, in nanoseconds, which cannot be null. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br> Returns **OK** if the function is successfully called.<br> Returns **WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM** if the parameter is invalid.<br> For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_FrameMetrics_GetAnimationDuration()
+
+```c
+int32_t OH_WindowManager_FrameMetrics_GetAnimationDuration(const OH_WindowManager_FrameMetrics *metrics, uint64_t *duration)
+```
+
+**Description**
+
+Obtains the time consumed by executing animation callbacks in a frame.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input parameter] Pointer to the frame rate metric data object, which cannot be null. |
+| uint64_t *duration | [Output parameter] Pointer to the time consumed by executing animation callbacks in a frame, in nanoseconds, which cannot be null. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code. <br> Returns **OK** if the function is successfully called. <br> Returns **WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM** if the parameter is invalid. <br> For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
 
 ### OH_WindowManager_RegisterFrameMetricsMeasuredCallback()
 

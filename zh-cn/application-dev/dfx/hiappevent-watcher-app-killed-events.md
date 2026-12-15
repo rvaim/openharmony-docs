@@ -13,7 +13,7 @@
 
 应用终止是指应用程序被系统强制退出的一种现象。与应用崩溃不同，终止并非源于应用自身业务代码的异常，而是主要归因于系统基于资源管控策略而对应用实施的终止行为。
 
-HiAppEvent提供接口用于订阅应用终止事件。
+本文面向开发者介绍应用终止事件各字段的含义和规格。如需了解如何使用HiAppEvent接口订阅应用终止事件，请参考以下文档。目前提供ArkTS和C/C++两种接口，按需选择。
 
 - [订阅应用终止事件（ArkTS）](hiappevent-watcher-app-killed-events-arkts.md)
 - [订阅应用终止事件（C/C++）](hiappevent-watcher-app-killed-events-ndk.md)
@@ -35,8 +35,8 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | foreground | boolean | 应用是否处于前台状态。true表示应用处于前台；false表示应用处于后台。 |
 | app_running_unique_id | string | 应用运行时唯一关联的id。<br>**说明**：从API version 24开始支持该参数。 |
 | bundle_version | string | 应用版本信息。<br>**说明**：从API version 24开始支持该参数。 |
-| calling_pid | string | 发起终止操作的进程ID。<br>**说明**：从API版本26.1.0开始支持该参数。 |
-| calling_process_name | string | 发起终止操作的进程名称。<br>**说明**：从API版本26.1.0开始支持该参数。 |
+| calling_pid | string | 发起终止操作的进程ID。<br>**说明**：从API版本26.0.1开始支持该参数。 |
+| calling_process_name | string | 发起终止操作的进程名称。<br>**说明**：从API版本26.0.1开始支持该参数。 |
 | last_exit_detail_info | string | 应用退出前的详细信息，详见[last_exit_detail_info字段说明](#last_exit_detail_info字段说明)。<br>**说明**：从API版本26.0.0开始支持该参数。 |
 
 ### reason字段说明
@@ -71,8 +71,8 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | Logout                        | 用户注销时，卸载应用沙箱。                   |
 | PermissionUpdate              | 应用权限更新。                          |
 | aaForceStop                   | 通过aa命令强制停止应用。                    |
-| signalKill                    | 应用收到SIGKILL等信号被终止。<br>**说明**：从API版本26.1.0开始支持该参数。                    |
-| signalExit                    | 应用进程通过exit()系统调用主动退出。<br>**说明**：从API版本26.1.0开始支持该参数。                    |
+| signalKill                    | 应用收到SIGKILL等信号被终止。<br>**说明**：从API版本26.0.1开始支持该参数。                    |
+| signalExit                    | 应用进程通过exit()系统调用主动退出。<br>**说明**：从API版本26.0.1开始支持该参数。                    |
 | ThreadBlock6S                 | 应用主线程卡死超时。                       |
 | AppInputBlock                 | 用户输入响应超时。                        |
 | LifecycleTimeout              | 应用生命周期超时。                        |

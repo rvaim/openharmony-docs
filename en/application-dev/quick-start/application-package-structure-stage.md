@@ -1,10 +1,18 @@
-# Application Package Structure in Stage Model
+---
+kits: ["Ability Kit"]
+description: "Describes how the stage model application package is structured during development, after compilation, and for release. Covers project directories, module build output, the release App Pack, and pack.info."
+keywords: [package structure, package stages, App Pack, pack.info, AppScope, module.json, HAP, HSP]
+doctype: guide
+status: active
+---
+# Application Package Structure
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=06a86acab9f428747413cab20f987f96a49cdb28 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 This topic explores the structure of an application package in different phases of application development – development phase, build phase, and release phase.
 
@@ -54,6 +62,7 @@ To release an application to the application market, the bundle must be first pa
 >
 > - App Pack is the basic unit used to release an application to the AppGallery.
 > - [Applications are signed](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-signing) in the units of HAP, HSP, and App Pack, while they are distributed from the cloud and installed on the device in the units of HAP and HSP.
+<!--RP1--><!--RP1End-->
 
 **Figure 3** Compilation, release, and deployment process
 

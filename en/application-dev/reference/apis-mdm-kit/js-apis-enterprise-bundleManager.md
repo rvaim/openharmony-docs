@@ -5,6 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=a17b115c2ecf880f7599acca3a4a03a8ded3cfb9 translatedAt=2026-12-09T01:26:42.774Z pushedAt=2026-12-10T07:17:06.489Z nl=1 -->
 
 This module provides package management capabilities, including installing and uninstalling application packages, and managing the installation trustlist, installation blocklist, uninstallation blocklist, and distribution types of installable applications. In enterprise device management scenarios, these capabilities enable fine-grained control over application installation and uninstallation, preventing unauthorized installations and uninstallations, thereby safeguarding enterprise device security and reducing security risks.
 
@@ -28,20 +29,22 @@ addAllowedInstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, accountId
 
 Adds the applications that can be installed by the current or specified user. The reinstallation of system apps after uninstallation is not restricted by the API. However, the reinstallation of regular apps after uninstallation is restricted by the API.
 
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
-
 **Parameters**
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                      |
-| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Note: From API version 21 onwards, the **appId** and **appIdentifier** of the app can be passed. **appIdentifier** is recommended. In API version 20 and earlier versions, only **appId** can be passed.|
+| appIds    | Array&lt;string&gt;                                     | Yes   | Array of application IDs.<br/>Value range: the total count of this list under a single user cannot exceed 200. For example, if user 100 already has 50 set and user 101 has not set any, user 100 can still set 150 more, and user 101 can still set 200 more. It is not recommended to set more than 50 at once, which may cause performance issues.<br/>**Note:** Starting from API version 21, supports passing in the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) of the application, and it is recommended to use [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) is supported. |
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -83,27 +86,29 @@ removeAllowedInstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, accoun
 
 Removes the applications that can be installed by the current or specified user.
 
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
-
 **Parameters**
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Note: Since API version 21, elements in the array can use **appId** and **appIdentifier**. Only the input **appId** or **appIdentifier** is removed. **appIdentifier** or **appId** of the same app will not be removed. In API version 20 and earlier versions, only **appId** can be transferred.      |
+| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Note: Since API version 21, elements in the array can use [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). Only the input [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) is removed. [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) or [appId](../../quick-start/common-problem-of-application.md#what-is-appid) of the same app will not be removed. In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) can be transferred.      |
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
 
 For details about the error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message                                                    |
+| ID | Error Message |
 | -------- | ------------------------------------------------------------ |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
@@ -117,11 +122,11 @@ import { bundleManager } from '@kit.MDMKit';
 import { Want } from '@kit.AbilityKit';
 
 let wantTemp: Want = {
-  // Replace with actual values.
+  // Replace it based on the actual situation.
   bundleName: 'com.example.myapplication',
   abilityName: 'EnterpriseAdminAbility'
 };
-// Replace with actual values.
+// Replace it based on the actual situation.
 let appIds: Array<string> = ['com.example.******_******/******5t5CoBM='];
 
 try {
@@ -134,28 +139,30 @@ try {
 
 ## bundleManager.getAllowedInstallBundlesSync
 
-getAllowedInstallBundlesSync(admin: Want | null, accountId?: number): Array&lt;string&gt;
+getAllowedInstallBundlesSync(admin: Want, accountId?: number): Array&lt;string&gt;
 
 Obtains the applications that can be installed by the current or specified user.
 
-**Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
+This API queries the policy set by the corresponding enterprise device management application by passing in a Want. To query the policy that actually takes effect, use the [bundleManager.getAllowedInstallBundlesSync](#bundlemanagergetallowedinstallbundlessync-1) API.
 
-**System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+**Required permissions:** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
-**Model restriction**: This API can be used only in the stage model.
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
 
 **Parameters**
 
-| Name   | Type                                                   | Mandatory| Description                                                        |
+| Name      | Type                                                    | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.<br>When multiple MDM applications exist on the device, passing a **Want** parameter queries the policy set by the corresponding enterprise device administrator application for versions earlier than API version 26.0.0. Since API version 26.0.0, passing null is additionally supported to query the policy that actually takes effect.|
-| accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.|
+| accountId | number                                                  | No   | User ID. Value range: greater than or equal to 0.<br> The accountId can be obtained through interfaces such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount.<br> - When the API is called, if accountId is passed in, it indicates the specified user.<br> - When the API is called, if accountId is not passed in, it indicates the current user. |
 
 **Return value**
 
 | Type               | Description                          |
 | ------------------- | ------------------------------ |
-| Array&lt;string&gt; | List of bundles that are allowed to be installed by the current or specified user.|
+| Array&lt;string&gt; | List of bundles that are allowed to be installed by the current or specified user. |
 
 **Error codes**
 
@@ -188,11 +195,14 @@ try {
 }
 ```
 
-## bundleManager.addDisallowedInstallBundlesSync
 
-addDisallowedInstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, accountId?: number): void
+## bundleManager.getAllowedInstallBundlesSync
 
-Adds the applications that are not allowed to be installed by the current or specified user. The reinstallation of system apps after uninstallation is not restricted by the API. However, the reinstallation of regular apps after uninstallation is restricted by the API.
+getAllowedInstallBundlesSync(admin: Want | null, accountId?: number): Array&lt;string&gt;
+
+Obtains the applications that can be installed by the current or specified user.
+
+**Since:** 26.0.0
 
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -200,14 +210,65 @@ Adds the applications that are not allowed to be installed by the current or spe
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
+**Parameters**
+
+| Name   | Type                                                   | Mandatory| Description                                                        |
+| --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes   | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.<br>When multiple MDM applications exist on the device, passing in Want queries the policy set by the corresponding enterprise device management application, and passing in null queries the policy that actually takes effect. |
+| accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
+
+**Return value**
+
+| Type               | Description                          |
+| ------------------- | ------------------------------ |
+| Array&lt;string&gt; | List of bundles that are allowed to be installed by the current or specified user.|
+
+**Error codes**
+
+For details about the error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID| Error Message                                                    |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+
+**Example**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+
+try {
+  // Replace the parameter based on the actual situation.
+  let result: Array<string> = bundleManager.getAllowedInstallBundlesSync(null, 100);
+  console.info(`Succeeded in getting allowed install bundles, result : ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed install bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+## bundleManager.addDisallowedInstallBundlesSync
+
+addDisallowedInstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, accountId?: number): void
+
+Adds the applications that are not allowed to be installed by the current or specified user. The reinstallation of system apps after uninstallation is not restricted by the API. However, the reinstallation of regular apps after uninstallation is restricted by the API.
+
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
+**Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
+
+**System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Note: From API version 21 onwards, the **appId** and **appIdentifier** of the app can be passed. **appIdentifier** is recommended. In API version 20 and earlier versions, only **appId** can be passed.|
+| appIds    | Array&lt;string&gt;                                     | Yes   | Array of application IDs.<br/>Value range: the total count under this list for a single user cannot exceed 200. For example, if user 100 already has 50 set and user 101 has not set any, user 100 can still set 150 more, and user 101 can still set 200. It is not recommended to set more than 50 at once, which may cause performance issues.<br/>**Note:** Starting from API version 21, the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) of the application are supported. It is recommended to use [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) is supported. |
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -249,20 +310,22 @@ removeDisallowedInstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, acc
 
 Removes the applications that cannot be installed by the current or specified user.
 
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
-
 **Parameters**
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Note: Since API version 21, elements in the array can use **appId** and **appIdentifier**. Only the input **appId** or **appIdentifier** is removed. **appIdentifier** or **appId** of the same app will not be removed. In API version 20 and earlier versions, only **appId** can be transferred.              |
+| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Note: Since API version 21, elements in the array can use [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). Only the input [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) is removed. [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) or [appId](../../quick-start/common-problem-of-application.md#what-is-appid) of the same app will not be removed. In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) can be transferred.              |
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -291,7 +354,7 @@ let wantTemp: Want = {
 let appIds: Array<string> = ['com.example.******_******/******5t5CoBM='];
 
 try {
-  bundleManager.removeDisallowedInstallBundlesSync(wantTemp, appIds, 100)
+  bundleManager.removeDisallowedInstallBundlesSync(wantTemp, appIds, 100);
   console.info('Succeeded in removing disallowed install bundles.');
 } catch (err) {
   console.error(`Failed to remove disallowed install bundles. Code is ${err.code}, message is ${err.message}`);
@@ -300,9 +363,71 @@ try {
 
 ## bundleManager.getDisallowedInstallBundlesSync
 
+getDisallowedInstallBundlesSync(admin: Want, accountId?: number): Array&lt;string&gt;
+
+Obtains the list of applications that are not allowed to be installed by the current or specified user.
+
+This API queries the policy set by the corresponding enterprise device management application by passing in a Want. To query the policy that actually takes effect, use the [bundleManager.getDisallowedInstallBundlesSync](#bundlemanagergetdisallowedinstallbundlessync-1) API.
+
+**Required permissions:** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name      | Type                                                    | Mandatory| Description                                                        |
+| --------- | ------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes      | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.|
+| accountId | number                                                  | No       | User ID. Value range: greater than or equal to 0.<br> accountId can be obtained through interfaces such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount.<br> - When calling the interface, if accountId is passed in, it indicates the specified user.<br> - When calling the interface, if accountId is not passed in, it indicates the current user. |
+
+**Return Value:**
+
+| Type                | Description                           |
+| ------------------- | ------------------------------ |
+| Array&lt;string&gt; | Returns the package installation blocklist of applications under the current or specified user. |
+
+**Error codes**
+
+For details about the error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+
+**Example**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+let wantTemp: Want = {
+  // Replace it based on the actual situation.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+
+try {
+  // Replace the parameters based on the actual situation.
+  let result: Array<string> = bundleManager.getDisallowedInstallBundlesSync(wantTemp, 100);
+  console.info(`Succeeded in getting disallowed install bundles, result : ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get disallowed install bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+
+## bundleManager.getDisallowedInstallBundlesSync
+
 getDisallowedInstallBundlesSync(admin: Want | null, accountId?: number): Array&lt;string&gt;
 
 Obtains the applications that cannot be installed by the current or specified user.
+
+**Since** 26.0.0
 
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -314,7 +439,7 @@ Obtains the applications that cannot be installed by the current or specified us
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.<br>When multiple MDM applications exist on the device, passing a **Want** parameter queries the policy set by the corresponding enterprise device administrator application for versions earlier than API version 26.0.0. Since API version 26.0.0, passing null is additionally supported to query the policy that actually takes effect.|
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes   | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.<br>When multiple MDM applications exist on the device, passing in Want queries the policy set by the corresponding enterprise device management application, and passing in null queries the actually effective policy.|
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Return value**
@@ -338,28 +463,24 @@ For details about the error codes, see [Enterprise Device Management Error Codes
 
 ```ts
 import { bundleManager } from '@kit.MDMKit';
-import { Want } from '@kit.AbilityKit';
-
-let wantTemp: Want = {
-  // Replace with actual values.
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 
 try {
   // Replace parameters with actual values.
-  let result: Array<string> = bundleManager.getDisallowedInstallBundlesSync(wantTemp, 100);
+  let result: Array<string> = bundleManager.getDisallowedInstallBundlesSync(null, 100);
   console.info(`Succeeded in getting disallowed install bundles, result : ${JSON.stringify(result)}`);
 } catch (err) {
   console.error(`Failed to get disallowed install bundles. Code is ${err.code}, message is ${err.message}`);
 }
 ```
-
 ## bundleManager.addDisallowedUninstallBundlesSync
 
 addDisallowedUninstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, accountId?: number): void
 
 Adds the applications that are not allowed to be uninstalled by the current or specified user.
+
+> **NOTE**
+>
+> In a multi-MDM application scenario, the [merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule is followed.
 
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -367,14 +488,12 @@ Adds the applications that are not allowed to be uninstalled by the current or s
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
-
 **Parameters**
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Value range: The total number of entries in this list for a single user must not exceed 200. For example, if user 100 already has 50 entries and user 101 has none, user 100 can add up to 150 more entries, while user 101 can add up to 200 entries. You are advised to configure a maximum of 50 entries at a time to prevent potential performance problems.<br>Note: From API version 21 onwards, the **appId** and **appIdentifier** of the app can be passed. **appIdentifier** is recommended. In API version 20 and earlier versions, only **appId** can be passed.|
+| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Value range: The total number of entries in this list for a single user must not exceed 200. For example, if user 100 already has 50 entries and user 101 has none, user 100 can add up to 150 more entries, while user 101 can add up to 200 entries. You are advised to configure a maximum of 50 entries at a time to prevent potential performance problems.<br>Note: From API version 21 onwards, the [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) of the app can be passed. [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) is recommended. In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) can be passed.|
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -417,20 +536,22 @@ removeDisallowedUninstallBundlesSync(admin: Want, appIds: Array&lt;string&gt;, a
 
 Removes the applications that cannot be uninstalled by the current or specified user through the specified device administrator application.
 
+> **NOTE**
+>
+> In a multi-MDM application scenario, the [merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule is followed.
+
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
-
 **Parameters**
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
-| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Value range: You are advised to configure a maximum of 50 entries at a time to prevent potential performance problems.<br>Note: Since API version 21, elements in the array can use **appId** and **appIdentifier**. Only the input **appId** or **appIdentifier** is removed. **appIdentifier** or **appId** of the same app will not be removed. In API version 20 and earlier versions, only **appId** can be transferred.                  |
+| appIds    | Array&lt;string&gt;                                     | Yes  | Application IDs.<br>Value range: You are advised to configure a maximum of 50 entries at a time to prevent potential performance problems.<br>Note: Since API version 21, elements in the array can use [appId](../../quick-start/common-problem-of-application.md#what-is-appid) and [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier). Only the input [appId](../../quick-start/common-problem-of-application.md#what-is-appid) or [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) is removed. [appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier) or [appId](../../quick-start/common-problem-of-application.md#what-is-appid) of the same app will not be removed. In API version 20 and earlier versions, only [appId](../../quick-start/common-problem-of-application.md#what-is-appid) can be transferred.                  |
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Error codes**
@@ -469,9 +590,71 @@ try {
 
 ## bundleManager.getDisallowedUninstallBundlesSync
 
+getDisallowedUninstallBundlesSync(admin: Want, accountId?: number): Array&lt;string&gt;
+
+Obtains the package uninstall blocklist of the current or specified user.
+
+This API queries the policy set by the corresponding enterprise device management application by passing in a Want. To query the policy that actually takes effect, use the [bundleManager.getDisallowedUninstallBundlesSync](#bundlemanagergetdisalloweduninstallbundlessync-1) API.
+
+**Required permissions:** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name      | Type                                                    | Mandatory | Description                                                        |
+| --------- | ------------------------------------------------------- | --------- | ------------------------------------------------------------ |
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes       | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application. |
+| accountId | number                                                  | No        | User ID. Value range: greater than or equal to 0.<br> The accountId can be obtained through interfaces such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount.<br> - When calling the interface, if accountId is passed in, it indicates the specified user.<br> - When calling the interface, if accountId is not passed in, it indicates the current user. |
+
+**Return value**
+
+| Type                | Description                           |
+| ------------------- | ------------------------------ |
+| Array&lt;string&gt; | Package uninstall blocklist of the current/specified user. |
+
+**Error codes**
+
+For details about the error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+
+**Example**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+let wantTemp: Want = {
+  // Replace it based on the actual situation.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+
+try {
+  // Replace the parameters based on the actual situation.
+  let result: Array<string> = bundleManager.getDisallowedUninstallBundlesSync(wantTemp, 100);
+  console.info(`Succeeded in getting disallowed uninstall bundles, result : ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get disallowed uninstall bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+
+## bundleManager.getDisallowedUninstallBundlesSync
+
 getDisallowedUninstallBundlesSync(admin: Want | null, accountId?: number): Array&lt;string&gt;
 
 Obtains the bundles that are not allowed to be uninstalled by the current or specified user.
+
+**Since:** 26.0.0
 
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -483,7 +666,7 @@ Obtains the bundles that are not allowed to be uninstalled by the current or spe
 
 | Name   | Type                                                   | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.<br>When multiple MDM applications exist on the device, passing a **Want** parameter queries the policy set by the corresponding enterprise device administrator application for versions earlier than API version 26.0.0. Since API version 26.0.0, passing null is additionally supported to query the policy that actually takes effect.|
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes   | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.<br>When multiple MDM applications exist on the device, passing in Want queries the policy set by the corresponding enterprise device management application, and passing in null queries the policy that actually takes effect.|
 | accountId | number                                                  | No  | User ID, which must be greater than or equal to 0.<br> You can call [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) of **@ohos.account.osAccount** to obtain the user ID.<br> - If **accountId** is passed in, this API applies to the specified user.<br> - If **accountId** is not passed in, this API applies to the current user.|
 
 **Return value**
@@ -507,23 +690,15 @@ For details about the error codes, see [Enterprise Device Management Error Codes
 
 ```ts
 import { bundleManager } from '@kit.MDMKit';
-import { Want } from '@kit.AbilityKit';
-
-let wantTemp: Want = {
-  // Replace with actual values.
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 
 try {
   // Replace parameters with actual values.
-  let result: Array<string> = bundleManager.getDisallowedUninstallBundlesSync(wantTemp, 100);
+  let result: Array<string> = bundleManager.getDisallowedUninstallBundlesSync(null, 100);
   console.info(`Succeeded in getting disallowed uninstall bundles, result : ${JSON.stringify(result)}`);
 } catch (err) {
   console.error(`Failed to get disallowed uninstall bundles. Code is ${err.code}, message is ${err.message}`);
 }
 ```
-
 ## bundleManager.uninstall
 
 uninstall(admin: Want, bundleName: string, userId?: number, isKeepData?: boolean): Promise&lt;void&gt;
@@ -591,7 +766,7 @@ bundleManager.uninstall(wantTemp, 'bundleName', 100, true).then(() => {
 
 install(admin: Want, hapFilePaths: Array\<string>, installParam?: InstallParam): Promise\<void>
 
-Installs specified applications. This API uses a promise to return the result.<br>This API can be used to install only applications of the **enterprise_mdm** (MDM application) or **enterprise_normal** (common enterprise application) distribution type. You can call the [getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) API to query the [BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md) of an application, where **BundleInfo.appInfo.appDistributionType** indicates the distribution type. Since API version 26.0.0, you are advised to use [installForResult](#bundlemanagerinstallforresult) to obtain more detailed error code return values.
+Installs the application package at the specified path. <!--RP2--><!--RP2End-->This API uses a promise to return the result.<br/>This API can only install applications with distribution type **enterprise_mdm** (MDM application) and **enterprise_normal** (normal enterprise application). The [getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) API can be used to query the application's own [BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md), where **BundleInfo.appInfo.appDistributionType** is the distribution type of the application. Since API version 26.0.0, it is recommended to use [installForResult](#bundlemanagerinstallforresult) to obtain more detailed error code return values.
 > **NOTE**
 > 
 > This API is time-consuming. Subsequent calls to other synchronous APIs in the application main thread must wait for the asynchronous return of this API.
@@ -607,7 +782,7 @@ Installs specified applications. This API uses a promise to return the result.<b
 | Name      | Type                                                   | Mandatory| Description                  |
 | ------------ | ------------------------------------------------------- | ---- | ---------------------- |
 | admin        | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.        |
-| hapFilePaths | Array\<string>                                          | Yes  | Applications to install. The app bundle must be stored in the path that the app has the permission to access, such as the app sandbox path. For details about the mapping between the app sandbox path and the actual physical path, see [Mappings Between App Sandbox Paths and Physical Paths](../../file-management/app-sandbox-directory.md#mappings-between-application-sandbox-paths-and-physical-paths).|
+| hapFilePaths | Array\<string>                                          | Yes   | Array of paths of the application packages to install. The application package paths are paths accessible to the application, such as the application sandbox path (for the mapping between application sandbox paths and real physical paths, see [Mapping Between Application Sandbox Paths and Real Physical Paths](../../file-management/app-sandbox-directory.md#mappings-between-application-sandbox-paths-and-physical-paths)). All paths must belong to the same application. |
 | installParam | [InstallParam](#installparam)                           | No  | Application installation parameters.      |
 
 **Return value**
@@ -684,7 +859,7 @@ bundleManager.install(wantTemp, hapFilePaths, installParam).then(() => {
 
 installForResult(admin: Want, hapFilePaths: Array\<string>, installParam?: InstallParam): Promise\<void\>
 
-Installs the application bundle in the specified path and returns the installation result. This API uses a promise to return the result.<br>This API can be used to install only applications of the **enterprise_mdm** (MDM application) or **enterprise_normal** (common enterprise application) distribution type. You can call the [getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) API to query the [BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md) of an application, where **BundleInfo.appInfo.appDistributionType** indicates the distribution type.
+Installs the application package at the specified path and returns the installation result. <!--RP2--><!--RP2End-->This API uses a promise to return the result.<br/>This API can only install applications with distribution type **enterprise_mdm** (MDM application) and **enterprise_normal** (normal enterprise application). The [getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself) API can be used to query the application's own [BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md), where **BundleInfo.appInfo.appDistributionType** is the distribution type of the application.
 
 > **NOTE**
 > 
@@ -908,6 +1083,11 @@ let bundleInfoGetFlag: number = bundleManager.BundleInfoGetFlag.WITH_APPLICATION
   | bundleManager.BundleInfoGetFlag.WITH_SIGNATURE_INFO;
 bundleManager.getInstalledBundleList(wantTemp, accountId, bundleInfoGetFlag).then((result) => {
   console.info('Succeeded in getting installed bundle list.');
+  // Traverse the installed applications and read the application UID.
+  for (let i = 0; i < result.length; i++) {
+    let appUid: number = result[i].appInfo.appUid;
+    console.info(`bundleName: ${result[i].name}, appUid: ${appUid}`);
+  }
 }).catch((err: BusinessError) => {
   console.error(`Failed to get installed bundle list. Code is ${err.code}, message is ${err.message}`);
 });
@@ -920,13 +1100,15 @@ addInstallationAllowedAppDistributionTypes(admin: Want, appDistributionTypes: Ar
 Adds the distribution type of the application that can be installed. Only applications of the distribution type that is added to [AppDistributionType](#appdistributiontype20) can be installed on the current device.<br>
 For details about the distribution type of the application signing certificate, refer to the **appDistributionType** attribute in [ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1).
 
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction**: This API can be used only in the stage model.
-
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
 
 **Parameters**
 
@@ -973,13 +1155,15 @@ removeInstallationAllowedAppDistributionTypes(admin: Want, appDistributionTypes:
 Removes the distribution type of an application. If only some distribution types in the array are removed, the current device can install applications of the remaining distribution types in the array, but cannot install applications of the distribution types not included in [AppDistributionType](#appdistributiontype20).<br>
 For details about the distribution type of the application signing certificate, refer to the **appDistributionType** attribute in [ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1).
 
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
 **Model restriction**: This API can be used only in the stage model.
-
-**Conflict rule**: [Policy merging](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
 
 **Parameters**
 
@@ -1021,9 +1205,68 @@ try {
 
 ## bundleManager.getInstallationAllowedAppDistributionTypes<sup>20+</sup>
 
+getInstallationAllowedAppDistributionTypes(admin: Want): Array&lt;AppDistributionType&gt;
+
+Obtains the distribution types of the application signing certificates that can be installed.
+
+This API queries the policy set by the corresponding enterprise device management application by passing in a Want. To query the policy that actually takes effect, use the [bundleManager.getInstallationAllowedAppDistributionTypes](#bundlemanagergetinstallationallowedappdistributiontypes) API.
+
+**Required permissions:** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name       | Type                                                       | Mandatory | Description                                                        |
+| ------------ | -------------------------------------------------------    | ---- | ------------------------------------------------------------ |
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes   | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.|
+
+**Return value**
+
+| Type                               | Description                      |
+| ---------------------------------- | ------------------------- |
+| Array&lt;[AppDistributionType](#appdistributiontype20)&gt; | Array of distribution types of the application signature certificate. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { Want } from '@kit.AbilityKit';
+import { bundleManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // Replace it based on the actual situation.
+  bundleName: 'com.example.edmtest',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  let result: Array<bundleManager.AppDistributionType> =
+    bundleManager.getInstallationAllowedAppDistributionTypes(wantTemp);
+  console.info(`Succeeded in getting allowed appDistributionTypes. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed appDistributionTypes. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+
+## bundleManager.getInstallationAllowedAppDistributionTypes
+
 getInstallationAllowedAppDistributionTypes(admin: Want | null): Array&lt;AppDistributionType&gt;
 
 Obtains the distribution type of the signing certificate used by applications that can be installed.
+
+**Since:** 26.0.0
 
 **Required permissions**: ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1035,7 +1278,7 @@ Obtains the distribution type of the signing certificate used by applications th
 
 | Name      | Type                                                      | Mandatory| Description                                                        |
 | ------------ | -------------------------------------------------------    | ---- | ------------------------------------------------------------ |
-| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.<br>When multiple MDM applications exist on the device, passing a **Want** parameter queries the policy set by the corresponding enterprise device administrator application for versions earlier than API version 26.0.0. Since API version 26.0.0, passing null is additionally supported to query the policy that actually takes effect.|
+| admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | Yes   | Enterprise device management extension component. The Want must include the abilityName of the enterprise device management extension capability and the bundleName of the host application.<br>When the device has multiple MDM applications, passing in Want queries the policy set by the corresponding enterprise device management application, and passing in null queries the policy that actually takes effect.|
 
 **Return value**
 
@@ -1056,30 +1299,25 @@ For details about the error codes, see [Enterprise Device Management Error Codes
 **Example**
 
 ```ts
-import { Want } from '@kit.AbilityKit';
 import { bundleManager } from '@kit.MDMKit';
 
-let wantTemp: Want = {
-  // Replace with actual values.
-  bundleName: 'com.example.edmtest',
-  abilityName: 'EnterpriseAdminAbility'
-};
 try {
-  let result: Array<bundleManager.AppDistributionType> = bundleManager.getInstallationAllowedAppDistributionTypes(wantTemp);
+  // Replace the parameters based on the actual situation.
+  let result: Array<bundleManager.AppDistributionType> =
+    bundleManager.getInstallationAllowedAppDistributionTypes(null);
   console.info(`Succeeded in getting allowed appDistributionTypes. Result: ${JSON.stringify(result)}`);
 } catch (err) {
   console.error(`Failed to get allowed appDistributionTypes. Code: ${err.code}, message: ${err.message}`);
 }
 ```
-
 ## bundleManager.installMarketApps<sup>22+</sup>
 
 installMarketApps(admin: Want, bundleNames: Array\<string>): void
 
-Downloads and installs an application from AppGallery.
+Downloads and installs an application from the app market.
 > **NOTE**
 >
-> After this API is successfully called, an application download task is generated on the home screen. The task is the same as that created during download from AppGallery. Upon completion of the download and installation, the installation result is returned through the [EnterpriseAdminExtensionAbility.onMarketAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22) callback.<!--RP1--><!--RP1End-->
+> After this API is called successfully, an application download task is created on the home screen. This task is the same as the task created when downloading from the app market, and silent download does not require redirecting to the app market. After the download and installation are complete, the installation result is returned through the callback [EnterpriseAdminExtensionAbility.onMarketAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22).<!--RP1--><!--RP1End-->
 
 **Required permissions**: ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 
@@ -1118,11 +1356,11 @@ let wantTemp: Want = {
   abilityName: 'EnterpriseAdminAbility'
 };
 // Replace with actual values.
-let bundleNames: Array<string> = [ 'com.huaweicloud.m' ];
+let bundleNames: Array<string> = ['com.huaweicloud.m'];
 try {
   bundleManager.installMarketApps(wantTemp, bundleNames);
   console.info(`Succeeded in installing market apps.`);
-} catch(err) {
+} catch (err) {
   console.error(`Failed to install market apps. Code: ${err.code}, message: ${err.message}`);
 }
 ```
@@ -1135,13 +1373,13 @@ Obtains the storage usage of installed applications of a specified user on a dev
 
 > **NOTE**
 > 
-> 1. Only the storage usage of installed applications can be obtained.
+> 1. Only the storage usage information of installed applications can be obtained.
 >
-> 2. If **bundleNames** is empty or all bundle names passed are of uninstalled applications, error code 9200012 will be returned.
+> 2. If the bundleNames parameter is empty or all the passed-in package names are of uninstalled applications, error code 9200012 is thrown.
 >
-> 3. If some of the applications specified in the **bundleNames** parameter are installed and some are not, the API returns normally. For installed applications, their actual storage usage information is returned. For uninstalled applications, **0** is returned as their storage usage.
+> 3. If some of the package names passed in the bundleNames parameter are of installed applications and some are of uninstalled applications, the API returns normally. Installed applications return the actual storage usage information, and the storage usage information of uninstalled applications is 0.
 >
-> 4. This API supports cross-user queries. For example, user 100 can query the storage usage of some applications of user 101.
+> 4. This API supports cross-user query. For example, you can query the storage usage information of certain applications under user 101 from user 100.
 
 **Since:** 26.0.0
 
@@ -1207,7 +1445,131 @@ bundleManager.getInstalledBundleStorageStats(wantTemp, bundleNames, accountId).t
     "dataSize": 1216566
   },
   // ...
-]
+];
+```
+
+
+## bundleManager.setDefaultApplication
+
+setDefaultApplication(type: DefaultApplicationType, bundleName: string, abilityName: string, accountId: number): void
+
+Sets the default application of a certain type for a specified user. After the setting, when the user opens data or a link of this type, it is handled by this application. The currently effective default application of this type can be queried through [getDefaultApplicationBundleName](#bundlemanagergetdefaultapplicationbundlename).
+
+> **NOTE**
+>
+> 1. After the setting, the user can manually set the default application, and the user setting can override the setting made through this API.
+>
+> 2. This API supports cross-user setting. For example, the default application can be set for user 101 under user 100, and the default application can also be set for user 100 under user 101.
+>
+> 3. In multiple MDM application scenarios, the [configuration](../../mdm/mdm-kit-multi-mdm.md#rule-3-latest-configuration-precedence) rule is followed.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type                                                    | Mandatory | Description                                                         |
+| -------------- | ------------------------------------------------------- | --------- | ------------------------------------------------------------ |
+| type           | [DefaultApplicationType](#defaultapplicationtype)       | Yes       | Type of the default application.                                             |
+| bundleName     | string                                                  | Yes       | Bundle name of the application. Value Range: cannot be an empty string.                       |
+| abilityName    | string                                                  | Yes       | Ability name of the application. Value Range: cannot be an empty string, and must be an existing ability in the application corresponding to **bundleName**. |
+| accountId      | number                                                  | Yes       | User ID. Value Range: greater than or equal to 0.<br> **accountId** can be obtained through [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) and other APIs in **@ohos.account.osAccount**. |
+
+**Error codes**
+
+For details about the following error codes, see [enterprise device management error codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+
+let type: bundleManager.DefaultApplicationType = bundleManager.DefaultApplicationType.BROWSER;
+// Replace as required.
+let bundleName: string = 'com.example.mybrowser';
+let abilityName: string = 'com.example.mybrowser.MainAbility';
+let accountId: number = 100;
+
+try {
+  bundleManager.setDefaultApplication(type, bundleName, abilityName, accountId);
+  console.info('Succeeded in setting default application.');
+} catch (err) {
+  console.error(`Failed to set default application. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## bundleManager.getDefaultApplicationBundleName
+
+getDefaultApplicationBundleName(type: DefaultApplicationType, accountId: number): string
+
+Obtains the bundle name of the currently effective default application of a certain type for a specified user.
+
+> **NOTE**
+>
+> This API supports cross-user query. For example, the default application of user 101 can be queried under user 100, and the default application of user 100 can also be queried under user 101.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type                                                    | Mandatory | Description                                                         |
+| -------------- | ------------------------------------------------------- | --------- | ------------------------------------------------------------ |
+| type           | [DefaultApplicationType](#defaultapplicationtype)       | Yes       | Type of the default application.                                             |
+| accountId      | number                                                  | Yes       | User ID. Value range: greater than or equal to 0.<br> accountId can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount. |
+
+**Return value**
+
+| Type   | Description                                                         |
+| ------ | ------------------------------------------------------------ |
+| string | Bundle name of the default application. If the user has manually modified the default application of this type, the modified application bundle name is returned. If no default application is set for this type, an empty string is returned. |
+
+**Error code**
+
+For details about the following error codes, see [enterprise device management error code](errorcode-enterpriseDeviceManager.md) and [Universal Error Code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { bundleManager } from '@kit.MDMKit';
+
+let type: bundleManager.DefaultApplicationType = bundleManager.DefaultApplicationType.BROWSER;
+let accountId: number = 100;
+
+try {
+  let bundleName: string = bundleManager.getDefaultApplicationBundleName(type, accountId);
+  console.info(`Succeeded in getting default application bundle name. Result is ${bundleName}`);
+} catch (err) {
+  console.error(`Failed to get default application bundle name. Code is ${err.code}, message is ${err.message}`);
+}
 ```
 
 
@@ -1217,10 +1579,12 @@ Defines the parameters for application installation.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
+**Model restriction:** This API can only be used in the stage model.
+
 | Name                    | Type                  | Read-Only| Optional| Description                                                        |
 | ------------------------ | ---------------------- | ---- | ---- | ------------------------------------------------------------ |
 | userId                   | number                 | No  | Yes| User ID, which must be greater than or equal to 0. The default value is the user ID of the caller.   |
-| installFlag              | number                 | No  | Yes|Installation flag.<br> **0** (default value) indicates fresh installation of the application, **1** indicates overlay installation of the application, and **2** indicates installation-free.|
+| installFlag              | number                 | No   | Yes | Installation flag. Enumerated values: 0: initial installation of the application, 1: overwrite installation of the application, 2: free installation of the application. The default value is 0. When the application is installed on the device for the first time, installFlag is 0. When an application that already exists on the device is installed under a different userId, installFlag is 1. |
 | parameters<sup>19+</sup> | Record&lt;string, string&gt; | No  | Yes| Extended parameters. The default value is null. The key can be **ohos.bms.param.enterpriseForAllUser**. If the corresponding value is set **true**, the application is installed for all users.|
 
 ## AppDistributionType<sup>20+</sup>
@@ -1228,6 +1592,8 @@ Defines the parameters for application installation.
 Defines the distribution type of the application signing certificate. For details, please refer to the **appDistributionType** attribute of [ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1).
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can only be used in the stage model.
 
 | Name        | Value| Description                           |
 | ----------- | -------- | ------------------------------- |
@@ -1243,6 +1609,8 @@ Defines the distribution type of the application signing certificate. For detail
 Describes the application bundle information.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can only be used in the stage model.
 
 | Name                             | Type                                                        | Read-Only| Optional| Description                                                        |
 | --------------------------------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
@@ -1266,11 +1634,13 @@ Describes the signature information of the bundle.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
+**Model restriction:** This API can only be used in the stage model.
+
 | Name     | Type          | Read-Only| Optional| Description                       |
 | --------- | -------------- | ---- | ---- | --------------------------- |
-| appId     | string         | Yes  | No  | App ID, which uniquely identifies an app.                |
+| appId     | string         | Yes  | No  | App ID, which uniquely identifies an app. For details, see [What Is appId](../../quick-start/common-problem-of-application.md#what-is-appid).              |
 |fingerprint| string         | Yes  | No  | Fingerprint information of the application package. It is generated by calculating the hash value of the signing certificate using the SHA-256 algorithm. This field changes when the used signing certificate changes.         |
-|appIdentifier| string         | Yes  | No  | Unique ID of the application.           |
+|appIdentifier| string         | Yes  | No  | Unique ID of the application. For details, see [What Is appIdentifier](../../quick-start/common-problem-of-application.md#what-is-appidentifier).          |
 |certificate| string         | Yes  | Yes  | Public key of the application certificate.          |
 
 
@@ -1279,6 +1649,8 @@ Describes the signature information of the bundle.
 Defines the application information.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can only be used in the stage model.
 
 | Name                      | Type                                                        | Read-Only| Optional| Description                                                        |
 | -------------------------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
@@ -1308,6 +1680,7 @@ Defines the application information.
 | appIndex    | number    | Yes  | No  | Index of an application clone. It takes effect only for application clones.|
 | installSource    | string    | Yes  | No  | Installation source of the application. The options are as follows:<br> - **pre-installed**: The application is a preset application installed at initial device startup.<br> - **ota**: The application is a preset application added during system upgrade.<br> - **recovery**: The preset application is uninstalled and then restored.<br> - **bundleName**: The application corresponding to the bundle name is installed.<br> - **unknown**: The installation source is unknown.|
 | releaseType      | string    | Yes  | No  | Release type of the SDK used for application packing. Currently, the SDK release types include Canary, Beta, and Release. Each of the Canary and Beta releases can be distinguished by a sequential number, such as Canary1, Canary2, Beta1, and Beta2. You can compare the SDK release type on which application packaging depends and the OS release type (specified by [deviceInfo.distributionOSReleaseType](../apis-basic-services-kit/js-apis-device-info.md)) to determine the compatibility.|
+| appUid | number | Yes | No | UID of the application. In the current version, the value of this field is the same as **uid**.<br>**Since:** 26.1.0|
 
 
 ## Resource<sup>20+</sup>
@@ -1315,6 +1688,8 @@ Defines the application information.
 Describes application resource information, including the bundle name, module name, and resource ID.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can only be used in the stage model.
 
 | Name        | Type    | Read-Only  | Optional |Description         |
 | ---------- | ------ | ----- | ----  | ---------------|
@@ -1327,6 +1702,8 @@ Describes application resource information, including the bundle name, module na
 Enumerates the bundle flags, which indicate the type of bundle information to obtain.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can only be used in the stage model.
 
 | Name                          | Value       | Description                                                        |
 | --------------------------    | ---------- | ------------------------------------------------------------ |
@@ -1350,3 +1727,28 @@ Storage usage information of the application.
 | bundleName| string         | No  | No  | Bundle name of the application.                |
 | appSize   | number         | No  | No  | Size of the application installation files, in bytes.<br>Application installation file directory:<br>/data/storage/el1/bundle         |
 | dataSize  | number         | No  | No  | Size of the local data, distributed data, and database data of the application, in bytes.<br>Local file directory (parent directory of the cache file directory):<br>/data/storage/\${el1-el5}/base<br>Distributed file directory:<br>/data/storage/el2/distributedfiles<br>Database file directory:<br>/data/storage/\${el1-el5}/database<br> **Note**: **\${el1-el5}** refers to the directories [el1, el2, el3, el4, el5](../../../application-dev/file-management/app-sandbox-directory.md#application-file-directory-and-application-file-path)|
+
+## DefaultApplicationType
+
+Defines the type of the default application.
+
+The application to be set must be able to open data of the corresponding type; otherwise, it cannot be set as the default application of that type. The system performs the determination based on the `skills` configuration in the application's ability. For the determination requirements of each type, see [Determination Requirements for Default Application Types](../../mdm/mdm-kit-appendix.md#requirements-for-default-application-types).
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name      | Value | Description                 |
+| --------- | ----- | --------------------------- |
+| BROWSER   | 0     | Browser application.        |
+| IMAGE     | 1     | Image viewer application.   |
+| AUDIO     | 2     | Audio player application.   |
+| VIDEO     | 3     | Video player application.   |
+| PDF       | 4     | PDF viewer application.     |
+| WORD      | 5     | Word document viewer application. |
+| EXCEL     | 6     | Excel document viewer application. |
+| PPT       | 7     | PPT document viewer application. |
+| EMAIL     | 8     | Email application.          |
+

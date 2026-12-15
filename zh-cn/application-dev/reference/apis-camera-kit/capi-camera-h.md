@@ -583,6 +583,7 @@ enum Camera_HostDeviceType
 | HOST_DEVICE_TYPE_UNKNOWN_TYPE = 0 | 未知设备类型。 |
 | HOST_DEVICE_TYPE_PHONE = 0x0E | 手机设备。 |
 | HOST_DEVICE_TYPE_TABLET = 0x11 | 平板设备。 |
+| HOST_DEVICE_TYPE_GLASSES = 0xA31 | 眼镜设备。<br>**起始版本：** 26.0.1 |
 
 ### Camera_FoldStatus
 
@@ -696,6 +697,7 @@ enum Camera_PhotoQualityPrioritization
 | -- | -- |
 | CAMERA_PHOTO_QUALITY_PRIORITIZATION_HIGH_QUALITY = 0 | 画质优先，拍照需要较长的时间，以输出高画质的图片。 |
 | CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED = 1 | 性能优先，会降低画质来提升拍照的速度。 |
+| CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY = 2 | 低画质优先，以最短的拍摄时间为目标，同时降低图片质量以最小化系统开销。<br>**起始版本：** 26.1.0  |
 
 ### OH_Camera_OISMode
 

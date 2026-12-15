@@ -6,6 +6,7 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:03:49.817Z pushedAt=2026-12-10T02:15:48.386Z nl=1 -->
 
 ## Adding Assets That Support Sync
 
@@ -58,14 +59,14 @@ To trigger the backup and restore of application data, see [Accessing Backup and
 
 ### Available APIs
 
-You can call [asset.querySyncResult](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysyncresult20) to query the sync result of assets. For more information, see the API reference.
+Starting from API version 20, the system provides the asynchronous API [asset.querySyncResult()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysyncresult20) for you to query the asset synchronization result.
 
 The following table describes the attributes of **AssetMap** for querying the sync result of assets.
 
-| Attribute Name (Tag)       | Attribute Content (Asset_Value)                                            | Mandatory/Optional  | Description                                                        |
+| Attribute Name (Tag)        | Value                                             | Mandatory  | Description                                                         |
 | --------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------ |
-| REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: Boolean| Yes| Whether to query the sync result of the asset whose custom additional information is encrypted. The value **true** means to query the sync result; the value **false** means the opposite. The default value is **false**.|
-| GROUP_ID<sup>18+</sup> | Type: Uint8Array<br>Length: 7-127 bytes| Yes| Group to which the asset to be queried belongs. By default, this parameter is not specified.|
+| REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: Boolean | Optional | Whether to query the asset synchronization result for assets whose service-defined additional information is encrypted. **true** indicates to query the synchronization result of assets for which the service-defined additional information is stored in encrypted form. **false** indicates to query the synchronization result of assets for which the service-defined additional information is stored in unencrypted form. The default value is **false**.|
+| GROUP_ID<sup>18+</sup> | Type: Uint8Array<br>Length: 7-127 bytes | Optional | Group to which the assets to be queried belong. By default, the synchronization result of assets that do not belong to any group is queried.|
 
 ### Sample Code
 
@@ -101,3 +102,4 @@ For a successful sync between trusted devices, the assets of both old and new de
 - For assets that are accessible only when the screen is unlocked, the sync will fail if the screen of either the old or new device is locked.
 
 - For assets that are accessible only after user authentication, the sync will fail if no lock screen password is set on the old device.
+

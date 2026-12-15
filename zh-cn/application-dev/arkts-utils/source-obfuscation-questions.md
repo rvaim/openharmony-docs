@@ -52,9 +52,9 @@ status: active
     * 在本地依赖的library中的consumer-rules.txt文件中检索"-compact"。
     * 在工程目录下的oh_modules文件夹中，对全部的obfuscation.txt文件检索"-compact"。
 
-从API version 18开始，主模块默认不合并三方库的`obfuscation.txt`文件中的混淆选项，保留选项仍然有效。
+从API版本18开始，主模块默认不合并三方库的`obfuscation.txt`文件中的混淆选项，保留选项仍然有效。
 
-> **说明**：
+> **说明：**
 > 
 > 三方库中的`consumer-rules.txt`不建议配置以下开关选项。这些选项在主模块开启混淆时会生效，可能导致意外的混淆效果，甚至应用运行时崩溃。如果发现三方库的`obfuscation.txt`文件中包含以下开关选项，建议联系发布该三方库的团队删除这些选项并重新打包发布。  
 > -enable-property-obfuscation  
@@ -156,7 +156,10 @@ import { NS } from './ExportNs';
 export namespace i {
   export function j() {}
 }
+```
 
+``` TypeScript
+// 混淆后
 // Index.ets
 import { i } from './ExportNs';
 
@@ -225,7 +228,10 @@ loadAndUseAdd();
 export function c1(d1: number, e1: number): number {
     return d1 + e1;
 }
+```
 
+``` TypeScript
+// 混淆后
 // Index.ets
 async function i() {
     let b1: number = 0;
@@ -276,14 +282,14 @@ add
 export const addNum: (a: number, b: number) => number;
 ```
 
-<!-- @[call_addNum](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[call_NApi](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
 // example.ets
 // 混淆前
 import testNapi from 'libentry.so';
-  // ...
-  let sun = testNapi.addNum(1, 2);
+// ...
+testNapi.addNum(1, 2);
 ```
 
 ``` TypeScript
@@ -344,7 +350,10 @@ addNum(1, 2);
 export function b(c: number, d: number): number {
   return c + d;
 }
+```
 
+``` TypeScript
+// 混淆后
 // entry模块
 import { n } from '@normalized:N&sharedlibrary&&sharedlibrary/Index&';
 
@@ -371,7 +380,9 @@ n(1, 2);
 // consumer-rules.txt
 -keep-global-name
 addNum
+```
 
+```text
 // obfuscation-rules.txt
 -keep-global-name
 addNum
@@ -480,7 +491,10 @@ export interface MyInfo {
     city1: string;
   }
 }
+```
 
+``` TypeScript
+// 混淆后
 // Index.ets
 import { MyInfo } from './FileInside';
 
@@ -546,7 +560,7 @@ person["m"] = 20;
 
 **解决方案**
 
-从API version 18开始，主模块默认不会被三方库的混淆规则所影响，因此不会有这种情况。但如果API version低于18，可参考以下两种解决方案。
+从API版本18开始，主模块默认不会被三方库的混淆规则所影响，因此不会有这种情况。但如果API版本低于18，可参考以下两种解决方案。
 
 方案一：确认依赖的远程HAR包的`obfuscation.txt`文件中是否配置了`-enable-string-property-obfuscation`选项。若配置了则会影响主模块，需将其关闭。参考[排查非预期的混淆能力](source-obfuscation-questions.md#排查非预期的混淆能力)。
 

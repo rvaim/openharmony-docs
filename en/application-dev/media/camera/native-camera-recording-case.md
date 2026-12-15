@@ -5,10 +5,11 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=c3fde5b07667b3ecfe102da83a6713c46ebf4933 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
-This topic provides sample code that covers the complete video recording process and the API calling sequence. For details about a single process (such as device input, session management, and video recording), see the corresponding C/C++ development guide links provided in [Requesting Camera Development Permissions](camera-preparation.md).
+This example provides an introduction to the complete recording process and the sequence of API calls. For details about individual processes (such as [device input](native-camera-device-input.md), [session management](native-camera-session-management.md), and [recording](native-camera-recording.md)), refer to the corresponding sections.
 
 ## Development Process
 
@@ -47,6 +48,7 @@ After obtaining the output stream capabilities supported by the camera, create a
 3. Import the NDK APIs on the C++ side, and perform video recording based on the surface ID passed in.
     ```c++
     #include "hilog/log.h"
+    #include "ndk_camera.h"
     #include <cmath>
 
     bool IsAspectRatioEqual(float videoAspectRatio, float previewAspectRatio)
@@ -57,7 +59,7 @@ After obtaining the output stream capabilities supported by the camera, create a
 
     void OnCameraInputError(const Camera_Input* cameraInput, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "OnCameraInput errorCode = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "OnCameraInput errorCode = %{public}d", errorCode);
     }
 
     CameraInput_Callbacks* GetCameraInputListener(void)
@@ -75,7 +77,7 @@ After obtaining the output stream capabilities supported by the camera, create a
 
     void CaptureSessionOnError(Camera_CaptureSession* session, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "CaptureSessionOnError = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "CaptureSessionOnError = %{public}d", errorCode);
     }
 
     CaptureSession_Callbacks* GetCaptureSessionRegister(void)
@@ -99,7 +101,7 @@ After obtaining the output stream capabilities supported by the camera, create a
 
     void VideoOutputOnError(Camera_VideoOutput* videoOutput, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "VideoOutput errorCode = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "VideoOutput errorCode = %{public}d", errorCode);
     }
 
     VideoOutput_Callbacks* GetVideoOutputListener(void)
@@ -163,10 +165,10 @@ After obtaining the output stream capabilities supported by the camera, create a
         }
 
         for (int index = 0; index < size; index++) {
-            OH_LOG_ERROR(LOG_APP, "cameraId  =  %{public}s ", cameras[index].cameraId);              // Obtain the camera ID.
-            OH_LOG_ERROR(LOG_APP, "cameraPosition  =  %{public}d ", cameras[index].cameraPosition);  // Obtain the camera position.
-            OH_LOG_ERROR(LOG_APP, "cameraType  =  %{public}d ", cameras[index].cameraType);          // Obtain the camera type.
-            OH_LOG_ERROR(LOG_APP, "connectionType  =  %{public}d ", cameras[index].connectionType);  // Obtain the camera connection type.
+            OH_LOG_INFO(LOG_APP, "cameraId  =  %{public}s ", cameras[index].cameraId);              // Obtain the camera ID.
+            OH_LOG_INFO(LOG_APP, "cameraPosition  =  %{public}d ", cameras[index].cameraPosition);  // Obtain the camera position.
+            OH_LOG_INFO(LOG_APP, "cameraType  =  %{public}d ", cameras[index].cameraType);          // Obtain the camera type.
+            OH_LOG_INFO(LOG_APP, "connectionType  =  %{public}d ", cameras[index].connectionType);  // Obtain the camera connection type.
         }
 
         if (size < cameraDeviceIndex + 1) {
@@ -275,7 +277,7 @@ After obtaining the output stream capabilities supported by the camera, create a
             return;
         }
 
-        // Create a preview output stream. For details about the surfaceId parameter, see the XComponent. The preview stream is the surface provided by the XComponent.
+        // Create a preview output stream. The surfaceId parameter is provided by the XComponent component described above. The preview stream uses the surface provided by the XComponent component.
         ret = OH_CameraManager_CreatePreviewOutput(cameraManager, previewProfile, previewSurfaceId, &previewOutput);
         if (previewProfile == nullptr || previewOutput == nullptr || ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "OH_CameraManager_CreatePreviewOutput failed.");
@@ -332,7 +334,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Stop success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %{public}d.", ret);
         }
 
         // Release the camera input stream.
@@ -340,7 +342,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CameraInput_Close success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Close failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Close failed. %{public}d.", ret);
         }
 
         // Release the preview output stream.
@@ -348,7 +350,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_PreviewOutput_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_PreviewOutput_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_PreviewOutput_Release failed. %{public}d.", ret);
         }
 
         // Release the video output stream.
@@ -356,7 +358,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_VideoOutput_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Release failed. %{public}d.", ret);
         }
 
         // Release the session.
@@ -364,7 +366,7 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Release failed. %{public}d.", ret);
         }
 
         // Release the resources.
@@ -372,19 +374,22 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_DeleteSupportedCameras. ok");
+            OH_LOG_INFO(LOG_APP, "OH_CameraManager_DeleteSupportedCameras. ok");
         }
         ret = OH_CameraManager_DeleteSupportedCameraOutputCapability(cameraManager, cameraOutputCapability);
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_DeleteSupportedCameraOutputCapability success");
+            OH_LOG_INFO(LOG_APP, "OH_CameraManager_DeleteSupportedCameraOutputCapability success");
         }
         ret = OH_Camera_DeleteCameraManager(cameraManager);
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_Camera_DeleteCameraManager success");
+            OH_LOG_INFO(LOG_APP, "OH_Camera_DeleteCameraManager success");
         }
     }
     ```
+
+<!--RP1-->
+<!--RP1End-->

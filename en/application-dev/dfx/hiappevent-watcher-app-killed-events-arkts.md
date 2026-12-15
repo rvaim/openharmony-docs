@@ -6,7 +6,7 @@
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=ec121c2784bcfdcd6bed31c59479fdb588154d76 translatedAt=2026-08-21T03:18:32.963Z pushedAt=2026-08-21T09:00:42.781Z -->
+<!-- md-trans-meta sourceCommit=dae07bc72ee4ef27b045faec3285bdaeab66aab3 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 ## Event Specifications
 
@@ -27,16 +27,20 @@ To ensure smooth reception of event callbacks during development, you are advise
 
 1. In the **entry/src/main/ets/entryability/EntryAbility.ets** file of the project, import the dependent modules.
 
-   ```ts
-   import { hiAppEvent } from '@kit.PerformanceAnalysisKit';
+   <!-- @[AppKillEvent_ArkTS_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   
+   ``` TypeScript
+   import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
    ```
 
 2. In the **entry/src/main/ets/entryability/EntryAbility.ets** file, add a watcher in **onCreate()** to subscribe to system events. The sample code is as follows:
 
-   ```ts
+   <!-- @[AppKillEvent_ArkTS_Add_Watcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   
+   ``` TypeScript
    hiAppEvent.addWatcher({
-     // Set the watcher name. The system identifies different watchers based on their names.
-     name: "watcher",
+     // You can customize the watcher name, which the system uses to identify different watchers.
+     name: 'appKilledWatcher',
      // You can subscribe to system events that you are interested in. Here, the application killed event is subscribed to.
      appEventFilters: [
        {
@@ -44,14 +48,14 @@ To ensure smooth reception of event callbacks during development, you are advise
          names: [hiAppEvent.event.APP_KILLED]
        }
      ],
-     // Implement a callback for the registered system event so that you can apply custom processing to the event data obtained.
+     // You can implement the subscription real-time callback to process the subscribed event data as needed.
      onReceive: (domain: string, appEventGroups: Array<hiAppEvent.AppEventGroup>) => {
        hilog.info(0x0000, 'testTag', `HiAppEvent onReceive: domain=${domain}`);
        for (const eventGroup of appEventGroups) {
-         // The event name uniquely identifies a system event.
+         // You can distinguish different system events by the event name in the event group.
          hilog.info(0x0000, 'testTag', `HiAppEvent eventName=${eventGroup.name}`);
          for (const eventInfo of eventGroup.appEventInfos) {
-           // Apply custom processing to the event data obtained, for example, print the event data in the log.
+           // You can process the event data in the event group as needed. Here, the event data is printed in the log.
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.domain=${eventInfo.domain}`);
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.name=${eventInfo.name}`);
            // Obtain the timestamp when the application is killed.
@@ -60,6 +64,10 @@ To ensure smooth reception of event callbacks during development, you are advise
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.foreground=${eventInfo.params['foreground']}`);
            // Obtain the cause of the application killed event.
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.reason=${eventInfo.params['reason']}`);
+           // Obtain the ID of the process that initiates termination.
+           hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.calling_pid=${eventInfo.params['calling_pid']}`);
+           // Obtain the name of the process that initiates termination.
+           hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.calling_process_name=${eventInfo.params['calling_process_name']}`);
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.app_running_unique_id=${eventInfo.params['app_running_unique_id']}`);
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.bundle_version=${eventInfo.params['bundle_version']}`);
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.last_exit_detail_info=${JSON.stringify(eventInfo.params['last_exit_detail_info'])}`);
@@ -69,97 +77,112 @@ To ensure smooth reception of event callbacks during development, you are advise
    });
    ```
 
-3. Edit the **napi_init.cpp** file and add the following code to implement the fault-injection functionality in C++.
-
-   ```C++
+3. The following fault-injection functionality must be implemented in C++. In the **entry/src/main/cpp/napi_init.cpp** file of the project, add the header include:
+   
+   <!-- @[AppKillEvent_NativeLeak_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    #include <thread>
+   ```
+
+4. In the **entry/src/main/cpp/napi_init.cpp** file of the project, add the **NativeLeak** and **Leak** methods:
+
+   <!-- @[AppKillEvent_NativeLeak](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    
    static void NativeLeak()
    {
-       constexpr int leak_size_per_time = 500000;
+       constexpr int leakSizePerTime = 500000;
+       constexpr int sleepTimeMs = 10;
        while (true) {
-           char *p = (char *)malloc(leak_size_per_time + 1);
+           char *p = (char *)malloc(leakSizePerTime + 1);
            if (!p) {
                break;
            }
-           memset(p, 'a', leak_size_per_time);
-           std::this_thread::sleep_for(std::chrono::milliseconds(10));
+           memset(p, 'a', leakSizePerTime);
+           std::this_thread::sleep_for(std::chrono::milliseconds(sleepTimeMs));
        }
    }
    
-   static napi_value Leak(napi_env env, napi_callback_info info) {
-    std::thread t1(NativeLeak);
-    t1.detach();
+   static napi_value Leak(napi_env env, napi_callback_info info)
+   {
+       std::thread t1(NativeLeak);
+       t1.detach();
        return {};
    }
    ```
 
-4. In the **napi_init.cpp** file, register **Leak** as an ArkTS API.
+5. In the **entry/src/main/cpp/napi_init.cpp** file of the project, register **Leak** as an ArkTS API:
 
-   ```c++
+   <!-- @[AppKillEvent_ArkTS_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    static napi_value Init(napi_env env, napi_value exports)
    {
        napi_property_descriptor desc[] = {
-           { "leak", nullptr, Leak, nullptr, nullptr, nullptr, napi_default, nullptr }, // Add this line.
+           // ...
+           { "leak", nullptr, Leak, nullptr, nullptr, nullptr, napi_default, nullptr},
+           // ...
        };
        napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
        return exports;
    }
    ```
 
-5. In the **index.d.ts** file, define the ArkTS API.
+6. In the **entry/src/main/cpp/types/libentry/Index.d.ts** file of the project, define the ArkTS APIs:
 
-   ```ts
+   <!-- @[AppKillEvent_ArkTS_Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+   
+   ``` TypeScript
    export const leak: () => void;
    ```
 
-6. In the **entry/src/main/ets/pages/Index.ets** file, add the **OnClick** function under **build()** and call the **Leak** API.
+7. In the **entry/src/main/ets/pages/Index.ets** file of the project, add the **@State** variable:
 
-   ```ts
-   import { hilog } from '@kit.PerformanceAnalysisKit';
-   import testNapi from 'libentry.so';
+   <!-- @[AppKillEvent_ArkTS_State](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    
-   const DOMAIN = 0x0000;
+   ``` TypeScript
+   @State message: string = 'Start To Leak';
+   ```
+
+8. In the **entry/src/main/ets/pages/Index.ets** file, add the **OnClick** function under **build()** and call the **Leak** API.
+
+   <!-- @[AppKillEvent_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    
-   @Entry
-   @Component
-   struct Index {
-     @State message: string = 'Start To Leak';
-   
-     build() {
-       Row() {
-         Column() {
-           Text(this.message)
-             .fontSize($r('app.float.page_text_font_size'))
-             .fontWeight(FontWeight.Bold)
-             .onClick(() => {
-               if (this.message != 'Leaking') {
-                 this.message = 'Leaking';
-                 hilog.info(DOMAIN, 'testTag', 'Start leaking');
-                 testNapi.leak();
-               }
-             })
-         }
-         .width('100%')
+   ``` TypeScript
+   Button(this.message)
+     .type(ButtonType.Capsule)
+     .margin({
+       top: 20
+     })
+     .backgroundColor('#0D9FFB')
+     .width('80%')
+     .height('5%')
+     .onClick(() => {
+       if (this.message != 'Leaking') {
+         this.message = 'Leaking';
+         hilog.info(0x0000, 'testTag', 'Start leaking');
+         testNapi.leak();
        }
-       .height('100%')
-     }
-   }
+     })
    ```
 
-7. Click the **Run** button in DevEco Studio to run the project. Click **Start To Leak**, and wait for 2 to 3 minutes until **RssThresholdKiller** is triggered.
+9. Click the **Run** button in DevEco Studio to run the project. Click **Start To Leak**, and wait for 2 to 3 minutes until **RssThresholdKiller** is triggered.
 
-8. After the application is killed, open the application again. The killed event is reported, and the system calls **onReceive()**. You can view the following event information in the **Log** window.
+10. After the application is killed, open the application again. The killed event is reported, and the system calls **onReceive()**. You can view the following event information in the **Log** window.
 
-   Sample stack of the application killed event:
+    Sample stack of the application killed event:
 
-   ```text
-   HiAppEvent eventInfo.domain=OS
-   HiAppEvent eventInfo.name=APP_KILLED
-   HiAppEvent eventInfo.params.time=1717597063727
-   HiAppEvent eventInfo.params.reason="RssThresholdKiller"
-   HiAppEvent eventInfo.params.foreground=true
-   HiAppEvent eventInfo.params.app_running_unique_id=207544
-   HiAppEvent eventInfo.params.bundle_version=1000000
-   HiAppEvent eventInfo.params.last_exit_detail_info={"exit_msg":"THREAD_BLOCK_6S","kill_reason":"ThreadBlock6S","pid":"28549","process_name":"com.samples.freezedebug","process_state":"2","pss":"0","rss":"0","timestamp":"1785743803766","uid":"20020204"}
-   ```
+    ``` Text
+    HiAppEvent eventInfo.domain=OS
+    HiAppEvent eventInfo.name=APP_KILLED
+    HiAppEvent eventInfo.params.time=1792739581978
+    HiAppEvent eventInfo.params.reason="RssThresholdKiller"
+    HiAppEvent eventInfo.params.foreground=true
+    HiAppEvent eventInfo.params.calling_pid="43"
+    HiAppEvent eventInfo.params.calling_process_name="wk:0/0/1/12"
+    HiAppEvent eventInfo.params.app_running_unique_id=8778602711597370439
+    HiAppEvent eventInfo.params.bundle_version=1.0.1
+    HiAppEvent eventInfo.params.last_exit_detail_info={"exit_msg":"","kill_reason":"RssThresholdKiller","pid":"17248","process_name":"com.example.dfx_test","process_state":"2","pss":"227764","rss":"227764","timestamp":"1792739581947","uid":"20020207"}
+    ```

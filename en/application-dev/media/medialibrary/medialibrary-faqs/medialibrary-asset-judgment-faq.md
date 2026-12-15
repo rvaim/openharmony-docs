@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to identify media asset types using the mimeType prefix to distinguish images from videos and URI keywords to identify burst photo assets."
+keywords: [media asset type identification, distinguishing images and videos, burst images, burst cover, burst photos, identifying asset types by URI]
+doctype: faq
+status: active
+---
+
 # How to Correctly Identify Media Asset Types
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,6 +13,7 @@
 <!--Designer: @AnakinJiang-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 [Media Library Kit](../photoAccessHelper-overview.md) provides media asset management capabilities, allowing you to access and manage media information in albums. Different media asset types can be identified in different ways. This section provides examples of how to identify them.
 
@@ -47,10 +56,10 @@ function getBurstTypeByUri(uri: string): string {
   const hasCover = uri.includes('cover');
         
   if (hasBurst && hasCover) {
-    return 'Burst photo cover'
+    return 'Burst photo cover';
   } else if (hasBurst) {
-    return 'Burst shot photo'
+    return 'Burst shot photo';
   }
-  return 'Non-burst photo'
+  return 'Non-burst photo';
 }
 ```

@@ -1,22 +1,31 @@
+---
+kits: ["ArkTS Kit"]
+description: "Describes how to cancel TaskPool tasks in multithreading: the Task object does not support cross-thread transfer. Since API version 18, the task ID can be stored in a Sendable object to cancel the task by task ID in the child thread, with complete examples provided."
+keywords: [cancel task, TaskPool, task ID, Sendable object, child thread cancellation, cross-thread transfer, multi-thread]
+doctype: guide
+status: active
+---
+
 # Canceling Tasks in Multithreading with TaskPool
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
-<!--Owner: @lijiamin2025-->
+<!--Owner: @huanghello-->
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @ge-yafang-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=ccae8f43c764edf5c7c8ae9cbe99df63284e1715 translatedAt=2026-12-09T08:54:23.361Z pushedAt=2026-12-11T08:28:41.491Z nl=1 -->
 
-[Task](../reference/apis-arkts/js-apis-taskpool.md#task) objects of the [TaskPool](../reference/apis-arkts/js-apis-taskpool.md) cannot be passed across threads. Therefore, tasks cannot be canceled directly from child threads. Starting from API version 18, tasks have been enhanced with the [task ID](../reference/apis-arkts/js-apis-taskpool.md#properties), allowing tasks to be canceled in child threads using this ID. You can store the task ID of a created task in a [Sendable object](./arkts-sendable.md) and use this object to cancel the task from a child thread. For details, see the following example.
+Since the task object [Task](../reference/apis-arkts/js-apis-taskpool.md#task) of the task pool [TaskPool](../reference/apis-arkts/js-apis-taskpool.md) does not support cross-thread transfer, tasks cannot be canceled directly in a child thread. Starting from API version 18, Task adds a task ID [property](../reference/apis-arkts/js-apis-taskpool.md#properties), which supports canceling tasks in a child thread through the task ID. Developers can store the task ID of a created task in a [Sendable object](./arkts-sendable.md), and when a task needs to be canceled, cancel the task in the child thread through the Sendable object. For details, see the following example.
 
 1. Define a Sendable class and store the task ID in the class properties.
 
-   <!-- @[define_sendable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCasesSecond/entry/src/main/ets/utils/Sendable.ets) -->
+   <!-- @[define_sendable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCasesSecond/entry/src/main/ets/utils/Sendable.ets) --> 
    
    ``` TypeScript
-   // sendable.ets
+   // Sendable.ets
    @Sendable
    export class SendableTest {
-     // Store the task ID.
+     // Store the task ID
      private taskId: number = 0;
    
      constructor(id: number) {
@@ -31,7 +40,7 @@
 
 2. Submit a delayed task to the TaskPool from the UI main thread and cancel it from a child thread.
 
-   <!-- @[taskpool_cancel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCasesSecond/entry/src/main/ets/pages/TaskpoolCancel.ets) -->  
+   <!-- @[taskpool_cancel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCasesSecond/entry/src/main/ets/pages/TaskpoolCancel.ets) -->
    
    ``` TypeScript
    // TaskpoolCancel.ets
@@ -42,9 +51,13 @@
    
    @Concurrent
    function cancel(send: SendableTest) {
-     // Cancel the task in the child thread based on the task ID.
-     taskpool.cancel(send.getTaskId());
-     console.info('cancel task finished');
+     // Cancel the task by task ID in the child thread
+     try {
+       taskpool.cancel(send.getTaskId());
+       console.info('cancel task finished');
+     } catch (e) {
+       console.error(`cancel failed, taskId: ${send.getTaskId()}, error: ${e.message}`);
+     }
    }
    
    @Concurrent
@@ -72,9 +85,12 @@
                  // taskpool execute error, message is: taskpool:: task has been canceled.
                });
                let send = new SendableTest(task.taskId);
-               taskpool.execute(cancel, send);
-               this.returnMessage = 'Taskpool canceled!';
-               this.promptAction.showToast({ message: this.returnMessage });
+               taskpool.execute(cancel, send).then(() => {
+                 this.returnMessage = 'Taskpool canceled!';
+                 this.promptAction.showToast({ message: this.returnMessage });
+               }).catch((e: BusinessError) => {
+                 console.error(`taskpool execute cancel error, code: ${e.code}, message is: ${e.message}`);
+               });
              })
            // ...
          }

@@ -34,14 +34,14 @@
 | -------- | -------- | -------- |
 | time | number | 事件触发时间，单位为ms。 |
 | foreground | boolean | 应用是否处于前台状态。true表示应用处于前台；false表示应用处于后台。 |
-| bundle_version | string | 应用版本。 |
-| bundle_version_code | number | 应用版本字符串。 |
+| bundle_version | string | 应用版本字符串。 |
+| bundle_version_code | number | 应用版本。 |
 | bundle_name | string | 应用名称。 |
 | process_name | string | 应用的进程名称。 |
 | pid | number | 应用的进程ID。 |
 | uid | number | 应用的用户ID。 |
 | exception | object | 异常信息，详见[exception字段说明](#exception字段说明)。 |
-| hilog | string[] | 日志信息。当生成应用无响应事件日志时，从hilog缓冲区中获取最多1000行故障进程日志信息。 |
+| hilog | string[] | 日志信息。当生成应用冻屏告警事件时，从hilog缓冲区中获取最多1000行故障进程日志信息。 |
 | event_handler | string[] | 主线程未处理消息。 |
 | peer_binder | string[] | binder调用信息。 |
 | threads | object[] | 全量线程调用栈，详见[thread字段说明](#thread字段说明)。 |
@@ -84,7 +84,7 @@
 
 详细说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
 
-**Js帧frames字段说明**
+**JS帧frames字段说明**
 
 | 名称 | 类型 | 说明 |
 | -------- | -------- | -------- |
@@ -105,5 +105,5 @@
 | sys_free_mem | number | 空闲内存大小，单位为KB。|
 | sys_avail_mem | number | 可用内存大小，单位为KB。|
 | sys_total_mem | number | 总内存大小，单位为KB。|
-| vm_heap_total_size | number | 主虚拟机总堆内存大小，单位为KB。 |
-| vm_heap_used_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位为KB。|
+| vm_heap_total_size | number | 主虚拟机总堆内存大小，单位为byte。 |
+| vm_heap_used_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位为byte。|

@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=05acbab4056672e8dbf5898ac6acbf16e46aa244 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 When using the camera, transitions such as changing camera modes or switching between front and rear cameras will always involve replacing the preview stream. To enhance user experience, smooth animations can be effectively incorporated. This topic describes how to use preview stream snapshots and how to trigger explicit animations using the [animateToImmediately](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animatetoimmediately23) API provided by ArkUI, to implement three key scene transitions:
 
@@ -212,7 +213,7 @@ The sample code in the following steps (except step 2) is the internal method or
        Image(this.screenshotPixelMap)
          .blur(this.shotImgBlur)
          .opacity(this.shotImgOpacity)
-         .rotate(this.shotImgRotation) // Rotation capability provided by ArkUI, used to rotate components along a specified coordinate system.
+         .rotate(this.shotImgRotation)// Rotation capability provided by ArkUI, used to rotate components along a specified coordinate system.
          .scale(this.shotImgScale)
          .width(this.getUIContext().px2vp(Constants.X_COMPONENT_SURFACE_HEIGHT))
          .height(this.getUIContext().px2vp(Constants.X_COMPONENT_SURFACE_WIDTH))
@@ -233,7 +234,7 @@ The sample code in the following steps (except step 2) is the internal method or
    >
    > Since the [image.createPixelMapFromSurface](../../reference/apis-image-kit/arkts-apis-image-f.md#imagecreatepixelmapfromsurface11) API provided by the graphics framework retrieves a [PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md) by capturing the surface, its output differs from the rendering logic of the [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md) component. You must apply different **rotation compensation to both the image content and the component** based on **whether the front or rear camera is in use**.
 
-   <!-- @[show_blur_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[show_blur_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->    
    
    ``` TypeScript
    private async showBlurAnim() {
@@ -241,7 +242,7 @@ The sample code in the following steps (except step 2) is the internal method or
      // Obtain the surface snapshot.
      let shotPixel = BlurAnimateUtil.getSurfaceShot();
      // The rear camera is used.
-     if (this.curPosition === 0) {
+     if (this.curPosition === 1) {
        Logger.info(TAG, 'showBlurAnim BACK');
        // Rotation compensation of 90° for rear camera snapshots on bar phones.
        await shotPixel.rotate(BlurAnimateUtil.IMG_ROTATE_ANGLE_90);
@@ -311,11 +312,11 @@ The sample code in the following steps (except step 2) is the internal method or
 
    To ensure that the preview stream is not exposed during flip, you must also build a blackout component to mask the XComponent, following the instructions provided in step 2 in [Blackout Animation](#blackout-animation).
 
-   <!-- @[rotate_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[rotate_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->     
    
    ``` TypeScript
    /**
-    * A 90° rotation outwards first for transition between the front and real cameras.
+    * First flip outward by 90°, triggered by front/rear camera switching.
     */
    private async rotateFirstAnim() {
      Logger.info(TAG, 'rotateFirstAnim E');
@@ -324,8 +325,8 @@ The sample code in the following steps (except step 2) is the internal method or
      // Switch from the rear camera to the front camera.
      if (this.curPosition === 1) {
        Logger.info(TAG, 'rotateFirstAnim BACK');
-         // Rotation compensation of 90° for snapshots when switching from rear to front camera on bar phones.
-       Rotation provided by await shotPixel.rotate(BlurAnimateUtil.IMG_ROTATE_ANGLE_90); // Rotation capability provided by Image Kit, used to handle rotation of the image itself.
+       // Rotation compensation of 90° for snapshots when switching from rear to front camera on bar phones.
+       await shotPixel.rotate(BlurAnimateUtil.IMG_ROTATE_ANGLE_90); // Rotation capability provided by Image Kit, used to handle rotation of the image itself.
        // Initial flip angle of 0° for snapshots when switching from rear to front camera on bar phones.
        this.shotImgRotation = { y: BlurAnimateUtil.ROTATE_AXIS, angle: BlurAnimateUtil.IMG_FLIP_ANGLE_0 };
      } else {
@@ -342,7 +343,7 @@ The sample code in the following steps (except step 2) is the internal method or
      animateToImmediately(
        {
          duration: BlurAnimateUtil.ROTATION_DURATION,
-         delay: BlurAnimateUtil.FLIP_DELAY, // This delay ensures that the component's scaling and blur effects are triggered in prior to the flip effect.
+         delay: BlurAnimateUtil.FLIP_DELAY, // This delay ensures that the component's scaling and blur effects are triggered before the flip effect, resulting in a better visual effect.
          curve: curves.cubicBezierCurve(0.20, 0.00, 0.83, 1.00),
          onFinish: () => {
            Logger.info(TAG, 'rotateFirstAnim X');
@@ -351,7 +352,7 @@ The sample code in the following steps (except step 2) is the internal method or
          }
        },
        () => {
-         // Flip animation effect for the snapshot.
+         // Flip-out animation for the screenshot.
          if (this.curPosition === 1) {
            this.shotImgRotation = { y: BlurAnimateUtil.ROTATE_AXIS, angle: BlurAnimateUtil.IMG_FLIP_ANGLE_90 };
          } else {
@@ -371,7 +372,7 @@ The sample code in the following steps (except step 2) is the internal method or
      // The rear camera is used.
      if (this.curPosition === 1) {
        // Rotation compensation of 90° for rear camera on bar phones.
-       Rotation provided by await shotPixel.rotate(BlurAnimateUtil.IMG_ROTATE_ANGLE_90); // Rotation capability provided by Image Kit, used to handle rotation of the image itself.
+       await shotPixel.rotate(BlurAnimateUtil.IMG_ROTATE_ANGLE_90); // Rotation capability provided by Image Kit, used to handle rotation of the image itself.
        // Instantly adjust to -90° to ensure the image is not mirrored after the second-stage rotation.
        this.shotImgRotation = { y: BlurAnimateUtil.ROTATE_AXIS, angle: BlurAnimateUtil.IMG_FLIP_ANGLE_MINUS_90 };
      } else { // The front camera is used.
@@ -391,7 +392,7 @@ The sample code in the following steps (except step 2) is the internal method or
          }
        },
        () => {
-         // Flip to the initial state.
+         // Flip the screenshot to the initial state.
          if (this.curPosition === 1) {
            this.shotImgRotation = { y: BlurAnimateUtil.ROTATE_AXIS, angle: BlurAnimateUtil.IMG_FLIP_ANGLE_0 };
          } else {

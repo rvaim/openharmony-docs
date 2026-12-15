@@ -1,14 +1,14 @@
 # Vibrator Overview
-
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2cc3d788470dfc527ff67f0d956b9e3149129ee5 translatedAt=2026-08-20T06:25:45.600Z pushedAt=2026-08-20T13:27:36.558Z -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=8c75259d212592fcf009846edc623807b82243fd translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 The **vibrator** module extends the vibrator service via maximizing utilization of vibrator hardware capabilities. By innovatively integrating vibration and interaction, the module takes user interaction efficiency and usability to the next level.
+
 
 ## Working Principles
 
@@ -25,6 +25,7 @@ The vibrator is a Misc device that consists of four modules: Vibrator API, Vibra
 - Misc device service: manages services of controllers.
 
 - HDF layer: adapts to different devices.
+
 
 ## Constraints
 

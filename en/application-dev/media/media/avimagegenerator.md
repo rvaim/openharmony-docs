@@ -1,3 +1,10 @@
+---
+kits: ["Media Kit / Media Services"]
+description: "Describes using AVImageGenerator ArkTS APIs to extract a thumbnail at a specified time in a video for cover generation and timeline previews."
+keywords: [AVImageGenerator, video thumbnails, ArkTS, PixelMap, fetchFrameByTime, frame extraction, video cover, fdSrc, key frames]
+doctype: guide
+status: active
+---
 # Using AVImageGenerator to Extract Video Images at a Specified Time (ArkTS)
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,8 +12,9 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=a3055b805563aa4fb1f518a5e1cb626249f5f59a translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
-You can use the [AVImageGenerator](media-kit-intro.md#avimagegenerator) to obtain the thumbnail of a video at the specified time from the raw media asset.
+You can use the [AVImageGenerator](media-kit-intro.md#avimagegenerator) to obtain a thumbnail at a specified time from a local video resource. This topic describes the AVImageGenerator features using thumbnail extraction from a video resource as an example.
 
 The full process of obtaining the video thumbnail includes creating an AVImageGenerator instance, setting resources, obtaining the thumbnail, and releasing the instance.
 
@@ -16,23 +24,26 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
 
 1. Use [createAVImageGenerator()](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavimagegenerator12-1) to create an instance.
 
-   ```ts
-   import { media } from '@kit.MediaKit';
+   <!-- @[AVImageGenerator_CreateAVImageGenerator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   // Create an AVImageGenerator instance.
    let avImageGenerator: media.AVImageGenerator = await media.createAVImageGenerator();
    ```
 
 2. Set resources. Specifically, set the **fdSrc** property (indicating the file descriptor).
    > **NOTE**
    >
-   > You need to check the resource validity and set **fdSrc** based on the actual situation.
-   > - You can use **ResourceManager.getRawFd** to obtain the FD of a file packed in the HAP file. For details, see [ResourceManager API Reference](../../reference/apis-localization-kit/js-apis-resource-manager.md#getrawfd9).
+   > Verify resource validity and set **fdSrc** based on the actual situation:
+   > - You can use **ResourceManager.getRawFd** to open a HAP resource file descriptor. For usage, refer to [getRawFd](../../reference/apis-localization-kit/js-apis-resource-manager.md#getrawfd9) in the **ResourceManager** API.
    >
-   > - You can also access the resource through the application sandbox path (ensure that the resource is available). For details, see [Obtaining Application File Paths](../../application-models/application-context-stage.md#obtaining-application-file-paths). For details about the application sandbox and how to push files to the application sandbox directory, see [File Management](../../file-management/app-sandbox-directory.md).
+   > - You can also use the app sandbox path to access the corresponding resource (ensure that the resource file is available). For details, see [Obtaining Application File Paths](../../application-models/application-context-stage.md#obtaining-application-file-paths). For an introduction to the app sandbox and how to push files to it, see [Application Sandbox](../../file-management/app-sandbox-directory.md).
    >
-   > - If different AVImageGenerator or [AVMetadataExtractor](../../reference/apis-media-kit/arkts-apis-media-AVMetadataExtractor.md) instances need to operate the same resource, the file descriptor needs to be opened for multiple times. Therefore, do not share a file descriptor.
+   > - If different **AVImageGenerator** or [AVMetadataExtractor](../../reference/apis-media-kit/arkts-apis-media-AVMetadataExtractor.md) instances need to operate on the same resource, you must open the file descriptor multiple times. Do not share the same file descriptor.
 
-   ```ts
-   import { common } from '@kit.AbilityKit';
+   <!-- @[AVImageGenerator_SetFdSrc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the context of the ability to which the current component belongs and obtain the application file path through the context.
    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
    // Set fdSrc. H264_AAC.mp4 is a preset resource in the rawfile directory. Replace it with the actual one.
@@ -40,12 +51,10 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
    ```
 
 3. Obtain the thumbnail at the specified time. Specifically, call **fetchFrameByTime()** to obtain a PixelMap object, which can be used for image display.
-   ```ts
-   import { image } from '@kit.ImageKit';
-
-   // Declare a pixelMap object, which is used for image display.
-   @State pixelMap: image.PixelMap | undefined = undefined;
-
+   
+   <!-- @[AVImageGenerator_fetchFrameByTime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Initialize input parameters.
    let timeUs = 0; // Timestamp in the video where the thumbnail should be captured.
    let queryOption = media.AVImageQueryOptions.AV_IMAGE_QUERY_NEXT_SYNC; // AV_IMAGE_QUERY_NEXT_SYNC means that the key frame at or after the specified timestamp is selected.
@@ -54,13 +63,16 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
      width : 300, // Width of the output thumbnail.
      height : 300 // Height of the output thumbnail.
    };
-
+   
    // Obtain the thumbnail (promise mode).
    this.pixelMap = await avImageGenerator.fetchFrameByTime(timeUs, queryOption, param);
    ```
 
 4. Call **release()** to release the AVImageGenerator instance.
-   ```ts
+
+   <!-- @[AVImageGenerator_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Release the instance (promise mode).
    avImageGenerator.release();
    ```

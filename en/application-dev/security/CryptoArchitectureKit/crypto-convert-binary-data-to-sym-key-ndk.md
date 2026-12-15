@@ -6,12 +6,11 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=7bf845a7c8933b8c5015a7da3dfa1923d0e9dc57 translatedAt=2026-08-07T03:25:38.519Z pushedAt=2026-08-07T07:26:52.675Z -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:28:52.142Z pushedAt=2026-12-10T03:37:13.420Z nl=1 -->
 
 This topic uses 3DES and HMAC as an example to describe how to convert binary data into a symmetric key (**OH_CryptoSymKey**). That is, convert a piece of external or internal binary data into a key object for subsequent operations, such as encryption and decryption.
 
 ## Adding the Dynamic Library in the CMake Script
-
 ```txt
 target_link_libraries(entry PUBLIC libohcrypto.so)
 ```
@@ -22,11 +21,11 @@ See [Symmetric Key Generation and Conversion Specifications: 3DES](crypto-key-ge
 
 1. Obtain the 3DES binary key data and encapsulate it into a [Crypto_DataBlob](../../reference/apis-crypto-architecture-kit/capi-cryptocommonapi-crypto-datablob.md) object.
 
-2. Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) with the string parameter **'3DES192'** to create a symmetric key generator (**OH_CryptoSymKeyGenerator**) object for a 192-bit 3DES key.
+2. Call [OH_CryptoSymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) with the string parameter '3DES192' to create a symmetric key generator (OH_CryptoSymKeyGenerator) object for a 192-bit 3DES key.
 
-3. Call [OH_CryptoSymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_convert) to convert the binary data into a symmetric key object (**OH_CryptoSymKey**).
+3. Call [OH_CryptoSymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_convert) to convert the binary data into a symmetric key object (OH_CryptoSymKey).
 
-4. Call [OH_CryptoSymKey_GetKeyData](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkey_getkeydata) to obtain the binary data of the key object.
+4. Call [OH_CryptoSymKey_GetKeyData()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkey_getkeydata) to obtain the binary data of the key object.
 
 Example: Convert binary data into a 3DES key.
 
@@ -37,7 +36,7 @@ Example: Convert binary data into a 3DES key.
 #include "CryptoArchitectureKit/crypto_sym_key.h"
 #include "file.h"
 
-OH_Crypto_ErrCode doTestDataCovertSymKey()
+OH_Crypto_ErrCode DoTestDataConvertSymKey()
 {
     const char *algName = "3DES192";
     OH_CryptoSymKeyGenerator *ctx = nullptr;
@@ -67,17 +66,18 @@ OH_Crypto_ErrCode doTestDataCovertSymKey()
 }
 ```
 
+
 ## Converting Binary Data into an HMAC Key
 
 See [Symmetric Key Generation and Conversion Specifications: HMAC](crypto-key-generation-conversion.md#hmac).
 
 1. Obtain the HMAC binary key and encapsulate it into a [Crypto_DataBlob](../../reference/apis-crypto-architecture-kit/capi-cryptocommonapi-crypto-datablob.md) object.
 
-2. Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and specify the string parameter 'HMAC' to create a symmetric key generator (OH_CryptoSymKeyGenerator) for the HMAC algorithm, which supports key lengths in the range [1, 4096] bytes.
+2. Call [OH_CryptoSymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and specify the string parameter 'HMAC' to create a symmetric key generator (OH_CryptoSymKeyGenerator) for the HMAC algorithm, which supports key lengths in the range [1, 4096] bytes.
 
-3. Call [OH_CryptoSymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_convert) to convert the binary data into a symmetric key object (**OH_CryptoSymKey**).
+3. Call [OH_CryptoSymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_convert) to convert the binary data into a symmetric key object (OH_CryptoSymKey).
 
-4. Call [OH_CryptoSymKey_GetKeyData](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkey_getkeydata) to obtain the binary data of the key object.
+4. Call [OH_CryptoSymKey_GetKeyData()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkey_getkeydata) to obtain the binary data of the key object.
 
 Example: Convert binary data into an HMAC key.
 
@@ -89,7 +89,7 @@ Example: Convert binary data into an HMAC key.
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode testConvertHmacKey()
+OH_Crypto_ErrCode TestConvertHmacKey()
 {
     const char *algName = "HMAC";
     OH_CryptoSymKeyGenerator *ctx = nullptr;
@@ -119,4 +119,3 @@ OH_Crypto_ErrCode testConvertHmacKey()
 }
 ```
 
-<!--no_check-->

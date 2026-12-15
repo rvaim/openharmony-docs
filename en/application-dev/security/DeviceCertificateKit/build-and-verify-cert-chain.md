@@ -6,10 +6,11 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:54:38.411Z pushedAt=2026-12-11T08:35:49.425Z nl=1 -->
 
 Since API version 26.0.0, the certificate chain validator provides the capabilities of building and verifying a certificate chain. It supports building and verifying a certificate chain through [CertValidationParams](../../reference/apis-device-certificate-kit/js-apis-cert.md#certvalidationparams), including trust anchor setting, certificate revocation check, and date verification.
 
-## Development Procedure
+## How to Develop
 
 1. Import [@ohos.security.cert](../../reference/apis-device-certificate-kit/js-apis-cert.md).
    ```ts
@@ -18,7 +19,7 @@ Since API version 26.0.0, the certificate chain validator provides the capabilit
 
 2. Create the [X509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509cert) certificate object to be verified based on the existing certificate data.
 
-3. Call [cert.createCertChainValidator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator) to create a certificate chain validator object.
+3. Call [cert.createCertChainValidator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator) to create a certificate chain validator object.
 
 4. Create a [CertValidationParams](../../reference/apis-device-certificate-kit/js-apis-cert.md#certvalidationparams) validation parameter object.
 
@@ -56,19 +57,20 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
 
 async function validateCertChainWithCustomTrustAnchor(): Promise<void> {
   try {
-    // Add a certificate object.
+    // Create a certificate object.
     let endEntityCert = await createX509Cert(endEntityCertData);
     let intermediateCaCert = await createX509Cert(intermediateCaCertData);
     let rootCaCert = await createX509Cert(rootCaCertData);
 
-    // Construct verification parameters.
-    let params: cert.X509CertValidatorParams = {
+    // Construct validation parameters.
+    let params: cert.CertValidationParams = {
       // Untrusted certificates used only for building a certificate chain.
       untrustedCerts: [intermediateCaCert],
       // Trust anchor certificate used to verify the certificate chain.
@@ -81,7 +83,7 @@ async function validateCertChainWithCustomTrustAnchor(): Promise<void> {
     let validator = cert.createCertChainValidator('PKIX');
 
     // Verify endEntityCert.
-    let result: cert.VerifyCertResult = await validator.validate(endEntityCert, params);
+    let result: cert.CertValidationResult = await validator.validateCert(endEntityCert, params);
     console.info('validate success, certChain length: ' + result.certChain.length);
     for (let i = 0; i < result.certChain.length; i++) {
       let subject = result.certChain[i].getSubjectX500DistinguishedName().getName(cert.EncodingType.ENCODING_UTF8);
@@ -91,6 +93,7 @@ async function validateCertChainWithCustomTrustAnchor(): Promise<void> {
     // Validation failed.
     let error = err as BusinessError;
     console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
+    throw new Error(error.message)
   }
 }
 ```
@@ -127,23 +130,24 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
 
 async function validateCertChainWithSystemCa(): Promise<void> {
   try {
-    // Add a certificate object.
+    // Create a certificate object.
     let endEntityCert = await createX509Cert(endEntityCertData);
     let intermediateCaCert = await createX509Cert(intermediateCaCertData);
 
-    // Construct verification parameters.
-    let params: cert.X509CertValidatorParams = {
+    // Construct validation parameters.
+    let params: cert.CertValidationParams = {
       // Untrusted certificates used only for building a certificate chain.
       untrustedCerts: [intermediateCaCert],
       // Trust the CA certificates preset in the system.
       trustSystemCa: true,
-      // Ignore certificate expiration or invalidity.
+      // Ignore certificate expiration or not-yet-valid errors.
       ignoreErrs: [cert.CertResult.ERR_CERT_HAS_EXPIRED, cert.CertResult.ERR_CERT_NOT_YET_VALID],
     };
 
@@ -151,7 +155,7 @@ async function validateCertChainWithSystemCa(): Promise<void> {
     let validator = cert.createCertChainValidator('PKIX');
 
     // Verify endEntityCert.
-    let result: cert.VerifyCertResult = await validator.validate(endEntityCert, params);
+    let result: cert.CertValidationResult = await validator.validateCert(endEntityCert, params);
     console.info('validate success, certChain length: ' + result.certChain.length);
     for (let i = 0; i < result.certChain.length; i++) {
       let subject = result.certChain[i].getSubjectX500DistinguishedName().getName(cert.EncodingType.ENCODING_UTF8);
@@ -160,6 +164,7 @@ async function validateCertChainWithSystemCa(): Promise<void> {
   } catch (err) {
     let error = err as BusinessError;
     console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
+    throw new Error(error.message)
   }
 }
 ```
@@ -196,6 +201,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -212,13 +218,14 @@ async function createX509CRL(crlDataStr: string): Promise<cert.X509CRL> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509CRL failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509CRL;
 }
 
 async function validateCertChainWithCrl(): Promise<void> {
   try {
-    // Add a certificate object.
+    // Create a certificate object.
     let endEntityCert = await createX509Cert(endEntityCertData);
     let intermediateCaCert = await createX509Cert(intermediateCaCertData);
     let rootCaCert = await createX509Cert(rootCaCertData);
@@ -226,7 +233,7 @@ async function validateCertChainWithCrl(): Promise<void> {
     // Create a CRL object.
     let crl = await createX509CRL(crlData);
 
-    // Construct revocation verification parameters.
+    // Construct revocation validation parameters.
     let revokedParams: cert.X509CertRevokedParams = {
       // Enable CRL check.
       revocationFlags: [cert.CertRevocationFlag.CERT_REVOCATION_CRL_CHECK],
@@ -234,14 +241,14 @@ async function validateCertChainWithCrl(): Promise<void> {
       crls: [crl]
     };
 
-    // Construct verification parameters.
-    let params: cert.X509CertValidatorParams = {
+    // Construct validation parameters.
+    let params: cert.CertValidationParams = {
       untrustedCerts: [intermediateCaCert],
       trustedCerts: [rootCaCert],
       trustSystemCa: false,
       // Do not verify the certificate validity period. (This is only an example. You are advised to enable the verification in actual scenarios.)
       validateDate: false,
-      // Set revocation verification parameters.
+      // Set revocation validation parameters.
       revokedParams: revokedParams,
     };
 
@@ -249,7 +256,7 @@ async function validateCertChainWithCrl(): Promise<void> {
     let validator = cert.createCertChainValidator('PKIX');
 
     // Verify endEntityCert.
-    let result: cert.VerifyCertResult = await validator.validate(endEntityCert, params);
+    let result: cert.CertValidationResult = await validator.validateCert(endEntityCert, params);
     console.info('validate success, certChain length: ' + result.certChain.length);
     for (let i = 0; i < result.certChain.length; i++) {
       let subject = result.certChain[i].getSubjectX500DistinguishedName().getName(cert.EncodingType.ENCODING_UTF8);
@@ -261,6 +268,7 @@ async function validateCertChainWithCrl(): Promise<void> {
       console.error('certificate has been revoked');
     } else {
       console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
+      throw new Error(error.message)
     }
   }
 }
@@ -297,6 +305,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -312,7 +321,7 @@ async function validateSm2CertChain(): Promise<void> {
       0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38
     ]);
 
-    let params: cert.X509CertValidatorParams = {
+    let params: cert.CertValidationParams = {
       // Untrusted certificates used only for building a certificate chain.
       untrustedCerts: [sm2IntermediateCaCert],
       // Trust anchor certificate used to verify the certificate chain.
@@ -326,7 +335,7 @@ async function validateSm2CertChain(): Promise<void> {
     let validator = cert.createCertChainValidator('PKIX');
 
     // Verify the sm2EndEntityCert certificate.
-    let result: cert.VerifyCertResult = await validator.validate(sm2EndEntityCert, params);
+    let result: cert.CertValidationResult = await validator.validateCert(sm2EndEntityCert, params);
     console.info('validate success, certChain length: ' + result.certChain.length);
     for (let i = 0; i < result.certChain.length; i++) {
       let subject = result.certChain[i].getSubjectX500DistinguishedName().getName(cert.EncodingType.ENCODING_UTF8);
@@ -337,7 +346,7 @@ async function validateSm2CertChain(): Promise<void> {
   } catch (err) {
     let error = err as BusinessError;
     console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
+    throw new Error(error.message)
   }
 }
 ```
-<!--no_check-->

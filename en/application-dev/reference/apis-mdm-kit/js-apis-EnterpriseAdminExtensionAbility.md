@@ -1,15 +1,16 @@
-# @ohos.enterprise.EnterpriseAdminExtensionAbility (EnterpriseAdminExtensionAbility)
+# @ohos.enterprise.EnterpriseAdminExtensionAbility (Enterprise Device Management Extension Ability)
 <!--Kit: MDM Kit-->
 <!--Subsystem: Customization-->
 <!--Owner: @huanleima; @weizai16-->
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=e958cbe4c0d2d8e253a115ce8e44c371a84caec8 translatedAt=2026-12-09T02:14:12.678Z pushedAt=2026-12-11T01:56:20.442Z nl=1 -->
 
-This module provides the [enterprise device management extension ability](../../mdm/mdm-kit-term.md#enterpriseadminextensionability) and is the core component of the enterprise device administrator application.
+This module provides the [enterprise device management extension ability](../../mdm/mdm-kit-term.md#enterprise-mobility-management-emm) and is the core component of the enterprise device administrator application.
 
 **Main functions**:
-- Provides lifecycle management capabilities for device administrator applications (enabling, disabling, startup, and so on).
+- Provides lifecycle management capabilities for device management applications (activation, deactivation, startup, and other events).
 - Provides application lifecycle event listening capabilities (installation, uninstallation, startup, stop, update).
 - Provides system account management event listening capabilities (account addition, switch, removal).
 - Provides system-level event callbacks for Kiosk mode, key events, log collection, and system updates.
@@ -21,7 +22,7 @@ To have the capabilities provided by this module, for example, to receive a noti
 
 > **NOTE**
 > 
-> The initial APIs of this module are supported since API version 12. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+> The initial APIs of this module are supported since API version 12. Newly added APIs will be marked with a superscript to indicate their earliest API version. 
 > 
 > The APIs of this module can be used only in the stage model.
 > 
@@ -34,11 +35,13 @@ import { EnterpriseAdminExtensionAbility } from '@kit.MDMKit';
 
 ## EnterpriseAdminExtensionAbility
 
-**EnterpriseAdminExtensionAbility** is an essential component for device administrator applications. When developing an MDM device administrator application, you need to create an **EnterpriseAdminExtensionAbility** instance and implement MDM service logic in this instance. **EnterpriseAdminExtensionAbility** implements notifications of system management status changes and defines the callbacks to be invoked when a device administrator application is enabled or disabled or an application is installed or uninstalled.
+The enterprise device management extension ability component is a mandatory component of a device management application. When developing a device management application for enterprises, developers need to inherit EnterpriseAdminExtensionAbility and implement MDM business logic in the EnterpriseAdminExtensionAbility instance. EnterpriseAdminExtensionAbility implements the system management state change notification function and defines callback interfaces for management application activation, deactivation, application installation, and uninstall events.
 
 ### Properties
 
-**System capability**: SystemCapability.Customization.EnterpriseDeviceManager
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -516,6 +519,53 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 }
 ```
 
+### onAccountSwitched
+
+onAccountSwitched(fromAccountId: number, toAccountId: number): void
+
+System account switch event callback. It is triggered when the system switches from the current account to another account. Compared with the existing [onAccountSwitched](#onaccountswitched18), this callback provides both the switched-out account ID and the switched-in account ID, which facilitates more detailed tracking of the account switch process. The MANAGED_EVENT_ACCOUNT_SWITCHED event must be registered through the API [adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync) to receive this callback. In enterprise device management scenarios, the device management application can subscribe to the system account switch event, report the event in this callback, and notify the enterprise administrator.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ----- | ---- | ---- | ------- |
+| fromAccountId | number | Yes | ID of the user before the switch, that is, the switched-out account. |
+| toAccountId | number | Yes | ID of the user after the switch, that is, the switched-in account. |
+
+**Example**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+let wantTemp: Want = {
+  // Replace as needed.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+
+let events: Array<adminManager.ManagedEvent> = [adminManager.ManagedEvent.MANAGED_EVENT_ACCOUNT_SWITCHED];
+try {
+  adminManager.subscribeManagedEventSync(wantTemp, events);
+  console.info('Succeeded in subscribing managed event.');
+} catch (err) {
+  console.error(`Failed to subscribe managed event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  // Because a callback with the same name onAccountSwitched(accountId: number) (without the toAccountId parameter) already exists in the file, toAccountId must be written as an optional parameter during actual calling. For details, see the sample code.
+  onAccountSwitched(fromAccountId: number, toAccountId?: number) {
+    console.info(`Succeeded in calling onAccountSwitched callback, fromAccountId: ${fromAccountId}, toAccountId: ${toAccountId}`);
+  }
+}
+```
+
 ### onAccountRemoved<sup>18+</sup>
 
 onAccountRemoved(accountId: number): void
@@ -671,6 +721,7 @@ import { EnterpriseAdminExtensionAbility } from '@kit.MDMKit';
 
 export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
   onDeviceAdminEnabled(bundleName: string) {
+    console.info(`Succeeded in calling onDeviceAdminEnabled callback, bundleName:${bundleName}`);
   }
 }
 ```
@@ -698,6 +749,7 @@ import { EnterpriseAdminExtensionAbility } from '@kit.MDMKit';
 
 export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
   onDeviceAdminDisabled(bundleName: string) {
+    console.info(`Succeeded in calling onDeviceAdminDisabled callback, bundleName:${bundleName}`);
   }
 }
 ```
@@ -727,8 +779,7 @@ Long-press event. When a single key or key combination is pressed for an extende
 **Example**
 
 ```ts
-import { EnterpriseAdminExtensionAbility } from '@kit.MDMKit';
-import { systemManager } from '@kit.MDMKit';
+import { EnterpriseAdminExtensionAbility, systemManager } from '@kit.MDMKit';
 
 export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
 
@@ -848,7 +899,7 @@ Callback triggered upon completion of log collection, after a log collection tas
 ```ts
 import { Want } from '@kit.AbilityKit';
 import { EnterpriseAdminExtensionAbility, common, systemManager } from '@kit.MDMKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 
 export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
   /**
@@ -863,10 +914,10 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
       // Replace the app sandbox path with the actual one.
       let targetPath = this.context.tempDir;
       try {
-        let files: string[] = fs.listFileSync(filesDir);
+        let files: string[] = fileIo.listFileSync(filesDir);
         // Obtain logs from the /data/edm/log sandbox directory.
         files.forEach(value => {
-          fs.copyFileSync(filesDir + '/' + value, targetPath + '/' + value);
+          fileIo.copyFileSync(filesDir + '/' + value, targetPath + '/' + value);
         });
         let wantTemp: Want = {
           // Replace with actual values.
@@ -875,11 +926,11 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
         };
         systemManager.finishLogCollected(wantTemp);
       } catch (error) {
-        console.info("onLogCollected", "error: " + JSON.stringify(error))
+        console.error("onLogCollected", "error: " + JSON.stringify(error));
       }
     }
     if (result === common.Result.FAIL) {
-      console.error("onLogCollected", "Failed to collect log.")
+      console.error("onLogCollected", "Failed to collect log.");
     }
   }
 }
@@ -975,7 +1026,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onBundleUpdated(bundleName: string, accountId: number): void
 
-Callback for application update events. The callback contains the application package name and user ID. You can receive this callback only after you register the **MANAGED_EVENT_BUNDLE_UPDATED** event through the [adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync) API. In enterprise device management scenarios, the device administrator application can subscribe to application update events of all users. When an application update event is triggered, the device administrator application of the current user is notified. Then the device administrator application can report the event in this callback function to notify the enterprise administrator under the main user.
+Callback for application update events. The callback contains the application bundle name and user ID. You can receive this callback only after you register the **MANAGED_EVENT_BUNDLE_UPDATED** event through the [adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync) API. In enterprise device management scenarios, the device administrator application can subscribe to application update events of all users. When an application update event is triggered, the device administrator application of the current user is notified. Then the device administrator application can report the event in this callback function to notify the enterprise administrator under the main user.
 
 **Since**: 26.0.0
 
@@ -988,7 +1039,7 @@ Callback for application update events. The callback contains the application pa
 
 | Name  | Type                                 | Mandatory  | Description     |
 | ----- | ----------------------------------- | ---- | ------- |
-| bundleName | string | Yes   | Package name of the updated application belongs.|
+| bundleName | string | Yes   | Bundle name of the updated application belongs.|
 | accountId | number | Yes   | ID of the user to which the updated application belongs.|
 
 **Example**
@@ -1059,8 +1110,195 @@ try {
 
 export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
   onAdminPolicyChanged(event: common.PolicyChangedEvent) {
-    //For example, when the MDM application calls the setPasswordPolicy API to set a password policy, the output is as follows: Policy changed, bundleName : com.example.test, functionName: setPasswordPolicy, parameters: {"policy":{"complexityRegex":"^(?=.*[a-zA-Z])(?=.*\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"Must contain at least 8 characters, including digits and letters."}}, time: 1776773305379.
+    // For example, when an MDM application calls the setPasswordPolicy API to set a password policy, the output is as follows: Policy changed, bundleName : com.example.test, functionName: setPasswordPolicy, parameters: {"policy":{"complexityRegex":"^(?=.*[a-zA-Z])(?=.*\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"At least 8 characters, including digits and letters."}}, time: 1776773305379.
     console.info(`Policy changed, bundleName : ${event.bundleName}, functionName: ${event.functionName}, parameters: ${event.parameters}, time: ${event.time}.`);
   }
 }
 ```
+
+### onUnmountExternalStorageDevice
+
+onUnmountExternalStorageDevice(deviceInfo: common.ExternalStorageDeviceInfo): void
+
+External storage device insertion event callback. No registration is required. After external storage device interception is enabled through the API [usbManager.setExternalStorageInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable), when an external storage device is inserted, the system reports the inserted external storage device information to the device management application that enabled the interception through this callback. This callback is triggered to report only when the type of the inserted external storage device is one of the three types listed in the [DiskType](./js-apis-enterprise-common.md#disktype) enum (SD card, USB flash drive, and optical disc).
+
+**Since:** 26.0.1
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+
+**Parameters**
+
+| Name       | Type                                                                                                 | Mandatory | Description                                 |
+| ---------- | ---------------------------------------------------------------------------------------------------- | ---- | ------------------------------------ |
+| deviceInfo | [common.ExternalStorageDeviceInfo](./js-apis-enterprise-common.md#externalstoragedeviceinfo)         | Yes  | Information about the inserted but not yet mounted external storage device, including the disk type (type), mount path (devicePath), volume ID (volumeId), mount status (mountStatus), vendor ID (vendorId), product ID (productId), and serial number (serial). The management application can identify the inserted device based on this information and handle it accordingly.       |
+
+**Example**
+
+```ts
+import { EnterpriseAdminExtensionAbility, common } from '@kit.MDMKit';
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onUnmountExternalStorageDevice(deviceInfo: common.ExternalStorageDeviceInfo): void {
+    console.info(`Succeeded in calling onUnmountExternalStorageDevice callback, deviceInfo:${JSON.stringify(deviceInfo)}`);
+  }
+}
+```
+
+### onSmsReceived
+
+onSmsReceived(smsInfo: common.SmsReceiveInfo): void
+
+Callback for SMS reception. This callback is triggered when the device receives an SMS message. The [adminManager.subscribeSmsEvent](./js-apis-enterprise-adminManager.md#adminmanagersubscribesmsevent) API must be called first to subscribe to SMS events. Only after the system receives an SMS message is this callback triggered. It applies to scenarios where an enterprise needs to audit SMS messages received by the device.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | type                                                                   | Mandatory | Description                                                                                                          |
+| ------- | ---------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------- |
+| smsInfo | [common.SmsReceiveInfo](./js-apis-enterprise-common.md#smsreceiveinfo) | Yes   | SMS reception information, which contains the SIM card slot ID (slotId), telephone number (telephoneNumber), SMS count (count), and SMS content (content). |
+
+**Example**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager, common } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeSmsEvent();
+  console.info('Succeeded in subscribing sms event.');
+} catch (err) {
+  console.error(`Failed to subscribe sms event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onSmsReceived(smsInfo: common.SmsReceiveInfo): void {
+    console.info('Succeeded in calling onSmsReceived callback');
+  }
+}
+```
+### onPasswordFailed
+
+onPasswordFailed(cumulativeFailedCount: number, accountId: number): void
+
+Callback for the lock screen password authentication failure event. This callback is triggered when lock screen password authentication fails. Authentication failures of biometrics such as fingerprint and facial recognition do not trigger this callback. The MANAGED_EVENT_PASSWORD_FAILED event must be registered through the API [adminManager.subscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync). After successful lock screen password authentication, the cumulative failure count is reset to 0. The cumulative failure count is not cleared after the device restarts. After the cumulative failure count reaches 200, subsequent lock screen password authentication failures no longer trigger this callback.
+
+When multiple MDM applications subscribe to this event, each MDM application can independently receive the callback. In the multi-user scenario, the cumulative failure count of each user is counted independently and does not affect one another. When a private space exists, if a password that matches neither the main space nor the private space is entered, the cumulative failure counts of both the main space and the private space increase by 1. If the correct password of the private space is entered, the cumulative failure count of the private space is reset to 0, while that of the main space remains unchanged. If the correct password of the main space is entered, the cumulative failure counts of both the main space and the private space are reset to 0.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name                | type   | Mandatory | Description                                 |
+| -------------------- | ------ | ---- | ----------------------------------- |
+| cumulativeFailedCount | number | Yes   | Cumulative number of lock screen password authentication failures. Value range: [0, 200].             |
+| accountId            | number | Yes   | ID of the user on which the lock screen password authentication failure occurs.           |
+
+**Example**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+let wantTemp: Want = {
+  // Replace as needed.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+let events: Array<adminManager.ManagedEvent> = [
+  // Lock screen password authentication failure event.
+  adminManager.ManagedEvent.MANAGED_EVENT_PASSWORD_FAILED];
+try {
+  adminManager.subscribeManagedEventSync(wantTemp, events);
+  console.info('Succeeded in subscribing managed event.');
+} catch (err) {
+  console.error(`Failed to subscribe managed event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  // Callback implementation.
+  onPasswordFailed(cumulativeFailedCount: number, accountId: number) {
+    console.info(`Password authentication failed, accountId: ${accountId}, cumulativeFailedCount: ${cumulativeFailedCount}.`);
+  }
+}
+```
+
+### onNotificationReceived
+
+onNotificationReceived(notificationInfo: common.NotificationInfo): void
+
+Callback for the notification arrival event. This callback is triggered when a notification arrives. For a Live View notification, this callback is triggered again each time the content is updated. Before this callback can be triggered, the notification arrival event must be subscribed to through the [adminManager.subscribeNotificationEvent](./js-apis-enterprise-adminManager.md#adminmanagersubscribenotificationevent) API. After the subscription succeeds, this callback is triggered only when a notification arrives. This callback is applicable to scenarios where an enterprise needs to audit and control device notifications.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | type                                                                         | Mandatory | Description                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------- |
+| notificationInfo | [common.NotificationInfo](./js-apis-enterprise-common.md#notificationinfo)   | Yes   | Notification information. |
+
+**Example**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager, common } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeNotificationEvent();
+  console.info('Succeeded in subscribing notification event.');
+} catch (err) {
+  console.error(`Failed to subscribe notification event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void {
+    console.info(`Succeeded in calling onNotificationReceived callback, notificationInfo:${JSON.stringify(notificationInfo)}`);
+  }
+}
+```
+
+### onUsbDeviceAdded
+
+onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void
+
+Callback for the USB device insertion event. After USB interception is enabled through the [usbManager.setUsbInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable) API, when a new non-USB-hub device is inserted, the system reports the device information to the device management application through this callback. Based on the service policy, the application can call [usbManager.setUsbDeviceStates](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates) to enable or disable the device. Operations by device dimension, config dimension, or interface dimension are supported. Typical scenario: after an enterprise enables USB interception control, it needs to execute an enable or disable policy for newly inserted USB devices based on device information such as vendor ID, product ID, and serial number. If USB interception is not enabled, inserting a device does not trigger this callback. USB hubs are not subject to dynamic control and do not trigger this callback. After USB interception is enabled, the system reports automatically, and no additional event registration is needed.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name          | Type                                                                 | Mandatory | Description                                                  |
+| ------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| usbDeviceInfo | [common.UsbDeviceInfo](./js-apis-enterprise-common.md#usbdeviceinfo) | Yes      | USB device information.                                      |
+
+**Example**
+
+```ts
+import { EnterpriseAdminExtensionAbility, common, usbManager } from '@kit.MDMKit';
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void {
+    console.info(`Succeeded in calling onUsbDeviceAdded callback, usbDeviceInfo:${JSON.stringify(usbDeviceInfo)}`);
+    // Example: enable a newly inserted device according to the service policy.
+    // usbManager.setUsbDeviceStates({ busNum: usbDeviceInfo.busNum, devAddress: usbDeviceInfo.devAddress }, true);
+  }
+}
+```
+

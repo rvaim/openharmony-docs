@@ -46,7 +46,7 @@ import { inputConsumer, KeyEvent } from '@kit.InputKit';
 <!--Table: 10%; 10%; 10%; 10%; 60%-->
 | 名称        | 类型   | 只读   | 可选   | 说明      |
 | --------- | ------ | ------- | ------- | ------- |
-| key       | number  | 否      | 否      | 按键键值。<br/>**说明：** 从API版本26.0.0开始，新增支持[KEYCODE_FINGERPRINT_SLIDE_UP](js-apis-keycode.md#keycode)键和[KEYCODE_FINGERPRINT_SLIDE_DOWN](js-apis-keycode.md#keycode)键，非设备通用键值，使用前请判断当前设备是否支持相关按键事件上报，请参考[优先响应系统功能键开发指导](../../device/input/keypressed-guidelines.md)。<br/>从API version 21开始，新增支持[KEYCODE_MEDIA_PLAY_PAUSE](js-apis-keycode.md#keycode)键、[KEYCODE_MEDIA_NEXT](js-apis-keycode.md#keycode)键和[KEYCODE_MEDIA_PREVIOUS](js-apis-keycode.md#keycode)键。<br/>对于API version 20及之前的版本，仅支持[KEYCODE_VOLUME_UP](js-apis-keycode.md#keycode)键和[KEYCODE_VOLUME_DOWN](js-apis-keycode.md#keycode)键。 |
+| key       | number  | 否      | 否      | 按键键值。<br/>**说明：** 从API版本26.0.0开始，新增支持[KEYCODE_FINGERPRINT_SLIDE_UP](js-apis-keycode.md#keycode)键和[KEYCODE_FINGERPRINT_SLIDE_DOWN](js-apis-keycode.md#keycode)键，非设备通用键值，使用前请判断当前设备是否支持相关按键事件上报，请参考[优先响应系统功能键](../../device/input/keypressed-guidelines.md)。<br/>从API version 21开始，新增支持[KEYCODE_MEDIA_PLAY_PAUSE](js-apis-keycode.md#keycode)键、[KEYCODE_MEDIA_NEXT](js-apis-keycode.md#keycode)键和[KEYCODE_MEDIA_PREVIOUS](js-apis-keycode.md#keycode)键。<br/>对于API version 20及之前的版本，仅支持[KEYCODE_VOLUME_UP](js-apis-keycode.md#keycode)键和[KEYCODE_VOLUME_DOWN](js-apis-keycode.md#keycode)键。 |
 | action    | number  | 否      | 否      | 订阅指定的按键事件。<br/>**说明：** 从API version 21开始，支持取值为1和2，取值为1表示订阅按键按下事件，取值为2表示同时订阅按键按下事件和按键抬起事件。<br/>对于API version 20及之前的版本，仅支持取值为1，表示订阅按键按下事件。 |
 | isRepeat  | boolean  | 否      | 否      | 是否上报重复的按键事件。true表示上报，false表示不上报，默认值为true。 |
 
@@ -103,7 +103,7 @@ struct Index {
 
 on(type: 'hotkeyChange', hotkeyOptions: HotkeyOptions, callback: Callback&lt;HotkeyOptions&gt;): void
 
-订阅应用快捷键。获取满足条件的组合按键输入事件，使用callback异步回调。
+订阅应用快捷键。获取满足条件的组合按键输入事件，使用callback异步回调。调用此接口前，建议先调用[getAllSystemHotkeys](#inputconsumergetallsystemhotkeys)接口查询系统快捷键列表，确认待订阅的组合按键未被系统占用，避免订阅失败。
 
 **系统能力**：SystemCapability.MultimodalInput.Input.InputConsumer
 
@@ -151,12 +151,25 @@ struct Index {
           let hotkeyCallback = (hotkeyOptions: inputConsumer.HotkeyOptions) => {
             console.info(`Succeeded in consuming hotkey, hotkeyOptions: ${JSON.stringify(hotkeyOptions)}.`);
           };
-          try {
-            // 订阅热键变更事件
-            inputConsumer.on('hotkeyChange', hotkeyOptions, hotkeyCallback);
-          } catch (error) {
-            console.error(`Failed to Subscribe hot key, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-          }
+          // 先查询系统快捷键列表，确认待订阅的组合按键未被系统占用
+          inputConsumer.getAllSystemHotkeys().then((hotkeys: Array<inputConsumer.HotkeyOptions>) => {
+            let isOccupied: boolean = hotkeys.some((hotkey: inputConsumer.HotkeyOptions) => {
+              return hotkey.finalKey === zKey && hotkey.preKeys.length === hotkeyOptions.preKeys.length &&
+                hotkeyOptions.preKeys.every((preKey: number) => hotkey.preKeys.includes(preKey));
+            });
+            if (!isOccupied) {
+              try {
+                // 订阅热键变更事件
+                inputConsumer.on('hotkeyChange', hotkeyOptions, hotkeyCallback);
+              } catch (error) {
+                console.error(`Failed to Subscribe hot key, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+              }
+            } else {
+              console.info(`The hotkey has been used by the system, please change another hotkey.`);
+            }
+          }).catch((error: BusinessError) => {
+            console.error(`Failed to get all system hotkeys, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+          });
         })
     }
   }

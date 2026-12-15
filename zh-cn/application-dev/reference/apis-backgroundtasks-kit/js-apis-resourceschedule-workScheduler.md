@@ -88,7 +88,7 @@ stopWork(work: WorkInfo, needCancel?: boolean): void
 | 参数名        | 类型                    | 必填   | 说明         |
 | ---------- | --------------------- | ---- | ---------- |
 | work       | [WorkInfo](#workinfo) | 是    | 要停止或移除的延迟任务。 |
-| needCancel | boolean               | 否    | 是否需要移除任务。<br>true表示停止并移除，false表示只停止不移除。默认为false。<br>如果任务后续不再需要，建议设置为true以释放系统资源；如果任务可能需要重新触发，建议设置为false。|
+| needCancel | boolean               | 否    | 是否移除任务，默认为false。设为true时将停止并移除任务，彻底释放系统资源，适用于后续不再使用的任务；设为false时仅停止任务而不移除，适用于未来可能需要重新触发的场景。|
 
 **错误码：**
 
@@ -379,7 +379,7 @@ isLastWorkTimeOut(workId: number, callback : AsyncCallback\<void>): boolean
 | 参数名      | 类型                   | 必填   | 说明                                       |
 | -------- | -------------------- | ---- | ---------------------------------------- |
 | workId   | number               | 是    | 延迟任务ID。指定延迟任务的唯一标识符，用于检查延迟任务的最后一次执行是否超时。 |
-| callback | AsyncCallback\<void> | 是    | 回调函数。当检查延迟任务的最后一次执行是否超时成功时，error为undefined，否则为错误对象。 |
+| callback | AsyncCallback\<void> | 是    | 检查延迟任务最后一次执行是否超时的回调函数。检查成功时error为undefined，失败时返回对应的错误对象。 |
 
 **返回值：**
 
@@ -523,6 +523,7 @@ workScheduler.isLastWorkTimeOut(500)
 | idleWaitTime    | number                            | 否    | 是    |空闲等待时间，单位：ms。           |
 | parameters      | Record<string, number \| string \| boolean>  | 否    | 是    |携带参数信息。 |
 | earliestStartTime<sup>22+</sup> | number | 否    | 是    |任务首次执行时间距离任务申请时间的间隔，单位：ms，默认为0，范围大于等于0。 |
+| isPerformanceSensitive    | boolean                 | 否    | 是    |是否为性能敏感任务。系统对性能敏感任务的运行时长、运行频率以及整机总运行时长有严格限制。<br> - true表示是性能敏感任务，当设置为true时，isCharging与isDeepIdle必须同时为true，且周期性任务的repeatCycleTime必须大于等于24小时。<br> - false表示不是性能敏感任务。<br>默认值：false<br>**起始版本：** 26.1.0 |
 
 ## NetworkType
 

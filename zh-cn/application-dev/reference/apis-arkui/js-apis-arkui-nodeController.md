@@ -40,7 +40,7 @@ abstract makeNode(uiContext : UIContext): FrameNode | null
 
 > **说明：**
 >
-> [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)不支持跨实例复用。如果出现跨实例复用[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)，传入[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)的[NodeController](#nodecontroller-1)触发[makeNode](#makenode)回调方法时，入参中的[UIContext](./arkts-apis-uicontext-uicontext.md)对象可能为undefined，此时需要开发者判断该对象是否为undefined，防止后续使用此入参时出现[UIContext无效的JS异常](../../ui/arkts-wrong-uicontext-debug.md#定位uicontext错误问题)。
+> [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)不支持跨实例复用。如果出现跨实例复用[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)，传入[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)的[NodeController](#nodecontroller-1)触发[makeNode()](#makenode)回调方法时，入参中的[UIContext](./arkts-apis-uicontext-uicontext.md)对象可能为undefined，此时需要开发者判断该对象是否为undefined，防止后续使用此入参时出现[UIContext无效的JS异常](../../ui/arkts-wrong-uicontext-debug.md#定位uicontext错误问题)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -90,11 +90,11 @@ aboutToDisappear?(): void
 
 onAttach?(): void
 
-当NodeController绑定的[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)挂载至主节点树时触发此回调。与[aboutToAppear](#abouttoappear)在同一时机触发（均为NodeContainer挂载至主节点树时），区别在于onAttach为同步回调，aboutToAppear为异步回调，因此onAttach会先于aboutToAppear执行。
+当NodeController绑定的[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)挂载至主节点树时触发此回调。与[aboutToAppear()](#abouttoappear)在同一时机触发（均为NodeContainer挂载至主节点树时），区别在于onAttach为同步回调，aboutToAppear为异步回调，因此onAttach会先于aboutToAppear执行。
 
 > **说明：**
 >
-> 回调时机参考[onAttach](arkui-ts/ts-universal-events-show-hide.md#onattach12)。
+> 回调时机参考[onAttach()](arkui-ts/ts-universal-events-show-hide.md#onattach12)。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -104,11 +104,11 @@ onAttach?(): void
 
 onDetach?(): void
 
-当NodeController绑定的[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)从主节点树卸载时触发此回调。与[aboutToDisappear](#abouttodisappear)在同一时机触发（均为NodeContainer从主节点树卸载时），两者均为同步回调，框架在卸载流程中先触发onDetach、再触发aboutToDisappear，因此onDetach会先于aboutToDisappear执行。
+当NodeController绑定的[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)从主节点树卸载时触发此回调。与[aboutToDisappear()](#abouttodisappear)在同一时机触发（均为NodeContainer从主节点树卸载时），两者均为同步回调，框架在卸载流程中先触发onDetach、再触发aboutToDisappear，因此onDetach会先于aboutToDisappear执行。
 
 > **说明：**
 >
-> 回调时机参考[onDetach](arkui-ts/ts-universal-events-show-hide.md#ondetach12)。
+> 回调时机参考[onDetach()](arkui-ts/ts-universal-events-show-hide.md#ondetach12)。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -118,7 +118,7 @@ onDetach?(): void
 
 onWillBind?(containerId: number): void
 
-当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)即将绑定前触发此回调。该回调先于[onBind](#onbind18)触发，两者均为可选回调，可根据需要在绑定前或绑定后执行相应逻辑。
+当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)即将绑定前触发此回调。该回调先于[onBind()](#onbind18)触发，两者均为可选回调，可根据需要在绑定前或绑定后执行相应逻辑。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -134,7 +134,7 @@ onWillBind?(containerId: number): void
 
 onWillUnbind?(containerId: number): void
 
-当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)即将解绑前触发此回调。该回调先于[onUnbind](#onunbind18)触发，两者均为可选回调，可根据需要在解绑前或解绑后执行相应逻辑。
+当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)即将解绑前触发此回调。该回调先于[onUnbind()](#onunbind18)触发，两者均为可选回调，可根据需要在解绑前或解绑后执行相应逻辑。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -150,7 +150,7 @@ onWillUnbind?(containerId: number): void
 
 onBind?(containerId: number): void
 
-当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)绑定后触发此回调。该回调后于[onWillBind](#onwillbind18)触发，两者均为可选回调，可根据需要在绑定前或绑定后执行相应逻辑。
+当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)绑定后触发此回调。该回调后于[onWillBind()](#onwillbind18)触发，两者均为可选回调，可根据需要在绑定前或绑定后执行相应逻辑。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -166,7 +166,7 @@ onBind?(containerId: number): void
 
 onUnbind?(containerId: number): void
 
-当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)解绑后触发此回调。该回调后于[onWillUnbind](#onwillunbind18)触发，两者均为可选回调，可根据需要在解绑前或解绑后执行相应逻辑。
+当NodeController与[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)解绑后触发此回调。该回调后于[onWillUnbind()](#onwillunbind18)触发，两者均为可选回调，可根据需要在解绑前或解绑后执行相应逻辑。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -214,7 +214,7 @@ onTouchEvent?(event: TouchEvent): void
 
 rebuild(): void
 
-调用此接口通知[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)组件重新回调[makeNode](#makenode)方法，更改子节点。例如，当NodeContainer展示的内容数据发生变化、需要更新显示的子节点时，可调用此方法触发重新构建。
+调用此接口通知[NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md)组件重新回调[makeNode()](#makenode)方法，更改子节点。例如，当NodeContainer展示的内容数据发生变化、需要更新显示的子节点时，可调用此方法触发重新构建。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

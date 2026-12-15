@@ -1,4 +1,4 @@
-# Mouse Pointer Development
+# Setting the Mouse Pointer
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -6,7 +6,7 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=deff468b8adbfa4199da5cbe7b6cbc33f2bddb1e translatedAt=2026-06-24T07:41:07.597Z pushedAt=2026-06-25T06:58:22.916Z -->
+<!-- md-trans-meta sourceCommit=d80230af964c5bba2ce513835d7401f385ae970b translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## When to Use
 
@@ -24,10 +24,10 @@ The following table lists common APIs for mouse pointer management. For details,
 
 | API                                                      | Description                                                        |
 | ------------------------------------------ | ------------------------------------------------------- |
-| isPointerVisible(callback: AsyncCallback\<boolean>): void | Obtains the visible status of the mouse pointer.                                |
-| setPointerVisible(visible: boolean, callback: AsyncCallback\<void>): void | Sets the visible status of the mouse pointer. This setting takes effect for the mouse pointer globally.|
-| setPointerStyle(windowId: number, pointerStyle: PointerStyle, callback: AsyncCallback\<void>): void | Sets the mouse pointer style. This setting takes effect for the mouse pointer style of a specified window.        |
-| getPointerStyle(windowId: number, callback: AsyncCallback\<PointerStyle>): void | Obtains the mouse pointer style.                                          |
+| isPointerVisible(callback: AsyncCallback\<boolean>): void | Obtains the pointer visibility state of the current window. |
+| setPointerVisible(visible: boolean, callback: AsyncCallback\<void>): void | Sets the pointer visibility state for all windows in the current process. |
+| setPointerStyle(windowId: number, pointerStyle: PointerStyle, callback: AsyncCallback\<void>): void | Sets the pointer style type for the specified window. Only windows in the current application process are supported. |
+| getPointerStyle(windowId: number, callback: AsyncCallback\<PointerStyle>): void | Obtains the pointer style type for the specified window. Only windows in the current application process are supported. |
 
 ## Hiding the Mouse Pointer
 

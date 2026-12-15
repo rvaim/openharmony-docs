@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to access and manage moving photos. Save a moving photo using a security component, obtain a MovingPhoto through Picker or from the application sandbox, and read its image and video content."
+keywords: [moving photos, MovingPhoto, saving moving photos, requestMovingPhoto, loadMovingPhoto, obtaining a MovingPhoto object, requestContent, reading moving photo assets, moving photo playback]
+doctype: guide
+status: active
+---
+
 # Accessing and Managing Moving Photos
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,6 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 A moving photo is a photo form that combines an image and a video, empowering a static image with dynamic video effect. It helps users capture dynamic moments and improves the fault tolerance rate of photographing.
 
@@ -16,6 +25,8 @@ The media library provides the capabilities of accessing and managing moving pho
 - [Reading Moving Photo Assets](#reading-moving-photo-assets)
 
 The capability of taking moving photos is provided by Camera Kit. For details, see [Moving Photos (ArkTS)](../camera/camera-moving-photo.md).
+
+Moving photos can also store the image and video in a single file instead of two separate files. Single-file moving photos are easier to transfer, back up, and process. For details, see [Using Single-File Moving Photos](photoAccessHelper-singlefile-movingphoto.md).
 
 ## Saving Moving Photo Assets
 
@@ -38,12 +49,13 @@ For details, see [SaveButton](../../reference/apis-arkui/arkui-ts/ts-security-co
 
 5. Call [PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11) to apply changes for the moving photo.
 
-<!-- @[Save_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/MovingPhotoSample/entry/src/main/ets/pages/Scene1.ets) -->
+<!-- @[Save_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/MovingPhotoSample/entry/src/main/ets/pages/Scene1.ets) --> 
 
 ``` TypeScript
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { common } from '@kit.AbilityKit';
 // ...
+import { fileUri } from '@kit.CoreFileKit';
 
 @Entry({ routeName : 'Scene1' })
 @Component
@@ -55,7 +67,7 @@ export struct Scene1 {
     icon: SaveIconStyle.FULL_FILLED,
     text: SaveDescription.SAVE_IMAGE,
     buttonType: ButtonType.Capsule
-  }// Set properties of SaveButton.
+  }// Set the properties of the save button.
 
   // ...
 
@@ -64,15 +76,16 @@ export struct Scene1 {
       Column({ space: 20 }) {
         // ...
 
-        SaveButton(this.saveButtonOptions) // Create a button with SaveButton.
+        SaveButton(this.saveButtonOptions) // Create a button labeled Save.
           .onClick(async (event, result: SaveButtonOnClickResult) => {
             if (result == SaveButtonOnClickResult.SUCCESS) {
               try {
                 let context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
                 let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
                 // Ensure that the assets specified by imageFileUri and videoFileUri exist.
-                let imageFileUri = 'file://' + context.filesDir + '/create_moving_photo.jpg';
-                let videoFileUri = 'file://' + context.filesDir + '/create_moving_photo.mp4';
+                let photoPath = context.filesDir;
+                let imageFileUri = fileUri.getUriFromPath(photoPath) + '/create_moving_photo.jpg';
+                let videoFileUri = fileUri.getUriFromPath(photoPath) + '/create_moving_photo.mp4';
 
                 let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
                   photoAccessHelper.MediaAssetChangeRequest.createAssetRequest(context,
@@ -161,7 +174,7 @@ export struct Scene2 {
 }
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context): Promise<string> {
   try {
-    // Use Picker to select the URI of the moving photo.
+    // Use the picker to select the URI of a moving photo.
     let photoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
     photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.MOVING_PHOTO_IMAGE_TYPE;
     photoSelectOptions.maxSelectNumber = 9;
@@ -190,7 +203,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
         }, {
           async onDataPrepared(movingPhoto: photoAccessHelper.MovingPhoto) {
             if (movingPhoto !== undefined) {
-              // Customize the logic for processing the moving photo.
+              // Implement custom logic for processing the moving photo.
               console.info('request moving photo successfully, uri: ' + movingPhoto.getUri());
               resolve(movingPhoto.getUri());
             }

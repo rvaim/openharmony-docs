@@ -1,4 +1,4 @@
-# 显示图片（Image）
+# 显示图片 (Image)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @wu-yinxiao-->

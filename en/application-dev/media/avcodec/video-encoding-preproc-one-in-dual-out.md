@@ -1,3 +1,11 @@
+---
+kits: ["AVCodec Kit / Audio and Video Codec Services"]
+description: "Describes one-in dual-out video encoding, in which a primary and a secondary encoder share an input Surface and produce two bitstreams with different specifications for adaptive bitrate live streaming, multi-party meetings, and video calls."
+keywords: [one-in dual-out, primary encoder, secondary encoder, multi-bitrate encoding, MBR Encoding, Surface sharing, video calls, downsampling]
+doctype: guide
+status: active
+---
+
 # Video Encoding with One Input and Dual Outputs
 
 <!--Kit: AVCodec Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d8da44d9389782cf4839d2e77f3518c20aa1b228 translatedAt=2026-10-22T04:10:30.844Z pushedAt=2026-10-22T13:40:28.331Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2d92658d9313799dcba3d1647b3c1cefe5cc5af1 translatedAt=2026-12-07T07:36:38.424Z nl=1 -->
 
 Starting from API version 26.0.0, video encoding supports one input and dual outputs. This capability allows the same video input data to simultaneously drive **two independent encoders** to generate two encoded streams with different configurations.
 
@@ -29,7 +37,7 @@ The following figure shows the architecture of the One Input Dual Outputs featur
 Apps can choose the appropriate mode based on their own scenarios. The following table lists usage examples.
 | Scenario | Primary Encoder | Secondary Encoder | Description |
 |------|---------------------|----------------------|----------|
-| Adaptive bitrate (ABR) streaming | High-bitrate primary bitstream | Downsampled, lower-frame-rate, lower-bitrate stream | Eliminates the need for cloud-side adaptive bitrate transcoding. Encoding both streams on the broadcaster side enables devices with different network conditions to receive the most appropriate stream, reducing cloud transcoding latency and cost. |
+| Multi-bitrate encoding (MBR Encoding) | High-bitrate primary bitstream | Downsampled, lower-frame-rate, lower-bitrate stream | Eliminates the need for cloud-side multi-bitrate transcoding. Encoding both streams on the broadcaster side enables devices with different network conditions to receive the most appropriate stream, reducing cloud transcoding latency and cost. |
 | Region of interest (ROI) | Full-frame encoding for archiving | Cropped ROI encoding | Supports full-frame recording while enabling analysis of regions of interest. |
 | Multi-party video call | High-resolution, high-frame-rate, high-bitrate stream | Downsampled, lower-frame-rate, lower-bitrate stream | Eliminates the need for cloud-side adaptive bitrate transcoding. Encoding both streams on the sender side enables receivers with different device capabilities and network conditions to receive the most appropriate stream, reducing cloud transcoding latency and cost. |
 
@@ -115,7 +123,7 @@ if (ret != AV_ERR_OK || g_primary == nullptr) {
 
 ### Registering Callbacks for the Primary Encoder
 
-The implementation is the same as that of a regular encoder. For details, see step 3 (call `OH_VideoEncoder_RegisterCallback()` to register the callback functions) in [Surface Mode](video-encoding.md#surface-mode) of video encoding.
+The implementation is the same as that for a regular encoder. For details, see step 3 (call `OH_VideoEncoder_RegisterCallback()` to register the callback functions) in [Surface Mode](video-encoding.md#surface-mode) of video encoding.
 
 ### Configuring the Primary Encoder
 
@@ -239,8 +247,8 @@ if (ret != AV_ERR_OK || window == nullptr) {
 }
 
 // Bind the window to the Camera/XComponent data source.
-// cameraManager->SetPreviewSurface(window)
-// nativeXComponent->SetSurface(window)
+// cameraManager->SetPreviewSurface(window).
+// nativeXComponent->SetSurface(window).
 ```
 
 > **Core rules:**
@@ -353,7 +361,7 @@ if (window != nullptr){
 - **Primary**: Encodes the full frame for complete video archiving.
 - **Secondary**: Crops a specified ROI for localized analysis or close-up views.
 
-### Mode C: Adaptive Bitrate (ABR)
+### Mode C: Multi-Bitrate Encoding (MBR Encoding)
 
 - **Primary**: Encodes the full frame with moderate frame dropping to produce the primary stream.
 - **Secondary**: Applies aggressive downsampling and frame dropping to produce a backup stream for low-bandwidth networks.

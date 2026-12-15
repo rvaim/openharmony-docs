@@ -12,7 +12,7 @@
 >
 >  该组件从API version 7开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
 >
->  如果出现分割线粗细不一或者消失的问题，请参考[组件级像素取整常见问题](./ts-universal-attributes-pixelRoundForComponent.md#常见问题)。
+>  如果出现分割线粗细不一或者消失的问题，请参考[组件级像素取整](./ts-universal-attributes-pixelRoundForComponent.md)中的常见问题。
 
 ## 子组件
 
@@ -92,7 +92,7 @@ strokeWidth(value: number | string)
 
 | 参数名 | 类型                       | 必填 | 说明                                                         |
 | ------ | -------------------------- | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;string | 是   | 分割线宽度。<br/>默认值：1px  <br />非法值：按默认值处理。 <br/>单位：vp |
+| value  | number&nbsp;\|&nbsp;string | 是   | 分割线宽度。<br/>默认值：1px  <br />非法值：按默认值处理。 <br/>默认单位：vp |
 
 ### lineCap
 

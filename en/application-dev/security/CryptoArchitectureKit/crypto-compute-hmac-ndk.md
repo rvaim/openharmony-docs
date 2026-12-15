@@ -6,8 +6,16 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T02:25:55.352Z pushedAt=2026-12-10T03:16:54.917Z nl=1 -->
+
+Starting from API version 20, the HMAC algorithm is supported.
 
 A hash-based message authentication code (HMAC) uses a specified digest algorithm to generate a MAC based on the key and message shared by communicating parties. The MAC is used to check the integrity of transmitted packets. The HMAC adds key input on the basis of the message digest algorithm to ensure information correctness. The generated MAC has a fixed length.
+
+## Linking Related Dynamic Libraries in the CMake Script
+```txt
+target_link_libraries(entry PUBLIC libohcrypto.so)
+```
 
 ## How to Develop
 
@@ -17,19 +25,19 @@ The following provides examples with different data passing methods.
 
 ### Generating an HMAC by Passing In Full Data
 
-1. Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**symKey**) with the key algorithm being HMAC.
+1. Call [OH_CryptoSymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**symKey**) with the key algorithm being HMAC.
 
-2. Call [OH_CryptoMac_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_create) and specify the string parameter **HMAC** to create a MAC generator with the HMAC algorithm.
+2. Call [OH_CryptoMac_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_create) and specify the string parameter **HMAC** to create a MAC generator with the HMAC algorithm.
 
-3. Call [OH_CryptoMac_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_setparam) and specify **CRYPTO_MAC_DIGEST_NAME_STR** to set the digest algorithm name.
+3. Call [OH_CryptoMac_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_setparam) and specify **CRYPTO_MAC_DIGEST_NAME_STR** to set the digest algorithm name.
 
-4. Call [OH_CryptoMac_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_init) and specify the shared symmetric key (**symKey**) to initialize the MAC object.
+4. Call [OH_CryptoMac_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_init) and specify the shared symmetric key (**symKey**) to initialize the MAC object.
 
-5. Call [OH_CryptoMac_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_update) to pass in the data.
+5. Call [OH_CryptoMac_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_update) to pass in the custom message and compute the message authentication code.
 
-6. Call [OH_CryptoMac_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_final) to obtain the MAC generation result.
+6. Call [OH_CryptoMac_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_final) to obtain the MAC computation result.
 
-7. Call [OH_CryptoMac_GetLength](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_getlength) to obtain the length of the MAC, in bytes.
+7. Call [OH_CryptoMac_GetLength()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_getlength) to obtain the length of the MAC message authentication code, in bytes.
 
 <!-- @[message_auth_hmac_single_time](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageAuthenticationCode/entry/src/main/cpp/types/project/hmac/singleTime.cpp) -->
 
@@ -102,7 +110,7 @@ static OH_Crypto_ErrCode UpdateHmacData(OH_CryptoMac *ctx)
 
 static OH_Crypto_ErrCode FinalizeHmac(OH_CryptoMac *ctx, Crypto_DataBlob *out, uint32_t *macLen)
 {
-    // Finalize HMAC generation and obtain the result.
+    // Complete HMAC calculation and obtain the result.
     OH_Crypto_ErrCode ret = OH_CryptoMac_Final(ctx, out);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
@@ -118,7 +126,7 @@ static OH_Crypto_ErrCode FinalizeHmac(OH_CryptoMac *ctx, Crypto_DataBlob *out, u
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestHmacOnce()
+OH_Crypto_ErrCode DoTestHmacOnce()
 {
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoMac *ctx = nullptr;
@@ -154,7 +162,7 @@ OH_Crypto_ErrCode doTestHmacOnce()
     printf("HMAC calculation success, length: %u\n", macLen);
 
 cleanup:
-    // Free resources.
+    // Clear resources.
     OH_Crypto_FreeDataBlob(&out);
     OH_CryptoMac_Destroy(ctx);
     OH_CryptoSymKey_Destroy(keyCtx);
@@ -165,7 +173,7 @@ cleanup:
 
 ### Generating an HMAC by Passing in Data by Segment
 
-Unlike the first method, this one requires calling [OH_CryptoMac_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_update) multiple times to process segmented data.
+The procedure is basically the same as that for passing in data at once, except that [OH_CryptoMac_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-mac-h.md#oh_cryptomac_update) is called multiple times to process segment data.
 
 <!-- @[message_auth_hmac_segmentation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageAuthenticationCode/entry/src/main/cpp/types/project/hmac/segmentation.cpp) -->
 
@@ -244,7 +252,7 @@ static OH_Crypto_ErrCode ProcessHmacSegments(OH_CryptoMac *ctx)
 
 static OH_Crypto_ErrCode FinalizeHmac(OH_CryptoMac *ctx, Crypto_DataBlob *out, uint32_t *macLen)
 {
-    // Finalize HMAC generation and obtain the result.
+    // Complete HMAC calculation and obtain the result.
     OH_Crypto_ErrCode ret = OH_CryptoMac_Final(ctx, out);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
@@ -260,7 +268,7 @@ static OH_Crypto_ErrCode FinalizeHmac(OH_CryptoMac *ctx, Crypto_DataBlob *out, u
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestHmacBySegments()
+OH_Crypto_ErrCode DoTestHmacBySegments()
 {
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoMac *ctx = nullptr;
@@ -296,7 +304,7 @@ OH_Crypto_ErrCode doTestHmacBySegments()
     printf("HMAC calculation success, length: %u\n", macLen);
 
 cleanup:
-    // Free resources.
+    // Clear resources.
     OH_Crypto_FreeDataBlob(&out);
     OH_CryptoMac_Destroy(ctx);
     OH_CryptoSymKey_Destroy(keyCtx);

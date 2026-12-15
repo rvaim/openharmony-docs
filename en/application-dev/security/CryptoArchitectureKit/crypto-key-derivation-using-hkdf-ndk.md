@@ -6,25 +6,29 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=205f3acb276420a792c1ba70147af638f33c6902 translatedAt=2026-08-07T03:30:38.708Z pushedAt=2026-08-10T09:22:24.387Z -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T02:54:23.497Z pushedAt=2026-12-10T06:50:28.956Z nl=1 -->
+
+Starting from API version 20, HKDF is supported for key derivation.
 
 For details about the corresponding algorithm specifications, see [HKDF](crypto-key-derivation-overview.md#hkdf).
 
+## Linking Related Dynamic Libraries in the CMake Script
+```txt
+target_link_libraries(entry PUBLIC libohcrypto.so)
+```
+
 ## How to Develop
 
-1. Call [OH_CryptoKdfParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_create) with the string parameter **HKDF** to create a key derivation parameter object.
+1. Call [OH_CryptoKdfParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_create) with the string parameter **HKDF** to create a key derivation parameter object.
 
-2. Call [OH_CryptoKdfParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_setparam) to set the parameters required by HKDF. Example:
-
+2. Call [OH_CryptoKdfParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdfparams_setparam) to set the parameters required by HKDF. Example:
    - **CRYPTO_KDF_KEY_DATABLOB**: original key material used to generate a derived key.
-
    - **CRYPTO_KDF_SALT_DATABLOB**: salt value.
-
    - **CRYPTO_KDF_INFO_DATABLOB**: (optional) application-specific information.
 
-3. Call [OH_CryptoKdf_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) with the string parameter **HKDF|SHA256|EXTRACT_AND_EXPAND** to create a key derivation function object.
+3. Call [OH_CryptoKdf_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_create) with the string parameter **HKDF|SHA256|EXTRACT_AND_EXPAND** to create a key derivation function object.
 
-4. Call [OH_CryptoKdf_Derive](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) and specify the byte length of the target key.
+4. Call [OH_CryptoKdf_Derive()](../../reference/apis-crypto-architecture-kit/capi-crypto-kdf-h.md#oh_cryptokdf_derive) and specify the byte length of the target key to perform key derivation.
 
 <!-- @[hkdf_test_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyDerivation/HKDFDerivation/entry/src/main/cpp/types/project/hkdf_test.cpp) -->
 
@@ -34,7 +38,7 @@ For details about the corresponding algorithm specifications, see [HKDF](crypto-
 #include <cstring>
 #include "file.h"
 
-static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
+static OH_Crypto_ErrCode SetParams(OH_CryptoKdfParams **params)
 {
     const char *keyData = "012345678901234567890123456789";
     Crypto_DataBlob key = {
@@ -76,7 +80,7 @@ static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestHkdf()
+OH_Crypto_ErrCode DoTestHkdf()
 {
     // Create an HKDF parameter object.
     OH_CryptoKdfParams *params = nullptr;
@@ -85,7 +89,7 @@ OH_Crypto_ErrCode doTestHkdf()
         return ret;
     }
 
-    ret = setParams(&params);
+    ret = SetParams(&params);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
     }

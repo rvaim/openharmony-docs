@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=4c1f08fcf9b2e36ccd83092dd38f04e3fb630b79 translatedAt=2026-08-26T04:56:14.388Z pushedAt=2026-08-28T08:52:18.888Z -->
+<!-- md-trans-meta sourceCommit=7cd477815d83d280467ba35de2851c30a8070be4 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 The stage model is supported since API version 9. It is the mainstream model with a long evolution plan. This model is object-oriented and provides open application components as classes. You can derive application components for capability expansion.
 
@@ -77,7 +77,7 @@ To create a widget in the stage model, you need to implement the lifecycle callb
 2. Implement FormExtension lifecycle callbacks in **JsCardFormAbility.ets**.
 
    <!-- @[JSForm_JsCardFormAbility_FormExtensionAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) --> 
-
+   
    ``` TypeScript
    // entry/src/main/ets/jscardformability/JsCardFormAbility.ets
    const TAG: string = 'JsCardFormAbility';
@@ -150,18 +150,22 @@ To create a widget in the stage model, you need to implement the lifecycle callb
        };
        let formData: formBindingData.FormBindingData = formBindingData.createFormBindingData(obj);
        formProvider.updateForm(formId, formData).catch((error: BusinessError) => {
-         hilog.info(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
+         hilog.error(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
        });
      }
    
      onFormEvent(formId: string, message: string): void {
        // If the widget supports event triggering, override this method and implement the trigger.
        hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent');
-       // Obtain the detail parameter passed in the message event.
-       let msg: Record<string, string> = JSON.parse(message);
-       if (msg.detail === 'message detail') {
-         // Implement the service logic.
-         hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+       try {
+         // Obtain the detail parameter passed in the message event.
+         let msg: Record<string, string> = JSON.parse(message);
+         if (msg.detail === 'message detail') {
+           // Implement the service logic.
+           hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+         }
+       } catch (err) {
+         hilog.error(DOMAIN_NUMBER, TAG, `onFormEvent catch error, code: ${err.code}, message: ${err.message}`);
        }
      }
    
@@ -219,7 +223,7 @@ To create a widget in the stage model, you need to implement the lifecycle callb
    | window | Window-related configurations.| Object| Yes. For details about the default value, see the [window](./arkts-ui-widget-configuration.md#window-field) field.|
    | isDefault | Whether the widget is a default one. Each UIAbility has only one default widget.<br>- **true**: The widget is the default one.<br>- **false**: The widget is not the default one.| Boolean| No|
    | colorMode<sup>(deprecated)</sup> | Color mode of the widget. The value range is as follows:<br/>-&nbsp;auto: The theme is selected based on the system color mode.<br/>-&nbsp;dark: Dark theme.<br/>-&nbsp;light: Light theme.<br/>**Note:**<br/>1. This configuration item is supported since API version 12 and deprecated since API version 20. The widget theme style now uniformly follows the system color mode.<br/> | String | Optional, default value is "auto". |
-   | supportDimensions | Supported widget dimensions. The options are as follows:<!--RP2--><!--RP2End--><br>- **1 * 2**: indicates a grid with one row and two columns.<br>- **2 * 2**: indicates a grid with two rows and two columns.<br>- **2 * 4**: indicates a grid with two rows and four columns.<br>- **2 * 3**: indicates a grid with two rows and three columns.<br>- **3 * 3**: indicates a grid with three rows and three columns.<br>- **4 * 4**: indicates a grid with four rows and four columns.<br>- **6 * 4**: indicates a grid with six rows and four columns.<br>**Note**: **2 * 3** and **3 * 3** support only watches<!--RP3--><!--RP3End-->.| String array| No|
+   | supportDimensions | Supported widget dimensions. The options are as follows:<!--RP2--><!--RP2End--><br>- **1 * 2**: indicates a grid with one row and two columns.<br>- **2 * 2**: indicates a grid with two rows and two columns.<br>- **2 * 4**: indicates a grid with two rows and four columns.<br>- **2 * 3**: indicates a grid with two rows and three columns.<br>- **3 * 3**: indicates a grid with three rows and three columns.<br>- **4 * 4**: indicates a grid with four rows and four columns.<br>- **6 * 4**: indicates a grid with six rows and four columns.<br>- **2 * 1**: indicates a grid with two rows and one column.<br>- **4 * 2**: indicates a grid with four rows and two columns.<br>**Note:** **2 * 3** and **3 * 3** are supported only on watches. **2 * 1** and **4 * 2** are supported since API version 26.1.0<!--RP3--><!--RP3End-->.| String array| No|
    | defaultDimension | Default grid style of the widget. The value must be available in the **supportDimensions** array of the widget.| String| No|
    | updateEnabled | Whether the widget can be updated periodically.<br>- **true**: The widget can be updated at a specified interval (**updateDuration**) or at the scheduled time (**scheduledUpdateTime**). **updateDuration** takes precedence over **scheduledUpdateTime**.<br>- **false**: The widget cannot be updated periodically.| Boolean| No|
    | scheduledUpdateTime | Scheduled time to update the widget. The value is in 24-hour format and accurate to minute.<br>**updateDuration** takes precedence over **scheduledUpdateTime**. If both are specified, the value specified by **updateDuration** is used.| String| Yes (initial value: **0**). By default, the widget is not updated at the scheduled time.|
@@ -367,7 +371,7 @@ Data of a temporary widget will be deleted on the Widget Manager if the widget f
 When an application initiates a scheduled or periodic update, the application obtains the latest data and calls **updateForm()** to update the widget.
 
 For details about how to import the code, see [Creating a FormExtensionAbility Instance](#creating-a-formextensionability-instance).
-<!-- @[JSForm_JsCardFormAbility_onUpdateForm](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) -->
+<!-- @[JSForm_JsCardFormAbility_onUpdateForm](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) --> 
 
 ``` TypeScript
 // entry/src/main/ets/jscardformability/JsCardFormAbility.ets
@@ -387,7 +391,7 @@ export default class JsCardFormAbility extends FormExtensionAbility {
     };
     let formData: formBindingData.FormBindingData = formBindingData.createFormBindingData(obj);
     formProvider.updateForm(formId, formData).catch((error: BusinessError) => {
-      hilog.info(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
+      hilog.error(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
     });
   }
 
@@ -624,7 +628,7 @@ Suppose a widget displays Mr. Zhang's course information for July 18, as shown i
       }
   }
   ```
-To update the widget content to the course information of Mr. Li on July 18, you must pass the complete data as follows, instead of only a single date item such as **name** or **course**:
+To update the widget content to the course information of Mr. Li on July 18, you must pass the complete data as follows, instead of only a single data item such as **name** or **course**:
   ```ts
   "teacher": {
       "name": "Mr.Li",
@@ -670,8 +674,8 @@ To update the widget content to the course information of Mr. Li on July 18, you
 
 - Receive the **message** event in FormExtensionAbility and obtain the parameters. For details about how to import the code, see [Creating a FormExtensionAbility Instance](#creating-a-formextensionability-instance).
 
-    <!-- @[JSForm_JsCardFormAbility_onFormEvent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) -->
-
+    <!-- @[JSForm_JsCardFormAbility_onFormEvent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) --> 
+    
     ``` TypeScript
     // entry/src/main/ets/jscardformability/JsCardFormAbility.ets
     const TAG: string = 'JsCardFormAbility';
@@ -684,11 +688,15 @@ To update the widget content to the course information of Mr. Li on July 18, you
       onFormEvent(formId: string, message: string): void {
         // If the widget supports event triggering, override this method and implement the trigger.
         hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent');
-        // Obtain the detail parameter passed in the message event.
-        let msg: Record<string, string> = JSON.parse(message);
-        if (msg.detail === 'message detail') {
-          // Implement the service logic.
-          hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+        try {
+          // Obtain the detail parameter passed in the message event.
+          let msg: Record<string, string> = JSON.parse(message);
+          if (msg.detail === 'message detail') {
+            // Implement the service logic.
+            hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+          }
+        } catch (err) {
+          hilog.error(DOMAIN_NUMBER, TAG, `onFormEvent catch error, code: ${err.code}, message: ${err.message}`);
         }
       }
     

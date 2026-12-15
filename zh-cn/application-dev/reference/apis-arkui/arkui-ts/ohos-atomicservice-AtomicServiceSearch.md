@@ -97,7 +97,7 @@ AtomicServiceSearch中“搜索区”的可选属性。
 | searchKey | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 用作标识内部search组件的唯一键值，便于外部通过该键值引用或查找对应的Search组件。默认值：`undefined`。   |
 | componentBackgroundColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 设置组件的背景色。默认值：`$r('sys.color.ohos_id_color_text_field_sub_bg')`。   |
 | pressedBackgroundColor   | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 设置组件按压态的背景色。默认值：`$r('sys.color.ohos_id_color_click_effect')`。 |
-| searchButton             | [SearchButtonParams](#searchbuttonparams) | 否 | 是 | 设置搜索框末尾搜索按钮。点击搜索按钮，触发onSubmit回调。默认值为`undefined`<br>-searchButtonValue: 搜索框末尾搜索按钮文本内容。<br> -options: 配置搜索框文本样式。默认值：`{fontSize: '16fp', fontColor: '#ff3f97e9'}`。 |
+| searchButton             | [SearchButtonParams](#searchbuttonparams) | 否 | 是 | 设置搜索框末尾搜索按钮。点击搜索按钮，触发onSubmit()回调。默认值为`undefined`<br>-searchButtonValue: 搜索框末尾搜索按钮文本内容。<br> -options: 配置搜索框文本样式。默认值：`{fontSize: '16fp', fontColor: '#ff3f97e9'}`。 |
 | placeholderColor         | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | placeholder文本颜色。默认值：`$r('sys.color.ohos_id_color_text_secondary')`。   |
 | placeholderFont          | [Font](ts-types.md#font) | 否 | 是 | 设置placeholder文本样式，包括字体大小、字体粗细、字体族、字体风格。目前仅支持默认字体族。默认值：`{size: $r('sys.float.ohos_id_text_size_body1')}`。 |
 | textFont                 | [Font](ts-types.md#font) | 否 | 是 | 设置搜索框内输入文本样式，包括字体大小、字体粗细、字体族、字体风格。目前仅支持默认字体族。默认值：`{size: $r('sys.float.ohos_id_text_size_body1')}`。 |
@@ -120,8 +120,8 @@ AtomicServiceSearch中“搜索区”的可选属性。
 | textIndent               | [Dimension](ts-types.md#dimension10) | 否 | 是 | 首行文本缩进。默认值：`0`。单位：vp。   |
 | minFontSize              | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否 | 是 | 设置文本最小显示字号。需要配合maxFontSize以及布局大小限制使用，单独设置不生效。默认值为`undefined`。取值为number类型时，单位：fp。   |
 | maxFontSize              | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否 | 是 | 设置文本最大显示字号。需要配合minFontSize以及布局大小限制使用，单独设置不生效。默认值为`undefined`。取值为number类型时，单位：fp。   |
-| editMenuOptions          | [EditMenuOptions](ts-text-common.md#editmenuoptions) | 否 | 是 | 设置自定义菜单扩展项，允许用户设置扩展项的文本内容、图标、回调方法。默认值为`undefined`。   |
-| enablePreviewText        | boolean | 否 | 是 | 是否开启输入预上屏。true表示开启输入预上屏。false表示不开启输入预上屏。默认值：`true`。 <br> 需要配合开启输入法的预上屏功能。预上屏内容定义为文字暂存态，目前不支持文字拦截功能，因此该值为true时不触发onWillInsert、onDidInsert回调。  |
+| editMenuOptions          | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | 否 | 是 | 设置自定义菜单扩展项，允许用户设置扩展项的文本内容、图标、回调方法。默认值为`undefined`。   |
+| enablePreviewText        | boolean | 否 | 是 | 是否开启输入预上屏。true表示开启输入预上屏。false表示不开启输入预上屏。默认值：`true`。 <br> 需要配合开启输入法的预上屏功能。预上屏内容定义为文字暂存态，目前不支持文字拦截功能，因此该值为true时不触发onWillInsert()、onDidInsert()回调。  |
 | enableHapticFeedback     | boolean | 否 | 是 | 是否开启触控反馈。true表示开启触控反馈。false表示不开启触控反馈。默认值：`true`。   |
 | onSubmit                 | Callback&lt;string&gt; \| [SearchSubmitCallback](ts-basic-components-search.md#searchsubmitcallback14) | 否 | 是 | 点击搜索图标、搜索按钮或者按下软键盘搜索按钮时触发该回调。string为当前搜索框中输入的文本内容。默认值为`undefined`。   |
 | onChange                 | [EditableTextOnChangeCallback](ts-text-common.md#editabletextonchangecallback12) | 否 | 是 | 输入内容发生变化时，触发该回调。默认值为`undefined`。   |
@@ -132,9 +132,9 @@ AtomicServiceSearch中“搜索区”的可选属性。
 | onContentScroll          | [OnContentScrollCallback](#oncontentscrollcallback) | 否 | 是 | 文本内容滚动时，触发该回调。默认值为`undefined`。   |
 | onEditChange             | Callback&lt;boolean&gt; | 否 | 是 | 输入状态变化时，触发该回调。有光标时为编辑态，无光标时为非编辑态。isEditing为true表示正在输入。默认值为`undefined`。   |
 | onWillInsert             | Callback&lt;[InsertValue](ts-text-common.md#insertvalue12对象说明), boolean&gt; | 否 | 是 | 在将要输入时，触发该回调。true表示将输入内容正常插入结果字符串，false表示不插入。默认值为`undefined`。当enablePreviewText为true时，不触发本回调。   |
-| onDidInsert              | Callback&lt;[InsertValue](ts-text-common.md#insertvalue12对象说明)&gt; | 否 | 是 | 在输入完成时触发该回调，在onWillInsert之后触发。当onWillInsert返回false拦截插入操作时，该回调不触发。默认值为`undefined`。当enablePreviewText为true时，不触发本回调。   |
+| onDidInsert              | Callback&lt;[InsertValue](ts-text-common.md#insertvalue12对象说明)&gt; | 否 | 是 | 在输入完成时触发该回调，在onWillInsert()之后触发。当onWillInsert()返回false拦截插入操作时，该回调不触发。默认值为`undefined`。当enablePreviewText为true时，不触发本回调。   |
 | onWillDelete             | Callback&lt;[DeleteValue](ts-text-common.md#deletevalue12对象说明), boolean&gt; | 否 | 是 | 在将要删除时，触发该回调。true表示正常删除，false表示不删除。默认值为`undefined`。   |
-| onDidDelete              | Callback&lt;[DeleteValue](ts-text-common.md#deletevalue12对象说明)&gt; | 否 | 是 | 在删除完成时触发该回调，在onWillDelete之后触发。当onWillDelete返回false拦截删除操作时，该回调不触发。默认值为`undefined`。   |
+| onDidDelete              | Callback&lt;[DeleteValue](ts-text-common.md#deletevalue12对象说明)&gt; | 否 | 是 | 在删除完成时触发该回调，在onWillDelete()之后触发。当onWillDelete()返回false拦截删除操作时，该回调不触发。默认值为`undefined`。   |
 
 ## OperationParams
 
@@ -434,11 +434,11 @@ struct Index {
 
 
 ### 示例4（search回调事件）
-该示例通过onWillInsert、onDidInsert、onWillDelete、onDidDelete接口实现了插入和删除的功能。
+该示例通过onWillInsert()、onDidInsert()、onWillDelete()、onDidDelete()接口实现了插入和删除的功能。
 
-通过onSubmit接口实现了搜索区内容提交的功能。
+通过onSubmit()接口实现了搜索区内容提交的功能。
 
-通过onChange接口实现了监听搜索区内容变化的功能。
+通过onChange()接口实现了监听搜索区内容变化的功能。
 
 ```ts
 import { AtomicServiceSearch } from '@kit.ArkUI';

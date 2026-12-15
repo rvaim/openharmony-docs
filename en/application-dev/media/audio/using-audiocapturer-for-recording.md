@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Configure PCM capture, permissions, and data callbacks in ArkTS, manage recording states, and handle buffer overflow, muting, and echo cancellation."
+keywords: [AudioCapturer, microphone permission, readData, recording state change, recording buffer overflow, mute interruption mode, recording stream mute hint, echo cancellation]
+doctype: guide
+status: active
+---
+
 # Using AudioCapturer for Audio Recording (ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d862c1854b2a1b490393efe922403ee29cdf113a translatedAt=2026-10-22T03:45:20.223Z pushedAt=2026-10-22T07:26:56.813Z nl=1 -->
+<!-- md-trans-meta sourceCommit=349e692a7960f5fd0dc486c2565b26bc6ba234fa translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 The AudioCapturer is used to record Pulse Code Modulation (PCM) audio data. It is suitable if you have extensive audio development experience and want to implement more flexible recording features.
 
@@ -88,7 +96,7 @@ The complete example demonstrates how to use `AudioCapturer` to record audio and
    
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { fileIo as fs } from '@kit.CoreFileKit';
+   import { fileIo } from '@kit.CoreFileKit';
    import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
    
    // ...
@@ -102,7 +110,7 @@ The complete example demonstrates how to use `AudioCapturer` to record audio and
      pendingRecordingWrite = Promise.resolve();
      let path = context.cacheDir;
      let filePath = path + '/S16LE_2_48000.pcm';
-     recordingFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+     recordingFile = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
      onReadData = (buffer: ArrayBuffer) => {
        let recordingBuffer = buffer.slice(0);
        let writeOffset = writtenBytes;
@@ -112,7 +120,7 @@ The complete example demonstrates how to use `AudioCapturer` to record audio and
          length: recordingBuffer.byteLength
        }
        pendingRecordingWrite = pendingRecordingWrite.then(async () => {
-         await fs.write(recordingFile.fd, recordingBuffer, options);
+         await fileIo.write(recordingFile.fd, recordingBuffer, options);
        }).catch((error: BusinessError) => {
          console.error(`${TAG}: Write recording data failed, code: ${error.code}, message: ${error.message}`);
        });
@@ -171,7 +179,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
       console.error(`${TAG}: Capturer release failed, code: ${error.code}, message: ${error.message}`);
     } finally {
       await pendingRecordingWrite;
-      fs.closeSync(recordingFile.fd);
+      fileIo.closeSync(recordingFile.fd);
     }
 ```
 
@@ -184,7 +192,7 @@ Refer to the sample code below to record audio using AudioCapturer.
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
 
 const TAG = 'AudioCapturerDemo';
@@ -220,8 +228,8 @@ let audioRendererOptions: audio.AudioRendererOptions = {
   rendererInfo: audioRendererInfo
 };
 
-let file: fs.File;
-let recordingFile: fs.File;
+let file: fileIo.File;
+let recordingFile: fileIo.File;
 let onReadData: Callback<ArrayBuffer>;
 let writeDataCallback: audio.AudioRendererWriteDataCallback;
 let pendingRecordingWrite: Promise<void> = Promise.resolve();
@@ -233,7 +241,7 @@ async function initRecordingResources(context: common.UIAbilityContext): Promise
   pendingRecordingWrite = Promise.resolve();
   let path = context.cacheDir;
   let filePath = path + '/S16LE_2_48000.pcm';
-  recordingFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+  recordingFile = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
   onReadData = (buffer: ArrayBuffer) => {
     let recordingBuffer = buffer.slice(0);
     let writeOffset = writtenBytes;
@@ -243,7 +251,7 @@ async function initRecordingResources(context: common.UIAbilityContext): Promise
       length: recordingBuffer.byteLength
     }
     pendingRecordingWrite = pendingRecordingWrite.then(async () => {
-      await fs.write(recordingFile.fd, recordingBuffer, options);
+      await fileIo.write(recordingFile.fd, recordingBuffer, options);
     }).catch((error: BusinessError) => {
       console.error(`${TAG}: Write recording data failed, code: ${error.code}, message: ${error.message}`);
     });
@@ -255,7 +263,7 @@ async function initRender(context: common.UIAbilityContext) {
   let path = context.cacheDir;
   // This is only an example. In actual use, replace the file with the PCM file to be played by the application.
   let filePath = path + '/S16LE_2_48000.pcm';
-  file = fs.openSync(filePath, fs.OpenMode.READ_ONLY);
+  file = fileIo.openSync(filePath, fileIo.OpenMode.READ_ONLY);
   writeDataCallback = (buffer: ArrayBuffer) => {
     let options: Options = {
       offset: bufferSize,
@@ -263,7 +271,7 @@ async function initRender(context: common.UIAbilityContext) {
     };
 
     try {
-      let bufferLength = fs.readSync(file.fd, buffer, options);
+      let bufferLength = fileIo.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
       // If the data passed in the current callback is less than one frame, fill the blank area with silence data; otherwise, noise may occur during playback.
       if (bufferLength < buffer.byteLength) {
@@ -342,12 +350,12 @@ async function releaseRender(updateCallback?: (msg: string, isError: boolean) =>
       console.error('Renderer already released');
       return;
     }
-    // Release resources.
+    // Release the resources.
     audioRenderer.release((err: BusinessError) => {
       if (err) {
         console.error('Renderer release failed.');
       } else {
-        fs.closeSync(file.fd);
+        fileIo.closeSync(file.fd);
         console.info('Renderer release success.');
       }
     });
@@ -484,12 +492,10 @@ async function release(updateCallback?: (msg: string, isError: boolean) => void)
       console.error(`${TAG}: Capturer release failed, code: ${error.code}, message: ${error.message}`);
     } finally {
       await pendingRecordingWrite;
-      fs.closeSync(recordingFile.fd);
+      fileIo.closeSync(recordingFile.fd);
     }
   }
 }
-
-// ...
 
 // ...
 ```
@@ -524,3 +530,244 @@ try {
 Echo cancellation effectively eliminates echo interference during recording on supported devices, thereby improving audio capture quality. You can enable this feature by specifying particular microphone audio [source types](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8) (**SOURCE_TYPE_VOICE_COMMUNICATION** or **SOURCE_TYPE_LIVE**). Once enabled, the system automatically processes the captured audio signal to cancel echoes.
 
 Before enabling this feature, you are advised to call [isAcousticEchoCancelerSupported](../../reference/apis-audio-kit/arkts-apis-audio-AudioStreamManager.md#isacousticechocancelersupported20) to check whether the device supports echo cancellation for the audio input [source type](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8). (This API is available since API version 20.) If supported, you can activate the echo cancellation processing by setting the corresponding microphone audio source when creating the audio capturer.
+
+### Setting and Monitoring the Noise Reduction Mode
+
+Since API version 26.0.0, AudioCapturer supports setting the noise reduction mode. Since API version 26.1.0, it supports callbacks for mode changes. The system audio service delegates noise reduction to the hardware abstraction layer (HAL), so the app does not need to implement its own noise reduction algorithm.
+
+**Noise reduction modes**
+
+There are three noise reduction modes:
+
+| Noise Reduction Mode | Value | Description |
+| -------- | -- | ---- |
+| FIDELITY | 0 | Fidelity mode. No noise reduction. This is the default. |
+| PURE_VOCALS | 1 | Pure vocals mode. Strong noise reduction. |
+| STANDARD | 2 | Standard mode. Mild noise reduction. |
+
+Noise reduction capabilities vary by audio source type:
+
+| Source Type | Noise Reduction Capabilities |
+| -------- | -------- |
+| SOURCE_TYPE_VOICE_MESSAGE | The app can set the noise reduction mode and query the full set of supported modes. |
+| SOURCE_TYPE_LIVE, SOURCE_TYPE_VOICE_COMMUNICATION | The system recording panel controls the mode. The app can monitor the mode using a callback. |
+| SOURCE_TYPE_MIC, SOURCE_TYPE_CAMCORDER | Noise reduction is not supported. Queries return only FIDELITY. |
+
+**Monitoring the noise reduction mode**
+
+To determine the active noise reduction mode, query it directly or subscribe to changes.
+
+**Querying the mode**
+
+1. Call [getSupportedNoiseReductionModes()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#getsupportednoisereductionmodes) to query the supported noise reduction modes. Available modes depend on the device platform.
+
+   > **NOTE**
+   >
+   > If a mode change callback reports `DEVICE_CHANGE`, query the supported modes again to avoid using an outdated list.
+
+   <!-- @[getSupportedNoiseReductionModes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+   ``` TypeScript
+   import { audio } from '@kit.AudioKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
+
+   // ...
+   let supportedModes: audio.NoiseReductionMode[] = [];
+
+   // ...
+   function refreshSupportedModes(capturer: audio.AudioCapturer): void {
+     try {
+       supportedModes = capturer.getSupportedNoiseReductionModes();
+       console.info(`Supported noise reduction modes: ${supportedModes}`);
+     } catch (err) {
+       let error = err as BusinessError;
+       console.error(`Failed to getSupportedNoiseReductionModes. Code: ${error.code}, message: ${error.message}`);
+       supportedModes = [audio.NoiseReductionMode.FIDELITY];
+     }
+   }
+   ```
+
+2. Call [getNoiseReductionMode()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#getnoisereductionmode) to obtain the active noise reduction mode. Do not keep using a cached value because the mode can change when the input device changes or when recording streams run concurrently.
+
+   <!-- @[getNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+   ``` TypeScript
+   import { audio } from '@kit.AudioKit';
+   // ...
+
+   // ...
+   let currentMode: audio.NoiseReductionMode = audioCapturer.getNoiseReductionMode();
+   console.info(`Current noise reduction mode: ${currentMode}`);
+   ```
+
+**Listening for mode changes**
+
+The system can change the active noise reduction mode during recording. Register a callback to respond to changes in the following scenarios:
+
+- The user changes the mode in the system recording panel, and the app needs to update its UI or prompts.
+- The audio input device changes, such as when a headset is connected or disconnected. The new device may support different noise reduction modes.
+- When multiple recording streams run concurrently, the system resolves conflicts. It may change the current stream's mode or revert to `FIDELITY`.
+- After the app calls [setNoiseReductionMode()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setnoisereductionmode), it can use the callback to check whether the requested mode took effect.
+
+1. Call [onNoiseReductionModeChanged()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#onnoisereductionmodechanged) to subscribe to noise reduction mode changes. The callback parameter [NoiseReductionModeChangeInfo](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#noisereductionmodechangeinfo) contains the reason for the change (`reason`) and the new mode (`noiseReductionMode`).
+
+   > **NOTE**
+   >
+   > Subscribe right after creating the AudioCapturer instance to avoid missing changes before recording starts. Keep a reference to the callback so you can unsubscribe later.
+
+   <!-- @[onNoiseReductionModeChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+   ``` TypeScript
+   import { audio } from '@kit.AudioKit';
+   // ...
+
+   // ...
+   let noiseReductionCallback = (changeInfo: audio.NoiseReductionModeChangeInfo) => {
+     console.info(`Noise reduction changed, mode: ${changeInfo.noiseReductionMode}, reason: ${changeInfo.reason}`);
+     if (changeInfo.reason === audio.NoiseReductionModeChangeReason.USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER) {
+       // Update the UI when the user changes noise reduction from the system recording panel.
+     } else if (changeInfo.reason === audio.NoiseReductionModeChangeReason.DEVICE_CHANGE) {
+       // Query capabilities again after the input device changes because they may have changed.
+     } else if (changeInfo.reason === audio.NoiseReductionModeChangeReason.STREAM_CONCURRENCY) {
+       // The system changed the mode to resolve a conflict between concurrent recording streams.
+     }
+   };
+
+   if (audioCapturer !== undefined) {
+     audioCapturer.onNoiseReductionModeChanged(noiseReductionCallback);
+   } else {
+     console.error('audioCapturer is not initialized.');
+   }
+   ```
+
+2. In the callback, use `reason` to determine why the mode changed and handle the result accordingly. The values are as follows:
+
+   | Reason | Value | Description |
+   | -------- | -- | ---- |
+   | USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER | 0 | The user changed the noise reduction mode in the system recording panel. |
+   | APP_SETTING | 1 | The app changed the mode by calling [setNoiseReductionMode()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setnoisereductionmode). |
+   | DEVICE_CHANGE | 2 | The audio input device changed. |
+   | STREAM_CONCURRENCY | 3 | The mode changed because concurrent recording streams conflicted. |
+
+3. When recording ends, call [offNoiseReductionModeChanged()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#offnoisereductionmodechanged) to unsubscribe before destroying the instance.
+
+   <!-- @[offNoiseReductionModeChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+   ``` TypeScript
+   // Use the audioCapturer instance and the noiseReductionCallback reference created and retained in the onNoiseReductionModeChanged example.
+   // Initialize audioCapturer by calling createAudioCapturer before use.
+   if (audioCapturer !== undefined) {
+     audioCapturer.offNoiseReductionModeChanged(noiseReductionCallback);
+   }
+   ```
+
+**Setting the noise reduction mode**
+
+Only the `SOURCE_TYPE_VOICE_MESSAGE` source type allows the app to set the noise reduction mode. You can set it only in the `STATE_PREPARED` or `STATE_STOPPED` state and only to a mode returned by [getSupportedNoiseReductionModes()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#getsupportednoisereductionmodes).
+
+<!-- @[setNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+``` TypeScript
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  audioCapturer.setNoiseReductionMode(audio.NoiseReductionMode.PURE_VOCALS);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to setNoiseReductionMode. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+**Complete example**
+
+The following example shows how to set and monitor the noise reduction mode using AudioCapturer:
+
+<!-- @[all_noiseReductionRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+``` TypeScript
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// ...
+let audioCapturer: audio.AudioCapturer | undefined = undefined;
+let supportedModes: audio.NoiseReductionMode[] = [];
+
+// Create an AudioCapturer instance.
+let audioCapturerOptions: audio.AudioCapturerOptions = {
+  streamInfo: {
+    samplingRate: audio.AudioSamplingRate.SAMPLE_RATE_48000,
+    channels: audio.AudioChannel.CHANNEL_2,
+    sampleFormat: audio.AudioSampleFormat.SAMPLE_FORMAT_S16LE,
+    encodingType: audio.AudioEncodingType.ENCODING_TYPE_RAW
+  },
+  capturerInfo: {
+    source: audio.SourceType.SOURCE_TYPE_VOICE_MESSAGE,
+    capturerFlags: 0
+  }
+};
+
+audio.createAudioCapturer(audioCapturerOptions, (err, capturer) => {
+  if (err) {
+    console.error(`Failed to createAudioCapturer. Code: ${err.code}, message: ${err.message}`);
+    return;
+  }
+  audioCapturer = capturer;
+  // Query the supported noise reduction modes.
+  refreshSupportedModes(audioCapturer as audio.AudioCapturer);
+  // Query the noise reduction mode currently in effect.
+  let currentMode: audio.NoiseReductionMode = (audioCapturer as audio.AudioCapturer).getNoiseReductionMode();
+  console.info(`Current noise reduction mode: ${currentMode}`);
+  // Subscribe to changes in noise reduction mode.
+  (audioCapturer as audio.AudioCapturer).onNoiseReductionModeChanged(noiseReductionCallback);
+  // Set the noise reduction mode.
+  try {
+    (audioCapturer as audio.AudioCapturer).setNoiseReductionMode(audio.NoiseReductionMode.PURE_VOCALS);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to setNoiseReductionMode. Code: ${error.code}, message: ${error.message}`);
+  }
+});
+
+// Query the supported noise reduction modes.
+function refreshSupportedModes(capturer: audio.AudioCapturer): void {
+  try {
+    supportedModes = capturer.getSupportedNoiseReductionModes();
+    console.info(`Supported noise reduction modes: ${supportedModes}`);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to getSupportedNoiseReductionModes. Code: ${error.code}, message: ${error.message}`);
+    supportedModes = [audio.NoiseReductionMode.FIDELITY];
+  }
+}
+
+// Callback for changes in noise reduction mode.
+let noiseReductionCallback = (changeInfo: audio.NoiseReductionModeChangeInfo) => {
+  console.info(`Noise reduction changed, mode: ${changeInfo.noiseReductionMode}, reason: ${changeInfo.reason}`);
+  if (changeInfo.reason === audio.NoiseReductionModeChangeReason.DEVICE_CHANGE) {
+    if (audioCapturer !== undefined) {
+      refreshSupportedModes(audioCapturer as audio.AudioCapturer);
+    }
+  }
+};
+
+// ...
+// Unsubscribe when destroying the instance.
+function release(): void {
+  if (audioCapturer !== undefined) {
+    (audioCapturer as audio.AudioCapturer).offNoiseReductionModeChanged(noiseReductionCallback);
+    (audioCapturer as audio.AudioCapturer).release((err: BusinessError) => {
+      if (err) {
+        console.error(`Failed to release. Code: ${err.code}, message: ${err.message}`);
+      }
+    });
+  }
+}
+```
+
+## Related Resources
+
+- [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md)
+- [Determining Whether the Microphone Is Occupied](audio-recording-stream-management.md#determining-whether-the-microphone-is-occupied)
+
+<!--no_check-->

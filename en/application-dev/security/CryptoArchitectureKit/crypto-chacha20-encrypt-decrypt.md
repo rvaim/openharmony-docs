@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fdfc79fd811dbd3830944fd4ada4372911e5c41 translatedAt=2026-08-07T03:25:59.461Z pushedAt=2026-08-10T10:15:48.399Z -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:23:52.788Z pushedAt=2026-12-10T03:09:37.254Z nl=1 -->
 
 The Crypto framework supports this algorithm since API version 22.
 
@@ -16,44 +16,45 @@ For details about the algorithm specifications, see [ChaCha20](crypto-encryption
 
 **Creating an Object**
 
-Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.generateSymKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkey-1) to generate a symmetric key (**SymKey**) using ChaCha20.
-
+Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the ChaCha20 algorithm.
+   
    For details about how to generate a ChaCha20 symmetric key, refer to the example below, together with [ChaCha20](crypto-key-generation-conversion.md#chacha20) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly.md). Note that the reference documents and the example may differ in input parameters. Pay attention to the differences.
 
 **Encryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter **'ChaCha20'** to create a **Cipher** instance of the symmetric key for encryption.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter **'ChaCha20'** to create a **Cipher** instance of the symmetric key for encryption.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to initialize the **Cipher** instance. Specifically, set the mode to **cryptoFramework.CryptoMode.ENCRYPT_MODE** (encryption), key to **SymKey** (the key for encryption), and parameter to **IvParamsSpec**.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to initialize the **Cipher** instance. Specifically, set the mode to **cryptoFramework.CryptoMode.ENCRYPT_MODE** (encryption), and specify the encryption key (**SymKey**) and the corresponding encryption parameter (**IvParamsSpec**).
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to pass in the data to be encrypted (plaintext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
 
-   > **NOTE**
-   >
-   > Since data has been passed in through **update()**, pass **null** for **data** here.
-   >
-   > The output of **doFinal()** may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
+    > **NOTE**
+    >
+    > Since data has been passed in through **update()**, pass **null** for **data** here.
+    >
+    > The output of **doFinal()** may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
 **Decryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter **'ChaCha20'** to create a **Cipher** instance of the symmetric key for decryption.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) and specify the string parameter **'ChaCha20'** to create a **Cipher** instance of the symmetric key for decryption.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to initialize the **Cipher** instance. Specifically, set the mode to **cryptoFramework.CryptoMode.DECRYPT_MODE** (decryption), key to **SymKey** (the key for decryption), and parameter to **IvParamsSpec**.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to initialize the **Cipher** instance. Specifically, set the mode to **cryptoFramework.CryptoMode.DECRYPT_MODE** (decryption), key to **SymKey** (the key for decryption), and parameter to **IvParamsSpec**.
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to pass in the data to be decrypted (ciphertext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
 
 - Example (using asynchronous APIs):
 
   <!-- @[encrypt_decrypt_chacha20_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/ets/pages/chacha20/ChaCha20EncryptionDecryptionAsync.ets) -->
-
+  
   ``` TypeScript
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
+  import { BusinessError } from '@kit.BasicServicesKit';
   
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
@@ -75,16 +76,26 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('ChaCha20');
     await cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, ivSpec);
-    let encryptData = await cipher.doFinal(plainText);
-    return encryptData;
+    let encryptUpdate = await cipher.update(plainText);
+    // For ChaCha20, the input data is already passed during encryption through update, so null is passed to doFinal here.
+    let encryptData = await cipher.doFinal(null);
+    if (encryptData === null) {
+      console.info('ChaCha20 encrypt result: success, encryptData is null.');
+    }
+    return encryptUpdate;
   }
   
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('ChaCha20');
     await decoder.init(cryptoFramework.CryptoMode.DECRYPT_MODE, symKey, ivSpec);
-    let decryptData = await decoder.doFinal(cipherText);
-    return decryptData;
+    let decryptUpdate = await decoder.update(cipherText);
+    // For ChaCha20, the input data is already passed during decryption through update, so null is passed to doFinal here.
+    let decryptData = await decoder.doFinal(null);
+    if (decryptData === null) {
+      console.info('ChaCha20 decrypt result: success, decryptData is null.');
+    }
+    return decryptUpdate;
   }
   
   async function genSymKeyByData(symKeyData: Uint8Array) {
@@ -109,21 +120,26 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
         console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
       } else {
         console.error('decrypt failed.');
+        // ...
       }
     } catch (error) {
-      console.error(`decrypt failed: errCode: ${error.code}, message: ${error.message}`);
+      let e: BusinessError = error as BusinessError;
+      console.error(`decrypt failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
 
+
 - Example (using synchronous APIs):
 
   <!-- @[encrypt_decrypt_chacha20_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/ets/pages/chacha20/ChaCha20EncryptionDecryptionSync.ets) -->
-
+  
   ``` TypeScript
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
+  import { BusinessError } from '@kit.BasicServicesKit';
   
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
@@ -146,16 +162,26 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('ChaCha20');
     cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, ivSpec);
-    let encryptData = cipher.doFinalSync(plainText);
-    return encryptData;
+    let encryptUpdate = cipher.updateSync(plainText);
+    // For ChaCha20, the input data is already passed during encryption through update, so null is passed to doFinal here.
+    let encryptData = cipher.doFinalSync(null);
+    if (encryptData === null) {
+      console.info('ChaCha20 encrypt result: success, encryptData is null.');
+    }
+    return encryptUpdate;
   }
   
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('ChaCha20');
     decoder.initSync(cryptoFramework.CryptoMode.DECRYPT_MODE, symKey, ivSpec);
-    let decryptData = decoder.doFinalSync(cipherText);
-    return decryptData;
+    let decryptUpdate = decoder.updateSync(cipherText);
+    // For ChaCha20, the input data is already passed during decryption through update, so null is passed to doFinal here.
+    let decryptData = decoder.doFinalSync(null);
+    if (decryptData === null) {
+      console.info('ChaCha20 decrypt result: success, decryptData is null.');
+    }
+    return decryptUpdate;
   }
   
   function genSymKeyByData(symKeyData: Uint8Array) {
@@ -180,9 +206,12 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
         console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
       } else {
         console.error('decrypt failed.');
+        // ...
       }
     } catch (error) {
-      console.error(`decrypt failed: errCode: ${error.code}, message: ${error.message}`);
+      let e: BusinessError = error as BusinessError;
+      console.error(`decrypt failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -191,25 +220,25 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
 
 **Creating an Object**
 
-Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.generateSymKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesymkey-1) to generate a symmetric key (**SymKey**) with the ChaCha20 algorithm.
-
+Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the ChaCha20 algorithm.
+   
    For details about how to generate a ChaCha20 symmetric key, refer to the example below, together with [ChaCha20](crypto-key-generation-conversion.md#chacha20) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly.md). Note that the reference documents and the example may differ in input parameters. Pay attention to the differences.
 
 **Encryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter **'ChaCha20|Poly1305'** to create a **Cipher** instance with the ChaCha20 symmetric key type and Poly1305 mode, used to complete the encryption operation.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter **'ChaCha20|Poly1305'** to create a **Cipher** instance with the ChaCha20 symmetric key type and Poly1305 mode, used to complete the encryption operation.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (**cryptoFramework.CryptoMode.ENCRYPT_MODE**), specify the encryption key (**SymKey**) and the encryption parameters (**Poly1305ParamsSpec**) for Poly1305 mode, and initialize the **Cipher** instance for encryption.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (**cryptoFramework.CryptoMode.ENCRYPT_MODE**), specify the encryption key (**SymKey**) and the encryption parameters (**Poly1305ParamsSpec**) for Poly1305 mode, and initialize the **Cipher** instance for encryption.
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
 
-   > **NOTE**
-   >
-   > Since data has been passed in through **update()**, pass **null** for **data** here.
-   >
-   > The output of **doFinal()** may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
+    > **NOTE**
+    >
+    > Since data has been passed in through **update()**, pass **null** for **data** here.
+    >
+    > The output of **doFinal()** may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
 5. Read [Poly1305ParamsSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#poly1305paramsspec22).authTag as the authentication information for decryption.
 
@@ -217,24 +246,25 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
 
 **Decryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter **'ChaCha20|Poly1305'** to create a **Cipher** instance with the ChaCha20 symmetric key type and Poly1305 mode, used to complete the decryption operation.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter **'ChaCha20|Poly1305'** to create a **Cipher** instance with the ChaCha20 symmetric key type and Poly1305 mode, used to complete the decryption operation.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (**cryptoFramework.CryptoMode.DECRYPT_MODE**), specify the decryption key (**SymKey**) and the decryption parameters (**Poly1305ParamsSpec**) for Poly1305 mode, and initialize the **Cipher** instance for decryption.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (**cryptoFramework.CryptoMode.DECRYPT_MODE**), specify the decryption key (**SymKey**) and the decryption parameters (**Poly1305ParamsSpec**) for Poly1305 mode, and initialize the **Cipher** instance for decryption.
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
 
 If ChaCha20 (Poly1305 mode) decryption fails with error code 17630001, see [doFinal Call Failure During ChaCha20-Poly1305 Decryption](../../reference/apis-crypto-architecture-kit/errorcode-crypto-framework.md#failed-to-call-dofinal-during-decryption-using-chacha20-poly1305).
 
 - Asynchronous method example:
 
   <!-- @[encrypt_decrypt_chacha20_poly1305_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/ets/pages/chacha20/ChaCha20Poly1305EncryptionDecryptionAsync.ets) -->
-
+  
   ``` TypeScript
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
+  import { BusinessError } from '@kit.BasicServicesKit';
   
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
@@ -306,9 +336,12 @@ If ChaCha20 (Poly1305 mode) decryption fails with error code 17630001, see [doFi
         console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
       } else {
         console.error('decrypt failed.');
+        // ...
       }
     } catch (error) {
-      console.error(`decrypt failed: errCode: ${error.code}, message: ${error.message}`);
+      let e: BusinessError = error as BusinessError;
+      console.error(`decrypt failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -316,11 +349,12 @@ If ChaCha20 (Poly1305 mode) decryption fails with error code 17630001, see [doFi
 - Synchronous method example:
 
   <!-- @[encrypt_decrypt_chacha20_poly1305_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/ets/pages/chacha20/ChaCha20Poly1305EncryptionDecryptionSync.ets) -->
-
+  
   ``` TypeScript
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
+  import { BusinessError } from '@kit.BasicServicesKit';
   
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
@@ -392,11 +426,12 @@ If ChaCha20 (Poly1305 mode) decryption fails with error code 17630001, see [doFi
         console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
       } else {
         console.error('decrypt failed.');
+        // ...
       }
     } catch (error) {
-      console.error(`decrypt failed: errCode: ${error.code}, message: ${error.message}`);
+      let e: BusinessError = error as BusinessError;
+      console.error(`decrypt failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
-
-  <!--no_check-->

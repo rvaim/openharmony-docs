@@ -5,6 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:30:41.412Z pushedAt=2026-12-14T07:57:50.493Z nl=1 -->
 
 The **TextInput** component provides single-line text input, which is used to receive a single-line text input from a user. It supports multiple input types (such as the text, password, email address, and number), custom styles (such as the font, color, underline, and decorative line), input filtering, password input modes, and autofill. It is applicable to various scenarios such as login and registration, search, and form filling. It can meet common requirements such as text input verification, formatting, and secure input, simplifying the development process, improving user experience, and enhancing data security.
 
@@ -54,14 +55,14 @@ TextInput(value?: TextInputOptions)
 
 In addition to the [universal attributes](ts-component-general-attributes.md), the following attributes are supported.
 
->  **NOTE**   
+>  **NOTE**    
 >  When no underline is set, the default value of the universal attribute [padding](ts-universal-attributes-size.md#padding) is as follows:<br>{<br>&nbsp;top: '8vp',<br>&nbsp;right: '16vp',<br>&nbsp;bottom: '8vp',<br>&nbsp;left: '16vp'<br> } 
 >
 >  When an underline is set, the default value of **padding** is as follows:<br>{<br>&nbsp;top: '12vp',<br>&nbsp;right: '0vp',<br>&nbsp;bottom: '12vp',<br>&nbsp;left: '0vp'<br> }
 >
 >  When **padding** is set to **0** for the text input box, you can set [borderRadius](ts-universal-attributes-border.md#borderradius) to **0** to prevent the caret from being clipped. If the caret is displayed abnormally at the edge of the text box, check whether it is caused by the **padding** or **borderRadius** attribute.
 >
->   Since API version 10, **.width('auto')** can be set for the **TextInput** component. Under this setting, the component auto-adapts its width to the text width, while respecting the **constraintSize** configuration and the maximum and minimum width restrictions received by the parent container. For details, see [Sizing](ts-universal-attributes-size.md).
+>  Since API version 10, **.width('auto')** can be set for the **TextInput** component. Under this setting, the component auto-adapts its width to the text width, while respecting the **constraintSize** configuration and the maximum and minimum width restrictions received by the parent container. For details, see [Sizing](ts-universal-attributes-size.md).
 
 ### type
 
@@ -69,7 +70,7 @@ type(value: InputType)
 
 Sets the text box type.
 
-Different **InputType** values trigger corresponding keyboard types and enforce input restrictions. If this API is not used, the default value is **InputType.Normal**.
+Different [InputType](#inputtype) values trigger corresponding keyboard types and enforce input restrictions. If this API is not used, the default value is **InputType.Normal**.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -81,7 +82,7 @@ Different **InputType** values trigger corresponding keyboard types and enforce 
 | ------ | ------------------------------- | ---- | ----------------------------------------- |
 | value  | [InputType](#inputtype) | Yes  | Text box type.|
 
->  **NOTE**   
+>  **NOTE**    
 >  The password autofill service requires password-related [text box types](#inputtype) (such as **InputType.Password**, **InputType.NUMBER_PASSWORD**, **InputType.NEW_PASSWORD**, and **InputType.USER_NAME**).<!--RP2--><!--RP2End-->
 >
 >  When a [password mode](../../../ui/arkts-common-components-text-input.md#password-mode) is set, [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) do not take effect.
@@ -96,7 +97,7 @@ Sets the placeholder text color. If this API is not used, the default color foll
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                        |
 | ------ | ------------------------------------------ | ---- | -------------------------------------------- |
@@ -116,7 +117,7 @@ Sets the placeholder text style, including the font size, font weight, font fami
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                 |
 | ------ | ------------------------ | ---- | --------------------- |
@@ -132,7 +133,7 @@ Sets the type of the Enter key. If this API is not used, the default value is **
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                            |
 | ------ | ------------------------------------------------ | ---- | ------------------------------------------------ |
@@ -148,13 +149,13 @@ Sets the color of the caret in the text box. If this API is not used, the defaul
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                  |
 | ------ | ------------------------------------------ | ---- | -------------------------------------- |
 | value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Color of the caret in the text box.|
 
->  **NOTE**    
+>  **NOTE**     
 >   Since API version 12, this API can be used to set the text handle color, which is the same as the caret color.
 
 ### maxLength
@@ -167,7 +168,7 @@ Sets the maximum number of characters for text input. If this API is not used, t
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                                                        |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
@@ -183,7 +184,7 @@ Sets the font color. If this API is not used, the default color follows the them
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description      |
 | ------ | ------------------------------------------ | ---- | ---------- |
@@ -199,7 +200,7 @@ Sets the font size. If this API is not used, the default font size is 16 fp. On 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
@@ -215,7 +216,7 @@ Sets the font style. If this API is not used, the default value is **FontStyle.N
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                   |
 | ------ | ------------------------------------------- | ---- | --------------------------------------- |
@@ -231,7 +232,7 @@ Sets the font weight. If the value is too large, the text may be clipped dependi
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -251,7 +252,7 @@ Sets the font family. If this API is not called, the default font is **'HarmonyO
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                                                        |
 | ------ | -------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -269,7 +270,7 @@ Since API version 11, setting **inputFilter** with a non-empty string invalidate
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                              |
 | ------ | -------------------------------------- | ---- | ---------------------------------- |
@@ -280,13 +281,13 @@ Since API version 11, setting **inputFilter** with a non-empty string invalidate
 
 copyOption(value: CopyOptions)
 
-Sets whether the input text can be copied. If this attribute is set to **CopyOptions.None**, only paste and select all operations are supported. If this attribute is set to **CopyOptions.None**, drag and drop operations are not supported. If this API is not used, the default value **CopyOptions.LocalDevice** is used, and intra-device copy is supported.
+Sets whether the input text can be copied. If this attribute is set to **CopyOptions.None**, only paste and select all operations are supported, and dragging is not allowed. If this API is not used, the default value is **CopyOptions.LocalDevice**, supporting copy within the device.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -302,7 +303,7 @@ Sets whether to display the password icon next to the text box in password mode.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                       |
 | ------ | ------- | ---- | ----------------------------------------------------------- |
@@ -310,7 +311,7 @@ Sets whether to display the password icon next to the text box in password mode.
 
 ### style<sup>9+</sup>
 
-style(value: TextInputStyle &nbsp;|&nbsp;TextContentStyle)
+style(value: TextInputStyle&nbsp;\|&nbsp;TextContentStyle)
 
 Sets the text input style. The inline style only supports **InputType.Normal**.<br>For details about the text box types, see [type](#type). If this API is not used, the default value is **TextInputStyle.Default**.
 
@@ -318,7 +319,7 @@ Sets the text input style. The inline style only supports **InputType.Normal**.<
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -330,7 +331,7 @@ textAlign(value: TextAlign)
 
 Sets the horizontal alignment of the text. If this API is not used, the default value is **TextAlign.Start**.
 
-Available options are **TextAlign.Start**, **TextAlign.Center**, and **TextAlign.End**. **TextAlign.JUSTIFY** behaves the same as **TextAlign.Start**.
+**TextAlign.Start**, **TextAlign.Center**, and **TextAlign.End** are supported. Since API version 23, **TextAlign.LEFT** and **TextAlign.RIGHT** are supported. The alignment of **TextAlign.JUSTIFY** is processed as **TextAlign.Start**.
 
 You can use the [align](ts-universal-attributes-location.md#align) attribute to control the vertical position of a text paragraph. This component does not support the **align** attribute to control the horizontal position of a text paragraph.
 
@@ -344,13 +345,13 @@ You can use the [align](ts-universal-attributes-location.md#align) attribute to 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                                      |
 | ------ | ------------------------------------------- | ---- | ---------------------------------------------------------- |
 | value  | [TextAlign](ts-appendix-enums.md#textalign) | Yes  | Horizontal alignment of the text.|
 
->  **NOTE** 
+>  **NOTE**  
 >
 >  **textAlign** only adjusts the overall text layout and does not affect character display order. For character display order adjustment, see [Bidirectional Text Layout and Alignment](../../../ui/arkts-internationalization.md#bidirectional-text-layout-and-alignment).
 
@@ -384,7 +385,7 @@ Sets the highlight color for the selected text. If the color is not set with opa
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                      |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------ |
@@ -402,7 +403,7 @@ Sets the caret style.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                               | Mandatory| Description        |
 | ------ | ----------------------------------- | ---- | ------------ |
@@ -426,7 +427,7 @@ Sets the caret position.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description        |
 | ------ | ------ | ---- | ------------ |
@@ -436,7 +437,7 @@ Sets the caret position.
 
 showUnit(value: CustomBuilder)
 
-Sets the unit displayed with the text box. This attribute effective only when [showUnderline](#showunderline10) is set to **true**.
+Sets the unit displayed with the text box. This attribute is effective only when [showUnderline](#showunderline10) is set to **true**.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -444,11 +445,11 @@ Sets the unit displayed with the text box. This attribute effective only when [s
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                          |
 | ------ | ------------------------------------------- | ---- | ------------------------------ |
-| value  | [CustomBuilder](ts-types.md#custombuilder8) | Yes  | Unit displayed with the text box.|
+| value  | [CustomBuilder](ts-types.md#custombuilder8) | Yes   | Unit displayed with the text box. |
 
 ### showError<sup>10+</sup>
 
@@ -464,7 +465,7 @@ If the data type is **ResourceStr** and the input content does not comply with s
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                         | Mandatory| Description                                                        |
 | ------ | ----------------------------- | ---- | ------------------------------------------------------------ |
@@ -474,7 +475,7 @@ If the data type is **ResourceStr** and the input content does not comply with s
 
 showUnderline(value: boolean)
 
-Sets whether to enable an underline. If this API is not used, the underline is disabled by default. The default color of the underline is **'#33182431'** (dark gray, with 20% opacity), the default thickness is 1 px, and the text box border size is 48 vp. The underline supports only the **InputType.Normal** type. The underline does not take effect in password mode.
+Sets whether to enable an underline. If this API is not used, the underline is disabled by default. The default color of the underline is **'#33182431'** (dark gray, with 20% opacity), the default thickness is 1 px, and the default height of the text box is 48 vp. The underline supports only the **InputType.Normal** type. The underline does not take effect in password mode.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -482,7 +483,7 @@ Sets whether to enable an underline. If this API is not used, the underline is d
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
@@ -498,7 +499,7 @@ Sets whether to enable an underline. If this API is not used, the underline is d
 
 passwordIcon(value: PasswordIcon)
 
-Sets the password icon next to the text box in password mode. If this API is not used, the password icon provided by the system is used by default. Images in JPG, PNG, BMP, HEIC, and WEBP formats are supported. The icon size is fixed at 24 vp (or 28 vp on wearables), regardless of the source image size.
+Sets the password icon next to the text box in password mode. If this API is not used, the password icon provided by the system is used by default. Images in JPG, PNG, BMP, HEIC, and WEBP formats are supported. The icon size is fixed at 24 vp on common devices and 28 vp on wearables, regardless of the source image size.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -506,7 +507,7 @@ Sets the password icon next to the text box in password mode. If this API is not
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                   | Mandatory| Description                                                        |
 | ------ | --------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -526,11 +527,11 @@ Since API version 10, the **TextInput** component is bound to the input method b
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                       |
 | ------ | ------- | ---- | ----------------------------------------------------------- |
-| value  | boolean | Yes  | Whether to pop up the soft keyboard when the **TextInput** component obtains focus in a way other than clicking.<br>**true**: The soft keyboard pops up. **false**: The soft keyboard does not pop up.|
+| value  | boolean | Yes   | Whether to pop up the soft keyboard when the component obtains focus in a way other than clicking.<br>**true**: pop up the soft keyboard. **false**: do not pop up the soft keyboard. |
 
 ### selectionMenuHidden<sup>10+</sup>
 
@@ -544,11 +545,11 @@ Sets whether to hide the system text selection menu. If this API is not used, th
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| value  | boolean | Yes  | Whether to hide the system text selection menu.<br>**true**: The system text selection menu is hidden when a user clicks the text box cursor, long-presses the text box, double-taps the text box, triple-taps the text box, or right-clicks the text box.<br>**false**: The system text selection menu is displayed.|
+| value  | boolean | Yes  | Whether to hide the system text selection menu.<br>**true**: The system text selection menu is hidden when a user clicks the text box, long-presses the text box, double-taps the text box, triple-taps the text box, or right-clicks the text box.<br>**false**: The system text selection menu is displayed. |
 
 ### barState<sup>10+</sup>
 
@@ -562,7 +563,7 @@ Sets the scrollbar display mode for the inline style in the editing state. If th
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -580,7 +581,7 @@ Sets the maximum number of lines that can be displayed with the inline style in 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -596,7 +597,7 @@ When a custom keyboard is set, activating the text box opens the specified custo
 
 The custom keyboard's height can be set through the **height** attribute of the custom component's root node, and its width is fixed at the default value.
 
-The custom keyboard is presented by overlaying the original screen, which is not compressed or lifted if avoid mode is not enabled or avoidance is not needed for the text box.
+The custom keyboard is displayed by overlaying the original UI. The original application screen is not compressed or lifted if avoidance mode is not enabled or the text box does not need to be avoided.
 
 The custom keyboard cannot obtain the focus, but it blocks gesture events.
 
@@ -616,7 +617,7 @@ From API version 23, the [setCustomKeyboardContinueFeature](../arkts-apis-uicont
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name               | Type                                       | Mandatory| Description                                                        |
 | --------------------- | ------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -635,7 +636,7 @@ Sets whether to enable autofill. If this API is not used, autofill is enabled by
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -647,15 +648,13 @@ enableSelectedDataDetector(enable: boolean | undefined)
 
 Sets whether to enable entity recognition for selected text. This API only works on devices that provide text recognition. If this API is not used, entity recognition is enabled for selected text by default, all types of entities are recognized, and the AI menu is enabled.
 
-When **enableSelectedDataDetector** is set to **true**, all entity types are recognized by default.
-
 After this feature is enabled, the entities such as email address, phone number, website URL, date, and address in the selection area can be recognized, and the corresponding AI menu items can be displayed in the text selection menu.
 
 When the AI menu feature is enabled, selecting text in the component allows the text selection menu to display corresponding AI menu items, including **url** (opening a link), **email** (creating an email), **phoneNumber** (making a call), **address** (navigating), and **dateTime** (creating a new event) in [TextMenuItemId](ts-text-common.md#textmenuitemid12).
 
 When the AI menu is active, the corresponding menu item is displayed only if the selected range contains exactly one complete AI entity. This menu item does not appear at the same time as the **askAI** menu item in [TextMenuItemId](ts-text-common.md#textmenuitemid12).
 
-This feature is only effective when [CopyOptions](ts-appendix-enums.md#copyoptions9) is set to **CopyOptions.LocalDevice** or **CopyOptions.CrossDevice**.
+This feature is only effective when [CopyOptions](ts-appendix-enums.md#copyoptions9) is set to **CopyOptions.LocalDevice** or **CopyOptions.CROSS_DEVICE** (this enumerated value is deprecated since API version 12).
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -681,7 +680,7 @@ Defines the rules for generating passwords. When autofill is used, these rules a
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                |
 | ------ | ------ | ---- | -------------------- |
@@ -691,7 +690,7 @@ Defines the rules for generating passwords. When autofill is used, these rules a
 
 cancelButton(options: CancelButtonOptions)
 
-Sets the style of the cancel button on the right. Only icons of the image type are supported. The inline mode of [TextInputStyle](#textinputstyle9) is not supported. For details, see [Example 4 Customizing the Cancel Button Style on the Right](#example-4-customizing-the-cancel-button-style-on-the-right). If this API is not used, the default value is<br>**{style: CancelButtonStyle.INPUT}**.<br>The default icon size on wearables is 28 vp.
+Sets the style of the cancel button on the right. Only icons of the image type are supported. The inline mode of [TextInputStyle](#textinputstyle9) is not supported. For details, see [Example 4: Customizing the Cancel Button Style on the Right](#example-4-customizing-the-cancel-button-style-on-the-right). If this API is not used, the default value is<br>**{style: [CancelButtonStyle](ts-basic-components-search.md#cancelbuttonstyle10).INPUT}**.<br>The default icon size on wearables is 28 vp.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -699,7 +698,7 @@ Sets the style of the cancel button on the right. Only icons of the image type a
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -717,7 +716,7 @@ Sets whether to select all text in the initial state. The inline mode of [TextIn
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                             |
 | ------ | ------- | ---- | --------------------------------- |
@@ -727,11 +726,11 @@ Sets whether to select all text in the initial state. The inline mode of [TextIn
 
 showCounter(value: boolean, options?: InputCounterOptions)
 
-Sets the character counter displayed when the number of characters entered exceeds the threshold. If the **showCounter** API is not called, the character counter is not displayed by default.
+Sets the character counter displayed when the number of characters entered exceeds the threshold. The threshold is configured through [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11). If the **showCounter** API is not called, the character counter is not displayed by default.
 
-**options** can be set only when **value** is set to **true**, in which case a character counter is displayed below the text box. This attribute must be used together with [maxLength](#maxlength). The character counter is displayed in this format: Number of characters entered/Character limit.
+**options** can be set only when **value** is set to **true**, in which case a character counter is displayed below the text box. This attribute must be used together with [maxLength](#maxlength) (which sets the maximum number of characters that can be entered). The character counter is displayed in this format: Number of characters entered/Character limit.
 
-It is visible when the number of characters entered is greater than the character limit multiplied by the threshold percentage value. If **InputCounterOptions** is not set, the text box border and character counter subscript turn red when the number of characters entered exceeds the limit. If **value** is set to **true** and [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11) is set, the text box border and character counter subscript turn red and the text box shakes when the number of characters entered reaches the limit, provided that the value of **thresholdPercentage** is valid. If **highlightBorder** is set to **false**, the text box border does not turn red. By default, **highlightBorder** is set to **true**.
+It is visible when the number of characters entered is greater than the maximum number of characters multiplied by the **thresholdPercentage** value in [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11). If **InputCounterOptions** is not set, the text box border and character counter subscript turn red when the number of characters entered exceeds the limit. If **value** is set to **true** and [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11) is set, the text box border and character counter subscript turn red and the text box shakes when the number of characters entered reaches the limit, provided that the value of **thresholdPercentage** in **InputCounterOptions** is within the valid range [1, 100]. If **highlightBorder** in **InputCounterOptions** is set to **false**, the text box border does not turn red.
 
 The character counter is not displayed in the inline mode of [TextInputStyle](#textinputstyle9) and [password mode](../../../ui/arkts-common-components-text-input.md#password-mode).
 
@@ -747,7 +746,7 @@ The character counter is not displayed in the inline mode of [TextInputStyle](#t
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name               | Type                                                 | Mandatory| Description            |
 | --------------------- | ----------------------------------------------------- | ---- | ---------------- |
@@ -770,7 +769,7 @@ Sets the content type for autofill.<!--RP7--><!--RP7End-->
 
 | Name| Type                                 | Mandatory| Description          |
 | ------ | ------------------------------------- | ---- | -------------- |
-| value  | [ContentType](#contenttype12) | Yes  | Autofill type. Value range: For details, see the enumeration description of [ContentType](#contenttype12).|
+| value  | [ContentType](#contenttype12) | Yes  | Autofill type. Value range: For details, see the enumeration description of **ContentType**.|
 
 ### underlineColor<sup>12+</sup>
 
@@ -790,7 +789,7 @@ When [showUnderline](#showunderline10) is enabled, the underline color can be co
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [ResourceColor](ts-types.md#resourcecolor) \| [UnderlineColor](#underlinecolor12) \| undefined| Yes  | Color of the underline.<br>The underline color changes with the underline mode. If the underline color is only set for the normal state, you can directly enter a value of the ResourceColor type. If the value specified is **undefined**, **null**, or invalid, all underlines are restored to the default value.|
+| value  | [ResourceColor](ts-types.md#resourcecolor) \| [UnderlineColor](#underlinecolor12) \| undefined | Yes   | Color of the underline.<br>When an [UnderlineColor](#underlinecolor12) object is passed in, the underline color can be set by state. If the underline color is only set for the normal state, you can directly enter a value of the **ResourceColor** type. If the value specified is **undefined**, **null**, or invalid, all underlines are restored to the default value. |
 
 ### lineHeight<sup>12+</sup>
 
@@ -802,7 +801,7 @@ If the value is less than or equal to **0**, the line height is unrestricted and
 
 > **NOTE**
 >
-> - If certain characters have significantly taller glyphs than others in the same line, layout anomalies such as clipping, overlapping, or misalignment may occur. In this case, adjust component attributes such as height and line height to ensure proper layout rendering.
+> - If certain characters have significantly taller glyphs than others in the same line, layout anomalies such as clipping, overlapping, or misalignment may occur in the text box. In this case, adjust component attributes such as height and line height to ensure proper layout rendering.
 >
 > - When the [password mode](../../../ui/arkts-common-components-text-input.md#password-mode) is set, [lineHeight](#lineheight12) set by this API does not take effect.
 
@@ -836,13 +835,13 @@ Sets the color, type, and style of the text decorative line. If this API is not 
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | value  | [TextDecorationOptions](ts-universal-attributes-text-style.md#textdecorationoptions12) | Yes  | Text decorative line options.|
 
->  **NOTE**
+> **NOTE**
 >
->  When the bottom contour of a character intersects with the decoration, underline avoidance is triggered, commonly affecting characters like "g", "j", "y", "q", and "p".
+> When the bottom contour of a character intersects with the decoration, underline avoidance is triggered, commonly affecting characters like "g", "j", "y", "q", and "p".
 >
->  If the decoration color is set to **Color.Transparent**, it inherits the text color of the first character in each line. If the decoration color is set to **"#00FFFFFF"**, the line becomes fully transparent.
+> If the decoration color is set to **Color.Transparent**, it inherits the text color of the first character in each line. If the decoration color is set to **"#00FFFFFF"**, the line becomes transparent.
 >
->  When a [password mode](../../../ui/arkts-common-components-text-input.md#password-mode) is set, [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) do not take effect.
+> When a [password mode](../../../ui/arkts-common-components-text-input.md#password-mode) is set, [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) do not take effect.
 
 ### letterSpacing<sup>12+</sup>
 
@@ -886,7 +885,7 @@ For example, the input format for monospaced clock fonts is "ss01" on.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -906,7 +905,7 @@ For more information about the font feature, see [font-feature-settings property
 
 wordBreak(value: WordBreak)
 
-Sets the word break rule. This attribute takes effect when the inline mode of [TextInputStyle](#textinputstyle9) is set for the component, but is invalid for the placeholder text. If this API is not used, the default value is **WordBreak.BREAK_WORD**.
+Sets the word break rule. This attribute takes effect when the inline mode of [TextInputStyle](#textinputstyle9) is set for the component, but is invalid for the placeholder text. If this API is not used, the default value is [WordBreak](ts-appendix-enums.md#wordbreak11).BREAK_WORD.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -914,7 +913,7 @@ Sets the word break rule. This attribute takes effect when the inline mode of [T
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -928,11 +927,11 @@ Sets the word break rule. This attribute takes effect when the inline mode of [T
 
 textOverflow(value: TextOverflow)
 
-Sets the display mode for overflowing text. This attribute is supported only when [TextInputStyle](#textinputstyle9) is set to the inline mode in editing or non-editing state. If this API is not used, the default value is **TextOverflow.Ellipsis** for the inline mode in non-editing state and **TextOverflow.Clip** for the inline mode in editing state.
+Sets the display mode for overflowing text. This attribute is supported only when [TextInputStyle](#textinputstyle9) is set to the inline mode in editing or non-editing state. If this API is not used, the default value is [TextOverflow](ts-appendix-enums.md#textoverflow).Ellipsis for the inline mode in non-editing state and **TextOverflow.Clip** for the inline mode in editing state.
 
 Chinese text is truncated by character. English text is truncated by word. To truncate English text by letter, set **wordBreak** to **WordBreak.BREAK_ALL**.
 
-When **overflow** is set to **TextOverflow.None**, the effect is the same as **TextOverflow.Clip**.
+When **textOverflow** is set to **TextOverflow.None**, the effect is the same as **TextOverflow.Clip**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -940,13 +939,13 @@ When **overflow** is set to **TextOverflow.None**, the effect is the same as **T
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                         | Mandatory| Description                                                                                               |
 | ------ | ------------------------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------- |
 | value  | [TextOverflow](ts-appendix-enums.md#textoverflow)            | Yes  | Display mode of overflowing text.|
 
->  **NOTE** 
+>  **NOTE**  
 >   The **TextInput** component does not support the **TextOverflow.MARQUEE** mode. When the **TextOverflow.MARQUEE** mode is set, the inline mode of [TextInputStyle](#textinputstyle9) displays as **TextOverflow.Ellipsis** in non-editing state, and displays as **TextOverflow.Clip** in editing state or non-inline mode.
 >
 >  If inline mode is not set, the text displays in the default style, and any **textOverflow** setting will not take effect.
@@ -963,7 +962,7 @@ Sets the indent of the first line text. If this API is not used, the default val
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                 | Mandatory| Description                        |
 | ------ | ------------------------------------ | ---- | ---------------------------- |
@@ -1003,7 +1002,7 @@ This attribute takes effect only when used together with [minFontSize](#minfonts
 
 When the adaptive font size is used, the **fontSize** settings do not take effect.
 
-If the value of **maxFontSize** is less than or equal to 0 or is less than the value of **minFontSize**, the adaptive font sizing feature is disabled. In such cases, the [fontSize](#fontsize) attribute is used instead. If **fontSize** is not set, the default value will apply.
+If the value of **maxFontSize** is less than or equal to 0 or is less than the value of **minFontSize**, the adaptive font sizing feature is disabled. In such cases, the [fontSize](#fontsize) attribute is used instead. If **fontSize** is not explicitly set, its default value will apply.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1021,9 +1020,9 @@ If the value of **maxFontSize** is less than or equal to 0 or is less than the v
 
 heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
-Sets how the adaptive height is determined for the text in the inline style. If this API is not used, the default value is **TextHeightAdaptivePolicy.MAX_LINES_FIRST**.
+Sets how the adaptive height is determined for the text in the inline style. If this API is not used, the default value is [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10).MAX_LINES_FIRST.
 
-When this attribute is set to **TextHeightAdaptivePolicy.MAX_LINES_FIRST**, the [maxLines](#maxlines10) attribute takes precedence for adjusting the text height. If the **maxLines** setting results in a layout beyond the layout constraints, the text will shrink to a font size between [minFontSize](#minfontsize12) and [maxFontSize](#maxfontsize12) to allow for more content to be shown.
+When this attribute is set to **TextHeightAdaptivePolicy.MAX_LINES_FIRST**, the [maxLines](#maxlines10) attribute takes precedence for adjusting the text height. If the text height limited by **maxLines** exceeds the layout constraints, the text will shrink to a font size between [minFontSize](#minfontsize12) and [maxFontSize](#maxfontsize12) to allow for more content to be shown.
 
 If this attribute is set to **TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST**, the **minFontSize** attribute takes precedence for adjusting the text height. If the text can fit in one line with the **minFontSize** setting, the text will enlarge to the maximum available font size between **minFontSize** and **maxFontSize**.
 
@@ -1041,7 +1040,7 @@ When the component is in the non-inline style, the three values of **TextHeightA
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1055,7 +1054,7 @@ Sets whether to show the password. If this API is not used, the password is not 
 
 This password visibility feature takes effect only when [InputType](#inputtype) is set to **Password**, **NEW_PASSWORD**, or **NUMBER_PASSWORD**. It does not work in other modes.
 
-In the [password mode](../../../ui/arkts-common-components-text-input.md#password-mode), inconsistencies between the backend state of the text box and the frontend application's state management variables may cause abnormal behavior of the trailing icon. To avoid such issues, use the [onSecurityStateChange](#onsecuritystatechange12) callback to sync the states. For details, see [Example 1: Setting and Obtaining the Caret Position](#example-1-setting-and-obtaining-the-caret-position).
+In the [password mode](../../../ui/arkts-common-components-text-input.md#password-mode), inconsistencies between the internal state of the text box component and the application-side state management variables may cause abnormal behavior of the trailing icon. To avoid such issues, add state synchronization in the [onSecurityStateChange](#onsecuritystatechange12) callback. For details, see [Example 1: Setting and Obtaining the Caret Position](#example-1-setting-and-obtaining-the-caret-position).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1063,7 +1062,7 @@ In the [password mode](../../../ui/arkts-common-components-text-input.md#passwor
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1073,7 +1072,7 @@ In the [password mode](../../../ui/arkts-common-components-text-input.md#passwor
 
 lineBreakStrategy(strategy: LineBreakStrategy)
 
-Sets the line break rule. This attribute takes effect when **wordBreak** is not set to **BREAK_ALL**. Hyphens are not supported. If this API is not used, the default value is **LineBreakStrategy.GREEDY**.
+Sets the line break rule. This attribute takes effect when **wordBreak** is not set to **BREAK_ALL**. Hyphens are not supported. If this API is not used, the default value is [LineBreakStrategy](ts-appendix-enums.md#linebreakstrategy12).GREEDY.
 
 This API is applicable to scenarios where the text line breaking effect needs to be optimized: **LineBreakStrategy.GREEDY** is suitable for fast line breaks that prioritize filling each line. **LineBreakStrategy.HIGH_QUALITY** is suitable for typesetting that aims for a better visual effect. **LineBreakStrategy.BALANCED** is suitable for layouts that require even distribution of content across lines.
 
@@ -1083,11 +1082,11 @@ This API is applicable to scenarios where the text line breaking effect needs to
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| strategy | [LineBreakStrategy](ts-appendix-enums.md#linebreakstrategy12) | Yes  | Line break rule.<br>**LineBreakStrategy.GREEDY** indicates greedy line breaking, which preferentially fills each line. **LineBreakStrategy.HIGH_QUALITY** indicates high-quality line breaking, which balances the line length. **LineBreakStrategy.BALANCED** indicates balanced line breaking, which optimizes the layout.<br>**NOTE**<br>This attribute takes effect only when the inline mode of [TextInputStyle](#textinputstyle9) is set.|
+| strategy | [LineBreakStrategy](ts-appendix-enums.md#linebreakstrategy12) | Yes | Line break rule.<br>**LineBreakStrategy.GREEDY** indicates greedy line breaking, which preferentially fills each line. **LineBreakStrategy.HIGH_QUALITY** indicates high-quality line breaking, which fills the line as much as possible on the basis of **BALANCED**. **LineBreakStrategy.BALANCED** indicates balanced line breaking, which makes the width of each line as equal as possible without breaking words.<br>**NOTE**<br>This attribute takes effect only when the inline mode of [TextInputStyle](#textinputstyle9) is set. |
 
 ### editMenuOptions<sup>12+</sup>
 
@@ -1103,11 +1102,11 @@ When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | Yes  | Extended options of the custom menu.|
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | Yes   | Extended options of the custom menu. |
 
 ### enablePreviewText<sup>12+</sup>
 
@@ -1123,15 +1122,15 @@ The preview content is defined as a temporary, uncommitted input state. Currentl
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
 | enable | boolean | Yes  | Whether to enable preview text.<br>**true**: Preview text is enabled. **false**: Preview text is disabled.|
 
->  **NOTE**
+> **NOTE**
 >
->  Preview text represents a temporary, uncommitted input state. This feature requires support from the input method with pre-commit text functionality enabled. During text entry, when candidate words have not been confirmed yet, the text box displays marked text in a provisional state. For example, when users enter Chinese using Pinyin input, the Pinyin letters appear in the input box before a word is selected from the candidate word list. This intermediate state constitutes preview text.
+> Preview text represents a temporary, uncommitted input state. This feature requires support from the input method with pre-commit text functionality enabled. During text entry, when candidate words have not been confirmed yet, the input box displays marked text in a provisional state. For example, when typing Chinese using Pinyin input, the Pinyin letters appear in the input box before selecting from the candidate word list. This intermediate state constitutes preview text.
 
 ### enableHapticFeedback<sup>13+</sup>
 
@@ -1155,7 +1154,7 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
@@ -1165,7 +1164,7 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 autoCapitalizationMode(mode: AutoCapitalizationMode)
 
-Sets the auto-capitalization text mode. This API provides the capability, but actual implementation depends on the input method application. If this API is not used, the auto-capitalization effect is not generated by default. Actual implementation depends on the input method application.
+Sets the text auto-capitalization mode. This API provides the capability, but actual implementation depends on the input method application. If this API is not used, the auto-capitalization effect is not generated by default.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -1183,7 +1182,7 @@ Sets the auto-capitalization text mode. This API provides the capability, but ac
 
 keyboardAppearance(appearance: Optional\<KeyboardAppearance>)
 
-Sets the keyboard appearance for the text box. This setting takes effect only after input method adaptation. For details, see [Immersive Mode of the Input Method Application](../../../inputmethod/inputmethod-immersive-mode-guide.md). If this API is not used, the default value is **KeyboardAppearance.NONE_IMMERSIVE**.
+Sets the keyboard appearance for the text box. This setting takes effect only after input method adaptation. For details, see [Immersive Mode of the Input Method Application](../../../inputmethod/inputmethod-immersive-mode-guide.md). If this API is not used, the default value is [KeyboardAppearance](ts-text-common.md#keyboardappearance15).NONE_IMMERSIVE.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -1213,7 +1212,7 @@ Sets the text stroke width. If this API is not used, the default value **0** is 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes  | Text stroke width. If the **unit** attribute of the **LengthMetrics** object is set to **LengthUnit.PERCENT**, the current setting does not take effect and the default value is used.<br>Values < 0: solid text.<br>Values > 0: outlined text.|
+| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes   | Text stroke width.<br>Values < 0: solid text. Values > 0: outlined text. |
 
 ### strokeColor<sup>20+</sup>
 
@@ -1281,7 +1280,7 @@ Sets the minimum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -1299,11 +1298,11 @@ Sets the maximum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number \| [Resource](ts-types.md#resource)> | Yes  | Maximum font scale factor for text. The **undefined** type is supported.<br>Value range: [1, +∞)<br>**NOTE**<br>Values less than 1 are treated as **1**. Invalid values are not applied by default.<br>After the **maxFontScale** attribute is set, the error message set by **showError** can be enlarged to a maximum of twice the original size.<br>Before use, you need to configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) and [app.json5](../../../quick-start/app-configuration-file.md) files in the project. For details, see [Example 18: Setting the Minimum and Maximum Font Scale Factors](#example-18-setting-the-minimum-and-maximum-font-scale-factors).|
+| scale  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number \| [Resource](ts-types.md#resource)> | Yes   | Maximum font scale factor for text. The **undefined** type is supported.<br>Value range: [1, +∞)<br>**NOTE** <br>Values less than 1 are treated as **1**. Invalid values are not applied by default.<br>After the **maxFontScale** attribute is set, the text set by **showError** can be enlarged to a maximum of twice the original size (even if the value of **maxFontScale** is greater than 2).<br>Before use, you need to configure the [configuration.json](../../../quick-start/app-configuration-file.md#configuration) and [app.json5](../../../quick-start/app-configuration-file.md) files in the project. For details, see [Example 18: Setting the Minimum and Maximum Font Scale Factors](#example-18-setting-the-minimum-and-maximum-font-scale-factors). |
 
 ### cancelButton<sup>18+</sup>
 
@@ -1317,7 +1316,7 @@ Sets the style of the cancel button on the right. Only symbol-type icons are sup
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1327,9 +1326,9 @@ Sets the style of the cancel button on the right. Only symbol-type icons are sup
 
 ellipsisMode(mode: Optional\<EllipsisMode>)
 
-Sets the ellipsis position. The **ellipsisMode** attribute takes effect only in inline mode of [TextInputStyle](#textinputstyle9) and must be used together with [textOverflow](#textoverflow12) set to **TextOverflow.Ellipsis**. If **ellipsisMode** is set independently, it does not take effect. If this API is not used, the default value is **EllipsisMode.END**.
+Sets the ellipsis position. The **ellipsisMode** attribute takes effect only in inline mode of [TextInputStyle](#textinputstyle9) and must be used together with [textOverflow](#textoverflow12) set to **TextOverflow.Ellipsis**. If **ellipsisMode** is set independently, it does not take effect. If this API is not used, the default value is [EllipsisMode](ts-appendix-enums.md#ellipsismode11).END.
 
-This attribute works normally in the non-editing state. In the editing state, **EllipsisMode.START** and **EllipsisMode.CENTER** take effect only when **maxLines** is set to **1**, while **EllipsisMode.END**, **EllipsisMode.MULTILINE_START**, and **EllipsisMode.MULTILINE_CENTER** take effect normally.
+This attribute works normally in the non-editing state. In the editing state, **EllipsisMode.START** and **EllipsisMode.CENTER** take effect only when **maxLines** is set to **1**, while **EllipsisMode.END** takes effect normally. **EllipsisMode.MULTILINE_START** and **EllipsisMode.MULTILINE_CENTER** are supported since API version 24 and take effect normally.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -1337,7 +1336,7 @@ This attribute works normally in the non-editing state. In the editing state, **
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                               | Mandatory| Description                                     |
 | ------ | --------------------------------------------------- | ---- | ----------------------------------------- |
@@ -1355,7 +1354,7 @@ Sets whether to enable the autofill animation. If this API is not used, the defa
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -1405,7 +1404,7 @@ Sets whether to enable leading punctuation compression. If this API is not used,
 
 orphanCharOptimization(enabled: Optional\<boolean>)
 
-Sets whether to enable orphan character optimization during text typesetting. If this attribute is not set, orphan character optimization is disabled by default.
+Sets whether to enable orphan character optimization during text typesetting. If this API is not used, orphan character optimization is disabled by default.
 
 When enabled, it adjusts line breaks to avoid orphan characters (the first character in the last line of a paragraph) as much as possible, improving the text layout. This feature takes effect only when **wordBreak** is not set to **BREAK_ALL** and the value of [locale](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle) of the first [TextStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle) in the text to be typeset is **"zh-Hans"** or **"zh-Hant"**.
 
@@ -1419,7 +1418,7 @@ When enabled, it adjusts line breaks to avoid orphan characters (the first chara
 
 | Name          | Type            | Mandatory| Description                                           |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| enabled         | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to enable orphan character optimization for the last line of the paragraph.<br>**true**: Orphan character optimization is enabled. **false**: Orphan character optimization is disabled.<br>When the value is **undefined** or **null**, orphan character optimization is disabled.<br>Orphan character optimization takes effect only when **wordBreak** is not set to **BREAK_ALL** and the value of **locale** of the first **TextStyle** in the text to be typeset is **"zh-Hans"** or **"zh-Hant"**.|
+| enabled         | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable orphan character optimization for the last line of the paragraph.<br>**true**: enable orphan character optimization. **false**: disable orphan character optimization.<br>When the value is **undefined** or **null**, orphan character optimization is disabled.<br>Orphan character optimization takes effect only when **wordBreak** is not set to **BREAK_ALL** and the value of **locale** of the first **TextStyle** in the text to be typeset is **"zh-Hans"** or **"zh-Hant"**. |
 
 ### strokeJoinStyle
 
@@ -1439,7 +1438,7 @@ Defines the stroke join style of the text. This parameter is valid only when **s
 
 | Name          | Type            | Mandatory| Description                                           |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| strokeJoinStyle         | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | Yes| Defines the stroke join style of the text. This parameter is valid only when **strokeWidth** is used to set the text stroke.<br>If the value is **undefined**, the value **StrokeJoinStyle.MITER_JOIN** is used. For details, see [StrokeJoinStyle](ts-text-common.md#strokejoinstyle). The stroke join style is a sharp angle.|
+| strokeJoinStyle         | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | Yes | Stroke join style of the text. This parameter is valid only when **strokeWidth** is used to set the text stroke.<br>If the value is **undefined**, the value **StrokeJoinStyle.MITER_JOIN** is used. For details, see [StrokeJoinStyle](ts-text-common.md#strokejoinstyle). The stroke join style is a sharp angle. |
 
 ### shaderStyle
 
@@ -1491,7 +1490,17 @@ Sets whether to enable punctuation hanging at line ends. If this API is not used
 
 includeFontPadding(include: Optional\<boolean>)
 
-Sets whether to add spacing to the first and last lines to avoid text truncation. If this attribute is not set, no spacing is added by default.
+Sets whether to add spacing to the first and last lines to avoid text truncation. If this API is not used, spacing is not added by default.
+
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+```json
+"metadata": [
+  {
+    "name": "configTextStyleOptimizeFlagInArkUI",
+    "value": "true"
+  }
+]
+```
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -1509,7 +1518,17 @@ Sets whether to add spacing to the first and last lines to avoid text truncation
 
 fallbackLineSpacing(enabled: Optional\<boolean>)
 
-Adapts the line height to the actual text height for overlapped multi-line text. This API takes effect only when the line height is less than the actual text height. If this API is not set, the line height does not adapt to the actual text height by default.
+Adapts the line height to the actual text height for overlapped multi-line text. This API takes effect only when the line height is less than the actual text height. If this API is not used, the line height does not adapt to the actual text height by default.
+
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+```json
+"metadata": [
+  {
+    "name": "configTextStyleOptimizeFlagInArkUI",
+    "value": "true"
+  }
+]
+```
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -1535,7 +1554,7 @@ Sets the drag preview style for text being dragged in the text box.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------ | ---- | ---------------------------------------------------------- |
@@ -1554,12 +1573,12 @@ Sets the single-line text box type.
 | Number                        | 2 | Digit input mode.<br>Negative numbers and decimals are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | PhoneNumber<sup>9+</sup>      | 3 | Phone number input mode.<br>In this mode, the following characters are allowed: digits, spaces, plus signs (+), hyphens (-), asterisks (*), and number signs (#), opening parentheses ((), and closing parenthesis ()); the length is not limited.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | Email                         | 5 | Email address input mode.<br>This mode accepts only digits, letters, underscores (_), dots (.), and the following special characters: ! # $ % & ' " * + - / = ? ^ ` \{ \| \} ~ @. The at sign (@) can appear only once. The email address must comply with the following basic format: The part before the at sign (@) is the username, and the part after the at sign (@) is the domain name.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| Password                      | 7 | Password input mode.<br>The entered text is briefly displayed before turning to dots by default. Since API version 12, the entered text is directly displayed as dots on PCs and 2-in-1 devices.<br>The eye icon at the end of the input box is hidden by default on TV devices, and shown by default on other devices.<br>In password input mode, the [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) attributes do not take effect.<br>If Password Vault is enabled, autofill is available for the username and password.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| NUMBER_PASSWORD<sup>11+</sup> | 8 | Numeric password input mode.<br>The entered text is briefly displayed before turning to dots by default. Since API version 12, the entered text is directly displayed as dots on PCs and 2-in-1 devices.<br>The eye icon at the end of the input box is hidden by default on TV devices, and shown by default on other devices.<br>In password input mode, the [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) attributes do not take effect. If Password Vault is enabled, autofill is available for the username and password.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
+| Password                      | 7 | Password input mode.<br>The entered text is briefly displayed before turning to dots by default. Since API version 12, the entered text is directly displayed as dots on PCs/2-in-1 devices.<br>The password visibility switching icon at the end of the input box is hidden by default on TV devices, and shown by default on other devices.<br>In password input mode, the [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) attributes do not take effect.<br>If Password Vault is enabled, auto-saving and autofill are available for the username and password.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| NUMBER_PASSWORD<sup>11+</sup> | 8 | Numeric password input mode.<br>The entered text is briefly displayed before turning to dots by default. Since API version 12, the entered text is directly displayed as dots on PCs/2-in-1 devices.<br>The password visibility switching icon at the end of the input box is hidden by default on TV devices, and shown by default on other devices.<br>In password input mode, the [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) attributes do not take effect. If Password Vault is enabled, auto-saving and autofill are available for the username and password.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model. |
 | USER_NAME<sup>11+</sup>       | 10 | User name input mode with no special restrictions.<br>When the password vault is enabled, the user name can be automatically saved and autofilled. This mode works with [InputType.Password](#inputtype), [InputType.NUMBER_PASSWORD](#inputtype), and [InputType.NEW_PASSWORD](#inputtype) to autofill the user name and password.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
-| NEW_PASSWORD<sup>11+</sup>    | 11 | New password input mode.<br>The entered text is briefly displayed before turning to dots by default. Since API version 12, the entered text is directly displayed as dots on PCs and 2-in-1 devices.<br>The eye icon at the end of the input box is hidden by default on TV devices, and shown by default on other devices.<br>In password input mode, the [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) attributes do not take effect. If Password Vault is enabled, a new password can be automatically generated.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
-| NUMBER_DECIMAL<sup>11+</sup>  | 12 | Number input mode with a decimal point.<br>The value can contain digits and only one decimal point. Negative numbers (including negative integers and negative decimals) are not supported. To support negative number input, use the [inputFilter](#inputfilter8) attribute to filter out negative numbers.<br>**Atomic service API**: This API can be used in atomic services since API version 11.<br>**Model restriction**: This API can be used only in the stage model.|
-| URL<sup>12+</sup>  | 13 | URL input mode with no special restrictions.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
+| NEW_PASSWORD<sup>11+</sup>    | 11 | New password input mode.<br>The entered text is briefly displayed before turning to dots by default. Since API version 12, the entered text is directly displayed as dots on PCs/2-in-1 devices.<br>The password visibility switching icon at the end of the input box is hidden by default on TV devices, and shown by default on other devices.<br>In password input mode, the [decoration](#decoration12), [showUnderline](#showunderline10), [lineHeight](#lineheight12), and [fontFeature](#fontfeature12) attributes do not take effect. If Password Vault is enabled, a new password can be automatically generated.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model. |
+| NUMBER_DECIMAL<sup>11+</sup>  | 12 | Number input mode with a decimal point.<br>The value can contain digits and only one decimal point. Negative numbers (including negative integers and negative decimals) are not supported. To support negative number input, use the [inputFilter](#inputfilter8) attribute to set a filter rule that allows the minus sign.<br>**Atomic service API**: This API can be used in atomic services since API version 11.<br>**Model restriction**: This API can be used only in the stage model. |
+| URL<sup>12+</sup>  | 13 | URL input mode with no special restrictions.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model. |
 | ONE_TIME_CODE<sup>20+</sup>  | 14 | One-time code (verification code) input mode with no special restrictions. In this mode, the system input method is started by default after the component is focused.<br>**Atomic service API**: This API can be used in atomic services since API version 20.<br>**Model restriction**: This API can be used only in the stage model.|
 
 ## ContentType<sup>12+</sup>
@@ -1616,7 +1635,7 @@ Enumerates the content types for autofill.
 | Name   |  Value| Description                                                        |
 | ------- | --- | ------------------------------------------------------------ |
 | Default | - | Default style. The caret width is fixed at 1.5 vp, and the caret height is subject to the highlight height and font size of the selected text.|
-| Inline  | - | Inline style, also known as inline mode. The highlight height of the selected text is the same as the height of the text box.<br>This style is used in scenarios where editing and non-editing states are obvious, for example, renaming in the file list view.<br>The **showError** attribute is not supported for this style.<br>The **showCounter** attribute is not supported. The character counter is not displayed in inline style.<br>This style does not allow for text dragging and dropping.|
+| Inline  | - | Inline style, also known as inline mode. The highlight height of the selected text is the same as the height of the text box.<br>This style is used in scenarios where editing and non-editing states are obvious, for example, renaming in the file list view.<br>The **showError** attribute is not supported for this style.<br>The **showCounter** attribute is not supported. The character counter is not displayed in inline style.<br>This style does not allow for text dragging and dropping. |
 
 ## PasswordIcon<sup>10+</sup>
 
@@ -1628,8 +1647,8 @@ Enumerates the content types for autofill.
 
 | Name| Type | Read-Only| Optional  | Description|
 | ---- | ----- | ---- | ---- |---- |
-| onIconSrc  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | No| Yes  | Displays the icon when the password is toggled to visible in the password input mode. By default, the system-provided icon is used.<br>The string type can be used to load network images and local images.<br>Network images support the HTTP or HTTPS URL format. Local images support the application resource path format.|
-| offIconSrc | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | No   | Yes| Displays the icon when the password is toggled to hidden in the password input mode. By default, the system-provided icon is used.<br>The string type can be used to load network images and local images.<br>Network images support the HTTP or HTTPS URL format. Local images support the application resource path format.|
+| onIconSrc  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | No | Yes   | Displays the icon when the password is visible in the password input mode. It can be used to switch the password visibility. By default, the system-provided icon is used.<br>The string type can be used to load network images and local images.<br>Network images support the HTTP or HTTPS URL format. Local images support the application resource path format. |
+| offIconSrc | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | No    | Yes | Displays the icon when the password is hidden in the password input mode. It can be used to switch the password visibility. By default, the system-provided icon is used.<br>The string type can be used to load network images and local images.<br>Network images support the HTTP or HTTPS URL format. Local images support the application resource path format. |
 
 ## EnterKeyType
 
@@ -1670,7 +1689,7 @@ In this callback, if caret operations are performed, you must adjust the caret l
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                |
 | ------ | ------ | ---- | -------------------- |
@@ -1680,15 +1699,15 @@ In this callback, if caret operations are performed, you must adjust the caret l
 
 onSubmit(callback: OnSubmitCallback)
 
-Triggered when the Enter key on the keyboard is pressed for submission.
+Triggered when the Enter key on the keyboard is pressed.
 
-On non-TV devices, the input box loses focus and the keyboard is dismissed by default when the Enter key is pressed. You can configure whether to dismiss the keyboard in **OnSubmitCallback**. For details, see [Example 2: Setting Underlines](#example-2-setting-underlines).
+On non-TV devices, the input box loses focus and the keyboard is dismissed by default when the Enter key is pressed. You can configure whether to dismiss the keyboard in the [OnSubmitCallback](#onsubmitcallback18) callback. For details, see [Example 2: Setting Underlines](#example-2-setting-underlines).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name             | Type                                            | Mandatory| Description                                                        |
 | ------------------- | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1706,7 +1725,7 @@ Triggered when the input status changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description                |
 | --------- | ------- | ---- | -------------------- |
@@ -1722,7 +1741,7 @@ Triggered when the input status changes. The text box is in the editing state wh
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description                |
 | --------- | ------- | ---- | -------------------- |
@@ -1738,7 +1757,7 @@ Triggered when a copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description            |
 | --------- | ------- | ---- | ---------------- |
@@ -1765,7 +1784,7 @@ Triggered before the copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1781,7 +1800,7 @@ Triggered when a cut operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description            |
 | --------- | ------- | ---- | ---------------- |
@@ -1808,11 +1827,11 @@ Triggered before the cut operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
-| callback  | Callback\<string, boolean> | Yes  | Callback invoked before the cut operation. If the callback is the string type, the value indicates the text content to be cut. If the callback parameter is of the boolean type, it indicates whether the selected text can be cut. The value **true** indicates that the text can be cut and the cut operation is performed normally. The value **false** indicates that the text cannot be cut and the cut operation is intercepted. In this case, the text will not be cut to the clipboard or deleted from the text box.|
+| callback  | Callback\<string, boolean> | Yes   | Callback invoked before the cut operation. If the callback is the string type, the value indicates the text content to be cut. If the callback parameter is of the boolean type, it indicates whether the selected text can be cut. The value **true** indicates that the text can be cut and the cut operation is performed normally. The value **false** indicates that the text cannot be cut and the cut operation is intercepted. In this case, the text will not be copied to the clipboard or deleted from the text box. |
 
 ### onPaste<sup>8+</sup>
 
@@ -1824,7 +1843,8 @@ Triggered when a paste operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
+
 | Name             | Type                                                        | Mandatory| Description                  |
 | ------------------- | ------------------------------------------------------------ | ---- | ---------------------- |
 | callback | [OnPasteCallback](#onpastecallback18)       | Yes  | Callback used to return the pasted text content.|
@@ -1841,7 +1861,7 @@ Triggered when the text selection changes or the caret position changes during e
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type  | Mandatory| Description                                   |
 | -------------- | ------ | ---- | --------------------------------------- |
@@ -1859,7 +1879,7 @@ Triggered when the text content is scrolled.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type  | Mandatory| Description                              |
 | ------------ | ------ | ---- | ---------------------------------- |
@@ -1881,7 +1901,7 @@ Triggered when the password visibility state is toggled.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type  | Mandatory| Description                              |
 | ------------ | ------ | ---- | ---------------------------------- |
@@ -1938,7 +1958,7 @@ Triggered when text is about to be deleted.
 
 > **NOTE**
 >
-> - Clicking the deletion button does not trigger the **onWillDelete** callback.
+> - Clicking the clear button does not trigger the **onWillDelete** callback.
 > - **onWillDelete** and **onDidDelete** form the **will/did** time sequence mode:
 >   - **onWillDelete** is triggered before the deletion operation. You can return **false** to intercept the deletion operation. If **true** is returned, the deletion is allowed and **onDidDelete** is triggered.
 >   - **onDidDelete** is triggered after the deletion is complete and cannot be intercepted.
@@ -2074,6 +2094,7 @@ Sets the position of the caret. If the value is less than 0, the value **0** is 
 | Name  | Type  | Mandatory  | Description |
 | ----- | ------ | ---- | ------ |
 | value | number | Yes   | Length from the start of the string to the position where the caret is located.|
+
 ### setTextSelection<sup>10+</sup>
 
 setTextSelection(selectionStart:&nbsp;number, selectionEnd:&nbsp;number, options?:&nbsp;SelectionOptions): void
@@ -2090,17 +2111,17 @@ Sets the text selection area, which will be highlighted.
 
 | Name | Type  | Mandatory  | Description |
 | ------- | ------ | ---- | ----- |
-| selectionStart | number | Yes   | Start position of the text selection range. The start position of text in the text box is 0. If **selectionStart** is less than 0, it is handled as **0**. If **selectionStart** exceeds the text length, it is clamped to the text length.|
+| selectionStart | number | Yes | Start position of the text selection range. The start position of text in the text box is 0. If the value of **selectionStart** is less than 0, it is handled as **0**. If the value of **selectionStart** exceeds the text length, it is clamped to the text length. |
 | selectionEnd   | number | Yes   | End position of the text selection range. If **selectionEnd** is less than 0, it is handled as **0**. If **selectionEnd** exceeds the text length, it is clamped to the text length.|
 | options<sup>12+</sup>   | [SelectionOptions](ts-universal-attributes-text-style.md#selectionoptions12) | No   | Configuration options when the text is selected, which are used to control the display policy of the text selection menu.<br>The configuration items include **menuPolicy**, which specifies the menu display mode. The value **MenuPolicy.DEFAULT** indicates that the menu is displayed based on the default system behavior. The value **MenuPolicy.SHOW** indicates that the menu is forcibly displayed. The value **MenuPolicy.HIDE** indicates that the menu is forcibly hidden.<br>Default value: **MenuPolicy.DEFAULT**<br>This parameter can be used in atomic services since API version 12.|
 
->  **NOTE**
+> **NOTE**
 >
->  If **selectionStart** or **selectionEnd** is set to **undefined**, the value **0** will be used.
+> If **selectionStart** or **selectionEnd** is set to **undefined**, the value **0** will be used.
 >
->  If **selectionMenuHidden** is set to **true** or a 2-in-1 device is used, calling **setTextSelection** does not display the text selection menu even when **options** is set to **MenuPolicy.SHOW**.
+> If **selectionMenuHidden** is set to **true** or a 2-in-1 device is used, calling **setTextSelection** does not display the text selection menu even when **options** is set to **MenuPolicy.SHOW**.
 >
->  When an emoji is truncated by the text selection range, it will be selected if its start position lies within the range.
+> When an emoji is truncated by the text selection range, it will be selected if its start position lies within the range.
 
 ### stopEditing<sup>10+</sup>
 
@@ -2194,7 +2215,7 @@ Defines the callback for submission.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name             | Type                                            | Mandatory| Description                                                        |
 | ------------------- | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -2213,7 +2234,7 @@ Defines the callback for text selection changes or caret position changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type  | Mandatory| Description                                   |
 | -------------- | ------ | ---- | --------------------------------------- |
@@ -2232,7 +2253,7 @@ Defines the callback for text content scrolling.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type  | Mandatory| Description                              |
 | ------------ | ------ | ---- | ---------------------------------- |
@@ -2243,7 +2264,7 @@ Defines the callback for text content scrolling.
 
 ### Example 1: Setting and Obtaining the Caret Position
 
-This example demonstrates how to set and obtain the caret position using [controller](#textinputcontroller8), available since API version 8. You can use **!!** to implement two-way data binding for the **text** parameter, available since API version 18.
+This example demonstrates how to set the caret position using [controller](#textinputcontroller8), available since API version 8, and to obtain the caret position using [getCaretOffset](ts-universal-attributes-text-style.md#getcaretoffset11), available since API version 11. You can use **!!** to implement two-way data binding for the text parameter, available since API version 18.
 
 ```ts
 // xxx.ets
@@ -2552,7 +2573,7 @@ struct TextInputExample {
         .showCounter(true,
           { thresholdPercentage: 50, highlightBorder: true })
           // The character counter is in this format: Number of characters that have been entered/Maximum number of characters allowed, which is specified by maxLength().
-          // The character counter is displayed when the number of characters that have been entered is greater than or equal to the maximum number of characters multiplied by 50% (threshold percentage).
+          // The character counter is displayed when the number of characters that have been entered exceeds the maximum number of characters multiplied by 50% (threshold percentage).
           // When highlightBorder is set to false, the text box border does not turn red when the input exceeds the maximum character limit. The default value is true.
         .onChange((value: string) => {
           this.text = value;
@@ -2621,41 +2642,43 @@ struct TextInputExample {
     let befNumberNoSpace: string = this.removeSpace(this.text);
     this.actualCh = 0;
     if (befNumberNoSpace.length < this.telNumberNoSpace.length) { // Insertion scenario
-      for (let i = 0; i < this.lastCaretPosition; i++) {
-        if (this.text[i] != ' ') {
+      this.text.substring(0, this.lastCaretPosition).split('').forEach((ch: string) => {
+        if (ch != ' ') {
           this.actualCh += 1;
         }
-      }
+      })
       this.actualCh += this.telNumberNoSpace.length - befNumberNoSpace.length;
       console.info('actualCh: ' + this.actualCh);
-      for (let i = 0; i < nextText.length; i++) {
-        if (nextText[i] != ' ') {
+      nextText.split('').some((ch: string, i: number) => {
+        if (ch != ' ') {
           this.actualCh -= 1;
           if (this.actualCh <= 0) {
             this.nextCaret = i + 1;
-            break;
+            return true;
           }
         }
-      }
+        return false;
+      })
     } else if (befNumberNoSpace.length > this.telNumberNoSpace.length) { // Deletion scenario
       if (this.lastCaretPosition === this.text.length) {
         console.info('Caret at last, no need to change');
       } else if (this.lastCaretPosition === this.lastCaretPositionEnd) {
         // Scenario where the backspace key on the keyboard is used to delete characters one by one
-        for (let i = this.lastCaretPosition; i < this.text.length; i++) {
-          if (this.text[i] != ' ') {
+        this.text.substring(this.lastCaretPosition).split('').forEach((ch: string) => {
+          if (ch != ' ') {
             this.actualCh += 1;
           }
-        }
-        for (let i = nextText.length - 1; i >= 0; i--) {
-          if (nextText[i] != ' ') {
+        })
+        nextText.split('').reverse().some((ch: string, reversedI: number) => {
+          if (ch != ' ') {
             this.actualCh -= 1;
             if (this.actualCh <= 0) {
-              this.nextCaret = i;
-              break;
+              this.nextCaret = nextText.length - 1 - reversedI;
+              return true;
             }
           }
-        }
+          return false;
+        })
       } else {
         // When cutting or selecting text with a handle to delete multiple characters at once
         this.nextCaret = this.lastCaretPosition; // Maintain the caret position.
@@ -2711,6 +2734,7 @@ struct TextInputExample {
   }
 }
 ```
+
 ![phone_example](figures/phone_number.PNG)
 
 ### Example 7: Setting Text Wrapping Rules
@@ -2853,7 +2877,7 @@ struct TextInputExample {
 
 ### Example 10: Setting Custom Keyboard Avoidance
 
-This example implements the custom keyboard avoidance effect by configuring the [KeyboardOptions](ts-basic-components-richeditor.md#keyboardoptions12) API (available since API version 12) through the [customKeyboard](#customkeyboard10) attribute (available since API version 10).
+This example implements the custom keyboard avoidance effect by configuring the [KeyboardOptions](ts-basic-components-richeditor.md#keyboardoptions12) parameters (available since API version 12) through the [customKeyboard](#customkeyboard10) attribute (available since API version 10).
 
 ```ts
 // xxx.ets
@@ -3019,7 +3043,9 @@ struct TextInputExample {
 ![textInputLineBreakStrategy](figures/textInputLineBreakStrategy.gif)
 
 ### Example 13: Setting Insert and Delete Callbacks
-This example implements the text insertion and deletion effects using the [onWillInsert](#onwillinsert12), [onDidInsert](#ondidinsert12), [onWillDelete](#onwilldelete12), and [onDidDelete](#ondiddelete12) APIs, available since API version 12.
+
+This example implements the text insertion and deletion effects using the [onWillInsert](#onwillinsert12), [onDidInsert](#ondidinsert12), [onWillDelete](#onwilldelete12), and [onDidDelete](#ondiddelete12) APIs, available since API version 12. In addition, the [onWillChange](#onwillchange15) API, available since API version 15, is used to display detailed information about the text content to be changed.
+
 ```ts
 // xxx.ets
 @Entry
@@ -3097,7 +3123,8 @@ struct TextInputExample {
     // Replace $r('app.media.startIcon') with the image resource file you use.
     // TextMenuItemId.autoFill is supported since API version 23.
     const idsToFilter: TextMenuItemId[] = [
-      TextMenuItemId.autoFill
+      TextMenuItemId.autoFill,
+      TextMenuItemId.AI_WRITER
     ]
     const items = menuItems.filter(item => !idsToFilter.some(id => id.equals(item.id)))
     let item1: TextMenuItem = {
@@ -3165,19 +3192,16 @@ struct TextInputExample {
   }
 }
 ```
-
-<!--RP4-->
-![textInputEditMenuOptions](figures/textInputEditMenuOptions.png)
-<!--RP4End-->
+![textInputEditMenuOptions](figures/textInputEditMenuOptions-2.gif)
 
 ### Example 15: Setting a Symbol-Type Cancel Button
 
 This example demonstrates how to set the style of the symbol-type cancel button on the right side within the text box using the [cancelButton](#cancelbutton18) attribute, available from API version 18.
 
 ```ts
+// xxx.ets
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 
-// xxx.ets
 @Entry
 @Component
 struct TextInputExample {
@@ -3269,7 +3293,7 @@ struct EllipsisModeExample {
 
 ### Example 17: Implementing Callbacks for Input Status Changes and More
 
-This example uses the [onEditChange](#oneditchange8), [onCopy](#oncopy8), [onCut](#oncut8), [onPaste](#onpaste8) (available since API version 8), [onContentScroll](#oncontentscroll10) (available from API version 10), [onWillCopy](#onwillcopy), and [onWillCut](#onwillcut) callbacks to monitor the input status change, implement copy, cut, paste, and content scrolling effects, and disable system copy/cut features. In addition, you can set the [selectAll](#selectall11) (available from API version 11) attribute to select all text in the text box in the initial state.
+Since API version 8, this example shows how to use the [onEditChange](#oneditchange8), [onCopy](#oncopy8), [onCut](#oncut8), [onPaste](#onpaste8), [onContentScroll](#oncontentscroll10) (available since API version 10), [onWillCopy](#onwillcopy), and [onWillCut](#onwillcut) APIs to implement callbacks for monitoring the input status change, implementing copying, cutting, pasting, and text content scrolling in the input box, and disabling system copy/cut features. In addition, the code uses the [selectedBackgroundColor](#selectedbackgroundcolor10), [caretStyle](#caretstyle10), [caretPosition](#caretposition10), [selectionMenuHidden](#selectionmenuhidden10), and [enableKeyboardOnFocus](#enablekeyboardonfocus10) attributes (all available since API version 10), and can control whether all text is selected in the initial state of the input box by setting the [selectAll](#selectall11) attribute (available since API version 11).
 
 The [onWillCopy](#onwillcopy) and [onWillCut](#onwillcut) APIs are added since API version 26.0.0.
 
@@ -3390,7 +3414,7 @@ struct TextInputExample {
 
 ### Example 18: Setting the Minimum and Maximum Font Scale Factors
 
-This example demonstrates how to set the minimum and maximum font scale factors using [minFontScale](#minfontscale18) and [maxFontScale](#maxfontscale18), available since API version 18.<!--Del--> (This example uses system APIs. The application type needs to be adjusted to a system application. For details, see [Available APIs](../../../reference/development-intro-api.md#available-apis).)<!--DelEnd-->
+This example demonstrates how to set the minimum and maximum font scale factors using [minFontScale](#minfontscale18) and [maxFontScale](#maxfontscale18), , available since API version 18.
 <!--code_no_check-->
 ```json5
 // Enable application font scaling to follow system settings.
@@ -3419,74 +3443,30 @@ This example demonstrates how to set the minimum and maximum font scale factors 
   }
 }
 ```
-<!--RP3-->
 <!--code_no_check-->
 ```ts
 // xxx.ets
-import { abilityManager, Configuration } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
 @Entry
 @Component
 struct TextInputExample {
-  @State currentFontSizeScale: number = 1;
   @State minFontScale: number = 0.85;
   @State maxFontScale: number = 2;
-
-  // Set the font size.
-  async setFontScale(scale: number): Promise<void> {
-    let configInit: Configuration = {
-      fontSizeScale: scale
-    };
-    // Update system font scaling.
-    // Add the ohos.permission.UPDATE_CONFIGURATION permission to the requestPermissions field in the module.json5 file of the project.
-    abilityManager.updateConfiguration(configInit, (err: BusinessError) => {
-      if (err) {
-        console.error(`Failed to update configuration. Code: ${err.code}, message: ${err.message}`);
-      } else {
-        this.currentFontSizeScale = scale;
-        console.info('updateConfiguration success.');
-      }
-    });
-  }
 
   build() {
     Column() {
       Column({ space: 30 }) {
         Text('Use minFontScale and maxFontScale to adjust the maximum and minimum font scale factors of the text display.')
         TextInput({
-          placeholder: 'The text area can hold an unlimited amount of text. input your word...',
+          placeholder: 'input your word...',
           text: 'Use minFontScale and maxFontScale to adjust the maximum and minimum font scale factors of the text display.'
         })
           .minFontScale(this.minFontScale) // Set the minimum font scale factor. If the parameter is set to undefined, the default scale factor is used.
           .maxFontScale(this.maxFontScale) // Set the maximum font scale factor. If the parameter is set to undefined, the default scale factor is used.
       }.width('100%')
-      // The following buttons are used only to adjust the font size and are not displayed in the example.
-      Column() {
-        Row() {
-          Button('1x').onClick(() => {
-            this.setFontScale(1);
-          }).margin(10)
-          Button('1.75x').onClick(() => {
-            this.setFontScale(1.75);
-          }).margin(10)
-        }
-
-        Row() {
-          Button('2x').onClick(() => {
-            this.setFontScale(2);
-          }).margin(10)
-          Button('3.2x').onClick(() => {
-            this.setFontScale(3.2);
-          }).margin(10)
-        }
-      }.margin({ top: 50 })
     }
   }
 }
 ```
-<!--RP3End-->
-
 | System font scale factor: 2x| System font scale factor: 3.2x|
 | ---------------------------------- | ------------------------------------ |
 | ![](figures/TextInput_font_scale1.png)  | ![](figures/TextInput_font_scale2.png)  |
@@ -3611,9 +3591,9 @@ struct TextInputExample {
 This example demonstrates how to set the normal and overflow colors of the character counter using the **counterTextColor** and **counterTextOverflowColor** parameters (available since API version 22) of the [showCounter](#showcounter11) attribute.
 
 ```ts
+// xxx.ets
 import { ColorMetrics } from '@kit.ArkUI';
 
-// xxx.ets
 @Entry
 @Component
 struct TextInputExample {
@@ -3646,9 +3626,11 @@ struct TextInputExample {
 ### Example 23: Setting the Placeholder Rich Text Style
 
 This example demonstrates how to set the placeholder rich text style using the [setStyledPlaceholder](ts-universal-attributes-text-style.md#setstyledplaceholder22) API, available since API version 22.
+
 ```ts
 // xxx.ets
 import { LengthMetrics } from '@kit.ArkUI';
+
 @Entry
 @Component
 struct TextInputExample  {
@@ -3706,6 +3688,7 @@ struct TextInputExample  {
   }
 }
 ```
+
 ![textInputPlaceholder](figures/textInputPlaceholder.jpg)
 
 ### Example 24: Setting Input Method Extension Information
@@ -3739,6 +3722,7 @@ struct TextInputExample {
 This example demonstrates how to set the scrollbar display or hidden state for the inline style in the editing state using the [barState](#barstate10) API, available since API version 10.
 
 ```ts
+// xxx.ets
 @Entry
 @Component
 struct TextInputBarStateDemo {
@@ -3773,11 +3757,12 @@ If the punctuation with spacing on the left is at the beginning of the line, the
 
 After the text is automatically wrapped, the punctuation hanging takes effect only when the remaining content (including punctuation) can be placed in the previous line.
 
-Since API version 23, the **compressLeadingPunctuation** API is added.
+The **compressLeadingPunctuation** API is supported since API version 23.
 
 Since API version 26.0.0, the **punctuationOverflow** API is added.
 
 ```ts
+// xxx.ets
 @Entry
 @Component
 struct PunctuationDemo {
@@ -3813,6 +3798,7 @@ struct PunctuationDemo {
   }
 }
 ```
+
 ![textInputPunctuation](figures/textInputPunctuation.gif)
 
 ### Example 27: Setting Adaptive Spacing
@@ -3889,6 +3875,7 @@ This example demonstrates how to set the drag preview style for text being dragg
 The **selectedDragPreviewStyle** API is supported since API version 23.
 
 ```ts
+// xxx.ets
 @Entry
 @Component
 struct TextInputTest {
@@ -3909,13 +3896,14 @@ struct TextInputTest {
 
 ![selectedDragPreviewStyle](figures/textInputSelectedDragPreviewStyle.png)
 
-### Example 29: Deleting the Last Character in a Text Box
+### Example 29: Deleting the Character Before the Caret
 
-This example demonstrates how to delete the last character in a text box using the [deleteBackward](ts-universal-attributes-text-style.md#deletebackward23) API.
+This example demonstrates how to delete the character before the caret using the [deleteBackward](ts-universal-attributes-text-style.md#deletebackward23) API. If some text is selected, the selected text is deleted (when the caret is at the end of the text, the last character in the text box is deleted).
 
 The [deleteBackward](ts-universal-attributes-text-style.md#deletebackward23) API is added since API version 23.
 
-``` typescript
+```ts
+// xxx.ets
 @Entry
 @Component
 struct Page {
@@ -3926,7 +3914,7 @@ struct Page {
       TextInput({ text: 'Deletebackward example', controller: this.controller })
       Button('Delete backward')
         .onClick(() => {
-          // Delete the last character in the text box.
+          // Delete the character before the caret. If some text is selected, delete the selected text.
           this.controller.deleteBackward();
         })
     }
@@ -3942,12 +3930,12 @@ This example demonstrates how to set the text layout direction using the [textDi
 
 The **textDirection** API is supported since API version 23.
 
-``` ts
+```ts
 // xxx.ets
 @Entry
 @Component
 struct TextInputExample {
-  @State text: string = 'TextInput text direction example';
+  @State text: string = 'TextInput text layout direction example';
 
   build() {
     Column() {
@@ -4016,11 +4004,11 @@ struct TextInputExample {
 
 ### Example 32: Enabling/Disabling Orphan Character Optimization During Text Typesetting
 
-This example demonstrates how to use the [orphanCharOptimization](#orphancharoptimization) API to enable/disable orphan word optimization, ensuring no orphan character appears in the last line of a paragraph.
+This example demonstrates how to use the [orphanCharOptimization](#orphancharoptimization) API to enable/disable orphan character optimization, ensuring no orphan character appears in the last line of a paragraph.
 
 The **orphanCharOptimization** API is supported since API version 26.0.0.
 
-``` ts
+```ts
 // xxx.ets
 @Entry
 @Component
@@ -4068,6 +4056,7 @@ This example demonstrates how to use [shaderStyle](#shaderstyle) to set the text
 Since API version 26.0.0, the **shaderStyle** API is added.
 
 ```ts
+// xxx.ets
 @Entry
 @Component
 struct ShaderColorStyle {
@@ -4128,34 +4117,7 @@ struct ShaderColorStyle {
   }
 }
 ```
+
 ![TextInputShaderStyle](figures/textInputShaderStyle.png)
-
-### Example 34: Setting an AI Menu for Text Selection
-
-This example demonstrates how to configure the AI menu for text selection using the [enableSelectedDataDetector](#enableselecteddatadetector22) API.
-
-The **enableSelectedDataDetector** API is added in API version 22.
-
-```ts
-@Entry
-@Component
-struct Demo34 {
-  exampleText: string ='Example website: www.example.com';
-
-  build() {
-    Column() {
-      Row() {
-        TextInput({ text: this.exampleText })
-          .copyOption(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
-      }
-    }
-  }
-}
-```
-<!--RP5--><!--RP5End-->
 
 <!--no_check-->

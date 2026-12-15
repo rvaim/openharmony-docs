@@ -66,7 +66,7 @@
 
 ## 旋转策略及设备差异性
 
-应用可以通过在[module.json5配置文件](../quick-start/module-configuration-file.md)中配置“orientation”字段或者在运行时调用[setPreferredOrientation()](../reference/apis-arkui/arkts-apis-window-Window.md#setpreferredorientation9-1)接口设置“orientation”字段，设置应用的显示方向。无论通过哪种方式设置，该字段的取值含义都相同，均为旋转方向类型枚举（即旋转策略）。详情可参考[设置窗口的旋转策略](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-landscape-and-portrait-development#section58861731201715)。
+应用可通过[module.json5配置文件](../quick-start/module-configuration-file.md)中的“orientation”字段，或在运行时调用[setPreferredOrientation()](../reference/apis-arkui/arkts-apis-window-Window.md#setpreferredorientation9-1)接口，设置显示方向。详情可参考[设置窗口的旋转策略](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-landscape-and-portrait-development#section58861731201715)。
 
 系统提供了18种的方向类型枚举，以应对不同场景的需要。根据使用场景的不同，这些方向类型可分为：固定方向类型、自动旋转方向类型、临时方向类型和其他方向类型。
 
@@ -156,3 +156,7 @@
 
 - [setPreferredOrientation()](../reference/apis-arkui/arkts-apis-window-Window.md#setpreferredorientation9-1)接口仅在支持传感器旋转的设备（如手机、平板）上生效；在无传感器的设备上（如TV）或传感器旋转被禁用的设备上（如PC模式）可正常调用，但应用显示方向不会变化，详见[旋转接口的行为限制](#旋转接口的行为限制)。
 - 不同设备形态（直板机/类直板机形态、平板/类平板形态、折叠机折叠态/展开态）下可旋转的方向存在差异，详见[旋转策略及设备差异性](#旋转策略及设备差异性)。
+
+## 相关资源
+
+- [窗口智感旋转Skill](https://matrix.openharmony.cn/#/skillSquare/details?id=6ad57cd06165890296d71d0b)

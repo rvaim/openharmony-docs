@@ -2,11 +2,11 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=972ffdace65f823e918481b5e955b2eb18ffaa1a translatedAt=2026-08-05T03:07:27.258Z pushedAt=2026-08-06T01:56:51.149Z -->
+<!-- md-trans-meta sourceCommit=c19c76b24f04efd74f06c69da5eea5e1edc07571 translatedAt=2026-12-14T06:55:31.434Z pushedAt=2026-12-14T07:05:39.122Z nl=1 -->
 
 This section introduces ArkUI UIContext-related types, including custom component building, UIObserver event listening callbacks, node identifier, cursor style, and context.
 
@@ -32,7 +32,7 @@ Defines a type that can be used for component attributes and method parameters t
 | -------- | -------- | -------- | -------- |
 | id | number | Yes| Component ID.|
 
-## ClickEventListenerCallback<sup>12+</sup>
+## ClickEventListenerCallback
 
 type ClickEventListenerCallback = (event: ClickEvent, node?: FrameNode) => void
 
@@ -71,7 +71,7 @@ Defines the callback type for pan gesture event listening. It can be used in sce
 | current | [GestureRecognizer](arkui-ts/ts-gesture-common.md#gesturerecognizer12) | Yes  | Information about the gesture recognizer that triggers the listener. |
 | node | [FrameNode](js-apis-arkui-frameNode.md) | No | Component to which the gesture event that triggers the event listener is bound. If this parameter is not passed, the default value is **undefined**. |
 
-## GestureEventListenerCallback<sup>12+</sup>
+## GestureEventListenerCallback
 
 type GestureEventListenerCallback = (event: GestureEvent, node?: FrameNode) => void
 
@@ -111,7 +111,7 @@ Defines the component ID.
 
 type NodeRenderStateChangeCallback = (state: NodeRenderState, node?: FrameNode) => void
 
-Defines the callback type for listening for the rendering state of a specific node in **UIObserver**.
+Defines the callback type for listening for the render state of a specific node in **UIObserver**.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -144,7 +144,7 @@ Defines the callback type for listening for specific gesture trigger information
 | ------- | ----------------- | ---- | --------------------------------- |
 | info   | [GestureTriggerInfo](arkts-apis-uicontext-i.md#gesturetriggerinfo20)     | Yes  |  Details of the gesture triggered by the interaction.|
 
-## PointerStyle<sup>12+</sup>
+## PointerStyle
 
 type PointerStyle = pointer.PointerStyle
 
@@ -158,7 +158,7 @@ Defines the pointer style.
 | -- | -- |
 |[pointer.PointerStyle](../apis-input-kit/js-apis-pointer.md#pointerstyle) |Pointer style.|
 
-## Context<sup>12+</sup>
+## Context
 
 type Context = common.Context
 
@@ -193,3 +193,24 @@ Defines the callback type for intercepting the overlay swipe-back event.
 | Type | Description |
 | -------- | -------- |
 | boolean | Whether to intercept the back event.<br/>The value **true** indicates that the back event is intercepted and will not be passed to lower-level components; the value **false** indicates that the event is not intercepted and will be passed through to lower-level components. |
+
+## NodeSensitiveInputCallback
+
+type NodeSensitiveInputCallback = (info: NodeSensitiveInputInfo, node?: FrameNode) => void
+
+Defines the callback type for listening to input events of a specified node, used by the [onNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput) and [offNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput) APIs.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| info | [NodeSensitiveInputInfo](arkts-apis-uicontext-i.md#nodesensitiveinputinfo) | Yes | Input event information distributed to the node. |
+| node | [FrameNode](js-apis-arkui-frameNode.md#framenode-1) | No | Component that receives the input event. If the component has been released, **null** is returned. If this parameter is not set, the default value is **undefined**, indicating that no component is specified to receive the input event. |
