@@ -67,8 +67,8 @@ HCE应用开发者根据业务需要，可以选择实现前台刷卡或者后�
 
 > **注意：**
 >
-> - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage模型)，作为目前主推并长期演进的模型。
-> - HCE示例代码的提供，全部按照[Stage模型](../../application-models/ability-terminology.md#stage模型)来说明。
+> - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)，作为目前主推并长期演进的模型。
+> - HCE示例代码的提供，全部按照[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)来说明。
 
 ## 开发步骤
 

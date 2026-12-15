@@ -8,7 +8,7 @@
 <!--Adviser: @HelloCrease-->
 
 
-本文介绍[FA模型](ability-terminology.md#fa模型)的三种应用组件如何绑定[Stage模型](ability-terminology.md#stage模型)的ServiceExtensionAbility组件。
+本文介绍[FA模型](ability-terminology.md#feature-ability-model-fafa模型)的三种应用组件如何绑定[Stage模型](ability-terminology.md#stage-modelstage模型)的ServiceExtensionAbility组件。
 
 
 ## PageAbility关联访问ServiceExtensionAbility
