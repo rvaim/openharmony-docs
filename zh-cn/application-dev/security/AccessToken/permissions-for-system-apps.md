@@ -2535,6 +2535,18 @@
 
 **起始版本**：7
 
+## ohos.permission.cli.POWER_MANAGER
+
+允许应用通过CLI命令设置休眠或者唤醒设备。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**起始版本**：26.0.0
+
 ## ohos.permission.GET_SCENE_CODE
 
 允许应用获取指定应用当前的场景值。
@@ -3591,6 +3603,42 @@
 **是否支持证书授权**：true
 
 **起始版本**：7
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+允许系统应用通过CLI命令设置电源模式。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+允许系统应用通过CLI命令获取电池信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+允许系统应用通过CLI命令设置屏幕亮度。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**起始版本**：26.0.0
 
 ## ohos.permission.PROVISIONING_MESSAGE
 

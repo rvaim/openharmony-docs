@@ -2535,6 +2535,18 @@ Allows an application to hibernate or wake up the device by calling an API of th
 
 **Since**: 7
 
+## ohos.permission.cli.POWER_MANAGER
+
+Allows an application to sleep or wake up a device via CLI commands.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**：true
+
+**Since**：26.0.0
+
 ## ohos.permission.GET_SCENE_CODE
 
 Allows an application to obtain the scene code of the specified application.
@@ -3595,6 +3607,42 @@ Allows an application to set power saving mode, obtain configuration of the powe
 **Certificate-based authorization**: true
 
 **Since**: 7
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+Allows a system application to set the power mode via CLI commands.
+
+**Permission level**：system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**：true
+ 	  
+**Since**：26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+Allows a system application to obtain the battery capacity via CLI commands.
+
+**Permission level**：system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**：true
+
+**Since**：26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+Allows a system application to set the screen brightness via CLI commands.
+
+**Permission level**：system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**：true
+
+**Since**：26.0.0
 
 ## ohos.permission.PROVISIONING_MESSAGE
 
