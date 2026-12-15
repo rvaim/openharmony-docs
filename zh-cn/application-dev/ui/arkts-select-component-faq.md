@@ -215,14 +215,14 @@ Rating组件通过[stars](../reference/apis-arkui/arkui-ts/ts-basic-components-r
 struct RatingStarsDemo {
   build() {
     Column({ space: 20 }) {
-      // 推荐用法：stars设置在10以内
-      Text('推荐用法（stars ≤ 10）：')
+      // Recommended: set stars to 10 or fewer
+      Text('Recommended (stars <= 10):')
       Rating()
         .stars(5)
         .stepSize(0.5)
 
-      // 不推荐：stars设置过多，可能导致卡顿或崩溃
-      Text('不推荐用法（stars设置过多）：')
+      // Not recommended: setting too many stars may cause lag or crash
+      Text('Not recommended (stars = 100):')
       Rating()
         .stars(100)
     }
