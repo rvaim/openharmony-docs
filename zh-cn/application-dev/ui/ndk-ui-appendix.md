@@ -672,7 +672,7 @@
 
 应用可以通过[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)获取页面中的标题、正文、按钮文字和提示等内容。具体调用方法见[采集文本信息](ndk-ui-info-collect-text.md)。
 
-组件中的字符串能否采集，取决于它的用途。例如，将[Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md)的显示文本`content`设置为“查看详情”时，采集结果包含“查看详情”，不包含跳转地址。省略`content`且没有子组件时，链接直接显示地址，此时可以采集到该地址。
+组件中的字符串能否采集，取决于它的用途。以[Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md)为例，将显示文本`content`设置为“查看详情”时，采集结果包含“查看详情”，不包含跳转地址。省略`content`且没有子组件时，链接直接显示跳转地址。此时可以采集到该地址。
 
 采集结果还会随页面状态变化。
 
