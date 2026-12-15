@@ -213,7 +213,7 @@ getPreferences(context: Context, options: Options, callback: AsyncCallback&lt;Pr
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                  |
 | 15501001 | The operations is supported in stage mode only. |
 | 15501002 | Invalid dataGroupId.     |
@@ -299,7 +299,7 @@ getPreferences(context: Context, options: Options): Promise&lt;Preferences&gt;
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15501001 | The operations is supported in stage mode only. |
 | 15501002 | Invalid dataGroupId.     |
@@ -382,7 +382,7 @@ getPreferencesSync(context: Context, options: Options): Preferences
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15501001 | The operations is supported in stage mode only.   |
 | 15501002 | Invalid dataGroupId. |
@@ -595,7 +595,7 @@ deletePreferences(context: Context, options: Options, callback: AsyncCallback&lt
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15500010 | Failed to delete the user preferences persistence file. |
 | 15501001 | The operations is supported in stage mode only. |
@@ -679,7 +679,7 @@ deletePreferences(context: Context, options: Options): Promise&lt;void&gt;
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15500010 | Failed to delete the user preferences persistence file. |
 | 15501001 | The operations is supported in stage mode only. |
@@ -962,7 +962,7 @@ removePreferencesFromCache(context: Context, options: Options, callback: AsyncCa
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15501001 | The operations is supported in stage mode only. |
 | 15501002 | Invalid dataGroupId.     |
@@ -1045,7 +1045,7 @@ removePreferencesFromCache(context: Context, options: Options): Promise&lt;void&
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15501001 | The operations is supported in stage mode only. |
 | 15501002 | Invalid dataGroupId.     |
@@ -1120,7 +1120,7 @@ removePreferencesFromCacheSync(context: Context, options: Options): void
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
 | 401      | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
-| 801      | Capability not supported. Possible causes:1. The hardware does not support the capability; 2. The chip does not support the capability;3. A dependent service feature is not supported.     |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.     |
 | 15500000 | Inner error. <br>适用版本：11+                   |
 | 15501001 | The operations is supported in stage mode only.   |
 | 15501002 | Invalid dataGroupId. |
