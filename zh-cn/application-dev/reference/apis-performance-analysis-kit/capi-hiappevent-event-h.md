@@ -33,7 +33,7 @@
 | [EVENT_APP_CRASH](#event_app_crash) "APP_CRASH"                                                            | 崩溃事件。<br>**起始版本：** 12       |
 | [EVENT_APP_FREEZE](#event_app_freeze) "APP_FREEZE"                                                         | 应用冻屏事件。<br>**起始版本：** 12       |
 | [EVENT_APP_LAUNCH](#event_app_launch) "APP_LAUNCH"                                                         | 启动耗时事件。<br>**起始版本：** 12       |
-| [EVENT_SCROLL_JANK](#event_scroll_jank) "SCROLL_JANK"                                                      | 滑动卡顿事件。<br>**起始版本：** 12     |
+| [EVENT_SCROLL_JANK](#event_scroll_jank) "SCROLL_JANK"                                                      | 滑动丢帧事件。<br>**起始版本：** 12     |
 | [EVENT_CPU_USAGE_HIGH](#event_cpu_usage_high) "CPU_USAGE_HIGH"                                             | CPU高负载事件。<br>**起始版本：** 12 |
 | [EVENT_BATTERY_USAGE](#event_battery_usage) "BATTERY_USAGE"                                                | 24h功耗器件分解统计事件。<br>**起始版本：** 12    |
 | [EVENT_RESOURCE_OVERLIMIT](#event_resource_overlimit) "RESOURCE_OVERLIMIT"                                 | 资源泄漏事件。<br>**起始版本：** 12     |
@@ -128,7 +128,7 @@
 
 **描述**
 
-滑动卡顿事件。
+滑动丢帧事件。
 
 **起始版本：** 12
 
