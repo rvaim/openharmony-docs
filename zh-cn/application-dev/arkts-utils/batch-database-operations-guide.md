@@ -18,17 +18,17 @@ status: active
 
 对于需要频繁数据库操作的场景，由于读写数据库存在耗时，因此推荐在子线程中操作，避免阻塞UI线程。通过ArkTS提供的TaskPool能力，可以将数据库操作任务移到子线程中。
 
-TaskPool作用是为应用程序提供一个多线程的运行环境，降低整体资源的消耗、提高系统的整体性能，且开发者无需关心线程实例的生命周期。更多原理请详见[TaskPool简介](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/taskpool-introduction)。
+TaskPool作用是为应用程序提供一个多线程的运行环境，降低整体资源的消耗、提高系统的整体性能，且开发者无需关心线程实例的生命周期。更多原理请参见[TaskPool简介](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/taskpool-introduction)。
 
-![zh-cn_image_0000002829205453.png](figures/zh-cn_image_0000002829205453.png "单击放大")
+![TaskPool-Operating-Mechanism.png](figures/TaskPool-Operating-Mechanism.png "单击放大")
 
-TaskPool在执行密集型I/O读写方面具有以下优势：
+TaskPool在执行I/O密集型读写方面具有以下优势：
 
-1. 自动任务分发：当调用TaskPool执行密集型读写时，其线程池会自动将任务分发到子线程完成，无需人工干预，实现了高效的任务分配流程。
+1. 自动任务分发：当调用TaskPool执行I/O密集型读写时，其线程池会自动将任务分发到子线程完成，无需人工干预，实现了高效的任务分配流程。
 
 2. 不阻塞主线程：通过在子线程完成任务，有效避免了对主线程的阻塞，确保主线程能够继续执行其他操作，维持系统整体的流畅运行。
 
-3. 资源节约：TaskPool本身通过系统统一线程管理，结合动态调度及负载均衡算法可节约系统资源，这也为执行密集型读写提供了更优的系统资源环境，保障操作的顺利进行。
+3. 资源节约：TaskPool通过系统统一线程管理，结合动态调度及负载均衡算法节约系统资源。这也为I/O密集型读写提供了更优的系统资源环境。
 
 使用TaskPool进行频繁数据库操作的实现如下：
 
@@ -172,7 +172,7 @@ struct Index {
 
 由于数据库数据跨线程传递存在耗时，数据量较大时会占用UI主线程。推荐使用Sendable封装数据库数据，以降低跨线程开销。
 
-ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间安全共享和传递的数据类型，支持引用传递来减少通信成本。更多内容请见[Sendable的实现原理](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-sendable#sendable的实现原理)。
+ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间安全共享和传递的数据类型，支持引用传递来减少通信成本。更多内容请参见[Sendable的实现原理](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-sendable#sendable的实现原理)。
 
 使用Sendable进行大容量数据库操作的实现如下：
 
