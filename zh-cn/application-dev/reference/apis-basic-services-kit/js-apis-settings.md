@@ -215,7 +215,7 @@ setValue(context: Context, name: string, value: string, callback: AsyncCallback\
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**： ohos.permission.MANAGE_SETTINGS。
+**需要权限**： ohos.permission.MANAGE_SETTINGS，仅系统应用可用。
 
 **参数**：
 
@@ -251,7 +251,7 @@ setValue(context: Context, name: string, value: string): Promise\<boolean>
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**： ohos.permission.MANAGE_SETTINGS。
+**需要权限**：ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
 
 **参数**：
 
@@ -294,9 +294,7 @@ setValue(context: Context, name: string, value: string, domainName: string): Pro
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**：  
-- ohos.permission.MANAGE_SETTINGS。 
-- ohos.permission.MANAGE_SECURE_SETTINGS。
+**需要权限**：ohos.permission.MANAGE_SETTINGS 或 ohos.permission.MANAGE_SECURE_SETTINGS。
 
 **参数**：
 
@@ -540,7 +538,7 @@ setValueSync(context: Context, name: string, value: string): boolean
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**： ohos.permission.MANAGE_SETTINGS。
+**需要权限**：ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
 
 **参数**：
 
@@ -584,9 +582,7 @@ setValueSync(context: Context, name: string, value: string, domainName: string):
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**：  
-- ohos.permission.MANAGE_SETTINGS。  
-- ohos.permission.MANAGE_SECURE_SETTINGS。
+**需要权限**：ohos.permission.MANAGE_SETTINGS 或 ohos.permission.MANAGE_SECURE_SETTINGS。
 
 **参数**：
 
@@ -1096,7 +1092,7 @@ setValueSync(dataAbilityHelper: DataAbilityHelper, name: string, value: string):
 
 **模型约束**：此接口仅可在FA模型下使用。
 
-**需要权限**：ohos.permission.MANAGE_SETTINGS。
+**需要权限**：ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
