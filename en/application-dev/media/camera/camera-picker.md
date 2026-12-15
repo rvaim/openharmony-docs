@@ -25,6 +25,7 @@ For detailed API descriptions, see [@ohos.multimedia.cameraPicker (Camera Picker
    
    ``` TypeScript
    import { camera, cameraPicker as picker } from '@kit.CameraKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { fileIo, fileUri } from '@kit.CoreFileKit';
    ```
 
@@ -43,13 +44,16 @@ For detailed API descriptions, see [@ohos.multimedia.cameraPicker (Camera Picker
      let pathDir = context.filesDir;
      let fileName = `${new Date().getTime()}`;
      let filePath = pathDir + `/${fileName}.tmp`;
-     fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
-   
-     let uri = fileUri.getUriFromPath(filePath);
      let pickerProfile: picker.PickerProfile = {
-       cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK,
-       saveUri: uri
+       cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
      };
+     try {
+       fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
+       pickerProfile.saveUri = fileUri.getUriFromPath(filePath);
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`createRandomAccessFileSync failed, err: ${err.code}`);
+     }
      return pickerProfile;
    }
    ```
@@ -76,24 +80,28 @@ For detailed API descriptions, see [@ohos.multimedia.cameraPicker (Camera Picker
 
 ``` TypeScript
 import { camera, cameraPicker as picker } from '@kit.CameraKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo, fileUri } from '@kit.CoreFileKit';
 
 @Entry
 @Component
 struct Index {
   @State imgSrc: string = '';
-  @State videoSrc: string = '';  
+  @State videoSrc: string = '';
   createPickerProfile(context: Context): picker.PickerProfile {
     let pathDir = context.filesDir;
     let fileName = `${new Date().getTime()}`;
     let filePath = pathDir + `/${fileName}.tmp`;
-    fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
-
-    let uri = fileUri.getUriFromPath(filePath);
     let pickerProfile: picker.PickerProfile = {
-      cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK,
-      saveUri: uri
+      cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
     };
+    try {
+      fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
+      pickerProfile.saveUri = fileUri.getUriFromPath(filePath);
+    } catch (error) {
+      let err = error as BusinessError;
+      console.error(`createRandomAccessFileSync failed, err: ${err.code}`);
+    }
     return pickerProfile;
   }
 

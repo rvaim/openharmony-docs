@@ -24,6 +24,7 @@ CameraPicker的相机交互界面由系统提供，在用户点击拍摄和确�
    
    ``` TypeScript
    import { camera, cameraPicker as picker } from '@kit.CameraKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { fileIo, fileUri } from '@kit.CoreFileKit';
    ```
 
@@ -43,13 +44,16 @@ CameraPicker的相机交互界面由系统提供，在用户点击拍摄和确�
      let pathDir = context.filesDir;
      let fileName = `${new Date().getTime()}`;
      let filePath = pathDir + `/${fileName}.tmp`;
-     fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
-   
-     let uri = fileUri.getUriFromPath(filePath);
      let pickerProfile: picker.PickerProfile = {
-       cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK,
-       saveUri: uri
+       cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
      };
+     try {
+       fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
+       pickerProfile.saveUri = fileUri.getUriFromPath(filePath);
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`createRandomAccessFileSync failed, err: ${err.code}`);
+     }
      return pickerProfile;
    }
    ```
@@ -76,29 +80,28 @@ CameraPicker的相机交互界面由系统提供，在用户点击拍摄和确�
 
 ``` TypeScript
 import { camera, cameraPicker as picker } from '@kit.CameraKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo, fileUri } from '@kit.CoreFileKit';
 
 @Entry
 @Component
 struct Index {
   @State imgSrc: string = '';
-  @State videoSrc: string = '';  
+  @State videoSrc: string = '';
   createPickerProfile(context: Context): picker.PickerProfile {
     let pathDir = context.filesDir;
     let fileName = `${new Date().getTime()}`;
     let filePath = pathDir + `/${fileName}.tmp`;
+    let pickerProfile: picker.PickerProfile = {
+      cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK
+    };
     try {
       fileIo.createRandomAccessFileSync(filePath, fileIo.OpenMode.CREATE);
+      pickerProfile.saveUri = fileUri.getUriFromPath(filePath);
     } catch (error) {
       let err = error as BusinessError;
       console.error(`createRandomAccessFileSync failed, err: ${err.code}`);
     }
-
-    let uri = fileUri.getUriFromPath(filePath);
-    let pickerProfile: picker.PickerProfile = {
-      cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK,
-      saveUri: uri
-    };
     return pickerProfile;
   }
 
