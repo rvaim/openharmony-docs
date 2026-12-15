@@ -19,7 +19,7 @@ status: active
 
 当前开发指导将提供以下设置播放URL的方法：
 - [流媒体播放场景下设置URL](#流媒体播放场景下设置url)
-- [本地Raw文件播放场景下设置URL](#本地raw文件播放场景下设置url)
+- [本地文件播放场景下设置URL](#本地文件播放场景下设置url)
 
 ## 流媒体播放场景下设置URL
 **情况一：播放HTTP/HTTPS媒体资源**
@@ -129,7 +129,7 @@ status: active
    this.avPlayer.url = fdPath;
    ```
 
-**情况二：raw文件播放**
+**情况二：Raw文件播放**
 
 > **说明：**
 > 当使用AVPlayer播放本地资源时，AVPlayer会独占此fd。
