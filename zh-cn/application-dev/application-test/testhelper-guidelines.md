@@ -75,7 +75,7 @@ Usage:
 
 Commands:
   get-time           Get current system time
-  set-time <time>    Set system time (format: YYYY-MM-DD HH:MM:SS)
+  set-time <time>    Set system time (format: YYYY-MM-DD HH:MM:SS)/data/local/*
   get-timezone       Get current system timezone
   set-timezone <timezone>  Set system timezone (e.g., Asia/Shanghai)
   get-pastedata      Get pasteboard text content
@@ -545,8 +545,8 @@ testhelper兼容标准GPX 1.1的写法，支持以下三种位置点类型（仅
 |-----|----------|
 | 路径无效（如非`/data/local/tmp/`下的绝对路径或含`..`）或GPX文件扩展名无效。| `Error: Invalid path. Please provide a valid gpx file path under the /data/local/tmp` |
 | GPX文件内容校验失败（XML格式错误、根元素错误、缺少有效位置点、位置点属性缺失或非法等）。| `Error: The parameter validation in gpx file has failed. xxx`（具体原因） |
-| GPX文件位置数量超过限制（>1000）。| `Error: The parameter validation in gpx file has failed. locations size must be less than 1000.` |
-| 时间间隔非法（非正整数或大于3600）。| `Error: The parameter validation in timeInterval has failed. Integer value is required.`、`Error: The parameter validation has failed. timeInterval must be greater than 0.` 或 `Error: The parameter validation has failed. timeInterval must be less than 3600.` |
+| GPX文件位置数量超过限制（>1000）。| `Error: The parameter validation in gpx file has failed. locations size must not exceed 1000.` |
+| 时间间隔非法（非正整数或大于3600）。| `Error: The parameter validation in timeInterval has failed. Integer value is required.`、`Error: The parameter validation has failed. timeInterval must be greater than 0.` 或 `Error: The parameter validation has failed. timeInterval must not exceed 3600.` |
 | 设备不支持位置模拟功能。| `Error: Operation is not supported. Location mock is not supported on this device.` |
 | 服务不可用。| `Error: Service is not available.` |
 

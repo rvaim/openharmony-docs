@@ -865,7 +865,7 @@ hdc shell uitest --version
 
 >**说明**
 >
-> 仅元能力aa test拉起的测试HAP才能调用UITest的能力，且测试HAP的<!--RP7-->[APL等级级别](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)<!--RP7End-->需为normal。
+> 仅元能力aa test拉起的测试HAP才能调用UITest的能力，且测试HAP的<!--RP7-->[APL等级](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)<!--RP7End-->需为normal。
 
 ```shell  
 hdc shell uitest start-daemon
