@@ -4846,19 +4846,19 @@ getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
 
 **起始版本：** 26.1.0
 
-​**模型约束**：此接口仅可在Stage模型下使用。
+​**模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统接口**：此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**需要权限**：ohos.permission.READ_IMAGEVIDEO
+**需要权限：** ohos.permission.READ_IMAGEVIDEO
 
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 **参数：**
 
 | 参数名  | 类型    | 必填 | 说明                       |
 | ------- | ------- | ---- | -------------------------- |
-| bundleName | string | 是   | 应用的bundleName。|
+| bundleName | string | 是   | 指导的应用包名。|
 
 **返回值：**
 
@@ -4875,7 +4875,7 @@ getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 23800151 | The bundleName is invalid, such as null, undefined and empty.|
-| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
+| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: <br>1. Database corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out. |
 
 **示例：**
 
@@ -4888,7 +4888,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
     console.info(`getLivePhoto4dCapability isGlobalActive: ${capability.isGlobalActive}, supportedLivePhoto4d: ${capability.supportedLivePhoto4d}`);
   } catch (error) {
-    console.error('failed to getLivePhoto4dCapability err', error);
+    console.error(`failed to getLivePhoto4dCapability error: ${err.code}, ${err.message}`);
   }
 }
 ```
@@ -7046,7 +7046,7 @@ import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   try {
-    console.info('createTemporaryCompatibleDuplicatePromiseDemo')
+    console.info('createTemporaryCompatibleDuplicatePromiseDemo');
     let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
     let fetchOptions: photoAccessHelper.FetchOptions = {
       fetchColumns: [],
@@ -15012,33 +15012,33 @@ async function example(context: Context) {
 
 **起始版本：** 26.1.0
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统接口**：此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| isGlobalActive | boolean | 否 | 否 | 视频部分超过4s的动态照片的转码兼容副本生成方式。false：同一个应用在不同场景下需要不同的转码兼容副本，按场景维度生成；转码时先判断已有副本是否与当前场景完全匹配，匹配则直接使用，不匹配则重新生成。true：同一个应用在不同场景下需要不同的转码兼容副本，按场景维度生成；转码时只要应用已生成过兼容副本，就直接复用，不再重新生成。 |
+| isGlobalActive | boolean | 否 | 否 | 视频部分超过4s的动态照片的兼容副本生成方式。true表示按应用维度生成兼容副本，false表示按场景维度生成兼容副本。<br>- false：同一个应用的不同场景需要不同的兼容副本。当某个场景触发转码时，先判断已有的兼容副本是否完全匹配该场景，完全匹配则直接使用，不完全匹配则重新生成。<br>- true：同一个应用的不同场景复用相同的兼容副本。当某个场景触发转码时，只要该应用已生成过兼容副本，就直接使用，不再重新生成。 |
 | supportedLivePhoto4d | boolean | 否 | 否 | 标记应用是否支持视频部分超过4s的动态照片。true表示支持，不需要截断；false表示不支持，需要转码截断。 |
 
 ## TemporaryCompatibleConfig
 
-生成兼容副本时的配置。
+生成转码兼容文件时的配置。
 
 **起始版本：** 26.1.0
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统接口**：此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| assetCompatible | boolean | 否 | 否 |  生成兼容副本时HEIF是否需要转码的配置。true表示需要转码，false表示无需转码。 |
-| supportedLivePhoto4d | boolean | 否 | 否 | 生成兼容副本时视频部分超过4s的动态照片的转码配置。true表示需要转码（即应用不支持该能力），false表示无需转码。 |
+| assetCompatible | boolean | 否 | 否 |  生成兼容副本时HEIF是否需要转码。true表示需要转码，false表示无需转码。 |
+| supportedLivePhoto4d | boolean | 否 | 否 | 生成兼容副本时视频部分超过4s的动态照片是否需要转码。true表示需要转码，即应用不支持该能力；false表示无需转码，即应用支持该能力。 |
 
 ## Progress
 
