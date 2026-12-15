@@ -275,6 +275,8 @@ int (*getText)(OH_Cursor *cursor, int32_t columnIndex, char *value, int length)
 
 函数指针，以字符串形式获取当前行中指定列的值。
 
+若指定列的值不是字符串类型，将隐式转换为其文本形式，不会返回错误：整型值转换为十进制文本（如18转换为"18"），浮点型值转换为其文本表示，NULL和BLOB返回空字符串。
+
 **起始版本：** 10
 
 
@@ -307,6 +309,8 @@ int (*getInt64)(OH_Cursor *cursor, int32_t columnIndex, int64_t *value)
 
 函数指针，以int64_t形式获取当前行中指定列的值。
 
+若指定列的值不是整型，将隐式转换，不会返回错误：文本值按前导数字解析（如"18"转换为18，无法解析时返回0），浮点值截断取整，NULL和BLOB返回0。
+
 **起始版本：** 10
 
 
@@ -338,6 +342,8 @@ int (*getReal)(OH_Cursor *cursor, int32_t columnIndex, double *value)
 
 函数指针，以double形式获取当前行中指定列的值。
 
+若指定列的值不是浮点类型，将隐式转换，不会返回错误：整型值转换为浮点数（如18转换为18.0），文本值按前导数字解析（如"2.5"转换为2.5，无法解析时返回0.0），NULL和BLOB返回0.0。
+
 **起始版本：** 10
 
 
@@ -368,6 +374,8 @@ int (*getBlob)(OH_Cursor *cursor, int32_t columnIndex, unsigned char *value, int
 **描述**
 
 函数指针，以字节数组的形式获取当前行中指定列的值。
+
+若指定列的值不是BLOB类型，将隐式转换，不会返回错误：字符串值转换为其字节序列，整型、浮点型和NULL返回空字节数组。
 
 **起始版本：** 10
 
