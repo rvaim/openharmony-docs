@@ -15,14 +15,16 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 
 查看帮助信息和所有子命令。
 
-支持以下两种命令格式：
+```bash
+.\ohos-usbManager --help
+```
+
+## version
+
+查看工具版本号。
 
 ```bash
-# 方式一
-ohos-usbManager help
-
-# 方式二
-ohos-usbManager --help
+.\ohos-usbManager --version
 ```
 
 ## get-device-list
@@ -37,15 +39,8 @@ ohos-usbManager --help
 ### 命令格式
 
 ```bash
-ohos-usbManager get-device-list [--help] [--version]
+.\ohos-usbManager get-device-list
 ```
-
-### 参数说明
-
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------|------|------|
-| --help | flag | 否 | 显示get-device-list子命令的帮助信息。 |
-| --version | flag | 否 | 显示版本信息。 |
 
 ### 设备信息字段说明
 
@@ -118,10 +113,7 @@ ohos-usbManager get-device-list [--help] [--version]
 
 ```bash
 # 查询所有已连接的USB设备
-ohos-usbManager get-device-list
-
-# 查看get-device-list子命令帮助
-ohos-usbManager get-device-list --help
+.\ohos-usbManager get-device-list
 ```
 
 **输出示例：**
@@ -195,15 +187,8 @@ ohos-usbManager get-device-list --help
 ### 命令格式
 
 ```bash
-ohos-usbManager get-accessory-list [--help] [--version]
+.\ohos-usbManager get-accessory-list
 ```
-
-### 参数说明
-
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------|------|------|
-| --help | flag | 否 | 显示get-accessory-list子命令的帮助信息。 |
-| --version | flag | 否 | 显示版本信息。 |
 
 ### 配件信息字段说明
 
@@ -231,10 +216,7 @@ ohos-usbManager get-accessory-list [--help] [--version]
 
 ```bash
 # 查询所有已连接的USB配件
-ohos-usbManager get-accessory-list
-
-# 查看get-accessory-list子命令帮助
-ohos-usbManager get-accessory-list --help
+.\ohos-usbManager get-accessory-list
 ```
 
 **输出示例：**
@@ -269,15 +251,8 @@ ohos-usbManager get-accessory-list --help
 ### 命令格式
 
 ```bash
-ohos-usbManager get-serial-list [--help] [--version]
+.\ohos-usbManager get-serial-list
 ```
-
-### 参数说明
-
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------|------|------|
-| --help | flag | 否 | 显示get-serial-list子命令的帮助信息。 |
-| --version | flag | 否 | 显示版本信息。 |
 
 ### 串口信息字段说明
 
@@ -303,10 +278,7 @@ ohos-usbManager get-serial-list [--help] [--version]
 
 ```bash
 # 查询所有可用的USB串口
-ohos-usbManager get-serial-list
-
-# 查看get-serial-list子命令帮助
-ohos-usbManager get-serial-list --help
+.\ohos-usbManager get-serial-list
 ```
 
 **输出示例：**
