@@ -30,7 +30,7 @@ import { worker } from '@kit.ArkTS';
 
 | 名称                              | 类型                                                         | 只读 | 说明                                                         |
 | --------------------------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| workerPort<sup>9+</sup>           | [ThreadWorkerGlobalScope](#threadworkerglobalscope9)         | 是   | Worker线程用于与宿主线程通信的对象。<br/>**原子化服务API：**从API version 11开始，该接口支持在原子化服务中使用。                         |
+| workerPort<sup>9+</sup>           | [ThreadWorkerGlobalScope](#threadworkerglobalscope9)         | 是   | Worker线程用于与宿主线程通信的对象。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                         |
 | parentPort<sup>(deprecated)</sup> | [DedicatedWorkerGlobalScope](#dedicatedworkerglobalscopedeprecated) | 是   | Worker线程用于与宿主线程通信的对象。<br/>**说明：**从API version 7开始支持，从API version 9开始废弃，建议使用[workerPort](#常量)替代。|
 
 
@@ -56,12 +56,12 @@ Worker线程的优先级枚举，各优先级对应关系请参考[QoS等级定�
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| HIGH   | 0    | 适用于打开文档等用户触发并且可以看到进展的任务，任务在几秒钟之内完成。对应QOS_USER_INITIATED。<br>**原子化服务API：**从API version 18开始，该接口支持在原子化服务中使用。 |
-| MEDIUM | 1 | 任务完成需要几秒钟。是[ThreadWorkerPriority](#threadworkerpriority18)的默认值。对应QOS_DEFAULT。<br>**原子化服务API：**从API version 18开始，该接口支持在原子化服务中使用。 |
-| LOW | 2 | 适用于下载等不需要立即看到响应效果的任务，任务完成需要几秒到几分钟。对应QOS_UTILITY。<br>**原子化服务API：**从API version 18开始，该接口支持在原子化服务中使用。 |
-| IDLE | 3 | 适用于数据同步等用户不可见的后台任务，任务完成需要几分钟甚至几小时。对应QOS_BACKGROUND。<br>**原子化服务API：**从API version 18开始，该接口支持在原子化服务中使用。 |
-| DEADLINE<sup>20+</sup> | 4 | 适用于页面加载等越快越好的关键任务，任务几乎是瞬间完成的。对应QOS_DEADLINE_REQUEST。<br>**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。 |
-| VIP<sup>20+</sup> | 5 | 适用于UI线程、动画渲染等用户交互任务，任务是即时的。对应QOS_USER_INTERACTIVE。<br>**原子化服务API：**从API version 20开始，该接口支持在原子化服务中使用。 |
+| HIGH   | 0    | 适用于打开文档等用户触发并且可以看到进展的任务，任务在几秒钟之内完成。对应QOS_USER_INITIATED。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| MEDIUM | 1 | 任务完成需要几秒钟。是[ThreadWorkerPriority](#threadworkerpriority18)的默认值。对应QOS_DEFAULT。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| LOW | 2 | 适用于下载等不需要立即看到响应效果的任务，任务完成需要几秒到几分钟。对应QOS_UTILITY。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| IDLE | 3 | 适用于数据同步等用户不可见的后台任务，任务完成需要几分钟甚至几小时。对应QOS_BACKGROUND。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| DEADLINE<sup>20+</sup> | 4 | 适用于页面加载等越快越好的关键任务，任务几乎是瞬间完成的。对应QOS_DEADLINE_REQUEST。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 |
+| VIP<sup>20+</sup> | 5 | 适用于UI线程、动画渲染等用户交互任务，任务是即时的。对应QOS_USER_INTERACTIVE。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 |
 
 
 
@@ -75,11 +75,11 @@ Worker线程的优先级枚举，各优先级对应关系请参考[QoS等级定�
 
 | 名称   | 类型                    | 只读 | 可选 | 说明                                                         |
 | ------ | ---------------------- | ---- | --- | ------------------------------------------------------------ |
-| onexit<sup>9+</sup> | (code: number) => void | 否 | 是 | 回调函数。表示Worker线程销毁时被调用的事件处理程序，该处理程序在宿主线程中执行。回调函数的code参数类型为number，异常退出时code为1，正常退出时code为0。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：**从API version 11开始，该属性支持在原子化服务中使用。|
-| onerror<sup>9+</sup> | (err: [ErrorEvent](#errorevent)) => void | 否 | 是 | 回调函数，用于处理onmessage回调函数中同步代码产生的异常，处理程序在宿主线程中执行。回调函数的err类型为[ErrorEvent](#errorevent)，表示收到的异常数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：**从API version 11开始，该属性支持在原子化服务中使用。|
-| onAllErrors<sup>18+</sup> | [ErrorCallback](#errorcallback18) | 否 | 是 | 回调函数。表示Worker线程生命周期内发生异常被调用的事件处理程序，处理程序在宿主线程中执行。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：**从API version 18开始，该属性支持在原子化服务中使用。|
-| onmessage<sup>9+</sup> | (event: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示宿主线程接收到来自其创建的Worker通过workerPort.[postMessage](#postmessage9-3)或workerPort.[postMessageWithSharedSendable](#postmessagewithsharedsendable12-1)接口发送的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为[MessageEvents](#messageevents9)，表示收到的Worker线程发送的消息数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：**从API version 11开始，该属性支持在原子化服务中使用。|
-| onmessageerror<sup>9+</sup> | (event: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。用于处理Worker对象接收到的无法被序列化的消息。该处理程序在宿主线程中执行，event类型为[MessageEvents](#messageevents9)，表示收到的Worker消息数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：**从API version 11开始，该属性支持在原子化服务中使用。|
+| onexit<sup>9+</sup> | (code: number) => void | 否 | 是 | 回调函数。表示Worker线程销毁时被调用的事件处理程序，该处理程序在宿主线程中执行。回调函数的code参数类型为number，异常退出时code为1，正常退出时code为0。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：** 从API version 11开始，该属性支持在原子化服务中使用。|
+| onerror<sup>9+</sup> | (err: [ErrorEvent](#errorevent)) => void | 否 | 是 | 回调函数，用于处理onmessage回调函数中同步代码产生的异常，处理程序在宿主线程中执行。回调函数的err类型为[ErrorEvent](#errorevent)，表示收到的异常数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：** 从API version 11开始，该属性支持在原子化服务中使用。|
+| onAllErrors<sup>18+</sup> | [ErrorCallback](#errorcallback18) | 否 | 是 | 回调函数。表示Worker线程生命周期内发生异常被调用的事件处理程序，处理程序在宿主线程中执行。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：** 从API version 18开始，该属性支持在原子化服务中使用。|
+| onmessage<sup>9+</sup> | (event: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示宿主线程接收到来自其创建的Worker通过workerPort.[postMessage](#postmessage9-3)或workerPort.[postMessageWithSharedSendable](#postmessagewithsharedsendable12-1)接口发送的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为[MessageEvents](#messageevents9)，表示收到的Worker线程发送的消息数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：** 从API version 11开始，该属性支持在原子化服务中使用。|
+| onmessageerror<sup>9+</sup> | (event: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。用于处理Worker对象接收到的无法被序列化的消息。该处理程序在宿主线程中执行，event类型为[MessageEvents](#messageevents9)，表示收到的Worker消息数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API：** 从API version 11开始，该属性支持在原子化服务中使用。|
 
 使用Worker模块时，API version 18及之后的版本建议在宿主线程中注册onAllErrors回调，以捕获Worker线程生命周期内的各种异常。API version 18之前的版本应注册onerror回调。
 
@@ -119,7 +119,7 @@ constructor(scriptURL: string, options?: WorkerOptions)
 
 ThreadWorker构造函数。
 
-**原子化服务API：**从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -160,7 +160,7 @@ postMessage(message: Object, transfer: ArrayBuffer[]): void
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：**从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **参数：**
 
@@ -258,7 +258,7 @@ postMessage(message: Object, options?: PostMessageOptions): void
 
 宿主线程可以通过转移对象所有权或拷贝数据的方式向Worker线程发送消息。在传递[Sendable对象](../../arkts-utils/arkts-sendable.md)时，使用拷贝数据的方式。
 
-**原子化服务API：**从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -300,7 +300,7 @@ postMessageWithSharedSendable(message: Object, transfer?: ArrayBuffer[]): void
 
 宿主线程向Worker线程发送消息，消息中的[Sendable对象](../../arkts-utils/arkts-sendable.md)通过引用传递，非Sendable对象通过拷贝数据的方式传递。
 
-**原子化服务API：**从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1005,8 +1005,8 @@ Worker线程用于与宿主线程通信的类。ThreadWorkerGlobalScope类继承
 
 | 名称   | 类型                    | 只读 | 可选 | 说明                                                         |
 | ------ | ---------------------- | ---- | --- | ------------------------------------------------------------ |
-| onmessage<sup>9+</sup> | (this: [ThreadWorkerGlobalScope](#threadworkerglobalscope9), ev: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示Worker线程收到来自其宿主线程通过[postMessage](#postmessage9-1)或[postMessageWithSharedSendable](#postmessagewithsharedsendable12)接口发送的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身[ThreadWorkerGlobalScope](#threadworkerglobalscope9)，ev类型为[MessageEvents](#messageevents9)，表示收到的宿主线程发送的消息数据。默认值为undefined。<br/>**原子化服务API：**从API version 11开始，该属性支持在原子化服务中使用。|
-| onmessageerror<sup>9+</sup> | (this: [ThreadWorkerGlobalScope](#threadworkerglobalscope9), ev: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示当Worker线程的Worker对象接收到一条无法被反序列化的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身[ThreadWorkerGlobalScope](#threadworkerglobalscope9)，ev类型为[MessageEvents](#messageevents9)，表示收到的消息数据。默认值为undefined。<br/>**原子化服务API：**从API version 11开始，该属性支持在原子化服务中使用。|
+| onmessage<sup>9+</sup> | (this: [ThreadWorkerGlobalScope](#threadworkerglobalscope9), ev: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示Worker线程收到来自其宿主线程通过[postMessage](#postmessage9-1)或[postMessageWithSharedSendable](#postmessagewithsharedsendable12)接口发送的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身[ThreadWorkerGlobalScope](#threadworkerglobalscope9)，ev类型为[MessageEvents](#messageevents9)，表示收到的宿主线程发送的消息数据。默认值为undefined。<br/>**原子化服务API：** 从API version 11开始，该属性支持在原子化服务中使用。|
+| onmessageerror<sup>9+</sup> | (this: [ThreadWorkerGlobalScope](#threadworkerglobalscope9), ev: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示当Worker线程的Worker对象接收到一条无法被反序列化的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身[ThreadWorkerGlobalScope](#threadworkerglobalscope9)，ev类型为[MessageEvents](#messageevents9)，表示收到的消息数据。默认值为undefined。<br/>**原子化服务API：** 从API version 11开始，该属性支持在原子化服务中使用。|
 
 ### postMessage<sup>9+</sup>
 
@@ -1114,7 +1114,7 @@ postMessageWithSharedSendable(message: Object, transfer?: ArrayBuffer[]): void
 
 Worker线程向宿主线程发送消息，消息中的[Sendable对象](../../arkts-utils/arkts-sendable.md)通过引用传递，非Sendable对象通过拷贝数据的方式传递。
 
-**原子化服务API：**从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -1311,11 +1311,11 @@ Worker线程向宿主线程发送插队消息，消息中的[Sendable对象](../
 > - 如果是Worker线程之间发送插队的消息，消息只能插队，没有优先级。
 > - postMessage和postMessageWithSharedSendable接口向宿主线程发送消息，默认是HIGH优先级，无插队效果。
 
-**起始版本：**26.0.0
+**起始版本：** 26.0.0
 
-**模型约束：**此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：**从API版本26.0.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2073,7 +2073,7 @@ parentPort.onmessage = (): void => {
 
 明确数据传递过程中需要转移所有权的对象，这些对象必须是ArrayBuffer，在发送方的上下文中将变为不可用，仅在接收方可用。
 
-**原子化服务API：**从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2143,7 +2143,7 @@ workerInstance.addEventListener("alert", ()=>{
 
 错误事件类用于表示Worker执行过程中出现异常的详细信息，该类继承[Event](#event)。
 
-**原子化服务API：**从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
@@ -2188,11 +2188,11 @@ Worker线程自身的运行环境，WorkerGlobalScope类继承[EventTarget](#eve
 
 表示发送消息时的优先级。
 
-**起始版本：**26.0.0
+**起始版本：** 26.0.0
 
-**模型约束：**此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：**从API版本26.0.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Utils.Lang
 
