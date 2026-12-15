@@ -92,7 +92,7 @@ status: active
 
 ### 开发步骤
 
-1. 参考[图片开发指导(C/C++)](image-source-c.md)创建OH_ImageSourceNative实例。
+1. 参考[使用Image_NativeModule完成图片解码](image-source-c.md)创建OH_ImageSourceNative实例。
 
 2. 设置`desiredSize`参数执行下采样解码。
 
@@ -146,7 +146,7 @@ status: active
 
 ### 开发步骤
 
-1. 参考[图片开发指导(C/C++)](image-source-c.md)创建OH_ImageSourceNative实例。
+1. 参考[使用Image_NativeModule完成图片解码](image-source-c.md)创建OH_ImageSourceNative实例。
 
 2. 同时设置`cropRegion`、`desiredSize`和`cropAndScaleStrategy`参数。
 
@@ -194,5 +194,5 @@ status: active
 
 ## 注意事项
 
-- 同时设置`cropRegion`和`desiredSize`时，建议设置`cropAndScaleStrategy`为`IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST`，以保证解码效果一致。
+- 同时设置`cropRegion`和`desiredSize`时，需要设置`cropAndScaleStrategy`参数，参数值推荐设置为`IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST`，以保证解码效果一致。
 - 对于原始像素内存超过2GB的图片，建议使用下采样解码避免内存溢出。

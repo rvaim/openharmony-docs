@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d480eee3223e1f9d7e25ebd69962c15303a2b92b translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
+<!-- md-trans-meta sourceCommit=349e692a7960f5fd0dc486c2565b26bc6ba234fa translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 OHAudio is a set of C APIs introduced in API version 10. These APIs are normalized in design and support both common and low-latency audio channels. They support the PCM format only. They are suitable for applications that implement audio input at the native layer.
 
@@ -42,6 +42,7 @@ Include the <[native_audiostreambuilder.h](../../reference/apis-audio-kit/capi-n
 
 ``` C++
 #include <ohaudio/native_audiocapturer.h>
+#include <ohaudio/native_audio_stream_manager.h>
 #include <ohaudio/native_audiostreambuilder.h>
 ```
 
@@ -219,9 +220,7 @@ Call this API before calling [OH_AudioStreamBuilder_GenerateCapturer](../../refe
 <!-- @[SetCapturerLoopbackEffectEnabled](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
 
 ``` C++
-OH_AudioStream_Result result = OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled != nullptr ?
-    OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled(builder, true) :
-    AUDIOSTREAM_ERROR_ILLEGAL_STATE;
+OH_AudioStream_Result result = OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled(builder, true);
 ```
 
 ### Setting the Mute Interruption Mode
@@ -251,6 +250,195 @@ OH_AudioStream_Result unsetResult = OH_AudioCapturer_SetMuteHint(audioCapturer, 
 Echo cancellation effectively eliminates echo interference during recording on supported devices, thereby improving audio capture quality. You can enable this feature by specifying particular audio input source types [OH_AudioStream_SourceType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_sourcetype) (**AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION** or **AUDIOSTREAM_SOURCE_TYPE_LIVE**). Once enabled, the system automatically processes the captured audio signal to cancel echoes.
 
 Before enabling this feature, you are advised to call [OH_AudioStreamManager_IsAcousticEchoCancelerSupported](../../reference/apis-audio-kit/capi-native-audio-stream-manager-h.md#oh_audiostreammanager_isacousticechocancelersupported) to check whether the device supports echo cancellation for the audio input source type [OH_AudioStream_SourceType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_sourcetype). (This API is available since API version 20.) If supported, you can activate the echo cancellation processing by calling [OH_AudioStreamBuilder_SetCapturerInfo](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setcapturerinfo) to set the corresponding audio input source type when creating the audio capturer.
+
+### Setting and Monitoring the Noise Reduction Mode
+
+Since API version 26.0.0, OHAudio supports setting the noise reduction mode. Since API version 26.1.0, it supports callbacks for mode changes. The system audio service delegates noise reduction to the hardware abstraction layer (HAL), so the app does not need to implement its own noise reduction algorithm.
+
+**Noise reduction modes**
+
+There are three noise reduction modes:
+
+| Noise Reduction Mode | Value | Description |
+| -------- | -- | ---- |
+| AUDIO_NOISE_REDUCTION_MODE_FIDELITY | 0 | Fidelity mode. No noise reduction. This is the default. |
+| AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS | 1 | Pure vocals mode. Strong noise reduction. |
+| AUDIO_NOISE_REDUCTION_MODE_STANDARD | 2 | Standard mode. Mild noise reduction. |
+
+Noise reduction capabilities vary by audio source type:
+
+| Source Type | Noise Reduction Capabilities |
+| -------- | -------- |
+| AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE | The app can set the noise reduction mode and query the full set of supported modes. |
+| AUDIOSTREAM_SOURCE_TYPE_LIVE, AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION | The system recording panel controls the mode. The app can monitor the mode using a callback. |
+| AUDIOSTREAM_SOURCE_TYPE_MIC, AUDIOSTREAM_SOURCE_TYPE_CAMCORDER | Noise reduction is not supported. Queries return only AUDIO_NOISE_REDUCTION_MODE_FIDELITY. |
+
+**Monitoring the noise reduction mode**
+
+To determine the active noise reduction mode, query it directly or subscribe to changes.
+
+**Querying the mode**
+
+1. Call [OH_AudioCapturer_GetSupportedNoiseReductionModes()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_getsupportednoisereductionmodes) to query the supported noise reduction modes. Available modes depend on the current input device.
+
+    > **NOTE**
+    >
+    > If a mode change callback reports `DEVICE_CHANGE`, query the supported modes again to avoid using an outdated list.
+
+    <!-- @[OH_AudioCapturer_GetSupportedNoiseReductionModes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+    ``` C++
+    OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+    uint32_t outSize = 0;
+    (void)OH_AudioCapturer_GetSupportedNoiseReductionModes(audioCapturer, modes, MODE_ARRAY_SIZE, &outSize);
+    ```
+
+2. Call [OH_AudioCapturer_GetNoiseReductionMode()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_getnoisereductionmode) to obtain the active noise reduction mode. Do not keep using a cached value because the mode can change when the input device changes or when recording streams run concurrently.
+
+    <!-- @[OH_AudioCapturer_GetNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+    ``` C++
+    OH_AudioNoiseReductionMode actual = AUDIO_NOISE_REDUCTION_MODE_FIDELITY;
+    (void)OH_AudioCapturer_GetNoiseReductionMode(audioCapturer, &actual);
+    ```
+
+**Listening for mode changes**
+
+The system can change the active noise reduction mode during recording. Register a callback to respond to changes in the following scenarios:
+
+- The user changes the mode in the system recording panel, and the app needs to update its UI or prompts.
+- The audio input device changes, such as when a headset is connected or disconnected. The new device may support different noise reduction modes.
+- When multiple recording streams run concurrently, the system resolves conflicts. It may change the current stream's mode or revert to `AUDIO_NOISE_REDUCTION_MODE_FIDELITY`.
+- After the app calls [OH_AudioCapturer_SetNoiseReductionMode()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setnoisereductionmode) for the `AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE` source type, it can use the callback to check whether the requested mode took effect.
+
+1. Implement a callback for mode changes. The callback parameter [OH_Audio_NoiseReductionModeChangeInfo](../../reference/apis-audio-kit/capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md) contains the reason for the change (`reason`) and the new mode (`noiseReductionMode`).
+
+    > **NOTE**
+    >
+    > Initialize `structSize` to `sizeof(OH_Audio_NoiseReductionModeChangeInfo)`. The framework uses it to determine the structure version.
+
+    <!-- @[OnNoiseReductionModeChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+    ``` C++
+    static void OnNoiseReductionModeChange(OH_AudioCapturer *capturer, void *userData,
+        OH_Audio_NoiseReductionModeChangeInfo *changeInfo)
+    {
+        if (changeInfo == nullptr) {
+            return;
+        }
+        printf("noise reduction changed: mode=%d, reason=%d\n",
+            changeInfo->noiseReductionMode, changeInfo->reason);
+        if (changeInfo->reason == OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE) {
+            // Query capabilities again after the input device changes because they may have changed.
+            OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+            uint32_t outSize = 0;
+            (void)OH_AudioCapturer_GetSupportedNoiseReductionModes(capturer, modes, MODE_ARRAY_SIZE, &outSize);
+        }
+    }
+    ```
+
+2. Call [OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_registernoisereductionmodechangecallback) to register the callback. Register it immediately after creating the AudioCapturer instance to avoid missing changes before recording starts.
+
+    <!-- @[OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+    ``` C++
+    (void)OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(
+        audioCapturer, OnNoiseReductionModeChange, nullptr);
+    ```
+
+3. In the callback, use `reason` to determine why the mode changed and handle the result accordingly. The values are as follows:
+
+    | Reason | Value | Description |
+    | -------- | -- | ---- |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER | 0 | The user changed the noise reduction mode in the system recording panel. |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING | 1 | The app changed the mode by calling [OH_AudioCapturer_SetNoiseReductionMode()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setnoisereductionmode). |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE | 2 | The audio input device changed. |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY | 3 | The mode changed because concurrent recording streams conflicted. |
+
+4. When recording ends, call [OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_unregisternoisereductionmodechangecallback) before releasing the instance.
+
+    <!-- @[OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+    ``` C++
+    (void)OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(
+        audioCapturer, OnNoiseReductionModeChange);
+    ```
+
+**Setting the noise reduction mode**
+
+Only the `AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE` source type allows the app to set the noise reduction mode. You can set it only in the `AUDIOSTREAM_STATE_PREPARED` or `AUDIOSTREAM_STATE_STOPPED` state and only to a mode returned by `OH_AudioCapturer_GetSupportedNoiseReductionModes()`.
+
+<!-- @[OH_AudioCapturer_SetNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+``` C++
+OH_AudioNoiseReductionMode target = AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS;
+(void)OH_AudioCapturer_SetNoiseReductionMode(audioCapturer, target);
+```
+
+**Complete example**
+
+The following example shows how to set and monitor the noise reduction mode using OHAudio:
+
+<!-- @[all_noiseReductionRecordingC](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+``` C++
+
+OH_AudioCapturer *capturer = nullptr;
+
+// Create the builder and configure the capture parameters.
+OH_AudioStreamBuilder *builder = nullptr;
+OH_AudioStreamBuilder_Create(&builder, AUDIOSTREAM_TYPE_CAPTURER);
+OH_AudioStreamBuilder_SetSamplingRate(builder, 48000);
+OH_AudioStreamBuilder_SetChannelCount(builder, 2);
+OH_AudioStreamBuilder_SetSampleFormat(builder, AUDIOSTREAM_SAMPLE_S16LE);
+OH_AudioStreamBuilder_SetEncodingType(builder, AUDIOSTREAM_ENCODING_TYPE_RAW);
+OH_AudioStreamBuilder_SetCapturerInfo(builder, AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE);
+OH_AudioStreamBuilder_GenerateCapturer(builder, &capturer);
+
+// Callback for changes in noise reduction mode.
+static void OnNoiseReductionModeChange(OH_AudioCapturer *capturer, void *userData,
+    OH_Audio_NoiseReductionModeChangeInfo *changeInfo)
+{
+    if (changeInfo == nullptr) {
+        return;
+    }
+    printf("noise reduction changed: mode=%d, reason=%d\n",
+        changeInfo->noiseReductionMode, changeInfo->reason);
+    if (changeInfo->reason == OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE) {
+        // Query capabilities again after the input device changes because they may have changed.
+        OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+        uint32_t outSize = 0;
+        (void)OH_AudioCapturer_GetSupportedNoiseReductionModes(capturer, modes, MODE_ARRAY_SIZE, &outSize);
+    }
+}
+
+// Query the supported noise reduction modes.
+OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+uint32_t outSize = 0;
+(void)OH_AudioCapturer_GetSupportedNoiseReductionModes(capturer, modes, MODE_ARRAY_SIZE, &outSize);
+
+// Query the noise reduction mode currently in effect.
+OH_AudioNoiseReductionMode actual = AUDIO_NOISE_REDUCTION_MODE_FIDELITY;
+(void)OH_AudioCapturer_GetNoiseReductionMode(capturer, &actual);
+
+// Register the callback for changes in noise reduction mode.
+(void)OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(
+    capturer, OnNoiseReductionModeChange, nullptr);
+
+// Set the noise reduction mode. It can be set only in the PREPARED or STOPPED state.
+(void)OH_AudioCapturer_SetNoiseReductionMode(capturer, AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS);
+
+// Start recording.
+(void)OH_AudioCapturer_Start(capturer);
+// ... Record audio ...
+(void)OH_AudioCapturer_Stop(capturer);
+
+// Unregister the callback and release resources.
+(void)OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(
+    capturer, OnNoiseReductionModeChange);
+(void)OH_AudioCapturer_Release(capturer);
+(void)OH_AudioStreamBuilder_Destroy(builder);
+```
 
 ### Samples
 For details about the sample related to OHAudio audio recording, see [OHAudio Recording and Playback](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio).
@@ -333,3 +521,5 @@ Starting from API version 12, using [OH_AudioCapturer_Callbacks](../../reference
 
 - [Low-Latency Audio Recording (C/C++)](audio-fast-recording.md)
 - [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md)
+
+<!--no_check-->

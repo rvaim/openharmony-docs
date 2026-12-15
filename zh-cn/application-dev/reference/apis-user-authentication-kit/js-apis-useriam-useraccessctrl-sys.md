@@ -25,11 +25,12 @@
 
 ### 核心枚举类型
 
-- **[AuthTokenType](#authtokentype)**：定义了认证令牌的类型，包括本地认证、复用认证和协同认证三种类型。
+- **[AuthTokenType](#authtokentype)**：定义了认证令牌的类型，包括本地认证、复用认证、协同认证和定时认证四种类型。
 
 ### 核心函数类型
 
 - **[verifyAuthToken](#useraccessctrlverifyauthtoken)**：userAccessCtrl模块的核心验证函数，用于验证认证令牌并返回解析后的认证信息。
+- **[redeemScheduledAuthToken()](#useraccessctrlredeemscheduledauthtoken)**：兑换定时认证令牌，获取实时认证令牌。
 
 ### 核心接口类型
 
@@ -78,6 +79,7 @@ import { userAccessCtrl } from '@kit.UserAuthenticationKit';
 | TOKEN_TYPE_LOCAL_AUTH    | 0    | 本地认证令牌。基于本地认证结果签发的身份验证令牌，表示用户在本设备上完成了身份认证。 |
 | TOKEN_TYPE_LOCAL_RESIGN  | 1    | 本地重签令牌。基于复用的身份认证结果重新签发的身份验证令牌，表示本次认证结果是从之前的认证结果复用而来。 |
 | TOKEN_TYPE_COAUTH        | 2    | 协同认证令牌。基于多个设备协同认证结果签发的身份验证令牌，表示用户通过多设备协同完成了身份认证。 |
+| TOKEN_TYPE_SCHEDULED_AUTH | 3   | 定时认证令牌。可在声明的兑换计划窗口内兑换为实时认证令牌。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## AuthToken
 
@@ -98,6 +100,7 @@ import { userAccessCtrl } from '@kit.UserAuthenticationKit';
 | secureUid | bigint    | 否  | 是  | 安全用户ID。系统内部用于标识用户的安全标识，仅在特定认证场景下返回。|
 | enrolledId | bigint   | 否  | 是  | 凭据注册ID。enrolledState中credentialDigest的原始值，反映了凭据的变更情况。|
 | credentialId | bigint | 否  | 是  | 凭据ID。表示本次认证匹配成功的凭据标识，用于关联具体的认证凭据。|
+| schedules | [userAuth.TokenRedemptionSchedule](js-apis-useriam-userauth-sys.md#tokenredemptionschedule)[] | 否  | 是  | 定时认证令牌声明的兑换计划。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 
 ## userAccessCtrl.verifyAuthToken
@@ -137,8 +140,10 @@ verifyAuthToken(authToken: Uint8Array, allowableDuration: number): Promise\<Auth
 | 202      | Permission verification failed. A non-system application calls a system API. |
 | 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.    |
 | 12500002 | General operation error.                |
+| 12500008 | The parameter is out of range.          |
 | 12500015 | AuthToken integrity check failed.     |
 | 12500016 | AuthToken has expired.                |
+| 12500019 | The credential bound to the token is deleted. |
 
 **示例：**
 
@@ -206,5 +211,84 @@ try {
 } catch (error) {
   const err: BusinessError = error as BusinessError;
   console.error(`Failed to auth. Code: ${err?.code}, message: ${err?.message}`);
+}
+```
+
+## userAccessCtrl.redeemScheduledAuthToken
+
+redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array): Promise&lt;Uint8Array>
+
+兑换定时认证令牌，获取实时认证令牌。使用Promise异步回调。
+
+仅当定时认证令牌的完整性校验通过、当前时间处于兑换窗口内、且令牌绑定的凭据仍然有效时，兑换才会成功。
+
+兑换得到的认证令牌有效期由系统策略决定，且不超过定时认证令牌的schedule.validEndTime。在一个兑换窗口内可以多次调用本接口，每次兑换返回的令牌有不同的签发时间，独立生效。
+
+兑换得到的令牌可通过[verifyAuthToken()](#useraccessctrlverifyauthtoken)验证。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.USE_USER_ACCESS_MANAGER
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| challenge | Uint8Array | 是 | 绑定到兑换所得令牌的挑战值。取值不能为空，且不超过32字节。 |
+| scheduledAuthToken | Uint8Array | 是 | 待兑换的定时认证令牌。最大长度为1024字节，由用户认证通过后返回。令牌中包含用户身份认证的凭证信息，用于后续的安全操作验证。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;Uint8Array> | Promise对象，返回兑换得到的认证令牌，可传入[verifyAuthToken()](#useraccessctrlverifyauthtoken)进行验证。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 12500002 | General operation error. |
+| 12500008 | The parameter is out of range. |
+| 12500015 | AuthToken integrity check failed. |
+| 12500016 | AuthToken has expired. |
+| 12500018 | Current time is not within any schedule window. |
+| 12500019 | The credential bound to the token is deleted. |
+| 12500020 | The caller of the redemption is different from the caller that performed the token authentication. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAccessCtrl } from '@kit.UserAuthenticationKit';
+
+// challenge由业务自行生成，用于防重放攻击；scheduledAuthToken为认证通过后返回的定时认证令牌（tokenType为TOKEN_TYPE_SCHEDULED_AUTH）。
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  const challenge: Uint8Array = rand?.generateRandomSync(len)?.data;
+  const scheduledAuthToken: Uint8Array = new Uint8Array(1024);
+
+  userAccessCtrl.redeemScheduledAuthToken(challenge, scheduledAuthToken)
+    .then((authToken: Uint8Array) => {
+      console.info('redeem scheduled auth token successfully.');
+      // 兑换得到的实时认证令牌可通过verifyAuthToken进行验证。
+    })
+    .catch((error: BusinessError) => {
+      console.error(`Failed to redeem scheduled auth token. Code: ${error.code}, message: ${error.message}`);
+    });
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to redeem scheduled auth token. Code: ${err.code}, message: ${err.message}`);
 }
 ```

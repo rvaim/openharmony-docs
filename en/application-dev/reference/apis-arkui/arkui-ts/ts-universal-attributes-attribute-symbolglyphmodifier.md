@@ -6,7 +6,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=92567145241181b97abe57e944e177355e50f4eb translatedAt=2026-09-01T12:06:57.873Z -->
+<!-- md-trans-meta sourceCommit=206bd97188fc4ec7832475ee377b959beb5bd8db translatedAt=2026-12-11T06:44:33.607Z pushedAt=2026-12-11T08:51:57.184Z nl=1 -->
 
 SymbolGlyphModifier is used to dynamically set the attributes and styles of the SymbolGlyph component. It supports using if/else statements to dynamically adjust the component style based on conditions, and is suitable for scenarios where the icon appearance needs to change dynamically according to the application state or user interaction. [SymbolGlyph](./ts-basic-components-symbolGlyph.md) is a component used to display icon symbols.
 
@@ -61,9 +61,9 @@ Sets the style of the component in the normal state (that is, the default intera
 This example demonstrates the effect of customizing the style of the clear button with a symbol type on the right through [SymbolGlyphModifier](#symbolglyphmodifier) and the [cancelButton](./ts-basic-components-textinput.md#cancelbutton18) attribute of the TextInput component.
 
 ```ts
+// xxx.ets
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 
-// xxx.ets
 @Entry
 @Component
 struct Index {

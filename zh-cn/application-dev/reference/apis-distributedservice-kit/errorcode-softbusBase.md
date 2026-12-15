@@ -4,7 +4,7 @@
 <!--Owner: @Lucky-M-->
 <!--Designer: @Lucky-M-->
 <!--Tester: @openharmony_ci-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 设备感知模块提供基于软总线的设备发现与感知能力，支持扫描周边设备并获取感知设备列表，适用于设备互联、分布式业务等需要发现周边设备的场景。
 

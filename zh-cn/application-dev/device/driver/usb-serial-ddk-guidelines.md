@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 简介
 
@@ -50,7 +50,7 @@
 
 - USBSerialDDK开放API支持USB串口接口非标外设扩展驱动开发场景。
 
-- USBSerialDDK开放API使用范围内仅允许DriverExtensionAbility生命周期内使用。
+- USBSerialDDK开放API使用范围内仅允许在DriverExtensionAbility生命周期内使用。
 
 - 使用USBSerialDDK开放API需要在module.json5中声明匹配的ACL权限，例如ohos.permission.ACCESS_DDK_USB_SERIAL。
 

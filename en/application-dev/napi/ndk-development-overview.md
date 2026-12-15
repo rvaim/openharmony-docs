@@ -14,15 +14,16 @@ status: active
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=235c2cef2c01aded2d0dcd8f4c12337fcc18fc53 translatedAt=2026-11-09T08:52:17.314Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4ced5c01bc25a732e296d8200e0b2d1254e2bd0c translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 The Native Development Kit (NDK) is a toolset that allows you to use C and C++ code with OpenHarmony. As a subset of OpenHarmony SDK, it provides native APIs, compile scripts, and compile toolchain to help you implement key application features using C or C++. The NDK covers only some basic underlying capabilities of OpenHarmony, such as the C runtime libc, graphics library, window system, multimedia, compression library, and Node-API that bridges ArkTS/JS and C code. It does not provide complete capabilities of ArkTS/JS APIs.
 
-You can use Node-API in the NDK to access, create, and operate JS objects, and use native dynamic libraries in JS objects.
+
+At runtime, you can use Node-API in the NDK to access, create, and manipulate JS objects. JS objects can also use native shared libraries.
 
 ## Use Scenarios
 
-The NDK can be helpful for the cases in which you need to:
+**When to use the NDK:**
 
 - Increase performance in compute-intensive cases, such as games or physical simulations.
 
@@ -30,7 +31,7 @@ The NDK can be helpful for the cases in which you need to:
 
 - Customize a library based on CPU features, for example, performing Neon acceleration.
 
-You are not advised to use the NDK to develop the following:
+**When not to use the NDK:**
 
 - C or C++ applications
 

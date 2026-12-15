@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=9f43df2647b9205ab9047df95572afe540e74b86 translatedAt=2026-11-03T06:05:10.317Z pushedAt=2026-11-03T12:08:25.589Z nl=1 -->
 
 This module provides the distance measurement awareness capability and supports ultrasound signal testing.

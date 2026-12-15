@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=fe0a2a84adc58d56a78ae92def33ee8c273b8b6a translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4d113f324e69dc8074609d914f6401c5c1e6f987 translatedAt=2026-12-10T08:25:47.660Z nl=1 -->
 
 ## When to Use
 
@@ -15,6 +15,8 @@ Network packet filtering intercepts packets in the kernel network protocol stack
 - Application traffic control: Audit or restrict the network activity of specific processes.
 
 > **NOTE**
+>
+> Packet filtering is supported starting from API version 26.0.1.
 >
 > Packet filtering requires system permissions. Declare `ohos.permission.kernel.TRAFFIC_FILTER` in `module.json5` and call the C APIs from native code. This system permission can be requested only by system applications or signed privileged applications.
 

@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Describes App Clone, which lets multiple copies of an app run on the same device with separate accounts and isolated data. Configure multiAppMode in app.json5 for scenarios such as using two social media or game accounts."
+keywords: [App Clone, multiAppMode, appClone, multiple accounts, data isolation, app.json5, home screen icon, main app, cloned app]
+doctype: guide
+status: active
+---
 # Creating an Application Clone
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Application clone allows multiple instances of the same application to be installed on one device, enabling simultaneous login and independent operation for multiple accounts. When users log in with two different accounts to a social media or a game application simultaneously, they do not have to switch accounts, reducing frequent logins.
 
@@ -59,6 +66,3 @@ The input method application cannot create an application clone.
       ![Figure 1](figures/app-clone1.png)
 
       The three cloned applications in the figure are independent of each other in terms of process, running, data, and notification.
-
-
-

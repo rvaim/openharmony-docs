@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 场景介绍
 
@@ -17,9 +17,9 @@
 
 | 名称                                                         | 描述                           |
 | ------------------------------------------------------------ | ------------------------------ |
-| OHOS::Sensors::OH_Vibrator_PlayVibration(int32_t duration, Vibrator_Attribute attribute) | 控制马达在指定时间内持续振动。 |
-| OHOS::Sensors::OH_Vibrator_PlayVibrationCustom(Vibrator_FileDescription fileDescription, Vibrator_Attribute vibrateAttribute) | 播放自定义振动序列。           |
-| OHOS::Sensors::OH_Vibrator_Cancel()                          | 停止马达振动。                 |
+| int32_t OH_Vibrator_PlayVibration(int32_t duration, Vibrator_Attribute attribute) | 控制马达在指定时间内持续振动。 |
+| int32_t OH_Vibrator_PlayVibrationCustom(Vibrator_FileDescription fileDescription, Vibrator_Attribute vibrateAttribute) | 播放自定义振动序列。           |
+| int32_t OH_Vibrator_Cancel()                          | 停止马达振动。                 |
 
 ## 振动效果说明
 
@@ -115,7 +115,7 @@
 
 7. 播放自定义振动序列。
 
-   <!-- @[vibrator_capi_vibrate_in_custom_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Vibrator/VibratorCapiSamples/entry/src/main/cpp/oh_vibrator_capi.cpp) -->
+   <!-- @[vibrator_capi_vibrate_in_custom_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Vibrator/VibratorCapiSamples/entry/src/main/cpp/oh_vibrator_capi.cpp) --> 
    
    ``` C++
    static napi_value PlayVibrationCustom(napi_env env, napi_callback_info info)
@@ -141,7 +141,7 @@
        }
        // 获取rawfile的描述符RawFileDescriptor {fd, offset, length}
        RawFileDescriptor descriptor;
-       OH_ResourceManager_GetRawFileDescriptor(rawFile, descriptor);
+       OH_ResourceManager_GetRawFileDescriptorData(rawFile, &descriptor);
        Vibrator_FileDescription fileDescription = {
            .fd = descriptor.fd,
            .offset = descriptor.start,

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.389Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -178,7 +178,7 @@ napi_value NewObject(napi_env env, napi_callback_info info)
     napi_create_string_utf8(env, "Hello from Node-API!", NAPI_AUTO_LENGTH, &value);
     // Set the property on the object.
     napi_set_property(env, object, name, value);
-    // After the result leaves the scope, the object handle is released, and the object returned to ArkTS is managed by ArkTS.
+    // When object leaves scope, its handle is released. ArkTS manages the object returned to it.
     return object;
 }
 // The framework layer closes the scope after the NewObject function call ends.

@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / Program Framework Service"]
+description: "Describes the complete mechanism of application exit, covering the destruction flow of UIAbility, AbilityStage, and the process in normal exit and abnormal exit scenarios, helping developers release resources correctly on exit."
+keywords: [application exit, UIAbility destruction, terminateSelf, process destruction, onBackPressed]
+doctype: guide
+status: active
+---
 # App Exit
 
 <!--Kit: Ability Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=fb915c417362fdae601f41f8ce8d3acab9b50433 translatedAt=2026-11-02T13:43:08.547Z pushedAt=2026-11-03T04:23:45.829Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f49acaaaf0f7da143c1457f1d97cb765c93cb196 translatedAt=2026-12-09T07:35:59.215Z pushedAt=2026-12-10T08:56:18.563Z nl=1 -->
 
 ## Overview
 
@@ -24,14 +31,14 @@ The following table lists the lifecycle execution of UIAbility in different exit
 
 | Exit Type    | Triggering Scenario       | Whether [onDestroy](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#ondestroy) Is Triggered  |
 | ------------| ---------------- | ----------------------- |
-| User-Initiated Exit (Normal Exit)  | The user swipes back or presses the back button to exit; the user swipes up to clear a single card in the recent tasks screen, or taps the "Clear All" button. |   Yes   |
-| Application-Initiated Exit (Normal Exit) | The developer explicitly calls terminateSelf() to terminate the current application process. Common scenarios include: the application detects a fatal error and proactively terminates the process to avoid data corruption; after completing core tasks such as one-tap cache clearing within the application, it proactively ends its lifecycle. |  Yes |
+| User-Initiated Exit (Normal Exit) | The user swipes back or presses the Back key to exit; the user swipes up to clear a single card in the multi-task management interface, or taps the "one-click cleanup" button. | Yes |
+| Application-Initiated Exit (Normal Exit) | The developer explicitly calls terminateSelf() to terminate the current UIAbility instance. Common scenarios include: the application detects a fatal error and proactively exits to avoid data corruption; after completing core tasks such as one-click cache cleanup in-app, it proactively ends its lifecycle. | Yes |
 | System-Forced Termination (Abnormal Exit) | The application process crashes or is forcibly terminated by the system (for example, jscrash or pointer exceptions); the system automatically clears the UIAbility for reasons such as resource reclamation (for example, system memory pressure, power optimization, or permission changes). |  No |
 
 
 ## Application Exit Process
 
-In application development, understanding the exit relationship among UIAbility components, AbilityStage, and the application process is crucial to application development. Component destruction (such as UIAbility) only destroys a specific instance, while its host process remains resident in the background. Only when all components within a process are destroyed does the process trigger the destruction process. An application is not truly exited until all processes belonging to the application are completely destroyed by the operating system and all memory and threads are reclaimed.
+In application development, understanding the exit relationship among the UIAbility component, AbilityStage, and the application process is crucial to application development.
 
 **Relationship Among UIAbility, AbilityStage, and Process**
 

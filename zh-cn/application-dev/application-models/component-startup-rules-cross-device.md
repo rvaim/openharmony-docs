@@ -12,7 +12,7 @@ status: active
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 在跨设备协同场景中，应用常需启动其他设备上的[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)或[ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)组件以实现多端交互。跨设备启动涉及设备可信关系、安全等级匹配及权限校验等多重约束，未满足规则将导致启动失败。本文档梳理了跨设备启动组件的完整规则，涵盖协同接口选型、启动条件及校验流程，适用于开发者在实现跨设备组件启动与多端协同功能时参考，以规范接口调用并快速定位启动异常。
 

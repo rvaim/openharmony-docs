@@ -4,7 +4,7 @@
 <!--Owner: @qxqxqxqxqx-->
 <!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-03T05:53:57.014Z pushedAt=2026-11-03T12:08:25.583Z nl=1 -->
 
 The **mechanicManager** module provides the mechanic device interaction capabilities, such as connection management, device control, and monitoring.

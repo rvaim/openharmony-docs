@@ -117,7 +117,7 @@ sliceHeight = height + padding_height        （垂直方向）
 |------|------|------|
 | width | `OH_MD_KEY_WIDTH` | 开发者配置的图像有效宽度。 |
 | height | `OH_MD_KEY_HEIGHT` | 开发者配置的图像有效高度。 |
-| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际像素数（含右侧padding）。 |
+| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际字节数（含右侧padding）。 |
 | sliceHeight | `OH_MD_KEY_VIDEO_SLICE_HEIGHT` | Y分量区域的实际行数（含底部padding）。 |
 
 **解码器侧内存布局**
@@ -133,7 +133,7 @@ sliceHeight = height + padding_height        （垂直方向）
 |------|------|------|
 | picWidth | `OH_MD_KEY_VIDEO_PIC_WIDTH` | 解码后图像的实际有效宽度。 |
 | picHeight | `OH_MD_KEY_VIDEO_PIC_HEIGHT` | 解码后图像的实际有效高度。 |
-| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际像素数（含右侧padding）。 |
+| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际字节数（含右侧padding）。 |
 | sliceHeight | `OH_MD_KEY_VIDEO_SLICE_HEIGHT` | Y分量区域的实际行数（含底部padding）。 |
 
 ### Crop（裁剪矩形）
@@ -225,13 +225,13 @@ picHeight = cropBottom - cropTop + 1
 
 ### 场景一：向编码器输入Buffer写入数据
 
-在编码器Buffer模式下，编码器通过`OnNeedInputBuffer`回调提供可用的输入Buffer。开发者需要将原始图像数据拷贝到`OH_AVBuffer`中。当Buffer内存跨距大于配置宽高时，必须按行拷贝有效数据并跳过Padding区域，否则会导致画面错位。
+在编码器Buffer模式下，编码器通过`OnNeedInputBuffer`回调提供可用的输入Buffer。开发者需要将原始图像数据拷贝到`OH_AVBuffer`中。当Buffer内存跨距大于配置宽高时，必须按行拷贝有效数据并跳过padding区域，否则会导致画面错位。
 
 参考代码：异步模式视频编码开发指导-[Buffer模式](video-encoding.md#buffer模式)步骤3、异步模式视频编码开发指导-[Buffer模式](video-encoding.md#buffer模式)步骤8。
 
 ### 场景二：从解码器输出Buffer读取数据
 
-在解码器Buffer模式下，读取数据时需根据有效图像尺寸和跨距按行读取，并结合裁剪信息跳过Padding及无效边缘。
+在解码器Buffer模式下，读取数据时需根据有效图像尺寸和跨距按行读取，并结合裁剪信息跳过padding及无效边缘。
 
 参考代码：异步模式视频解码开发指导-[Buffer模式](video-decoding.md#buffer模式)步骤3、异步模式视频解码开发指导-[Buffer模式](video-decoding.md#buffer模式)步骤11。
 

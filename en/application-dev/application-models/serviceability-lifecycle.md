@@ -3,14 +3,15 @@
 <!--Subsystem: Ability-->
 <!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-09T08:11:21.391Z pushedAt=2026-12-10T11:22:56.729Z nl=1 -->
 
 
-You can implement lifecycle callbacks (as described in the table below) in **service.js** or **service.ets**.  
+You can implement lifecycle callbacks (as described in the table below) in **service.js** or **service.ets**.
 
 
-**Table 1** ServiceAbility lifecycle callbacks
+  **Table 1** ServiceAbility lifecycle callbacks
 
 | API| Description| 
 | -------- | -------- |

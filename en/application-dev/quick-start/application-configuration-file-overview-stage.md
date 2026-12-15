@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Introduces application configuration files in the stage model, describes the contents and purpose of app.json5 and module.json5, and explains how they are merged into module.json at build time."
+keywords: [stage model, app.json5, module.json5, configuration files, application configuration, build, module.json]
+doctype: guide
+status: active
+---
 # Application Configuration Files
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 Each application project must have configuration files in its code directory. These configuration files provide basic application information for build tools, operating systems, and application markets.
 

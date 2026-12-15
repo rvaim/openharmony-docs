@@ -79,12 +79,15 @@
 | setResult              | 支持，可通过set failed或cancel来阻止拖拽发起 | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd  | 支持，作为最终结果传递给onDragEnd |
 | setDataLoadParams      | 支持 |—|—|—|—|
 | behavior               |—| 支持 | 支持 | 支持 | 支持 |
+| setDragWindowVisible   | 支持，设置为false时拖拽发起跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示 | 支持 | 支持 | 不生效 | 不生效 |
 
 ## 拖拽背板图
 
 在拖拽移动过程中显示的背板图并非组件本身，而是表示用户拖动的数据，开发者可将其设定为任意可显示的图像。具体而言，onDragStart回调中返回的[CustomBuilder](../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8)或[DragItemInfo](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo)的pixelMap字段可以用于设置拖拽移动过程中的背板图，而浮起图则默认采用组件本身的截图。[dragPreview](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#dragpreview11)属性中设定的CustomBuilder或DragItemInfo的pixelMap字段可以用于配置浮起和拖拽过程的背板图。若开发者未配置背板图，系统将自动采用组件本身的截图作为拖拽和浮起时的背板图。
 
 拖拽背板图当前支持设置透明度、圆角、阴影和模糊，具体用法见[拖拽控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md)。
+
+拖拽过程中，还可以通过[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)的[setDragWindowVisible()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdragwindowvisible)接口控制拖拽背板的显示与隐藏，详见[拖拽背板显隐控制](#拖拽背板显隐控制)。
 
 ![pixelMap](figures/pixelMap.png)
 
@@ -101,7 +104,7 @@
 
 1. 组件使能拖拽。
 
-   设置draggable属性为true，并配置onDragStart回调函数。在回调函数中，可通过UDMF（用户数据管理框架）设置拖拽的数据，并返回自定义的拖拽背景图像。
+   设置draggable属性为true，并配置onDragStart回调函数。在回调函数中，可通过UDMF（统一数据管理框架）设置拖拽的数据，并返回自定义的拖拽背景图像。
 
    <!-- @[module_draggable_head](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DefaultDrag.ets) -->
    
@@ -791,6 +794,95 @@ export struct DropAnimationExample {
 
 ![executeDropAnimation](figures/executeDropAnimation.gif)
 
+### 拖拽背板显隐控制
+
+从API版本26.1.0开始，ArkUI提供了[setDragWindowVisible()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdragwindowvisible)接口，用于开发者在拖拽过程中动态控制拖拽背板的显示与隐藏。典型应用场景：拖拽移动过程中需要突出显示目标区域而非背板本身、基于移动到的目标区域开发者隐藏背板后自定义拖拽视觉效果等。
+
+该接口需在[onDragStart()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)、[onDragEnter()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragenter)、[onDragMove()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragmove)回调中调用，使用方法及效果如下：
+
+1. 在拖出组件的onDragStart()回调中调用setDragWindowVisible(false)后，发起拖拽会跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示，拖拽点位于该组件范围期间保持隐藏，离开该组件范围自动恢复显示。
+
+2. 目标组件在onDragEnter()或onDragMove()回调中调用setDragWindowVisible(false)后，拖拽背板会立即隐藏，拖拽点位于该组件范围时保持隐藏，离开该组件范围或拖拽结束、取消时，拖拽背板自动恢复显示。
+
+3. 拖拽过程中调用setDragWindowVisible(true)可立即恢复拖拽背板显示，典型使用场景：隐藏背板后需要重新显示背板以辅助定位。
+
+以下示例实现在拖拽发起时隐藏拖拽背板，拖入目标组件范围后再次隐藏，离开目标组件范围后自动恢复显示。具体步骤如下：
+
+1. 拖出组件设置。
+
+   通过draggable()属性使能拖拽，并配置[onDragStart()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)回调函数。在回调中调用setDragWindowVisible(false)接口隐藏拖拽背板。拖出时可通过[setData()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdata10)接口设置拖拽的数据。
+
+   <!-- @[drag_backplane_visible_head](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets) -->
+   
+   ``` TypeScript
+   import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
+   ```
+
+   <!-- @[drag_backplane_visible_source](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets) -->
+   
+   ``` TypeScript
+   Column() {
+     Text('拖拽源')
+       .fontWeight(FontWeight.Medium)
+   }
+     .width(140)
+     .height(90)
+     .backgroundColor('rgb(240,250,255)')
+     .border({ color: Color.Black, width: 1 })
+     .justifyContent(FlexAlign.Center)
+     .draggable(true)
+     .onDragStart((event: DragEvent) => {
+       // 拖拽发起时隐藏拖拽背板：跳过过渡动效，拖拽背板从第0帧开始不显示
+       event.setDragWindowVisible(false);
+       let plainText: unifiedDataChannel.PlainText = new unifiedDataChannel.PlainText();
+       plainText.textContent = 'drag backplane visible test data';
+       event.setData(new unifiedDataChannel.UnifiedData(plainText));
+       this.statusText = '状态：拖拽发起，拖拽背板已隐藏';
+     })
+   ```
+
+2. 目标组件设置。
+
+   配置allowDrop()属性与onDragEnter()、onDragLeave()、onDrop()回调函数。拖拽点进入目标组件范围时调用setDragWindowVisible(false)，拖拽背板立即隐藏；拖拽点离开该组件范围后，拖拽背板自动恢复显示；拖拽结束时，拖拽背板恢复显示。
+
+   > **说明：**
+   >
+   > * 在[onDragLeave](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragleave)、[onDrop](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondrop)回调中调用该接口不生效。
+   >
+   > * 隐藏拖拽背板仅影响背板的视觉显示，不影响拖拽事件分发和数据传输。
+   >
+   > * 开发者未调用该接口设置是否可见时，系统默认显示拖拽背板。
+
+   <!-- @[drag_backplane_visible_target](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets) -->
+   
+   ``` TypeScript
+   Column() {
+     Text('拖拽目标')
+       .fontWeight(FontWeight.Medium)
+   }
+     .width('100%')
+     .height(120)
+     .backgroundColor('#DCDCDC')
+     .border({ color: Color.Black, width: 1 })
+     .justifyContent(FlexAlign.Center)
+     .allowDrop([uniformTypeDescriptor.UniformDataType.TEXT])
+     .onDragEnter((event: DragEvent) => {
+       // 拖拽点进入目标组件范围，拖拽背板立即隐藏
+       event.setDragWindowVisible(false);
+       this.statusText = '状态：拖入目标区域，拖拽背板已隐藏';
+     })
+     .onDragLeave(() => {
+       // 拖拽点离开目标组件范围，拖拽背板自动恢复显示
+       this.statusText = '状态：离开目标区域，拖拽背板已恢复显示';
+     })
+     .onDrop(() => {
+       // 拖拽结束，拖拽背板恢复显示
+       this.statusText = '状态：拖拽结束，拖拽背板已恢复显示';
+     })
+   ```
+
+   ![dragbackplane-visible](figures/dragbackplane-visible.gif)
+
 ### 处理大批量数据
 
 当多选拖拽的数量较多或者拖拽数据量较大时，在拖拽过程中统一处理数据可能会影响拖拽功能的体验。以下以Grid组件为例，详细介绍在大批量数据拖拽过程中数据的推荐处理方式，以及在开发中需要注意的事项。本示例中使用的主动阻塞拖拽能力从API version 18开始支持。
@@ -1358,7 +1450,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
 
 下面通过实现搜索设备的简单示例来展示如何通过`onDragSpringLoading`实现提醒和视图切换。
 
-1. 准备一些组件
+1. 准备一些组件。
 
    为了简化示例，准备一个可拖出文字的组件以供用户拖出待搜索的文字，并添加一个按钮控件，用于响应Spring Loading来进一步激活视图。被激活的视图通过[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)实现，内部配置有一个输入框控件用于接收拖拽文本，以及一个文本组件用于展示搜索结果。
 
@@ -1392,7 +1484,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    }
    ```
 
-2. 实现SheetBuilder
+2. 实现SheetBuilder。
 
    实现半模态弹框的UI界面。
 
@@ -1426,7 +1518,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    ```
   
 
-3. 为Button控件添加进入和离开的响应
+3. 为Button控件添加进入和离开的响应。
 
    为了达到提醒效果，为目标组件也增加`onDragEnter`和`onDragLeave`的处理。当用户拖拽文字进入到组件范围时，变化背景色，以提醒用户在此处停留。
 
@@ -1444,7 +1536,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    ```
   
 
-4. 实现Spring Loading响应
+4. 实现Spring Loading响应。
 
    实现一个Spring Loading的响应函数，处理所有状态，如下：
 

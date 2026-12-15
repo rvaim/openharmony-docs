@@ -703,14 +703,14 @@ IMonitor类型和IMonitorValue\<T\>类型的接口说明参考API文档：[@Moni
   2. 打印`arr[1] assign ...`；
   3. 执行`onArrChangedSync`，打印日志: '@SyncMonitor: arr: [0,100,2,3,4,5], m.dirty: [arr.1]'；
   4. 打印日志`arr[2] assign ...`；
-  5. 执行`onArrChangedSync`, 打印日志: '@SyncMonitor: arr: [0,100,200,3,4,5], m.dirty: [arr.2]'；
+  5. 执行`onArrChangedSync`，打印日志: '@SyncMonitor: arr: [0,100,200,3,4,5], m.dirty: [arr.2]'；
   6. onClick执行完毕，打印日志`.. done`。
 
   启动应用。按下`Change array with array functions`按钮，代码执行流程如下:
 
   1. 执行`onClick`；
   2. 打印`splice execute ...`；
-  3. 执行`onArrChangedSync`, 打印日志'@SyncMonitor: arr: [0,100,101,102,5], m.dirty: [arr.1,arr.2,arr.3,arr.4,arr.length]'；
+  3. 执行`onArrChangedSync`，打印日志'@SyncMonitor: arr: [0,100,101,102,5], m.dirty: [arr.1,arr.2,arr.3,arr.4,arr.length]'；
   4. 打印日志`shift execute ...`；
   5. 执行`onArrChangedSync`， 打印日志'@SyncMonitor: arr: [100,101,102,5], m.dirty: [arr.0,arr.1,arr.2,arr.3,arr.4,arr.length]'；
   6. 打印`.. done`日志。

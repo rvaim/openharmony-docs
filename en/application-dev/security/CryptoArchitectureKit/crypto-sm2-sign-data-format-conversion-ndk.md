@@ -6,11 +6,11 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T04:03:02.338Z pushedAt=2026-10-30T07:32:00.521Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:08:28.296Z pushedAt=2026-12-10T08:34:30.021Z nl=1 -->
 
-HarmonyOS supports the conversion between the DER and R|S formats.
+Starting from API version 20, SM2 signature data format conversion is supported, that is, conversion between the DER format and the (r, s) format. SM2 signature data is usually represented in the (r, s) form, where both r and s are large integers. The DER format is signature data encoded using ASN.1 DER.
 
-You can specify SM2 signature parameters and convert them into DER-format signature data. Conversely, you can also extract the specific SM2 signature parameters from DER-format signature data.
+You can convert SM2 signature data in the (r, s) format to DER-format signature data, and conversely, parse the (r, s) format signature data from DER-format signature data.
 
 ## Adding the Dynamic Library in the CMake Script
 ```txt
@@ -24,7 +24,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 3. Call [OH_CryptoEccSignatureSpec_Encode](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_encode) to obtain the converted DER-format signature data.
 
-4. Call [OH_CryptoEccSignatureSpec_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_destroy) to release the object.
+4. Call [OH_CryptoEccSignatureSpec_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_destroy) to release the object.
 
 <!-- @[sm2_signature_format_conversion_der](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerification/entry/src/main/cpp/types/project/sm2_signature_format_conversion_der.cpp) -->
 
@@ -79,7 +79,7 @@ OH_Crypto_ErrCode DoTestSm2RStoDER()
 
 **Converting DER Ciphertext to the R and S Parameters**
 
-1. Call [OH_CryptoEccSignatureSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_create) to pass the signature data and create a [OH_CryptoEccSignatureSpec](../../reference/apis-crypto-architecture-kit/capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) object to obtain the converted data.
+1. Call [OH_CryptoEccSignatureSpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_create) to pass the signature data and create an [OH_CryptoEccSignatureSpec](../../reference/apis-crypto-architecture-kit/capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) object to obtain the converted data.
 
 2. Call [OH_CryptoEccSignatureSpec_GetRAndS](../../reference/apis-crypto-architecture-kit/capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_getrands) to obtain the converted **R** and **S** parameters.
 

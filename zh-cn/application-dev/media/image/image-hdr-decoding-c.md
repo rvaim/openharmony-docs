@@ -96,7 +96,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
 
    <!-- @[define_hdrColorSpaceClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/imageKits.h) -->
    
-   ``` C
+   ``` C++
    class ImageHdrColorSpaceNative {
    public:
        OH_ImageSourceNative *source = nullptr;

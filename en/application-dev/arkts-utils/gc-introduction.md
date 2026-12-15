@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces the ArkTS runtime garbage collection (GC) mechanism, covering reference counting and object tracking algorithms, the HPP GC generational model and hybrid collection algorithms, Young/Old/Full GC trigger strategies, heap memory structure, Smart GC features, and GC log analysis methods, helping developers understand memory collection principles and troubleshoot stability issues."
-keywords: [garbage collection, GC, HPP GC, generational collection, reference counting, object tracking, Smart GC, heap memory, GC log]
+kits: ["ArkTS Kit"]
+description: "GC mechanism: object tracking, HPP generational mixed reclaim, generational GC strategy, heap structure, Smart GC features, and log analysis to help developers troubleshoot stability issues."
+keywords: [garbage collection, GC, HPP GC, generational reclaim, reference count, object tracking, Smart GC, heap memory, GC log]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @dwhuawei-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d802165dde49a731f0fcacc5a6108aec607634d1 translatedAt=2026-11-02T14:09:08.855Z pushedAt=2026-11-03T04:00:32.248Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2d7f11273a63aa76f76645c347d2d68b18684bad translatedAt=2026-12-09T08:50:13.080Z pushedAt=2026-12-11T07:57:29.400Z nl=1 -->
 
 Garbage Collection (GC) is a process that identifies and reclaims memory no longer in use by a program. It aims to free up unused memory space. Modern programming languages implement two primary types of GC algorithms: reference counting and tracing GC.
 
@@ -139,21 +139,21 @@ HPP GC introduces extensive concurrency and parallelism optimizations to minimiz
 - Trigger mechanism: The young generation GC trigger threshold ranges from 2 MB to 16 MB and varies with the allocation rate and survival rate.
 - Function description: Mainly collects young generation objects newly allocated in YoungSpace.
 - Scenario: Foreground scenario.
-- Log key: `[ HPP YoungGC ]`
+- Log keyword: `[ HPP YoungGC ]`.
 
 **Old GC**
 
 - Trigger mechanism: The old generation GC trigger threshold varies between 20 MB and 300 MB. Typically, the threshold for the first Old GC is about 20 MB, and it is subsequently adjusted based on the object survival rate and memory usage.
 - Function description: Performs compact collection on the young generation and part of the old generation space, and performs cleanup on other spaces. It is triggered far less frequently than the young generation GC. Because it performs full marking, the GC time is longer than that of the young generation GC, with a single run taking about 5 ms to 10 ms.
 - Scenario: Foreground scenario.
-- Log keywords: `[ HPP OldGC ]`
+- Log keyword: `[ HPP OldGC ]`.
 
 **Full GC**
 
 - Trigger mechanism: It is not triggered by a memory threshold. After the application switches to the background scenario, if the predicted reclaimable object size exceeds 2 MB, a Full GC is triggered. The DumpHeapSnapshot and AllocationTracker tools trigger a Full GC by default. It can also be triggered through native APIs and ArkTS APIs.
 - Function description: Performs full compaction on the young generation and old generation. It is mainly used in performance-insensitive scenarios to reclaim memory to the maximum extent.
 - Scenario: Background scenario.
-- Log keywords: `[ CompressGC ]`
+- Log keyword: `[ CompressGC ]`.
 
 After that, Smart GC or Idle GC selects one of the three GC types described above.
 
@@ -167,7 +167,7 @@ After that, Smart GC or Idle GC selects one of the three GC types described abov
 
 **GC Triggered When the Native Bound Size Reaches the Threshold**
 
-- Restriction parameters: `globalSpaceNativeLimit`
+- Restriction parameter: `globalSpaceNativeLimit`.
 - Policy description: performs full marking and enables concurrent marking based on conditions.
 
 **Background Switch Triggering**
@@ -204,20 +204,20 @@ After that, Smart GC or Idle GC selects one of the three GC types described abov
 **Threshold Adjustment After the First Old GC**
 
 - Strategy description: adjusts the Old Space threshold based on the minimum growth step and average survival rate.
-- Log keyword: `AdjustOldSpaceLimit`
+- Log keyword: `AdjustOldSpaceLimit`.
 
 **Adjustment of OldSpace and GlobalSpace thresholds and the growth factor for the second and subsequent Old GCs**
 
 - Policy description: Based on changes in the current GC statistics, recalculate and adjust newOldSpaceLimit, newGlobalSpaceLimit, globalSpaceNativeLimit, and the growth factor.
-- Log keyword: `RecomputeLimits`
+- Log keyword: `RecomputeLimits`.
 
 **CSet Selection Strategies for Partial Old GC**
 
 - Policy description: When a Partial GC is executed, Regions with fewer live objects and lower collection cost are preferentially selected for collection.
 - Typical Logs
-    - `Select CSet failure: number is too few`
-    - `Max evacuation size is 6_MB. The CSet Region number`
-    - `Select CSet success: number is`
+    - `Select CSet failure: number is too few`.
+    - `Max evacuation size is 6_MB. The CSet Region number`.
+    - `Select CSet success: number is`.
 
 ## Heap
 
@@ -370,8 +370,8 @@ Smart GC is an intelligent GC suppression mechanism that reduces the GC trigger 
 
 **Log Keywords**
 
-- Sensitive scenario: `SmartGC: set high sensitive status`
-- Cold start scenario: `SmartGC: app cold start just finished`
+- Sensitive scenario: `SmartGC: set high sensitive status`.
+- Cold start scenario: `SmartGC: app cold start just finished`.
 
 **Interaction Process**
 
@@ -460,7 +460,7 @@ C03F00/ArkCompiler: Heap average alive rate: 0.635325
 
 ### ArkTools.hintGC()
 
-- Invocation: `ArkTools.hintGC()`
+- Invocation: `ArkTools.hintGC()`.
 - Type: ArkTS interface
 - After the call, the VM assesses whether a full GC should be executed. Full GC is initiated if the expected memory survival rate is below a threshold in the background scenarios. It will not trigger in sensitive scenarios.
 - Use case: developers prompting the system to perform GC.

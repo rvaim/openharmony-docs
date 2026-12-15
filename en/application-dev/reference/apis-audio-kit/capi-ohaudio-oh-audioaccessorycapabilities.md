@@ -5,7 +5,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=03e07731f28ea3c4338c42628096ca0f42c1efd0 translatedAt=2026-11-03T04:16:20.285Z pushedAt=2026-11-04T03:11:46.975Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T10:02:12.877Z pushedAt=2026-12-11T10:49:08.219Z nl=1 -->
 
 ```c
 typedef struct {...} OH_AudioAccessoryCapabilities
@@ -30,5 +30,5 @@ The caller must set structSize to sizeof(OH_AudioAccessoryCapabilities).
 | Name | Description |
 | -- | -- |
 | uint32_t structSize | Size of the struct, in bytes.<br>The caller must initialize this field. |
-| const [OH_AudioStreamInfo](capi-ohaudio-oh-audiostreaminfo.md) *streamProperties | Array of supported audio stream configurations.<br>Each entry represents a valid combination of sampling rate, sampling format, and number of channels.<br>The system performs a deep copy of this array. |
+| const [OH_AudioStreamInfo](capi-ohaudio-oh-audiostreaminfo.md) *streamProperties | Array of supported audio stream configurations.<br>Each entry represents a valid combination of sampling rate, sampling format, channel layout, and encoding format.<br>The system performs a deep copy of this array. |
 | uint32_t streamPropertyCount | Number of supported audio stream configurations. |

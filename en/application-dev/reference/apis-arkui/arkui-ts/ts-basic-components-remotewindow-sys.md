@@ -4,9 +4,9 @@
 <!--Subsystem: Graphic-->
 <!--Owner: @xubo85-->
 <!--Designer: @comicchang; @chensiyi_CE-->
-<!--Tester: @zhaoxiaoguang2-->
+<!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=c10312255ecef19f29bd3d6bbe3dc6680e25752e translatedAt=2026-09-03T11:49:24.126Z pushedAt=2026-09-10T09:24:18.414Z -->
+<!-- md-trans-meta sourceCommit=a07b6f3bce4c646c56d0a76d9c01bbe50b7fe287 translatedAt=2026-12-07T12:03:53.653Z pushedAt=2026-12-08T08:54:04.517Z nl=1 -->
 
 **RemoteWindow** is a component used to control the application window, providing the component animator and application window animation linkage during application startup and exit.
 

@@ -16,7 +16,7 @@
 
 ## 应用跟随系统的深浅色模式
 
-1. 颜色适配
+1. 颜色适配。
 
    - 自定义资源实现
 
@@ -63,11 +63,11 @@
        .fontColor($r('sys.color.ohos_id_color_text_primary'))
      ```
 
-2. 图片资源适配
+2. 图片资源适配。
 
-    采用资源限定词目录的方式。参照颜色适配的方法，需要将深色模式下对应的同名图片放到 dark/media 目录下，再通过[$r](../reference/apis-arkui/js-apis-arkui-resource.md#r)的方式加载图片资源的key值，系统做深浅色模式切换时，会自动加载对应资源文件中的value值。
+    采用资源限定词目录的方式。参照颜色适配的方法，需要将深色模式下对应的同名图片放到dark/media目录下，再通过[$r](../reference/apis-arkui/js-apis-arkui-resource.md#r)的方式加载图片资源的key值，系统做深浅色模式切换时，会自动加载对应资源文件中的value值。
 
-    对于 SVG 格式的一些简单图标，可以使用[fillColor](arkts-graphics-display.md#显示矢量图)属性配合系统资源改变图片的绘制颜色。不通过两套图片资源的方式，也可以实现深浅色模式适配。
+    对于SVG格式的一些简单图标，可以使用[fillColor](arkts-graphics-display.md#显示矢量图)属性配合系统资源改变图片的绘制颜色。不通过两套图片资源的方式，也可以实现深浅色模式适配。
 
     ```ts
     Image($r('app.media.pic_svg'))
@@ -75,11 +75,11 @@
       .fillColor($r('sys.color.ohos_id_color_text_primary'))
     ```
 
-3. Web组件适配
+3. Web组件适配。
 
     Web组件支持对前端页面进行深色模式配置，可参考[Web组件深色模式](../web/web-set-dark-mode.md)进行相关配置。
 
-4. "自定义节点"适配
+4. "自定义节点"适配。
 
     自定义节点BuilderNode和ComponentContent需手动传递系统环境变化事件，触发节点的全量更新，详细请参考BuilderNode系统环境变化更新[updateConfiguration](../reference/apis-arkui/js-apis-arkui-builderNode.md#updateconfiguration12)。
 
@@ -109,7 +109,7 @@
       }
     ```
 
-5. 应用监听深浅色模式切换事件
+5. 应用监听深浅色模式切换事件。
 
     应用可以主动监听系统深浅色模式变化，进行其他类型的资源初始化等自定义逻辑。应用使用[setColorMode](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setcolormode18)手动设置深浅色的情况下，将不会收到onConfigurationUpdate()回调。除此之外，无论应用是否跟随系统深浅色模式变化，该监听方式均可生效。
 
@@ -177,7 +177,7 @@
     }
     ```
 
-6. 局部深浅色适配
+6. 局部深浅色适配。
 
     通过[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)可以设置三种[颜色模式](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明)，分别为：跟随系统深浅色模式、固定使用浅色模式和固定使用深色模式。
 

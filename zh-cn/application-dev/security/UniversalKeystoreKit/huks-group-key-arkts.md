@@ -613,7 +613,6 @@ let salt = "mySalt";
 let iterationCount = 10000;
 let derivedKeySize = 32;
 let handle: number;
-let finishOutData: Uint8Array;
 /*
  * 需要在app.json5中配置assetAccessGroups字段新增群组信息
  */

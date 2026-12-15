@@ -44,6 +44,7 @@
 | [ArkUI_SelectedDragPreviewStyle](capi-arkui-nativemodule-arkui-textselecteddragpreviewstyle.md) | ArkUI_SelectedDragPreviewStyle | 定义选中状态下文本拖拽预览样式，适用于需要在文本拖拽过程中展示选中状态预览效果的场景，可提升用户的拖拽交互体验。 |
 | [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md) | OH_ArkUI_LinearGradientOptions | 定义线性渐变效果选项，用于描述UI组件的线性颜色渐变配置，支持设置渐变方向、角度和颜色配置，帮助开发者实现灵活的线性渐变效果，提升UI视觉呈现能力，适用于需要为组件应用线性渐变样式的场景 |
 | [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md) | OH_ArkUI_RadialGradientOptions | 定义径向渐变选项，适用于UI组件中实现径向渐变效果的场景，可帮助开发者丰富界面的视觉层次。 |
+| [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md) | - | 定义取色结果。 |
 
 ### 枚举
 
@@ -71,6 +72,7 @@
 | [OH_ArkUI_CrossLanguageOperatingStatus](#oh_arkui_crosslanguageoperatingstatus) | OH_ArkUI_CrossLanguageOperatingStatus | 跨语言配置项的节点树操作状态。 |
 | [OH_ArkUI_ArcDirection](#oh_arkui_arcdirection) | OH_ArkUI_ArcDirection | 弧形方向类型枚举。 |
 | [OH_ArkUI_NodeMountPolicy](#oh_arkui_nodemountpolicy) | OH_ArkUI_NodeMountPolicy | 子节点挂载策略类型枚举。 |
+| [OH_ArkUI_ColorSpace](#oh_arkui_colorspace) | OH_ArkUI_ColorSpace | 定义色彩空间枚举。 |
 | [ArkUI_CrownSensitivity](#arkui_crownsensitivity) | ArkUI_CrownSensitivity | 定义表冠灵敏度枚举值。 |
 
 ### 函数
@@ -301,6 +303,15 @@
 | [void OH_ArkUI_SelectedDragPreviewStyle_Dispose(ArkUI_SelectedDragPreviewStyle* config)](#oh_arkui_selecteddragpreviewstyle_dispose) | - | 销毁选中状态下拖拽文本预览样式对象。 |
 | [void OH_ArkUI_SelectedDragPreviewStyle_SetColor(ArkUI_SelectedDragPreviewStyle* config, uint32_t color)](#oh_arkui_selecteddragpreviewstyle_setcolor) | - | 设置选中态拖拽文本预览样式的背景色。 |
 | [uint32_t OH_ArkUI_SelectedDragPreviewStyle_GetColor(ArkUI_SelectedDragPreviewStyle* config)](#oh_arkui_selecteddragpreviewstyle_getcolor) | - | 获取选中态拖拽文本预览样式的背景色。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getalpha) | - | 获取取色结果的透明度。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getred) | - | 获取取色结果的红色域。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getgreen) | - | 获取取色结果的绿色域。 |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getblue) | - | 获取取色结果的蓝色域。 |
+| [OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getcolorspace) | - | 获取取色结果的色彩空间。 |
+| [uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_gettimestamp) | - | 获取取色结果的时间戳。 |
+| [float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getbrightness) | - | 获取取色结果的颜色亮度。 |
+| [ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback)](#oh_arkui_colorpickercontroller_pickforresult) | - | 进行全局取色，支持SDR和HDR格式。调用接口后，屏幕上指定的初始位置会出现取色环，并跟随用户手指或手写笔移动。当用户抬起手指或手写笔时，通过回调返回最后一次指向位置的颜色值。 |
+| [typedef void (\*OH_ArkUI_PickForResultCallback)(int32_t errCode, const OH_ArkUI_PickedColorInfo\* result)](#oh_arkui_pickforresultcallback) | OH_ArkUI_PickForResultCallback | 定义取色结果回调。该回调在主线程调用。成功时恰好回调一次，返回取色结果；失败时回调一次，result为空指针。 |
 
 ## 枚举类型说明
 
@@ -736,6 +747,49 @@ enum OH_ArkUI_ArcDirection
 | OH_ARKUI_ARCDIRECTION_THREE_CLOCK_DIRECTION = 0 | 3点钟方向。 |
 | OH_ARKUI_ARCDIRECTION_SIX_CLOCK_DIRECTION = 1 | 6点钟方向。 |
 | OH_ARKUI_ARCDIRECTION_NINE_CLOCK_DIRECTION = 2 | 9点钟方向。 |
+
+### OH_ArkUI_ColorSpace
+
+```c
+enum OH_ArkUI_ColorSpace
+```
+
+**描述**
+
+定义色彩空间枚举。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_ARKUI_COLOR_SPACE_UNKNOWN = 0 | 未知的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_ADOBE_RGB = 1 | 基于Adobe RGB的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_DCI_P3 = 2 | DCI-P3数字电影色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_DISPLAY_P3 = 3 | Display P3显示色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_SRGB = 4 | 标准红绿蓝（sRGB）色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_CUSTOM = 5 | 开发者自定义的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT709 = 6 | 色彩空间基于ITU-R BT.709。 |
+| OH_ARKUI_COLOR_SPACE_BT601_EBU = 7 | 色彩空间基于ITU-R BT.601。 |
+| OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C = 8 | 色彩空间基于ITU-R BT.601。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_HLG = 9 | 色彩空间基于ITU-R BT.2020。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_PQ = 10 | 色彩空间基于ITU-R BT.2020。 |
+| OH_ARKUI_COLOR_SPACE_P3_HLG = 11 | 色彩原色为P3_D65、传输特性为HLG、色彩范围为Full的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_P3_PQ = 12 | 色彩原色为P3_D65、传输特性为PQ、色彩范围为Full的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_ADOBE_RGB_LIMIT = 13 | 色彩原色为ADOBE_RGB、传输特性为ADOBE_RGB、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_DISPLAY_P3_LIMIT = 14 | 色彩原色为P3_D65、传输特性为SRGB、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_SRGB_LIMIT = 15 | 色彩原色为SRGB、传输特性为SRGB、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT709_LIMIT = 16 | 色彩原色为BT.709、传输特性为BT.709、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT601_EBU_LIMIT = 17 | 色彩原色为BT.601_P、传输特性为BT.709、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C_LIMIT = 18 | 色彩原色为BT.601_N、传输特性为BT.709、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_HLG_LIMIT = 19 | 色彩原色为BT.2020、传输特性为HLG、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_PQ_LIMIT = 20 | 色彩原色为BT.2020、传输特性为PQ、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_P3_HLG_LIMIT = 21 | 色彩原色为P3_D65、传输特性为HLG、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_P3_PQ_LIMIT = 22 | 色彩原色为P3_D65、传输特性为PQ、色彩范围为LIMIT的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_LINEAR_P3 = 23 | 色彩原色为P3_D65、传输特性为LINEAR的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_LINEAR_SRGB = 24 | 色彩原色为SRGB、传输特性为LINEAR的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_LINEAR_BT2020 = 25 | 色彩原色为BT.2020、传输特性为LINEAR的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_LOG_FULL = 27 | 色彩原色为BT2020、传输特性为PRIV_LOG、色彩范围为Full的色彩空间。 |
+| OH_ARKUI_COLOR_SPACE_BT2020_LOG_LIMIT = 28 | 色彩原色为BT2020、传输特性为PRIV_LOG、色彩范围为LIMIT的色彩空间。 |
 
 ## 函数说明
 
@@ -6215,6 +6269,220 @@ ArkUI_ErrorCode OH_ArkUI_RadialGradientOptions_GetColorStop(const OH_ArkUI_Radia
 | int32_t* writeLength | 实际写入的颜色停止点数量。 |
 
 **返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 操作结果码。<br> 操作成功时，返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。<br> 参数异常时，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
+### OH_ArkUI_PickedColorInfo_GetAlpha()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的透明度。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 透明度，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetRed()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的红色通道像素值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 红色通道像素值，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetGreen()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的绿色通道像素值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 绿色通道像素值，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetBlue()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的蓝色通道像素值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint32_t | 蓝色通道像素值，取值范围为0到255的整数。 |
+
+### OH_ArkUI_PickedColorInfo_GetColorSpace()
+
+```c
+OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的色彩空间。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_ArkUI_ColorSpace](#oh_arkui_colorspace) | 色彩空间。 |
+
+### OH_ArkUI_PickedColorInfo_GetTimestamp()
+
+```c
+uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的时间戳。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| uint64_t | 时间戳，自系统启动以来经过的时间。<br>单位：ms。 |
+
+### OH_ArkUI_PickedColorInfo_GetBrightness()
+
+```c
+float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**描述**
+
+获取取色结果的颜色亮度。当取色像素为SDR内容时该值为0，当取色像素为HDR内容时返回颜色亮度。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [in] 指向取色结果的指针。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| float | 颜色亮度，单位：nit。 |
+
+### OH_ArkUI_PickForResultCallback
+
+```c
+typedef void (*OH_ArkUI_PickForResultCallback)(int32_t errCode, const OH_ArkUI_PickedColorInfo* result)
+```
+
+**描述**
+
+定义取色结果回调。该回调在主线程调用。成功时恰好回调一次，返回取色结果；失败时回调一次，result为空指针。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| int32_t errCode | [in] 错误码，取值同[ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)枚举。[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)表示成功；其他值表示失败。 |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* result | [in] 指向取色结果的指针。仅在回调执行期间有效，回调返回后不可保留。当errCode不为[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，该参数为空指针。请通过[OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)的getter函数获取颜色分量。 |
+
+### OH_ArkUI_ColorPickerController_PickForResult()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback)
+```
+
+**描述**
+
+进行全局取色，支持SDR和HDR格式。调用接口后，屏幕上指定的初始位置会出现取色环，并跟随用户手指或手写笔移动。当用户抬起手指或手写笔时，通过回调返回最后一次指向位置的颜色值。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| int32_t x | [in] 取色器初始位置的x轴坐标。取值范围：[0, 屏幕的实际宽度]。单位：px。默认值：1/2屏幕宽度。 |
+| int32_t y | [in] 取色器初始位置的y轴坐标。取值范围：[0, 屏幕的实际高度]。单位：px。默认值：1/2屏幕高度。 |
+| bool showValue | [in] 是否实时显示RGB值。true：显示；false：不显示。 |
+| [OH_ArkUI_PickForResultCallback](#oh_arkui_pickforresultcallback) callback | [in] 接收取色结果的回调。 |
+
+**返回值：**
 
 | 类型 | 说明 |
 | -- | -- |

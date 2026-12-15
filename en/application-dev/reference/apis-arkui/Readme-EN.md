@@ -175,7 +175,7 @@
       <!--DelEnd-->
       - [Focus Event](arkui-ts/ts-universal-focus-event.md)
       - [Hover Event](arkui-ts/ts-universal-events-hover.md)
-      - [Component Keyboard Shortcut Event](arkui-ts/ts-universal-events-keyboardshortcut.md)
+      - [Keyboard Shortcut Event](arkui-ts/ts-universal-events-keyboardshortcut.md)
       - [Keyboard Determination Event](arkui-ts/ts-universal-events-onneedsoftkeyboard.md)
     - Interactive Event Dispatch Control<!--event-dispatch-control-->
       - [Custom Event Interception](arkui-ts/ts-universal-attributes-on-touch-intercept.md)
@@ -593,7 +593,7 @@
     - [SwipeRefresherV2](arkui-ts/ohos-arkui-advanced-SwipeRefresherV2.md)
     - [TabTitleBar](arkui-ts/ohos-arkui-advanced-TabTitleBar.md)
     - [ToolBar](arkui-ts/ohos-arkui-advanced-ToolBar.md)
-  
+    - [ToolBarContainer](arkui-ts/ohos-arkui-advanced-ToolBarContainer.md)
     - [ToolBarV2](arkui-ts/ohos-arkui-advanced-ToolBarV2.md)
     - [TreeView](arkui-ts/ohos-arkui-advanced-TreeView.md)
     - [TreeViewV2](arkui-ts/ohos-arkui-advanced-TreeViewV2.md)
@@ -1042,5 +1042,3 @@
     - [Window Error Codes](errorcode-window.md)
   - UI Compilation<!--arkui-compile-arkts-errcode-->
     - [Compilation Error Codes](errorcode-arkui-compile.md)
-
-<!--no_check-->

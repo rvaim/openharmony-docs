@@ -1,11 +1,11 @@
 # Dialog Controller
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b9c1325011d9c59753edc8719ffca6256df6a642 translatedAt=2026-11-03T08:28:57.873Z pushedAt=2026-11-03T08:44:43.667Z nl=2 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:34:14.367Z pushedAt=2026-12-10T09:29:16.163Z nl=2 -->
 
 The dialog controller in ArkUI provides the capability to operate on a bound dialog box. Currently, it supports the close functionality. You can pass the controller into the dialog box content area to perform operations.
 

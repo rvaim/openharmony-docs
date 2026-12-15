@@ -1,4 +1,4 @@
-# 绑定半模态页面（bindSheet）
+# 绑定半模态页面 (bindSheet)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hehongyang3-->
