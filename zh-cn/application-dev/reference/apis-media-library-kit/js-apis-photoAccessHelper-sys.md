@@ -7005,7 +7005,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig): Promise&lt;void&gt;
 
-当三方应用不支持HEIF/HEIC图片编码格式、不支持高像素图片、以及不支持视频部分超过4s的动态照片时，通过该接口进行转码产生一份应用支持的兼容副本。使用Promise异步回调。
+当三方应用不支持HEIF/HEIC图片编码格式、高像素图片、以及视频部分超过4s的动态照片时，通过该接口进行转码产生一份应用支持的兼容副本。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
