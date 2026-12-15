@@ -80,7 +80,7 @@ OpenHarmony SDK升级助手，用于帮助开发者快速解决OpenHarmony应用
 
     ![suap-collect](figures/suap-collect.png)
 
-3. 在本地磁盘的最后一个盘符，创建名为'updateCheck'文件夹，内部分别创建'api-diff'和'collect_application_api'文件夹。</br>将步骤3中的api-diff.js文件放置'api-diff'文件夹下，collect_application_api文件夹下libs文件夹以及api-collector.js放置在'collect_application_api'文件夹下。
+3. 在本地磁盘的最后一个盘符，创建名为'updateCheck'文件夹，内部分别创建'api-diff'和'collect_application_api'文件夹。</br>将步骤2中的api-diff.js文件放置'api-diff'文件夹下，collect_application_api文件夹下libs文件夹以及api-collector.js放置在'collect_application_api'文件夹下。
 
     ![suap-diff-file](figures/suap-diff-file.png)
 
