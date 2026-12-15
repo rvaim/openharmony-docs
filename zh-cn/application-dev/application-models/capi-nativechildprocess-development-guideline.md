@@ -268,7 +268,7 @@ status: active
     extern "C" {
     /**
      * 子进程的入口函数，实现子进程的业务逻辑
-     * 函数名称可以自定义，在主进程调用OH_Ability_StartNativeChildProcessWithConfigs方法时指定，此示例中为Main
+     * 函数名称可以自定义，在主进程调用childProcessManager.startNativeChildProcess时通过entryPoint参数指定，此示例中为Main
      * 函数返回后子进程退出
      */
     void Main(NativeChildProcess_Args args)
