@@ -84,6 +84,6 @@ HiAppEvent支持订阅系统事件，部分事件信息中存在external_log、p
 |故障日志文件目录|目录包含内容|目录空间上限|
 |--------------|--------|-----------|
 |/data/storage/el2/log/hiappevent|崩溃事件日志、应用冻屏日志、地址越界事件日志、任务执行超时事件日志、CPU高负载事件日志。|默认5MB。<br>**说明**：启用minidump时，上限调整至35MB；关闭minidump时，上限恢复至5MB。|
-|/data/storage/el2/log/watchdog|主线程超时事件日志、滑动卡顿事件日志。|10MB|
+|/data/storage/el2/log/watchdog|主线程超时事件日志、滑动丢帧事件日志。|10MB|
 |/data/storage/el2/log/resourcelimit|资源泄漏事件日志。|2048MB|
 |/data/storage/el2/log/page_switch|页面切换日志。|18320KB。页面切换日志达到上限后由系统自动老化。|
