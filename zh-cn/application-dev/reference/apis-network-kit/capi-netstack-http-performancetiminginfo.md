@@ -22,7 +22,7 @@ typedef struct OH_Http_PerformanceTimingInfo {
 
 ## 概述
 
-定义HTTP响应各阶段的性能时间信息，时间单位为毫秒（ms）。可通过[OH_Http_GetResponsePerformanceTimingInfo](capi-net-http-interceptor-h.md#oh_http_getresponseperformancetiminginfo)接口在拦截器处理函数回调中获取。<br>取值范围：所有成员变量的类型均为double，时间单位为毫秒（ms），取值范围为大于等于0的实数，实际取值取决于请求耗时。
+定义HTTP响应各阶段的性能时间信息，时间单位为毫秒（ms）。可通过[OH_Http_GetResponsePerformanceTimingInfo()](capi-net-http-interceptor-h.md#oh_http_getresponseperformancetiminginfo)接口在拦截器处理函数回调中获取。<br>取值范围：所有成员变量的类型均为double，时间单位为毫秒（ms），取值范围为大于等于0的实数，实际取值取决于请求耗时。
 
 **起始版本：** 26.1.0
 

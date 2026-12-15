@@ -134,12 +134,12 @@ addNetFirewallRule(rule: NetFirewallRule): Promise\<number>
 
 > **说明：**
 > 
-> 1. 防火墙规则优先级说明（[setNetFirewallPolicy](#netfirewallsetnetfirewallpolicy)和[addNetFirewallRule](#netfirewalladdnetfirewallrule)无调用顺序要求）：
->    - 调用[setNetFirewallPolicy](#netfirewallsetnetfirewallpolicy)设置默认策略为阻止，调用[addNetFirewallRule](#netfirewalladdnetfirewallrule)新增显式规则，规则优先级由高到低为：
+> 1. 防火墙规则优先级说明（[setNetFirewallPolicy()](#netfirewallsetnetfirewallpolicy)和[addNetFirewallRule()](#netfirewalladdnetfirewallrule)无调用顺序要求）：
+>    - 调用[setNetFirewallPolicy()](#netfirewallsetnetfirewallpolicy)设置默认策略为阻止，调用[addNetFirewallRule()](#netfirewalladdnetfirewallrule)新增显式规则，规则优先级由高到低为：
 >      - 显式阻止规则
 >      - 显式允许规则
 >      - 默认阻止策略
->    - 调用[setNetFirewallPolicy](#netfirewallsetnetfirewallpolicy)设置默认策略为允许，调用[addNetFirewallRule](#netfirewalladdnetfirewallrule)新增显式规则，规则优先级由高到低为：
+>    - 调用[setNetFirewallPolicy()](#netfirewallsetnetfirewallpolicy)设置默认策略为允许，调用[addNetFirewallRule()](#netfirewalladdnetfirewallrule)新增显式规则，规则优先级由高到低为：
 >      - 显式允许规则
 >      - 显式阻止规则
 >      - 默认允许策略
@@ -714,7 +714,7 @@ try {
 枚举类型，防火墙规则排序方法。
 > **说明：**
 > 
-> [getNetFirewallRules](#netfirewallgetnetfirewallrules)接口，仅支持ORDER_BY_RULE_NAME字段。<br>
+> [getNetFirewallRules()](#netfirewallgetnetfirewallrules)接口，仅支持ORDER_BY_RULE_NAME字段。<br>
 
 **系统能力**：SystemCapability.Communication.NetManager.NetFirewall
 
@@ -785,7 +785,7 @@ try {
 
  > **说明：**
  >
- >  当[addNetFirewallRule](#netfirewalladdnetfirewallrule)的入参rule.type配置为RULE_DNS时，该字段不能为空。
+ >  当[addNetFirewallRule()](#netfirewalladdnetfirewallrule)的入参rule.type配置为RULE_DNS时，该字段不能为空。
 
 **系统能力**：SystemCapability.Communication.NetManager.NetFirewall
 

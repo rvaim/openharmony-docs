@@ -59,8 +59,8 @@ int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor *interceptor)
 添加一个HTTP全局只读拦截器。
 
 - 当前仅支持只读响应（OH_STAGE_RESPONSE）拦截器。
-- 拦截器添加后将持续生效，开发者需显式调用接口释放资源。可调用[OH_Http_RemoveInterceptor](#oh_http_removeinterceptor)移除单个拦截器，或调用[OH_Http_RemoveAllInterceptors](#oh_http_removeallinterceptors)移除整组拦截器以释放资源。
-- 支持按需启动控制。若拦截器[OH_Http_Interceptor](capi-netstack-http-interceptor.md)的 `enabled` 属性设为 0，调用添加接口后拦截器不会立即启动，后续需调用[OH_Http_StartAllInterceptors](#oh_http_startallinterceptors)接口以启用拦截器。若`enabled` 属性设为 1，也可调用[OH_Http_StopAllInterceptors](#oh_http_stopallinterceptors)接口以停用拦截器。
+- 拦截器添加后将持续生效，开发者需显式调用接口释放资源。可调用[OH_Http_RemoveInterceptor()](#oh_http_removeinterceptor)移除单个拦截器，或调用[OH_Http_RemoveAllInterceptors()](#oh_http_removeallinterceptors)移除整组拦截器以释放资源。
+- 支持按需启动控制。若拦截器[OH_Http_Interceptor](capi-netstack-http-interceptor.md)的 `enabled` 属性设为 0，调用添加接口后拦截器不会立即启动，后续需调用[OH_Http_StartAllInterceptors()](#oh_http_startallinterceptors)接口以启用拦截器。若`enabled` 属性设为 1，也可调用[OH_Http_StopAllInterceptors()](#oh_http_stopallinterceptors)接口以停用拦截器。
 
 **系统能力：** SystemCapability.Communication.NetStack
 
@@ -87,8 +87,8 @@ int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor)
 
 添加一个HTTP全局可修改拦截器。
 
-- 拦截器添加后将持续生效，开发者需显式调用接口释放资源。可调用[OH_Http_RemoveInterceptor](#oh_http_removeinterceptor)移除单个拦截器，或调用[OH_Http_RemoveAllInterceptors](#oh_http_removeallinterceptors)移除整组拦截器以释放资源。
-- 支持按需启动控制。若拦截器[OH_Http_Interceptor](capi-netstack-http-interceptor.md)的 `enabled` 属性设为 0，调用添加接口后拦截器不会立即启动，后续需调用[OH_Http_StartAllInterceptors](#oh_http_startallinterceptors)接口以启用拦截器。若`enabled` 属性设为 1，也可调用[OH_Http_StopAllInterceptors](#oh_http_stopallinterceptors)接口以停用拦截器。
+- 拦截器添加后将持续生效，开发者需显式调用接口释放资源。可调用[OH_Http_RemoveInterceptor()](#oh_http_removeinterceptor)移除单个拦截器，或调用[OH_Http_RemoveAllInterceptors()](#oh_http_removeallinterceptors)移除整组拦截器以释放资源。
+- 支持按需启动控制。若拦截器[OH_Http_Interceptor](capi-netstack-http-interceptor.md)的 `enabled` 属性设为 0，调用添加接口后拦截器不会立即启动，后续需调用[OH_Http_StartAllInterceptors()](#oh_http_startallinterceptors)接口以启用拦截器。若`enabled` 属性设为 1，也可调用[OH_Http_StopAllInterceptors()](#oh_http_stopallinterceptors)接口以停用拦截器。
 
 **系统能力：** SystemCapability.Communication.NetStack
 
@@ -169,7 +169,7 @@ int32_t OH_Http_StartAllInterceptors(int32_t groupId)
 
 启用指定组ID的所有HTTP拦截器。
 
-- 调用[OH_Http_StopAllInterceptors](#oh_http_stopallinterceptors)停止拦截器。
+- 调用[OH_Http_StopAllInterceptors()](#oh_http_stopallinterceptors)停止拦截器。
 
 **系统能力：** SystemCapability.Communication.NetStack
 
@@ -196,7 +196,7 @@ int32_t OH_Http_StopAllInterceptors(int32_t groupId)
 
 停用指定组ID的所有HTTP拦截器。
 
-- 调用[OH_Http_StartAllInterceptors](#oh_http_startallinterceptors)重新启用拦截器。
+- 调用[OH_Http_StartAllInterceptors()](#oh_http_startallinterceptors)重新启用拦截器。
 
 **系统能力：** SystemCapability.Communication.NetStack
 

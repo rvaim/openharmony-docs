@@ -49,7 +49,7 @@ Http_Headers *OH_Http_CreateHeaders(void)
 
 > **说明：**
 >
-> 建议在本次HTTP请求结束后，及时调用[OH_Http_DestroyHeaders](#oh_http_destroyheaders)销毁HTTP请求或者响应的头，执行资源清理等操作。
+> 建议在本次HTTP请求结束后，及时调用[OH_Http_DestroyHeaders()](#oh_http_destroyheaders)销毁HTTP请求或者响应的头，执行资源清理等操作。
 
 **系统能力：** SystemCapability.Communication.NetStack
 
@@ -226,7 +226,7 @@ int OH_Http_Request(Http_Request *request, Http_ResponseCallback callback, Http_
 
 > **说明：**
 >
-> 建议在本次HTTP请求收到响应并处理完毕后，及时调用[OH_Http_Destroy](#oh_http_destroy)中断HTTP请求。
+> 建议在本次HTTP请求收到响应并处理完毕后，及时调用[OH_Http_Destroy()](#oh_http_destroy)中断HTTP请求。
 
 **系统能力：** SystemCapability.Communication.NetStack
 
@@ -240,7 +240,7 @@ int OH_Http_Request(Http_Request *request, Http_ResponseCallback callback, Http_
 | 参数项 | 描述 |
 | -- | -- |
 | [Http_Request](capi-netstack-http-request.md) *request | 发送的请求，指向Http_Request的指针。 |
-| [Http_ResponseCallback](capi-net-http-type-h.md#http_responsecallback) callback | 请求的响应，指向Http_ResponseCallback。 |
+| [Http_ResponseCallback()](capi-net-http-type-h.md#http_responsecallback) callback | 请求的响应，指向Http_ResponseCallback。 |
 | [Http_EventsHandler](capi-netstack-http-eventshandler.md) handler | 监听不同HTTP事件的回调函数，指向Http_EventsHandler。 |
 
 **返回：**

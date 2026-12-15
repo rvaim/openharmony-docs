@@ -43,7 +43,7 @@ let udp: socket.UDPSocket = socket.constructUDPSocketInstance();
 
 ## UDPSocket
 
-UDPSocket连接。在调用UDPSocket的方法前，需要先通过[socket.constructUDPSocketInstance](#socketconstructudpsocketinstance)创建UDPSocket对象。
+UDPSocket连接。在调用UDPSocket的方法前，需要先通过[socket.constructUDPSocketInstance()](#socketconstructudpsocketinstance)创建UDPSocket对象。
 
 ### bind
 
@@ -569,9 +569,9 @@ getSocketFd(): Promise\<number\>
 
 > **说明：**
 >
-> - [bind](#bind)方法调用成功后，才可调用此方法。
+> - [bind()](#bind)方法调用成功后，才可调用此方法。
 > - bind异常、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -1010,7 +1010,7 @@ udp.off('error');
 | -------- | ---------------------------------------------- | ---- | --- | ---------------------- |
 | address<sup>11+</sup> | string | 否   | 否   | IP地址。                                           |
 | port    | number | 否   | 否   | 端口号 ，范围0~65535。如果不指定系统随机分配端口。           |
-| family  | number | 否   | 否  | 网络协议类型，可选类型：<br />- 1：IPv4。默认为1。<br />- 2：IPv6。地址为IPv6类型，该字段必须被显式指定为2。<br />- 3：Domain（从API version 18开始支持）。地址为Domain类型，该字段必须被显式指定为3。当前仅支持[TCPSocket.connect](#connect)和[TLSSocket.connect](#connect9)。|
+| family  | number | 否   | 否  | 网络协议类型，可选类型：<br />- 1：IPv4。默认为1。<br />- 2：IPv6。地址为IPv6类型，该字段必须被显式指定为2。<br />- 3：Domain（从API version 18开始支持）。地址为Domain类型，该字段必须被显式指定为3。当前仅支持[TCPSocket.connect()](#connect)和[TLSSocket.connect()](#connect9)。|
 
 ## ProxyOptions<sup>18+</sup>
 
@@ -1122,7 +1122,7 @@ let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance(
 ```
 ## MulticastSocket<sup>11+</sup>
 
-MulticastSocket连接。在调用MulticastSocket的方法前，需要先通过[socket.constructMulticastSocketInstance](#socketconstructmulticastsocketinstance11)创建MulticastSocket对象。
+MulticastSocket连接。在调用MulticastSocket的方法前，需要先通过[socket.constructMulticastSocketInstance()](#socketconstructmulticastsocketinstance11)创建MulticastSocket对象。
 
 ### setReuseAddress
 
@@ -1132,7 +1132,7 @@ setReuseAddress(reuse: boolean): void
 
 > **说明：**
 > 用于控制多播Socket绑定端口时是否开启地址复用能力。
-> 如需绑定已被占用的端口，确保占用方开启了地址复用能力，同时本业务也需在调用[bind](#bind)前调用本接口以开启地址复用能力。
+> 如需绑定已被占用的端口，确保占用方开启了地址复用能力，同时本业务也需在调用[bind()](#bind)前调用本接口以开启地址复用能力。
 
 **起始版本**：26.0.0
 
@@ -1286,7 +1286,7 @@ dropMembership(multicastAddress: NetAddress, callback: AsyncCallback\<void\>): v
 
 > **说明：**
 > 多播使用的IP地址属于特定的范围（例如224.0.0.0到239.255.255.255）。
-> 从已加入的多播组中退出，必须在加入多播组 [addMembership](#addmembership11) 之后退出才有效。
+> 从已加入的多播组中退出，必须在加入多播组 [addMembership()](#addmembership11) 之后退出才有效。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -1337,7 +1337,7 @@ dropMembership(multicastAddress: NetAddress): Promise\<void\>
 
 > **说明：**
 > 多播使用的IP地址属于特定的范围（例如224.0.0.0到239.255.255.255）。
-> 从已加入的多播组中退出，必须在加入多播组 [addMembership](#addmembership11) 之后退出才有效。
+> 从已加入的多播组中退出，必须在加入多播组 [addMembership()](#addmembership11) 之后退出才有效。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -1393,7 +1393,7 @@ setMulticastTTL(ttl: number, callback: AsyncCallback\<void\>): void
 > 用于限制数据包在网络中传输时能够经过的最大路由器跳数的字段，TTL (Time to live)。
 > 范围为 0～255，默认值为 1 。
 > 如果一个多播数据包的 TTL 值为 1，那么它只能被直接连接到发送者的主机接收。如果 TTL 被设置为一个较大的值，那么数据包就能够被传送到更远的网络范围内。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1440,7 +1440,7 @@ setMulticastTTL(ttl: number): Promise\<void\>
 > 用于限制数据包在网络中传输时能够经过的最大路由器跳数的字段，TTL (Time to live)。
 > 范围为 0～255，默认值为 1 。
 > 如果一个多播数据包的 TTL 值为 1，那么它只能被直接连接到发送者的主机接收。如果 TTL 被设置为一个较大的值，那么数据包就能够被传送到更远的网络范围内。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1489,7 +1489,7 @@ getMulticastTTL(callback: AsyncCallback\<number\>): void
 > 用于限制数据包在网络中传输时能够经过的最大路由器跳数的字段，TTL (Time to live)。
 > 范围为 0～255，默认值为 1 。
 > 如果一个多播数据包的 TTL 值为 1，那么它只能被直接连接到发送者的主机接收。如果 TTL 被设置为一个较大的值，那么数据包就能够被传送到更远的网络范围内。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1533,7 +1533,7 @@ getMulticastTTL(): Promise\<number\>
 > 用于限制数据包在网络中传输时能够经过的最大路由器跳数的字段，TTL (Time to live)。
 > 范围为 0～255，默认值为 1 。
 > 如果一个多播数据包的 TTL 值为 1，那么它只能被直接连接到发送者的主机接收。如果 TTL 被设置为一个较大的值，那么数据包就能够被传送到更远的网络范围内。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1574,7 +1574,7 @@ setLoopbackMode(flag: boolean, callback: AsyncCallback\<void\>): void
 > **说明：**
 > 用于设置环回模式，开启或关闭两种状态，默认为开启状态。
 > 如果一个多播通信中环回模式设置值为 true，那么它允许主机在本地循环接收自己发送的多播数据包。如果为 false，则主机不会接收到自己发送的多播数据包。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1618,7 +1618,7 @@ setLoopbackMode(flag: boolean): Promise\<void\>
 > **说明：**
 > 用于设置环回模式，开启或关闭两种状态，默认为开启状态。
 > 如果一个多播通信中环回模式设置值为 true，那么它允许主机在本地循环接收自己发送的多播数据包。如果为 false，则主机不会接收到自己发送的多播数据包。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1665,7 +1665,7 @@ getLoopbackMode(callback: AsyncCallback\<boolean\>): void
 > **说明：**
 > 用于获取当前环回模式开启或关闭的状态。
 > 如果获取的属性值为 true，表示环回模式是开启的状态，允许主机在本地循环接收自己发送的多播数据包。如果为 false，则表示环回模式是关闭的状态，主机不会接收到自己发送的多播数据包。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1708,7 +1708,7 @@ getLoopbackMode(): Promise\<boolean\>
 > **说明：**
 > 用于获取当前环回模式开启或关闭的状态。
 > 如果获取的属性值为 true，表示环回模式是开启的状态，允许主机在本地循环接收自己发送的多播数据包。如果为 false，则表示环回模式是关闭的状态，主机不会接收到自己发送的多播数据包。
-> 在调用 [addMembership](#addmembership11) 之后，调用此接口才有效。
+> 在调用 [addMembership()](#addmembership11) 之后，调用此接口才有效。
 
 **系统能力**：SystemCapability.Communication.NetStack
                                                       
@@ -1748,9 +1748,9 @@ getSocketFd(): Promise\<number\>
 
 > **说明：**
 >
-> - [bind](#bind)方法调用成功后，才可调用此方法。
+> - [bind()](#bind)方法调用成功后，才可调用此方法。
 > - bind异常、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -1821,7 +1821,7 @@ let tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
 
 ## TCPSocket
 
-TCPSocket连接。在调用TCPSocket的方法前，需要先通过[socket.constructTCPSocketInstance](#socketconstructtcpsocketinstance)创建TCPSocket对象。
+TCPSocket连接。在调用TCPSocket的方法前，需要先通过[socket.constructTCPSocketInstance()](#socketconstructtcpsocketinstance)创建TCPSocket对象。
 
 ### bind
 
@@ -2547,7 +2547,7 @@ getSocketFd(callback: AsyncCallback\<number\>): void
 > **说明：**
 >
 > - bind或connect方法调用成功后，才可调用此方法。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -2592,7 +2592,7 @@ getSocketFd(): Promise\<number\>
 > **说明：**
 >
 > - bind或connect方法调用成功后，才可调用此方法。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -3087,7 +3087,7 @@ let tcpServer: socket.TCPSocketServer = socket.constructTCPSocketServerInstance(
 
 ## TCPSocketServer<sup>10+</sup>
 
-TCPSocketServer连接。在调用TCPSocketServer的方法前，需要先通过[socket.constructTCPSocketServerInstance](#socketconstructtcpsocketserverinstance10)创建TCPSocketServer对象。
+TCPSocketServer连接。在调用TCPSocketServer的方法前，需要先通过[socket.constructTCPSocketServerInstance()](#socketconstructtcpsocketserverinstance10)创建TCPSocketServer对象。
 
 ### listen<sup>10+</sup>
 
@@ -3323,9 +3323,9 @@ getSocketFd(): Promise\<number\>
 
 > **说明：**
 >
-> - [listen](#listen10)方法调用成功后，才可调用此方法。多次调用listen时，会获取最新监听端口绑定的文件描述符。
+> - [listen()](#listen10)方法调用成功后，才可调用此方法。多次调用listen时，会获取最新监听端口绑定的文件描述符。
 > - 监听异常、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close20)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close20)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -3785,10 +3785,10 @@ tcpServer.listen(listenAddr, (err: BusinessError) => {
 
 close(): Promise\<void\>
 
-TCPSocketServer停止监听并释放通过[listen](#listen10)方法绑定的端口。若多次调用[listen](#listen10)方法，再调用此方法时会释放TCPSocketServer的所有监听端口。使用Promise异步回调。
+TCPSocketServer停止监听并释放通过[listen()](#listen10)方法绑定的端口。若多次调用[listen()](#listen10)方法，再调用此方法时会释放TCPSocketServer的所有监听端口。使用Promise异步回调。
 
 > **说明：**
-> 该方法不会关闭已有连接。如需关闭，请调用[TCPSocketConnection](#tcpsocketconnection10)的[close](#close10)方法。
+> 该方法不会关闭已有连接。如需关闭，请调用[TCPSocketConnection](#tcpsocketconnection10)的[close()](#close10)方法。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -4203,7 +4203,7 @@ getSocketFd(): Promise\<number\>
 >
 > - 与客户端建立连接后，才可调用此方法。
 > - 连接断开、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close10)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close10)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -4529,7 +4529,7 @@ let client: socket.LocalSocket = socket.constructLocalSocketInstance();
 
 ## LocalSocket<sup>11+</sup>
 
-LocalSocket连接。在调用LocalSocket的方法前，需要先通过[socket.constructLocalSocketInstance](#socketconstructlocalsocketinstance11)创建LocalSocket对象。
+LocalSocket连接。在调用LocalSocket的方法前，需要先通过[socket.constructLocalSocketInstance()](#socketconstructlocalsocketinstance11)创建LocalSocket对象。
 
 ### bind<sup>11+</sup>
 
@@ -4817,7 +4817,7 @@ getSocketFd(): Promise\<number\>
 >
 > - bind或connect方法调用成功后，才可调用此方法。
 > - 获取由系统内核分配的唯一文件描述符，用于标识当前使用的套接字。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close11)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close11)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -5425,7 +5425,7 @@ let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance
 
 ## LocalSocketServer<sup>11+</sup>
 
-LocalSocketServer类。在调用LocalSocketServer的方法前，需要先通过[socket.constructLocalSocketServerInstance](#socketconstructlocalsocketserverinstance11)创建LocalSocketServer对象。
+LocalSocketServer类。在调用LocalSocketServer的方法前，需要先通过[socket.constructLocalSocketServerInstance()](#socketconstructlocalsocketserverinstance11)创建LocalSocketServer对象。
 
 ### listen<sup>11+</sup>
 
@@ -5720,9 +5720,9 @@ getSocketFd(): Promise\<number\>
 
 > **说明：**
 >
-> - [listen](#listen11)方法调用成功后，才可调用此方法。
+> - [listen()](#listen11)方法调用成功后，才可调用此方法。
 > - 监听异常、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close20-1)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close20-1)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -5920,10 +5920,10 @@ server.off('error');
 
 close(): Promise\<void\>
 
-LocalSocketServer停止监听并释放通过[listen](#listen11)方法绑定的监听端口。使用Promise异步回调。
+LocalSocketServer停止监听并释放通过[listen()](#listen11)方法绑定的监听端口。使用Promise异步回调。
 
 > **说明：**
-> 该方法不会关闭已有连接。如需关闭，请调用[LocalSocketConnection](#localsocketconnection11)的[close](#close11-1)方法。
+> 该方法不会关闭已有连接。如需关闭，请调用[LocalSocketConnection](#localsocketconnection11)的[close()](#close11-1)方法。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -6146,7 +6146,7 @@ getSocketFd(): Promise\<number\>
 >
 > - 成功建立连接后，才可调用此方法。
 > - 连接断开、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close11-1)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close11-1)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -6541,7 +6541,7 @@ tcp.connect(tcpconnectoptions, (err: BusinessError) => {
 
 ## TLSSocket<sup>9+</sup>
 
-TLSSocket连接。在调用TLSSocket的方法前，需要先通过[socket.constructTLSSocketInstance](#socketconstructtlssocketinstance9)创建TLSSocket对象。
+TLSSocket连接。在调用TLSSocket的方法前，需要先通过[socket.constructTLSSocketInstance()](#socketconstructtlssocketinstance9)创建TLSSocket对象。
 
 ### bind<sup>9+</sup>
 
@@ -8088,7 +8088,7 @@ getSocketFd(): Promise\<number\>
 > **说明：**
 >
 > - bind方法调用成功后，才可调用此方法。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close9)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close9)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -8370,7 +8370,7 @@ let tlsServer: socket.TLSSocketServer = socket.constructTLSSocketServerInstance(
 
 ## TLSSocketServer<sup>10+</sup>
 
-TLSSocketServer连接。在调用TLSSocketServer的方法前，需要先通过[socket.constructTLSSocketServerInstance](#socketconstructtlssocketserverinstance10)创建TLSSocketServer对象。
+TLSSocketServer连接。在调用TLSSocketServer的方法前，需要先通过[socket.constructTLSSocketServerInstance()](#socketconstructtlssocketserverinstance10)创建TLSSocketServer对象。
 
 ### listen<sup>10+</sup>
 
@@ -8650,9 +8650,9 @@ getSocketFd(): Promise\<number\>
 
 > **说明：**
 >
-> - [listen](#listen10-3)方法调用成功后，才可调用此方法。多次调用listen时，会获取最新监听端口绑定的文件描述符。
+> - [listen()](#listen10-3)方法调用成功后，才可调用此方法。多次调用listen时，会获取最新监听端口绑定的文件描述符。
 > - 监听异常、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close20-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close20-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -9438,10 +9438,10 @@ tlsServer.off('error');
 
 close(): Promise\<void\>
 
-TLSSocketServer停止监听并释放通过[listen](#listen10-2)方法绑定的端口。使用Promise异步回调。
+TLSSocketServer停止监听并释放通过[listen()](#listen10-2)方法绑定的端口。使用Promise异步回调。
 
 > **说明：**
-> 该方法不会关闭已有连接。如需关闭，请调用[TLSSocketConnection](#tlssocketconnection10)的[close](#close10-2)方法。
+> 该方法不会关闭已有连接。如需关闭，请调用[TLSSocketConnection](#tlssocketconnection10)的[close()](#close10-2)方法。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -10373,7 +10373,7 @@ getSocketFd(): Promise\<number\>
 >
 > - 在TLSSocketServer通信连接成功之后，才可调用此方法。
 > - 连接断开、Socket已关闭（如调用close后）等异常情况下调用本接口会返回-1。
-> - 文件描述符的生命周期由系统管理，应用可以通过[close](#close10-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
+> - 文件描述符的生命周期由系统管理，应用可以通过[close()](#close10-2)方法关闭Socket连接，避免直接操作文件描述符进行关闭。
 
 **需要权限**：ohos.permission.INTERNET
 

@@ -127,7 +127,7 @@ setAppNetAccessPolicy(policy: NetAccessPolicy): Promise\<void>
 >
 > - 本策略与用户设置叠加生效：若用户已在设置中禁止本应用使用对应类型的网络，无论本接口如何设置，本应用仍无法使用该网络。
 > - 本策略仅保存在内存中，不会修改用户设置的网络访问策略，应用进程退出后失效。
-> - 本接口设置成功并不代表策略实际生效，实际生效的策略可通过[getAppNetAccessPolicy](#policygetappnetaccesspolicy)查询。
+> - 本接口设置成功并不代表策略实际生效，实际生效的策略可通过[getAppNetAccessPolicy()](#policygetappnetaccesspolicy)查询。
 
 **起始版本：** 26.1.0
 
@@ -178,7 +178,7 @@ getAppNetAccessPolicy(): Promise\<NetAccessPolicy>
 > **说明：**
 >
 > - 实际生效策略为用户设置策略与本应用自设策略的叠加：两者均允许使用对应类型的网络时，本应用才可使用该网络。
-> - 用户未设置且本应用未调用[setAppNetAccessPolicy](#policysetappnetaccesspolicy)时，默认允许使用对应类型的网络。
+> - 用户未设置且本应用未调用[setAppNetAccessPolicy()](#policysetappnetaccesspolicy)时，默认允许使用对应类型的网络。
 
 **起始版本：** 26.1.0
 
