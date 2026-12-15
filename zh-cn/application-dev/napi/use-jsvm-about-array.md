@@ -409,8 +409,8 @@ cpp 部分代码：
 #include "napi/native_api.h"
 #include "ark_runtime/jsvm.h"
 #include "hilog/log.h"
-// ...
 
+// ...
 
 // OH_JSVM_GetArrayLength的样例方法
 static JSVM_Value GetArrayLength(JSVM_Env env, JSVM_CallbackInfo info)
@@ -424,7 +424,7 @@ static JSVM_Value GetArrayLength(JSVM_Env env, JSVM_CallbackInfo info)
     bool isArray = false;
     OH_JSVM_IsArray(env, args[0], &isArray);
     if (!isArray) {
-        OH_LOG_INFO(LOG_APP, "JSVM Argument must be an array");
+        OH_LOG_ERROR(LOG_APP, "JSVM Argument must be an array");
         return nullptr;
     }
     JSVM_Status status = OH_JSVM_GetArrayLength(env, args[0], &length);

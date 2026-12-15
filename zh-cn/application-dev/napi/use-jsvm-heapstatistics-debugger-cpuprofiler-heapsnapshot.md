@@ -64,10 +64,10 @@ static JSVM_Value GetVM(JSVM_Env env, JSVM_CallbackInfo info)
     JSVM_Value result = nullptr;
     if (status != JSVM_OK || testVm == nullptr) {
         OH_LOG_ERROR(LOG_APP, "JSVM OH_JSVM_GetVM: failed");
-        OH_JSVM_GetBoolean(env, true, &result);
+        OH_JSVM_GetBoolean(env, false, &result);
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_GetVM: success");
-        OH_JSVM_GetBoolean(env, false, &result);
+        OH_JSVM_GetBoolean(env, true, &result);
     }
     return result;
 }

@@ -38,6 +38,7 @@ static map<int, JSVM_CallbackStruct *> g_callBackStructMap;
 static uint32_t g_envtagNumber = 0;
 static std::mutex g_envMapLock;
 // ...
+
 #define CHECK_COND(cond)                                                                                          \
     do {                                                                                                          \
         if (!(cond)) {                                                                                            \
@@ -276,7 +277,7 @@ static int EvaluateJS(uint32_t envId, const char *source, std::string &res)
         JSVM_ValueType type;
         CHECK_RET(OH_JSVM_Typeof(env, result, &type));
         OH_LOG_INFO(LOG_APP, "JSVM API TEST type: %{public}d", type);
-        // Execute tasks in the current env event queue
+        // 在当前env的事件队列中执行任务
         while (!g_taskQueueMap[envId].empty()) {
             auto task = g_taskQueueMap[envId].front();
             g_taskQueueMap[envId].pop_front();
@@ -358,7 +359,7 @@ static int32_t TestJSVM()
     CHECK_COND(ReleaseJsCore(coreId1) == 0);
     // 释放第二个运行环境
     CHECK_COND(ReleaseJsCore(coreId2) == 0);
-    OH_LOG_INFO(LOG_APP, "Test NAPI end");
+    OH_LOG_INFO(LOG_APP, "Test JSVM end");
 
     return 0;
 }

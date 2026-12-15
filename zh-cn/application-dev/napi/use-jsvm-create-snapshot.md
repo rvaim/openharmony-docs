@@ -80,7 +80,7 @@ static int g_aa = 0;
     } while (0)
 
 // 用于调用theCall并检查其返回值是否为JSVM_OK。
-// 如果不是，则调用GET_AND_THROW_LAST_ERROR处理错误并返回retVal。
+// 如果不是，则调用OH_JSVM_GetLastErrorInfo处理错误并返回retVal。
 #define JSVM_CALL_BASE(env, theCall, retVal)                                                         \
     do {                                                                                             \
         JSVM_Status cond = theCall;                                                                  \
@@ -184,7 +184,7 @@ static void RunVMSnapshot()
     file.seekg(0, std::ios::beg);
     file.read(blobData.data(), blobSize);
     file.close();
-    OH_LOG_INFO(LOG_APP, "Test JSVM RunVMSnapshot read file blobSize = : %{public}ld", blobSize);
+    OH_LOG_INFO(LOG_APP, "Test JSVM RunVMSnapshot read file blobSize = : %{public}zu", blobSize);
     // 使用快照数据创建虚拟机实例
     JSVM_VM vm;
     JSVM_CreateVMOptions vmOptions;
