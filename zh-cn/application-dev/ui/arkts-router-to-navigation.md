@@ -230,7 +230,7 @@ Router应用中每个页面都是`@Entry`页面，迁移后整个模块只保留
 - 标题栏：Router页面没有标题栏，而NavDestination在路由栈中默认会显示带返回键的标题栏。若要保持原有的视觉效果，需要通过[hideTitleBar()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#hidetitlebar)隐藏整个标题栏，或通过[hideBackButton()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#hidebackbutton15)只隐藏返回键，也可以使用[title()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#title)的@Builder自定义标题栏。
 - 安全区延伸：NavDestination从API版本11开始默认开启安全区延伸；Router页面没有这一默认行为，因此沉浸式页面迁移后的边距表现可能发生变化，可通过重写[expandSafeArea()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea)覆盖默认行为。
 - 布局属性：NavDestination作为页面根容器，不建议在其上设置位置、大小等布局属性。原Router页面根节点上的`width('100%')`、`height('100%')`应下移到NavDestination内部的布局组件上。
-- **使用约束**：NavDestination必须配合Navigation使用、作为目的页面的根节点，单独使用时只是普通容器组件，不具备路由相关能力，也不要在同一个目的页面内嵌套多个NavDestination。
+- 使用约束：NavDestination必须配合Navigation使用、作为目的页面的根节点，单独使用时只是普通容器组件，不具备路由相关能力，也不要在同一个目的页面内嵌套多个NavDestination。
 
 ## 路由操作
 
@@ -503,7 +503,7 @@ struct CustomNode {
 
 对比说明
 
-Router页面的生命周期粒度较粗，一次显示、隐藏各只有一个回调；NavDestination把显示、隐藏、创建、销毁都拆出了“即将执行”的时机，并额外提供了激活态与返回值能力。Router与NavDestination生命周期的对应关系如下：
+Router页面的生命周期粒度较粗，一次显示、隐藏各只有一个回调；NavDestination把显示、隐藏、创建、销毁都拆出了“即将执行”的时机，并额外提供了激活态与返回值能力。Router与NavDestination生命周期的对应关系如下（“→”表示回调按触发顺序依次执行）：
 
 | 场景 | Router（@Entry页面） | Navigation（NavDestination） | 说明 |
 | --- | --- | --- | --- |
@@ -521,8 +521,8 @@ Router页面的生命周期粒度较粗，一次显示、隐藏各只有一个�
 
 - 应用前后台切换：Router页面切后台触发onPageHide()、回前台触发onPageShow()；NavDestination切后台触发onHidden()、回前台触发onShown()，两者行为一致。从API版本21开始，onShown()/onHidden()会额外传入[VisibilityChangeReason](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#visibilitychangereason21)说明触发原因：TRANSITION（页面转场）、CONTENT_COVER（全模态）、APP_STATE（前后台切换），可据此区分前后台切换与页面跳转；Router无对应能力。
 - 弹窗类型页面：DIALOG类型的NavDestination显示/消失时不影响下层页面的onShown()/onHidden()（两者可同时显示），与Router页面互斥显示的模型不同，涉及曝光统计、播放暂停等逻辑时需注意。
-- **生命周期粒度：NavDestination的onActive()/onInactive()能感知半模态、全模态、自定义弹窗、Overlay引起的可交互状态变化，Router无对应能力，迁移后可利用其简化“弹窗遮挡时暂停业务”类逻辑。
-- 回调的书写位置**：Router的生命周期是`@Entry`组件的成员方法，Navigation的生命周期是NavDestination的链式事件回调，切换时需要把方法体内的逻辑搬进对应的回调闭包。
+- 生命周期粒度：NavDestination的onActive()/onInactive()能感知半模态、全模态、自定义弹窗、Overlay引起的可交互状态变化，Router无对应能力，迁移后可利用其简化“弹窗遮挡时暂停业务”类逻辑。
+- 回调的书写位置：Router的生命周期是`@Entry`组件的成员方法，Navigation的生命周期是NavDestination的链式事件回调，切换时需要把方法体内的逻辑搬进对应的回调闭包。
 
 典型的切换改写示例如下，Router页面：
 
@@ -675,7 +675,7 @@ Navigation作为路由容器组件，其内部的页面切换动画本质上属�
 
 页面之间跳转时常常需要共享元素的过渡动画，两个框架的实现方式不同：
 
-- **Router**：通过通用属性[sharedTransition()](../reference/apis-arkui/arkui-ts/ts-transition-animation-shared-elements.md)实现，两个页面中id值相同且不为空的组件即为共享元素。sharedTransition()**仅在@ohos.router页面路由跳转时生效**，且需要与PageTransitionEnter、PageTransitionExit配合使用；
+- **Router**：通过通用属性[sharedTransition()](../reference/apis-arkui/arkui-ts/ts-transition-animation-shared-elements.md)实现，两个页面中id值相同且不为空的组件即为共享元素。sharedTransition()仅在@ohos.router页面路由跳转时生效，且需要与PageTransitionEnter、PageTransitionExit配合使用；
 - **Navigation**：通过[geometryTransition()](../reference/apis-arkui/arkui-ts/ts-transition-animation-geometrytransition.md#geometrytransition)实现一镜到底的共享元素转场。在两个NavDestination中为共享组件设置相同的id，并把路由操作放到[animateTo()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)闭包中、同时关闭系统默认的转场动画，具体可参考Navigation[共享元素转场](./arkts-navigation-animation.md#共享元素转场)。
 
 迁移时需要注意以下几点：

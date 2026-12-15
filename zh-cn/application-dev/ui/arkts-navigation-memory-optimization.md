@@ -388,7 +388,7 @@ struct NavigationOnSaveState {
 当应用退到后台后，由于系统资源限制等原因被系统终止进程，可通过[recoverable()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#recoverable14)能力（从API版本14开始支持）在应用再次冷启动时自动恢复路由栈，使用步骤如下：
 
 1. 为Navigation设置通用属性[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)并配置recoverable(true)（不设置id则接口无效）。
-2. 为需要恢复的NavDestination配置[recoverable(true)](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#recoverable14)（NavDestination默认可恢复，需配合Navigation的recoverable()生效）。
+2. 为需要恢复的NavDestination配置[recoverable()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#recoverable14)为true（NavDestination默认可恢复，需配合Navigation的recoverable()生效）。
 3. 在应用模块初始化时启用UIAbility的备份恢复功能，参考[UIAbility备份恢复](../application-models/ability-recover-guideline.md)。
 
 其中步骤3需要在UIAbility的onCreate中调用[setRestoreEnabled()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)启用备份恢复功能，代码如下：
