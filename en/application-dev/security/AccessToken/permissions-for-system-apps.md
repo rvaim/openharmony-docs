@@ -10169,3 +10169,17 @@ With this permission, the authorized application can obtain the corresponding da
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+ 
+Allows a system application to use AI to proactively protect sensitive information.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
