@@ -1159,7 +1159,7 @@ Picker上次退出时现场的信息。
 | 名称 | 类型                                             | 只读 | 可选 | 说明      |
 | ---- | ------------------------------------------------ | ---- | ---- |---------|
 | text | string | 否   | 是 | 搜索文本。 |
-| smartEntityIds | Array&lt;int&gt;  | 否   | 是 | 智能实体ID列表，ID来源于推荐标签回调[onRecommendedLabelClicked](#photopickercomponent)返回的[SmartEntity#id](#smartentity)。每个ID仅在当前图片选择器组件会话生命周期内有效。|
+| smartEntityIds | Array&lt;number&gt;  | 否   | 是 | 智能实体ID列表，ID来源于推荐标签回调[onRecommendedLabelClicked](#photopickercomponent)返回的[SmartEntity#id](#smartentity)。每个ID仅在当前图片选择器组件会话生命周期内有效。|
 
 ## SmartEntity
  
