@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-本小节介绍[Stage模型](ability-terminology.md#stage-modelstage模型)的两种应用组件如何启动[FA模型](ability-terminology.md#feature-ability-modelfa模型)的PageAbility组件。
+本小节介绍[Stage模型](ability-terminology.md#stage-modelstage模型)的两种应用组件如何启动[FA模型](ability-terminology.md#feature-ability-model-fafa模型)的PageAbility组件。
 
 
 ## UIAbility启动PageAbility

@@ -13,7 +13,7 @@
 
   **表1** 配置文件app标签差异对比
 
-| 配置项 | [FA模型](ability-terminology.md#feature-ability-modelfa模型)配置文件config.json中app标签 | Stage模型配置文件app.json5中app标签 |
+| 配置项 | [FA模型](ability-terminology.md#feature-ability-model-fafa模型)配置文件config.json中app标签 | Stage模型配置文件app.json5中app标签 |
 | -------- | -------- | -------- |
 | 应用的版本号 | "version": {<br/>    "code": 1,<br/>} | "versionCode":&nbsp;1&nbsp;, |
 | 标识版本号的文字描述，用于向用户展示 | "version": {<br/>    "name": "1.0.0",<br/>} | "versionName"&nbsp;:&nbsp;"1.0.0"&nbsp;, |

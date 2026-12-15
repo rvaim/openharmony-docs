@@ -65,7 +65,7 @@ Deep Linking是一种通过链接拉起指定应用的技术，其特点是支�
 
 ## F
 
-### Feature Ability Model；FA模型
+### Feature Ability Model (FA)；FA模型
 
 FA模型是早期的应用模型，为应用程序提供必备的组件与运行机制。在该模型中每个应用组件独享一个ArkTS引擎实例，适用于简单应用的开发。目前该模型已不再主推，建议使用新的Stage模型进行开发。
 

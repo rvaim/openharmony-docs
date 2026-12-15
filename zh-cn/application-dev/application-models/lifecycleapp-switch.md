@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-| [FA模型](ability-terminology.md#feature-ability-modelfa模型)接口 | [Stage模型](ability-terminology.md#stage-modelstage模型)接口对应d.ts文件 | Stage模型对应接口 |
+| [FA模型](ability-terminology.md#feature-ability-model-fafa模型)接口 | [Stage模型](ability-terminology.md#stage-modelstage模型)接口对应d.ts文件 | Stage模型对应接口 |
 | -------- | -------- | -------- |
 | onShow?():&nbsp;void; | \@ohos.window.d.ts | [on(eventType:&nbsp;'windowStageEvent',&nbsp;callback:&nbsp;Callback&lt;WindowStageEventType&gt;):&nbsp;void;](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstageevent9)<br/>监听SHOWN切到前台状态 |
 | onHide?():&nbsp;void; | \@ohos.window.d.ts | [on(eventType:&nbsp;'windowStageEvent',&nbsp;callback:&nbsp;Callback&lt;WindowStageEventType&gt;):&nbsp;void;](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstageevent9)<br/>监听HIDDEN切到后台状态 |

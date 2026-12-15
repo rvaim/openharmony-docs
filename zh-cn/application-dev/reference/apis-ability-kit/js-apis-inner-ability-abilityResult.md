@@ -19,7 +19,7 @@
 import { common } from '@kit.AbilityKit';
 ```
 
-[FA模型](../../application-models/ability-terminology.md#feature-ability-modelfa模型)下：
+[FA模型](../../application-models/ability-terminology.md#feature-ability-model-fafa模型)下：
 ```ts
 import ability from '@ohos.ability.ability';
 ```

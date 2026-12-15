@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-[FA模型](ability-terminology.md#feature-ability-modelfa模型)下的线程主要有如下三类：
+[FA模型](ability-terminology.md#feature-ability-model-fafa模型)下的线程主要有如下三类：
 
 
 - 主线程：

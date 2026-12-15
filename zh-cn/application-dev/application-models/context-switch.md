@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-| [FA模型](ability-terminology.md#feature-ability-modelfa模型)接口 | [Stage模型](ability-terminology.md#stage-modelstage模型)接口对应d.ts文件 | Stage对应接口或字段 | 
+| [FA模型](ability-terminology.md#feature-ability-model-fafa模型)接口 | [Stage模型](ability-terminology.md#stage-modelstage模型)接口对应d.ts文件 | Stage对应接口或字段 | 
 | -------- | -------- | -------- |
 | [getOrCreateLocalDir(callback:&nbsp;AsyncCallback&lt;string&gt;):&nbsp;void;](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextgetorcreatelocaldir7)<br/>[getOrCreateLocalDir():&nbsp;Promise&lt;string&gt;;](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextgetorcreatelocaldir7-1) | Stage模型无对应接口 | Stage模型应用在应用根目录下没有操作权限，不提供对应接口 |
 | [verifyPermission(permission:&nbsp;string,&nbsp;options:&nbsp;PermissionOptions,&nbsp;callback:&nbsp;AsyncCallback&lt;number&gt;):&nbsp;void;](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextverifypermission7)<br/>[verifyPermission(permission:&nbsp;string,&nbsp;callback:&nbsp;AsyncCallback&lt;number&gt;):&nbsp;void;](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextverifypermission7-1)<br/>[verifyPermission(permission:&nbsp;string,&nbsp;options?:&nbsp;PermissionOptions):&nbsp;Promise&lt;number&gt;;](../reference/apis-ability-kit/js-apis-inner-app-context.md#contextverifypermission7-2) | \@ohos.abilityAccessCtrl.d.ts | [verifyAccessTokenSync(tokenID: number, permissionName: Permissions): GrantStatus;](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#verifyaccesstokensync9)<br/>[verifyAccessToken(tokenID: number, permissionName: Permissions): Promise&lt;GrantStatus&gt;;](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#verifyaccesstoken9) |

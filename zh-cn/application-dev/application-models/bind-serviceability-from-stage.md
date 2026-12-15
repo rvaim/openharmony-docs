@@ -8,7 +8,7 @@
 <!--Adviser: @HelloCrease-->
 
 
-本小节介绍[Stage模型](ability-terminology.md#stage-modelstage模型)的两种应用组件如何绑定[FA模型](ability-terminology.md#feature-ability-modelfa模型)ServiceAbility组件。
+本小节介绍[Stage模型](ability-terminology.md#stage-modelstage模型)的两种应用组件如何绑定[FA模型](ability-terminology.md#feature-ability-model-fafa模型)ServiceAbility组件。
 
 
 ## UIAbility关联访问ServiceAbility
