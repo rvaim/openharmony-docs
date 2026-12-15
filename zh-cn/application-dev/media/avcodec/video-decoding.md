@@ -29,8 +29,8 @@ status: active
 
 |    差异    |         Surface模式            |             Buffer模式            |
 |---------- |------------------------------- | -------------------------------- |
-|    配置    | 在调用OH_VideoDecoder_Prepare接口前，必须调用OH_VideoDecoder_SetSurface接口设置OHNativeWindow。 | 　-　 |
-|    输出处理    | 不送显：调用OH_VideoDecoder_FreeOutputBuffer接口丢弃解码帧。<br>送显：调用OH_VideoDecoder_RenderOutputBuffer接口显示并释放解码帧，或调用OH_VideoDecoder_RenderOutputBufferAtTime接口在指定时间点显示并释放解码帧。如需实现音画同步或者控制显示速度，建议优先调用OH_VideoDecoder_RenderOutputBufferAtTime接口送显。| 输出数据处理后，必须调用OH_VideoDecoder_FreeOutputBuffer接口释放数据。|
+|    配置    | 在调用OH_VideoDecoder_Prepare()接口前，必须调用OH_VideoDecoder_SetSurface()接口设置OHNativeWindow。 | 　-　 |
+|    输出处理    | 不送显：调用OH_VideoDecoder_FreeOutputBuffer()接口丢弃解码帧。<br>送显：调用OH_VideoDecoder_RenderOutputBuffer()接口显示并释放解码帧，或调用OH_VideoDecoder_RenderOutputBufferAtTime()接口在指定时间点显示并释放解码帧。如需实现音画同步或者控制显示速度，建议优先调用OH_VideoDecoder_RenderOutputBufferAtTime()接口送显。| 输出数据处理后，必须调用OH_VideoDecoder_FreeOutputBuffer()接口释放数据。|
 |  回调数据  | 在Surface模式下，只能获取到输出回调buffer的数据信息。 | 在Buffer模式下，可以获取到输出回调buffer的共享内存的地址和数据信息。 |
 
 AVCodec支持的视频解码格式请参考[视频解码](avcodec-support-formats.md#视频解码)。
@@ -41,23 +41,23 @@ AVCodec支持的视频解码格式请参考[视频解码](avcodec-support-format
 
 1. 初始化状态（Initialized）。
    - 初始创建解码器实例时，解码器处于Initialized状态。
-   - 任何状态下，调用OH_VideoDecoder_Reset接口，可返回Initialized状态。
+   - 任何状态下，调用OH_VideoDecoder_Reset()接口，可返回Initialized状态。
 2. 配置状态（Configured）。
-   - Initialized状态下，调用OH_VideoDecoder_Configure接口配置解码器，配置成功后解码器进入Configured状态。
+   - Initialized状态下，调用OH_VideoDecoder_Configure()接口配置解码器，配置成功后解码器进入Configured状态。
 3. 就绪状态（Prepared）。
-   - Configured状态下，调用OH_VideoDecoder_Prepare接口进入Prepared状态。
-   - Executing状态下，调用OH_VideoDecoder_Stop接口，可返回到Prepared状态。
+   - Configured状态下，调用OH_VideoDecoder_Prepare()接口进入Prepared状态。
+   - Executing状态下，调用OH_VideoDecoder_Stop()接口，可返回到Prepared状态。
 4. 运行状态（Executing）。
-   - Prepared状态下，调用OH_VideoDecoder_Start接口进入Executing状态。
+   - Prepared状态下，调用OH_VideoDecoder_Start()接口进入Executing状态。
    - Executing状态包含三个子状态：
-     - 运行子状态（Running）：调用OH_VideoDecoder_Start接口进入Running子状态。
-     - 刷新子状态（Flushed）：调用OH_VideoDecoder_Flush接口进入Flushed子状态。
+     - 运行子状态（Running）：调用OH_VideoDecoder_Start()接口进入Running子状态。
+     - 刷新子状态（Flushed）：调用OH_VideoDecoder_Flush()接口进入Flushed子状态。
      - 结束子状态（End-of-Stream）：解码器接收到输入buffer的flag为[OH_AVCodecBufferFlags](../../reference/apis-avcodec-kit/capi-native-avbuffer-info-h.md#oh_avcodecbufferflags)中的AVCODEC_BUFFER_FLAGS_EOS时，进入End-of-Stream子状态。在此状态下，解码器不再接受新的输入，但是仍然会继续生成输出，直到输出尾帧。
 5. 错误状态（Error）。
-   - 极少数情况下，解码器异常时进入Error状态，接口会返回错误码或通过OH_AVCodecOnError回调抛出异常。
-   - Error状态下，可以调用OH_VideoDecoder_Reset接口返回Initialized状态，或者调用OH_VideoDecoder_Destroy接口进入最后的Released状态。
+   - 极少数情况下，解码器异常时进入Error状态，接口会返回错误码或通过OH_AVCodecOnError()回调抛出异常。
+   - Error状态下，可以调用OH_VideoDecoder_Reset()接口返回Initialized状态，或者调用OH_VideoDecoder_Destroy()接口进入最后的Released状态。
 6. 释放状态（Released）。
-   - 使用完解码器后，必须调用OH_VideoDecoder_Destroy接口销毁解码器实例，使解码器进入Released状态。
+   - 使用完解码器后，必须调用OH_VideoDecoder_Destroy()接口销毁解码器实例，使解码器进入Released状态。
 
 **图1** 状态机调用关系示意图
 
@@ -370,10 +370,10 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    > **说明：**
    >
    > 1. 在回调函数中，对数据队列进行操作时，需要注意多线程同步的问题。
-   > 2. 播放视频时，若视频码流的SPS（Sequence Parameter Set）中包含颜色信息（如RangeFlag、ColorPrimary、MatrixCoefficient、TransferCharacteristic），解码器会把这些信息通过OH_AVCodecOnStreamChanged接口中的OH_AVFormat返回。
+   > 2. 播放视频时，若视频码流的SPS（Sequence Parameter Set）中包含颜色信息（如RangeFlag、ColorPrimary、MatrixCoefficient、TransferCharacteristic），解码器会把这些信息通过OH_AVCodecOnStreamChanged()接口中的OH_AVFormat返回。
    > 3. 视频解码的Surface模式下，内部数据默认是走HEBC（High Efficiency Bandwidth Compression，高效带宽压缩），无法获取到widthStride和heightStride的值。
 
-4. （可选）OH_VideoDecoder_SetDecryptionConfig设置解密配置。在获取到DRM信息（参考[音视频解封装](audio-video-demuxer.md)开发步骤第4步），完成DRM许可证申请后，通过此接口进行解密配置。此接口需在Prepare前调用。在Surface模式下，DRM解密能力既支持安全视频通路，也支持非安全视频通路。DRM相关接口详见[DRM API文档](../../reference/apis-drm-kit/capi-drm.md)。
+4. （可选）OH_VideoDecoder_SetDecryptionConfig()设置解密配置。在获取到DRM信息（参考[音视频解封装](audio-video-demuxer.md)开发步骤第4步），完成DRM许可证申请后，通过此接口进行解密配置。此接口需在Prepare前调用。在Surface模式下，DRM解密能力既支持安全视频通路，也支持非安全视频通路。DRM相关接口详见[DRM API文档](../../reference/apis-drm-kit/capi-drm.md)。
 
    添加头文件。
 
@@ -479,7 +479,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
    - 在ArkTS侧，通过xComponentController组件的getXComponentSurfaceId()接口获取XComponent对应的surface的ID。详情请参考[自定义渲染 (XComponent)](../../ui/napi-xcomponent-guidelines.md)。
 
-   - 在Native侧，调用OH_NativeWindow_CreateNativeWindowFromSurfaceId接口创建出NativeWindow实例。
+   - 在Native侧，调用OH_NativeWindow_CreateNativeWindowFromSurfaceId()接口创建出NativeWindow实例。
 
    ```c++
    OHNativeWindow* nativeWindow;
@@ -509,11 +509,11 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    ```
 
    > **注意：**
-   > 若应用对1号和2号解码器均通过调用OH_VideoDecoder_SetSurface接口绑定至同一个NativeWindow。在2号解码器处于Running状态时，1号解码器调用OH_VideoDecoder_Destroy接口后，会导致2号解码器的视频播放画面卡住。
+   > 若应用对1号和2号解码器均通过调用OH_VideoDecoder_SetSurface()接口绑定至同一个NativeWindow。在2号解码器处于Running状态时，1号解码器调用OH_VideoDecoder_Destroy()接口后，会导致2号解码器的视频播放画面卡住。
    >
    > 可以采用以下方案进行更改：
-   > 1. 等1号解码器完全释放后，再调用OH_VideoDecoder_Start接口启动2号解码器。
-   > 2. 1号解码器用surface1，2号解码器先调用OH_ConsumerSurface_Create接口创建临时surface，等1号解码器释放后，再调用OH_VideoDecoder_SetSurface接口将2号解码器绑定至surface1上，详情请参见：[创建视频解码器和NativeWindow初始化并行](../../media/avcodec/parallel-decoding-nativeWindow.md)。
+   > 1. 等1号解码器完全释放后，再调用OH_VideoDecoder_Start()接口启动2号解码器。
+   > 2. 1号解码器用surface1，2号解码器先调用OH_ConsumerSurface_Create()接口创建临时surface，等1号解码器释放后，再调用OH_VideoDecoder_SetSurface()接口将2号解码器绑定至surface1上，详情请参见：[创建视频解码器和NativeWindow初始化并行](../../media/avcodec/parallel-decoding-nativeWindow.md)。
 
 
 7. 调用OH_VideoDecoder_Prepare()解码器就绪。
@@ -758,7 +758,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 13. （可选）调用OH_VideoDecoder_Flush()刷新解码器。
 
-    调用OH_VideoDecoder_Flush接口后，解码器仍处于运行态，但会清除解码器中缓存的输入和输出数据及参数集如H.264格式的PPS/SPS。重新开始解码时，需要调用OH_VideoDecoder_Start接口，并重新推送视频帧PPS/SPS数据。
+    调用OH_VideoDecoder_Flush()接口后，解码器仍处于运行态，但会清除解码器中缓存的输入和输出数据及参数集如H.264格式的PPS/SPS。重新开始解码时，需要调用OH_VideoDecoder_Start()接口，并重新推送视频帧PPS/SPS数据。
 
     <!-- @[decoder_flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -788,7 +788,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 14. （可选）调用OH_VideoDecoder_Reset()重置解码器。
 
-    调用OH_VideoDecoder_Reset接口后，解码器回到初始化的状态。重新开始解码时，需要调用OH_VideoDecoder_Configure接口、OH_VideoDecoder_SetSurface接口和OH_VideoDecoder_Prepare接口重新配置，再调用OH_VideoDecoder_Start接口启动解码器。
+    调用OH_VideoDecoder_Reset()接口后，解码器回到初始化的状态。重新开始解码时，需要调用OH_VideoDecoder_Configure()接口、OH_VideoDecoder_SetSurface()接口和OH_VideoDecoder_Prepare()接口重新配置，再调用OH_VideoDecoder_Start()接口启动解码器。
 
     <!-- @[decoder_reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -820,7 +820,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 15. （可选）调用OH_VideoDecoder_Stop()停止解码器。
 
-    调用OH_VideoDecoder_Stop()后，解码器保留了解码实例，释放输入输出buffer。开发者可以直接调用OH_VideoDecoder_Start接口继续解码，首帧需要携带参数集如PPS/SPS数据，且从IDR帧开始送入。
+    调用OH_VideoDecoder_Stop()后，解码器保留了解码实例，释放输入输出buffer。开发者可以直接调用OH_VideoDecoder_Start()接口继续解码，首帧需要携带参数集如PPS/SPS数据，且从IDR帧开始送入。
 
     <!-- @[decoder_stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -947,9 +947,9 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    注册回调函数指针集合OH_AVCodecCallback，包括：
 
    - OH_AVCodecOnError()解码器运行错误，返回的错误码详情请参见：[OH_AVCodecOnError()](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror)。
-   - OH_AVCodecOnStreamChanged码流信息变化回调，解码输入码流的分辨率发生变化时触发。
-   - OH_AVCodecOnNeedInputBuffer运行过程中需要新的输入数据，即解码器已准备好，可以输入数据。
-   - OH_AVCodecOnNewOutputBuffer运行过程中产生了新的输出数据，即解码完成。
+   - OH_AVCodecOnStreamChanged()码流信息变化回调，解码输入码流的分辨率发生变化时触发。
+   - OH_AVCodecOnNeedInputBuffer()运行过程中需要新的输入数据，即解码器已准备好，可以输入数据。
+   - OH_AVCodecOnNewOutputBuffer()运行过程中产生了新的输出数据，即解码完成。
 
    开发者可以通过处理该回调报告的信息，确保解码器正常运转。
 
@@ -1045,7 +1045,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    >
    > 在回调函数中，对数据队列进行操作时，需要注意多线程同步的问题。
 
-4. （可选）OH_VideoDecoder_SetDecryptionConfig设置解密配置。在获取到DRM信息（参考[音视频解封装](audio-video-demuxer.md)开发步骤第4步），完成DRM许可证申请后，通过此接口进行解密配置。此接口需在Prepare前调用。在Buffer模式下，DRM解密能力仅支持非安全视频通路。DRM相关接口详见[DRM API文档](../../reference/apis-drm-kit/capi-drm.md)。
+4. （可选）OH_VideoDecoder_SetDecryptionConfig()设置解密配置。在获取到DRM信息（参考[音视频解封装](audio-video-demuxer.md)开发步骤第4步），完成DRM许可证申请后，通过此接口进行解密配置。此接口需在Prepare前调用。在Buffer模式下，DRM解密能力仅支持非安全视频通路。DRM相关接口详见[DRM API文档](../../reference/apis-drm-kit/capi-drm.md)。
 
    添加头文件。
 
@@ -1387,13 +1387,13 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 ## 注意事项
 
-1. 解码器执行Flush/Reset/Stop操作之后，再次调用OH_VideoDecoder_Start接口重新开始解码时，必须重新向解码器发送SPS/PPS码流参数集。具体示例请参考[Surface模式](#surface模式)中的“步骤-13. 调用OH_VideoDecoder_Flush()刷新解码器”。
+1. 解码器执行Flush/Reset/Stop操作之后，再次调用OH_VideoDecoder_Start()接口重新开始解码时，必须重新向解码器发送SPS/PPS码流参数集。具体示例请参考[Surface模式](#surface模式)中的“步骤-13. 调用OH_VideoDecoder_Flush()刷新解码器”。
 2. Flush、Reset、Stop、Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
-3. 由于硬件解码器资源有限，每个解码器在使用完毕后都必须调用OH_VideoDecoder_Destroy接口销毁实例，释放资源。
+3. 由于硬件解码器资源有限，每个解码器在使用完毕后都必须调用OH_VideoDecoder_Destroy()接口销毁实例，释放资源。
 4. 视频解码输入码流仅支持AnnexB格式，且同一帧的多个slice需一次送入解码器。
 5. 一旦调用Flush、Reset、Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
 6. DRM解密能力在Surface模式下既支持非安全视频通路，也支持安全视频通路。在Buffer模式下仅支持非安全视频通路。
-7. 在Buffer模式下，开发者通过输出回调函数OH_AVCodecOnNewOutputBuffer获取到OH_AVBuffer后，必须调用OH_VideoDecoder_FreeOutputBuffer接口释放，确保系统能够将后续解码的数据写入到相应的位置。如果开发者通过调用OH_AVBuffer_GetNativeBuffer接口获取OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
+7. 在Buffer模式下，开发者通过输出回调函数OH_AVCodecOnNewOutputBuffer()获取到OH_AVBuffer后，必须调用OH_VideoDecoder_FreeOutputBuffer()接口释放，确保系统能够将后续解码的数据写入到相应的位置。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP6--><!--RP6End-->
 
 <!--RP5--><!--RP5End-->
@@ -1402,6 +1402,6 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 |          支持的能力                       |             使用简述                                                    |
 | --------------------------------------- | ----------------------------------------------------------------------- |
-| 动态分辨率切换         | 仅硬件解码器支持输入码流分辨率发生变化，发生变化后会触发OH_VideoDecoder_RegisterCallback接口设置的回调函数OnStreamChanged()。<br>具体可参考上文中：Surface模式步骤-3或Buffer模式步骤-3。  |
-| 动态切换surface  | 通过调用OH_VideoDecoder_SetSurface可动态切换OHNativeWindow，仅Surface模式支持。<br>具体可参考上文中：Surface模式步骤-6。    |
-| 低时延解码  | 通过调用OH_VideoDecoder_Configure接口配置低时延键值。<br>具体可参考上文中：Surface模式的步骤-5或Buffer模式步骤-5。      |
+| 动态分辨率切换         | 仅硬件解码器支持输入码流分辨率发生变化，发生变化后会触发OH_VideoDecoder_RegisterCallback()接口设置的回调函数OnStreamChanged()。<br>具体可参考上文中：Surface模式步骤-3或Buffer模式步骤-3。  |
+| 动态切换surface  | 通过调用OH_VideoDecoder_SetSurface()可动态切换OHNativeWindow，仅Surface模式支持。<br>具体可参考上文中：Surface模式步骤-6。    |
+| 低时延解码  | 通过调用OH_VideoDecoder_Configure()接口配置低时延键值。<br>具体可参考上文中：Surface模式的步骤-5或Buffer模式步骤-5。      |

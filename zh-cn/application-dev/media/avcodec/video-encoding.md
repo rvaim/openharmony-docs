@@ -29,9 +29,9 @@ status: active
 
 |    差异    |       Surface模式       |      Buffer模式        |
 | ----------- | ------------------ | ---------------------------------------- |
-|    配置    | 在调用OH_VideoEncoder_Prepare接口前，必须调用OH_VideoEncoder_GetSurface接口获取OHNativeWindow，用于传递视频数据。 |      -      |
-|  数据输入   | 通过OHNativeWindow获取输入帧，数据通常由生产者模块（如相机）直接写入。| 通过OnNeedInputBuffer回调函数获取共享内存buffer信息，调用OH_VideoEncoder_PushInputBuffer送入数据。 |
-|   输入结束  | 必须调用OH_VideoEncoder_NotifyEndOfStream接口通知编码器输入结束。 | 编码至最后一帧数据时，需将输入buffer的flags字段设置为AVCODEC_BUFFER_FLAGS_EOS标志，以通知编码器输入结束。|
+|    配置    | 在调用OH_VideoEncoder_Prepare()接口前，必须调用OH_VideoEncoder_GetSurface()接口获取OHNativeWindow，用于传递视频数据。 |      -      |
+|  数据输入   | 通过OHNativeWindow获取输入帧，数据通常由生产者模块（如相机）直接写入。| 通过OnNeedInputBuffer回调函数获取共享内存buffer信息，调用OH_VideoEncoder_PushInputBuffer()送入数据。 |
+|   输入结束  | 必须调用OH_VideoEncoder_NotifyEndOfStream()接口通知编码器输入结束。 | 编码至最后一帧数据时，需将输入buffer的flags字段设置为AVCODEC_BUFFER_FLAGS_EOS标志，以通知编码器输入结束。|
 
 AVCodec支持的视频编码格式请参考[视频编码](avcodec-support-formats.md#视频编码)。
 
@@ -39,23 +39,23 @@ AVCodec支持的视频编码格式请参考[视频编码](avcodec-support-format
 
 1. 初始化状态（Initialized）。
    - 初始创建编码器实例时，编码器处于Initialized状态。
-   - 任何状态下，调用OH_VideoEncoder_Reset接口，可返回Initialized状态。
+   - 任何状态下，调用OH_VideoEncoder_Reset()接口，可返回Initialized状态。
 2. 配置状态（Configured）。
-   - Initialized状态下，调用OH_VideoEncoder_Configure接口配置编码器，配置成功后编码器进入Configured状态。
+   - Initialized状态下，调用OH_VideoEncoder_Configure()接口配置编码器，配置成功后编码器进入Configured状态。
 3. 就绪状态（Prepared）。
-   - Configured状态下，调用OH_VideoEncoder_Prepare接口进入Prepared状态。
-   - 处于Executing状态时，调用OH_VideoEncoder_Stop接口可以使编码器返回到Prepared状态。
+   - Configured状态下，调用OH_VideoEncoder_Prepare()接口进入Prepared状态。
+   - 处于Executing状态时，调用OH_VideoEncoder_Stop()接口可以使编码器返回到Prepared状态。
 4. 运行状态（Executing）。
-   - Prepared状态下，调用OH_VideoEncoder_Start接口进入Executing状态。
+   - Prepared状态下，调用OH_VideoEncoder_Start()接口进入Executing状态。
    - Executing状态具有三个子状态：Running、Flushed和End-of-Stream。
-     - 运行子状态（Running）：调用OH_VideoEncoder_Start接口进入Running子状态。
-     - 刷新子状态（Flushed）：调用OH_VideoEncoder_Flush接口进入Flushed子状态。
-     - 结束子状态（End-of-Stream）：编码器接收到输入buffer的flags为[OH_AVCodecBufferFlags](../../reference/apis-avcodec-kit/capi-native-avbuffer-info-h.md#oh_avcodecbufferflags)中的AVCODEC_BUFFER_FLAGS_EOS，或者调用OH_VideoEncoder_NotifyEndOfStream接口时，进入End-of-Stream子状态。在此状态下，编码器不再接受新的输入，但是仍然会继续生成输出，直到输出到达尾帧。
+     - 运行子状态（Running）：调用OH_VideoEncoder_Start()接口进入Running子状态。
+     - 刷新子状态（Flushed）：调用OH_VideoEncoder_Flush()接口进入Flushed子状态。
+     - 结束子状态（End-of-Stream）：编码器接收到输入buffer的flags为[OH_AVCodecBufferFlags](../../reference/apis-avcodec-kit/capi-native-avbuffer-info-h.md#oh_avcodecbufferflags)中的AVCODEC_BUFFER_FLAGS_EOS，或者调用OH_VideoEncoder_NotifyEndOfStream()接口时，进入End-of-Stream子状态。在此状态下，编码器不再接受新的输入，但是仍然会继续生成输出，直到输出到达尾帧。
 5. 错误状态（Error）。
-   - 在极少数情况下，编码器异常时进入Error状态。接口会返回错误码或通过OH_AVCodecOnError回调抛出异常。
-   - Error状态下，可以调用OH_VideoEncoder_Reset接口返回Initialized状态，或者调用OH_VideoEncoder_Destroy接口进入到最后的Released状态。
+   - 在极少数情况下，编码器异常时进入Error状态。接口会返回错误码或通过OH_AVCodecOnError()回调抛出异常。
+   - Error状态下，可以调用OH_VideoEncoder_Reset()接口返回Initialized状态，或者调用OH_VideoEncoder_Destroy()接口进入到最后的Released状态。
 6. 释放状态（Released）。
-   - 使用完编码器后，必须调用OH_VideoEncoder_Destroy接口销毁编码器实例，使编码器进入Released状态。
+   - 使用完编码器后，必须调用OH_VideoEncoder_Destroy()接口销毁编码器实例，使编码器进入Released状态。
 
 **图1** 状态机调用关系示意图
 
@@ -493,7 +493,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
 10. 写入编码图像。
 
-    在之前的第6步中，开发者已经对OH_VideoEncoder_GetSurface接口返回的OHNativeWindow*类型变量进行配置。因为编码所需的数据，由配置的surface持续输入，所以开发者无需对OnNeedInputBuffer回调函数进行处理，也无需使用OH_VideoEncoder_PushInputBuffer接口输入数据。
+    在之前的第6步中，开发者已经对OH_VideoEncoder_GetSurface()接口返回的OHNativeWindow*类型变量进行配置。因为编码所需的数据，由配置的surface持续输入，所以开发者无需对OnNeedInputBuffer回调函数进行处理，也无需使用OH_VideoEncoder_PushInputBuffer()接口输入数据。
     <!--RP13--><!--RP13End-->
 
 11. （可选）调用OH_VideoEncoder_PushInputParameter()通知编码器随帧参数配置输入完成。
@@ -578,9 +578,9 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
 14. （可选）调用OH_VideoEncoder_Flush()刷新编码器。
 
-    调用OH_VideoEncoder_Flush接口后，编码器仍处于运行态，但会清除编码器中缓存的输入和输出数据及参数集如H.264格式的PPS/SPS。
+    调用OH_VideoEncoder_Flush()接口后，编码器仍处于运行态，但会清除编码器中缓存的输入和输出数据及参数集如H.264格式的PPS/SPS。
 
-    此时需要调用OH_VideoEncoder_Start接口重新开始编码。
+    此时需要调用OH_VideoEncoder_Start()接口重新开始编码。
 
     <!-- @[encoder_flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
@@ -612,7 +612,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
 15. （可选）调用OH_VideoEncoder_Reset()重置编码器。
 
-    调用OH_VideoEncoder_Reset接口后，编码器将回到初始化的状态，需要调用OH_VideoEncoder_Configure接口和OH_VideoEncoder_Prepare接口重新配置。
+    调用OH_VideoEncoder_Reset()接口后，编码器将回到初始化的状态，需要调用OH_VideoEncoder_Configure()接口和OH_VideoEncoder_Prepare()接口重新配置。
 
     <!-- @[encoder_reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
@@ -644,7 +644,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
 16. （可选）调用OH_VideoEncoder_Stop()停止编码器。
 
-    调用OH_VideoEncoder_Stop接口后，编码器仍保留编码实例，释放输入输出buffer。开发者可以直接调用OH_VideoEncoder_Start接口继续编码。
+    调用OH_VideoEncoder_Stop()接口后，编码器仍保留编码实例，释放输入输出buffer。开发者可以直接调用OH_VideoEncoder_Start()接口继续编码。
 
     <!-- @[encoder_stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
@@ -781,7 +781,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
    - OH_AVCodecOnError()编码器运行错误，返回的错误码详情请参见[OH_AVCodecOnError()](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror)。
    - OH_AVCodecOnStreamChanged()码流信息变化回调，编码输入码流的分辨率发生变化时触发。
    - OH_AVCodecOnNeedInputBuffer()运行过程中需要新的输入数据，即编码器已准备好，可以输入YUV/RGB数据。
-   - OH_AVCodecOnNewOutputBuffer运()行过程中产生了新的输出数据，即编码完成。
+   - OH_AVCodecOnNewOutputBuffer()运行过程中产生了新的输出数据，即编码完成。
 
    开发者可以通过处理该回调报告的信息，确保编码器正常运转。
 
@@ -1114,7 +1114,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
    一般需要获取数据的宽、高、跨距、像素格式来保证编码输入数据被正确地处理。
 
-   具体实现请参考：[Buffer模式](#buffer模式)的步骤3-调用OH_VideoEncoder_RegisterCallback接口设置回调函数来获取数据的宽、高、跨距、像素格式。
+   具体实现请参考：[Buffer模式](#buffer模式)的步骤3-调用OH_VideoEncoder_RegisterCallback()接口设置回调函数来获取数据的宽、高、跨距、像素格式。
 
    常见图像格式排布示意图如下：
 
@@ -1188,10 +1188,10 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 ## 注意事项
 
 1. Buffer模式不支持10bit的图像数据。
-2. 由于硬件编码器资源有限，每个编码器在使用完毕后都必须调用OH_VideoEncoder_Destroy接口销毁实例，并释放资源。
+2. 由于硬件编码器资源有限，每个编码器在使用完毕后都必须调用OH_VideoEncoder_Destroy()接口销毁实例，并释放资源。
 3. Flush，Reset，Stop，Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
 4. 一旦调用Flush，Reset，Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
-5. 在Buffer模式下，开发者通过输入回调函数OH_AVCodecOnNeedInputBuffer获取到OH_AVBuffer的指针实例后，必须调用OH_VideoEncoder_PushInputBuffer接口来通知系统该实例已被使用完毕。确保系统能够将该实例里面的数据进行编码。如果开发者通过调用OH_AVBuffer_GetNativeBuffer接口获取到OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
+5. 在Buffer模式下，开发者通过输入回调函数OH_AVCodecOnNeedInputBuffer()获取到OH_AVBuffer的指针实例后，必须调用OH_VideoEncoder_PushInputBuffer()接口来通知系统该实例已被使用完毕。确保系统能够将该实例里面的数据进行编码。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取到OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP14--><!--RP14End-->
 
 ## 视频编码支持的能力

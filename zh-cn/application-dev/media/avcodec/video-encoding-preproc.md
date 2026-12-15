@@ -55,7 +55,7 @@ status: active
 | 支持的MIME类型 | 和普通视频编码器支持范围一致，可通过`OH_AVCodec_GetCapability()`查询是否支持指定MIME类型编码器。 |
 | 创建方式 | 必须通过`OH_VideoEncoder_CreatePrimaryWithPreproc()`创建，不支持普通创建方式。 |
 | 数据通路 | **仅支持Surface异步模式**，Buffer模式和同步模式均不支持（返回`AV_ERR_OPERATE_NOT_PERMIT`）。 |
-| 随帧参数 | 不支持`RegisterParameterCallback`接口（返回`AV_ERR_OPERATE_NOT_PERMIT`）。 |
+| 随帧参数 | 不支持`OH_VideoEncoder_RegisterParameterCallback()`接口（返回`AV_ERR_OPERATE_NOT_PERMIT`）。 |
 
 **降采样（Downsampling）约束**
 
@@ -99,7 +99,7 @@ status: active
 
 **接口可用性约束**
 
-对于通过OH_VideoEncoder_CreatePrimaryWithPreproc创建的编码器，以下接口的可用性如下：
+对于通过OH_VideoEncoder_CreatePrimaryWithPreproc()创建的编码器，以下接口的可用性如下：
 
 | 接口 | 是否可用 | 备注 |
 |------|:--------:|------|
