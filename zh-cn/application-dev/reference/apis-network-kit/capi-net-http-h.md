@@ -240,7 +240,7 @@ int OH_Http_Request(Http_Request *request, Http_ResponseCallback callback, Http_
 | 参数项 | 描述 |
 | -- | -- |
 | [Http_Request](capi-netstack-http-request.md) *request | 发送的请求，指向Http_Request的指针。 |
-| [Http_ResponseCallback()](capi-net-http-type-h.md#http_responsecallback) callback | 请求的响应，指向Http_ResponseCallback。 |
+| [Http_ResponseCallback](capi-net-http-type-h.md#http_responsecallback) callback | 请求的响应，指向Http_ResponseCallback。 |
 | [Http_EventsHandler](capi-netstack-http-eventshandler.md) handler | 监听不同HTTP事件的回调函数，指向Http_EventsHandler。 |
 
 **返回：**

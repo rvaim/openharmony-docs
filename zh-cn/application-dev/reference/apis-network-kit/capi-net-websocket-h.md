@@ -55,10 +55,10 @@ WebSocket客户端的构造函数。
 
 | 参数项 | 描述 |
 | -- | -- |
-| [WebSocket_OnOpenCallback()](capi-net-websocket-type-h.md#websocket_onopencallback) onOpen |    客户端定义的建立连接消息的回调函数。 |
-| [WebSocket_OnMessageCallback()](capi-net-websocket-type-h.md#websocket_onmessagecallback) onMessage | 客户端定义的接收消息的回调函数。 |
-| [WebSocket_OnErrorCallback()](capi-net-websocket-type-h.md#websocket_onerrorcallback) onError |   客户端定义的错误消息的回调函数。 |
-| [WebSocket_OnCloseCallback()](capi-net-websocket-type-h.md#websocket_onclosecallback) onclose |   客户端定义的关闭消息的回调函数。 |
+| [WebSocket_OnOpenCallback](capi-net-websocket-type-h.md#websocket_onopencallback) onOpen |    客户端定义的建立连接消息的回调函数。 |
+| [WebSocket_OnMessageCallback](capi-net-websocket-type-h.md#websocket_onmessagecallback) onMessage | 客户端定义的接收消息的回调函数。 |
+| [WebSocket_OnErrorCallback](capi-net-websocket-type-h.md#websocket_onerrorcallback) onError |   客户端定义的错误消息的回调函数。 |
+| [WebSocket_OnCloseCallback](capi-net-websocket-type-h.md#websocket_onclosecallback) onclose |   客户端定义的关闭消息的回调函数。 |
 
 **返回：**
 
@@ -195,13 +195,13 @@ int OH_WebSocketClient_Destroy(struct WebSocket *client)
 **描述**
 
 释放WebSocket连接上下文和资源。使用方式如下：
-1. 调用[WebSocket_OnCloseCallback()](capi-net-websocket-type-h.md#websocket_onclosecallback)订阅WebSocket连接关闭事件，并在该回调函数中调用[OH_WebSocketClient_Destroy()](#oh_websocketclient_destroy)方法。
+1. 调用[WebSocket_OnCloseCallback](capi-net-websocket-type-h.md#websocket_onclosecallback)订阅WebSocket连接关闭事件，并在该回调函数中调用[OH_WebSocketClient_Destroy()](#oh_websocketclient_destroy)方法。
 
 2. 调用[OH_WebSocketClient_Close()](#oh_websocketclient_close)关闭WebSocket连接。
 
 >**注意**
 >
->确保触发[WebSocket_OnCloseCallback()](capi-net-websocket-type-h.md#websocket_onclosecallback)回调后再调用该接口，否则系统内存资源被释放后可能出现socket泄漏以及连接未关闭的情况。
+>确保触发[WebSocket_OnCloseCallback](capi-net-websocket-type-h.md#websocket_onclosecallback)回调后再调用该接口，否则系统内存资源被释放后可能出现socket泄漏以及连接未关闭的情况。
 
 **系统能力：** SystemCapability.Communication.NetStack
 

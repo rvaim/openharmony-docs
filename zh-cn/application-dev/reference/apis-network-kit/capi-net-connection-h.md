@@ -346,7 +346,7 @@ int32_t OHOS_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NetConn_CustomDnsResolver()](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver | 指向自定义DNS解析器的指针。 |
+| [OH_NetConn_CustomDnsResolver](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver | 指向自定义DNS解析器的指针。 |
 
 **返回：**
 
@@ -403,7 +403,7 @@ int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)
 
 | 参数项 | 描述 |
 | -- | -- |
-|[OH_NetConn_CustomDnsResolver()](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver   | 指向自定义DNS解析器的指针。  |
+|[OH_NetConn_CustomDnsResolver](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver   | 指向自定义DNS解析器的指针。  |
 
 **返回：**
 
@@ -459,7 +459,7 @@ int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolv
 
 | 参数项 | 描述 |
 | -- | -- |
-|[OH_NetConn_CustomDnsResolver()](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver   | 指向自定义DNS解析器的指针。  |
+|[OH_NetConn_CustomDnsResolver](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver   | 指向自定义DNS解析器的指针。  |
 
 **返回：**
 
@@ -563,7 +563,7 @@ int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange ap
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NetConn_AppHttpProxyChange()](capi-net-connection-type-h.md#oh_netconn_apphttpproxychange) appHttpProxyChange | 需要注册的监听回调。 |
+| [OH_NetConn_AppHttpProxyChange](capi-net-connection-type-h.md#oh_netconn_apphttpproxychange) appHttpProxyChange | 需要注册的监听回调。 |
 | uint32_t *callbackId | 回调注册后生成的id，关联已注册的回调。 |
 
 **返回：**
@@ -611,7 +611,7 @@ int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxy
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NetConn_GlobalHttpProxyRefreshCallback()](capi-net-connection-type-h.md#oh_netconn_globalhttpproxyrefreshcallback) callback | 用于接收重新认证结果的回调。若为NULL，则接口会返回401。 |
+| [OH_NetConn_GlobalHttpProxyRefreshCallback](capi-net-connection-type-h.md#oh_netconn_globalhttpproxyrefreshcallback) callback | 用于接收重新认证结果的回调。若为NULL，则接口会返回401。 |
 | void *userContext | 用户自定义数据，会通过回调返回给调用方。系统不会访问、拷贝或释放该数据，可以配置为NULL。 |
 
 **返回：**
