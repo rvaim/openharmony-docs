@@ -51,6 +51,8 @@
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetStyle(ArkUI_ImmersiveMaterialHandle material, ArkUI_ImmersiveStyle* style)](#oh_arkui_nativemodule_immersivematerial_getstyle) | - | 获取沉浸式材质对象的样式。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetMaterialColor(ArkUI_ImmersiveMaterialHandle material, uint32_t color)](#oh_arkui_nativemodule_immersivematerial_setmaterialcolor) | - | 设置沉浸式材质对象的材质颜色。该参数对所有算力设备的滤镜和阴影显示效果有效。如果不设置，默认值为0，表示透明色。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetMaterialColor(ArkUI_ImmersiveMaterialHandle material, uint32_t* color)](#oh_arkui_nativemodule_immersivematerial_getmaterialcolor) | - | 获取沉浸式材质对象的材质颜色。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode colorMode)](#oh_arkui_nativemodule_immersivematerial_setcolormode) | - | 设置沉浸式材质对象的材质颜色模式。设置为非ARKUI_COLOR_MODE_SYSTEM的值时，材质深浅色不再随主题切换而变化，优先级高于[WithTheme](arkui-ts/ts-container-with-theme.md)、[colorInvert](arkts-apis-uimaterial.md#immersiveoptions)和系统深浅色主题。该设置仅影响材质效果，不影响子组件和其他属性。如果不设置，默认值为[ARKUI_COLOR_MODE_SYSTEM](capi-native-type-h.md#arkui_colormode)。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode* colorMode)](#oh_arkui_nativemodule_immersivematerial_getcolormode) | - | 获取沉浸式材质对象的材质颜色模式。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetApplyShadow(ArkUI_ImmersiveMaterialHandle material, bool applyShadow)](#oh_arkui_nativemodule_immersivematerial_setapplyshadow) | - | 设置沉浸式材质对象是否应用阴影。该参数对所有等级材质都生效。当该参数为true时，材质中的阴影效果生效，优先于阴影通用属性，适用于使用材质自带阴影的场景。当该参数为false时，阴影通用属性生效，材质无阴影效果，适用于需要使用自定义阴影效果替代材质阴影的场景。如果不设置，默认值为true。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetApplyShadow(ArkUI_ImmersiveMaterialHandle material, bool* applyShadow)](#oh_arkui_nativemodule_immersivematerial_getapplyshadow) | - | 获取沉浸式材质对象是否应用阴影。如果从未显式设置过该属性，将返回默认值true。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetInteractive(ArkUI_ImmersiveMaterialHandle material, bool interactive)](#oh_arkui_nativemodule_immersivematerial_setinteractive) | - | 设置沉浸式材质对象是否可交互形变。该参数对所有等级材质都生效。当该参数为true时，材质可交互形变。当该参数为false时，材质不可交互形变。如果不设置，遵循组件的行为。 |
@@ -280,6 +282,56 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetMaterialColor(ArkUI_I
 | 类型 | 说明 |
 | -- | -- |
 | [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 操作成功。<br>[ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 参数异常（material为NULL或color为NULL），请确保material和color均为有效指针。<br>[ARKUI_ERROR_CODE_PARAM_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 从未设置过该属性。 |
+
+### OH_ArkUI_NativeModule_ImmersiveMaterial_SetColorMode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode colorMode)
+```
+
+**描述：**
+
+设置沉浸式材质对象的材质颜色模式。设置为非ARKUI_COLOR_MODE_SYSTEM的值时，材质深浅色不再随主题切换而变化，优先级高于[WithTheme](arkui-ts/ts-container-with-theme.md)、[colorInvert](arkts-apis-uimaterial.md#immersiveoptions)和系统深浅色主题。该设置仅影响材质效果，不影响子组件和其他属性。如果不设置，默认值为[ARKUI_COLOR_MODE_SYSTEM](capi-native-type-h.md#arkui_colormode)。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [ArkUI_ImmersiveMaterialHandle](./capi-arkui-nativemodule-arkui-immersivematerialhandle.md) material | 指向沉浸式材质对象的指针。<br>material为NULL时，返回错误码[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+| [ArkUI_ColorMode](capi-native-type-h.md#arkui_colormode) colorMode | 材质的深浅色颜色模式。<br>传入有效范围之外的值时，返回错误码[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 操作成功。<br>[ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 参数异常（material为NULL或colorMode不在有效范围内），请确保material为有效指针且colorMode为有效枚举值。 |
+
+### OH_ArkUI_NativeModule_ImmersiveMaterial_GetColorMode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode* colorMode)
+```
+
+**描述：**
+
+获取沉浸式材质对象的材质颜色模式。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [ArkUI_ImmersiveMaterialHandle](./capi-arkui-nativemodule-arkui-immersivematerialhandle.md) material | 指向沉浸式材质对象的指针。 |
+| [ArkUI_ColorMode](capi-native-type-h.md#arkui_colormode)* colorMode | 指向用于接收材质深浅色颜色模式的变量的指针。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 操作成功。<br>[ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) 参数异常（material为NULL或colorMode为NULL），请确保material和colorMode均为有效指针。 |
 
 ### OH_ArkUI_NativeModule_ImmersiveMaterial_SetApplyShadow()
 

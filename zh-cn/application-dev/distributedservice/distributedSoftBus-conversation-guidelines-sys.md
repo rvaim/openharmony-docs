@@ -20,11 +20,13 @@
 
 ### 约束与限制
 
-- 需要配置`ohos.permission.DISTRIBUTED_DATASYNC`和`ohos.permission.sec.ACCESS_UDID`权限。
-- 不同设备间只有相同`bundleName`的应用才能进行消息交互。
-- 目标设备必须是同账号可信设备。
-- 支持系统原生的快速设备唤醒能力，近距离打开蓝牙、Wi-Fi，且Wi-Fi连接同一局域网。
-- 该能力从API版本 26.0.1开始支持。
+- **权限要求**：
+  - 必选权限：`ohos.permission.DISTRIBUTED_DATASYNC`。
+  - 可选权限：`ohos.permission.sec.ACCESS_UDID`。配置后[conversation.getTrustedDevices()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationgettrusteddevices)返回的设备信息中的udid字段才有效，否则为空字符串。
+- **设备要求**：目标设备必须是同账号可信设备，且不同设备间需要相同`bundleName`的应用才能进行消息交互。
+- **设备标识选择**：[conversation.postConversationData()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationpostconversationdata)的deviceId参数支持传入udid或networkId。传入udid时可支持更广泛的跨设备消息传输场景，传入networkId时可满足基础的消息传输需求。udid是设备的永久唯一标识，建议优先使用。
+- **网络要求**：支持系统原生的快速设备唤醒能力，近距离打开蓝牙、Wi-Fi，且Wi-Fi连接同一局域网。
+- **版本要求**：该能力从API版本 26.0.1开始支持。
 
 ## 环境准备
 
@@ -45,7 +47,7 @@
 
 | 接口名                                      | 功能描述                                                                                               |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| getTrustedDevices()                        | 获取历史可信设备列表（最新20个）。                                                                               |
+| getTrustedDevices()                        | 获取可信设备列表（最新20个）。                                                                               |
 | postConversationData(deviceId, bundleName, abilityName, msg) | 向指定设备的指定Ability发送会话数据。                                                                                     |
 | registerConversationListener(bundleName, abilityName, dataCallback) | 注册会话监听器，接收来自可信设备的数据。                                                                              |
 | unregisterConversationListener(bundleName, abilityName) | 注销会话监听器，停止接收数据。                                                                                  |
@@ -64,7 +66,7 @@
    import { conversation } from '@kit.DistributedServiceKit'
    ```
 
-2. 在module.json5配置文件中配置分布式数据同步权限和UDID访问权限。
+2. 在module.json5配置文件中配置所需权限。
 
    ```json
    {
@@ -142,7 +144,7 @@
    import { conversation } from '@kit.DistributedServiceKit'
    ```
 
-2. 在module.json5配置文件中配置分布式数据同步权限和UDID访问权限。
+2. 在module.json5配置文件中配置所需权限。
 
    ```json
    {
@@ -180,7 +182,7 @@
     getTrustedDevices(): void {
       try {
         let devices = conversation.getTrustedDevices() as conversation.DeviceNodeInfo[];
-        // 从可信设备列表中选择目标设备，其networkId或UDID可作为发送数据时的deviceId
+        // 从可信设备列表中选择目标设备，其networkId或UDID可作为deviceId，建议优先使用UDID
       } catch (err) {
         let error = err as BusinessError;
       }

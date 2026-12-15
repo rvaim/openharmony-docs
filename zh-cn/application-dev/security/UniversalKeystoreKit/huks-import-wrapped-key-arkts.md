@@ -674,7 +674,7 @@ function Check() {
 
 ```ts
 import { huks } from '@kit.UniversalKeystoreKit';
-import { BusinessError } from "@kit.BasicServicesKit";
+import { BusinessError } from '@kit.BasicServicesKit';
 
 /*
  * 确定密钥别名和封装密钥属性参数集
@@ -710,9 +710,9 @@ async function isKeyItemExist(keyAlias: string, options: huks.HuksOptions): Prom
 async function importWrappedKeyExistTest() {
   let retImp = await isKeyItemExist(keyAlias, huksOptions);
   if (retImp == false) {
-    console.error("importWrappedKeyExistTest failed");
+    console.error('importWrappedKeyExistTest failed');
     return;
   }
-  console.error("importWrappedKeyExistTest success");
+  console.info('importWrappedKeyExistTest success');
 }
 ```

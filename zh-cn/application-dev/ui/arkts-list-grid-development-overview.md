@@ -31,7 +31,7 @@ List适合单列和多列宽度相同的场景，如通讯录、音乐列表、�
 
 瀑布流布局是一种多列等宽但高度不等的布局方式，适用于需要错落排列的场景，如图片和视频展示、商品推荐等。
 
-同一个页面内有不同列数分段混合布局的场景，可以通过设置[WaterFlowOptions对象说明](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md#waterflowoptions对象说明)的sections实现。
+同一个页面内有不同列数分段混合布局的场景，可以通过设置[WaterFlowOptions](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md#waterflowoptions对象说明)的sections实现。
 
 ![](figures/waterflow.png)
 
