@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit"]
+description: "Covers Node-API stability issues, including diagnosing frequent crashes, calling ArkTS methods safely from multiple threads, caching risks with napi_env, and diagnosing mismatched handle scope calls."
+keywords: [Node-API, stability, thread safety, napi_value, napi_env, napi_add_env_cleanup_hook, napi_open_handle_scope, crashes, use-after-scope]
+doctype: faq
+status: active
+---
+
 # FAQs About Stability
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
@@ -5,7 +13,7 @@
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=a260ea7dfed6ec62ea4613f2721f380c4e5bb062 translatedAt=2026-11-09T08:52:17.307Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3c06847f05c6154f9d2766df2050031a219b3d6e translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## How do I troubleshoot the issue that an application often crashes during running
 

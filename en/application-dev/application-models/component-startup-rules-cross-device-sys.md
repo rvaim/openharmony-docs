@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Sorts out the complete rules for cross-device startup of components by system applications, covering collaboration interface selection, device trust relationships, security level matching and permission verification requirements, applicable to multi-device collaboration development for system applications."
+keywords: [cross-device component startup, abilityConnectionManager, DISTRIBUTED_DATASYNC]
+doctype: guide
+status: active
+---
 # Cross-Device Component Startup Rules (System Applications Only)
 
 <!--Kit: Ability Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=845e76a721ee369f099a0ff1bc6aa99a4726cad4 translatedAt=2026-11-02T13:54:39.318Z pushedAt=2026-11-03T07:00:33.072Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f92d5a4fab1366fe913ccd9c81db56ab439390df translatedAt=2026-12-09T07:44:28.342Z pushedAt=2026-12-10T09:28:03.553Z nl=1 -->
 
 In cross-device collaboration scenarios, system applications often need to start [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) or [ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md) components on other devices to implement multi-device interaction. Cross-device startup involves multiple constraints such as device trust relationships, security level matching, and permission verification. Failure to meet the rules will cause the startup to fail. This document sorts out the complete rules for system applications to start components across devices, covering collaboration interface selection, startup conditions, and permission requirements. It is intended for system application developers to reference when implementing cross-device component startup and multi-device collaboration.
 

@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:37:17.766Z pushedAt=2026-11-20T06:07:00.425Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:59:52.987Z pushedAt=2026-12-11T09:05:22.388Z nl=1 -->
 
 This example demonstrates how to create, parse, and verify a certificate extension object by obtaining a specified Object Identifier (OID) field from a certificate and determining whether it is a CA (Certificate Authority) certificate.
 
@@ -17,11 +17,11 @@ This example demonstrates how to create, parse, and verify a certificate extensi
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. Parse the certificate extension data and use [cert.createCertExtension](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertextension10) to create a **CertExtension** instance.
+2. Parse the certificate extension data and use [cert.createCertExtension()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertextension10) to create a **CertExtension** instance.
 
-3. Use [CertExtension.getEntry](../../reference/apis-device-certificate-kit/js-apis-cert.md#getentry10) to obtain the certificate extension information for the specified OID. For example, obtain the OID list for certificate extension and obtain specific data based on an OID.
+3. Use [CertExtension.getEntry()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getentry10) to obtain the certificate extension information for the specified OID. For example, obtain the OID list of certificate extension and obtain specific data based on an OID.
 
-4. Use [CertExtension.checkCA](../../reference/apis-device-certificate-kit/js-apis-cert.md#checkca10) to check whether the certificate is a CA certificate.
+4. Use [CertExtension.checkCA()](../../reference/apis-device-certificate-kit/js-apis-cert.md#checkca10) to check whether the certificate is a CA certificate.
 
 <!-- @[create_parse_validate_certificate_extension_info_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateParseVerifyCertextensionObject.ets) -->
 

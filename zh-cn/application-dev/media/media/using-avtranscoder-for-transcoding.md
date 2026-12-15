@@ -52,7 +52,7 @@ export class AVTranscoderDemo {
 
 > **说明：**
 >
-> 如需对转码后的文件进行转发、上传、转存等处理，应用须收到complete事件后调用系统接口await avTranscoder.release()，以保证视频文件完整性。
+> 如需对转码后的文件进行转发、上传、转存等处理，应用须收到complete事件后调用avTranscoder.release()接口，以保证视频文件完整性。
 
 ## 开发步骤及注意事项
 
@@ -198,6 +198,7 @@ export class AVTranscoderDemo {
      fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 封装格式。
      videoBitrate: 200000, // 视频比特率。
      videoCodec: media.CodecMimeType.VIDEO_AVC, // 视频编码格式。
+   // ...
    };
    ```
 

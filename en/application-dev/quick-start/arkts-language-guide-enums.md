@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit"]
-description: "How to declare and use ArkTS enum types, covering numeric and string enums, enums with associated values, const enum, and mappings between associated values and enum members."
+description: "Explains how to declare and use ArkTS enums, including numeric and string enums, enums with associated values, const enum, and the mapping between associated values and members. Covers typical enum use cases."
 keywords: [ArkTS, enums, enum, numeric enums, string enums, const enum]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.336Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 An enum is a user-defined type containing a finite set of named constant values. Its main purpose is to replace magic numbers or strings with meaningful names, making code clearer, more readable, and easier to maintain.
 
@@ -92,12 +92,12 @@ enum AutoNumberEnum {
 
 ### String Enums
 
-Every member of a string enum must have an explicitly specified associated value.
+Every member of a string enum must have an explicitly specified associated value. Compared with numeric enums, string enums use readable strings as member values and are suitable for scenarios such as logging and data serialization.
 
-<!-- @[enum_auto_increment_rules](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
+<!-- @[enum_string_explicit_values](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
 
 ``` TypeScript
-enum AutoStringEnum {
+enum StringEnum {
   A = 'A',
   B = 'B',
   C = 'C'
@@ -143,29 +143,69 @@ console.info(`${getBiRoleName(200)}`);  // 'Moderator'
 
 ### Using Enum Members as Literal Types
 
-<!-- @[ts_enum_member_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Enums.ts) -->
+An enum member is a literal type that can restrict a variable or parameter to a specific enum member. The literal types of different members are incompatible. You can also combine multiple members in a union type to restrict the range of allowed values.
+
+<!-- @[enum_member_literal_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
 
 ``` TypeScript
-// Enum members are unique types.
-let up: Direction.Up = Direction.Up;  // Type Direction.Up
-let down: Direction.Down = Direction.Down;
+// An enum member is a literal type.
+enum LitDirection {
+  Left,
+  Right,
+  Up,
+  Down
+}
 
-// Members of different types are not interchangeable.
-up = down;  // Compilation error: type mismatch.
+// Restrict the variable to a specific enum member.
+let litUp: LitDirection.Up = LitDirection.Up;
+console.info(`${litUp}`);  // 2
 
-// Use enumerated values as a union type.
-type HorizontalDirection = Direction.Left | Direction.Right;
-type VerticalDirection = Direction.Up | Direction.Down;
+// Literal types of different members are incompatible.
+let litDown: LitDirection.Down = LitDirection.Down;
+// litUp = litDown;  // Compilation error: type mismatch.
 
-function moveHorizontal(dir: HorizontalDirection): void {
+// Use a union of enum member types to restrict parameter values.
+type LitHorizontal = LitDirection.Left | LitDirection.Right;
+
+function moveLitHorizontal(dir: LitHorizontal): void {
   console.info(`Horizontal movement: ${dir}`);
 }
 
-moveHorizontal(Direction.Left);
-moveHorizontal(Direction.Up);  // Compilation error: type mismatch.
+moveLitHorizontal(LitDirection.Left);  // Horizontal movement: 0
+// moveLitHorizontal(LitDirection.Up);  // Compilation error: type mismatch.
 ```
 
-### Using Enums Instead of Magic Strings
+## const enum
+
+A `const enum` inlines its member values at compile time and does not generate a runtime enum object. ArkTS supports `const enum`. However, note that there is a version dependency risk when sharing it across projects (through `.d.ts` files): the member values of a `const enum` are inlined into the consumer's code at compile time. If the source definition of the `const enum` changes, the consumer must recompile to obtain the new values. It is recommended to use `const enum` within a project and use a regular enum when sharing across projects.
+
+<!-- @[const_enum_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
+
+``` TypeScript
+const enum CeConstDirection {
+  Up,
+  Down
+}
+
+let constDir: CeConstDirection = CeConstDirection.Up;
+console.info(`${constDir}`); // 0
+```
+
+Using a regular enum instead of a `const enum` avoids the cross-project pitfalls:
+
+<!-- @[const_enum_alternative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
+
+``` TypeScript
+enum CeDirection {
+  Up = 0,
+  Down = 1
+}
+
+let dir: CeDirection = CeDirection.Up;
+console.info(`${dir}`);  // 0
+```
+
+## Enum Use Cases
 
 Use enums instead of magic strings/numbers to improve code readability and maintainability.
 
@@ -204,7 +244,7 @@ function getStatusLabelEnum(status: OrderStatus): string {
   }
 }
 
-// Counterexample: Use a magic number.
+// Incorrect example: using magic numbers.
 function getErrorCode(code: number): string {
   if (code === 404) {
     return 'Not Found';
@@ -214,7 +254,7 @@ function getErrorCode(code: number): string {
   return 'Unknown';
 }
 
-// Recommended: Use an enum.
+// Recommended: use an enum
 enum HttpErrorCode {
   NotFound = 404,
   Unauthorized = 401
@@ -230,34 +270,4 @@ function getErrorCodeEnum(code: HttpErrorCode): string {
       return 'Unknown';
   }
 }
-```
-
-## const enum
-
-A `const enum` inlines its member values at compile time and does not generate a runtime enum object. ArkTS supports `const enum`. However, note that there is a version dependency risk when sharing it across projects (through `.d.ts` files): the member values of a `const enum` are inlined into the consumer's code at compile time. If the source definition of the `const enum` changes, the consumer must recompile to obtain the new values. It is recommended to use `const enum` within a project and use a regular enum when sharing across projects.
-
-<!-- @[const_enum_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
-
-``` TypeScript
-const enum CeConstDirection {
-  Up,
-  Down
-}
-
-let cedDir: CeConstDirection = CeConstDirection.Up;
-console.info(`${cedDir}`); // 0
-```
-
-Using a regular enum instead of a `const enum` avoids the cross-project pitfalls:
-
-<!-- @[const_enum_alternative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
-
-``` TypeScript
-enum CeDirection {
-  Up = 0,
-  Down = 1
-}
-
-let ceD: CeDirection = CeDirection.Up;
-console.info(`${ceD}`);  // 0
 ```

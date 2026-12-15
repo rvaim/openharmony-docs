@@ -13,9 +13,9 @@ status: active
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=f92d5a4fab1366fe913ccd9c81db56ab439390df translatedAt=2026-11-23T07:44:36.777Z pushedAt=2026-11-24T08:02:12.055Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9364df9cdd41a3f949a1ce650db57520696951d5 translatedAt=2026-12-09T07:32:59.957Z pushedAt=2026-12-09T08:10:05.309Z nl=1 -->
 
-If an application crashes and then restarts, you often need to know why it crashed and what the state was, such as the RSS and PSS values of the application memory and the time of the last exit. You can obtain the information from the **launchParam** parameter in the **OnCreate** lifecycle function of the UIAbility and UIExtensionAbility. You can use the information to analyze and improve the application experience, adjust service logic, and boost the application stability.
+When an application restarts after an abnormal exit, developers often need to obtain the specific reason for the last abnormal exit and the application state information at that time, such as the RSS and PSS values of the application memory usage and the time of the last application exit. Through the **launchParam** parameter in the **onCreate** lifecycle function of UIAbility and UIExtensionAbility, developers can obtain the relevant information and use it to analyze and improve the application experience, thereby adjusting business logic and improving application stability.
 
 ## Constraints
 

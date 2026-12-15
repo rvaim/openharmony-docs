@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-03T03:57:03.974Z pushedAt=2026-11-13T01:06:00.172Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b510cebe149c2fc9d56daf5cd17edd22743ac144 translatedAt=2026-12-11T07:00:32.891Z pushedAt=2026-12-11T08:51:57.208Z nl=1 -->
 
 A touch event is triggered when a finger, stylus, or left mouse button is pressed against, swipes on, or is lifted from a component. It can be used to obtain information such as the touch type, touch point position, touch point changes, and historical points. It applies to interaction scenarios such as tapping, swiping, and multi-touch, helping the app respond to user touch behavior.
 
@@ -90,7 +90,7 @@ Obtains all historical points of the current frame. The touch event frequency pe
 | Name   | Type                             | Read-Only| Optional         | Description                                 |
 | ------- | ----------------------------------|-----| -------------- | ------------------------------------- |
 | type    | [TouchType](ts-appendix-enums.md#touchtype) | No | No | Type of the touch event.<br>**Atomic service API:** This API can be used in atomic services since API version 11.                      |
-| id      | number                                      | No | No | Unique identifier of the touch point.<br>**Atomic service API:** This API can be used in atomic services since API version 11.                      |
+| id      | number                                      | No | No | Unique identifier of the touch point.<br>**Note:** The identifier of the mouse is 1001, and that of the stylus is 102.<br>**Atomic service API:** Since API version 11, this API is supported in atomic services.                      |
 | x       | number                                      | No | No | X coordinate of the touch point in the [component coordinates](../../../ui/arkui-glossary.md#component-coordinate-system) relative to the event response component.<br>Unit: vp<br>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | y       | number                                      | No | No | Y coordinate of the touch point in the [component coordinates](../../../ui/arkui-glossary.md#component-coordinate-system) relative to the event response component.<br>Unit: vp<br>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | windowX<sup>10+</sup>  | number                       | No | No | X coordinate of the touch point in the coordinate system of the current application window.<br>Unit: vp<br>**Atomic service API:** This API can be used in atomic services since API version 11.<br>**Model restriction:** This API can be used only in the stage model.   |

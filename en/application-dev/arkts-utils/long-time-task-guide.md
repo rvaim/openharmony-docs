@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS"]
+kits: ["ArkTS Kit"]
 description: "Provides guidance on developing long tasks using TaskPool: using periodic sensor data collection as an example, it demonstrates the creation, execution, and result retrieval of a long task (LongTask). The task will not be terminated due to timeout even when running for a long time, avoiding blocking the UI main thread."
 keywords: [LongTask, LongTask, TaskPool, sensor data collection, periodic collection, task listening, background execution]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:36:40.619Z pushedAt=2026-11-12T08:06:24.858Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:53:21.106Z pushedAt=2026-12-11T08:23:57.240Z nl=1 -->
 
 This section provides a development guide for continuous tasks using TaskPool, with the example of periodically collecting sensor data.
 

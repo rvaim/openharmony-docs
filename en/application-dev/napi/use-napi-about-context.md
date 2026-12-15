@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e1179fcf9f901221cede77c428024df1bad69e0a translatedAt=2026-11-09T08:52:17.365Z nl=2 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 When an application is started, the main thread of the application is an ArkTS thread, which has a context managed by the system. When ArkTS interacts with C/C++, **napi_env** represents the context on the C/C++ side. Every context has an independent **globalThis** object.
 
@@ -36,7 +36,7 @@ You can use the newly created context to load modular objects, which are mounted
 
 Some standard and extension APIs of the Node-API are context-adaptive. When these APIs are called, the context is automatically switched based on the input parameter **napi_env**. You do not need to call **napi_switch_ark_context** to switch the context.
 
-Note that when returning from the C++/C side to the ArkTS side, you need to call **napi_switch_ark_context** to switch the context back to the corresponding context. Otherwise, the ArkTS code will be executed in another context, causing unpredictable stability issues.
+Note that when returning from the C/C++ side to the ArkTS side, you need to call **napi_switch_ark_context** to switch the context back to the corresponding context. Otherwise, the ArkTS code will be executed in another context, causing unpredictable stability issues.
 
 ## Node-APIs That Support Multi-Runtime Context
 The following table lists the Node-APIs that can be executed in a multi-context environment. Some of these Node-APIs can automatically switch the context.
@@ -218,6 +218,7 @@ If an API does not involve context switching, it is irrelevant to the runtime co
 |napi_get_global_handle_count | No |
 |napi_open_microtask_scope | No |
 |napi_close_microtask_scope | No |
+|napi_shared_module_register | No |
 |napi_throw_business_error | Yes|
 
 ## Node-APIs That Do Not Support Multi-Runtime Context

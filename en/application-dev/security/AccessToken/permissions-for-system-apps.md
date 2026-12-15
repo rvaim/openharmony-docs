@@ -443,6 +443,20 @@ Allows an application to call the API for restoring factory settings.
 
 **Valid since**: 8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+Allows a system service or application to connect with embodied robotics kits (MechanicKit).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 Allows a system application to forcibly restore a device to its factory settings, which cannot be interrupted.
@@ -7060,20 +7074,6 @@ Allows the private space application to mount public directories from the main s
 
 **Valid since**: 20
 
-## ohos.permission.MOUNT_HDCDEBUG_PATH
-
-Allows an application to mount hdc debugging paths.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Valid since**: 20
-
 ## ohos.permission.ACCESS_CAMERA_SCENARIOS_CARD
 
 Allows an application to access the remote photography card services.
@@ -7532,6 +7532,20 @@ Allows a system application to subscribe to the restore end event of the backup 
 
 **Since**: 23
 
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+Allows a system application to perform voice anti-fraud detection.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 23
+
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
 Allows an application to obtain the local account authorization.
@@ -7589,34 +7603,6 @@ Allows a system application to connect to the Agent.
 **Supported devices**: general devices
 
 **Valid since**: 24
-
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-Allows a system application to read application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-Allows a system application to modify application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
@@ -7929,20 +7915,6 @@ Allows an application to deliver, control, and query tasks through the asset cac
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 24
-
-## ohos.permission.DCAS_OTA_PERMISSION
-
-Allows an application and a service to access the device-side model deployment management.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
 
 **Valid since**: 24
 
@@ -8519,7 +8491,23 @@ With this permission, the system application can obtain and delete all credentia
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 20
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+Allows an application to call APIs related to cross-OS interconnection.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | tablets
+ 
+**Since**: 26.0.0
 
+**Changelog**: Since API version 26.0.1, this permission is also available on tablets.
+ 
 ## ohos.permission.QUERY_SPACE_OPTIMIZATION
 
 Allows an application to query the space optimization effect.
@@ -9272,6 +9260,20 @@ Allows a system application to modify the delayed task parameters of specified a
 
 **Valid since**: 26.1.0
 
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+Allows a system file management application to obtain the sync root directory registered by the application via the cloud disk management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 21
+
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
 Allows an application to restore the vehicle system to factory settings.
@@ -10008,6 +10010,20 @@ Allows an application to manage mouse cursor styles.
 
 **Since**: 26.1.0
 
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+Allows an application to use the ECG measurement subscription capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
+
+**Since**: 26.1.0
+
 ## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
 
 Allows a system application to promote the priority of a background process.
@@ -10043,6 +10059,20 @@ With this permission, the application (callee) can be started with high priority
 Allows a system application to manage daemon services.
 
 With this permission, the system application can query daemon service information and set their enablement status.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ALLOW_PROFESSION_UPGRADE
+ 
+Allows an application to upgrade to the professional version.
  
 **Permission level**: system_basic
  
@@ -10094,6 +10124,36 @@ Allows a system application to report performance-sensitive scenario information
  
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
  
+**Valid since**: 26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+Allows a system application to control the access of WI-FI P2P group clients.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_DATA_PROXY_SERVICE
+
+Allows an application to access and manage data update proxy service components.
+
+With this permission, the authorized application can obtain the corresponding data through the data update proxy service application.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
 **Valid since**: 26.1.0
 
 ## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO

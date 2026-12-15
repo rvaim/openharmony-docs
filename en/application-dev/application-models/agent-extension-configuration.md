@@ -12,9 +12,9 @@ status: active
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=f92d5a4fab1366fe913ccd9c81db56ab439390df translatedAt=2026-11-23T07:48:04.617Z pushedAt=2026-11-24T08:25:06.726Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f9a403213982e9c5188d9fc26d294970d5e42d7e translatedAt=2026-12-09T07:32:59.318Z pushedAt=2026-12-09T08:11:10.792Z nl=1 -->
 
-[AgentCard](../reference/apis-ability-kit/js-apis-inner-application-AgentCard.md) serves as the "business card" of an Agent and is mainly used to describe the Agent's capabilities. The detailed configuration of an AgentCard is carried by the agent_config.json configuration file.
+[AgentCard](../reference/apis-ability-kit/js-apis-inner-application-AgentCard.md) serves as the "business card" of an Agent and is mainly used to describe the Agent's capabilities. This capability is supported since API version 24. The detailed configuration information of an AgentCard is carried by the agent_config.json configuration file.
 
 This configuration file is manually created by developers and is usually located in the `resources/base/profile/` directory of a Module. AgentExtensionAbility can reference this resource file in the metadata configuration item to bind the corresponding AgentCard. An agent_config.json file can be referenced by only one AgentExtensionAbility.
 

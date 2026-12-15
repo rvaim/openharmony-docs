@@ -10,11 +10,11 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @starunvs-->
-<!--Designer: @shilei123; @starunvs-->
+<!--Owner: @shilei123; @liudachuan3-->
+<!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.374Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5efba06c43d2d424114f17f20ab67c6541811f39 translatedAt=2026-12-11T06:24:10.820Z nl=1 -->
 
 Starting from API version 24, OpenHarmony provides fast property access interfaces based on callsite caching. By creating an `napi_callsite_info` handle for each callsite, you can cache the structural information of an object when repeatedly accessing properties with the same key name, thereby accelerating property access and significantly improving property access performance.
 
@@ -54,7 +54,7 @@ When you need to perform a large number of repeated property read/write operatio
      napi_delete_callsite_info(env, get_info);
      napi_delete_callsite_info(env, set_info);
      ```
-- **Cache miss**: If the cache is valid but a miss occurs, performance drops by 10-100% compared with the regular property access API due to additional check and fallback overhead.
+- **Cache miss**: If the cache is valid but a miss occurs, performance drops by 10% to 100% compared with the regular property access API due to additional check and fallback overhead.
 
 **When to Use:**
 

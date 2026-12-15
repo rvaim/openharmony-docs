@@ -184,6 +184,12 @@ let httpRequest = http.createHttp();
 
 HTTP请求任务。在调用HttpRequest的方法前，需要先通过[createHttp()](#httpcreatehttp)创建一个任务。
 
+> **说明：**
+>
+> 不建议开发者自行实现、继承或重写HttpRequest，也不建议用自定义对象替换[createHttp()](#httpcreatehttp)返回的实例，否则该对象的行为不再由系统实现保证。
+>
+> 若开发者用自定义类实现HttpRequest接口，或重写其中部分方法后作为HttpRequest使用，在升级SDK后需要补充实现新增的成员，否则会出现编译报错。
+
 ### request
 
 request(url: string, callback: AsyncCallback\<HttpResponse\>): void
@@ -790,7 +796,8 @@ requestSync(url: string, options?: HttpRequestOptions): HttpResponse
  >(1) 此接口仅支持接收50MB以内的数据，如果需要接收超过50MB的数据，则需主动在[HttpRequestOptions](#httprequestoptions)的maxLimit中进行设置。<br>
  >(2) 如需传入cookies，请开发者自行在参数options中添加。<br>
  >(3) 若URL包含中文或其他语言，需先调用encodeURL(URL)编码，再发起请求。<br>
- >(4) 此接口为同步接口，会阻塞当前线程直到返回HTTP请求响应结果或错误码。
+ >(4) 此接口为同步接口，会阻塞当前线程直到返回HTTP请求响应结果或错误码。<br>
+ >(5) 本接口从API版本26.0.0开始支持。若开发者自行实现或重写了HttpRequest，在升级SDK后需要补充实现本接口，否则会出现编译报错。
 
 **起始版本：** 26.0.0
 
@@ -908,7 +915,8 @@ enableAutoCookie(enable: boolean): void
 > (2) 当配置由false切换为true后，会在后续调用request接口发起请求时生效，并自动共享Cookie。<br>
 > (3) 当配置由true切换为false时，会清空当前实例内保存的Cookie共享状态。<br>
 > (4) 关于重定向场景的Cookie处理：通过header字段手动配置的Cookie在发生重定向时不会自动发送给重定向后的目标主机，仅服务端通过Set-Cookie下发的Cookie会根据域名规则自动携带。<br>
-> (5) 关于跨域Cookie携带规则：Cookie的自动携带仅在相同域名或相同子域名之间生效，不同域名之间不支持Cookie的自动携带。
+> (5) 关于跨域Cookie携带规则：Cookie的自动携带仅在相同域名或相同子域名之间生效，不同域名之间不支持Cookie的自动携带。<br>
+> (6) 本接口从API版本26.0.0开始支持。若开发者自行实现或重写了HttpRequest，在升级SDK后需要补充实现本接口，否则会出现编译报错。
 
 **起始版本：** 26.0.0
 
@@ -1090,6 +1098,70 @@ let httpRequest = http.createHttp();
 httpRequest.once("headersReceive", (header: Object) => {
   console.info("header: " + JSON.stringify(header));
 });
+```
+
+### onMetadataReceive
+
+onMetadataReceive(callback: Callback\<HttpResponseMetadata\>): void
+
+订阅HTTP响应元数据事件。当客户端收到完整的响应头时触发，回调携带当前响应状态码和响应头，早于首个dataReceive事件。<br/>存在1xx响应（例如103 Early Hints）或自动重定向时，会按接收顺序分别通知各次响应的状态码和响应头。缓存命中时，仅通知缓存响应的状态码和响应头。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------------------ | ---- | ---------------------------- |
+| callback | Callback\<[HttpResponseMetadata](#httpresponsemetadata)\> | 是 | 回调函数，返回HTTP响应元数据。 |
+
+**示例：**
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+  console.info(`content-type: ${metadata.header['content-type']}`);
+});
+httpRequest.requestInStream("EXAMPLE_URL").then((data: number) => {
+  console.info(`requestInStream responseCode: ${data}`);
+  httpRequest.offMetadataReceive();
+});
+```
+
+### offMetadataReceive
+
+offMetadataReceive(callback?: Callback\<HttpResponseMetadata\>): void
+
+取消订阅HTTP响应元数据事件。传入[onMetadataReceive](#onmetadatareceive)中使用的callback时，取消该callback对应的订阅；未传入callback时，取消全部HTTP响应元数据事件订阅。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------------------ | ---- | -------------------------------------- |
+| callback | Callback\<[HttpResponseMetadata](#httpresponsemetadata)\> | 否 | 要取消的回调函数。不填时取消全部metadataReceive订阅。 |
+
+**示例：**
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+});
+httpRequest.offMetadataReceive();
 ```
 
 ### on("dataReceive")<sup>10+</sup>
@@ -1437,6 +1509,21 @@ HTTP 请求方法。
 | UNAVAILABLE       | 503  | 由于超载或系统维护，服务器暂时无法处理客户端的请求。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。       |
 | GATEWAY_TIMEOUT   | 504  | 充当网关或代理的服务器，未及时从远端服务器获取请求。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。         |
 | VERSION           | 505  | 服务器不支持客户端请求中使用的HTTP协议版本。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                                 |
+
+## HttpResponseMetadata
+
+HTTP响应元数据，包含响应状态码和响应头，不包含响应体。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | ------------------------------ | ---- | ---- | ---------------------- |
+| responseCode | [ResponseCode](#responsecode) \| number | 否 | 否 | 当前响应状态码。 |
+| header | Record\<string, string\> | 否 | 否 | 当前完整响应头。响应头名称均为小写；多个Set-Cookie使用`\r\n`拼接为一个字符串；解析后值为空的响应头字段不返回。 |
 
 ## HttpResponse
 

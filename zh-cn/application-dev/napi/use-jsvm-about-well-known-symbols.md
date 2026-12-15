@@ -16,7 +16,7 @@ status: active
 
 ## 简介
 
-JSVM-API中Well-known symbols相关接口可以通过不同API直接获取对应的11个Well-known symbols。
+从API版本18开始，支持通过[OH_JSVM_GetSymbolToStringTag](../reference/common/capi-jsvm-h.md#oh_jsvm_getsymboltostringtag)等接口直接获取对应的11个JavaScript内建符号（Well-known symbols）。
 
 ## 基本概念
 

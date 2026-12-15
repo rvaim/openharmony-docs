@@ -1191,6 +1191,8 @@ type RectWidthStyle = import('../api/@ohos.graphics.text').default.RectWidthStyl
 
 文本着色器效果基类。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1199,11 +1201,15 @@ type RectWidthStyle = import('../api/@ohos.graphics.text').default.RectWidthStyl
 
 显示为线性渐变。LinearGradientStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1219,6 +1225,8 @@ constructor(options: LinearGradientOptions)
 
 用于创建LinearGradientStyle对象的构造函数。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1233,11 +1241,15 @@ constructor(options: LinearGradientOptions)
 
 显示为径向渐变。RadialGradientStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1253,6 +1265,8 @@ constructor(options: RadialGradientOptions)
 
 用于创建RadialGradientStyle对象的构造函数。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1267,11 +1281,15 @@ constructor(options: RadialGradientOptions)
 
 显示为纯色。ColorShaderStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1286,6 +1304,8 @@ constructor(options: RadialGradientOptions)
 constructor(color: ResourceColor)
 
 用于创建ColorShaderStyle对象的构造函数。
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 

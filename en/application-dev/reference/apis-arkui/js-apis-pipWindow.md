@@ -3,8 +3,9 @@
 <!--Subsystem: Window-->
 <!--Owner: @betafringe007-->
 <!--Designer: @taoweihua-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=497df1db4ee5f456b4aa17825ae45d7cfe173d75 translatedAt=2026-12-04T11:26:36.486Z pushedAt=2026-12-07T06:26:16.012Z nl=1 -->
 
 This module provides basic APIs for manipulating Picture in Picture (PiP). For example, you can use the APIs to check whether the current device supports the PiP feature and create a PiP controller to start or stop a PiP window. In this way, users can continue watching videos in a small window while performing other operations, improving multitasking efficiency. It is applicable to video playback, video calls, and video conferences.
 
@@ -34,12 +35,12 @@ Checks whether the current device supports the PiP feature.
 
 | Type      | Description                                 |
 |----------|-------------------------------------|
-| boolean  | Check result for whether the PiP feature is supported. **true** if supported, **false** otherwise.|
+| boolean  | Whether the current device supports the PiP feature. **true** if supported, **false** otherwise. |
 
 **Example**
 
 ```ts
-let enable: boolean = PiPWindow.isPiPEnabled(); // Check whether the PiP window is supported.
+let enable: boolean = PiPWindow.isPiPEnabled(); // Obtain whether the current device supports the PiP feature.
 console.info('isPiPEnabled:' + enable);
 ```
 
@@ -596,9 +597,9 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID   | Error Message                                               |
 |------------|--------------------------------------------------------|
-| 1300012    | The PiP window state is abnormal.                      |
-| 1300013    | Failed to create the PiP window.                       |
-| 1300014    | PiP internal error.                                    |
+| 1300012    | The PiP window state is abnormal. Possible causes: 1. The PiP controller has been destroyed. 2. The PiP window is not created or has been destroyed.     |
+| 1300013    | Failed to create the PiP window. Possible causes: 1. PiP configuration parameters are invalid, such as pipOption or context is null. 2. The XComponentController or main window is null. 3. The main window is not shown (non-auto-start scenario). 4. Navigation component operation failed.          |
+| 1300014    | PiP internal error. Possible cause: Internal error, failed to show the PiP window. Such as insufficient resources or abnormal window service. |
 | 1300015    | Repeated PiP operation.                                |
 | 1300034    | This operation conflicts with other floating windows. Possible cause: App has already started float view.<br>Applicable versions: 26.0.0+|
 
@@ -636,8 +637,8 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID  | Error Message                         |
 |---------|-----------------------------------|
-| 1300011 | Failed to destroy the PiP window. |
-| 1300012 | The PiP window state is abnormal. |
+| 1300011 | Failed to destroy the PiP window. Possible cause: Internal error, the window type is not a PiP window.|
+| 1300012 | The PiP window state is abnormal. Possible cause: The PiP window is not created or has been destroyed.|
 | 1300015 | Repeated PiP operation.           |
 
 **Example**
@@ -660,6 +661,10 @@ Sets whether to automatically start the PiP window when the application's main w
 When automatic PiP window startup is enabled, if the application's main window is in the [multi-window floating window](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/multi-window-intro#floating-windows) state and is moved to the sidebar on the side, the PiP window will not be automatically started even though the main window has moved to the background.
 
 If the XComponent approach is used to implement PiP and the **Navigation** component is used for route management, the system caches the top stack information with the specified navigation ID upon the first call of **setAutoStartEnabled(true)**.
+
+> **NOTE**
+>
+> When a page with the same name is navigated, the cached page is reused. If the page name is the top of the cached **Navigation** stack, no navigation is performed. To navigate to a page with the same name, create a new instance of the page with the same name and set [launchMode](./arkui-ts/ts-basic-components-navigation.md#launchmode12) of [NavigationOptions](./arkui-ts/ts-basic-components-navigation.md#navigationoptions12) to **NEW_INSTANCE**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -774,7 +779,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 |-------|-------------------------------------------------------------------------------------------------------------|
 | 401   | Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed |
 | 801   | Capability not supported. Failed to call the API due to limited device capabilities.                                                       |
-| 1300014    | PiP internal error.                                    |
+| 1300014    | PiP internal error. Possible cause: The PiP controller has been destroyed.                                   |
 
 **Example**
 
@@ -844,7 +849,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message                                                                                                       |
 |-------|-------------------------------------------------------------------------------------------------------------|
 | 801   | Capability not supported. Failed to call the API due to limited device capabilities.                                                       |
-| 1300014    | PiP internal error.                                    |
+| 1300014    | PiP internal error. Possible causes: 1.The PiP controller has been destroyed.  2.The PiP window is not created or has been destroyed.                                      |
 
 **Example**
 
@@ -889,7 +894,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message                                                                                                       |
 |-------|-------------------------------------------------------------------------------------------------------------|
 | 801   | Capability not supported. Failed to call the API due to limited device capabilities.                                                       |
-| 1300014    | PiP internal error.                                    |
+| 1300014    | PiP internal error. Possible cause: The PiP controller has been destroyed.                                   |
 
 **Example**
 
@@ -931,7 +936,7 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message      |
 |-------|-------------------------------------------------------------------------------------------------------------|
-| 1300014    | PiP internal error.                                    |
+| 1300014    | PiP internal error. Possible causes: 1.The PiP controller has been destroyed. 2.The PiP window is not created or has been destroyed.                                    |
 
 **Example**
 
@@ -1197,7 +1202,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ------- | -------------------------------------------- |
 | 401     | Params error. Possible causes: Callback is already registered. |
 | 801   | Capability not supported. Failed to call the API due to limited device capabilities.                                                       |
-| 1300014    | PiP internal error.                                    |
+| 1300014    | PiP internal error. Possible cause: The PiP controller has been destroyed. |
 
 **Example**
 

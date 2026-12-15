@@ -6,7 +6,7 @@
 <!--Designer: @mgce1-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=3f3fed7d4d6f78f4f8d774b3b2e70ea941c978e9 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1e49b4f2e365c6e126cb09c77f040b8102fbaa2c translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 HiDebug can obtain the memory, CPU, and GPU data of the system or application processes, and enable process trace collection.
 
@@ -181,7 +181,7 @@ HiDebug can obtain VM memory data, GC statistics, and VM heap dump data.
 | hidebug.getVMRuntimeStat | Obtains the specified system [GC](../arkts-utils/gc-introduction.md) statistics based on parameters.|
 | hidebug.dumpJsRawHeapData | Uses an asynchronous method to dump the VM raw heap snapshot for the current thread, assisting with [JS memory leak analysis](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-stability-js-memleak-detection).<br/>**Note:**<br/>Supported since API version 18.<br/>Starting from API version 24, this API supports clearing nodeId cache.<br/>Starting from API version 26.0.0, this API supports dumping the VM raw heap snapshot of the process to which the current thread belongs.|
 | hidebug.setJsRawHeapTrimLevel | Sets the trimming level of the original heap snapshot stored by the current process.<br>Note: This API is supported since API version 20.|
-| hidebug.dumpJsHeapData | Exports the VM heap synchronously, assisting with [JS memory leak analysis](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-stability-js-memleak-detection).<br/>**Note:** Starting from, this API supports clearing nodeId cache. |
+| hidebug.dumpJsHeapData | Exports the VM heap synchronously, assisting with [JS memory leak analysis](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-stability-js-memleak-detection).<br/>**Note:** Supported since API version 24 and deprecated since API version 26.1.0. Use [hidebug.dumpJsRawHeapData](#obtaining-vm-information) instead. This API supports clearing the nodeId cache. |
 | hidebug.getAppMemoryLimit | Obtains the memory limit of an application process. **vmHeapLimit** is the VM heap size limit of the current thread, and **vmTotalHeapSize** is the total size limit of all VM heaps in the current process.|
 | hidebug.getAppVMObjectUsedSize | Obtains the VM memory size occupied by ArkTS objects.<br>Note: This API is supported since API version 21.|
 | hidebug.getAppSharedHeapObjectUsedSize | Obtains the memory size occupied by objects in the VM shared heap.<br>Note: This API is supported since API version 26.1.0.|
@@ -249,7 +249,7 @@ As shown in the preceding figure, the address adjacent to the FP stores the FP a
 
 ## Thread Stack Perf Sampling
 
-HiDebug provides the Perf sampling functionality for the thread stack. This API periodically collects the running status of threads, accurately captures performance hotspots and hotspot functions at low performance overhead, and analyzes the call chain relationships of hotspot functions.
+HiDebug supports Perf sampling for thread stacks. By periodically sampling thread execution states, the API identifies performance hotspots and hot functions with low overhead and analyzes their call chains.
 
 ### Sampling Stack Specifications
 

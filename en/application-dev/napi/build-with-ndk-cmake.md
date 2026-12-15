@@ -7,14 +7,13 @@ status: active
 ---
 
 # Building NDK Projects with Command-Line CMake
-
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @liyiming13-->
+<!--Owner: @da_wei_li11-->
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=235c2cef2c01aded2d0dcd8f4c12337fcc18fc53 translatedAt=2026-11-09T08:52:17.282Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4ced5c01bc25a732e296d8200e0b2d1254e2bd0c translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 In many complex app projects, C++ source code is built via command-line build systems such as CMake. This section describes how to switch an existing CMake project to the OpenHarmony toolchain, so that you can build the project using command-line CMake.
 
@@ -77,7 +76,7 @@ If you only use it in DevEco Studio, skip the following steps.
 
    + Configure environment variables in Windows:
 
-      Right-click **This PC**, select **Properties** from the context menu, and then click **Advanced system settings**. Go to **Environment Variables**, find **Path**, and click **Edit**. Click **New** to add the path, save the changes, and exit. Finally, open cmd. (If the next step cannot be completed, restart the computer and try again.)
+      Right-click **This PC**, select **Properties**, and then select **Advanced system settings**. Open **Environment Variables**, choose **Path**, and click **Edit**. Click **New** and add `native\build-tools\cmake\bin` under the SDK directory. Save the changes and open Command Prompt. If the next step does not work, restart the PC and try again.
 
       ![windows-path-log](figures/windows-path-log.PNG)
 
@@ -88,11 +87,10 @@ If you only use it in DevEco Studio, skip the following steps.
 2. Check the default CMake path.
 
    + On Linux and Mac systems:
-
       ```shell
-      # Run the which command to query the current CMake path.
+      # Run which to find the current CMake executable.
       which cmake
-      # The result path is consistent with the setting in .bashrc.
+      # The resulting path matches the environment variable configured above.
       ~/ohos-sdk/ohos-sdk/linux/native/build-tools/cmake/bin/cmake
       ```
 
@@ -106,7 +104,7 @@ You can use the NDK development package to quickly develop native dynamic librar
 
 ### Demo Project
 
-The following is the content of a CMake demo project. This project contains two directories: the `include` directory contains the header files of the library, and the `src` directory contains all source code. The `src` directory contains two files: `sum.cpp`, the algorithm file, and `hello.cpp`, the main entry file that calls the algorithm. The goal is to compile them into an executable program and an algorithm dynamic library.
+The following CMake demo project contains two directories: `include` for library header files and `src` for all source files. `sum.cpp` implements the algorithm, and `hello.cpp` is the main entry point that calls it. The project builds an executable and a shared library for the algorithm.
 
 **Demo Project Directory**
 
@@ -232,26 +230,28 @@ Here, `cmake .. -G "Ninja"` is used. The parameter in quotation marks is the gen
 
 ![cmake-ninja-bin](figures/cmake-ninja-bin.png)
 
-Step 1. Similarly, create a `build` folder in the module directory of the project directory, enter the `build` directory, and run the following command:
+1. Create a `build` folder in the project module directory, change to it, and run the following command:
 
-```shell
- F:\windows\native\build-tools\cmake\bin\cmake.exe -G "Ninja" -D OHOS_STL=c++_shared -D OHOS_ARCH=arm64-v8a -D OHOS_PLATFORM=OHOS -D CMAKE_TOOLCHAIN_FILE=F:\windows\native\build\cmake\ohos.toolchain.cmake ..
-```
+   ```shell
+    F:\windows\native\build-tools\cmake\bin\cmake.exe -G "Ninja" -D OHOS_STL=c++_shared -D OHOS_ARCH=arm64-v8a -D OHOS_PLATFORM=OHOS -D CMAKE_TOOLCHAIN_FILE=F:\windows\native\build\cmake\ohos.toolchain.cmake ..
+   ```
 
-> **NOTE**
->
-> For debug purposes, add the parameter `-D CMAKE_BUILD_TYPE=Debug`. Both the CMake path and the compilation toolchain `ohos.toolchain.cmake` path are the paths of the downloaded NDK.<br>The execution result is shown in the following figure:
+   > **NOTE**
+   >
+   > For debugging, add `-D CMAKE_BUILD_TYPE=Debug`. Use the CMake and `ohos.toolchain.cmake` paths from the downloaded NDK.<br>
+   
+   The following figure shows the output:
+   
+   ![cmake-config-log](figures/cmake-config-log.png)
 
-![cmake-config-log](figures/cmake-config-log.png)
+   The command generates the required `build.ninja` file.
 
-The generated build.ninja file is what we need.
+2. Run Ninja to build the target. The following figure shows the output location:
 
-Step 2. Use the ninja command to compile and generate the target files. The output location is shown in the following figure:
+   ![build-dir-list](figures/build-dir-list.png)
 
-![build-dir-list](figures/build-dir-list.png)
+   Run `ninja -f build.ninja` or `cmake --build .`. The output is as follows:
 
-Run `ninja -f build.ninja` or `cmake --build .` The execution result is as follows:
+   ![ninja-build-log](figures/ninja-build-log.png)
 
-![ninja-build-log](figures/ninja-build-log.png)
-
-The compiled executable file is located in the src directory under the created build directory.
+   The executable is in the `src` subdirectory of the `build` directory you created.

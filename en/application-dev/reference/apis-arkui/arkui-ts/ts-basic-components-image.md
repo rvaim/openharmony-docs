@@ -5,14 +5,13 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=1b745011cf5db40e9d25d61bf665519535c21f4c translatedAt=2026-12-07T11:54:05.332Z pushedAt=2026-12-11T01:54:58.717Z nl=1 -->
 
-The **Image** component is usually used to display images in applications. It supports data sources of the following types: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md), [ResourceStr](ts-types.md#resourcestr), and [DrawableDescriptor](#drawabledescriptor10). Supported image formats include PNG, JPG, JPEG, BMP, SVG, WEBP, GIF, HEIF, and TIFF. Note that the APNG and SVGA formats are not supported.
+The **Image** component is usually used to display images in applications. It supports data sources of the following types: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md), [ResourceStr](ts-types.md#resourcestr), and [DrawableDescriptor](#drawabledescriptor10). The supported image format is SVG. For other image formats that require decoding, see the **supportedFormats** attribute description of [ImageSource](../../apis-image-kit/arkts-apis-image-ImageSource.md#properties). For details about the PixelMap type, see [Drawing Images (ArkTS)](../../../graphics/pixelmap-drawing-arkts.md).
 
 > **NOTE**
 >
 > - This component is supported since API version 7. Updates will be marked with a superscript to indicate their earliest API version.
->
-> - This component supports the TIFF image format since API version 23.
 >
 > - This component supports [WithTheme](./ts-container-with-theme.md) since API version 26.0.0.
 >
@@ -20,7 +19,7 @@ The **Image** component is usually used to display images in applications. It su
 >
 > - The **Image** component supports SVG image sources. For details about SVG tags, see [SVG Tags](./ts-basic-svg.md).
 >
-> - For animated images, animation playback is disabled by default and depends on the visibility of the **Image** component. When the component is visible, the animation is started through the callback. When the component is invisible, the animation is stopped. The visibility status of the **Image** component can be identified through the [onVisibleAreaChange](./ts-universal-component-visible-area-change-event.md#onvisibleareachange) event. If the value of **ratios** is greater than 0, the component is visible.
+> - For animated images, animation playback is disabled by default and depends on the visibility of the Image component. When the component is visible, the animation is started through the callback. When the component is invisible, the animation is stopped. The visibility status of the Image component can be identified through the [onVisibleAreaChange](./ts-universal-component-visible-area-change-event.md#onvisibleareachange) event. If the value of **ratios** is greater than 0, the component is visible.
 >
 > - When the **Image** component plays a GIF image, the frame duration is obtained from the delay time field of each frame in the GIF file. If the duration of a frame is less than or equal to 0, the system corrects the duration to 100 ms. If the duration of a frame is greater than 0, the system directly uses the original value without limiting the minimum frame duration.
 >
@@ -77,7 +76,7 @@ If the **Image** component does not have its width and height set, its size adap
 <!--Table: 10%; 20%; 10%; 60%-->
 | Name | Type                                    | Mandatory  | Description                                    |
 | ---- | ---------------------------------------- | ---- | ---------------------------------------- |
-| src  | [PixelMap](ts-image-common.md#pixelmap)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr)\|&nbsp;[DrawableDescriptor](#drawabledescriptor10) | Yes   | Data source of the image. Local and online sources are supported. For details about how to reference an image, see [Loading Image Resources](../../../ui/arkts-graphics-display.md#loading-image-resources).<br>1. **PixelMap**: a pixel map storing graphical information, commonly used for image editing scenarios.<br>2. **ResourceStr**: a string or a Resource object.<br>The string type can be used to load network images and local images. When you [use a relative path to display an image](#example-25-displaying-an-image-using-a-relative-path), the **Image** component cannot be called across bundles or modules. If an image needs to be used globally, you are advised to use the Resource format.<br>Since DevEco Studio 6.0.0 Beta2, resources in non-**resource** directories are not packaged by default for new projects or modules. To enable packaging, go to **buildOption** > **resOptions** > **copyCodeResource** to set **enable** to **true** in the module's **build-profile.json5** file. For details, see [resOptions](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348).<br>- Base64 strings are supported.<br>- When providing an HTTPS network image URL, refer to [Example 2: Downloading and Displaying Static Online Images](#example-2-downloading-and-displaying-static-online-images) for implementation guidance.<br>- Strings prefixed with the **file://** path are supported (application sandbox URI: **file://\<bundleName>/\<sandboxPath>**). For details about how to construct the application sandbox path URI, see [constructor](../../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The sandbox path must be converted to an application sandbox URI using the [fileUri.getUriFromPath(path)](../../apis-core-file-kit/js-apis-file-fileuri.md#fileurigeturifrompath) API before being passed in for display. In addition, ensure that the application has the read permission to the files in the specified path.<br>The Resource format supports cross-package or cross-module access to resource files and is the recommended way to access local images. For details, see [Cross-HAP/HSP Resources](../../../quick-start/resource-categories-and-access.md#cross-haphsp-resources).<br>3. **DrawableDescriptor**: an object created when the passed resource ID or name belongs to a common image. The [AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12) type can be passed to play animations from a **PixelMap** array.<br>**NOTE**<br>- ArkTS widgets support GIF animations, but the animations only play once on display.<br>- ArkTS widgets do not support the strings with the **http:/\/** or **file:/\/** prefix.|
+| src  | [PixelMap](ts-image-common.md#pixelmap)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr)\|&nbsp;[DrawableDescriptor](#drawabledescriptor10) | Yes    | Data source of the image. Local and online sources are supported. For details about how to reference an image, see [Loading Image Resources](../../../ui/arkts-graphics-display.md#loading-image-resources).<br>1. **PixelMap**: a pixel map storing graphical information, commonly used for image editing scenarios.<br>2. **ResourceStr**: a string or a Resource object.<br>The string type can be used to load network images and local images. When you [use a relative path to display an image](#example-24-displaying-an-image-using-a-relative-path), the **Image** component cannot be called across bundles or modules. If an image needs to be used globally, you are advised to use the Resource format.<br>Since DevEco Studio 6.0.0 Beta2, resources in non-**resource** directories are not packaged by default for new projects or modules. To enable packaging, go to **buildOption** > **resOptions** > **copyCodeResource** to set **enable** to **true** in the module's **build-profile.json5** file. For details, see [resOptions](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348).<br>- Base64 strings are supported.<br>- When providing an HTTPS network image URL, refer to [Example 2: Downloading and Displaying Static Online Images](#example-2-downloading-and-displaying-static-online-images) for implementation guidance.<br>- Strings prefixed with the **file://** path are supported (application sandbox URI: **file://\<bundleName>/\<sandboxPath>**). For details about how to construct the application sandbox path URI, see [constructor](../../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The sandbox path must be converted to an application sandbox URI using the [fileUri.getUriFromPath(path)](../../apis-core-file-kit/js-apis-file-fileuri.md#fileurigeturifrompath) API before being passed in for display. In addition, ensure that the application has the read permission to the files in the specified path.<br>The Resource format supports cross-bundle or cross-module access to resource files and is the recommended way to access local images. For details, see [Cross-HAP/HSP Resources](../../../quick-start/resource-categories-and-access.md#cross-haphsp-resources).<br>3. **DrawableDescriptor**: an object created when the passed resource ID or name belongs to a common image. The [AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12) type can be passed to play animations from a **PixelMap** array.<br>**NOTE**<br>- ArkTS widgets support GIF animations, but the animations only play once on display.<br>- ArkTS widgets do not support the strings with the **http:/\/** or **file:/\/** prefix. |
 
 ### Image<sup>12+</sup>
 
@@ -191,7 +190,7 @@ This attribute does not take effect when the parameter type of the component is 
 
 | Name| Type                                                    | Mandatory| Description                                                        |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| value  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource)&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)<sup>12+</sup> | Yes  | Placeholder image displayed during loading. Local images (in PNG, JPG, BMP, SVG, GIF, or HEIF format) and [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) objects are supported, but online images are not.<br>- Base64 strings are supported.<br>- Strings prefixed with the **file://** path are supported (application sandbox URI: **file://\<bundleName>/\<sandboxPath>**). For details about how to construct the application sandbox path URI, see [constructor](../../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The sandbox path must be converted to an application sandbox URI using the [fileUri.getUriFromPath(path)](../../apis-core-file-kit/js-apis-file-fileuri.md#fileurigeturifrompath) API before being passed in for display. In addition, ensure that the application has the read permission to the files in the specified path.<br>Default value: **null**<br>When the value is switched from a valid one (an image resource that can be parsed and loaded correctly) to an invalid one (an image path that cannot be parsed or loaded), the component retains the previously successfully loaded image content without clearing or resetting it.|
+| value  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource)&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)<sup>12+</sup> | Yes   | Placeholder image displayed during loading. The SVG format is supported. For other image formats that require decoding, see the **supportedFormats** attribute description in [ImageSource](../../apis-image-kit/arkts-apis-image-ImageSource.md#properties). Images of the [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) type are supported, while network images are not supported.<br>- `Base64` strings are supported.<br>- Strings prefixed with the **file://** path are supported (application sandbox URI: **file://\<bundleName>/\<sandboxPath>**). For details about how to construct the application sandbox path URI, see [constructor](../../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The sandbox path must be converted to an application sandbox URI using the [fileUri.getUriFromPath(path)](../../apis-core-file-kit/js-apis-file-fileuri.md#fileurigeturifrompath) API before being passed in for display. In addition, ensure that the application has the read permission to the files in the specified path.<br/>Default value: **null**<br/>When the value is switched from a valid one (an image resource that can be parsed and loaded correctly) to an invalid one (an image path that cannot be parsed or loaded), the component retains the previously successfully loaded image content without clearing or resetting it. |
 
 ### alt<sup>22+</sup>
 
@@ -219,7 +218,7 @@ This attribute does not take effect when the parameter type of the component is 
 
 | Name| Type                                                    | Mandatory| Description                                                        |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| src  | [ResourceStr](ts-types.md#resourcestr)&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)\|&nbsp;[ImageAlt](#imagealt22) | Yes  | Placeholder image displayed during loading or in case of loading failure. Local images (in PNG, JPG, BMP, SVG, GIF, or HEIF format) and [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) objects are supported, but online images are not.<br>- Base64 strings are supported.<br>- Strings prefixed with the **file://** path are supported (application sandbox URI: **file://\<bundleName>/\<sandboxPath>**). For details about how to construct the application sandbox path URI, see [constructor](../../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The sandbox path must be converted to an application sandbox URI using the [fileUri.getUriFromPath(path)](../../apis-core-file-kit/js-apis-file-fileuri.md#fileurigeturifrompath) API before being passed in for display. In addition, ensure that the application has the read permission to the files in the specified path.|
+| src  | [ResourceStr](ts-types.md#resourcestr)&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)\|&nbsp;[ImageAlt](#imagealt22) | Yes   | Placeholder image displayed during loading or in case of loading failure. The SVG format is supported. For other image formats that require decoding, see the **supportedFormats** attribute description in [ImageSource](../../apis-image-kit/arkts-apis-image-ImageSource.md#properties). Images of the [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) type are supported, while network images are not supported.<br>- `Base64` strings are supported.<br>- Strings prefixed with the **file://** path are supported (application sandbox URI: **file://\<bundleName>/\<sandboxPath>**). For details about how to construct the application sandbox path URI, see [constructor](../../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The sandbox path must be converted to an application sandbox URI using the [fileUri.getUriFromPath(path)](../../apis-core-file-kit/js-apis-file-fileuri.md#fileurigeturifrompath) API before being passed in for display. In addition, ensure that the application has the read permission to the files in the specified path. |
 
 ### objectFit
 
@@ -451,7 +450,7 @@ This attribute does not take effect when the parameter type of the component is 
 
 autoResize(value: boolean)
 
-Specifies whether to resize the image source based on the size of the display area during image decoding. As downsampling images results in some loss of information, it may reduce the image quality, causing issues such as aliasing. To retain the original image quality, set **autoResize** to **false**, but this may increase the memory usage.
+Sets whether to automatically resize the image source during image data decoding. During downsampled decoding, part of the image information is lost, which may degrade the image quality (for example, aliasing may occur). In this case, you can set **autoResize** to **false** to decode at the original image size and improve the display effect, but this increases memory usage. When the image size is large, setting it to **false** may cause excessive memory usage and trigger a process crash. For details about the cause, see ResourceLeak (GpuRsLeak) in [App-Killed Issue Analysis](https://developer.huawei.com/consumer/en/doc/doccenter-app-quality/bpta-stability-app-killed-way?docScope=all).
 
 If the original image size does not match the display size, the image may be distorted or blurred. Recommended configuration for the optimal definition:
 
@@ -471,7 +470,7 @@ This attribute does not take effect when the parameter type of the component is 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| value  | boolean | Yes  | Whether to resize the image source based on the size of the display area during image decoding. This resizing can help reduce the memory usage. For example, if the original image size is 800 x 1200 and the display area size is 200 x 200, the image will be decoded to 200 x 300 at a downsampled resolution (the actual result may vary depending on the scaling and fill type configurations used in the calculation), greatly reducing the memory occupied by the image.<br>The default value is **false**.<br>Since API version 26.0.0, if the product of the width and height of a decoded image exceeds 50 million pixels, the default value is **true**, meaning that downsampled decoding is enabled by default during image decoding. This determination is related only to the image pixel dimensions and is irrelevant to the image file size or image format.<br>**true** to resize the image source; **false** otherwise.|
+| value  | boolean | Yes   | Whether to automatically resize the image source during image decoding. When set to **true**, the component determines the size of the image source used for drawing based on the size of the display area, which helps reduce memory usage. For example, if the original image size is 800 x 1200 and the display area size is 200 x 200, the image is decoded with downsampling to a size of 200 x 300 (the actual result may vary depending on the resizing and fill type configurations used in the calculation), thereby greatly saving the memory occupied by the image.<br/>Default value: **false**.<br/>Since API version 26.0.0, if the product of the width and height of a decoded image exceeds 50 million pixels, the default value is **true**, meaning that downsampled decoding is enabled during image decoding.<br/>Since API version 26.0.1, when this attribute is not explicitly set and the product of the width and height of the original image exceeds 50 million pixels, the system automatically enables downsampled decoding, scaling down proportionally while maintaining the aspect ratio so that the total number of decoded pixels does not exceed 50 million.<br/>This determination is related only to the image pixel size, and is unrelated to the image file size and image format.<br/>**true** to resize the image source; **false** otherwise. |
 
 ### syncLoad<sup>8+</sup>
 
@@ -541,7 +540,7 @@ When this attribute is set, [renderMode](#rendermode) is not effective.
 | ------ | --------------------------------------- | ---- | ------------------------------------------------------------ |
 | value  | [ColorFilter](ts-types.md#colorfilter9) \| [DrawingColorFilter<sup>12+</sup>](#drawingcolorfilter12) | Yes  | 1. Color filter of the image. The input parameter is a 4 x 5 RGBA transformation matrix.<br>2. The ColorFilter type of **@ohos.graphics.drawing** can be used as an input parameter since API version 12.<br>**NOTE**<br>This parameter is not available for SVG images in API version 11 and earlier versions.<br>The **DrawingColorFilter** type can be used in atomic services since API version 12. For SVG sources, the effect only applies when the **stroke** property is set (regardless of the value).<br>Since API version 21, when [supportSvg2](#supportsvg221) is set to **true**, **colorFilter** takes effect on the entire SVG image source.|
 
-The color filter is applied to the image using a 4 x 5 matrix. The first row of the matrix represents the vector values for the R (red) channel, the second row represents the vector values for the G (green) channel, the third row represents the vector values for the B (blue) channel, and the fourth row represents the vector values for the A (alpha) channel. Each of the four rows corresponds to the vector values of a distinct RGBA channel.<br>When the values on the matrix diagonal are **1** and all other values are **0**, the original colors of the image are preserved.<br> **Calculation rule:**<br>The following example shows the input filter matrix.<br>![image-matrix-1](figures/image_matrix_1.png) <br>The pixel is represented as [R, G, B, A], with color values in the [0, 255] range.<br>The filtered color will be [R', G', B', A'].<br>![image-matrix-2](figures/image_matrix_2.png)<br>For details about how to use this attribute, see [Example 9](#example-9-setting-a-color-filter-for-an-image).
+The color filter is applied to the image using a 4 x 5 matrix. The first row of the matrix represents the vector values for the R (red) channel, the second row represents the vector values for the G (green) channel, the third row represents the vector values for the B (blue) channel, and the fourth row represents the vector values for the A (alpha) channel. Each of the four rows corresponds to the vector values of a distinct RGBA channel.<br>When the values on the matrix diagonal are **1** and all other values are **0**, the original colors of the image are preserved.<br> **Calculation rule:**<br>The following example shows the input filter matrix.<br/>![image-matrix-1](figures/image_matrix_1.png) <br/>The pixel is represented as [R, G, B, A], with color values in the [0, 255] range.<br>The filtered color will be [R', G', B', A'].<br>![image-matrix-2](figures/image_matrix_2.png)<br>For details about how to use this attribute, see [Example 8](#example-8-setting-a-color-filter-for-an-image).
 
 ### colorFilter
 
@@ -575,6 +574,10 @@ draggable(value: boolean)
 
 Specifies whether the image is draggable.
 
+> **NOTE**
+>
+> When the data source of the **Image** component is of the [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) type and the pixel format is RGBA_1010102, if no valid drag data is written in the [onDragStart](ts-universal-events-drag-drop.md#ondragstart) callback, the system fills in the default PixelMap data. In this case, when the drag data is passed to the drop target, the target cannot correctly parse the image data in this pixel format. You are advised to handle the data conversion of this format in the [onDragStart](ts-universal-events-drag-drop.md#ondragstart) callback.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -593,7 +596,7 @@ Sets whether to enable the AI image analyzer, which supports subject recognition
 
 This attribute cannot be used together with the [overlay](ts-universal-attributes-overlay.md#overlay) attribute. If they are set at the same time, the [CustomBuilder](ts-types.md#custombuilder8) attribute in **overlay** has no effect. This feature also depends on device capabilities.
 
-Images to be analyzed must be static, non-vector images. That is, SVG and GIF images cannot be analyzed. [Pixel maps](../../apis-image-kit/arkts-apis-image-PixelMap.md) in [RGBA_8888](../../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) format can be passed in for analysis. For details, see [Example 5: Enabling the AI Image Analyzer](#example-5-enabling-the-ai-image-analyzer).
+Images to be analyzed must be static, non-vector images. That is, SVG and GIF images cannot be analyzed. [Pixel maps](../../apis-image-kit/arkts-apis-image-PixelMap.md) in [RGBA_8888](../../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) format can be passed in for analysis. For details, see [Enabling Image AI Analysis](../../../ui/arkts-graphics-display.md#enabling-image-ai-analysis).
 
 The [alt](#alt) placeholder image does not support analysis. The [objectRepeat](#objectrepeat) attribute supports analysis only when it is set to **ImageRepeat.NoRepeat**. Analysis is not supported when the [obscured](ts-universal-attributes-obscured.md#obscured) attribute is enabled.
 
@@ -1384,59 +1387,7 @@ struct ImageExample3 {
 
 ![Dyn-sky](figures/Dyn-sky.gif)
 
-### Example 5: Enabling the AI Image Analyzer
-
-This example shows how to enable the AI image analyzer using the [enableAnalyzer](#enableanalyzer11) API.
-<!--RP2-->
-
-```ts
-import { image } from '@kit.ImageKit';
-
-@Entry
-@Component
-struct ImageExample4 {
-  @State imagePixelMap: image.PixelMap | undefined = undefined;
-  private aiController: ImageAnalyzerController = new ImageAnalyzerController();
-  private options: ImageAIOptions = {
-    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT],
-    aiController: this.aiController
-  };
-
-  async aboutToAppear() {
-    // Replace $r('app.media.app_icon') with the image resource file you use.
-    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.app_icon'));
-  }
-
-  build() {
-    Column() {
-      Image(this.imagePixelMap, this.options)
-        .enableAnalyzer(true)
-        .width(200)
-        .height(200)
-        .margin({bottom:10})
-      Button('getTypes', { type: ButtonType.Circle, stateEffect: false })
-        .width(100)
-        .height(100)
-        .onClick(() => {
-          this.aiController.getImageAnalyzerSupportTypes();
-        })
-    }
-  }
-  private async getPixmapFromMedia(resource: Resource) {
-    let unit8Array = await this.getUIContext().getHostContext()?.resourceManager?.getMediaContent(resource.id);
-    let imageSource = image.createImageSource(unit8Array?.buffer.slice(0, unit8Array.buffer.byteLength));
-    let pixelMap: image.PixelMap = await imageSource.createPixelMap({
-      desiredPixelFormat: image.PixelMapFormat.RGBA_8888
-    });
-    await imageSource.release();
-    return pixelMap;
-  }
-}
-```
-
-![en-us_image_0000001607845173](figures/image-view4.gif)
-<!--RP2End-->
-### Example 6: Stretching an Image Using slice
+### Example 5: Stretching an Image Using slice
 
 This example demonstrates how to stretch an image in different directions using the **slice** option of the [resizable](#resizable11) attribute.
 
@@ -1505,7 +1456,7 @@ struct Index {
 
 ![imageResizable](figures/imageResizable.gif)
 
-### Example 7: Stretching an Image Using lattice
+### Example 6: Stretching an Image Using lattice
 
 This example demonstrates how to stretch an image using the **lattice** option of the [resizable](#resizable11) attribute with a rectangular lattice object.
 
@@ -1551,7 +1502,7 @@ struct drawingLatticeTest {
 
 ![imageResizableLattice](figures/imageResizableLattice.png)
 
-### Example 8: Playing a PixelMap Array Animation
+### Example 7: Playing a PixelMap Array Animation
 
 This example demonstrates how to play an animation using a **PixelMap** array through an [AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12) object.
 
@@ -1631,7 +1582,7 @@ struct ImageExample {
 
 ![en-us_image_0000001607845173](figures/image-view6.gif)
 
-### Example 9: Setting a Color Filter for an Image
+### Example 8: Setting a Color Filter for an Image
 
 This example shows how to set a color filter for an image using the [colorFilter](#colorfilter9) attribute.
 
@@ -1698,7 +1649,7 @@ struct ImageExample3 {
 ```
 ![imageSetColorFilter](figures/imageSetColorFilter.gif)
 
-### Example 10: Setting the Fill Effect for an Image
+### Example 9: Setting the Fill Effect for an Image
 
 This example shows how to use the [objectFit](#objectfit) attribute to specify how an image is resized to fit its container.
 
@@ -1749,7 +1700,7 @@ struct ImageExample{
 
 ![imageResizable](figures/imageSetFit.gif)
 
-### Example 11: Switching Between Different Types of Images
+### Example 10: Switching Between Different Types of Images
 
 This example demonstrates the effect of displaying images with [ResourceStr](ts-types.md#resourcestr) and [ImageContent](#imagecontent12) as types of data sources.
 
@@ -1779,7 +1730,7 @@ struct ImageContentExample {
 
 ![imageContent](figures/image-view9.gif)
 
-### Example 12: Securing Sensitive Information
+### Example 11: Securing Sensitive Information
 
 This example shows how to secure sensitive information on widgets using the [privacySensitive](#privacysensitive12) attribute. The display requires widget framework support.
 
@@ -1804,7 +1755,7 @@ struct ImageExample {
 
 ![imageContent](figures/image-view10.gif)
 
-### Example 13: Setting the Scan Effect for an Image
+### Example 12: Setting the Scan Effect for an Image
 
 This example shows how to enable the scan effect for an image using [linearGradient](./ts-basic-components-datapanel.md#lineargradient10) and [animateTo()](../arkts-apis-uicontext-uicontext.md#animateto).
 
@@ -1893,7 +1844,7 @@ struct ImageExample11 {
 
 ![imageContent](figures/imageScanEffect.gif)
 
-### Example 14: Adding Transform Effects to an Image
+### Example 13: Adding Transform Effects to an Image
 
 This example demonstrates how to apply rotation and translation effects to an image using the [imageMatrix](#imagematrix15) and [objectFit](#objectfit) attributes.
 
@@ -1962,7 +1913,7 @@ struct Test {
 
 ![imageMatrix](figures/imageMatrix.jpeg)
 
-### Example 15: Setting the Image Decoding Size Using sourceSize
+### Example 14: Setting the Image Decoding Size Using sourceSize
 
 This example uses the [sourceSize](#sourcesize) API to customize the image decoding size.
 
@@ -1995,7 +1946,7 @@ struct Index {
 
 ![sourceSizeExample](figures/sourceSizeExample.png)
 
-### Example 16: Setting the Image Rendering Mode Using renderMode
+### Example 15: Setting the Image Rendering Mode Using renderMode
 
 This example uses the [renderMode](#rendermode) API to set the image rendering mode to monochrome.
 
@@ -2021,7 +1972,7 @@ struct Index {
 
 ![renderModeExample](figures/renderModeExample.png)
 
-### Example 17: Setting the Image Repeat Pattern Using objectRepeat
+### Example 16: Setting the Image Repeat Pattern Using objectRepeat
 
 This example uses the [objectRepeat](#objectrepeat) API to repeat the image along the vertical axis.
 
@@ -2047,7 +1998,7 @@ struct Index {
 
 ![objectRepeatExample](figures/objectRepeatExample.png)
 
-### Example 18: Setting the Fill Color for an SVG Image
+### Example 17: Setting the Fill Color for an SVG Image
 
 This example shows how to set different fill colors for an SVG image using the [fillColor](#fillcolor15) attribute.
 
@@ -2097,7 +2048,7 @@ struct Index {
 
 ![fillColorExample](figures/fillColorExample.png)
 
-### Example 19: Adjusting HDR Image Brightness
+### Example 18: Adjusting HDR Image Brightness
 
 This example demonstrates how to adjust the HDR image brightness using the [hdrBrightness](#hdrbrightness19) attribute, changing the value from **0** to **1**.
 
@@ -2155,7 +2106,7 @@ struct Index {
 }
 ```
 
-### Example 20: Setting Whether the Image Follows the System Language Direction
+### Example 19: Setting Whether the Image Follows the System Language Direction
 
 This example shows how to use the [matchTextDirection](#matchtextdirection) API to set whether the image should be mirrored when the device system language is set to Uyghur.
 
@@ -2188,7 +2139,7 @@ struct Index {
 
 ![matchTextDirection](figures/matchTextDirection.png)
 
-### Example 21: Setting Image Display Orientation
+### Example 20: Setting Image Display Orientation
 
 This example shows how to configure different image display orientations using the [orientation](#orientation14) attribute.
 
@@ -2282,7 +2233,7 @@ struct OrientationExample {
 
 ![orientation](figures/orientation.png)
 
-### Example 22: Using EXIF Metadata for Image Display Orientation
+### Example 21: Using EXIF Metadata for Image Display Orientation
 
 This example demonstrates how to use the [getImageProperty](../../apis-image-kit/arkts-apis-image-ImageSource.md#getimageproperty11) API to obtain the EXIF metadata of an image, and then set the image display orientation through the [orientation](#orientation14) attribute based on the obtained EXIF metadata.
 
@@ -2402,7 +2353,7 @@ struct Example {
 
 ![orientation2](figures/orientation2.png)
 
-### Example 23: Dynamically Switching an SVG Image Between Fill Colors
+### Example 22: Dynamically Switching an SVG Image Between Fill Colors
 
 This example demonstrates how to dynamically switch an SVG Image between fill colors across different color spaces using [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12).
 
@@ -2463,7 +2414,7 @@ struct fillColorMetricsDemo {
 ![colorMetrics](figures/colorMetrics.gif)
 
 
-### Example 24: Displaying an Image Using an Application Sandbox Path
+### Example 23: Displaying an Image Using an Application Sandbox Path
 
 This example demonstrates how to display an image using the application sandbox path, where a preloaded image named **cloud.png** is placed in the **haps/entry/files** directory of the current application.
 
@@ -2498,7 +2449,7 @@ struct Index {
 
 ![sandBox](figures/cloud1.png)
 
-### Example 25: Displaying an Image Using a Relative Path
+### Example 24: Displaying an Image Using a Relative Path
 
 This example demonstrates how to display an image using a relative path. First, create a common directory at the same level as the project's **pages** directory. Then, place a preloaded image named **cloud1.png** in the **common** directory and display it using the relative path.
 
@@ -2519,7 +2470,7 @@ struct Index {
 ```
 ![relativePath](figures/cloud1.png)
 
-### Example 26: Displaying an SVG Image Using supportSvg2
+### Example 25: Displaying an SVG Image Using supportSvg2
 
 In this example, the [supportSvg2](#supportsvg221) attribute is set to enable the enhanced SVG tag parsing feature.
 
@@ -2556,7 +2507,7 @@ struct Index {
 
 ![sandBox](figures/svg2.PNG)
 
-### Example 27: Implementing Fade-in/Fade-out Transition Effects for Images Using ContentTransition
+### Example 26: Implementing Fade-in/Fade-out Transition Effects for Images Using ContentTransition
 
 This example demonstrates how to use the [contentTransition](#contenttransition21) attribute to implement the fade-in/fade-out effect for smooth image transitions when the image source is switched on a click. This attribute is supported since API version 21.
 
@@ -2588,7 +2539,7 @@ struct ImageExample {
 ```
 ![sandBox](figures/trans.gif)
 
-### Example 28: Using the alt Attribute to Set the Placeholder Images Displayed During Image Loading and When Image Loading Fails
+### Example 27: Using the alt Attribute to Set the Placeholder Images Displayed During Image Loading and When Image Loading Fails
 
 This example demonstrates how to display specified images during image loading and when image loading fails by setting the [alt](#alt22) attribute.
 
@@ -2626,7 +2577,7 @@ struct ImageExample {
 ```
 ![sandBox](figures/imagealt.gif)
 
-### Example 29 Listening to Online Image Loading Exceptions Using onError
+### Example 28: Listening to Online Image Loading Exceptions Using onError
 
 This example demonstrates how to obtain detailed download information ([ImageError](#imageerror9)) when an online image fails to load via the [onError](#onerror9) callback. When image loading fails, you can obtain detailed online image download information through the **downloadInfo** attribute in **ImageError**, including download resource information, network request information, and performance statistics. This helps quickly identify the cause of network exceptions or resource errors.
 
@@ -2651,7 +2602,7 @@ struct Index {
 }
 ```
 
-### Example 30 Setting Anti-aliasing for Pixel Map Image Edges
+### Example 29: Setting Anti-aliasing for Pixel Map Image Edges
 
 This example demonstrates how to enable the anti-aliasing feature for pixel map image edges by setting the [antialiased](#antialiased23) API.
 

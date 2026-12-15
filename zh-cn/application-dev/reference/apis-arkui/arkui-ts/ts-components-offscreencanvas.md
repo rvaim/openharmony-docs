@@ -15,6 +15,8 @@ OffscreenCanvas组件用于绘制自定义图形。
 > 该组件从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > OffscreenCanvas使用时依赖UI上下文，无法在没有加载UI上下文时使用（如ServiceExtensionAbility，MDM企业设备管理服务等可能无UI页面的场景下使用需注意此约束），此类无UI上下文的场景建议使用[绘制模块](../../apis-arkgraphics2d/arkts-apis-graphics-drawing.md)进行离屏绘制。
+>
+> 从API version 11开始，OffscreenCanvas对象可通过postMessage传递到Worker线程进行并发绘制；已传递到Worker线程后，不允许再将该对象通过postMessage传递给其他线程，否则会抛出异常。并发绘制的完整线程约束及示例可参考[OffscreenCanvas并发线程绘制](../../../ui/arkts-drawing-customization-on-canvas.md#offscreencanvas并发线程绘制)小节。
 
 ## 子组件
 
@@ -295,118 +297,4 @@ struct OffscreenCanvasExamplePage {
 ```
 
 ![zh-cn_image_0000001194032666](figures/offscreen_canvas.png)
-
-
-## OffscreenCanvas支持并发线程绘制
-
-从API version 11开始，当应用创建[Worker线程](../../../arkts-utils/worker-introduction.md)，支持使用postMessage将OffscreenCanvas实例传到Worker中进行绘制，并使用onmessage接收Worker线程发送的ImageBitmap对象进行显示。
-
-> **说明：**
->
-> OffscreenCanvas对象使用getContext获取绘图上下文后，不允许通过postMessage传该对象给任何其他线程，否则会抛出异常。
->
-> OffscreenCanvas对象已通过postMessage传递到Worker线程后，原线程（发送方）不允许再使用该对象的getContext和transferToImageBitmap方法，否则会抛出异常。
->
-> OffscreenCanvas对象已通过postMessage传递到Worker线程后，不允许再将该对象通过postMessage传递给其他线程，否则会抛出异常。
->
-> DevEco Studio的预览器不支持显示在Worker线程中绘制的内容。
-
-**示例：**
-
-```ts
-import { worker } from '@kit.ArkTS';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { image } from '@kit.ImageKit';
-import { resourceManager } from '@kit.LocalizationKit';
-import { common } from '@kit.AbilityKit';
-
-@Entry
-@Component
-struct OffscreenCanvasExamplePage {
-  private settings: RenderingContextSettings = new RenderingContextSettings(true);
-  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
-  private myWorker = new worker.ThreadWorker('entry/ets/workers/Worker.ets');
-  private imgPixelMap: image.PixelMap | undefined = undefined
-
-  aboutToAppear(): void {
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
-    try {
-      this.imgPixelMap = resourceMgr.getDrawableDescriptor($r("app.media.startIcon").id).getPixelMap();
-    } catch (error) {
-      console.error(`resourceMgr getDrawableDescriptor error, error code: ${(error as BusinessError).code}`);
-    }
-  }
-
-  build() {
-    Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start, justifyContent: FlexAlign.Start }) {
-      Column() {
-        Canvas(this.context)
-          .width('100%')
-          .height('100%')
-          .borderWidth(5)
-          .borderColor('#057D02')
-          .backgroundColor('#FFFFFF')
-          .onReady(() => {
-            let offCanvas = new OffscreenCanvas(600, 800)
-            // worker线程中绘制图像
-            this.myWorker.postMessage({ myOffCanvas: offCanvas, imgPixelMap: this.imgPixelMap });
-            this.myWorker.onmessage = (e): void => {
-              if (e.data.myImage) {
-                let image: ImageBitmap = e.data.myImage
-                this.context.transferFromImageBitmap(image)
-              }
-            }
-          })
-      }
-      .width('100%')
-      .height('100%')
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-Worker线程在onmessage中接收到主线程postMessage发送的OffscreenCanvas，并进行绘制。
-
-```ts
-// entry/src/main/ets/workers/Worker.ets
-import { MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
-import { image } from '@kit.ImageKit';
-
-const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
-
-workerPort.onmessage = (e: MessageEvents) => {
-  if (e.data.myOffCanvas) {
-    let offCanvas: OffscreenCanvas = e.data.myOffCanvas
-    let offContext = offCanvas.getContext("2d")
-    offContext.fillStyle = '#CDCDCD'
-    offContext.fillRect(0, 0, 200, 150)
-
-    let imgPixelMap: image.PixelMap = e.data.imgPixelMap
-    let imgBitmap: ImageBitmap = new ImageBitmap(imgPixelMap)
-    offContext.drawImage(imgBitmap, 0, 200)
-
-    let path2d = new Path2D("M250 150 L150 350 L350 350 Z")
-    offContext.stroke(path2d)
-
-    let matrix: Matrix2D = new Matrix2D()
-    matrix.scaleX = 1
-    matrix.scaleY = 1
-    matrix.rotateX = -0.5
-    matrix.rotateY = 0.5
-    matrix.translateX = 10
-    matrix.translateY = 10
-    offContext.setTransform(matrix)
-    offContext.fillStyle = "#707070"
-    offContext.fillRect(20, 20, 100, 100)
-
-    let image = offCanvas.transferToImageBitmap()
-    workerPort.postMessage({ myImage: image });
-  }
-}
-```
-
-![offscreenCanvasPostMessage](figures/offscreen_canvas_postMessage.png)
 

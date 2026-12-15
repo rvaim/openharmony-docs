@@ -418,15 +418,15 @@ zh-cn/application-dev/database/uniform-data-type-descriptors-c.md @jcwen @junath
 zh-cn/application-dev/database/uniform-data-type-descriptors.md @jcwen @junathuawei1 @zph000 @ge-yafang
 zh-cn/application-dev/database/uniform-data-type-list.md @jcwen @junathuawei1 @zph000 @ge-yafang
 zh-cn/application-dev/device/driver/driverdevelopment-overview.md @zgene94 @w00373942 @hu-zhiqiong
-zh-cn/application-dev/device/driver/driverextensionability.md @zgene94 @w00373942 @hu-zhiqiong
+zh-cn/application-dev/device/driver/driverextensionability.md @zgene94 @w00373942 @hu-zhiqiang1
 zh-cn/application-dev/device/driver/environmental-preparation.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/device/driver/externaldevice-faqs.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/device/driver/externaldevice-guidelines.md @zgene94 @w00373942 @hu-zhiqiong
-zh-cn/application-dev/device/driver/hid-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiong
+zh-cn/application-dev/device/driver/hid-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiang1
 zh-cn/application-dev/device/driver/scsi-peripheral-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiong
 zh-cn/application-dev/device/driver/terms.md @zgene94 @w00373942 @hu-zhiqiong
-zh-cn/application-dev/device/driver/usb-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiong
-zh-cn/application-dev/device/driver/usb-serial-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiong
+zh-cn/application-dev/device/driver/usb-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiang1
+zh-cn/application-dev/device/driver/usb-serial-ddk-guidelines.md @zgene94 @w00373942 @hu-zhiqiang1
 zh-cn/application-dev/device/input/eventhandler-guidelines.md @zhaoxueyuan @hanruofei @zhang_yixin13
 zh-cn/application-dev/device/input/input-kit-glossary.md @zhaoxueyuan @hanruofei @zhang_yixin13
 zh-cn/application-dev/device/input/input-overview.md @zhaoxueyuan @hanruofei @zhang_yixin13
@@ -3290,7 +3290,7 @@ zh-cn/application-dev/reference/apis-arkweb/capi-web-arkweb-webmessageport8h.md 
 zh-cn/application-dev/reference/apis-arkweb/capi-web-arkweb-webmessageportapi.md @aohui @xuefuzhang @HelloShuo @ghiker
 zh-cn/application-dev/reference/apis-arkweb/capi-web.md @aohui @zourongchun @xuefuzhang @zhufenghao @HelloShuo @ghiker
 zh-cn/application-dev/reference/apis-arkweb/errorcode-webview.md @hwt00888022 @kurli1 @HelloShuo @ghiker
-zh-cn/application-dev/reference/apis-assessment-kit/errorcode-assessment.md @weredust
+zh-cn/application-dev/reference/apis-assessment-kit/errorcode-automatic-scene-configuration-kit.md @weredust
 zh-cn/application-dev/reference/apis-assessment-kit/js-apis-customization-assessment.md @weredust
 zh-cn/application-dev/reference/apis-asset-store-kit/capi-asset-api-h.md @HarMonkey @wkr321_ent @zengyawen
 zh-cn/application-dev/reference/apis-asset-store-kit/capi-asset-type-h.md @HarMonkey @wkr321_ent @zengyawen

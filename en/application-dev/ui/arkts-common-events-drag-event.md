@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f9f7e259f8391542a729acd80ec3248cba6f38f3 translatedAt=2026-11-12T03:36:09.429Z pushedAt=2026-11-13T01:12:18.932Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cd819ef27ed50c833ae299e4db4e0fcdb94b92cd translatedAt=2026-12-10T06:32:35.232Z pushedAt=2026-12-10T08:42:50.721Z nl=1 -->
 
 Unified drag and drop refers to a data transfer interaction triggered by a mouse device or gesture. Users can drag data from one component (the drag source) and drop it into another (the drop target) to initiate a response. In this interaction, the drag source provides the data, while the drop target receives and processes it, thereby enabling users to easily move, copy, or delete data.
 
@@ -322,177 +322,6 @@ The following example uses the [Image](../reference/apis-arkui/arkui-ts/ts-basic
      }
    })
    ```
-
-**Sample Code**
-
-<!-- @[default_drag](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DefaultDrag.ets) --> 
-
-``` TypeScript
-import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { image } from '@kit.ImageKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-const DOMAIN = 0x0000;
-const TAG = 'DefaultDragError: ';
-
-@Entry
-@Component
-export struct DefaultDrag {
-  @State targetImage: string = '';
-  @State imageWidth: number = 100;
-  @State imageHeight: number = 100;
-  @State imgState: Visibility = Visibility.Visible;
-  @State pixmap: image.PixelMap | undefined = undefined;
-
-  @Builder
-  pixelMapBuilder() {
-    Column() {
-      // Replace $r('app.media.startIcon') with the actual resource file.
-      Image($r('app.media.startIcon'))
-        .width(120)
-        .height(120)
-        // ...
-    }
-  }
-
-  getDataFromUdmfRetry(event: DragEvent, callback: (data: DragEvent) => void) {
-    try {
-      let data: UnifiedData = event.getData();
-      if (!data) {
-        return false;
-      }
-      let records: unifiedDataChannel.UnifiedRecord[] = data.getRecords();
-      if (!records || records.length <= 0) {
-        return false;
-      }
-      callback(event);
-      return true;
-    } catch (e) {
-      hilog.error(DOMAIN, TAG, `${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
-      return false;
-    }
-  }
-
-  getDataFromUdmf(event: DragEvent, callback: (data: DragEvent) => void) {
-    if (this.getDataFromUdmfRetry(event, callback)) {
-      return;
-    }
-    setTimeout(() => {
-      this.getDataFromUdmfRetry(event, callback);
-    }, 1500);
-  }
-
-  // Use the createFromBuilder API of componentSnapshot to capture a snapshot of a custom builder.
-  private getComponentSnapshot(): void {
-    this.getUIContext().getComponentSnapshot().createFromBuilder(() => {
-      this.pixelMapBuilder();
-    },
-      (error: Error, pixmap: image.PixelMap) => {
-        if (error) {
-          hilog.error(DOMAIN, TAG, '%{public}s', JSON.stringify(error));
-          return;
-        }
-        this.pixmap = pixmap;
-      });
-  }
-
-  build() {
-    // ...
-        Row() {
-          Column() {
-            Text('start Drag')
-              .fontSize(18)
-              .width('100%')
-              .height(40)
-              .margin(10)
-              .backgroundColor('#008888')
-            Row() {
-              // Replace $r('app.media.app_icon') with the actual resource file.
-              Image($r('app.media.app_icon'))
-                .width(100)
-                .height(100)
-                .draggable(true)
-                .margin({ left: 15 })
-                .visibility(this.imgState)
-                // Bind a parallel gesture to trigger a custom long press gesture.
-                .parallelGesture(LongPressGesture().onAction(() => {
-                  this.getUIContext()
-                    .getPromptAction()
-                    .showToast({ duration: 100, message: 'Long press gesture trigger' });
-                }))
-                .onDragStart((event) => {
-                  let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
-                  // Replace 'resources/base/media/app_icon.png' with the image resource file you use.
-                  data.imageUri = 'resources/base/media/app_icon.png';
-                  let unifiedData = new unifiedDataChannel.UnifiedData(data);
-                  event.setData(unifiedData);
-
-                  let dragItemInfo: DragItemInfo = {
-                    pixelMap: this.pixmap,
-                    extraInfo: 'this is extraInfo',
-                  };
-                  // The custom drag preview is returned in onDragStart.
-                  return dragItemInfo;
-                })
-                // Prepare a custom drag preview in advance.
-                .onPreDrag((preDragStatus: PreDragStatus) => {
-                  if (preDragStatus == PreDragStatus.ACTION_DETECTING_STATUS) {
-                    this.getComponentSnapshot();
-                  }
-                })
-                .onDragEnd((event) => {
-                  // The result value obtained from onDragEnd is set in onDrop of the drop target.
-                  if (event.getResult() === DragResult.DRAG_SUCCESSFUL) {
-                    this.getUIContext().getPromptAction().showToast({ duration: 100, message: 'Drag Success' });
-                  } else if (event.getResult() === DragResult.DRAG_FAILED) {
-                    this.getUIContext().getPromptAction().showToast({ duration: 100, message: 'Drag failed' });
-                  }
-                })
-            }
-
-            Text('Drag Target Area')
-              .fontSize(20)
-              .width('100%')
-              .height(40)
-              .margin(10)
-              .backgroundColor('#008888')
-            Row() {
-              Image(this.targetImage)
-                .width(this.imageWidth)
-                .height(this.imageHeight)
-                .draggable(true)
-                .margin({ left: 15 })
-                .border({ color: Color.Black, width: 1 })// Set the badge display type to COPY, which shows a plus sign badge.
-                .onDragMove((event) => {
-                  event.setResult(DragResult.DROP_ENABLED);
-                  event.dragBehavior = DragBehavior.COPY;
-                })
-                .allowDrop([uniformTypeDescriptor.UniformDataType.IMAGE])
-                .onDrop((dragEvent?: DragEvent) => {
-                  // Obtain the drag data.
-                  this.getDataFromUdmf((dragEvent as DragEvent), (event: DragEvent) => {
-                    let records: unifiedDataChannel.UnifiedRecord[] = event.getData().getRecords();
-                    let rect: Rectangle = event.getPreviewRect();
-                    this.imageWidth = Number(rect.width);
-                    this.imageHeight = Number(rect.height);
-                    this.targetImage = (records[0] as unifiedDataChannel.Image).imageUri;
-                    this.imgState = Visibility.None;
-                    // Explicitly set the result to successful, and then pass this value to onDragEnd of the drag source.
-                    event.setResult(DragResult.DRAG_SUCCESSFUL);
-                  });
-                })
-            }
-          }
-          .width('100%')
-          .height('100%')
-        }
-        .height('100%')
-      }
-      
-      // ...
-}
-```
 
 ![commonDrag](figures/commonDrag.gif)
 
@@ -1273,6 +1102,165 @@ struct GridEts {
 
 ![patchDataProcess](figures/patchDataProcess.gif)
 
+### Virtual File Drag
+
+Starting from API version 26.1.0, the virtual file drag capability is provided through [FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15). When a network file has not been fully downloaded or a file in an archive has not been decompressed, the drag source can first provide the file information, and provide the file content when the drop target reads it.
+
+The following uses dragging a file or directory as an example to describe the implementation steps of virtual file drag.
+
+1. Define the virtual file and callbacks.
+
+   Describe the file through [VirtualFileItem](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#virtualfileitem) and the directory through [VirtualDirItem](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#virtualdiritem). `size` is the exact number of bytes, and `modifyTime` is a millisecond timestamp. The file name does not contain path separators, and the directory hierarchy is represented by `subItems`.
+
+   Create a [VirtualFileInfo](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#virtualfileinfo) object, and set the root node `itemInfo` and the read callback `onRead`. Set the metadata callback `onStat` and the cancellation callback `onCancel` as needed. In the example, `VirtualFileProvider` looks up the data source by file id and provides the in-memory content or the decompressed file content on demand.
+
+   <!-- @[virtual_drag_js_provider](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/model/VirtualFileProvider.ets) -->
+   
+   ``` TypeScript
+   // Create the file tree and content callback for use by FileUri.virtualEntry.
+   public createVirtualEntry(): uniformDataStruct.VirtualFileInfo {
+     const rootItem: uniformDataStruct.VirtualItemType | undefined = this.rootItem;
+     if (!rootItem) {
+       throw new Error('Prepare a file before dragging');
+     }
+     return {
+       // itemInfo is the root file or root directory; a directory describes its child nodes through subItems.
+       itemInfo: rootItem,
+       // Optional: return file information by file id.
+       onStat: async (id: string): Promise<uniformDataStruct.VirtualFileItem> => this.getSourceFile(id).metadata,
+       // Required: provide up to length bytes starting from offset; throw an exception on failure.
+       onRead: async (id: string, offset: number, length: number): Promise<Uint8Array> => {
+         const file: SourceFile = this.getSourceFile(id);
+         if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isInteger(length) ||
+           length <= 0 || length > MAX_READ_LENGTH) {
+           throw new Error('Invalid read parameters');
+         }
+         const count: number = Math.min(length, Math.max(0, file.metadata.size - offset));
+         if (count === 0) {
+           return new Uint8Array(0); // offset has reached the end of the file.
+         }
+         if (file.archivePath.length > 0) {
+           return this.readArchive(file, offset, count);
+         }
+         return file.content.slice(offset, offset + count);
+       },
+       // Optional: cancel the currently pending task for the corresponding id.
+       onCancel: async (_ids: string[]): Promise<void> => {
+         // Local reads have no additional cancellable tasks. The actual provider can stop the pending task for the corresponding id here.
+         // A cancellation notification does not permanently disable these ids, nor should it affect their subsequent reads.
+       }
+     };
+   }
+   ```
+
+2. Create the drag data.
+
+   Set the virtual file information to [FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15), and create the drag data through [UnifiedRecord](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifiedrecord) and [UnifiedData](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata). In the example, `oriUri` describes the file on the drag source; the drop target should use the URI in the data actually obtained from the drop event to access the file.
+
+   <!-- @[virtual_drag_js_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   private createDragData(): unifiedDataChannel.UnifiedData {
+     if (!this.provider) {
+       throw new Error('Prepare a file before dragging');
+     }
+     const entry: uniformDataStruct.VirtualFileInfo = this.provider.createVirtualEntry();
+     // oriUri is a non-empty placeholder URI and does not require the file to already exist; the drop target uses the actually obtained URI.
+     const fileUri: uniformDataStruct.FileUri = {
+       uniformDataType: 'general.file-uri',
+       oriUri: `file:///virtual/${encodeURIComponent(entry.itemInfo.name)}`,
+       fileType: entry.itemInfo.type === 'dir' ? 'general.directory' : 'general.file',
+       virtualEntry: entry
+     };
+     const record: unifiedDataChannel.UnifiedRecord = new unifiedDataChannel.UnifiedRecord(
+       uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
+     return new unifiedDataChannel.UnifiedData(record);
+   }
+   ```
+
+3. Set the drag start data.
+
+   In the `onDragStart` callback, set the drag data through `event.setData()`.
+
+   <!-- @[virtual_drag_js_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   .onDragStart((event: DragEvent) => {
+     try {
+       event.setData(this.createDragData());
+     } catch (error) {
+       logSampleError('Set drag data', error as Error);
+       this.getUIContext().getPromptAction().showToast({ message: $r('app.string.drag_failed') });
+     }
+   })
+   ```
+
+4. Configure the drop target node.
+
+   Set the `onDrop` callback function to receive drag data.
+
+   <!-- @[virtual_drag_js_drop_target](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   Text($r('app.string.drop_hint'))
+     .width('100%').height(120)
+     .backgroundColor($r('app.color.drag_drop_background'))
+     .allowDrop([uniformTypeDescriptor.UniformDataType.FILE_URI])
+     .onDrop((event: DragEvent) => { this.receive(event); })
+   ```
+
+5. Obtain the file URI.
+
+   In the drop event, obtain the unified data through `event.getData()`, filter the file records, and return the URI list. The example extracts only the URI; reading, copying, saving, or opening the file is determined by the business logic.
+
+   <!-- @[virtual_drag_receive](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/model/DropReceiver.ets) -->
+   
+   ``` TypeScript
+   // Obtain the file URI in the dropped data without reading the file content.
+   export function getDroppedFileUris(event: DragEvent): string[] {
+     const uris: string[] = [];
+     const records: unifiedDataChannel.UnifiedRecord[] = event.getData().getRecords();
+     for (const record of records) {
+       if (!record.getTypes().includes(uniformTypeDescriptor.UniformDataType.FILE_URI)) {
+         continue;
+       }
+       const entry: uniformDataStruct.FileUri =
+         record.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
+       if (entry.oriUri.length > 0) {
+         uris.push(entry.oriUri);
+       }
+     }
+     if (uris.length === 0) {
+       throw new Error('No file URI received');
+     }
+     return uris;
+   }
+   ```
+
+6. Process the file URI.
+
+   Pass the obtained URI list to the business logic for processing. Obtaining the URI does not mean that the file content has been read or downloaded; to verify that content is provided on demand, drag the file to an application that actually reads files, such as a file manager.
+
+   <!-- @[virtual_drag_js_drop_result](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   private receive(event: DragEvent): void {
+     try {
+       this.handleUris(getDroppedFileUris(event));
+       event.setResult(DragResult.DRAG_SUCCESSFUL);
+     } catch (error) {
+       event.setResult(DragResult.DRAG_FAILED);
+       logSampleError('Get dropped URIs', error as Error);
+       this.getUIContext().getPromptAction().showToast({ message: $r('app.string.receive_failed') });
+     }
+   }
+   
+   private handleUris(uris: string[]): void {
+     // The business logic can read, copy, or open the file based on the URI here; the example only indicates that it has been received.
+     this.getUIContext().getPromptAction().showToast({ message: $r('app.string.uris_received', uris.length) });
+   }
+   ```
+
 
 ## Spring Loading (Hover Detection) Support
 Spring loading, also known as drag hover detection or spring-loaded navigation, is an enhanced drag and drop capability that allows users to automatically trigger view transitions by hovering over targets during drag operations. This feature significantly improves operational efficiency and is recommended for implementation in all page transition scenarios.
@@ -1650,3 +1638,5 @@ export struct SpringLoadingPage {
 ![drag spring loading sample gif](figures/spring-loading-record.gif)
 
 <!--RP1--><!--RP1End-->
+
+<!--no_check-->

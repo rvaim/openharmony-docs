@@ -3,9 +3,9 @@
 <!--Subsystem: Window-->
 <!--Owner: @fei_1007-->
 <!--Designer: @gcw_sPCsris4-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2f57c44f874f7f6ad1d88fbf54d2f95ef8e915f7 translatedAt=2026-09-01T03:39:03.246Z pushedAt=2026-09-02T06:40:02.761Z -->
+<!-- md-trans-meta sourceCommit=17daeda58e83425aa700f16d26b3f68f934e9e7b translatedAt=2026-12-04T11:34:13.785Z pushedAt=2026-12-08T01:43:46.258Z nl=1 -->
 
 The Window module provides basic window management capabilities, such as creating and destroying the current window, setting properties for the current window, and managing and scheduling windows.
 
@@ -59,6 +59,7 @@ Enumerates the window types.
 | TYPE_FLOAT_NAVIGATION<sup>17+</sup> | 24      | Floating window with a three-button navigation bar.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.<br>**System capability**: SystemCapability.Window.SessionManager|
 | TYPE_DYNAMIC<sup>20+</sup> | 25      | System window that allows for adjustable z-levels.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.<br>**System capability**: SystemCapability.Window.SessionManager<br>**Device behavior differences**: This API can be properly called on phones, PCs/2-in-1 devices, and tablets, but does not take effect or report errors when being called on other devices.|
 | TYPE_MUTISCREEN_COLLABORATION<sup>20+</sup> | 26      | Window for multi-screen collaboration.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.<br>**System capability**: SystemCapability.Window.SessionManager|
+| TYPE_ACCESSIBILITY_CALL_HELPER | 27      | Window for accessibility calls.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.<br>**System capability**: SystemCapability.Window.SessionManager<br>**Since**: 26.1.0  |
 
 ## Configuration<sup>9+</sup>
 
@@ -3994,6 +3995,62 @@ try {
 }
 ```
 
+### setPointerInterceptable
+
+setPointerInterceptable(isInterceptable: boolean): Promise&lt;void&gt;
+
+Sets whether pointer events of the current window can be intercepted. This API uses a promise to return the result.
+
+Pointer events include mouse events, touch events, touchpad events, and stylus events. After interception is enabled, pointer events of the window are intercepted and are no longer dispatched to the components inside the window. When interception is disabled, pointer events are dispatched to the components inside the window normally.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+**Parameters**
+
+| Name      | Type    | Mandatory | Description                                                        |
+| -------------- | ------- | --------- | ------------------------------------------------------------------ |
+| isInterceptable | boolean | Yes       | Whether pointer events of the current window can be intercepted. The value **true** means that interception is allowed, and **false** means that interception is not allowed. |
+
+**Return value**
+
+| Type               | Description                                      |
+| ------------------ | ------------------------------------------------ |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error code**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Window Error Codes](errorcode-window.md).
+
+| ID | Error Message |
+| ------- | ------------------------------ |
+| 202     | Permission verification failed. A non-system application calls a system API. |
+| 801     | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 1300003 | This window manager service works abnormally. Possible cause: Internal IPC error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let isInterceptable: boolean = true;
+try {
+  let promise = windowClass.setPointerInterceptable(isInterceptable);
+  promise.then(() => {
+    console.info('Succeeded in setting pointer interceptable.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to set pointer interceptable. Cause code: ${err.code}, message: ${err.message}`);
+  });
+} catch (exception) {
+  console.error(`Failed to set pointer interceptable. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
 ### setTitleButtonVisible<sup>12+</sup>
 
 setTitleButtonVisible(isMaximizeVisible: boolean, isMinimizeVisible: boolean, isSplitVisible: boolean): void
@@ -4114,7 +4171,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ------- | ------------------------------ |
 | 202     | Permission verification failed. A non-system application calls a system API. |
 | 801     | Capability not supported. Function setRotationLocked can not work correctly due to limited device capabilities. |
-| 1300002 | This window state is abnormal.                |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed; 2. Internal task error. |
 | 1300003 | This window manager service works abnormally. |
 | 1300029 | This window type is invalid. Possible cause: A non-system window calls this API. |
 
@@ -4158,7 +4215,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ------- | ------------------------------ |
 | 202     | Permission verification failed. A non-system application calls a system API. |
 | 801 | Capability not supported. Function getRotationLocked can not work correctly due to limited device capabilities. |
-| 1300002 | This window state is abnormal.                |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed; 2. Internal task error. |
 | 1300003 | This window manager service works abnormally. |
 | 1300029 | This window type is invalid. Possible cause: A non-system window calls this API. |
 

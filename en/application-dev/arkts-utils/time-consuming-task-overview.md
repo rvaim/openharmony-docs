@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS"]
-description: "Introduces the classification and handling strategies for concurrency in time-consuming tasks: typical business operations such as image/video encoding and decoding, compression and decompression, JSON parsing, model computation, network download, and database operation are categorized as CPU-intensive tasks, I/O-intensive tasks, and synchronous tasks, and should be placed in subthreads to avoid lag and frame drops."
+kits: ["ArkTS Kit"]
+description: "Introduces the classification and handling strategies for concurrency in time-consuming tasks: typical business operations such as image/video encoding and decoding, compression and decompression, JSON parsing, model computation, network download, and database operation are categorized as CPU-intensive tasks, I/O-intensive tasks, and synchronous tasks, and should be placed in subthreads to avoid jank and frame drops."
 keywords: [time-consuming task, CPU-intensive, I/O-intensive, synchronous task, video encoding and decoding, compression and decompression, JSON parsing, network download, database operation]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:50:52.508Z pushedAt=2026-11-12T13:36:49.752Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:11:35.743Z pushedAt=2026-12-11T09:20:00.269Z nl=1 -->
 
 
 Time-consuming tasks are those that take a long time to complete. If executed in the UI main thread, they can cause application lag, frame drops, and slow response times. Typical examples include CPU intensive tasks, I/O intensive tasks, and synchronous tasks.

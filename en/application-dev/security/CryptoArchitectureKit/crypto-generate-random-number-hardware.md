@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:57:21.928Z pushedAt=2026-11-28T01:24:33.866Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:48:59.242Z pushedAt=2026-12-10T06:38:50.563Z nl=1 -->
 
 Starting from API version 21, a hardware entropy source can be used to generate secure random numbers.
 
@@ -47,13 +47,13 @@ After the hardware entropy source is set, use the **RAND_priv_bytes** API of Ope
 
 ## How to Develop
 
-1. Call [cryptoFramework.createRandom](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreaterandom) to create a **Random** instance.
+1. Call [cryptoFramework.createRandom()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreaterandom) to create a **Random** instance.
 
-2. Call [rand.enableHardwareEntropy](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#enablehardwareentropy21) to enable the hardware entropy source.
+2. Call [Random.enableHardwareEntropy()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#enablehardwareentropy21) to enable the hardware entropy source.
 
-3. (Optional) Call [Random.setSeed](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setseed) to set a seed for the random number generator.
+3. (Optional) Call [Random.setSeed()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setseed) to set the DataBlob data as a seed for the random number generator.
 
-4. Call [Random.generateRandom](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generaterandom) or [Random.generateRandomSync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generaterandomsync10) to generate a secure random number.
+4. Set the specified byte length, and call [Random.generateRandom()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generaterandom) or [Random.generateRandomSync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generaterandomsync10) to generate a secure random number.
 
    The length of the random number to generate ranges from **1** to **INT_MAX**, in bytes.
 

@@ -46,7 +46,7 @@
 
 1. Swiper开启autoPlay时不上报事件。[Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md)开启[autoPlay](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#autoplay)期间，该Swiper的全部切换事件（SWIPER_START、SWIPER_END、SWIPER_CANCEL）不上报，以避免自动翻页造成高频回调。自动翻页、手势滑动、属性或控制器切换在此期间同样不上报。需要接收事件时，应关闭autoPlay，之后新的切换事件恢复正常上报。
 
-2. scrollTo、scrollBy等自动化滚动默认上报，可配置参数过滤。开发者通过[scrollTo](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#scrollto)、[scrollBy](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#scrollby9)、scrollToIndex、scrollToItemInGroup等接口实现自动化滚动时，这些滚动默认作为滚动事件上报，与手势滚动的判定规则一致。为避免自动化滚动高频触发回调，注册时可在ignoreMask中设置对应忽略位，其中IGNORE_SCROLLTO过滤滚动到指定位置类命令（scrollTo、scrollToIndex、scrollToItemInGroup等定位来源）触发的完整滚动事件，IGNORE_SCROLLBY过滤scrollBy位移类命令触发的完整滚动事件。忽略位按命令来源逐项生效，只过滤对应来源的整个事件（含动画和惯性滚动），不影响其他来源的滚动事件；未发生实际位移的命令不产生事件。
+2. scrollTo、scrollBy等自动化滚动默认上报，可配置参数过滤。开发者通过[scrollTo()](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#scrollto)、[scrollBy()](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#scrollby9)、scrollToIndex、scrollToItemInGroup等接口实现自动化滚动时，这些滚动默认作为滚动事件上报，与手势滚动的判定规则一致。为避免自动化滚动高频触发回调，注册时可在ignoreMask中设置对应忽略位，其中IGNORE_SCROLLTO过滤滚动到指定位置类命令（scrollTo、scrollToIndex、scrollToItemInGroup等定位来源）触发的完整滚动事件，IGNORE_SCROLLBY过滤scrollBy位移类命令触发的完整滚动事件。忽略位按命令来源逐项生效，只过滤对应来源的整个事件（含动画和惯性滚动），不影响其他来源的滚动事件；未发生实际位移的命令不产生事件。
 
 3. Toast事件默认上报，可专门过滤。[PromptAction](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md)的Toast是瞬时消息，默认随OVERLAY类别上报显示完成（OVERLAY_SHOW）和消失完成（OVERLAY_HIDE）事件，每个Toast实例在自身完成点各上报一次，closeToast或新Toast替换旧Toast时旧实例各上报一次消失完成事件。不需要Toast事件时，在ignoreMask中设置IGNORE_TOAST过滤，仅影响Toast，不影响其他浮层。
 

@@ -391,8 +391,12 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 export default class MyAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-    this.context.setMissionContinueState(AbilityConstant.ContinueState.INACTIVE, (result: BusinessError) => {
-      console.info(`setMissionContinueState: ${JSON.stringify(result)}`);
+    this.context.setMissionContinueState(AbilityConstant.ContinueState.INACTIVE, (err: BusinessError) => {
+      if (err && err.code) {
+        console.error(`setMissionContinueState failed, code: ${err.code}, message: ${err.message}`);
+        return;
+      }
+      console.info('setMissionContinueState success');
     });
   }
 }

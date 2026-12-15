@@ -13,7 +13,7 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.429Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 The module system divides code into reusable, maintainable files with clear boundaries. This topic describes module basics, export and import syntax, dynamic imports and lazy loading, module paths and organization, top-level statement execution, and `.d.ets` declaration files.
 
@@ -158,7 +158,8 @@ import Logger from '../common/Logger';
 let logger: Logger = new Logger();
 logger.info('module loaded');
 ```
-In large projects, public APIs generally prefer named exports, because named exports offer clear advantages in code search, refactoring and maintenance, and interface constraints.
+
+In large projects, prefer named exports for public APIs. They make code easier to search and refactor, and make API contracts explicit.
 
 ### Re-export
 
@@ -178,7 +179,7 @@ Define a service class in another source file to provide business methods.
 <!-- @[submodule_export_class](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/common/Service.ets) -->
 
 ``` TypeScript
-import { User, Product } from './Types';
+import { User } from './Types';
 
 export class UserService {
   findById(id: number): User | null {
@@ -193,7 +194,7 @@ export class UserService {
 }
 ```
 
-Then aggregate these scattered exports into a unified entry point through a barrel file.
+Then aggregate these scattered exports into a unified entry point through a barrel file. For example, create the barrel file `ModuleSystem.ets` in the `pages` directory:
 
 <!-- @[barrel_file_reexport](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ModuleSystem.ets) -->
 
@@ -207,7 +208,7 @@ Consumers can import from the barrel file without knowing each member's source f
 <!-- @[barrel_file_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/BarrelFileImport.ets) -->
 
 ``` TypeScript
-import { User, UserService } from '../common/User';
+import { User, UserService } from './ModuleSystem';
 
 let service: UserService = new UserService();
 let user: User | null = service.findById(1);
@@ -216,7 +217,14 @@ console.info(`${user ? user.name : 'not found'}`);
 
 ## Static Import
 
-Use `import` to bring in bindings exported by other modules and use their types, functions, or classes in the current file. Both named imports and namespace imports are supported.
+Use `import` to bring bindings exported by other modules into the current file. You can then use their types, functions, or classes. Static imports support the following forms:
+
+- Named imports
+- Renamed imports
+- Default imports
+- Combined default and named imports
+- Namespace imports
+- Side-effect imports
 
 ### Named Import
 
@@ -395,7 +403,7 @@ async function loadByName(name: string): Promise<string> {
 
 ## Lazy Module Loading
 
-Adding `lazy` to an `import` statement defers execution of the target module until an imported variable is first used, shortening application cold start. During cold start, dependencies are parsed but module source code is not executed. Accessing the variable synchronously triggers module execution. This feature is supported since API version 12.
+Adding `lazy` to an `import` statement defers execution of the target module until an imported variable is first used, shortening application cold start. During cold start, dependencies are parsed but module source code is not executed. Accessing the variable synchronously triggers module execution. This feature is supported since API version 12. This section uses `.ts` files for its examples. `import lazy` also applies to `.ets` files, with the same syntax and lazy-loading behavior in both file types.
 
 <!-- @[lazy_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ModuleSystem.ts) -->
 
@@ -431,6 +439,23 @@ A relative path is suitable for expressing dependencies near the current module.
 import { User } from '../common/User';
 import { AppConfig } from '../config/appConfig';
 import { UserRepository } from '../common/Repository';
+```
+
+### ohpm Package Names
+
+When importing an ohpm package, use the package name directly as the module path. The name must match a dependency declared in `dependencies` in the project's `oh-package.json5` file. Installed packages are stored in the project's `oh_modules` directory. Unlike relative paths, package name resolution does not depend on the location of the file containing the import statement.
+
+A package name import resolves to the package entry file, specified by the `main` field in the package's `oh-package.json5` file, usually `Index.ets`. The entry file exports the package's public capabilities. A name such as `@ohos/hypium`, in the form `@scope/name`, is a complete package name including its scope prefix, not a subpath of an `@ohos` package.
+
+``` TypeScript
+// Import an ohpm package, using the @ohos/hypium unit testing framework as an example.
+import { describe, it, expect } from '@ohos/hypium';
+
+describe('sampleTest', () => {
+  it('assertEqual', 0, () => {
+    expect(1).assertEqual(1);
+  });
+});
 ```
 
 ## Module Organization
@@ -497,8 +522,6 @@ After importing the shared types, other modules can use them without depending o
 <!-- @[shared_types_usage_profile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/SharedTypesUsage.ets) -->
 
 ``` TypeScript
-import { UserIdentity } from '../common/Types';
-
 export function getProfileName(identity: UserIdentity): string {
   return 'user-' + identity.id.toString();
 }
