@@ -34,17 +34,9 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 
 在运行态，日志默认都落盘至 /data/log/faultlog/faultlogger 下。在开发者选项打开的情况下，开发者可以通过hdc file recv /data/log/faultlog/faultlogger D:\命令导出故障日志到本地，故障日志文件名格式为[检测器类型]-[bundleName]-[uid]-[happenedTime].log。
 
-## 日志规格
+## 一般故障场景日志规格
 
-日志规格分为两大部分：一般故障场景日志规格与异步线程栈跟踪故障场景日志规格。前者介绍各类检测工具在常规场景下的日志形态，后者介绍越界访问发生在异步任务执行线程上时，日志额外输出的任务提交者调用栈。
-
-- [一般故障场景日志规格](#一般故障场景日志规格)
-
-- [异步线程栈跟踪故障场景日志规格](#异步线程栈跟踪故障场景日志规格)
-
-### 一般故障场景日志规格
-
-本节依次介绍 ASan、HWASan、MemDebug、GWP-ASan 四种日志的规格。
+日志规格分为两大部分：一般故障场景日志规格与异步线程栈跟踪故障场景日志规格。前者介绍各类检测工具在常规场景下的日志形态，后者介绍越界访问发生在异步任务执行线程上时，日志额外输出的任务提交者调用栈。其中一般故障场景包括 ASan、HWASan、MemDebug、GWP-ASan 四种日志规格。
 
 ### ASan日志规格
 
@@ -409,13 +401,13 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 * End GWP-ASan report *
 ```
 
-### 异步线程栈跟踪故障场景日志规格
+## 异步线程栈跟踪故障场景日志规格
 
-从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-ASan支持异步栈、ArkTS栈缝合以及函数名解析。当异步线程发生地址越界后，会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题。
+从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-ASan 的故障日志新增异步栈、ArkTS 以及函数名解析能力。当异步线程发生地址越界后，日志会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题。
 
 异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
 
-以下是一份ASan故障日志的核心内容。
+以ASan故障日志为例，提交者调用栈的核心内容如下：
 
 ```text
 ...
@@ -432,6 +424,12 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
           #9 0x7afb6a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
 ...
 ```
+
+> **说明：**
+>
+> - **异步栈**：`========SubmitterStacktrace========` 段为提交该异步任务的线程调用栈，与崩溃线程的调用栈通过该字符串分隔。
+> - **ArkTS**：`#7` 为 ArkTS 源码帧，展示业务代码的源码位置；`#4`~`#6` 为 NAPI 桥接帧与字节码桩帧，与 `#7` 共同构成 C++ 与 ArkTS 的跨语言调用链。
+> - **函数名解析**：`#1` 展示了函数名解析结果，帧格式为 `#N 0xADDR (/path/lib.so+0xOFF)(FuncName+OFF) (BuildId: xxx)`。
 
 ## AddrSanitizer聚类
 
