@@ -2614,11 +2614,13 @@ async function demo() {
 }
 ```
 
-### isReachable<sup>26.1.0+</sup>
+### isReachable
 
 isReachable(): Promise\<boolean\>
 
 检查此控件是否可触达，即控件是否可见、面积非零、响应触摸测试，且控件边界中心点未被[Z序控制](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md)中位于其上层的其他控件遮挡。使用Promise异步回调。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 

@@ -109,7 +109,7 @@ Commands:
 hdc shell testhelper --version
 ```
 
-输出示例：`1.0.1`
+输出示例：`1.1.1`
 
 ### testhelper get-time
 
