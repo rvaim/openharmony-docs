@@ -1402,6 +1402,6 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 |          支持的能力                       |             使用简述                                                    |
 | --------------------------------------- | ----------------------------------------------------------------------- |
-| 动态分辨率切换         | 仅硬件解码器支持输入码流分辨率发生变化，发生变化后会触发OH_VideoDecoder_RegisterCallback()接口设置的回调函数OnStreamChanged()。<br>具体可参考上文中：Surface模式步骤-3或Buffer模式步骤-3。  |
+| 动态分辨率切换         | 仅硬件解码器支持输入码流分辨率发生变化，发生变化后会触发OH_VideoDecoder_RegisterCallback()接口设置的回调函数OnStreamChanged。<br>具体可参考上文中：Surface模式步骤-3或Buffer模式步骤-3。  |
 | 动态切换surface  | 通过调用OH_VideoDecoder_SetSurface()可动态切换OHNativeWindow，仅Surface模式支持。<br>具体可参考上文中：Surface模式步骤-6。    |
 | 低时延解码  | 通过调用OH_VideoDecoder_Configure()接口配置低时延键值。<br>具体可参考上文中：Surface模式的步骤-5或Buffer模式步骤-5。      |
