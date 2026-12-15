@@ -2355,7 +2355,7 @@ int OH_UdmfProperty_SetAuthPermission(OH_UdmfProperty* pThis, uint32_t authPolic
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | 表示指向[OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)实例的指针。 |
-| uint32_t authPolicy | 表示拖拽场景下的URI授权策略（表示拖拽场景下的URI授权策略（此授权策略仅在拖拽场景下生效，其他场景不生效），默认值READ+WRITE+PERSIST，只对单次数据生效，优先级较低。具体策略见[Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission)。 |
+| uint32_t authPolicy | 表示拖拽场景下的URI授权策略（此授权策略仅在拖拽场景下生效，其他场景不生效），默认值READ+WRITE+PERSIST，只对单次数据生效，优先级较低。具体策略见[Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission)。 |
 
 **返回：**
 
@@ -2381,7 +2381,7 @@ OH_UDMF_Summary *OH_UDMF_CreateSummary(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)* | 如果操作成功，返回一个指向[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)实例的指针，否则返回nullptr。调用者拥有该实例的所有权。 |
+| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) \* | 如果操作成功，返回一个指向[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)实例的指针，否则返回nullptr。调用者拥有该实例的所有权。 |
 
 **参考：**
 

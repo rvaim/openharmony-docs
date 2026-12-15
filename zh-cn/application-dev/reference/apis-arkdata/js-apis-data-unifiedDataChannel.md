@@ -2146,7 +2146,7 @@ unifiedData.properties.tag = 'records_to_entries_data_format';
 try {
   unifiedDataChannel.convertRecordsToEntries(unifiedData);
   let records: Array<unifiedDataChannel.UnifiedRecord> = unifiedData.getRecords();
-  console.info(`Records size is ${records.length}`); // After conversion, its length must be not less than 1
+  console.info(`Records size is ${records.length}`); // 转换后，长度必须不小于1
   if (records.length == 1) {
     let plainTextObjRead: uniformDataStruct.PlainText =
       records[0].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
