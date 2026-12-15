@@ -7009,11 +7009,11 @@ createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig):
 
 **起始版本：** 26.1.0
 
-**系统接口**：此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**需要权限**：ohos.permission.WRITE_IMAGEVIDEO
+**需要权限：** ohos.permission.WRITE_IMAGEVIDEO
 
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 **参数：**
 
