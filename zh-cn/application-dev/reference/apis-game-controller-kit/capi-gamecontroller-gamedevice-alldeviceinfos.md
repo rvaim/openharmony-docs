@@ -12,7 +12,7 @@ typedef struct GameDevice_AllDeviceInfos GameDevice_AllDeviceInfos
 
 ## 概述
 
-定义[OH_GameDevice_GetAllDeviceInfos](capi-game-device-h.md#oh_gamedevice_getalldeviceinfos)接口的调用结果。
+定义[OH_GameDevice_GetAllDeviceInfos()](capi-game-device-h.md#oh_gamedevice_getalldeviceinfos)接口的调用结果。
 
 **起始版本：** 21
 
