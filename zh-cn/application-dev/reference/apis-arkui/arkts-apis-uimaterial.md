@@ -205,7 +205,7 @@ getMaterialInfo(): MaterialInfo
 
 getGlobalMaterialLevel(): MaterialLevel
 
-获取全局材质等级。材质等级由设备算力决定，表示沉浸式材质在当前设备上的渲染效果级别，不同等级对应的材质效果实现方式参考[ImmersiveMaterial](#immersivematerial)的描述。在需要根据材质等级选择不同材质效果实现方式时，可调用此方法。该等级由设备定义，不可修改。
+获取全局材质等级。材质等级由设备算力决定，表示沉浸式材质在当前设备上的渲染效果级别，材质效果的分档表现参考[ImmersiveMaterial](#immersivematerial)的描述。在需要根据材质等级选择不同材质效果实现方式时，可调用此方法。该等级由设备定义，不可修改。
 
 **起始版本：** 26.0.0
 
