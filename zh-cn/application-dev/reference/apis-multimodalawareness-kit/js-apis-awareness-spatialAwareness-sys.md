@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供对测距的感知能力，支持超声信号测试。
 

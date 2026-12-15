@@ -4,7 +4,7 @@
 <!--Owner: @hwzhangchuang-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=d00ac50b0c771e8ff5fa4ba025ec01e164cd2458 translatedAt=2026-11-03T10:56:54.367Z pushedAt=2026-11-03T11:32:33.424Z nl=1 -->
 
 The APIs of this module are deprecated. You are advised to use [@ohos.distributedDeviceManager](js-apis-distributedDeviceManager.md).

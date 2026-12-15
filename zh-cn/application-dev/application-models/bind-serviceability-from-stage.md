@@ -8,12 +8,12 @@
 <!--Adviser: @HelloCrease-->
 
 
-本小节介绍[Stage模型](ability-terminology.md#stage模型)的两种应用组件如何绑定[FA模型](ability-terminology.md#fa模型)ServiceAbility组件。
+本小节介绍[Stage模型](ability-terminology.md#stage-modelstage模型)的两种应用组件如何绑定[FA模型](ability-terminology.md#feature-ability-model-fafa模型)ServiceAbility组件。
 
 
 ## UIAbility关联访问ServiceAbility
 
-[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)关联访问ServiceAbility和UIAbility关联访问[ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md)的方式完全相同。
+[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)关联访问ServiceAbility<!--Del-->和UIAbility关联访问[ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md)的方式完全相同<!--DelEnd-->。
 
 
 ```ts
@@ -72,7 +72,7 @@ struct Page_StartFAModel {
 
 ## ExtensionAbility关联访问ServiceAbility
 
-下面以[ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md)为例来说明[ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)关联访问ServiceAbility。ServiceExtensionAbility关联访问ServiceAbility和ServiceExtensionAbility关联访问ServiceExtensionAbility的方式完全相同。
+下面<!--Del-->以[ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md)为例<!--DelEnd-->来说明[ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)关联访问ServiceAbility。ServiceExtensionAbility关联访问ServiceAbility和ServiceExtensionAbility关联访问ServiceExtensionAbility的方式完全相同。
 
 
 ```ts

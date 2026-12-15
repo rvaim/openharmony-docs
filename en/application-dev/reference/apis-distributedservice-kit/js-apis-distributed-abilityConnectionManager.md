@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=9595a2fa6148ab1fe62fdb3a91b42e555f349a5e translatedAt=2026-11-03T11:03:13.710Z pushedAt=2026-11-03T12:05:01.647Z nl=1 -->
 
 The **abilityConnectionManager** module provides APIs for cross-device connection management. After successful networking between devices, a system application and a third-party application can start a [UIAbility](../apis-ability-kit/js-apis-app-ability-uiAbility.md) of the same application across these devices. Once the UIAbility is started and connected, data (Text Information) can be transmitted across the devices.

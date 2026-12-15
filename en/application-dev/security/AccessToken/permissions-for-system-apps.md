@@ -7186,6 +7186,20 @@ Allows an application to simulate user operations.
 
 **Valid since**: 20
 
+## ohos.permission.CLOUD_ROM_UPDATE
+
+Allows a system application to call the upgrade methods to download, update, and uninstall the cloud ROM features.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.ACCESS_ANCO_APP_DATA
 
 Allows an application to access the directory containing compatible applications.
@@ -10154,4 +10168,18 @@ With this permission, the authorized application can obtain the corresponding da
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
+**Valid since**: 26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+ 
+Allows a system application to use AI to proactively protect sensitive information.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
 **Valid since**: 26.1.0

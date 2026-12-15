@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=6be4fce6dcc641d6f56c59a16ae6449540255825 translatedAt=2026-10-14T04:35:27.870Z pushedAt=2026-10-19T07:16:26.367Z -->
 
 ## Overview

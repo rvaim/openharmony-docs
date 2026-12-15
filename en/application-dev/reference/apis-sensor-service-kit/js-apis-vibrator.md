@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=9a550cac60c62f7ef8279ccce93f10acc8f62e7a translatedAt=2026-12-04T10:24:43.283Z pushedAt=2026-12-07T01:52:37.580Z nl=1 -->
 
 The **vibrator** module is a device vibration control module in Sensor Service Kit. This module provides precise control over device vibration. It allows you to trigger vibration based on the specified duration, preset effect, custom configuration file, or custom vibration pattern, and to stop vibration in a specified pattern or all patterns. In addition, this module provides capabilities such as querying vibration effects, querying vibration information, and listening for vibrator status changes.

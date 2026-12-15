@@ -4,7 +4,7 @@
 <!--Owner: @qxqxqxqxqx-->
 <!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=3e13531cf528fd903aab65f9afbe22f8a2fceada translatedAt=2026-11-03T05:54:50.007Z pushedAt=2026-11-03T12:08:25.572Z nl=1 -->
 
 The **mechanicManager** module provides the mechanic device interaction capabilities, such as listening for the device connection status, tracking control, and listening for the tracking status.

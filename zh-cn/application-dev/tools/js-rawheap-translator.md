@@ -1,10 +1,10 @@
 # js-rawheap-translator工具
-<!--Kit: ArkWeb-->
-<!--Subsystem: ArkCompiler-->
-<!--Owner: @sunzibo-->
-<!--Designer: @sunzibo-->
+<!--Kit: ArkTS-->
+<!--Subsystem: arkcompiler-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
-<!--Adviser: @fang-jinxu-->
+<!--Adviser: @k1ngqaquuu-->
 
 ## 使用场景
 
