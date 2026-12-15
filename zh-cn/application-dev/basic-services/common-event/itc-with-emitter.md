@@ -56,7 +56,6 @@ Emitter通过维护一个内部事件队列，来进行任务分发。应用需�
        }
        console.info(`eventData: ${JSON.stringify(eventData)}`);
      }
-     // ...
      // 收到eventId为1的事件后执行回调函数
      emitter.on(event, callback);
      ```
