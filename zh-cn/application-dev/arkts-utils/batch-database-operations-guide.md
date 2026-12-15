@@ -22,7 +22,7 @@ TaskPool作用是为应用程序提供一个多线程的运行环境，降低整
 
 TaskPool运作机制示意图
 
-![TaskPool-Operating-Mechanism](figures/TaskPool-Operating-Mechanism.png "单击放大")
+![TaskPool-Operating-Mechanism](./figures/TaskPool-Operating-Mechanism.png)
 
 TaskPool在处理I/O密集型任务时具有以下优势：
 
