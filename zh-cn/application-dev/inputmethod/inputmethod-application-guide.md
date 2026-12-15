@@ -244,8 +244,8 @@
        }
      }
    ```
-   
- 
+
+
    <!-- @[input_case_input_KeyboardController507](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/InputMethodExtensionAbility/model/KeyboardController.ets) -->
    
    ``` TypeScript
@@ -331,7 +331,7 @@
      }
    }
    ```
- 
+
 
    <!-- @[input_case_input_KeyboardController587](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/InputMethodExtensionAbility/model/KeyboardController.ets) -->
    
@@ -379,7 +379,7 @@
          this.inputHandle.addLog(`keyCode KeyUp is intercepted: ${keyCode}`);
        }
    
-       // For KEYCODE_DEL/KEYCODE_FORWARD_DEL, processed in OnKeyDown, so just intercept it
+       // 对于KEYCODE_DEL/KEYCODE_FORWARD_DEL，已在OnKeyDown中处理，这里直接拦截
        if (keyCode === 2055 || keyCode === 2071 || (keyCode >= 2012 && keyCode <= 2016)) {
          this.inputHandle.addLog(`special code: ${keyCode}`);
          return true;
@@ -484,7 +484,6 @@
    ```
 
 
- 
 3. KeyboardKeyData.ets文件。
 
    定义软键盘的按键显示内容。

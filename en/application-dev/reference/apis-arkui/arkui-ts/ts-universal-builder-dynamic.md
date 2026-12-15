@@ -6,7 +6,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-10-30T09:02:04.889Z pushedAt=2026-10-30T09:32:33.720Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6248b8fae74ce5295044eb8f1454ffbfe76dcf38 translatedAt=2026-12-11T06:52:17.437Z pushedAt=2026-12-11T08:51:57.204Z nl=1 -->
 
 Functions decorated with **\@Builder** are also known as custom builder functions. They are used to encapsulate reusable UI building logic and can be called multiple times within a custom component, thereby reducing code duplication and improving the maintainability of UI building. It is suitable for scenarios where the same UI structure needs to be reused.
 
@@ -140,6 +140,11 @@ struct BuilderPlaceholderList {
       list.push(i);
     }
     this.data = list;
+  }
+
+  aboutToDisappear(): void {
+    this.getUIContext().getPlaceholderRegister()
+      .unregister('itemPlaceholder');
   }
 
   build() {

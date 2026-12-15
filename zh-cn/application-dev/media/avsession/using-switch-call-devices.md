@@ -359,7 +359,7 @@ status: active
 
 ## 切换通话输入设备
 
-系统不再提供音频输入设备切换的API，如果需要在应用内切换音频输入设备，可通过接入AVInputCastPicker组件来完成。相关参数可参考[@ohos.multimedia.avInputCastPicker](../../reference/apis-avsession-kit/ohos-multimedia-avinputcastpicker.md)和[@ohos.multimedia.avCastPickerParam](../../reference/apis-avsession-kit/js-apis-avCastPickerParam.md)。
+从API版本20开始，PC/2in1设备可通过接入AVInputCastPicker组件来完成应用内切换音频输入设备。相关参数可参考[@ohos.multimedia.avInputCastPicker](../../reference/apis-avsession-kit/ohos-multimedia-avinputcastpicker.md)和[@ohos.multimedia.avCastPickerParam](../../reference/apis-avsession-kit/js-apis-avCastPickerParam.md)。从API版本26.0.0开始，Phone/Tablet设备可通过接入AVInputCastPicker组件来完成应用内切换音频输入设备。
 
 本文将主要介绍AVInputCastPicker组件接入，实现通话输入设备切换功能。
 
@@ -467,4 +467,4 @@ status: active
 
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
 - [AVSession Kit简介](avsession-overview.md)
-- [AVSession Kit示例代码汇总](avsession-kit-samples.md)
+- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

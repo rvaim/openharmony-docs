@@ -74,7 +74,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
 
 2. 参数设置示例
 
-   导入头文件。
+   编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，导入依赖模块。示例代码如下：
 
    <!-- @[MainThreadJankConfig_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    
@@ -161,7 +161,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
 
    展示configEventPolicy接口中logType分别为0，1，2三种类型：
 
-   1. logType=0，用于采样栈或采样trace。仅需配置autoStopSampling参数，其他参数均取默认值，无需设置。
+   1. logType=0，用于采样栈或采样trace。仅需配置autoStopSampling参数，其他参数均取默认值，无需设置。从API版本26.1.0开始，如需采集EventHandler任务队列信息，可配置enableEventHandlerDump参数。
 
       <!-- @[MainThreadJank_Type0_Policy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
       
@@ -169,7 +169,8 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
       let policy: hiAppEvent.EventPolicy = {
         'mainThreadJankPolicy' : {
           'logType': 0, // 采集日志类型
-          'autoStopSampling': true // 超时结束，停止采集堆栈
+          'autoStopSampling': true, // 超时结束，停止采集堆栈
+          'enableEventHandlerDump': true // 从API版本26.1.0开始支持，使能采集EventHandler任务队列信息
         }
       };
       hiAppEvent.configEventPolicy(policy).then(() => {
@@ -191,7 +192,8 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
           'ignoreStartupTime': 11, // 应用启动期间忽略主线程超时检测的时间
           'sampleCount': 20, // 主线程超时采样次数
           'reportTimesPerApp': 3, // 主线程超时采样上报次数
-          'autoStopSampling': true // 超时结束，停止采集堆栈
+          'autoStopSampling': true, // 超时结束，停止采集堆栈
+          'enableEventHandlerDump': true // 从API版本26.1.0开始支持，使能采集EventHandler任务队列信息
         }
       };
       hiAppEvent.configEventPolicy(policy).then(() => {
@@ -350,7 +352,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
 >
 > config的所有配置项均为可选项，不配置或者为空时取默认值。
 >
-> MAIN_THREAD_JANK_PARAM_LOG_TYPE为"0"时，仅需设置MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING，其他配置项均取默认值，无需设置。
+> MAIN_THREAD_JANK_PARAM_LOG_TYPE为"0"时，仅需设置MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING，其他配置项均取默认值，无需设置。从API版本26.1.0开始，如需采集EventHandler任务队列信息，可设置MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP。
 >
 > MAIN_THREAD_JANK_PARAM_LOG_TYPE为"2"时，其他配置项均不生效，无需设置。
 >
@@ -363,9 +365,10 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
 | MAIN_THREAD_JANK_PARAM_LOG_TYPE | const char\* | 否 | 采集日志的类型。<br>值为"0"：默认值，主线程连续两次超时150ms~450ms，采集调用栈；主线程超时450ms，采集trace。<br>值为"1"：仅采集调用栈。<br>值为"2"：仅采集trace。 |
 | MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL | const char\* | 否 | 主线程超时检测间隔和采样间隔。<br>单位为ms，默认值：150，取值范围为[50, 500]。<br>系统根据开发者设置的MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL的值进行超时检测判断，并使用该值作为周期性任务检测的间隔。 |
 | MAIN_THREAD_JANK_PARAM_IGNORE_STARTUP_TIME | const char\* | 否 | 忽略启动时间内的主线程超时检测。<br>单位为s，最小值：3，默认值：10。<br>线程启动一定时间内，不进行超时检测。一些进程启动时间较长，此时抓全的超时采样栈，分析意义不大。因此，在开发者定义启动时间间隔内，不进行超时检测。 |
-| MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT | const char\* | 否 | 主线程超时采样次数。系统检测到当前主线程执行任务时长达到可采样阈值时，系统检测到当前主线程执行任务超过采样限制后，开始周期性采集堆栈，每个间隔采集一次堆栈，共采集MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT次。<br>默认值：10次。<br>最小值：1次，最大值需要结合自定义的MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL进行动态计算，计算公式：MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT &lt;= (2500 / MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL - 4)。 |
+| MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT | const char\* | 否 | 主线程超时采样次数。系统检测到当前主线程执行任务时长达到可采样阈值时，开始周期性采集堆栈，每个间隔采集一次堆栈，共采集MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT次。<br>默认值：10次。<br>最小值：1次，最大值需要结合自定义的MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL进行动态计算，计算公式：MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT &lt;= (2500 / MAIN_THREAD_JANK_PARAM_SAMPLE_INTERVAL - 4)。 |
 | MAIN_THREAD_JANK_PARAM_REPORT_TIMES_PER_APP | const char\* | 否 | 同一个应用的PID一个生命周期内，主线程超时采样上报次数。一个生命周期内只能设置一次。<br>默认值：1次，单位：次。<br>开发者选项打开，每小时范围：[1, 3]。<br>开发者选项关闭，每天上报次数范围：[1, 3]。 |
 | MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING | const char\* | 否 | 主线程超时结束时，是否自动停止采样主线程堆栈。<br>true: 超时结束或达到设置的采样次数，停止采样。<br>false：达到设置的采样次数时停止采样。<br>默认值：false。 |
+| MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP | const char\* | 否 | 主线程超时发生时，是否采集EventHandler任务队列信息。<br>true：使能采集EventHandler任务队列信息。<br>false：不使能采集EventHandler任务队列信息。<br>默认值：false。<br>仅在MAIN_THREAD_JANK_PARAM_LOG_TYPE为"0"或"1"时生效，为"2"时不生效。<br>**起始版本**：26.1.0 |
 
 1. MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT说明：
 
@@ -402,6 +405,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
       HiAppEvent_Config* config = OH_HiAppEvent_CreateConfig();
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_LOG_TYPE, "0");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING, "true");
+      OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP, "true"); // 从API版本26.1.0开始支持
       int ret = OH_HiAppEvent_SetEventConfig(EVENT_MAIN_THREAD_JANK_V2, config);
       if (ret == HIAPPEVENT_SUCCESS) {
           OH_LOG_INFO(LogType::LOG_APP, "Setting default value successfully.");
@@ -423,6 +427,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT, "21");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_REPORT_TIMES_PER_APP, "3");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING, "true");
+      OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP, "true"); // 从API版本26.1.0开始支持
 
       int ret = OH_HiAppEvent_SetEventConfig(EVENT_MAIN_THREAD_JANK_V2, config);
       if (ret == HIAPPEVENT_SUCCESS) {

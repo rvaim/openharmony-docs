@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何使用JSVM-API创建和解析Promise以处理JS异步操作，涵盖延迟对象的兑现、拒绝与回调注册，适用于异步任务开发场景。"
 keywords: [OH_JSVM_CreatePromise, OH_JSVM_ResolveDeferred, OH_JSVM_RejectDeferred, OH_JSVM_IsPromise, OH_JSVM_PromiseRegisterHandler, 异步操作, Promise, 延迟对象, 异步任务]
 doctype: guide
@@ -9,14 +9,16 @@ status: active
 # 使用JSVM-API接口处理异步操作
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
 ## 简介
 
 使用JSVM-API接口处理异步操作。异步操作是指需要一定时间才能完成的操作，例如从网络下载数据或读取大型文件。与同步操作不同，异步操作不会阻塞主线程，而是会在后台执行。当异步操作完成后，事件循环将把它放入任务队列中，等待主线程空闲时执行。
+
+从API版本18开始，支持通过[OH_JSVM_PromiseRegisterHandler](../reference/common/capi-jsvm-h.md#oh_jsvm_promiseregisterhandler)为Promise注册兑现或拒绝后的回调，等效于调用原生的`Promise.then()`或`Promise.catch()`。
 
 ## 基本概念
 

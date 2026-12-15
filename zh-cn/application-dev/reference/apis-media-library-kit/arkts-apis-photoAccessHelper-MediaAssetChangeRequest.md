@@ -163,7 +163,7 @@ static createVideoAssetRequest(context: Context, fileUri: string): MediaAssetCha
 | -------- | ---------------------------------------- |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 13900002 | The file corresponding to the URI is not in the app sandbox. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained from the application context.<br>2. IPC communication error, please retry.<br>3. System memory insufficient, please retry.<br>4. System internal error, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. The context parameter is invalid or not properly initialized, please pass a valid Context obtained from the application context.<br>2. IPC communication error, please retry.<br>3. System memory insufficient, please retry.<br>4. System internal error, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs. |
 
 **示例：**
 
@@ -201,7 +201,7 @@ static createAssetRequest(context: Context, photoType: PhotoType, extension: str
 | context | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | 是   | 传入Ability实例的上下文。 |
 | photoType  | [PhotoType](arkts-apis-photoAccessHelper-e.md#phototype)        | 是   | 待创建的文件类型，IMAGE或者VIDEO类型。              |
 | extension  | string        | 是   | 文件扩展名。必须为合法的图片或视频扩展名，如jpg、png、gif、mp4、mov等。 |
-| options  | [CreateOptions](arkts-apis-photoAccessHelper-i.md#createoptions)        | 否   | 创建选项，例如：{title: 'testPhoto'}。<br>文件名中不允许出现非法英文字符，包括： .. \ / : * ? " ' ` < > \| { } [ ]|
+| options  | [CreateOptions](arkts-apis-photoAccessHelper-i.md#createoptions)        | 否   | 创建选项，例如：{title: 'testPhoto'}。<br>文件名中不允许出现非法英文字符。<br>在API版本26.1.0之前，非法字符包括：` . .. \ / : * ? " ' < > \| { } [ ] `。<br>从API版本26.1.0开始，非法字符包括：`` \ / : * ? " ' ` < > \| { } [ ] ``，允许包含英文句点`.`，但不允许以英文句点`.`作为首字符。|
 
 **返回值：**
 

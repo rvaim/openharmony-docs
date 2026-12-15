@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e7554d4fdf6804e9d8e84917f943d2f09e968e66 translatedAt=2026-11-13T12:31:16.898Z pushedAt=2026-11-16T02:06:53.423Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:46:33.923Z pushedAt=2026-12-10T06:37:41.476Z nl=1 -->
 
 Starting from API version 22, Crypto Architecture Kit supports digest computation using this algorithm.
 
@@ -20,13 +20,13 @@ The following provides examples with different data passing methods.
 
 ### Generating an MD by Passing In Full Data
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **SHA3-256** to create a message digest (**Md**) instance.
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) to specify the digest algorithm **SHA3-256** and create a digest instance (**Md**).
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in the full data. The amount of data to be passed in by a single update call is not limited.
+2. Call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in a custom message and perform digest update calculation. There is no limit on the length of a single update.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the MD computation result.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the digest calculation result.
 
-4. Call [Md.getMdLength](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
+4. Call [Md.getMdLength()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the digest calculation length, in bytes.
 
 - Example: Pass in the full data to generate an MD using **await**.
 
@@ -36,7 +36,7 @@ The following provides examples with different data passing methods.
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function doMd() {
     try {
       let mdAlgName = 'SHA3-256'; // Digest algorithm name.
@@ -51,6 +51,7 @@ The following provides examples with different data passing methods.
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -64,7 +65,7 @@ The following provides examples with different data passing methods.
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function doMdBySync() {
     try {
       let mdAlgName = 'SHA3-256'; // digest algorithm name.
@@ -79,6 +80,7 @@ The following provides examples with different data passing methods.
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -86,13 +88,13 @@ The following provides examples with different data passing methods.
 
 ### Generating an MD by Passing In Data by Segment
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the digest algorithm SHA3-256 to generate a digest instance (`Md`).
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) to specify the digest algorithm **SHA3-256** and create a digest instance (**Md**).
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-7) multiple times to pass in 20 bytes each time.
+2. Pass in a custom message, set the data size passed in once to 20 bytes, and call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-7) multiple times to perform digest update calculation.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest-1) to generate an MD.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest-1) to obtain the digest calculation result.
 
-4. Call [Md.getMdLength](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
+4. Call [Md.getMdLength()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the digest calculation length, in bytes.
 
 - Example: Pass in data by segment to generate an MD using **await**.
 
@@ -102,12 +104,12 @@ The following provides examples with different data passing methods.
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function doLoopMd() {
     try {
       let mdAlgName = 'SHA3-256'; // Digest algorithm name.
       let md = cryptoFramework.createMd(mdAlgName);
-      // Assume the message is 43 bytes in total, and it is also 43 bytes after UTF-8 decoding.
+      // Assume the message is totally 43 bytes, and after UTF-8 encoding, it is also 43 bytes.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume using 20 bytes as the unit to segment the update; there is no actual requirement.
@@ -123,6 +125,7 @@ The following provides examples with different data passing methods.
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -133,16 +136,15 @@ The following provides examples with different data passing methods.
   <!-- @[message_digest_sha3_segmentation_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageDigestComputation/entry/src/main/ets/pages/sha3/segmentation/SegmentationSync.ets) -->
   
   ``` TypeScript
-  
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function doLoopMdBySync() {
     try {
       let mdAlgName = 'SHA3-256'; // Digest algorithm name.
       let md = cryptoFramework.createMd(mdAlgName);
-      // Assume the message is 43 bytes in total, and after UTF-8 decoding, it is also 43 bytes.
+      // Assume the message is totally 43 bytes, and it is also 43 bytes after UTF-8 encoding.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume using 20 bytes as the unit to segment the update; no actual requirement applies.
@@ -158,6 +160,7 @@ The following provides examples with different data passing methods.
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

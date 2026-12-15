@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=586ca0df7c9e6070a6064e9c1b3f797ce18bcafe translatedAt=2026-11-03T05:12:45.008Z pushedAt=2026-11-03T06:48:48.135Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T08:02:27.904Z pushedAt=2026-12-11T08:12:42.376Z nl=1 -->
 
 This topic walks you through on how to create a certificate chain object, obtain information about the certificates of the certificate chain, and validate the certificate chain using a trust anchor.
 
@@ -18,11 +18,11 @@ This topic walks you through on how to create a certificate chain object, obtain
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. Based on the existing certificate data, call [cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create an X.509 certificate chain object and return the result.
+2. Based on the existing certificate data, call [cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create an X.509 certificate chain object and return the result.
 
-3. Use [x509CertChain.getCertList](../../reference/apis-device-certificate-kit/js-apis-cert.md#getcertlist11) to obtain the X.509 certificate list from the certificate chain.
+3. Use [x509CertChain.getCertList()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getcertlist11) to obtain the X.509 certificate list from the certificate chain.
 
-4. Use [x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) to validate the certificate chain and return the result.
+4. Use [x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) to verify the certificate chain and return the result.
 
 <!-- @[certificate_chain_object_creation_and_validation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateVerifyCertchainObject.ets) -->
 
@@ -101,6 +101,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`createX509CertChain failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 
   try {
@@ -108,6 +109,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`X509CertChain getCertList failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 
   // Certificate chain verification data, which needs to be assigned by the service.
@@ -131,6 +133,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`X509CertChain validate failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 }
 ```

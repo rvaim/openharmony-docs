@@ -18,7 +18,7 @@
 
 2. 基于已有的证书数据，创建待校验[X509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509cert)证书对象。
 
-3. 调用[cert.createCertChainValidator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator)接口创建证书链校验器对象。
+3. 调用[cert.createCertChainValidator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator)接口创建证书链校验器对象。
 
 4. 创建[CertValidationParams](../../reference/apis-device-certificate-kit/js-apis-cert.md#certvalidationparams)校验参数对象。
 
@@ -31,7 +31,6 @@
 <!-- @[certificate_chain_validation_with_custom_trust_anchor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/ValidateCertChainWithCustomTrustAnchor.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -56,6 +55,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -91,7 +91,7 @@ async function validateCertChainWithCustomTrustAnchor(): Promise<void> {
     // 校验失败
     let error = err as BusinessError;
     console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
-    throw new Error(error.message)
+    throw new Error(error.message);
   }
 }
 ```
@@ -103,7 +103,6 @@ async function validateCertChainWithCustomTrustAnchor(): Promise<void> {
 <!-- @[certificate_chain_validation_with_system_ca](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/ValidateCertChainWithSystemCa.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -128,6 +127,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -161,7 +161,7 @@ async function validateCertChainWithSystemCa(): Promise<void> {
   } catch (err) {
     let error = err as BusinessError;
     console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
-    throw new Error(error.message)
+    throw new Error(error.message);
   }
 }
 ```
@@ -173,7 +173,6 @@ async function validateCertChainWithSystemCa(): Promise<void> {
 <!-- @[certificate_chain_validation_with_crl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/ValidateCertChainWithCrl.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -198,6 +197,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -214,6 +214,7 @@ async function createX509CRL(crlDataStr: string): Promise<cert.X509CRL> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509CRL failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509CRL;
 }
@@ -263,7 +264,7 @@ async function validateCertChainWithCrl(): Promise<void> {
       console.error('certificate has been revoked');
     } else {
       console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
-      throw new Error(error.message)
+      throw new Error(error.message);
     }
   }
 }
@@ -276,7 +277,6 @@ async function validateCertChainWithCrl(): Promise<void> {
 <!-- @[certificate_chain_validation_for_sm2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/ValidateSm2CertChain.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -300,6 +300,7 @@ async function createX509Cert(certData: string): Promise<cert.X509Cert> {
   } catch (error) {
     let e: BusinessError = error as BusinessError;
     console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -334,13 +335,13 @@ async function validateSm2CertChain(): Promise<void> {
     for (let i = 0; i < result.certChain.length; i++) {
       let subject = result.certChain[i].getSubjectX500DistinguishedName().getName(cert.EncodingType.ENCODING_UTF8);
       console.info(`Cert ${i} subject: ${subject}`);
-      let alg = result.certChain[i].getSignatureAlgName()
+      let alg = result.certChain[i].getSignatureAlgName();
       console.info(`Cert ${i} Signature Algorithm: ${alg}`);
     }
   } catch (err) {
     let error = err as BusinessError;
     console.error('validate failed, errCode: ' + error.code + ', errMsg: ' + error.message);
-    throw new Error(error.message)
+    throw new Error(error.message);
   }
 }
 ```

@@ -38,7 +38,7 @@
              jsoncpp:    //  放置jsoncpp关联三方库的文件夹
            types:
              libentry:
-               - index.d.ts
+               - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
@@ -52,6 +52,8 @@
 
 3. 编辑工程中的“entry > src > main > cpp > CMakeLists.txt”文件，添加所需源文件及动态库。
 
+   <!-- @[hicoliesub_cmake_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/CMakeLists.txt) -->
+   
    ``` Text
    set(GZ_FILE "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/src/jsoncpp-1.9.6.tar.gz")
    set(DEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../build")
@@ -67,7 +69,6 @@
    # 新增三方库依赖libjsoncpp.so(解析订阅事件中的json字符串)
    target_link_libraries(entry PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/${OHOS_ARCH}/lib/libjsoncpp.so)
    target_include_directories(entry PRIVATE ${DEST_DIR}/jsoncpp-1.9.6/include/json)
-   # 新增动态库依赖libohhicollie.so（HiCollie对外检测接口）
    target_link_libraries(entry PUBLIC libohhicollie.so)
    ```
 
@@ -332,7 +333,7 @@
        napi_default, nullptr },
    ```
 
-   编辑工程中的“entry > src > main > cpp > types > libentry > Index.ets”文件，定义ArkTS接口：
+   编辑工程中的“entry > src > main > cpp > types > libentry > Index.d.ts”文件，定义ArkTS接口：
    <!-- @[test_hicollie_timer_Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/types/libentry/Index.d.ts) -->
    
    ``` TypeScript
@@ -403,7 +404,7 @@
 
 ### 验证观察者是否订阅到任务执行超时事件
 
-应用工程崩溃退出后再次运行可以在Log窗口看到对系统事件数据的处理日志。
+应用触发并订阅任务执行超时事件后，可在Log窗口查看系统事件数据处理日志。
 
    ```text
    HiAppEvent eventInfo.domain=OS
@@ -420,7 +421,7 @@
    HiAppEvent eventInfo.params.hilog.size=77
    HiAppEvent eventInfo.params.peer_binder.size=18
    HiAppEvent eventInfo.params.memory={"pss":0,"rss":124668,"sys_avail_mem":2220032,"sys_free_mem":526680,"sys_total_mem":11692576,"vss":4238700}
-   HiAppEvent eventInfo.params.external_log=["/data/storage/el2/log/hiappevent/APP_HICOLLIE_1740993644458_26215.log"]
+   HiAppEvent eventInfo.params.external_log=["/data/storage/el2/log/hiappevent/APP_HICOLLIE_1740993644458_26251.log"]
    HiAppEvent eventInfo.params.log_over_limit=0
    HiAppEvent eventInfo.params.external_callback_log=THREAD_BLOCK_3S:log3s THREAD_BLOCK_6S:log6s
    ```

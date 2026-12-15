@@ -437,7 +437,7 @@ export struct CustomListStyle {
 
 在使用List组件时，可通过scrollBar属性控制列表滚动条的显示。scrollBar的取值类型为[BarState](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#barstate)，当取值为BarState.Auto表示按需显示滚动条。此时，当触摸到滚动条区域时显示控件，可上下拖拽滚动条快速浏览内容，拖拽时会变粗。若不进行任何操作，2秒后滚动条自动消失。
 
-scrollBar属性API version 9及以下版本默认值为BarState.Off，从API version 10版本开始默认值为BarState.Auto。
+scrollBar属性API version 9及以下版本默认值为BarState.Off，从API version 10开始默认值为BarState.Auto。
 <!-- @[add_a_scrollbar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/list/CustomListStyle.ets) -->
 
 ``` TypeScript
@@ -1645,7 +1645,7 @@ List(
 
 ### 设置编辑模式
 
-通过[enableEditMode](../reference/apis-arkui/arkui-ts/ts-container-list.md#enableeditmode)设置是否进入编辑模式。设置为true时，List进入编辑模式，用户可以单指滑动经过多个ListItem进行批量选择或取消选择；设置为false时，List退出编辑模式。通过[onEditModeChange](../reference/apis-arkui/arkui-ts/ts-container-list.md#oneditmodechange)监听编辑模式变化，将系统返回、侧滑返回或双指滑动触发的编辑模式变化同步到业务状态。
+从API版本26.0.0开始，支持通过[enableEditMode](../reference/apis-arkui/arkui-ts/ts-container-list.md#enableeditmode)设置是否进入编辑模式。设置为true时，List进入编辑模式，用户可以单指滑动经过多个ListItem进行批量选择或取消选择；设置为false时，List退出编辑模式。通过[onEditModeChange](../reference/apis-arkui/arkui-ts/ts-container-list.md#oneditmodechange)监听编辑模式变化，将系统返回、侧滑返回或双指滑动触发的编辑模式变化同步到业务状态。
 
 通过[editModeOptions](../reference/apis-arkui/arkui-ts/ts-container-list.md#editmodeoptions23)配置编辑模式下的多选行为。editModeOptions中有两个滑动多选相关参数，分别是useDefaultMultiSelectStyle和enableTwoFingerMultiSelect，默认值均为true。前者控制是否显示ListItem右侧的系统复选框，后者控制是否允许用户通过双指滑动自动进入编辑模式并进行多选。开发者需要自定义样式时，可将useDefaultMultiSelectStyle设置为false。开发者需要关闭双指滑动自动进入编辑模式时，可将enableTwoFingerMultiSelect设置为false。
 <!-- @[Add_list_select](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/list/ListSwipeSelect.ets) -->
@@ -1709,7 +1709,9 @@ ListItem() {
 >- 使用[LazyForEach](../ui/rendering-control/arkts-rendering-control-lazyforeach.md)时，数据源发生变化后应通过[DataChangeListener](../reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md#datachangelistener)通知组件刷新，确保滑动多选过程中列表项状态与数据源一致。
 
 
-## List手指从上往下滑时页面抖动
+## 常见问题
+
+### List手指从上往下滑时页面抖动
 
 **问题现象**
 
@@ -1780,11 +1782,44 @@ struct ScrollLazyDemo {
 }
 ```
 
-<!--RP2-->
+### List回到顶部后currentOffset等值比较仍返回false
+
+**问题现象**
+
+使用如下方式判断滚动组件是否已经回到顶部，滚动组件已回到顶部（视觉上列表的第一项完整可见、再向下拖也拖不动），但返回false，导致依赖该判断的逻辑（如“回到顶部”按钮的显隐、下拉刷新的状态切换、埋点上报）失效。
+
+``` TypeScript
+if (this.scroller.currentOffset().yOffset === 0) {
+  // 认为已经滚动到顶部
+}
+```
+
+**可能原因**
+
+ArkTS中number是浮点数和整型的集合，浮点数值不应使用`==`/`===`做精准相等比较，而应使用近似相等的容差法：设定一个足够小、又不影响业务语义的阈值，差值落在阈值范围内即视为相等。
+
+[currentOffset](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#currentoffset)返回的OffsetResult中，xOffset/yOffset是number类型的浮点数，其值并非“数学意义上的0”，存在精度差异。
+
+滚动偏移量在底层为浮点类型存储，参与布局计算、惯性滚动衰减、弹簧回弹等多次浮点数运算后，结果很难精准落在`0`上。例如一次回弹结束后偏移量可能是`1.38e-14`这类极小的值，不影响任何视觉表现，但在数值比较上与`0`并不相等。
+
+**解决措施**
+
+使用容差法判断滚动组件是否回到顶部，即设定一个足够小且不影响业务语义的阈值。当滚动偏移量与`0`的差值绝对值小于或等于该阈值时，视为滚动组件已经回到顶部。
+
+``` TypeScript
+const EPSILON = 1e-6
+
+// 判断是否在顶部：不比较是否等于0，而是比较是否足够接近0
+if (Math.abs(this.scroller.currentOffset().yOffset) <= EPSILON) {
+  // 认为已经滚动到顶部
+}
+```
+
 ## 相关实例
 
 如需详细了解ArkUI中列表的创建与使用，请参考以下示例：
 
+<!--RP2-->
 - [新闻数据加载](https://gitcode.com/openharmony/codelabs/tree/master/NetworkManagement/NewsDataArkTS)
 
 - [常用组件和容器低代码开发示例（ArkTS）（API9）](https://gitcode.com/openharmony/codelabs/tree/master/EfficiencyEnhancementKit/SuperVisualSample)

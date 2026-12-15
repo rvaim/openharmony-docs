@@ -1,3 +1,10 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍使用像素数据创建PixelMap的方法，以及如何通过Canvas将选定的图像区域绘制到画布的指定位置。"
+keywords: [位图绘制, PixelMap, 像素格式, 截取区域, 采样选项, Canvas]
+doctype: guide
+status: active
+---
 # 图片绘制（C/C++）
 
 <!--Kit: ArkGraphics 2D-->
@@ -92,7 +99,7 @@
 
    > **注意：**
    >
-   > 通过Canvas相关接口绘制PixelMap时，仅支持像素格式为PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_ALPHA_8和PIXEL_FORMAT_RGBA_F16的PixelMap。
+   > 通过Canvas相关接口绘制PixelMap时，仅支持像素格式为PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_ALPHA_8、PIXEL_FORMAT_RGBA_F16和PIXEL_FORMAT_RGBA_1010102的PixelMap。
 
    <!-- @[ndk_graphics_draw_image_to_canvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
    

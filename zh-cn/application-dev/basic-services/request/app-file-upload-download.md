@@ -10,13 +10,15 @@
 
 > **说明：**
 >
-> · 使用上传下载模块，优先推荐使用[request.agent.create](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)创建上传下载任务。
+> - 使用上传下载模块，优先推荐使用[request.agent.create](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)创建上传下载任务。
 >
-> · 使用上传下载模块，需[声明权限](../../security/AccessToken/declare-permissions.md)：ohos.permission.INTERNET。
+> - 使用上传下载模块，需[声明权限](../../security/AccessToken/declare-permissions.md)：ohos.permission.INTERNET。
 >
-> · 上传下载模块不支持Charles、Fiddler等代理抓包工具。
+> - 上传下载模块不支持Charles、Fiddler等代理抓包工具。
 >
-> · 上传下载模块接口目前暂不支持子线程调用场景，如[TaskPool](../../arkts-utils/taskpool-introduction.md)等。
+> - 上传下载模块接口目前暂不支持子线程调用场景，如[TaskPool](../../arkts-utils/taskpool-introduction.md)等。
+>
+> - 上传下载模块不保证传输速率，实际速率受网络状况、设备运行环境、对端服务器收发能力等多种因素影响。模块内部会根据系统资源统一调度任务，不保证任务及时完成。
 
 ## 上传应用文件
 
@@ -166,8 +168,8 @@ async requestDownloadFile(url: string, fileName: string, callback: (progress: nu
   context: common.UIAbilityContext) {
   // 获取应用文件路径
   // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext
-  let filesDir = context.cacheDir;
-  let filePath = filesDir + '/' + fileName;
+  let cacheDir = context.cacheDir;
+  let filePath = cacheDir + '/' + fileName;
   this.clearExistFile(filePath);
   try {
     await request.downloadFile(context, {
@@ -198,7 +200,7 @@ async requestAgentDownload(url: string, fileName: string, callback: (progress: n
   context: common.UIAbilityContext) {
   // 获取应用文件路径
   // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext
-  let filesDir = context.cacheDir;
+  let cacheDir = context.cacheDir;
 
   let config: request.agent.Config = {
     action: request.agent.Action.DOWNLOAD,
@@ -220,7 +222,7 @@ async requestAgentDownload(url: string, fileName: string, callback: (progress: n
     })
     task.on('completed', async () => {
       logger.info(TAG, `Request download completed`);
-      let filePath = filesDir + '/' + fileName;
+      let filePath = cacheDir + '/' + fileName;
       // 获取文件状态信息，其中包含大小
       let fileStat = fileIo.statSync(filePath);
       let fileSize = fileStat.size;
@@ -499,7 +501,7 @@ async speedLimitDownload(url: string, fileName: string, callback: (progress: num
   context: common.UIAbilityContext) {
   // 获取应用文件路径
   // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext
-  let filesDir = context.cacheDir;
+  let cacheDir = context.cacheDir;
 
   let config: request.agent.Config = {
     action: request.agent.Action.DOWNLOAD,
@@ -549,8 +551,7 @@ async speedLimitDownload(url: string, fileName: string, callback: (progress: num
     })
     task.on('completed', async () => {
       logger.info(TAG, `Request download completed`);
-      // 获取文件状态信息，其中包含大小
-      let filePath = filesDir + '/' + fileName;
+      let filePath = cacheDir + '/' + fileName;
       // 获取文件状态信息，其中包含大小
       let fileStat = fileIo.statSync(filePath);
       let fileSize = fileStat.size;
@@ -645,7 +646,7 @@ async wantAgentDownload(url: string, fileName: string, callback: (progress: numb
     return;
   }
 
-  let filesDir = context.cacheDir;
+  let cacheDir = context.cacheDir;
   // 创建下载任务配置，包含wantAgent参数
   let config: request.agent.Config = {
     action: request.agent.Action.DOWNLOAD,
@@ -674,12 +675,11 @@ async wantAgentDownload(url: string, fileName: string, callback: (progress: numb
         }
       });
       task.on('progress', async (progress) => {
-        logger.error(TAG, `Request download status ${progress.state}, downloaded ${progress.processed}`);
+        logger.info(TAG, `Request download status ${progress.state}, downloaded ${progress.processed}`);
       })
       task.on('completed', async (progress) => {
         logger.info(TAG, `Request download completed, ${JSON.stringify(progress)}`);
-        // 获取文件状态信息，其中包含大小
-        let filePath = filesDir + '/' + fileName;
+        let filePath = cacheDir + '/' + fileName;
         // 获取文件状态信息，其中包含大小
         let fileStat = fileIo.statSync(filePath);
         let fileSize = fileStat.size;

@@ -3,10 +3,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ab89d91d760ee9971c0d35ffc2269be7ae50c035 translatedAt=2026-08-20T06:23:58.169Z pushedAt=2026-08-20T12:31:06.069Z -->
+<!-- md-trans-meta sourceCommit=dd3f167eec7c563861afade54fae1c71d2aebc3b translatedAt=2026-12-11T06:24:03.526Z nl=2 -->
 
 ## When to Use
 
@@ -45,13 +45,9 @@ libudmf.so, libhilog_ndk.z.so
 <!-- @[import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/UniformDataTypeDescriptors_C/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-#include <cstdio>
-#include <cstring>
 #include <database/udmf/utd.h>
 #include <database/udmf/uds.h>
 #include <database/udmf/udmf.h>
-#include <database/udmf/udmf_meta.h>
-#include <database/udmf/udmf_err_code.h>
 #include <hilog/log.h>
 
 #undef LOG_TAG

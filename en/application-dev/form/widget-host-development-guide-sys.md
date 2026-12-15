@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=ffb99127b225ec318d7b21a1375d513e4d8a79a1 translatedAt=2026-11-03T07:51:08.458Z pushedAt=2026-11-03T07:51:08.458Z -->
+<!-- md-trans-meta sourceCommit=f01d818fa17e41f861fa0c365609d005fd61a1c8 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Widget Overview
 
@@ -50,7 +50,7 @@ When a widget is added through **FormComponent**, the [onAddForm](../reference/a
 
 The **temporary** field in **FormComponent** specifies the widget type: `true` indicates a temporary widget, and `false` indicates a normal widget.
 
-- **Normal widget**: a widget persistently stored by the Widget Manager. It is retained when the host process exits and restored from the database when the Widget Manager restarts. An example is a widget added to the home screen.
+- **Normal widget**: a widget persistently stored by the Widget Manager. It is retained when the host process exits and restored from the database when the Widget Manager restarts. An example is a widget added to the home screen. The host must explicitly delete widgets that are no longer needed by calling [formHost.deleteForm](../reference/apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform); otherwise, they remain in memory.
 
 - **Temporary widget**: a widget that is not persistently stored by the Widget Manager. It is not automatically destroyed while the widget host process is running and must be explicitly deleted by calling [formHost.deleteForm](../reference/apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform) when no longer needed. The Widget Manager automatically clears it only when the widget host process exits. Otherwise, it remains in memory unless explicitly deleted.
 
@@ -90,6 +90,8 @@ struct formHostSample {
     '4*4',
     '1*1',
     '6*4',
+    '2*1',
+    '4*2',
   ]
   // Simulate the widget sizes.
   static FORM_SIZE = [
@@ -99,6 +101,8 @@ struct formHostSample {
     [240, 240], // 4*4
     [60, 60], // 1*1
     [240, 360],// 6*4
+    [60, 120], // 2*1
+    [120, 240], // 4*2
   ]
   // Replace $r('app.string.Host') with the actual resource file. In this example, the value of the resource file is "Widget host".
   @State message: Resource | string = $r('app.string.Host');

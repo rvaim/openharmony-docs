@@ -6,13 +6,13 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e84cbbf2e80bf551a43ab6e8f4f821cb891b50de translatedAt=2026-11-03T05:06:22.099Z pushedAt=2026-11-03T06:48:08.162Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:55:47.309Z pushedAt=2026-12-11T08:39:58.422Z nl=1 -->
 
-Certificate CMS decapsulation is supported since API version 22.
+Starting from API version 22, certificate CMS decapsulation is supported.
 
 PKCS #7 is a standard syntax for storing signed or encrypted data. CMS (Cryptographic Message Syntax), as an extension of PKCS #7, supports the following data types: data, signed data, encapsulated data, signed and encapsulated data, digest data, and encrypted data. This standard is commonly used to protect data integrity and confidentiality.
 
-Currently, only CMS signature data and encapsulated data are supported.
+Currently, only CMS signed data and encapsulated data are supported.
 
 ## How to Develop
 
@@ -23,11 +23,11 @@ Currently, only CMS signature data and encapsulated data are supported.
    ```
 2. Call [Certificate Encapsulation with CMS](../../security/DeviceCertificateKit/create-cms-enveloped-object.md) to encapsulate CMS data.
 
-3. Call [cert.createCmsParser](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecmsparser22) to create a **CmsParser** object.
+3. Call [cert.createCmsParser()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecmsparser22) to create a **CmsParser** object.
 
-4. Call [cmsParser.setRawData](../../reference/apis-device-certificate-kit/js-apis-cert.md#setrawdata22) to set CMS data.
+4. Call [cmsParser.setRawData()](../../reference/apis-device-certificate-kit/js-apis-cert.md#setrawdata22) to set CMS data.
 
-5. Call [cmsParser.decryptEnvelopedData](../../reference/apis-device-certificate-kit/js-apis-cert.md#decryptenvelopeddata22) to decapsulate data.
+5. Call [cmsParser.decryptEnvelopedData()](../../reference/apis-device-certificate-kit/js-apis-cert.md#decryptenvelopeddata22) to decapsulate data.
 
 Decapsulation example:
 
@@ -36,6 +36,7 @@ Decapsulation example:
 ``` TypeScript
 
 import { cert } from '@kit.DeviceCertificateKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let ECC_256_PUBKEY: string =
   '-----BEGIN CERTIFICATE-----\n' +
@@ -77,7 +78,9 @@ async function createX509Cert(inStream: string): Promise<cert.X509Cert> {
   try {
     x509Cert = await cert.createX509Cert(encodingBlob);
   } catch (error) {
-    console.error(`createX509Cert failed: errCode: ${error.code}, message: ${error.message}`);
+    let e: BusinessError = error as BusinessError;
+    console.error(`createX509Cert failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
   return x509Cert;
 }
@@ -113,7 +116,9 @@ async function testCmsDecryptTest() {
     let decPlainText: Uint8Array = await cmsDecrypt.decryptEnvelopedData(config);
     console.info('decryptEnvelopedData result: success, decPlainText = ' + decPlainText);
   } catch (error) {
-    console.error(`decryptEnvelopedData failed: errCode: ${error.code}, message: ${error.message}`);
+    let e: BusinessError = error as BusinessError;
+    console.error(`decryptEnvelopedData failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
 }
 ```

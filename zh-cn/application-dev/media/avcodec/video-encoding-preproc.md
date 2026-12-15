@@ -92,7 +92,7 @@ status: active
 | 1 | 前置条件：调用方必须已设置原始帧率（`OH_MD_KEY_FRAME_RATE`）。 |
 | 2 | 精度要求：数值精度保留到小数点后**2位**（采用**四舍五入**方式）。 |
 | 3 | 值为0.00：丢帧功能被关闭。 |
-| 4 | 合法正值：设置为大于0且小于原始帧率的正数时，将按设定帧率进行丢帧。 |
+| 4 | 合法正值：设置为大于0且小于原始帧率的值时，将按设定帧率进行丢帧。 |
 | 5 | 非法值：设置为负数或大于等于原始帧率的值时，返回`AV_ERR_INVALID_VAL`。 |
 | 6 | 可组合性：可与降采样参数**同时使用**。 |
 | 7 | 可组合性：可与裁剪参数**同时使用**。|
@@ -270,7 +270,7 @@ void AdjustDownsampling(OH_AVCodec *enc, int newWidth, int newHeight)
 
 ## GetInputDescription查询
 
-启用前处理后，可通过`GetInputDescription`查询预处理后的实际输入信息及配置参数：
+启用前处理后，开发者可通过`GetInputDescription`查询前处理生效后的实际输入信息和配置参数：
 
 ```c++
 OH_AVFormat *inputDesc = OH_VideoEncoder_GetInputDescription(encoder);
@@ -285,6 +285,7 @@ if (inputDesc != nullptr) {
         OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_WIDTH, &dsWidth)) {
     }
 }
+OH_AVFormat_Destroy(inputDesc);
 ```
 
 

@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=644f67aa94f68e9077504aa31447c68dfa9d35e7 translatedAt=2026-11-03T03:10:14.040Z pushedAt=2026-11-13T01:06:00.058Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-11T06:45:07.684Z pushedAt=2026-12-11T08:51:57.187Z nl=1 -->
 
 > **NOTE**
 >
@@ -420,6 +420,7 @@ Defines the unique identifier for a custom menu item. It is used to identify men
 | askAI<sup>20+</sup>   | [TextMenuItemId](#textmenuitemid12)   | Yes    | No    | <!--RP2--><!--RP2End-->Provides AI query capability for the selected text, a level-1 menu item. This menu item depends on the large model capability; otherwise, it does not take effect.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
 | autoFill<sup>23+</sup>   | [TextMenuItemId](#textmenuitemid12)   | Yes    | No    | Auto fill, a level-1 menu item. Tapping it expands the level-2 menu item "Password vault". It is supported only by [Search](ts-basic-components-search.md), [TextInput](ts-basic-components-textinput.md), [TextArea](ts-basic-components-textarea.md), or [RichEditor](ts-basic-components-richeditor.md).<br>**Atomic service API:** This API can be used in atomic services since API version 23. |
 | passwordVault<sup>23+</sup>   | [TextMenuItemId](#textmenuitemid12)   | Yes    | No    | Password vault, a level-2 menu item. Tapping this menu item opens the password vault application, which provides the capability of auto-filling account and password. It is supported only by [Search](ts-basic-components-search.md), [TextInput](ts-basic-components-textinput.md), [TextArea](ts-basic-components-textarea.md), or [RichEditor](ts-basic-components-richeditor.md).<br>**Atomic service API:** This API can be used in atomic services since API version 23.<br>**Model restriction:** This API can be used only in the stage model. |
+| TRANSLATE_INPUT   | [TextMenuItemId](#textmenuitemid12)   | Yes    | No    | Quick translation, which is a first-level menu item.<br>**Since:** 26.1.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0.<br>**Model restriction:** This API can only be used in the stage model. |
 ### of
 
 static of(id: ResourceStr): TextMenuItemId
@@ -475,7 +476,7 @@ Checks whether this **TextMenuItemId** object is the same as another **TextMenuI
 | id | [TextMenuItemId](#textmenuitemid12) |  No   | No  | Menu ID.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
 | labelInfo<sup>15+</sup> | [ResourceStr](ts-types.md#resourcestr) | No   | Yes | Shortcut key hint.<br>This field is supported only on 2-in-1 devices.<br>Default value: undefined, which means no shortcut key hint is displayed.<br>**Atomic service API:** This API can be used in atomic services since API version 15. |
 
-## EditMenuOptions
+## EditMenuOptions<sup>12+</sup>
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1359,8 +1360,6 @@ Configures the line spacing of text and whether it applies only between lines.
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters** 
 
 | Name| Type                                                        | Read-Only| Optional| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---- | ---------------- |

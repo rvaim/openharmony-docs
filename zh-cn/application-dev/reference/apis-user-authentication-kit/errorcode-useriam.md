@@ -292,7 +292,7 @@ Operation failed because of authToken integrity check failed.
 
 **错误描述**
 
-AuthToken完整性校验失败，表示验证的认证令牌无效或已被篡改。令牌的数字签名或数据完整性校验失败，无法确认令牌的真实性。
+AuthToken完整性校验失败。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌完整性校验失败，令牌可能被篡改或损坏，无法确认令牌的真实性。
 
 **可能原因**
 
@@ -307,7 +307,7 @@ AuthToken完整性校验失败，表示验证的认证令牌无效或已被篡�
 1. 重新发起认证请求，获取系统签发的有效AuthToken。
 2. 确保AuthToken在传输过程中未被修改，使用安全的数据传输方式。
 3. 如果凭据已变更，需重新认证获取新的AuthToken。
-4. 参考[verifyAuthToken](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlverifyauthtoken)接口了解AuthToken校验流程。
+4. 参考[verifyAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlverifyauthtoken)、[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)接口了解AuthToken校验与兑换流程。
 
 ## 12500016 AuthToken过期
 
@@ -317,7 +317,7 @@ Operation failed because of authToken has expired.
 
 **错误描述**
 
-AuthToken已过期，表示认证令牌的签发时间至验证时的时间间隔超过了允许的最大有效时长。
+AuthToken已过期。verifyAuthToken和redeemScheduledAuthToken系统接口错误码。对于verifyAuthToken，AuthToken的签发时间至发起验证时的时间间隔超过传入的最大有效时长（allowableDuration），或当前时间不在定时认证令牌声明的整体有效期内；对于redeemScheduledAuthToken，当前时间不在令牌声明的整体有效期内。
 
 **可能原因**
 
@@ -325,12 +325,14 @@ AuthToken已过期，表示认证令牌的签发时间至验证时的时间间�
 2. AuthToken从签发到使用的时间超过系统设定的最大有效期（24小时）。
 3. 应用在AuthToken即将过期时才发起验证，导致验证时已超时。
 4. 复用AuthToken的最大有效时长参数过短，导致令牌提前过期。原因是AuthToken签发时间为原认证时间，而非当前调用时间。
+5. 验证或兑换定时认证令牌时，当前时间不在令牌声明的整体有效期（[TokenRedemptionSchedule](js-apis-useriam-userauth-sys.md#tokenredemptionschedule)中validStartTime至validEndTime）内。
 
 **处理步骤**
 
 1. 重新发起认证请求，获取新的有效AuthToken。
 2. 在AuthToken签发后24小时内使用，避免延迟导致过期。
 3. 根据业务场景合理设置allowableDuration参数，确保满足业务需求；在复用场景下需注意AuthToken签发时间为原认证时间，应据此合理评估参数取值。
+4. 检查定时认证令牌的兑换计划（schedules）配置，确认当前时间处于整体有效期内，并在有效期内完成兑换或验证。
 
 ## 12500017 复用身份认证结果失败
 
@@ -357,6 +359,67 @@ Failed to reuse authentication result.
 2. 检查reuseUnlockResult参数配置是否正确，包括reuseMode和reuseDuration。
 3. 如果需要复用认证结果，确保在有效时长内发起请求（最长5分钟）。
 4. 参考[认证结果复用](js-apis-useriam-userauth.md#reuseunlockresult12)了解复用机制和条件，选择合适的ReuseMode，设置合理的有效时长。
+
+## 12500018 当前时间不在定时认证令牌的兑换窗口内
+
+**错误信息**
+
+Current time is not within any schedule window.
+
+**错误描述**
+
+兑换定时认证令牌失败，表示兑换操作发生在令牌声明的兑换计划窗口之外。兑换窗口由令牌兑换计划（schedules）中的整体有效期及周期性兑换窗口配置计算得出。
+
+**可能原因**
+
+1. 调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换定时认证令牌时，当前时间不在令牌声明的兑换计划窗口内。
+2. 令牌声明的兑换计划配置错误，如validStartTime、validEndTime或windowConfig设置不符合预期。
+
+**处理步骤**
+
+1. 检查定时认证令牌的兑换计划（schedules）配置，确认当前时间处于某个兑换窗口内。
+2. 在兑换窗口内重新调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换令牌。
+3. 参考[TokenRedemptionSchedule](js-apis-useriam-userauth-sys.md#tokenredemptionschedule)了解兑换计划的窗口计算规则。
+
+## 12500019 令牌绑定的凭据已删除
+
+**错误信息**
+
+The credential bound to the token is deleted.
+
+**错误描述**
+
+表示认证令牌绑定的凭据已被删除或变更，令牌绑定的凭据信息与当前已录入的凭据不再匹配，导致令牌无法通过校验。
+
+**可能原因**
+
+1. 认证令牌绑定的凭据（如人脸、指纹）在认证后被用户删除。
+2. 凭据被重新录入，导致令牌绑定的凭据信息与当前凭据不匹配。
+
+**处理步骤**
+
+1. 重新发起认证请求，获取绑定当前有效凭据的新AuthToken。
+2. 如果凭据被误删除，引导用户重新录入凭据后再发起认证。
+3. 参考[verifyAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlverifyauthtoken)了解AuthToken校验流程。
+
+## 12500020 兑换调用者与认证调用者不一致
+
+**错误信息**
+
+The caller of the redemption is different from the caller that performed the token authentication.
+
+**错误描述**
+
+表示兑换定时认证令牌的应用与发起认证获取该令牌的应用不一致。定时认证令牌仅支持由执行认证的调用者兑换，其他应用或用户触发兑换时会兑换失败。
+
+**可能原因**
+
+调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换定时认证令牌的应用，与发起认证获取定时认证令牌的应用不是同一个应用。
+
+**处理步骤**
+
+1. 确保由发起认证的同一个应用调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换令牌。
+2. 如果业务上确需跨应用兑换，应在发起认证的应用内完成兑换后，再将兑换得到的实时认证令牌传递给其他应用使用。
 
 ## 12700001 人脸服务不可用
 

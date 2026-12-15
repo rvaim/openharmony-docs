@@ -79,12 +79,15 @@
 | setResult              | 支持，可通过set failed或cancel来阻止拖拽发起 | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd  | 支持，作为最终结果传递给onDragEnd |
 | setDataLoadParams      | 支持 |—|—|—|—|
 | behavior               |—| 支持 | 支持 | 支持 | 支持 |
+| setDragWindowVisible   | 支持，设置为false时拖拽发起跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示 | 支持 | 支持 | 不生效 | 不生效 |
 
 ## 拖拽背板图
 
 在拖拽移动过程中显示的背板图并非组件本身，而是表示用户拖动的数据，开发者可将其设定为任意可显示的图像。具体而言，onDragStart回调中返回的[CustomBuilder](../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8)或[DragItemInfo](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo)的pixelMap字段可以用于设置拖拽移动过程中的背板图，而浮起图则默认采用组件本身的截图。[dragPreview](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#dragpreview11)属性中设定的CustomBuilder或DragItemInfo的pixelMap字段可以用于配置浮起和拖拽过程的背板图。若开发者未配置背板图，系统将自动采用组件本身的截图作为拖拽和浮起时的背板图。
 
 拖拽背板图当前支持设置透明度、圆角、阴影和模糊，具体用法见[拖拽控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md)。
+
+拖拽过程中，还可以通过[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)的[setDragWindowVisible()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdragwindowvisible)接口控制拖拽背板的显示与隐藏，详见[拖拽背板显隐控制](#拖拽背板显隐控制)。
 
 ![pixelMap](figures/pixelMap.png)
 
@@ -101,7 +104,7 @@
 
 1. 组件使能拖拽。
 
-   设置draggable属性为true，并配置onDragStart回调函数。在回调函数中，可通过UDMF（用户数据管理框架）设置拖拽的数据，并返回自定义的拖拽背景图像。
+   设置draggable属性为true，并配置onDragStart回调函数。在回调函数中，可通过UDMF（统一数据管理框架）设置拖拽的数据，并返回自定义的拖拽背景图像。
 
    <!-- @[module_draggable_head](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DefaultDrag.ets) -->
    
@@ -321,177 +324,6 @@
      }
    })
    ```
-
-**完整示例：**
-
-<!-- @[default_drag](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DefaultDrag.ets) --> 
-
-``` TypeScript
-import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { image } from '@kit.ImageKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-const DOMAIN = 0x0000;
-const TAG = 'DefaultDragError: ';
-
-@Entry
-@Component
-export struct DefaultDrag {
-  @State targetImage: string = '';
-  @State imageWidth: number = 100;
-  @State imageHeight: number = 100;
-  @State imgState: Visibility = Visibility.Visible;
-  @State pixmap: image.PixelMap | undefined = undefined;
-
-  @Builder
-  pixelMapBuilder() {
-    Column() {
-      // 请将$r('app.media.startIcon')替换为实际资源文件
-      Image($r('app.media.startIcon'))
-        .width(120)
-        .height(120)
-        // ...
-    }
-  }
-
-  getDataFromUdmfRetry(event: DragEvent, callback: (data: DragEvent) => void) {
-    try {
-      let data: UnifiedData = event.getData();
-      if (!data) {
-        return false;
-      }
-      let records: unifiedDataChannel.UnifiedRecord[] = data.getRecords();
-      if (!records || records.length <= 0) {
-        return false;
-      }
-      callback(event);
-      return true;
-    } catch (e) {
-      hilog.error(DOMAIN, TAG, `${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
-      return false;
-    }
-  }
-
-  getDataFromUdmf(event: DragEvent, callback: (data: DragEvent) => void) {
-    if (this.getDataFromUdmfRetry(event, callback)) {
-      return;
-    }
-    setTimeout(() => {
-      this.getDataFromUdmfRetry(event, callback);
-    }, 1500);
-  }
-
-  // 调用componentSnapshot中的createFromBuilder接口截取自定义builder的截图
-  private getComponentSnapshot(): void {
-    this.getUIContext().getComponentSnapshot().createFromBuilder(() => {
-      this.pixelMapBuilder();
-    },
-      (error: Error, pixmap: image.PixelMap) => {
-        if (error) {
-          hilog.error(DOMAIN, TAG, '%{public}s', JSON.stringify(error));
-          return;
-        }
-        this.pixmap = pixmap;
-      });
-  }
-
-  build() {
-    // ...
-        Row() {
-          Column() {
-            Text('start Drag')
-              .fontSize(18)
-              .width('100%')
-              .height(40)
-              .margin(10)
-              .backgroundColor('#008888')
-            Row() {
-              // 请将$r('app.media.app_icon')替换为实际资源文件
-              Image($r('app.media.app_icon'))
-                .width(100)
-                .height(100)
-                .draggable(true)
-                .margin({ left: 15 })
-                .visibility(this.imgState)
-                // 绑定平行手势，可同时触发应用自定义长按手势
-                .parallelGesture(LongPressGesture().onAction(() => {
-                  this.getUIContext()
-                    .getPromptAction()
-                    .showToast({ duration: 100, message: 'Long press gesture trigger' });
-                }))
-                .onDragStart((event) => {
-                  let data: unifiedDataChannel.Image = new unifiedDataChannel.Image();
-                  // 'resources/base/media/app_icon.png'需要替换为开发者所需的图像资源文件
-                  data.imageUri = 'resources/base/media/app_icon.png';
-                  let unifiedData = new unifiedDataChannel.UnifiedData(data);
-                  event.setData(unifiedData);
-
-                  let dragItemInfo: DragItemInfo = {
-                    pixelMap: this.pixmap,
-                    extraInfo: 'this is extraInfo',
-                  };
-                  // onDragStart回调函数中返回自定义拖拽背板图
-                  return dragItemInfo;
-                })
-                // 提前准备拖拽自定义背板图
-                .onPreDrag((preDragStatus: PreDragStatus) => {
-                  if (preDragStatus == PreDragStatus.ACTION_DETECTING_STATUS) {
-                    this.getComponentSnapshot();
-                  }
-                })
-                .onDragEnd((event) => {
-                  // onDragEnd里取到的result值在接收方onDrop设置
-                  if (event.getResult() === DragResult.DRAG_SUCCESSFUL) {
-                    this.getUIContext().getPromptAction().showToast({ duration: 100, message: 'Drag Success' });
-                  } else if (event.getResult() === DragResult.DRAG_FAILED) {
-                    this.getUIContext().getPromptAction().showToast({ duration: 100, message: 'Drag failed' });
-                  }
-                })
-            }
-
-            Text('Drag Target Area')
-              .fontSize(20)
-              .width('100%')
-              .height(40)
-              .margin(10)
-              .backgroundColor('#008888')
-            Row() {
-              Image(this.targetImage)
-                .width(this.imageWidth)
-                .height(this.imageHeight)
-                .draggable(true)
-                .margin({ left: 15 })
-                .border({ color: Color.Black, width: 1 })// 控制角标显示类型为COPY，即显示加号角标
-                .onDragMove((event) => {
-                  event.setResult(DragResult.DROP_ENABLED);
-                  event.dragBehavior = DragBehavior.COPY;
-                })
-                .allowDrop([uniformTypeDescriptor.UniformDataType.IMAGE])
-                .onDrop((dragEvent?: DragEvent) => {
-                  // 获取拖拽数据
-                  this.getDataFromUdmf((dragEvent as DragEvent), (event: DragEvent) => {
-                    let records: unifiedDataChannel.UnifiedRecord[] = event.getData().getRecords();
-                    let rect: Rectangle = event.getPreviewRect();
-                    this.imageWidth = Number(rect.width);
-                    this.imageHeight = Number(rect.height);
-                    this.targetImage = (records[0] as unifiedDataChannel.Image).imageUri;
-                    this.imgState = Visibility.None;
-                    // 显式设置result为successful，则将该值传递给拖出方的onDragEnd
-                    event.setResult(DragResult.DRAG_SUCCESSFUL);
-                  });
-                })
-            }
-          }
-          .width('100%')
-          .height('100%')
-        }
-        .height('100%')
-      }
-      
-      // ...
-}
-```
 
 ![commonDrag](figures/commonDrag.gif)
 
@@ -962,6 +794,95 @@ export struct DropAnimationExample {
 
 ![executeDropAnimation](figures/executeDropAnimation.gif)
 
+### 拖拽背板显隐控制
+
+从API版本26.1.0开始，ArkUI提供了[setDragWindowVisible()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdragwindowvisible)接口，用于开发者在拖拽过程中动态控制拖拽背板的显示与隐藏。典型应用场景：拖拽移动过程中需要突出显示目标区域而非背板本身、基于移动到的目标区域开发者隐藏背板后自定义拖拽视觉效果等。
+
+该接口需在[onDragStart()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)、[onDragEnter()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragenter)、[onDragMove()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragmove)回调中调用，使用方法及效果如下：
+
+1. 在拖出组件的onDragStart()回调中调用setDragWindowVisible(false)后，发起拖拽会跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示，拖拽点位于该组件范围期间保持隐藏，离开该组件范围自动恢复显示。
+
+2. 目标组件在onDragEnter()或onDragMove()回调中调用setDragWindowVisible(false)后，拖拽背板会立即隐藏，拖拽点位于该组件范围时保持隐藏，离开该组件范围或拖拽结束、取消时，拖拽背板自动恢复显示。
+
+3. 拖拽过程中调用setDragWindowVisible(true)可立即恢复拖拽背板显示，典型使用场景：隐藏背板后需要重新显示背板以辅助定位。
+
+以下示例实现在拖拽发起时隐藏拖拽背板，拖入目标组件范围后再次隐藏，离开目标组件范围后自动恢复显示。具体步骤如下：
+
+1. 拖出组件设置。
+
+   通过draggable()属性使能拖拽，并配置[onDragStart()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)回调函数。在回调中调用setDragWindowVisible(false)接口隐藏拖拽背板。拖出时可通过[setData()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdata10)接口设置拖拽的数据。
+
+   <!-- @[drag_backplane_visible_head](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets) -->
+   
+   ``` TypeScript
+   import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
+   ```
+
+   <!-- @[drag_backplane_visible_source](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets) -->
+   
+   ``` TypeScript
+   Column() {
+     Text('拖拽源')
+       .fontWeight(FontWeight.Medium)
+   }
+     .width(140)
+     .height(90)
+     .backgroundColor('rgb(240,250,255)')
+     .border({ color: Color.Black, width: 1 })
+     .justifyContent(FlexAlign.Center)
+     .draggable(true)
+     .onDragStart((event: DragEvent) => {
+       // 拖拽发起时隐藏拖拽背板：跳过过渡动效，拖拽背板从第0帧开始不显示
+       event.setDragWindowVisible(false);
+       let plainText: unifiedDataChannel.PlainText = new unifiedDataChannel.PlainText();
+       plainText.textContent = 'drag backplane visible test data';
+       event.setData(new unifiedDataChannel.UnifiedData(plainText));
+       this.statusText = '状态：拖拽发起，拖拽背板已隐藏';
+     })
+   ```
+
+2. 目标组件设置。
+
+   配置allowDrop()属性与onDragEnter()、onDragLeave()、onDrop()回调函数。拖拽点进入目标组件范围时调用setDragWindowVisible(false)，拖拽背板立即隐藏；拖拽点离开该组件范围后，拖拽背板自动恢复显示；拖拽结束时，拖拽背板恢复显示。
+
+   > **说明：**
+   >
+   > * 在[onDragLeave](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragleave)、[onDrop](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondrop)回调中调用该接口不生效。
+   >
+   > * 隐藏拖拽背板仅影响背板的视觉显示，不影响拖拽事件分发和数据传输。
+   >
+   > * 开发者未调用该接口设置是否可见时，系统默认显示拖拽背板。
+
+   <!-- @[drag_backplane_visible_target](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets) -->
+   
+   ``` TypeScript
+   Column() {
+     Text('拖拽目标')
+       .fontWeight(FontWeight.Medium)
+   }
+     .width('100%')
+     .height(120)
+     .backgroundColor('#DCDCDC')
+     .border({ color: Color.Black, width: 1 })
+     .justifyContent(FlexAlign.Center)
+     .allowDrop([uniformTypeDescriptor.UniformDataType.TEXT])
+     .onDragEnter((event: DragEvent) => {
+       // 拖拽点进入目标组件范围，拖拽背板立即隐藏
+       event.setDragWindowVisible(false);
+       this.statusText = '状态：拖入目标区域，拖拽背板已隐藏';
+     })
+     .onDragLeave(() => {
+       // 拖拽点离开目标组件范围，拖拽背板自动恢复显示
+       this.statusText = '状态：离开目标区域，拖拽背板已恢复显示';
+     })
+     .onDrop(() => {
+       // 拖拽结束，拖拽背板恢复显示
+       this.statusText = '状态：拖拽结束，拖拽背板已恢复显示';
+     })
+   ```
+
+   ![dragbackplane-visible](figures/dragbackplane-visible.gif)
+
 ### 处理大批量数据
 
 当多选拖拽的数量较多或者拖拽数据量较大时，在拖拽过程中统一处理数据可能会影响拖拽功能的体验。以下以Grid组件为例，详细介绍在大批量数据拖拽过程中数据的推荐处理方式，以及在开发中需要注意的事项。本示例中使用的主动阻塞拖拽能力从API version 18开始支持。
@@ -1272,6 +1193,165 @@ struct GridEts {
 
 ![patchDataProcess](figures/patchDataProcess.gif)
 
+### 虚拟文件拖拽
+
+从API版本26.1.0开始，支持通过[FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15)提供虚拟文件拖拽能力。网络文件尚未完整下载、压缩包内文件尚未解压时，起拖方可以先提供文件信息，在落入方读取时提供文件内容。
+
+以下以拖拽文件或目录为例，介绍虚拟文件拖拽的实现步骤。
+
+1. 定义虚拟文件和回调。
+
+   通过[VirtualFileItem](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#virtualfileitem)描述文件，通过[VirtualDirItem](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#virtualdiritem)描述目录。size为准确的字节数，modifyTime为毫秒时间戳；文件名不包含路径分隔符，目录层级通过subItems表示。
+
+   创建[VirtualFileInfo](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#virtualfileinfo)对象，设置根节点itemInfo和读取回调onRead。根据需要设置元数据回调onStat和取消回调onCancel。示例中的VirtualFileProvider根据文件id查找数据源，按需提供内存内容或解压后的文件内容。
+
+   <!-- @[virtual_drag_js_provider](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/model/VirtualFileProvider.ets) -->
+   
+   ``` TypeScript
+   // 创建文件树及内容回调，供FileUri.virtualEntry使用。
+   public createVirtualEntry(): uniformDataStruct.VirtualFileInfo {
+     const rootItem: uniformDataStruct.VirtualItemType | undefined = this.rootItem;
+     if (!rootItem) {
+       throw new Error('Prepare a file before dragging');
+     }
+     return {
+       // itemInfo是根文件或根目录；目录通过subItems描述子节点。
+       itemInfo: rootItem,
+       // 可选：按文件id返回文件信息。
+       onStat: async (id: string): Promise<uniformDataStruct.VirtualFileItem> => this.getSourceFile(id).metadata,
+       // 必选：从offset开始提供最多length字节；失败时抛出异常。
+       onRead: async (id: string, offset: number, length: number): Promise<Uint8Array> => {
+         const file: SourceFile = this.getSourceFile(id);
+         if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isInteger(length) ||
+           length <= 0 || length > MAX_READ_LENGTH) {
+           throw new Error('Invalid read parameters');
+         }
+         const count: number = Math.min(length, Math.max(0, file.metadata.size - offset));
+         if (count === 0) {
+           return new Uint8Array(0); // offset已到文件末尾。
+         }
+         if (file.archivePath.length > 0) {
+           return this.readArchive(file, offset, count);
+         }
+         return file.content.slice(offset, offset + count);
+       },
+       // 可选：取消对应id当前待处理的任务。
+       onCancel: async (_ids: string[]): Promise<void> => {
+         // 本地读取没有额外的可取消任务。实际提供方可在此停止对应id的待处理任务。
+         // 取消通知不表示永久禁用这些id，也不应影响其后续读取。
+       }
+     };
+   }
+   ```
+
+2. 创建拖拽数据。
+
+   将虚拟文件信息设置到[FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15)，通过[UnifiedRecord](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifiedrecord)和[UnifiedData](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata)创建拖拽数据。示例中的oriUri用于描述起拖方文件；落入方应使用落入事件实际获取的数据中的URI访问文件。
+
+   <!-- @[virtual_drag_js_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   private createDragData(): unifiedDataChannel.UnifiedData {
+     if (!this.provider) {
+       throw new Error('Prepare a file before dragging');
+     }
+     const entry: uniformDataStruct.VirtualFileInfo = this.provider.createVirtualEntry();
+     // oriUri是非空占位URI，不要求文件已存在；落入方使用实际获取的URI。
+     const fileUri: uniformDataStruct.FileUri = {
+       uniformDataType: 'general.file-uri',
+       oriUri: `file:///virtual/${encodeURIComponent(entry.itemInfo.name)}`,
+       fileType: entry.itemInfo.type === 'dir' ? 'general.directory' : 'general.file',
+       virtualEntry: entry
+     };
+     const record: unifiedDataChannel.UnifiedRecord = new unifiedDataChannel.UnifiedRecord(
+       uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
+     return new unifiedDataChannel.UnifiedData(record);
+   }
+   ```
+
+3. 设置起拖数据。
+
+   在onDragStart回调中通过event.setData()设置上述拖拽数据。
+
+   <!-- @[virtual_drag_js_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   .onDragStart((event: DragEvent) => {
+     try {
+       event.setData(this.createDragData());
+     } catch (error) {
+       logSampleError('Set drag data', error as Error);
+       this.getUIContext().getPromptAction().showToast({ message: $r('app.string.drag_failed') });
+     }
+   })
+   ```
+
+4. 配置落入节点。
+
+   设置onDrop回调函数，接收拖拽数据。
+
+   <!-- @[virtual_drag_js_drop_target](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   Text($r('app.string.drop_hint'))
+     .width('100%').height(120)
+     .backgroundColor($r('app.color.drag_drop_background'))
+     .allowDrop([uniformTypeDescriptor.UniformDataType.FILE_URI])
+     .onDrop((event: DragEvent) => { this.receive(event); })
+   ```
+
+5. 获取文件URI。
+
+   在落入事件中，通过event.getData()取得统一数据，筛选文件记录并返回URI列表。示例只提取URI，文件的读取、复制、保存或打开由业务决定。
+
+   <!-- @[virtual_drag_receive](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/model/DropReceiver.ets) -->
+   
+   ``` TypeScript
+   // 获取落入数据中的文件URI，不读取文件内容。
+   export function getDroppedFileUris(event: DragEvent): string[] {
+     const uris: string[] = [];
+     const records: unifiedDataChannel.UnifiedRecord[] = event.getData().getRecords();
+     for (const record of records) {
+       if (!record.getTypes().includes(uniformTypeDescriptor.UniformDataType.FILE_URI)) {
+         continue;
+       }
+       const entry: uniformDataStruct.FileUri =
+         record.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
+       if (entry.oriUri.length > 0) {
+         uris.push(entry.oriUri);
+       }
+     }
+     if (uris.length === 0) {
+       throw new Error('No file URI received');
+     }
+     return uris;
+   }
+   ```
+
+6. 处理文件URI。
+
+   将获取到的URI列表交给业务处理。获取URI不代表文件内容已经读取或下载完成；需要验证按需提供内容时，可将文件拖到文件管理器等实际读取文件的应用。
+
+   <!-- @[virtual_drag_js_drop_result](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   private receive(event: DragEvent): void {
+     try {
+       this.handleUris(getDroppedFileUris(event));
+       event.setResult(DragResult.DRAG_SUCCESSFUL);
+     } catch (error) {
+       event.setResult(DragResult.DRAG_FAILED);
+       logSampleError('Get dropped URIs', error as Error);
+       this.getUIContext().getPromptAction().showToast({ message: $r('app.string.receive_failed') });
+     }
+   }
+   
+   private handleUris(uris: string[]): void {
+     // 业务可在此根据URI读取、复制或打开文件，示例仅提示已接收。
+     this.getUIContext().getPromptAction().showToast({ message: $r('app.string.uris_received', uris.length) });
+   }
+   ```
+
 
 ## 支持悬停检测
 Spring Loading，即拖拽悬停检测（又叫弹簧加载）是拖拽操作的一项增强功能，允许用户在拖动过程中通过悬停在目标上自动触发视图跳转，提供了使用的便利性。建议在所有支持页面切换的区域均实现该功能。
@@ -1370,7 +1450,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
 
 下面通过实现搜索设备的简单示例来展示如何通过`onDragSpringLoading`实现提醒和视图切换。
 
-1. 准备一些组件
+1. 准备一些组件。
 
    为了简化示例，准备一个可拖出文字的组件以供用户拖出待搜索的文字，并添加一个按钮控件，用于响应Spring Loading来进一步激活视图。被激活的视图通过[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)实现，内部配置有一个输入框控件用于接收拖拽文本，以及一个文本组件用于展示搜索结果。
 
@@ -1404,7 +1484,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    }
    ```
 
-2. 实现SheetBuilder
+2. 实现SheetBuilder。
 
    实现半模态弹框的UI界面。
 
@@ -1438,7 +1518,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    ```
   
 
-3. 为Button控件添加进入和离开的响应
+3. 为Button控件添加进入和离开的响应。
 
    为了达到提醒效果，为目标组件也增加`onDragEnter`和`onDragLeave`的处理。当用户拖拽文字进入到组件范围时，变化背景色，以提醒用户在此处停留。
 
@@ -1456,7 +1536,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
    ```
   
 
-4. 实现Spring Loading响应
+4. 实现Spring Loading响应。
 
    实现一个Spring Loading的响应函数，处理所有状态，如下：
 

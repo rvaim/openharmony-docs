@@ -1669,7 +1669,7 @@ onClientAuthenticationRequest(callback: Callback\<OnClientAuthenticationEvent\>)
 | ------ | ------ | ---- | --------------------- |
 | callback  | Callback\<[OnClientAuthenticationEvent](./arkts-basic-components-web-i.md#onclientauthenticationevent12)\> | 是 | 当需要用户提供的SSL客户端证书时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 安装私有凭证以实现双向认证。
 
@@ -1801,14 +1801,14 @@ struct Index {
         try {
           const data = await bundleManager.getBundleInfoForSelf(bundleFlags)
             .catch((err: BusinessError) => {
-              console.error('getBundleInfoForSelf failed. Cause: %{public}s', err.message);
+              console.error(`getBundleInfoForSelf failed. Cause: ${err.message}`);
               return null;
             });
           this.appUid = data?.appInfo?.uid?.toString() ?? '';
-          console.info('getBundleInfoForSelf successfully. Data: %{public}s', JSON.stringify(data));
+          console.info(`getBundleInfoForSelf successfully. Data: ${JSON.stringify(data)}`);
         } catch (err) {
           let message = (err as BusinessError).message;
-          console.error('getBundleInfoForSelf failed: %{public}s', message);
+          console.error(`getBundleInfoForSelf failed: ${message}`);
         }
 
         // 注：需要在MainAbility.ts文件的onCreate函数里添加GlobalContext.getContext().setObject("AbilityContext", this.context)
@@ -1962,7 +1962,7 @@ onVerifyPin(callback: OnVerifyPinCallback)
 | ------ | ------ | ---- | --------------------- |
 | callback  | [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22) | 是 | 当需要用户进行PIN码认证时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 ```ts
 // xxx.ets
@@ -2427,11 +2427,14 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
   @Component
   struct WebComponent {
     controller: webview.WebviewController = new webview.WebviewController();
+    controller_2: webview.WebviewController = new webview.WebviewController();
     private result: WebContextMenuResult | undefined = undefined;
     private param: WebContextMenuParam | undefined = undefined;
     @State offsetX: number = 0;
     @State offsetY: number = 0;
     @State showMenu: boolean = false;
+    @State showNewMenu: boolean = false;
+    @State url: string = 'https://www.baidu.com';
  
     @Builder
     // 构建自定义菜单及触发功能接口
@@ -2465,9 +2468,55 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
       .width(150)
       .height(450)
     }
+
+    @Builder
+    // 构建自定义菜单及触发功能接口
+    MenuNewBuilder() {
+    // 以垂直列表形式显示的菜单。
+        Menu() {
+          // 展示菜单Menu中具体的item菜单项。
+          MenuItem({
+            content: 'TBD',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.showNewMenu = false;
+          })
+
+          MenuItem({
+            content: 'copyLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.copyLinkToTextMenu();
+            console.info("new isOverTextFragment=" + this.param?.isOverTextFragment());
+            console.info("new getTextFragmentGeneratedLink=" + this.param?.getTextFragmentGeneratedLink());
+            this.showNewMenu = false;
+          })
  
+          MenuItem({
+            content: 'removeLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+              this.result?.removeFragments();
+              console.info("new shouldOfferLinkToText=" + this.param?.shouldOfferLinkToText());
+              this.showNewMenu = false;
+            })
+      }
+      .width(150)
+      .height(450)
+    }
+
     build() {
       Column() {
+        TextArea().onChange((val:string)=>{
+          this.url = val;
+          console.info("onChange url = " + this.url);
+        }).height("5%")
         Web({ src: 'https://www.baidu.com', controller: this.controller })
         // 触发自定义弹窗
           .onContextMenuShow((event) => {
@@ -2477,7 +2526,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
             }
             this.showMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0) - 0, 0);
+            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
             return true;
           })
           .onContextMenuUpdate((menuItemId, options) => {
@@ -2487,7 +2536,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
           })
           .bindPopup(this.showMenu,
             {
-              builder: this.MenuBuilder(),
+              builder: this.MenuBuilder,
               enableArrow: false,
               placement: Placement.LeftTop,
               mask: false,
@@ -2499,6 +2548,49 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
               }
             })
           .height("70%")
+
+        Button("在下面的web loadUrl")
+          .onClick(() => {
+              try {
+                // 点击按钮时，通过loadUrl，跳转到url
+                console.info("loadUrl url = " + this.url);
+                this.controller_2.loadUrl(this.url);
+              } catch (error) {
+                console.error(`ErrorCode: ${error}`);
+              }
+            }).height("5%")
+        Web({ src: this.url, controller: this.controller_2 })
+        // 触发自定义弹窗
+          .onContextMenuShow((event) => {
+            if (event) {
+              this.result = event.result
+              this.param = event.param;
+            }
+
+            this.showNewMenu = true;
+            this.offsetX = 0;
+            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            return true;
+          })
+          .bindPopup(this.showNewMenu,
+            {
+              builder: this.MenuNewBuilder,
+              enableArrow: false,
+              placement: Placement.LeftTop,
+              mask: false,
+              onStateChange: (e) => {
+                if (!e.isVisible) {
+                  this.showNewMenu = false;
+                  this.result!.closeContextMenu();
+                }
+              }
+            })
+          .onContextMenuUpdate((menuItemId, options) => {
+            if (menuItemId === WebContextMenuItemId.MENU_COPY_LINK) {
+              console.info("new onContextMenuUpdate enable = " + options?.enable);
+            }
+          })
+          .height("40%")
       }
     }
   }
@@ -2830,7 +2922,7 @@ onWindowNew(callback: Callback\<OnWindowNewEvent\>)
       Column() {
         Web({ src: $rawfile("window.html"), controller: this.controller })
           .javaScriptAccess(true)
-          // 需要使能multiWindowAccess
+          // 需要使能multiWindowAccess。
           .multiWindowAccess(true)
           .allowWindowOpenMethod(true)
           .onWindowNew((event) => {
@@ -3021,7 +3113,7 @@ Web页面触发window.open(url, name)时，会根据name查找是否存在已绑
             }
           })
           .onActivateContent(() => {
-            // 该Web需要展示到前面，建议应用在这里进行tab或window切换的动作展示此web
+            // 该Web需要展示到前面，建议应用在这里进行tab或window切换的动作展示此web。
             console.info("NewWebViewComp onActivateContent")
           })
       }.height("50%")
@@ -3039,7 +3131,7 @@ Web页面触发window.open(url, name)时，会根据name查找是否存在已绑
         Web({ src: $rawfile("window.html"), controller: this.controller })
           .javaScriptAccess(true)
           .allowWindowOpenMethod(true)
-          // 需要使能multiWindowAccess
+          // 需要使能multiWindowAccess。
           .multiWindowAccess(true)
           .onWindowNew((event) => {
             if (this.dialogController) {
@@ -5088,7 +5180,7 @@ struct WebComponent {
 }
 ```
 
-> **示例说明：**
+> **说明：**
 >
 > 示例中使用的`iframe_error.html`文件与[setErrorPageEnabled](./arkts-apis-webview-WebviewController.md#seterrorpageenabled)示例中相同，需放置在应用资源的`resources/rawfile/`目录下。
 
@@ -5298,11 +5390,11 @@ Web组件检测到白屏时触发此回调。
 
 onMonitoredBlankScreen(callback: OnMonitorBlankScreenCallback)
 
-Web组件检测到白屏时会触发回调。
+Web组件监测到白屏并完成根因归因时会触发回调。
 
 > **说明：**
 >
-> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏检测时，不会触发本回调。
+> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏监控时，不会触发本回调。
 
 **起始版本：** 26.0.1
 
@@ -5314,7 +5406,7 @@ Web组件检测到白屏时会触发回调。
 
 | 参数名        | 类型    | 必填   | 说明          |
 | ---------- | ------- | ---- | ------------- |
-| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 检测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
+| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 监测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
 
 **示例：**
 

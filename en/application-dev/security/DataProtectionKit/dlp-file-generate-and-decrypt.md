@@ -5,11 +5,13 @@
 <!--Designer: @QRF-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=eef9add48dd77c504f78fa94f4924cac143a2e1a translatedAt=2026-10-31T07:07:35.298Z pushedAt=2026-10-31T09:17:30.467Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3df1c4c05f2cd756f18a9ca825c578b714b20766 translatedAt=2026-12-11T08:03:11.982Z pushedAt=2026-12-11T08:12:16.705Z nl=1 -->
 
 ## When to Use
 
 Data Protection Kit provides applications with the capability to generate DLP files from plaintext files and to decrypt DLP files back into the original plaintext files. Applications do not need to define a custom encrypted file format; they only need to use the DLP file generation and decryption capabilities provided by OpenHarmony to protect sensitive files through encryption.
+
+<!--RP1--><!--RP1End-->
 
 ## Development Procedure
 
@@ -31,7 +33,7 @@ Data Protection Kit provides applications with the capability to generate DLP fi
     <!-- @[dlp_generateDlpFileForEnterprise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async generateDlpFileForEnterprise() {
+    async generateDlpFileForEnterpriseExample() {
       let fileName: string = 'test.txt';
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {
@@ -86,8 +88,8 @@ Data Protection Kit provides applications with the capability to generate DLP fi
     <!-- @[dlp_decryptDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async decryptDlpFile() {
-      let fileName = 'test.pptx.dlp';
+    async decryptDlpFileExample() {
+      let fileName = 'test.txt.dlp';
     
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {

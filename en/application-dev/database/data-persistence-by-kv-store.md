@@ -5,7 +5,8 @@
 <!--Designer: @ding_dong_dong-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=986d1cb5e3914fb11967cf9fe6c64e0607e31e45 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+<!-- md-trans-meta sourceCommit=66eb8608b63c912e77ebe7eeb1612cc32157f960 translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
+
 
 ## When to Use
 
@@ -14,9 +15,9 @@ The key-value (KV) database stores data in the form of KV pairs. You can use KV 
 
 ## Constraints
 
-- For each record in a device KV store, the key cannot exceed 896 bytes and the value cannot exceed 4 MB.
+- For each record in a device collaboration database, the key cannot exceed 896 bytes and the value must be less than 4 MB.
 
-- For each record in a single KV store, the key cannot exceed 1 KB and the value cannot exceed 4 MB.
+- For each record in a single-version database, the key cannot exceed 1 KB and the value must be less than 4 MB.
 
 - A maximum of 16 distributed KV stores can be opened simultaneously for an application.
 
@@ -59,7 +60,7 @@ The following are APIs related to the KV store persistence feature. For more API
    const context = EntryAbility.getContext();
    
    // ...
-     public CreateKvManager = (() => {
+     public createKvManager = (() => {
        Logger.info('CreateKvManager start');
        if (typeof (kvManager) === 'undefined') {
          const kvManagerConfig: distributedKVStore.KVManagerConfig = {
@@ -84,7 +85,7 @@ The following are APIs related to the KV store persistence feature. For more API
    <!-- @[kv_store3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public GetKvStore = (() => {
+   public getKvStore = (() => {
      Logger.info('GetKvStore start');
      if (kvManager === undefined) {
        Logger.info('KvManager not initialized');
@@ -144,7 +145,7 @@ The following are APIs related to the KV store persistence feature. For more API
    <!-- @[kv_store12](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public On = (() =>{
+   public on = (() =>{
      Logger.info('On start');
      if(kvStore === undefined) {
        Logger.info('On: kvStore not initialized');
@@ -166,7 +167,7 @@ The following are APIs related to the KV store persistence feature. For more API
    <!-- @[kv_store4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public Put = (() => {
+   public put = (() => {
      Logger.info('Put start');
      if (kvStore === undefined) {
        Logger.info('Put: kvStore not initialized');
@@ -199,7 +200,7 @@ The following are APIs related to the KV store persistence feature. For more API
    <!-- @[kv_store5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public Get = (() => {
+   public get = (() => {
      Logger.info('Get start');
      if (kvStore === undefined) {
        Logger.info('Get: kvStore not initialized');
@@ -226,7 +227,7 @@ The following are APIs related to the KV store persistence feature. For more API
    <!-- @[kv_store6](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public Delete = (() => {
+   public delete = (() => {
      Logger.info('DeleteData start');
      if (kvStore === undefined) {
        Logger.info('DeleteData: kvStore not initialized');
@@ -253,7 +254,7 @@ The following are APIs related to the KV store persistence feature. For more API
     <!-- @[kv_store10](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
     
     ``` TypeScript
-    public CloseKVStore = (()=>{
+    public closeKVStore = (()=>{
       Logger.info('CloseKVStore start');
       if (kvManager === undefined) {
         Logger.info('KvManager not initialized');
@@ -281,7 +282,7 @@ The following are APIs related to the KV store persistence feature. For more API
     <!-- @[kv_store11](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
     
     ``` TypeScript
-    public DeleteKvStore = (()=>{
+    public deleteKVStore = (()=>{
       Logger.info('DeleteKvStore start');
       if (kvManager === undefined) {
         Logger.info('KvManager not initialized');

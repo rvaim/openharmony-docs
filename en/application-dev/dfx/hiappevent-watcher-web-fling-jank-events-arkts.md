@@ -64,7 +64,7 @@ The following walks you through on how to subscribe to the ArkWeb fling jank eve
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.duration=${eventInfo.params['duration']}`);
            // Obtain the ID of the web page where jank occurs.
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.web_id=${eventInfo.params['web_id']}`);
-           // Obtain the maximum duration of frame loss during the fling phase.
+           // Obtain the maximum duration of frame drops during the fling phase.
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.max_app_frame_time=${eventInfo.params['max_app_frame_time']}`);
            const webId: number = eventInfo.params['web_id'];
            //webIdToUrlMap is a defined variable that maps webId to URL, used to query the web page where frame drops occur by the web_id obtained from the system side.
@@ -77,7 +77,7 @@ The following walks you through on how to subscribe to the ArkWeb fling jank eve
    });
    ```
 
-3. Add the **ArkWebPage.ets** file to the **entry/src/main/ets/pages** directory of the project, load the web page under **build**, and periodically deliver time-consuming tasks to block the application main thread and trigger frame loss. The sample code is as follows:
+3. Add the **ArkWebPage.ets** file to the **entry/src/main/ets/pages** directory of the project, load the web page under **build**, and periodically deliver time-consuming tasks to block the application main thread and trigger frame drops. The sample code is as follows:
 
    <!-- @[ArkWeb_Fling_Jank_Page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/ArkWebPage.ets) -->
 

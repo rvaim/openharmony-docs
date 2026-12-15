@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=65945a7a0f4fc96eaefe48f50def3bda3f01bc0a translatedAt=2026-10-30T03:33:51.318Z pushedAt=2026-10-30T06:56:19.277Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:27:10.601Z pushedAt=2026-12-10T03:32:39.031Z nl=1 -->
 
 This topic uses RSA, ECC, and SM2 as an example to describe how to convert binary data into an asymmetric key pair (**OH_CryptoKeyPair**). That is, convert a piece of external or internal binary data into a **KeyPair** object for subsequent operations, such as encryption and decryption.
 
@@ -31,11 +31,11 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
 
    The public key and private key can be passed separately. In this example, the public key is passed.
 
-2. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'RSA1024'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) object for a 1024-bit RSA key with two primes.
+2. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'RSA1024'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) object for a 1024-bit RSA key with two primes.
 
    When generating an RSA asymmetric key, the default number of primes is 2.
 
-3. Call [OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) to convert the binary data into an asymmetric key pair (**OH_CryptoKeyPair**).
+3. Call [OH_CryptoAsymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) to convert the binary data into an asymmetric key pair (**OH_CryptoKeyPair**).
 
 - Example: Convert binary data into an RSA key pair.
 
@@ -46,7 +46,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
   #include "CryptoArchitectureKit/crypto_asym_key.h"
   #include "file.h"
   
-  OH_Crypto_ErrCode doTestDataConvertAsymKey()
+  OH_Crypto_ErrCode DoTestDataConvertAsymKey()
   {
       OH_CryptoAsymKeyGenerator *ctx = nullptr;
       OH_Crypto_ErrCode ret;
@@ -89,9 +89,9 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
 
    The public key and private key can be passed separately. In this example, the public key and private key are passed.
 
-2. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'ECC256'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) object for a 256-bit ECC key.
+2. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'ECC256'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) object for a 256-bit ECC key.
 
-3. Call [OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) to convert the binary data into an asymmetric key pair (**OH_CryptoKeyPair**).
+3. Call [OH_CryptoAsymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) to convert the binary data into an asymmetric key pair (**OH_CryptoKeyPair**).
 
 - Example: Convert binary data into an ECC key pair.
 
@@ -102,7 +102,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
   #include "CryptoArchitectureKit/crypto_asym_key.h"
   #include "file.h"
   
-  OH_Crypto_ErrCode doAsymEccConvert()
+  OH_Crypto_ErrCode DoAsymEccConvert()
   {
       OH_CryptoAsymKeyGenerator *ctx = nullptr;
       OH_Crypto_ErrCode ret;
@@ -146,9 +146,9 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
 
    The public key and private key can be passed separately. In this example, the public key and private key are passed.
 
-2. Call [OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'SM2_256'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) object for a 256-bit SM2 key.
+2. Call [OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create) with the string parameter **'SM2_256'** to create an asymmetric key generator (**OH_CryptoAsymKeyGenerator**) object for a 256-bit SM2 key.
 
-3. Call [OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) to convert the binary data into an asymmetric key pair (**OH_CryptoKeyPair**).
+3. Call [OH_CryptoAsymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) to pass in the public key binary and private key binary and generate an asymmetric key pair (**OH_CryptoKeyPair**).
 
 - The following uses the generation of an SM2 key pair as an example:
 
@@ -159,7 +159,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
   #include "CryptoArchitectureKit/crypto_asym_key.h"
   #include "file.h"
   
-  OH_Crypto_ErrCode doAsymSm2Convert()
+  OH_Crypto_ErrCode DoAsymSm2Convert()
   {
       OH_CryptoAsymKeyGenerator *ctx = nullptr;
       OH_CryptoKeyPair *dupKeyPair = nullptr;

@@ -38,7 +38,7 @@
                jsoncpp:    //  放置jsoncpp关联三方库的文件夹
            - types:
                libentry:
-                 - index.d.ts
+                 - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
@@ -52,10 +52,9 @@
 
 3. 编辑工程中的“entry > src > main > cpp > CMakeLists.txt”文件，添加源文件及动态库。
 
-   ```cmake
-   add_library(entry SHARED napi_init.cpp)
-   # 新增动态库依赖libhiappevent_ndk.z.so和libhilog_ndk.z.so(日志输出)
-   target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libhiappevent_ndk.z.so)
+   <!-- @[eventsub_cmake_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` Text
    set(GZ_FILE "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/src/jsoncpp-1.9.6.tar.gz")
    set(DEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../build")
    # 检查是否存在entry/build目录
@@ -63,7 +62,10 @@
    # 解压jsoncpp-1.9.6.tar.gz到entry/build，得到jsoncpp头文件的目录
    execute_process(COMMAND tar -xzf ${GZ_FILE} -C ${DEST_DIR}
        WORKING_DIRECTORY ${DEST_DIR})
-
+   
+   add_library(entry SHARED napi_init.cpp)
+   # 新增动态库依赖libhiappevent_ndk.z.so和libhilog_ndk.z.so(日志输出)
+   target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libhiappevent_ndk.z.so)
    # 新增三方库依赖libjsoncpp.so(解析订阅事件中的json字符串)
    target_link_libraries(entry PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/${OHOS_ARCH}/lib/libjsoncpp.so)
    target_include_directories(entry PRIVATE ${DEST_DIR}/jsoncpp-1.9.6/include/json)
@@ -93,7 +95,7 @@
     
     ``` C++
     // 定义一个变量，用来缓存创建的观察者的指针。
-    static HiAppEvent_Watcher *systeMainThreadJankEventWatcher;
+    static HiAppEvent_Watcher *systemMainThreadJankEventWatcher;
     
     static void HandleMainThreadJankEventInfo(const struct HiAppEvent_AppEventInfo &appEventInfos)
     {
@@ -146,15 +148,15 @@
     {
         OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent MainThreadJank RegisterMainThreadJankWatcher");
         // 开发者自定义观察者名称，系统根据不同的名称来识别不同的观察者。
-        systeMainThreadJankEventWatcher = OH_HiAppEvent_CreateWatcher("MainThreadJankReceiverWatcher");
+        systemMainThreadJankEventWatcher = OH_HiAppEvent_CreateWatcher("MainThreadJankReceiverWatcher");
         // 设置订阅的事件为EVENT_MAIN_THREAD_JANK。
         const char *names[] = {EVENT_MAIN_THREAD_JANK};
         // 开发者订阅感兴趣的事件，此处订阅了系统事件。
-        OH_HiAppEvent_SetAppEventFilter(systeMainThreadJankEventWatcher, DOMAIN_OS, 0, names, 1);
+        OH_HiAppEvent_SetAppEventFilter(systemMainThreadJankEventWatcher, DOMAIN_OS, 0, names, 1);
         // 开发者设置已实现的回调函数，观察者接收到事件后会立即触发OnMainThreadJankReceive回调。
-        OH_HiAppEvent_SetWatcherOnReceive(systeMainThreadJankEventWatcher, OnMainThreadJankReceive);
+        OH_HiAppEvent_SetWatcherOnReceive(systemMainThreadJankEventWatcher, OnMainThreadJankReceive);
         // 使观察者开始监听订阅的事件。
-        OH_HiAppEvent_AddWatcher(systeMainThreadJankEventWatcher);
+        OH_HiAppEvent_AddWatcher(systemMainThreadJankEventWatcher);
         return {};
     }
     ```
@@ -163,11 +165,20 @@
 
    编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，将RegisterMainThreadJankWatcher注册为ArkTS接口：
 
-   <!-- @[MainThreadJank_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
+   <!-- @[MainThreadJank_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->  
    
    ``` C++
-   { "RegisterMainThreadJankWatcher", nullptr, RegisterMainThreadJankWatcher, nullptr, nullptr, nullptr,
-       napi_default, nullptr },
+   static napi_value Init(napi_env env, napi_value exports)
+   {
+       napi_property_descriptor desc[] = {
+           // ...
+           { "RegisterMainThreadJankWatcher", nullptr, RegisterMainThreadJankWatcher, nullptr, nullptr, nullptr,
+               napi_default, nullptr },
+           // ...
+       };
+       napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+       return exports;
+   }
    ```
 
    编辑工程中的“entry > src > main > cpp > types > libentry > Index.d.ts”文件，定义ArkTS接口：
@@ -247,11 +258,10 @@
     <!-- @[MainThreadJankEvent_RemoveWatcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
     ``` C++
-    static napi_value RemoveWatcher(napi_env env, napi_callback_info info)
+    static napi_value RemoveMainThreadJankWatcher(napi_env env, napi_callback_info info)
     {
         // 使观察者停止监听事件
-        // ...
-        OH_HiAppEvent_RemoveWatcher(systeMainThreadJankEventWatcher);
+        OH_HiAppEvent_RemoveWatcher(systemMainThreadJankEventWatcher);
         return {};
     }
     ```
@@ -261,12 +271,11 @@
     <!-- @[MainThreadJankEvent_DestroyWatcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
     ``` C++
-    static napi_value DestroyWatcher(napi_env env, napi_callback_info info)
+    static napi_value DestroyMainThreadJankWatcher(napi_env env, napi_callback_info info)
     {
-        // 销毁创建的观察者，并置eventWatcher为nullptr。
-        // ...
-        OH_HiAppEvent_DestroyWatcher(systeMainThreadJankEventWatcher);
-        systeMainThreadJankEventWatcher = nullptr;
+        // 销毁创建的观察者，并置systemMainThreadJankEventWatcher为nullptr。
+        OH_HiAppEvent_DestroyWatcher(systemMainThreadJankEventWatcher);
+        systemMainThreadJankEventWatcher = nullptr;
         return {};
     }
     ```

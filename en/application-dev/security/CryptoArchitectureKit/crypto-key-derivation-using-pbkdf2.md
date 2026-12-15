@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e7554d4fdf6804e9d8e84917f943d2f09e968e66 translatedAt=2026-11-13T12:33:55.599Z pushedAt=2026-11-16T02:06:53.441Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:55:34.373Z pushedAt=2026-12-10T03:37:51.575Z nl=1 -->
 
 For details about the corresponding algorithm specifications, see [PBKDF2](crypto-key-derivation-overview.md#pbkdf2).
 
@@ -24,9 +24,9 @@ For details about the corresponding algorithm specifications, see [PBKDF2](crypt
    - **iterations**: number of iterations. The value must be a positive integer.
    - **keySize**: length of the key to derive, in bytes. The value must be a positive integer.
 
-2. Call [cryptoFramework.createKdf](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter **'PBKDF2|SHA256'** to create a **Kdf** object. The key derivation algorithm is **PBKDF2**, and HMAC algorithm is **SHA256**.
+2. Call [cryptoFramework.createKdf()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter **'PBKDF2|SHA256'** to create a **Kdf** object. The key derivation algorithm is **PBKDF2**, and HMAC algorithm is **SHA256**.
 
-3. Call [Kdf.generateSecret](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **PBKDF2Spec** object to generate a derived key.
+3. Call [Kdf.generateSecret()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **PBKDF2Spec** object to generate a derived key.
 
    The following table lists how **Kdf.generateSecret** delivers the return value.
 
@@ -59,6 +59,7 @@ For details about the corresponding algorithm specifications, see [PBKDF2](crypt
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -72,21 +73,23 @@ For details about the corresponding algorithm specifications, see [PBKDF2](crypt
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   
-  function kdfPromise() {
-    let spec: cryptoFramework.PBKDF2Spec = {
-      algName: 'PBKDF2',
-      password: '123456',
-      salt: new Uint8Array(16),
-      iterations: 10000,
-      keySize: 32
-    };
-    let kdf = cryptoFramework.createKdf('PBKDF2|SHA256');
-    let kdfPromise = kdf.generateSecret(spec);
-    kdfPromise.then((secret) => {
+  async function kdfPromise() {
+    try {
+      let spec: cryptoFramework.PBKDF2Spec = {
+        algName: 'PBKDF2',
+        password: '123456',
+        salt: new Uint8Array(16),
+        iterations: 10000,
+        keySize: 32
+      };
+      let kdf = cryptoFramework.createKdf('PBKDF2|SHA256');
+      let secret = await kdf.generateSecret(spec);
       console.info('key derivation output: ' + secret.data);
-    }).catch((error: BusinessError) => {
-      console.error(`key derivation failed: errCode: ${error.code}, message: ${error.message}`);
-    });
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`key derivation failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
+    }
   }
   ```
 
@@ -113,6 +116,7 @@ For details about the corresponding algorithm specifications, see [PBKDF2](crypt
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

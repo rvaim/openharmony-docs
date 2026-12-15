@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=b5b6b01d9a6d838f0233eb9681dbc03ce52a038e translatedAt=2026-08-26T04:41:23.276Z pushedAt=2026-08-28T08:02:13.756Z -->
+<!-- md-trans-meta sourceCommit=f8a682fec17ba3b5405d09be7089a3f61d742fb5 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Supported since API version 20, interactive widgets provide animation capabilities such as overflow animations, rich information notifications, and shallow interactions, greatly enhancing user experience.
 
@@ -15,7 +15,7 @@ There are two types of interactive widgets: fun-based widget and scene-based wid
 
 ### Fun-based Widget
 
-Users can tap a fun-based widget to play mini games. Currently, this feature can be developed only based on quick games. For details, see [Developing a Fun-based Widget](arkts-ui-liveform-funinteraction-development.md).
+Users can tap a fun-based widget to play a mini game. Currently, you can develop this feature only using innovative interactive widgets. For details, see [Developing a Fun-based Widget](arkts-ui-liveform-funinteraction-development.md).
 
 **Figure 1** Example of a fun-based widget
 

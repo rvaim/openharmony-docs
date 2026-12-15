@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e7554d4fdf6804e9d8e84917f943d2f09e968e66 translatedAt=2026-11-13T12:33:44.533Z pushedAt=2026-11-16T02:06:53.439Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:54:45.525Z pushedAt=2026-12-10T03:37:49.163Z nl=1 -->
 
 For details about the corresponding algorithm specifications, see [HKDF](crypto-key-derivation-overview.md#hkdf).
 
@@ -21,12 +21,12 @@ For details about the corresponding algorithm specifications, see [HKDF](crypto-
       If the string type is used, pass in the data used for key derivation instead of the string type such as HexString or Base64. In addition, ensure that the string is encoded in UTF-8 format. Otherwise, the derived key may be different from what you expected.
   
    - **salt**: salt value.
-   - **info**: optional context and app-related information, which can be empty and is used to expand short keys.
+   - **info**: optional context and application-specific information. It can be empty but must be passed, and is used to expand a short key.
    - **keySize**: length of the key to derive, in bytes. The value must be a positive integer.
 
-2. Call [cryptoFramework.createKdf](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter `'HKDF|SHA256|EXTRACT_AND_EXPAND'` to create a key derivation function object (Kdf). The key derivation algorithm is HKDF, the HMAC digest algorithm is SHA256, and the mode is extract and expand.
+2. Call [cryptoFramework.createKdf()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter `'HKDF|SHA256|EXTRACT_AND_EXPAND'` to create a key derivation function object (Kdf). The key derivation algorithm is HKDF, the HMAC digest algorithm is SHA256, and the mode is extract and expand.
 
-3. Call [Kdf.generateSecret](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **HKDFSpec** object to generate a derived key.
+3. Call [Kdf.generateSecret()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **HKDFSpec** object to generate a derived key.
 
    The following table lists how **Kdf.generateSecret** delivers the return value.
 
@@ -64,6 +64,7 @@ For details about the corresponding algorithm specifications, see [HKDF](crypto-
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -78,24 +79,26 @@ For details about the corresponding algorithm specifications, see [HKDF](crypto-
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
   
-  function kdfPromise() {
-    let keyData = new Uint8Array(buffer.from('012345678901234567890123456789', 'utf-8').buffer);
-    let saltData = new Uint8Array(buffer.from('0123456789', 'utf-8').buffer);
-    let infoData = new Uint8Array(buffer.from('infostring', 'utf-8').buffer);
-    let spec: cryptoFramework.HKDFSpec = {
-      algName: 'HKDF',
-      key: keyData,
-      salt: saltData,
-      info: infoData,
-      keySize: 32
-    };
-    let kdf = cryptoFramework.createKdf('HKDF|SHA256|EXTRACT_AND_EXPAND');
-    let kdfPromise = kdf.generateSecret(spec);
-    kdfPromise.then((secret) => {
+  async function kdfPromise() {
+    try {
+      let keyData = new Uint8Array(buffer.from('012345678901234567890123456789', 'utf-8').buffer);
+      let saltData = new Uint8Array(buffer.from('0123456789', 'utf-8').buffer);
+      let infoData = new Uint8Array(buffer.from('infostring', 'utf-8').buffer);
+      let spec: cryptoFramework.HKDFSpec = {
+        algName: 'HKDF',
+        key: keyData,
+        salt: saltData,
+        info: infoData,
+        keySize: 32
+      };
+      let kdf = cryptoFramework.createKdf('HKDF|SHA256|EXTRACT_AND_EXPAND');
+      let secret = await kdf.generateSecret(spec);
       console.info('key derivation output: ' + secret.data);
-    }).catch((error: BusinessError) => {
-      console.error(`key derivation failed: errCode: ${error.code}, message: ${error.message}`);
-    });
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`key derivation failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
+    }
   }
   ```
 
@@ -127,6 +130,7 @@ For details about the corresponding algorithm specifications, see [HKDF](crypto-
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

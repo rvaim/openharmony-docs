@@ -640,7 +640,7 @@ try {
 
 setLocalHotaDomain(domain: string): void
 
-设置设备本机HOTA（Huawei Over-the-Air）域名。设置成功后，系统将使用指定的HOTA域名进行升级。适用于企业内网升级场景，帮助企业管理员指定设备本机HOTA域名，使设备能够从企业指定的升级服务器获取升级包，避免通过公网升级，提升升级的安全性和可控性。调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.LOCAL_HOTA_DOMAIN）查询设备是否支持本机HOTA域名特性。
+设置设备本机HOTA（Huawei Over-the-Air）域名。设置成功后，系统将使用指定的HOTA域名进行升级。适用于企业内网升级场景，帮助企业管理员指定设备本机HOTA域名，使设备能够从企业指定的升级服务器获取升级包，避免通过公网升级，提升升级的安全性和可控性。部分产品版本不支持，调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.LOCAL_HOTA_DOMAIN）查询设备是否支持本机HOTA域名特性。
 
 HOTA域名使用流程：
 1. 企业管理员通过MDM应用调用[systemManager.setLocalHotaDomain](#systemmanagersetlocalhotadomain)接口设置设备本机HOTA域名，指定升级包下载服务器。
@@ -2236,7 +2236,7 @@ createExactTimer(config: ExactTimerConfig): Promise&lt;number&gt;
 >
 > 1. 该接口需与[systemManager.destroyExactTimer](#systemmanagerdestroyexacttimer)接口配合使用，否则会导致内存泄漏。
 >
-> 2. 当设备管理应用被取消激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
+> 2. 当设备管理应用被解除激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
 >
 > 3. 若创建的定时器名称与已存在的定时器名称相同，则先前的同名定时器将被自动停止并销毁，新创建的定时器将被分配新的定时器ID，与被销毁的定时器ID不同。
 >
@@ -2775,6 +2775,27 @@ try {
 | BACK       | 3 | 导航键-回退。 |
 | HOME       | 4 | 导航键-主页。 |
 | RECENT       | 5 | 导航键-最近打开。 |
+| FN       | 6 | 修饰键。<br>**起始版本**：26.1.0 |
+| DPAD_UP       | 7 | 方向键-上。<br>**起始版本**：26.1.0 |
+| DPAD_DOWN       | 8 | 方向键-下。<br>**起始版本**：26.1.0 |
+| DPAD_LEFT       | 9 | 方向键-左。<br>**起始版本**：26.1.0 |
+| DPAD_RIGHT       | 10 | 方向键-右。<br>**起始版本**：26.1.0 |
+| DPAD_CENTER       | 11 | 方向键-确认。<br>**起始版本**：26.1.0 |
+| BRIGHTNESS_UP       | 12 | 亮度调节键-增加。<br>**起始版本**：26.1.0 |
+| BRIGHTNESS_DOWN       | 13 | 亮度调节键-减少。<br>**起始版本**：26.1.0 |
+| ESCAPE       | 14 | ESC键。<br>**起始版本**：26.1.0 |
+| F1       | 15 | 功能键-F1。<br>**起始版本**：26.1.0 |
+| F2       | 16 | 功能键-F2。<br>**起始版本**：26.1.0 |
+| F3       | 17 | 功能键-F3。<br>**起始版本**：26.1.0 |
+| F4       | 18 | 功能键-F4。<br>**起始版本**：26.1.0 |
+| F5       | 19 | 功能键-F5。<br>**起始版本**：26.1.0 |
+| F6       | 20 | 功能键-F6。<br>**起始版本**：26.1.0 |
+| F7       | 21 | 功能键-F7。<br>**起始版本**：26.1.0 |
+| F8       | 22 | 功能键-F8。<br>**起始版本**：26.1.0 |
+| F9       | 23 | 功能键-F9。<br>**起始版本**：26.1.0 |
+| F10       | 24 | 功能键-F10。<br>**起始版本**：26.1.0 |
+| F11       | 25 | 功能键-F11。<br>**起始版本**：26.1.0 |
+| F12       | 26 | 功能键-F12。<br>**起始版本**：26.1.0 |
 
 ## KeyPolicy<sup>23+</sup>
 
