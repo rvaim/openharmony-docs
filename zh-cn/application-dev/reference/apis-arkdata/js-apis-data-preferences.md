@@ -58,7 +58,7 @@ getPreferences(context: Context, name: string, callback: AsyncCallback&lt;Prefer
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
@@ -136,7 +136,7 @@ getPreferences(context: Context, name: string): Promise&lt;Preferences&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
@@ -443,7 +443,7 @@ deletePreferences(context: Context, name: string, callback: AsyncCallback&lt;voi
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
@@ -520,7 +520,7 @@ deletePreferences(context: Context, name: string): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
@@ -753,7 +753,7 @@ removePreferencesFromCache(context: Context, name: string, callback: AsyncCallba
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
@@ -830,7 +830,7 @@ removePreferencesFromCache(context: Context, name: string): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
@@ -899,7 +899,7 @@ removePreferencesFromCacheSync(context: Context, name: string): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户首选项错误码](errorcode-preferences.md)。
+以下错误码的详细介绍请参见[用户首选项错误码](errorcode-preferences.md)。
 
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------ |
