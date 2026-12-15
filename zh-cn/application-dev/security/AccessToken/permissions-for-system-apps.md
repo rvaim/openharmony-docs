@@ -7544,6 +7544,20 @@
 
 **起始版本**：23
 
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+允许系统应用进行语音通话检测。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：23
+
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
 允许应用获取本地账号授权。
@@ -8770,7 +8784,7 @@
 
 **起始版本**：26.0.1
 
-## ohos.permission.vehicle.CREATE_SIGN_CONTENT_TRUST
+## ohos.permission.CREATE_SIGN_CONTENT_TRUST
 
 允许应用创建内容证真签名。
 
@@ -8784,7 +8798,7 @@
 
 **起始版本**：26.0.0
 
-## ohos.permission.vehicle.APPEND_SIGN_CONTENT_TRUST
+## ohos.permission.APPEND_SIGN_CONTENT_TRUST
 
 允许应用追加内容证真签名。
 

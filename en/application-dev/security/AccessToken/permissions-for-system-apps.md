@@ -7532,6 +7532,20 @@ Allows a system application to subscribe to the restore end event of the backup 
 
 **Since**: 23
 
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+Allows a system application to perform voice anti-fraud detection.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 23
+
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
 Allows an application to obtain the local account authorization.
