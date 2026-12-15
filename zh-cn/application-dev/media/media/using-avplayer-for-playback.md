@@ -252,12 +252,13 @@ status: active
    let fdPath = 'fd://'; // 此处仅为示意，请替换为真实资源文件URL。
    let path : string = `${this.context?.filesDir}/${this.fileName}`; // 此处仅为示意，请替换为真实的应用沙箱文件路径。
    let file = await fs.open(path);
-   try {
-     fdPath = fdPath + file.fd;
-     this.avPlayer = await media.createAVPlayer();
-     this.avPlayer.url = fdPath;
-   } finally {
-     fs.closeSync(file);
+   if (this.avPlayer) {
+     try {
+       fdPath = fdPath + file.fd;
+       this.avPlayer.url = fdPath;
+     } finally {
+       fs.closeSync(file);
+     }
    }
    ```
 
@@ -365,7 +366,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSAudio/entry/src/main/ets/pages/Index.ets) -->
    
    ``` TypeScript
-   // 更换URL。
    let url = '';
    if (this.avPlayer == null) {
      return;
