@@ -199,8 +199,7 @@ hdc支持和其他调试工具配套使用，工具列表如下：
 | [param](../tools/param-tool.md) | 操作系统参数管理工具 |
 | [power-shell](../tools/power-shell.md) | 设备电源状态转换工具 |
 | [rawheap-translator](../tools/rawheap-translator.md) | rawheap文件解析工具 |
-| [uinput](./uinput.md) | 模拟操作工具 |
-<!--RP1-->
+| [uinput](./uinput.md) | 模拟操作工具 | <!--RP1-->
 | [sqlite](../database/sqlite-database-debug-tool.md) | SQLite调试工具指导 |
 | [wukong](../application-test/wukong-guidelines.md) | wukong稳定性工具 |
 | [UItest](../application-test/uitest-guidelines.md) | UI测试框架 |
