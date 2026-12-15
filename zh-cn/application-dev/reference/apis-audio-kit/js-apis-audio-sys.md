@@ -4878,7 +4878,7 @@ getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Pr
 > **说明：**
 >
 > - 返回的格式为系统路由后实际所选通路的格式，可能与创建流时请求的格式不同。
-> - 不指定uid时查询所有应用的流。没有播放流路由到指定设备时返回null，包括应用没有创建AudioRenderer或应用创建的AudioRenderer输出设备不是传入的设备。
+> - 不指定uid时查询所有应用的流。没有播放流路由到指定设备时返回null。
 
 **起始版本：** 26.1.0
 
