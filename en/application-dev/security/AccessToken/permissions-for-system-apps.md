@@ -7196,7 +7196,7 @@ Allows a system application to call the upgrade methods to download, update, and
 
 **Certificate-based authorization**: true
 
-**Supported devices**: PC/2in1 | Phone | Tablet
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 20
 
