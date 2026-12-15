@@ -276,6 +276,23 @@ audioVolumeManager.off('appVolumeChangeForUid', appVolumeChangeForUidCallback);
 
 <!-- @[getAppVolumePercentageSetByUser](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/VolumeManagement.ets) -->
 
+``` TypeScript
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+// ...
+
+  try {
+    // 获取系统为当前应用设置的音量。
+    let volumePercentage: number = audioVolumeManager.getAppVolumePercentageSetByUser();
+    console.info(`Succeeded in getting app volume percentage set by user, volumePercentage: ${volumePercentage}.`);
+    // ...
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to get app volume percentage set by user. Code: ${error.code}, message: ${error.message}`);
+    // ...
+  }
+```
+
 ## 音频流音量
 
 应用可使用[AVPlayer](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavplayer9)的[setVolume](../../reference/apis-media-kit/arkts-apis-media-AVPlayer.md#setvolume9)或[AudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8)的[setVolume](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setvolume9)设置音频流音量。
