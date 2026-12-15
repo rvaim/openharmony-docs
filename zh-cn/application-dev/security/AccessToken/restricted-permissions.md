@@ -1470,6 +1470,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：24
 
+<!--Del-->
 ## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
 
 允许应用访问多屏贯穿显示的能力。
@@ -1485,6 +1486,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：Car
 
 **起始版本**：26.0.1
+<!--DelEnd-->
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
