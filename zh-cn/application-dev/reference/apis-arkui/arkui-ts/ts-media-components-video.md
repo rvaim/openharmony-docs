@@ -12,7 +12,7 @@ Video组件用于播放视频文件并控制其播放状态，支持播放、暂
 >
 >  该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。<br>
 >  Video组件只提供简单的视频播放功能，无法支撑复杂的视频播控场景。复杂开发场景推荐使用[AVPlayer](../../apis-media-kit/arkts-apis-media-AVPlayer.md)播控API和[XComponent](ts-basic-components-xcomponent.md)组件开发。<br>
->  Video组件在使用[expandSafeArea](./ts-universal-attributes-expand-safe-area.md#expandsafearea)扩展安全区域时，组件视频显示内容区域不支持扩展。
+>  Video组件在使用[expandSafeArea()](./ts-universal-attributes-expand-safe-area.md#expandsafearea)扩展安全区域时，组件视频显示内容区域不支持扩展。
 
 ## 权限列表
 
@@ -132,7 +132,7 @@ controls(value: boolean)
 
 | 参数名 | 类型    | 必填 | 说明                                            |
 | ------ | ------- | ---- | ----------------------------------------------- |
-| value  | boolean | 是   | 控制视频播放的控制栏是否显示。<br>true：控制栏显示；false：控制栏不显示。<br>默认值：true<br>**说明：**<br>如需使用[enableAnalyzer](#enableanalyzer12)功能进行AI分析，需设置为false使用自定义控制栏。 |
+| value  | boolean | 是   | 控制视频播放的控制栏是否显示。<br>true：控制栏显示；false：控制栏不显示。<br>默认值：true<br>**说明：**<br>如需使用[enableAnalyzer()](#enableanalyzer12)功能进行AI分析，需设置为false使用自定义控制栏。 |
 
 > **说明：**
 >
@@ -180,7 +180,7 @@ enableAnalyzer(enable: boolean)
 
 启用后，视频播放暂停时自动进入分析状态，开始分析当前画面帧，视频继续播放后自动退出分析状态。
 
-不支持与[overlay](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时[overlay](ts-universal-attributes-overlay.md#overlay)中[CustomBuilder](ts-types.md#custombuilder8)属性会失效。
+不支持与[overlay()](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时[overlay()](ts-universal-attributes-overlay.md#overlay)中[CustomBuilder](ts-types.md#custombuilder8)属性会失效。
 
 >**说明：**
 >
@@ -196,11 +196,11 @@ enableAnalyzer(enable: boolean)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| enable | boolean | 是 | 是否启用AI分析功能。<br>true：开启AI分析功能；false：关闭AI分析功能。<br>默认值：false<br>**说明：**<br>不支持与[overlay](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时[overlay](ts-universal-attributes-overlay.md#overlay)中[CustomBuilder](ts-types.md#custombuilder8)属性会失效。 |
+| enable | boolean | 是 | 是否启用AI分析功能。<br>true：开启AI分析功能；false：关闭AI分析功能。<br>默认值：false<br>**说明：**<br>不支持与[overlay()](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时[overlay()](ts-universal-attributes-overlay.md#overlay)中[CustomBuilder](ts-types.md#custombuilder8)属性会失效。 |
 
 > **说明：**
 >
-> 当前仅在使用自定义控制栏([controls](#controls)属性设置为false)时支持该功能。
+> 当前仅在使用自定义控制栏([controls()](#controls)属性设置为false)时支持该功能。
 > 该特性依赖设备能力。
 
 ### analyzerConfig<sup>12+</sup>
@@ -633,7 +633,7 @@ VideoControllerAsync是VideoController的异步版本，可以通过Promise获�
 
 > **说明：**
 >
->  VideoControllerAsync提供命令执行结果。与VideoController相比，[start](#start-1)、[pause](#pause-1)、[stop](#stop-1)、[reset](#reset)等播放控制命令为异步执行，请求后立即返回不阻塞当前线程，可通过Promise的then和catch方法处理命令执行结果。
+>  VideoControllerAsync提供命令执行结果。与VideoController相比，[start()](#start-1)、[pause()](#pause-1)、[stop()](#stop-1)、[reset()](#reset)等播放控制命令为异步执行，请求后立即返回不阻塞当前线程，可通过Promise的then和catch方法处理命令执行结果。
 
 **起始版本：** 26.0.0
 
@@ -829,7 +829,7 @@ setCurrentTime(value: number, seekMode?: SeekMode)
 
 ### 示例1（视频播放基础用法）
 
-基础用法包括：控制栏、预览图、自动播放、播放速度、响应快捷键（从API version 15开始，支持通过[enableShortcutKey](#enableshortcutkey15)设置组件开启快捷键响应）、控制器（开始播放、暂停播放、停止播放、重置视频播放器、跳转等）、首帧送显（从API version 18开始，支持通过[posterOptions](#posteroptions18对象说明)设置视频播放的首帧送显选项。从API version 21开始，posterOptions支持通过[PosterOptions](#posteroptions18对象说明)的contentTransitionEffect参数来设置当前视频的预览图内容变化时的转场动效。）以及一些状态回调方法。
+基础用法包括：控制栏、预览图、自动播放、播放速度、响应快捷键（从API version 15开始，支持通过[enableShortcutKey()](#enableshortcutkey15)设置组件开启快捷键响应）、控制器（开始播放、暂停播放、停止播放、重置视频播放器、跳转等）、首帧送显（从API version 18开始，支持通过[posterOptions](#posteroptions18对象说明)设置视频播放的首帧送显选项。从API version 21开始，posterOptions支持通过[PosterOptions](#posteroptions18对象说明)的contentTransitionEffect参数来设置当前视频的预览图内容变化时的转场动效。）以及一些状态回调方法。
 
 ```ts
 // xxx.ets
@@ -1288,9 +1288,9 @@ interface FullscreenObject {
 
 ### 示例7（VideoControllerAsync用法）
 
-本示例展示VideoControllerAsync的[start](#start-1)、[pause](#pause-1)、[stop](#stop-1)、[reset](#reset)接口用法，通过Promise异步回调获取命令执行状态。
+本示例展示VideoControllerAsync的[start()](#start-1)、[pause()](#pause-1)、[stop()](#stop-1)、[reset()](#reset)接口用法，通过Promise异步回调获取命令执行状态。
 
-从API版本26.0.0开始，新增VideoControllerAsync控制器及[start](#start-1)、[pause](#pause-1)、[stop](#stop-1)、[reset](#reset)接口。
+从API版本26.0.0开始，新增VideoControllerAsync控制器及[start()](#start-1)、[pause()](#pause-1)、[stop()](#stop-1)、[reset()](#reset)接口。
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
