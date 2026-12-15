@@ -1131,6 +1131,69 @@ notificationSubscribe.distributeOperation(hashCode, operationInfo).then(() => {
 });
 ```
 
+## notificationSubscribe.triggerUserReply
+
+triggerUserReply(operationName: string, hashcode: string, operationInfo: OperationInfo): Promise\<void\>
+
+触发用户向应用程序进行回复。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Notification.Notification
+
+**需要权限**：ohos.permission.NOTIFICATION_CONTROLLER
+
+**系统接口**：此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型         | 必填 | 说明       |
+| ------ | ------------ | ---- | ---------- |
+| operationName | string | 是   | 操作名称。当前仅支持**com.ohos.liveview.userReply**。 |
+| hashcode | string | 是   | 通知唯一ID。可以通过[onConsume](js-apis-inner-notification-notificationSubscriber-sys.md#onconsume)回调的入参[SubscribeCallbackData](js-apis-inner-notification-notificationSubscriber-sys.md#subscribecallbackdata)获取其内部[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)对象中的hashCode。 |
+| operationInfo | [OperationInfo](#operationinfo18) | 是   | 操作信息。 |
+
+**返回值：**
+
+| 类型     | 说明         |
+| ------- |------------|
+| Promise\<void\> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
+
+| 错误码ID | 错误信息                            |
+| -------- | ----------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 1600001  | Internal error. Possible causes: 1. The notification service is stopping or running out of memory. 2. The time service is unavailable, so the timeout for the reply could not be scheduled. |
+| 1600002  | Marshalling or unmarshalling error. |
+| 1600003  | Failed to connect to the service. |
+| 1600007  | The notification does not exist. |
+| 1600010  | Reply operation failed. |
+| 1600021  | Reply operation timed out. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let operationName: string = 'operationName';
+let hashCode: string = 'hashCode';
+let operationInfo: notificationSubscribe.OperationInfo = {
+  actionName: 'actionName',
+  userInput: 'userInput',
+};
+notificationSubscribe.triggerUserReply(operationName, hashCode, operationInfo).then(() => {
+  console.info('triggerUserReply success');
+}).catch((err: BusinessError) => {
+  console.error(`triggerUserReply fail, code is ${err.code}, message is ${err.message}`);
+});
+```
+
 ## NotificationKey
 
 通知键值。
