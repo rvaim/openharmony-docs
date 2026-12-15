@@ -46,7 +46,7 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 
 本节依次介绍 ASan、HWASan、MemDebug、GWP-ASan 四种日志的规格。
 
-#### ASan日志规格
+### ASan日志规格
 
 ASan日志规格如下，标题头会展示设备信息，故障发生时间，故障进程和故障原因等。日志详细描述了越界访问的地址（0x007fffd59768）、访问大小（WRITE of size 4）、发生的线程和进程信息。通过调用栈，展现了导致此次越界的函数调用路径，列出各个调用层的地址及对应的模块和偏移，帮助开发者快速定位代码位置。日志还提供影子内存（Shadow bytes）跟踪内存状态，帮助确认访问是否合法。同时，日志列出了进程的内存空间映射，帮助分析越界地址所处的具体内存区域。
 
@@ -124,7 +124,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
  0x001f6e89c000-0x001f6e89d000 [anon:high shadow]
 ```
 
-#### HWASan日志规格
+### HWASan日志规格
 
 HWASan日志在格式上与ASan相近，也会在标题中展示设备信息、故障发生时间、故障进程及触发原因等关键信息。日志会详细记录越界访问的地址（如0x0002013c0100）和访问大小（如WRITE of size 4）。同时会记录发生时的线程和进程信息。完整的调用栈会展示触发越界的函数执行路径，列出各层地址、所属模块及偏移，便于开发者快速定位代码位置。不同于ASan的是，HWASan还会输出指针与内存块的标签（tags），并通过对比标签来辅助判断是否存在非法访问。
 
@@ -269,7 +269,7 @@ Process memory map follows: <- 故障时进程的内存空间
  0x0002e0020000-0x0002e0040000 rw-p 00000000 [anon:SizeClassAllocator: freearray]
 ```
 
-#### MemDebug日志规格
+### MemDebug日志规格
 
 MemDebug采用隔离区加投毒填充的机制，并复用HWASan的Tag校验的检测工具，对于Double Free类问题，其日志规格和HWASan一致。
 
@@ -353,7 +353,7 @@ ptrBeg was re-written after free 0x000100946540[1], 0x000100946548 5555555500000
 
 其中，0x000100946540问题内存块起始地址，[1]为检测出问题的内存基于起始地址的8字节偏移数，0x000100946548为实际被修改的地址，5555555500000009:5555555555555555表示内存中的内容被修改后的实际值和预期值的对比。在该信息之后，日志还会输出对应内存块的释放堆栈和分配堆栈，调用栈的格式与HWASan日志一致，此处不再赘述。
 
-#### GWP-ASan日志规格
+### GWP-ASan日志规格
 
 GWP-ASan的日志格式较为简洁，以下示例为典型的Use-After-Free问题日志，包含内存块的分配、释放及违规访问的调用栈信息。
 
@@ -420,16 +420,16 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 ```text
 ...
 ========SubmitterStacktrace========       <- 异步任务执行线程地址越界时打印提交者调用栈
- 	     #0 0x5a6e727a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
- 	     #1 0x5a6e6b2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)  <- 函数名解析
- 	     #2 0x7c24ae063c  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x72063c)(XsanRunFfrt(napi_env__*, void (*)())+436) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
- 	     #3 0x7c24ae1388  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x721388)(TriggerASanHeapOverflowFfrt(napi_env__*, napi_callback_info__*)+28) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
- 	     #4 0x7af5332170  (/system/lib64/platformsdk/libace_napi.z.so+0x72170)(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+288) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
- 	     #5 0x7f91637020  (/system/lib64/module/arkcompiler/stub.an+0xd93020)(RTStub_PushCallArgsAndDispatchNative+36)
- 	     #6 0x7f914ca6a4  (/system/lib64/module/arkcompiler/stub.an+0xc266a4)(BCStub_HandleCallthis0Imm8V8StwCopy+392)
- 	     #7 anonymous entry (entry/src/main/ets/pages/page_second/page_third_xsan/xsan_vodAdd.ets:455:30)  <- ArkTS源码帧
- 	     #8 0x7afb6b6e9c  (/system/lib64/platformsdk/libark_jsruntime.so+0x336e9c)(panda::ecmascript::JSFunction::Call(panda::ecmascript::EcmaRuntimeCallInfo*)+1336) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
- 	     #9 0x7afb6a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
+          #0 0x5a6e727a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
+          #1 0x5a6e6b2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)  <- 函数名解析
+          #2 0x7c24ae063c  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x72063c)(XsanRunFfrt(napi_env__*, void (*)())+436) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
+          #3 0x7c24ae1388  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x721388)(TriggerASanHeapOverflowFfrt(napi_env__*, napi_callback_info__*)+28) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
+          #4 0x7af5332170  (/system/lib64/platformsdk/libace_napi.z.so+0x72170)(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+288) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
+          #5 0x7f91637020  (/system/lib64/module/arkcompiler/stub.an+0xd93020)(RTStub_PushCallArgsAndDispatchNative+36)
+          #6 0x7f914ca6a4  (/system/lib64/module/arkcompiler/stub.an+0xc266a4)(BCStub_HandleCallthis0Imm8V8StwCopy+392)
+          #7 anonymous entry (entry/src/main/ets/pages/page_second/page_third_xsan/xsan_vodAdd.ets:455:30)  <- ArkTS源码帧
+          #8 0x7afb6b6e9c  (/system/lib64/platformsdk/libark_jsruntime.so+0x336e9c)(panda::ecmascript::JSFunction::Call(panda::ecmascript::EcmaRuntimeCallInfo*)+1336) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
+          #9 0x7afb6a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
 ...
 ```
 
