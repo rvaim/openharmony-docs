@@ -94,7 +94,7 @@
    以下代码节选自Native回调。`context`是目标页面的上下文句柄，`env`是桥接传入的Node-API环境。示例的辅助函数`ThrowError`向ArkTS抛出带错误码的异常。采集成功后，可按[采集结果示例](#采集结果示例)解析`json`。
 
    <!-- @[ui_page_text_collect_in_ui](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    std::string json;
    const auto collectCode = CollectPageText(context, json);
