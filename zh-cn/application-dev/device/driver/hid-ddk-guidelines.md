@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 简介
 
@@ -22,7 +22,7 @@ HidDdk（HID Driver Development Kit）是为开发者提供的HID设备驱动程
 
 - **DDK**
 
-  DDK（Driver Development Kit）是OpenHarmony基于扩展外设框架，为开发者提供的驱动应用开发的工具包，可针对非标USB串口设备，开发对应的驱动。
+  DDK（Driver Development Kit）是OpenHarmony基于扩展外设框架，为开发者提供的驱动应用开发的工具包，可针对非标USB设备，开发对应的驱动。
 
 ### 实现原理
 
@@ -426,6 +426,6 @@ libhid.z.so
    ``` C++
    ret1 = OH_Hid_Release();
    if (ret1 != HID_DDK_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_Hid_Init() return failed: %{public}d", ret1);
+       OH_LOG_ERROR(LOG_APP, "OH_Hid_Release() return failed: %{public}d", ret1);
    }
    ```
