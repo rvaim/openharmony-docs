@@ -80,8 +80,8 @@
 | [Print_ErrorCode OH_Print_LaunchPrinterManager()](#oh_print_launchprintermanager) | -                              | 此API用于启动系统的打印机管理窗口。                            |
 | [Print_ErrorCode OH_Print_QueryPrinterProperties(const char *printerId, const Print_StringList *propertyKeyList, Print_PropertyList *propertyList)](#oh_print_queryprinterproperties) | -                              | 此API用于根据属性关键字列表查询对应的打印机属性值。            |
 | [void OH_Print_ReleasePrinterProperties(Print_PropertyList *propertyList)](#oh_print_releaseprinterproperties) | -                              | 此API用于释放属性列表内存。                          |
-| [Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList)](#oh_print_updateprinterpropertiesdeprecated) | -                              | 此API用于根据属性键值对列表设置打印机属性。<br>从API版本12开始支持，从API版本26.1.0开始废弃。 |
-| [Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList)](#oh_print_restoreprinterpropertiesdeprecated) | -                              | 此API用于根据属性关键字列表将打印机属性恢复为默认设置。<br>从API版本12开始支持，从API版本26.1.0开始废弃。 |
+| [Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList)](#oh_print_updateprinterpropertiesdeprecated) | -                              | 此API用于根据属性键值对列表设置打印机属性。(已废弃)。 |
+| [Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList)](#oh_print_restoreprinterpropertiesdeprecated) | -                              | 此API用于根据属性关键字列表将打印机属性恢复为默认设置。(已废弃)。 |
 | [Print_ErrorCode OH_Print_StartPrintByNative(const char *printJobName, Print_PrintDocCallback printDocCallback, void *context)](#oh_print_startprintbynative) | -                              | 此API用于启动系统打印应用。                            |
 | [typedef void(*OH_Print_OnJobStateChanged)(const char *jobId, OH_Print_JobState state)](#oh_print_onjobstatechanged) | OH_Print_OnJobStateChanged                              | 打印任务状态回调。                            |
 | [Print_ErrorCode OH_Print_StartPrintWithJobStateCallback(const Print_PrintJob *printJob, OH_Print_OnJobStateChanged jobStateChangedCb)](#oh_print_startprintwithjobstatecallback) | -                              | 此API用于下发打印任务，并附带任务状态变更回调功能。                            |
@@ -764,7 +764,7 @@ void OH_Print_ReleasePrinterProperties(Print_PropertyList *propertyList)
 | ------------------------------------------------------------ | -------------------------------- |
 | [Print_PropertyList](capi-oh-print-print-propertylist.md) *propertyList | 待释放的已查询打印机属性值指针。 |
 
-### OH_Print_UpdatePrinterProperties()<sup>(deprecated)</sup>
+### OH_Print_UpdatePrinterProperties()
 
 ```cpp
 Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList)
@@ -774,15 +774,13 @@ Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Pr
 
 此API用于根据属性键值对列表设置打印机属性。
 
-> **说明：**
->
-> 从API版本12开始支持，从API版本26.1.0开始废弃。
-
 **系统能力：** SystemCapability.Print.PrintFramework
 
 **需要权限：** ohos.permission.PRINT
 
 **起始版本：** 12
+
+**废弃版本：** 26.1.0
 
 **参数：**
 
@@ -797,7 +795,7 @@ Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Pr
 | ---------------------------------------------------- | ------------------------------------------------------------ |
 | [Print_ErrorCode](#print_errorcode) | 返回 [PRINT_ERROR_NONE](#print_errorcode) 表示执行成功。<br>         [PRINT_ERROR_NO_PERMISSION](#print_errorcode) 需要ohos.permission.PRINT权限。<br>         [PRINT_ERROR_RPC_FAILURE](#print_errorcode) 无法连接到打印服务。 |
 
-### OH_Print_RestorePrinterProperties()<sup>(deprecated)</sup>
+### OH_Print_RestorePrinterProperties()
 
 ```cpp
 Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList)
@@ -807,15 +805,13 @@ Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const P
 
 此API用于根据属性关键字列表将打印机属性恢复为默认设置。
 
-> **说明：**
->
-> 从API版本12开始支持，从API版本26.1.0开始废弃。
-
 **系统能力：** SystemCapability.Print.PrintFramework
 
 **需要权限：** ohos.permission.PRINT
 
 **起始版本：** 12
+
+**废弃版本：** 26.1.0
 
 **参数：**
 
