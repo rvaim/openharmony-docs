@@ -2425,8 +2425,8 @@ on(type: 'deviceStateChanged', callback: Callback\<DeviceState\>): void
 ```ts
 avSession.on('deviceStateChanged', (state: avSession.DeviceState) => {
   console.info(`on deviceStateChanged state, deviceId=${state.deviceId}, connect status=${state.deviceState},
-    reasonCode=${state.reasonCode}, radarErrorCode=${state.radarErrorCode}`)
-})
+    reasonCode=${state.reasonCode}, radarErrorCode=${state.radarErrorCode}`);
+});
 ```
 
 ## avSession.off('deviceStateChanged')<sup>20+</sup>
@@ -2516,7 +2516,7 @@ media.createAVRecorder().then((avRecorder) => {
       });
     }
   });
-})
+});
 ```
 
 ### setDisplaySurface<sup>10+</sup>
@@ -2563,7 +2563,7 @@ media.createAVRecorder().then((avRecorder) => {
       });
     }
   });
-})
+});
 ```
 
 ## avSession.onActiveSessionChanged<sup>23+</sup>

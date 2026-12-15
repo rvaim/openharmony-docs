@@ -42,7 +42,7 @@ import { avSession } from '@kit.AVSessionKit';
 struct Index {
   private tag: string = "createNewSession";
   private sessionId: string = "";
-  private avsessionController?: avSession.AVSessionController;
+  private avSessionController?: avSession.AVSessionController;
   private currentAVSession?: avSession.AVSession;
 
   aboutToAppear(): void {
@@ -50,7 +50,7 @@ struct Index {
     avSession.createAVSession(this.getUIContext().getHostContext(), this.tag, "audio").then(async (data: avSession.AVSession) => {
       this.currentAVSession = data;
       this.sessionId = this.currentAVSession.sessionId;
-      this.avsessionController = await this.currentAVSession.getController();
+      this.avSessionController = await this.currentAVSession.getController();
       console.info(`Succeeded in creating AV session, sessionId: ${this.sessionId}`);
     });
   }
@@ -1094,7 +1094,7 @@ avcontroller.sendCommonCommand(commandName, {command : "This is my command"}, (e
     return;
   }
   console.info('Succeeded in sending common command.');
-})
+});
 ```
 
 ## sendCustomData<sup>20+</sup>
@@ -1317,15 +1317,15 @@ const COMMON_COMMAND_STRING_3 = 'AUDIO_GET_PREFERRED_OUTPUT_DEVICE_FOR_RENDERER_
 if (controller !== undefined) {
   controller.getExtrasWithEvent(COMMON_COMMAND_STRING_1).then(() => {
     console.info(`${[COMMON_COMMAND_STRING_1]}`);
-  })
+  });
 
   controller.getExtrasWithEvent(COMMON_COMMAND_STRING_2).then(() => {
     console.info(`${[COMMON_COMMAND_STRING_2]}`);
-  })
+  });
 
   controller.getExtrasWithEvent(COMMON_COMMAND_STRING_3).then(() => {
     console.info(`${[COMMON_COMMAND_STRING_3]}`);
-  })
+  });
 }
 ```
 
@@ -1393,8 +1393,8 @@ onDesktopLyricEnabled(callback: Callback\<boolean>): void
 
 ```ts
 avcontroller.onDesktopLyricEnabled((enabled: boolean) => {
-  console.info(`desktop lyric enabled state : ${enabled}`);
-})
+  console.info(`desktop lyric enabled : ${enabled}`);
+});
 ```
 
 ## offDesktopLyricEnabled<sup>23+</sup>
@@ -1531,7 +1531,7 @@ onDesktopLyricVisibilityChanged(callback: Callback\<boolean>): void
 
 ```ts
 avcontroller.onDesktopLyricVisibilityChanged((visible: boolean) => {
-  console.info(`desktop lyric visible state: ${visible}`);
+  console.info(`desktop lyric visible : ${visible}`);
 });
 ```
 
@@ -1673,7 +1673,7 @@ onDesktopLyricStateChanged(callback: Callback\<DesktopLyricState>): void
 ```ts
 avcontroller.onDesktopLyricStateChanged((state: avSession.DesktopLyricState) => {
   console.info(`desktop lyric isLocked : ${state.isLocked}`);
-})
+});
 ```
 
 ## offDesktopLyricStateChanged<sup>23+</sup>
@@ -1892,11 +1892,11 @@ on(type: 'callMetadataChange', filter: Array\<keyof CallMetadata> | 'all', callb
 
 ```ts
 avcontroller.on('callMetadataChange', 'all', (callmetadata: avSession.CallMetadata) => {
-  console.info(`on callMetadataChange state : ${callmetadata.name}`);
+  console.info(`on callMetadataChange, name : ${callmetadata.name}`);
 });
 
 avcontroller.on('callMetadataChange', ['name'], (callmetadata: avSession.CallMetadata) => {
-  console.info(`on callMetadataChange state : ${callmetadata.name}`);
+  console.info(`on callMetadataChange, name : ${callmetadata.name}`);
 });
 ```
 
