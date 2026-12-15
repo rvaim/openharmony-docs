@@ -233,4 +233,4 @@ all命令直接读取系统参数共享内存，正常情况下不会返回错�
     }
     ```
 
-设备信息相关API的详细说明请参见[设备信息](../reference/apis-basic-services-kit/js-apis-device-info.md)和[系统属性](../reference/apis-basic-services-kit/js-apis-system-parameter.md)。
+设备信息相关API的详细说明请参见[设备信息](../reference/apis-basic-services-kit/js-apis-device-info.md)。
