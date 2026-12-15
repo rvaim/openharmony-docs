@@ -75,7 +75,7 @@ Usage:
 
 Commands:
   get-time           Get current system time
-  set-time <time>    Set system time (format: YYYY-MM-DD HH:MM:SS)/data/local/*
+  set-time <time>    Set system time (format: YYYY-MM-DD HH:MM:SS)
   get-timezone       Get current system timezone
   set-timezone <timezone>  Set system timezone (e.g., Asia/Shanghai)
   get-pastedata      Get pasteboard text content
