@@ -73,7 +73,7 @@ export class ControllerManager {
   public async queryMainTabs(): Promise<avMusicTemplate.MediaTab[]> {
     let tabs: avMusicTemplate.MediaTab[] = [];
     if (!this.controller) {
-      console.info(TAG, 'queryMainTabs: controller is undefined')
+      console.error(TAG, 'queryMainTabs: controller is undefined')
       return tabs;
     }
     try {
@@ -1063,7 +1063,7 @@ export class ControllerManager {
       let dialogInfo: avMusicTemplate.DialogInfo | undefined =
         await this.controller?.requestDialogInfo(actionType, actionInfo);
       if (!dialogInfo?.dialogId || dialogInfo?.dialogId === '') {
-        console.info(TAG, 'requestDialogInfo fail')
+        console.error(TAG, 'requestDialogInfo fail')
         return undefined;
       }
       console.info('Succeeded in requesting dialog info.');
@@ -1135,7 +1135,7 @@ export class ControllerManager {
       let dialogInfo: avMusicTemplate.DialogInfo | undefined =
         await this.controller?.handleMemberPurchase(memberPurchaseInfo);
       if (!dialogInfo?.dialogId || dialogInfo?.dialogId === '') {
-        console.info(TAG, 'handleMemberPurchase fail')
+        console.error(TAG, 'handleMemberPurchase fail')
         return undefined;
       }
       console.info('Succeeded in handling member purchase.');
