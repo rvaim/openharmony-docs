@@ -57,8 +57,8 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 视频输入参数（OH_VideoCaptureInfo）主要包括：
 - videoFrameWidth / videoFrameHeight：录屏宽高，需根据屏幕分辨率设置，宽度建议为64的倍数，并需[设置正确的视频宽高](../avcodec/obtain-supported-codecs.md#设置正确的视频宽高)。
 - videoSource：视频源类型，如OH_VIDEO_SOURCE_SURFACE_RGBA。
-- displayId：屏幕ID，可通过OH_NativeDisplayManager_GetDefaultDisplayId获取。
-- missionIDs：窗口ID列表，可通过getWindowProperties获取。
+- displayId：屏幕ID，可通过OH_NativeDisplayManager_GetDefaultDisplayId()获取。
+- missionIDs：窗口ID列表，可通过getWindowProperties()获取。
 
 ### 音频输入
 
@@ -103,8 +103,8 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 
 将采集到的音视频原始码流通过回调输出，便于流转到其他模块做进一步处理（如自定义编码、推流、桌面共享等）。支持两种模式：
 
-- **Buffer模式**：通过OH_AVScreenCapture_SetDataCallback注册OnBufferAvailable回调，在回调中通过AcquireVideoBuffer / AcquireAudioBuffer获取原始码流buffer。数据类型配置为OH_ORIGINAL_STREAM，调用OH_AVScreenCapture_StartScreenCapture()启动。
-- **Surface模式**：通过OH_AVScreenCapture_StartScreenCaptureWithSurface启动，将视频数据直接送入视频编码器输入Surface（通过OH_VideoEncoder_GetSurface获取），应用在编码器输出回调中拿到已编码码流。音频仍通过OnBufferAvailable回调获取。
+- **Buffer模式**：通过OH_AVScreenCapture_SetDataCallback()注册OnBufferAvailable()回调，在回调中通过AcquireVideoBuffer() / AcquireAudioBuffer()获取原始码流buffer。数据类型配置为OH_ORIGINAL_STREAM，调用OH_AVScreenCapture_StartScreenCapture()启动。
+- **Surface模式**：通过OH_AVScreenCapture_StartScreenCaptureWithSurface()启动，将视频数据直接送入视频编码器输入Surface（通过OH_VideoEncoder_GetSurface()获取），应用在编码器输出回调中拿到已编码码流。音频仍通过OnBufferAvailable()回调获取。
 
 > **说明：**
 >
@@ -127,7 +127,7 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 
 针对不同场景，开发者可结合以下能力进行精细化配置：
 - **录制指定屏幕、窗口**：可通过屏幕捕获Picker指定特定内容。详情请参见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md)。
-- **矩形区域录制**（从API版本20开始）：通过OH_AVScreenCapture_SetCaptureArea指定矩形捕获区域。
+- **矩形区域录制**（从API版本20开始）：通过OH_AVScreenCapture_SetCaptureArea()指定矩形捕获区域。
 - **虚拟扩展屏录制**（从API版本26.0.1开始）：创建虚拟扩展屏幕并对其内容进行录制。
 
 ## 约束与限制
