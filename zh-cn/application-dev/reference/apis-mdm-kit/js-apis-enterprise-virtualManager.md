@@ -26,7 +26,7 @@ import { virtualManager } from '@kit.MDMKit';
 
 addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-添加虚拟设备内的应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。
+添加虚拟设备内的应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。在需要管控虚拟环境下的某些应用运行的场景，可使用此接口配置应用运行禁止名单。
 
 > **说明：**
 >
@@ -69,15 +69,13 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 ```ts
 import { virtualManager } from '@kit.MDMKit';
 
-function addDisallowedRunningApps(): void {
-  let packageNames: Array<string> = ['com.example.virtualapp'];
-  let accountId = 100;
-  try {
-    virtualManager.addDisallowedRunningApps(packageNames, accountId);
-    console.info('Succeeded in adding the application to the running blocklist.');
-  } catch (err) {
-    console.error(`Failed to add the application to the running blocklist. Code: ${err.code}, message: ${err.message}`);
-  }
+let packageNames: Array<string> = ['com.example.virtualapp'];
+let accountId = 100;
+try {
+  virtualManager.addDisallowedRunningApps(packageNames, accountId);
+  console.info('Succeeded in adding the application to the running blocklist.');
+} catch (err) {
+  console.error(`Failed to add the application to the running blocklist. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -124,15 +122,13 @@ removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): vo
 ```ts
 import { virtualManager } from '@kit.MDMKit';
 
-function removeDisallowedRunningApps(): void {
-  let packageNames: Array<string> = ['com.example.virtualapp'];
-  let accountId = 100;
-  try {
-    virtualManager.removeDisallowedRunningApps(packageNames, accountId);
-    console.info('Succeeded in removing the application from the running blocklist.');
-  } catch (err) {
-    console.error(`Failed to remove the application from the running blocklist. Code: ${err.code}, message: ${err.message}`);
-  }
+let packageNames: Array<string> = ['com.example.virtualapp'];
+let accountId = 100;
+try {
+  virtualManager.removeDisallowedRunningApps(packageNames, accountId);
+  console.info('Succeeded in removing the application from the running blocklist.');
+} catch (err) {
+  console.error(`Failed to remove the application from the running blocklist. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -180,13 +176,11 @@ getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 ```ts
 import { virtualManager } from '@kit.MDMKit';
 
-function getDisallowedRunningApps(): void {
-  let accountId = 100;
-  try {
-    let apps: Array<string> = virtualManager.getDisallowedRunningApps(accountId);
-    console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(apps)}`);
-  } catch (err) {
-    console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
-  }
+let accountId = 100;
+try {
+  let apps: Array<string> = virtualManager.getDisallowedRunningApps(accountId);
+  console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(apps)}`);
+} catch (err) {
+  console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
 }
 ```
