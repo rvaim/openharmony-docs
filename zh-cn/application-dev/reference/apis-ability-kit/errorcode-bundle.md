@@ -1803,6 +1803,26 @@ Bundle manager service exception.
     ```
 
 <!--Del-->
+## 17700102 缓存清理任务冲突
+
+**错误信息**
+
+The cache cleaning task is in progress, Please try again later.
+
+**错误描述**
+
+调用[cleanBundleCacheFilesAndGetSize()](js-apis-bundleManager-sys.md#bundlemanagercleanbundlecachefilesandgetsize)或[cleanAllBundleCacheAndGetSize()](js-apis-bundleManager-sys.md#bundlemanagercleanallbundlecacheandgetsize)接口时，已有缓存清理任务正在执行。
+
+**可能原因**
+
+1. 调用cleanAllBundleCacheAndGetSize接口时，已有全局缓存清理任务正在执行。
+2. 调用cleanBundleCacheFilesAndGetSize接口时，指定应用的缓存清理任务正在执行。
+
+**处理步骤**
+
+1. 等待当前缓存清理任务执行完成后，再重新调用cleanAllBundleCacheAndGetSize接口。
+2. 等待当前缓存清理任务执行完成后，再重新调用cleanBundleCacheFilesAndGetSize接口。
+
 ## 17700201 abc文件校验失败
 **错误信息**
 
