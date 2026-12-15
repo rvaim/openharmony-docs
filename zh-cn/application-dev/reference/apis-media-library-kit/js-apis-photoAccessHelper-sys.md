@@ -4858,7 +4858,7 @@ getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
 
 | 参数名  | 类型    | 必填 | 说明                       |
 | ------- | ------- | ---- | -------------------------- |
-| bundleName | string | 是   | 指导的应用包名。|
+| bundleName | string | 是   | 指定的应用包名。|
 
 **返回值：**
 
