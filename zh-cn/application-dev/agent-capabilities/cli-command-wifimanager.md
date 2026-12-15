@@ -1,13 +1,13 @@
 # WiFi管理工具（ohos-wifiManager）
-
-WiFi管理工具，支持启动WiFi扫描和查询扫描结果，适用于获取周边无线网络列表的场景。
-
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @qq_43802146-->
 <!--Designer: @qq_43802146-->
 <!--Tester: @furryfurry123-->
 <!--Adviser: @zhang_yixin13-->
+
+WiFi管理工具，支持启动WiFi扫描和查询扫描结果，适用于获取周边无线网络列表的场景。
+
 ## 启动WiFi扫描命令（scan-start）
 
 ### 场景介绍
