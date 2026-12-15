@@ -2206,15 +2206,17 @@ error: install invalid hap size.
 
 **错误描述**
 
-安装包大小超出限制。
+安装包大小或模块配置不符合[安装包大小限制](../quick-start/application-package-install-uninstall.md#安装包大小限制)。从API 26.1.0开始，`bm install`支持安装大于4GB且符合该限制的安装包。
 
 **可能原因**
 
-安装包体积超过4GB大小。
+1. 待安装模块均仅支持PC/2in1，但安装包、任一子包或本次安装的HAP和HSP总大小超过200GB。
+2. 安装包超过4GB，但有HAP或HSP的`deviceTypes`未设为`["2in1"]`。
 
 **处理步骤**
 
-拆分包，保证每个安装包体积不超过4GB。
+1. 安装仅支持PC/2in1的模块时，确认各HAP和HSP的`module.json5`中，`deviceTypes`均为`["2in1"]`，并检查安装包、各子包及子包总大小是否均在200GB以内。
+2. 如果有模块需要支持其他设备，请将安装包大小控制在4GB以内。
 
 ### 9568273 应用生成UID失败，导致安装失败
 **错误信息**
