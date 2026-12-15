@@ -103,7 +103,7 @@ getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&g
 
 | 参数名            | 类型                                      | 必填   | 说明                  |
 | -------------- | --------------------------------------- | ---- | ------------------- |
-| deviceId | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 是    | 表示远端设备的地址信息。<br>本接口要求BluetoothAddress中的address、addressType和rawAddressType三个字段均需填写。 |
+| deviceId | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 是    | 表示远端设备的地址信息。<br>此参数必须携带BluetoothAddress的可选字段rawAddressType。 |
 
 **返回值**：
 

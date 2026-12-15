@@ -72,7 +72,7 @@ try {
         }
     });
 } catch (err) {
-    console.error(`Failed to pair credible device. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+    console.error(`Failed to pair credible device. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -181,7 +181,7 @@ try {
         }
     });
 } catch (err) {
-    console.error(`Failed to get local profile UUIDs. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+    console.error(`Failed to get local profile UUIDs. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -284,7 +284,7 @@ try {
         }
     });
 } catch (err) {
-    console.error(`Failed to disconnect allowed profiles. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+    console.error(`Failed to disconnect allowed profiles. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -673,9 +673,8 @@ startPairOutOfBand(deviceId: string, transport: BluetoothTransport, p192Data?: O
 
 使用带外机制开始与特定的远程蓝牙设备配对。使用Promise异步回调。
 
-- 该函数为异步函数，配对状态通过[on('bondStateChange')](js-apis-bluetooth-connection.md#connectiononbondstatechange)事件获取。
-- 如果没有使用p192Data和p256Data，函数调用将失败。
-- 如果同时使用p192Data和p256Data，则以p256Data生效。
+- 配对状态通过[on('bondStateChange')](js-apis-bluetooth-connection.md#connectiononbondstatechange)事件获取。
+- 如果没有使用p192Data和p256Data，函数调用将失败；如果同时使用p192Data和p256Data，则以p256Data生效。
 
 **起始版本**：26.0.0
 
@@ -720,14 +719,18 @@ startPairOutOfBand(deviceId: string, transport: BluetoothTransport, p192Data?: O
 import { common } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
+    // 示例使用低功耗蓝牙（BLE）传输；若使用传统蓝牙（BR/EDR），transport需传TRANSPORT_BR_EDR
     let transport: connection.BluetoothTransport = connection.BluetoothTransport.TRANSPORT_LE;
+    // addressType必须为REAL；rawAddressType为RANDOM表示随机地址（仅BLE支持，BR/EDR需为PUBLIC）；address需与接口入参deviceId一致
     let addressInfo: common.BluetoothAddress = {
         "address": "11:22:33:44:55:66",
         "addressType": common.BluetoothAddressType.REAL,
         "rawAddressType": common.BluetoothRawAddressType.RANDOM
     };
+    // confirmationHash与randomizerHash长度均为16字节；示例数据仅作演示，实际使用时需替换为对端设备通过带外通道提供的OOB数据
     let confirmHash: Uint8Array = new Uint8Array([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10]);
     let randomHash: Uint8Array = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x11]);
+    // 构造对端设备的OOB数据
     let oobData: connection.OobData = {
         "deviceId": addressInfo,
         "confirmationHash": confirmHash,
@@ -735,13 +738,14 @@ try {
         "deviceName": "testName",
         "deviceRole": connection.DeviceRole.DEVICE_ROLE_PERIPHERAL_ONLY
     };
+    // 使用P-256 OOB数据发起配对，p192Data不使用传null占位；配对结果通过on('bondStateChange')事件获取
     connection.startPairOutOfBand('11:22:33:44:55:66', transport, null, oobData).then(() => {
         console.info('Succeeded in starting pairing out of band.');
     }).catch((err: BusinessError) => {
         console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
     });
 } catch (err) {
-    console.error(`Failed to start pairing out of band. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+    console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

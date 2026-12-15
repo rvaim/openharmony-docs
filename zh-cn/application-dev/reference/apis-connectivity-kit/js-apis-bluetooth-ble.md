@@ -3221,7 +3221,7 @@ try {
     gattClient.on('BLEConnectionStateChange', ConnectStateChanged);
     gattClient.connect();
 } catch (err) {
-    console.error(`Failed to connect to device. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+    console.error(`Failed to connect to device. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -3460,6 +3460,7 @@ client端刷新已连接server端设备的服务信息。使用Promise异步回�
 **示例**：
 
 ```js
+import { constant } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
@@ -4134,7 +4135,7 @@ try {
         }
     });
 } catch (err) {
-    console.error(`Failed to get RSSI. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+    console.error(`Failed to get RSSI. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
