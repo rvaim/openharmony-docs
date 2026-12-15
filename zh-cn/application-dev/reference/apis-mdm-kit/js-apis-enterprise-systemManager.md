@@ -2580,11 +2580,11 @@ try {
 
 installFont(path: string): Promise&lt;void&gt;
 
-将指定路径下的字体文件安装到系统字体库中。使用Promise异步回调。
+将指定路径下的字体文件安装到设备管理应用所在用户的系统字体库中。使用Promise异步回调。
 
 > **说明：**
 > 
-> - 支持安装的字体文件最大数量为200，其中PC/2in1支持安装的字体文件最大数量为800。
+> - 支持安装的字体文件个数最大数量为200。其中PC/2in1和Tablet支持安装的字体文件最大数量为800。
 > 
 > - 支持安装的字体文件大小最大1G。
 
@@ -2644,7 +2644,7 @@ systemManager.installFont(fontPath).then(() => {
 
 uninstallFont(fullName: string): Promise&lt;void&gt;
 
-根据字体名称从系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
+根据字体名称从设备管理应用所在用户的系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 

@@ -1528,15 +1528,15 @@ Font not supported.
 
 **可能原因**
 
-1. 传入的文件，不是.ttf、.ttc、.otf字体文件类型。
-2. 文件内容不符合字体文件格式规范。
-3. 字体文件大小超过1G。
+- 传入的文件，不是.ttf、.ttc、.otf字体文件类型。
+- 文件内容不符合字体文件格式规范。
+- 字体文件大小超过1G。
 
 **处理步骤**
 
-1. 检查并确保传入的文件格式为.ttf、.ttc、.otf。
-2. 确认文件内容符合字体文件格式规范，可尝试用其他字体查看工具打开验证。
-3. 确认字体文件大小不超过1G。
+- 检查并确保传入的文件格式为.ttf、.ttc、.otf。
+- 确认文件内容符合字体文件格式规范，可尝试用其他字体查看工具打开验证。
+- 确认字体文件大小不超过1G。
 
 ## 9201062 字体已安装
 
@@ -1554,7 +1554,7 @@ Font already installed.
 
 **处理步骤**
 
-卸载已有同名字体，重新安装。
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口查询用户安装的字体列表，卸载已有同名字体，重新安装。
 
 ## 9201063 安装字体数量超上限
 
@@ -1572,7 +1572,7 @@ Number of installed fonts exceeds the limit.
 
 **处理步骤**
 
-请先卸载不需要的字体文件，再重试。
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口查询用户安装的字体列表，卸载不需要的字体文件，再重试。
 
 ## 9201064 卸载的字体不存在
 
@@ -1590,7 +1590,7 @@ Font to uninstall does not exist.
 
 **处理步骤**
 
-请检查传入的字体名称是否正确，请更正后重试。
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口查询用户安装的字体列表，检查传入的字体名称是否正确，更正后重试。
 
 ## 9201065 DNS缓存不存在
 
