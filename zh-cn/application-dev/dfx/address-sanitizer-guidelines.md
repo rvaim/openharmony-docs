@@ -411,9 +411,7 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 
 ### 异步线程栈跟踪故障场景日志规格
 
-当异步线程发生地址越界后，把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题。异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。
-
-地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
+从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-Asan支持异步栈、ArkTs栈缝合以及函数名解析。当异步线程发生地址越界后，把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题。异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
 
 以下是一份ASan故障日志的核心内容。
 
@@ -430,7 +428,7 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
  	     #7 anonymous entry (entry/src/main/ets/pages/page_second/page_third_xsan/xsan_vodAdd.ets:357:30)  <- ArkTS源码帧
  	     #8 0x5acf8b6e9c  (/system/lib64/platformsdk/libark_jsruntime.so+0x336e9c)(panda::ecmascript::JSFunction::Call(panda::ecmascript::EcmaRuntimeCallInfo*)+1336) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
  	     #9 0x5acf8a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
- 	     ...
+...
 ```
 
 ## AddrSanitizer聚类
