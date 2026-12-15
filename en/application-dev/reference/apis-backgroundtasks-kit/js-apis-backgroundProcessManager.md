@@ -8,7 +8,7 @@
 <!--Adviser: @HelloCrease-->
 <!-- md-trans-meta sourceCommit=8c9913da53dac982dd70dcb9466f4bdcc0d1cf5f translatedAt=2026-12-03T10:51:00.041Z pushedAt=2026-12-03T12:17:39.418Z nl=1 -->
 
-The **backgroundProcessManager** module provides APIs for background child process management. You can use these APIs to suppress and unsuppress child processes to prevent child processes from occupying too many system resources and causing system stuttering. The APIs take effect only for the child processes created through [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess).
+The **backgroundProcessManager** module provides APIs for background child process management. You can use these APIs to suppress and unsuppress child processes to prevent child processes from occupying too many system resources and causing system stuttering. The APIs take effect only for the child processes created through [OH_Ability_StartNativeChildProcess()](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess).
 
 > **NOTE**
 >
@@ -32,7 +32,7 @@ Sets the child process priority. After a child process is suppressed, the CPU re
 
 | Name     | Type                                 | Mandatory  | Description                                                                                                                           |
 |----------|-------------------------------------| ---- |-------------------------------------------------------------------------------------------------------------------------------|
-| pid      | number                              | Yes   | ID of the child process to be suppressed, which is the **pid** parameter after the child process is created through the [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
+| pid      | number                              | Yes   | ID of the child process to be suppressed, which is the **pid** parameter after the child process is created through the [OH_Ability_StartNativeChildProcess()](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
 | priority | [ProcessPriority](#processpriority) | Yes   | Suppression priority.                                                                                                                        |
 
 **Return value**
@@ -76,7 +76,7 @@ Unsuppresses the child process. In this case, the child process follows the sche
 
 | Name     | Type                | Mandatory  | Description                                                                                                                       |
 |----------|--------------------| ---- |---------------------------------------------------------------------------------------------------------------------------|
-| pid      | number             | Yes   | ID of the child process, which is the **pid** parameter of the [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
+| pid      | number             | Yes   | ID of the child process, which is the **pid** parameter of the [OH_Ability_StartNativeChildProcess()](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
 
 **Return value**
 
