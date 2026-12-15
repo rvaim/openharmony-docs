@@ -57,7 +57,7 @@ int32_t SetPreviewTextWithStyleFunc(InputMethod_TextEditorProxy *proxy, const ch
 }
 ```
 
-以下代码位于ConstructTextEditorProxy()函数中，在其他必要编辑回调注册完成、调用[OH_InputMethodController_Attach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)之前执行。示例同时调用[OH_TextEditorProxy_SetSetPreviewTextFunc()](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_setsetpreviewtextfunc)和[OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc()](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc)注册回调。SetPreviewTextFunc()不更新显示状态，文本和样式由SetPreviewTextWithStyleFunc()处理，避免同一请求重复更新。
+以下代码位于ConstructTextEditorProxy()函数中，在其他必要编辑回调注册完成、调用[OH_InputMethodController_Attach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)之前执行。示例同时调用[OH_TextEditorProxy_SetSetPreviewTextFunc()](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_setsetpreviewtextfunc)和[OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc()](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc)注册回调。SetPreviewTextFunc()不负责更新显示状态，文本和样式由SetPreviewTextWithStyleFunc()处理，避免同一请求重复更新。
 
 注册后读取样式回调并核对函数指针，确认注册结果；原有预上屏回调和结束预上屏回调仍然保留。
 
