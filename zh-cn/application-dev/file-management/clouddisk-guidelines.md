@@ -504,6 +504,8 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
 >
 > 单次最大允许传入100个文件路径。
 >
+> fileSyncStates数组中的文件路径为包含同步根路径的完整路径（以syncFolderPath开头）。例如syncFolderPath为"/storage/docs"时，文件路径应传"/storage/docs/readme.txt"。
+>
 > 接口返回的failedLists数组及其内部路径字符串由网盘服务分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；设置失败数量为0时返回nullptr，无需释放。
 
 <!-- @[set_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
@@ -600,6 +602,8 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 > **注意：**
 >
 > 单次最大允许查询100个文件。
+>
+> paths数组中的文件路径为包含同步根路径的完整路径（以syncFolderPath开头）。例如syncFolderPath为"/storage/docs"时，文件路径应传"/storage/docs/readme.txt"。
 >
 > 接口返回的resultLists数组及其内部路径字符串由网盘服务分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；查询结果数量为0时返回nullptr，无需释放。
 
@@ -712,7 +716,11 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 
 创建时可通过customInfo参数可选写入自定义信息（如文件在云侧的唯一标识符）。不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符文件时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符元数据一致性](#占位符元数据一致性)。
 
-<!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
+> **注意：**
+>
+> relativePathInfo为占位符文件在同步根内的相对路径，不能为空，不能以"/"开头或结尾，且不能包含"./"、"../"路径段。
+
+<!-- @[create_placeholder](https://gitcode.com/openharmony/applications/app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
@@ -1436,7 +1444,7 @@ static napi_value Execute(napi_env env, napi_callback_info info)
 
 **触发水合与取消水合**
 
-应用需要获取占位符文件对应的云侧数据时（如用户在文件管理器请求打开文件、应用预取数据），可调用OH_CloudDisk_HydratePlaceholder()接口触发水合：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件（完全水合状态应用可正常读写，见[系统行为边界](#系统行为边界)）。不再需要取数时，可通过该接口取消水合，取消时已收到的部分数据保留在文件中。
+应用需要获取占位符文件对应的云侧数据时（如用户在文件管理器请求打开文件、应用预取数据），可调用OH_CloudDisk_HydratePlaceholder()接口触发水合（type参数传入OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA）：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件（完全水合状态应用可正常读写，见[系统行为边界](#系统行为边界)）。不再需要取数时，可通过同一接口取消水合（type参数传入OH_CLOUD_DISK_CALLBACK_TYPE_CANCEL_FETCH_DATA），取消时已收到的部分数据保留在文件中，文件处于部分水合状态；后续应用可再次调用该接口重新发起水合。
 
 > **注意：**
 >
