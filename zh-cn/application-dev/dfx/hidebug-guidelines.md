@@ -398,7 +398,7 @@ HiDebug提供修改转储堆快照级别的接口。
 
 > **注意：**
 >
-> 该功能仅支持ARM64架构，且仅可在[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)中使用。
+> 该功能仅支持ARM64架构，且仅可在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中使用。
 
 ### 使用流程
 

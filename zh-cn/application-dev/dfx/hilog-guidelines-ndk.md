@@ -37,7 +37,7 @@ hilog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
 >
 > 如果设置的日志级别低于[全局日志级别](hilog.md#查看和设置日志级别)，OH_LOG_SetMinLogLevel()设置不生效。
 >
-> debug版本应用下，OH_LOG_SetMinLogLevel()和OH_LOG_SetLogLevel()函数均不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，OH_LOG_SetMinLogLevel()和OH_LOG_SetLogLevel()函数均不生效。
 
 ### 参数解析
 
