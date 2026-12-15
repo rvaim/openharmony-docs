@@ -7,11 +7,11 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，支持发起BLE扫描、发送BLE广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的连接和传输数据。适用于智能穿戴设备、健康监测、物联网设备互联等低功耗短距离无线通信场景，有助于降低设备功耗、延长续航时间。
+本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#bluetooth-low-energy-ble低功耗蓝牙)）技术的蓝牙能力，支持发起BLE扫描、发送BLE广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#generic-attribute-profile-gatt通用属性协议)）的连接和传输数据。适用于智能穿戴设备、健康监测、物联网设备互联等低功耗短距离无线通信场景，有助于降低设备功耗、延长续航时间。
 
 > **说明：**
 > - 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
-> - 接口中涉及的[UUID](../../connectivity/bluetooth/terminology.md#uuid)服务，可以通过工具函数[util.generateRandomUUID](../apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)生成。
+> - 接口中涉及的[UUID](../../connectivity/bluetooth/terminology.md#universally-unique-identifier-uuid通用唯一标识符)服务，可以通过工具函数[util.generateRandomUUID](../apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)生成。
 
 
 
@@ -4187,7 +4187,7 @@ try {
 
 setBLEMtuSize(mtu: number): void
 
-client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。<br>
+client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#maximum-transmission-unit-mtu最大传输单元)（最大传输单元）大小。<br>
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。<br>
 - 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。<br>
 - 通过[on('BLEMtuChange')](#onblemtuchange-1)，订阅MTU协商结果。<br>
@@ -4236,7 +4236,7 @@ try {
 
 setBLEMtu(mtu: number): Promise&lt;number&gt;
 
-client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-1)事件获取协商结果。<br>
+client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#maximum-transmission-unit-mtu最大传输单元)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-1)事件获取协商结果。<br>
 - 需先调用[connect](#connect-1)方法，等GATT profile连接成功后才能使用。<br>
 - 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。
 - 需保证入参符合取值范围，不在取值范围内会直接返回异常。<br>

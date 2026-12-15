@@ -1065,9 +1065,9 @@ try {
 
 | 名称                | 值  | 说明    |
 | ----------------- | ---- | ----- |
-| GATT | 0 | [GATT协议](../../connectivity/bluetooth/terminology.md#gatt)。 |
-| SPP | 1 | [SPP协议](../../connectivity/bluetooth/terminology.md#spp)。 |
-| OPP | 2 | [OPP协议](../../connectivity/bluetooth/terminology.md#opp)。 |
+| GATT | 0 | [GATT协议](../../connectivity/bluetooth/terminology.md#generic-attribute-profile-gatt通用属性协议)。 |
+| SPP | 1 | [SPP协议](../../connectivity/bluetooth/terminology.md#serial-port-profile-spp串口通信协议)。 |
+| OPP | 2 | [OPP协议](../../connectivity/bluetooth/terminology.md#object-push-profile-opp对象推送协议)。 |
 
 ## TransferPolicy
 
