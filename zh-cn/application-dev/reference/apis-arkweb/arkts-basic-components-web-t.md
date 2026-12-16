@@ -38,7 +38,7 @@ type OnAdsBlockedCallback = (details: AdsBlockedDetails) => void
 
 | 参数名               | 类型                                        | 必填   | 说明                         |
 | -------------------- | ----------------------------------------------- | ---- | -------------------------------- |
-| details | [AdsBlockedDetails](./arkts-basic-components-web-i.md#adsblockeddetails12) | 是    | 发生广告拦截时，广告资源信息。 |
+| details | [AdsBlockedDetails](./arkts-basic-components-web-i.md#adsblockeddetails12) | 是    | 发生广告过滤时，广告资源信息。 |
 
 ## OnSslErrorEventCallback<sup>12+</sup>
 
@@ -328,7 +328,7 @@ type OnDetectBlankScreenCallback = (event: BlankScreenDetectionEventInfo) => voi
 
 type OnMonitorBlankScreenCallback = (event: MonitoredBlankScreenEventInfo) => void
 
-Web组件检测到白屏时会触发回调。
+监测到白屏并完成根因归因时触发此回调。
 
 **起始版本：** 26.0.1
 
@@ -340,7 +340,7 @@ Web组件检测到白屏时会触发回调。
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------|------|------|
-| event | [MonitoredBlankScreenEventInfo](./arkts-basic-components-web-i.md#monitoredblankscreeneventinfo) | 是 | 检测到白屏时的详细信息。 |
+| event | [MonitoredBlankScreenEventInfo](./arkts-basic-components-web-i.md#monitoredblankscreeneventinfo) | 是 | 监测到白屏并完成根因归因时的详细信息。 |
 
 **示例：**
 

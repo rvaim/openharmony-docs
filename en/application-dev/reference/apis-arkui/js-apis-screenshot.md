@@ -2,10 +2,10 @@
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @oh_wangxk-->
-<!--Designer: @logn; @wulong158-->
-<!--Tester: @qinliwen0417-->
+<!--Designer: @wulong158-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=6cdd905d6b7ce4c352f929e5cee241a6049b1f5a translatedAt=2026-09-01T03:30:42.385Z pushedAt=2026-09-02T05:57:46.172Z -->
+<!-- md-trans-meta sourceCommit=e9d2290df743dba0b836de05fc11ab06dba359c3 translatedAt=2026-12-04T11:31:37.339Z pushedAt=2026-12-07T11:20:50.818Z nl=1 -->
 
 This module provides screenshot capabilities, supporting both regional and full-screen screenshot capture modes, to help you obtain the screen content.
 
@@ -43,7 +43,8 @@ Describes the capture option.
 | Name| Type  | Read-Only| Optional| Description                                                        |
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
 | displayId | number | No | Yes | ID of the [display](js-apis-display.md#display) to capture. The default value is **0**. The value must be an integer greater than or equal to 0. If a non-integer is passed, error code [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) is reported.<br>**Atomic service API**: This API is supported in atomic services since API version 14. |
-| blackWindowIds<sup>21+</sup> | Array\<number> | No | Yes | List of window IDs that are not displayed during screen capture. By default, this list is empty. Valid window IDs must be integers greater than 0. Currently, this parameter applies only to [floating ball windows](js-apis-floatingBall.md). If a window ID does not correspond to a floating ball window, is not an integer, is less than or equal to 0, or does not exist, error code [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) is reported. You are advised to call [getFloatingBallWindowInfo()](js-apis-floatingBall.md#getfloatingballwindowinfo) to obtain the floating ball window ID attribute.<br>**Atomic service API**: This API is supported in atomic services since API version 21. |
+| blackWindowIds<sup>21+</sup> | Array\<number>        | No | Yes | List of window IDs that are not displayed during screen capture. By default, this list is empty. Valid window IDs must be integers greater than 0. Currently, this parameter applies only to [floating ball windows](js-apis-floatingBall.md). If a window ID does not correspond to a floating ball window, is not an integer, is less than or equal to 0, or does not exist, error code [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) is reported. You are advised to call [getFloatingBallWindowInfo()](js-apis-floatingBall.md#getfloatingballwindowinfo) to obtain the floating ball window ID attribute.<br>**Atomic service API**: This API is supported in atomic services since API version 21. |
+| pixelFormat                  | [image.PixelMapFormat](../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) | No | Yes | Pixel format of the captured image. The default value is **image.PixelMapFormat.RGBA_8888**. Only [RGBA_8888](../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) and [BGRA_8888](../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) are supported. If another pixel format is passed, error code [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) is reported.<br>**Since**: 26.1.0<br>**Atomic service API**: This API is supported in atomic services since API version 26.1.0.<br>**Model restriction**: This API can be used only in the stage model. |
 
 ## PickInfo
 
@@ -127,7 +128,7 @@ The returned **PixelMap** object must be manually released. After using the obje
 
 **Device behavior differences**: In versions earlier than API version 21, this API can be properly called on PCs/2-in-1 devices and tablets. If it is called on other device types, error code 801 is returned. Since API version 21, this API can be properly called on phones, PCs/2-in-1 devices, and tablets. If it is called on other device types, error code 801 is returned.
 
-**Required permissions**:
+**Required permissions**: 
 - API versions 22+: **ohos.permission.CUSTOM_SCREEN_CAPTURE** or **ohos.permission.CUSTOM_SCREEN_RECORDING**
 - API versions 14 to 21: **ohos.permission.CUSTOM_SCREEN_CAPTURE**
 

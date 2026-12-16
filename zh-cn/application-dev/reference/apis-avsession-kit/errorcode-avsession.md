@@ -1009,7 +1009,7 @@ Initializing the audio renderer failed.
 
 **错误描述**
 
-AudioTrack初始化失败。
+音频渲染器初始化失败。
 
 **可能原因**
 
@@ -1027,7 +1027,7 @@ The audio renderer fails to write data.
 
 **错误描述**
 
-AudioTrack写操作失败。
+音频渲染器写操作失败。
 
 **可能原因**
 
@@ -1161,7 +1161,7 @@ DRM系统错误导致。
 
 **处理步骤**
 
-检查文件DRM格式，确保是支持该问题文件的DRM格式。
+检查文件的DRM格式，确保是支持该媒体文件的DRM格式。
 
 ## 6616007 设备已吊销DRM权限
 

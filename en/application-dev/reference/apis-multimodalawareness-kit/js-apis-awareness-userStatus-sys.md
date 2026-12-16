@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=e98d9dbb00880c3983b0d3e888a32f6a37b9f2fd translatedAt=2026-11-03T06:06:02.721Z pushedAt=2026-11-03T12:08:25.592Z nl=1 -->
 
 This module provides user status awareness capabilities, including user gesture recognition, face pose recognition, hand-eye coordination detection, user blowing status detection, user emotion detection, and user ambient sound detection. It is suitable for scenarios that require sensing user status to optimize the interactive experience, and helps applications provide a more natural and personalized user experience. The module adopts a subscription/callback mechanism and implements user status detection through three stages: underlying sensor data collection, feature extraction, and status determination. Developers can subscribe to the corresponding detection features based on business requirements.

@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=719afb6014e5fc7832501f2b23253a69d7269de9 translatedAt=2026-11-16T01:49:09.802Z pushedAt=2026-11-16T13:27:03.007Z nl=1 -->
+<!-- md-trans-meta sourceCommit=61281b56045e98f300980a5f2c9fd347af6384c1 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 
 ## When to Use

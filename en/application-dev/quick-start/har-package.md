@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit"]
+description: "Introduces Harmony Archives (HARs), static shared packages used in apps or published to the OHPM repository. Covers use cases, constraints, creation, development, building, and publishing."
+keywords: [HAR, Harmony Archive, static shared package, OHPM third-party libraries, obfuscation, exporting ArkUI components, cyclic dependencies]
+doctype: guide
+status: active
+---
 # HAR
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -5,7 +12,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=702149e52f04579c54cb1cf6e0d8197bb71306b0 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 A Harmony Archive (HAR) is a static shared package that can contain code, C++ libraries, resource files, and configuration files (also called profiles). It enables modules and projects to share code of ArkUI components, resources, and more.
 

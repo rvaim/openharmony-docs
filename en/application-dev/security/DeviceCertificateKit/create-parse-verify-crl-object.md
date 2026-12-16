@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:37:50.906Z pushedAt=2026-11-20T06:09:23.610Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T08:00:02.173Z pushedAt=2026-12-11T09:06:08.861Z nl=1 -->
 
 This topic walks you through on how to create a certificate revocation list (CRL) instance, obtain CRL information, check whether a certificate has been revoked, and print the revocation date if the certificate has been revoked.
 
@@ -18,25 +18,25 @@ This topic walks you through on how to create a certificate revocation list (CRL
    import { cryptoFramework } from '@kit.CryptoArchitectureKit';
    ```
 
-2. Based on existing CRL data, call [cert.createX509CRL](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11) to create an X.509 CRL object.
+2. Based on existing CRL data, call [cert.createX509CRL()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509crl11) to create an X.509 certificate revocation list object.
 
 3. Obtain CRL information.
 
-   This example demonstrates how to obtain the CRL version, CRL type, CRL issuer name, and string-type data of the CRL object. For more field retrieval APIs, see the API reference [X509CRL11+](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509crl11).
+   This example demonstrates how to obtain the CRL version, CRL type, CRL issuer name, and string-type data of the CRL object. For more field retrieval APIs, see the API reference [X509CRL](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509crl11).
 
 4. Create a **PublicKey** instance.
 
-   For details, see Crypto Architecture Kit - Generating an Asymmetric Key Pair from Binary Data [convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-3).
+   For details, see Crypto Architecture Kit - Generating an Asymmetric Key Pair from Binary Data [convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-3).
 
-5. Use [X509CRL.verify](../../reference/apis-device-certificate-kit/js-apis-cert.md#verify11) to verify the signature.
+5. Call [X509CRL.verify()](../../reference/apis-device-certificate-kit/js-apis-cert.md#verify11) to verify the signature.
 
-6. Based on existing X.509 certificate data, call [cert.createX509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create a certificate object.
+6. Based on existing X.509 certificate data, call [cert.createX509Cert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509cert) to create a certificate object.
 
-7. Call [X509CRL.isRevoked](../../reference/apis-device-certificate-kit/js-apis-cert.md#isrevoked11) to check whether the X.509 certificate has been revoked.
+7. Call [X509CRL.isRevoked()](../../reference/apis-device-certificate-kit/js-apis-cert.md#isrevoked11) to check whether the X.509 certificate has been revoked.
 
-8. Use [X509CRL.getRevokedCert](../../reference/apis-device-certificate-kit/js-apis-cert.md#getrevokedcert11) to obtain the revoked certificate.
+8. Call [X509CRL.getRevokedCert()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getrevokedcert11) to obtain the revoked certificate object.
 
-9.  Use [X509CRLEntry.getRevocationDate](../../reference/apis-device-certificate-kit/js-apis-cert.md#getrevocationdate11) to obtain the date when the certificate was revoked.
+9. Call [X509CRLEntry.getRevocationDate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getrevocationdate11) to obtain the revocation date.
 
 <!-- @[create_parse_verify_certificate_revocation_list_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateParseVerifyCrlObject.ets) -->
 

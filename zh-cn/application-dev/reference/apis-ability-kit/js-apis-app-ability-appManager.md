@@ -867,9 +867,9 @@ onFocusedApplicationChanged(observer: FocusedApplicationObserver): number
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 201 | Permission denied. |
-| 16000050 | Internal error. |
-| 16000165 | The number of registered observers has reached the upper limit. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 16000050 | Connect to system server failed. |
+| 16000165 | The number of registered observers for the current application has reached the upper limit. |
 
 **示例：**
 
@@ -926,8 +926,8 @@ offFocusedApplicationChanged(observerId: number): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 201 | Permission denied. |
-| 16000050 | Internal error. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 16000050 | Connect to system server failed. |
 | 16300004 | The observer does not exist. |
 
 **示例：**
@@ -1009,3 +1009,35 @@ type ProcessData = _ProcessData.default
 | 类型 | 说明 |
 | --- | --- |
 | _[ProcessData](js-apis-inner-application-processData.md).default | 进程数据。 |
+
+## FocusedApplicationObserver
+
+type FocusedApplicationObserver = _FocusedApplicationObserver
+
+获焦应用监听器，可以作为入参传入[onFocusedApplicationChanged](#appmanageronfocusedapplicationchanged)方法，监听获焦应用变化。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+| 类型 | 说明 |
+| --- | --- |
+| _[FocusedApplicationObserver](js-apis-inner-application-focusedApplicationObserver.md) | 获焦应用监听器。 |
+
+## FocusedApplicationInfo
+
+type FocusedApplicationInfo = _FocusedApplicationInfo
+
+定义获焦应用变化时上报的获焦应用信息。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+| 类型 | 说明 |
+| --- | --- |
+| _[FocusedApplicationInfo](js-apis-inner-application-focusedApplicationInfo.md) | 获焦应用信息。 |

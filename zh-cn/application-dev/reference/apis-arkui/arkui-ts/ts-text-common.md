@@ -475,7 +475,7 @@ equals(id: TextMenuItemId): boolean
 | id | [TextMenuItemId](#textmenuitemid12) |  否   | 否  | 菜单id。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | labelInfo<sup>15+</sup> | [ResourceStr](ts-types.md#resourcestr) | 否   | 是 | 快捷键提示。<br>该字段仅2in1设备支持。<br>默认值：undefined，不显示快捷键提示。<br>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。 |
 
-## EditMenuOptions
+## EditMenuOptions<sup>12+</sup>
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1191,6 +1191,8 @@ type RectWidthStyle = import('../api/@ohos.graphics.text').default.RectWidthStyl
 
 文本着色器效果基类。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1199,11 +1201,15 @@ type RectWidthStyle = import('../api/@ohos.graphics.text').default.RectWidthStyl
 
 显示为线性渐变。LinearGradientStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1219,6 +1225,8 @@ constructor(options: LinearGradientOptions)
 
 用于创建LinearGradientStyle对象的构造函数。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1233,11 +1241,15 @@ constructor(options: LinearGradientOptions)
 
 显示为径向渐变。RadialGradientStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1253,6 +1265,8 @@ constructor(options: RadialGradientOptions)
 
 用于创建RadialGradientStyle对象的构造函数。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1267,11 +1281,15 @@ constructor(options: RadialGradientOptions)
 
 显示为纯色。ColorShaderStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1286,6 +1304,8 @@ constructor(options: RadialGradientOptions)
 constructor(color: ResourceColor)
 
 用于创建ColorShaderStyle对象的构造函数。
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1359,8 +1379,6 @@ TextArea组件在文本超长时显示效果。默认值为CLIP，按最大行�
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：** 
 
 | 名称 | 类型                                                         | 只读 | 可选 | 说明             |
 | ------ | ------------------------------------------------------------ | ---- | ---- | ---------------- |
@@ -1452,7 +1470,7 @@ constructor(options?: NumericTextTransitionOptions)
 | DOWN                  | 0  | 内容往下翻。|
 | UP                    | 1  | 内容往上翻。 |
 
-## TextLayoutOptions对象说明<sup>20+</sup>
+## TextLayoutOptions<sup>20+</sup>对象说明
 
 文本布局选项。
 

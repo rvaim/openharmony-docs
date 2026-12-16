@@ -13,7 +13,7 @@
 
 应用终止是指应用程序被系统强制退出的一种现象。与应用崩溃不同，终止并非源于应用自身业务代码的异常，而是主要归因于系统基于资源管控策略而对应用实施的终止行为。
 
-HiAppEvent提供接口用于订阅应用终止事件。
+本文面向开发者介绍应用终止事件各字段的含义和规格。如需了解如何使用HiAppEvent接口订阅应用终止事件，请参考以下文档。目前提供ArkTS和C/C++两种接口，按需选择。
 
 - [订阅应用终止事件（ArkTS）](hiappevent-watcher-app-killed-events-arkts.md)
 - [订阅应用终止事件（C/C++）](hiappevent-watcher-app-killed-events-ndk.md)

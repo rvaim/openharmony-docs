@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=fb615f78e43bc3dbe107148b19020b47a4c6539f translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e382f2015833e7594e93c98a00f9ebb3ed2a8d09 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Preview is the image you see after you start the camera application but before you take photos or record videos.
 
@@ -40,6 +40,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    
@@ -109,7 +110,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        if (ret == CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Start success.");
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Start failed. %d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Start failed. %{public}d.", ret);
        }
        return ret;
    }
@@ -126,7 +127,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        if (ret == CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Stop success.");
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %{public}d.", ret);
        }
        return ret;
    }
@@ -165,7 +166,7 @@ During camera application development, you can listen for the preview output str
   ``` C++
   void PreviewOutputOnError(Camera_PreviewOutput *previewOutput, Camera_ErrorCode errorCode)
   {
-      OH_LOG_INFO(LOG_APP, "PreviewOutput errorCode = %{public}d", errorCode);
+      OH_LOG_ERROR(LOG_APP, "PreviewOutput errorCode = %{public}d", errorCode);
   }
   ```
 

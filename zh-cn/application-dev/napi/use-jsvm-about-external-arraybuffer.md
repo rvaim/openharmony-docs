@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何使用实验性接口从外部内存创建ArrayBuffer对象，并依据copied输出参数与finalize回调管理外部内存生命周期。"
 keywords: [OH_JSVM_CreateArrayBufferFromExternalMemory, JSVM_FinalizeArrayBuffer, 外部内存, 零拷贝, copied, 8字节对齐, JSVM_EXPERIMENTAL, ArrayBuffer, 内存生命周期]
 doctype: guide
@@ -16,7 +16,7 @@ status: active
 
 ## 简介
 
-ArrayBuffer是JavaScript中的一种数据类型，用于表示通用的、固定长度的原始二进制数据缓冲区。提供了一种在JavaScript中有效地表示和操作原始二进制数据的方式。
+ArrayBuffer是JavaScript中的一种数据类型，用于表示通用的、固定长度的原始二进制数据缓冲区，提供了一种在JavaScript中有效地表示和操作原始二进制数据的方式。
 
 在某些场景下，如应用已有一块外部内存（如从文件映射、硬件缓冲区、或其他Native模块分配的内存），希望将其包装为JavaScript的ArrayBuffer对象，以便在JS层进行读写操作。从API版本26.0.0开始，JSVM-API提供了[OH_JSVM_CreateArrayBufferFromExternalMemory](../reference/common/capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口来满足这类场景。
 
@@ -77,7 +77,7 @@ typedef void (*JSVM_FinalizeArrayBuffer)(JSVM_Env env, void* finalizeData, void*
 
 ## 注意事项
 
-1. **需开启实验性宏**：在`#include "ark_runtime/jsvm.h"`和`#include "ark_runtime/jsvm_types.h"`前必须`#define JSVM_EXPERIMENTAL`，否则接口不可见。
+1. **需开启实验性宏**：必须在引入`ark_runtime/jsvm.h`或`ark_runtime/jsvm_types.h`之前`#define JSVM_EXPERIMENTAL`，否则接口及回调类型不可见（`ark_runtime/jsvm.h`已包含`ark_runtime/jsvm_types.h`，通常只需引入前者）。
 2. **不保证零拷贝**：`copied`输出参数的值取决于当前JSVM实现，可能随版本演进而变化。开发者**不应在业务逻辑中依赖零拷贝行为**，否则会产生未定义行为。
 3. **8字节对齐**：externalData必须8字节对齐，否则返回JSVM_INVALID_ARG。
 4. **利用`copied`参数管理内存**：

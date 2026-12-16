@@ -6,10 +6,11 @@
 <!--Designer: @jayleehw-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=f513c81199f72302f41dc822fad2997ee23361fd translatedAt=2026-11-02T13:26:41.174Z pushedAt=2026-11-03T07:08:57.702Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5b4a0d654f5110e19e46223b1914cf78c6372e03 translatedAt=2026-12-09T08:09:33.166Z pushedAt=2026-12-11T09:15:55.460Z nl=1 -->
 
 
 - [About This Kit](abilitykit-overview.md)
+- [Sample Code for the Ability Kit Guide](ability-kit-samples.md)
 - Application Model<!--application-models-->
   - [Application Model Overview](stage-model-development-overview.md)
   - Application Components<!--stage-model-application-components-->
@@ -82,6 +83,7 @@
     - [Application Quick Start](hyperstartup-application.md)
   - [App Exit](app-stop.md)<!--RP2--><!--RP2End-->
   - [App Restart](app-restart.md)
+  - [UIAbility Backup Restore Adaptation Guide](app-restore-adaptation.md)
   - [Obtaining the Cause of Abnormal App Exit](ability-exit-info-record.md)
 - Cross-App Navigation<!--inter-app-redirection-->
   - [Cross-App Navigation Overview](link-between-apps-overview.md)
@@ -128,4 +130,5 @@
   - [Using ModularObjectExtensionAbility to Implement Modular Objects (C/C++)](modular-object-extension-development.md)
   - [Implementing IPC Communication for ModularObjectExtensionAbility with Taihe (C/C++)](modular-object-extension-ability-taihe.md)
   - [Using ModularObjectDispatcher to Implement Dynamic API Invocation (C/C++)](modular-object-dispatcher-development.md)
+- [Ability Kit Management Class Overview](manager-overview.md)
 - [Ability Kit Terminology](ability-terminology.md)

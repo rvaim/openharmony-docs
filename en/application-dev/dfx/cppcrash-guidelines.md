@@ -5,11 +5,11 @@
 <!--Designer: @Maplestory91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-10-30T03:21:54.343Z pushedAt=2026-07-30T03:18:47.733Z nl=1 -->
+<!-- md-trans-meta sourceCommit=64e8c66b92099b8cca2a789a36b5919ea7846291 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 
-After a process crashes, the system detects the crash, captures crash information, generates crash logs, and reports crash events, providing detailed maintenance and debugging logs for you to locate faults. This topic describes the CppCrash detection methods provided by the system in terms of basic concepts, implementation principles, restrictions, log obtaining, and log specifications.  
+After a process crashes, the system detects the crash, collects crash information, generates crash logs, and reports crash events. These logs help you locate the fault. This topic covers eight areas of CppCrash detection: basic concepts, working principles, constraints, obtaining logs, log specifications, CppCrash clustering, differences by collection method, and FAQs. For help analyzing a crash, see [C++ Crash Issue Analysis](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-stability-app-crash-cpp-way).
 
 ## Basic Concepts
 
@@ -226,7 +226,7 @@ The following table describes the fields in a fault log.
 >
 > Since API version 20, <!--Del-->the **cpsr** register is added to the fault site registers of the ARM32 architecture, and the AArch64 architecture <!--DelEnd-->the **pstate** and **esr** registers are added to the fault site registers.
 
-The log specifications vary slightly according to different fault scenarios. The following lists log specifications of seven scenarios:
+Log specifications vary slightly by fault scenario. The following examples cover nine scenarios:
 
 - [Common Faults](cppcrash-guidelines.md#common-faults)
 
@@ -238,9 +238,13 @@ The log specifications vary slightly according to different fault scenarios. The
 
 - [Asynchronous Thread Stack Tracing Faults](#asynchronous-thread-stack-tracing-faults)
 
+- [Log Format for Faults in Nested Asynchronous Promise Calls](#log-format-for-faults-in-nested-asynchronous-promise-calls)
+
 - [Application Crash Log Configured by HiAppEvent](#application-crash-log-configured-by-hiappevent)
 
 - [Faults with Page Switching History](#faults-with-page-switching-history)
+
+- [Log Specification for Fault Scenarios with Additional Memory Information](#log-specification-for-fault-scenarios-with-additional-memory-information)
 
 > **NOTE**
 >
@@ -496,6 +500,8 @@ Stack overflow may occur in the following scenarios:
 - The stack memory used in the signal stack exceeds the system limit.
 
 The following example shows that the stack memory is used up because the recursive termination condition is not set during recursive call.
+
+<!-- @[CppCrash_Stack_Overflow_C++](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
 
 ```c++
 static void *DoStackOverflow(void * inputArg) __attribute__((optnone))
@@ -1075,24 +1081,27 @@ The key log for SIGPIPE exception exit is as follows:
 
   Filter logs in HILOG by using the keyword `C02D11`. If the filtered logs contain information about the line where the exception occurs, the call stack feature has been enabled successfully.
 
-  The following example uses the `testSIGPIPE()` function to construct a SIGPIPE exception scenario:
+  The following example uses the `TestSigpipe()` function to construct a SIGPIPE exception scenario:
+
+  <!-- @[CppCrash_Sigpipe_Test_C++](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
 
   ```c++
   #include <unistd.h>
-  #include <signal.h>
+  #include <csignal>
 
-  int testSIGPIPE()
+  int TestSigpipe()
   {
-      sigset_t set, oldset;
+      sigset_t set;
+      sigset_t oldset;
       // Initialize the signal set and add the signal to be temporarily unblocked.
       sigemptyset(&set);
       sigaddset(&set, SIGPIPE);
       // Save the current signal mask first.
-      if (sigprocmask(SIG_SETMASK, NULL, &oldset) != 0) {
+      if (sigprocmask(SIG_SETMASK, nullptr, &oldset) != 0) {
           return -1;
       }
       // Temporarily unblock.
-      if (sigprocmask(SIG_UNBLOCK, &set, NULL) != 0) {
+      if (sigprocmask(SIG_UNBLOCK, &set, nullptr) != 0) {
           return -1;
       }
       // After creating the pipe, close the read end first, then continue writing to the write end to construct a SIGPIPE exception scenario.
@@ -1104,16 +1113,16 @@ The key log for SIGPIPE exception exit is as follows:
       int src = 1;
       write(pipe[1], reinterpret_cast<const void*>(&src), sizeof(int));
       close(pipe[1]);
-    
+
       // Finally restore the original mask.
-      if (sigprocmask(SIG_SETMASK, &oldset, NULL) != 0) {
+      if (sigprocmask(SIG_SETMASK, &oldset, nullptr) != 0) {
           return -1;
       }
       return 0;
   }
   ```
 
-  Filter the logs. If the call stack shows that the exception occurs in `testSIGPIPE()`, the feature is enabled successfully.
+  Filter the logs. If the call stack shows that the exception occurs in `TestSigpipe()`, the feature is enabled successfully.
 
   ```text
   ...
@@ -1127,7 +1136,7 @@ The key log for SIGPIPE exception exit is as follows:
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     Fault thread info:
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     Tid:19787, Name:e.myapplication
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #00 pc 00000000001e8150 /system/lib/ld-musl-aarch64.so.1(write+68)(90776dcdb3f38042fc78b97d93138bde)
-  03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #01 pc 0000000000001cf8 /data/storage/el1/bundle/libs/arm64/libentry.so(testSIGPIPE()+228)(d6af99a8111f4c2761800cb1432bea140f5176e4)
+  03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #01 pc 0000000000001cf8 /data/storage/el1/bundle/libs/arm64/libentry.so(TestSigpipe()+228)(d6af99a8111f4c2761800cb1432bea140f5176e4)
   03-06 13:55:25.876   20440-20440   C02D11/process...fxFaultLogger  pid-20440             I     #02 pc 0000000000001e34 /data/storage/el1/bundle/libs/arm64/libentry.so(d6af99a8111f4c2761800cb1432bea140f5176e4)
   ...
   ```

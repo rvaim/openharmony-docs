@@ -1,10 +1,19 @@
+---
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Summarizes common issues and workarounds in the ArkTS runtime: covering scenarios such as regular expression operation results inconsistent with expected, catching and locating exceptions inside Async functions, Array.flatMap() handling Proxy arrays, and key type differences in Proxy handler and JSON.stringify() replacer compared to the ECMAScript specification."
+keywords: [ArkTS common runtime issues, regular expression operation, workaround, Async function exception, unhandledRejection, Array.flatMap, Proxy, TypedArray, inline cache, JSON.stringify, parseFloat]
+doctype: faq
+status: active
+---
+
 # ArkTS Runtime FAQs
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @DaiHuina1997-->
-<!--Designer: @yao_dashuai-->
+<!--Owner: @xiongluo96-->
+<!--Designer: @xiongluo96-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @jinqiuheng-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:35:27.568Z pushedAt=2026-12-11T03:31:50.395Z nl=1 -->
 
 ## Unexpected Outputs in Regular Expressions
 
@@ -12,14 +21,14 @@ Regular expressions may produce unexpected results in the following scenarios.
 
 ### Inconsistent \b Handling
 
-<!-- @[test_wordBoundaryInArkRegex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->  
+<!-- @[test_wordBoundaryInArkRegex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
 
 ``` TypeScript
 let str = '\u2642';
 let res = str.replace(/\b/g, '/');
 console.info('res = ' + res);
-// Expected output: res = ♂
-// Actual output: res = /♂/
+// expected output: res = ♂
+// actual output: res = /♂/
 ```
 
 Workaround: None.
@@ -30,32 +39,32 @@ Workaround: None.
 
 ### Unexpected Output with Lookaheads ((?=pattern) or (?!pattern)) Nested in Lookbehinds ((?<=pattern) or (?<!pattern))
 
-<!-- @[test_lookbehindWithNestedLookahead](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
+<!-- @[test_lookbehindWithNestedLookahead](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->    
 
 ``` TypeScript
 console.info(`res:${'abcdef'.match(/(?<=ab(?=c)cd)ef/)}`);
-// Expected output: res:ef
-// Actual output: res:null
+// expected output: res:ef
+// actual output: res:null
 ```
 
 Workaround: Replace /(?<=ab(?=c)cd)ef/ with /(?<=abcd)ef/.
 
 ### Inconsistent Case Handling
 
-<!-- @[test_regexIgnoreCaseCaseFolding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->  
+<!-- @[test_regexIgnoreCaseCaseFolding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
 
 ``` TypeScript
 let res = /\u{10400}/ui.test('\u{10428}');
 console.info('res = ' + res);
-// Expected output: res = true
-// Actual output: res = false
+// expected output: res = true
+// actual output: res = false
 ```
 
 Workaround: None.
 
 ### Unexpected Output of lastIndex in /()/ug
 
-<!-- @[test_regexLastIndexWithEmptyGroupInGlobalUnicodeMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->  
+<!-- @[test_regexLastIndexWithEmptyGroupInGlobalUnicodeMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
 
 ``` TypeScript
 let L = '\ud800';
@@ -72,14 +81,14 @@ Workaround: None.
 
 ### Unexpected Output of '-' in []
 
-<!-- @[test_beforeRegexHyphenInCharacterClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->  
+<!-- @[test_beforeRegexHyphenInCharacterClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
 
 ``` TypeScript
 let str = 'a-b';
 let reg = /[+-\s]/;
 console.info('reg.exec(str) = ' + reg.exec(str));
-// Expected output: reg.exec(str) = -
-// Actual output: reg.exec(str) = null
+// expected output: reg.exec(str) = -
+// actual output: reg.exec(str) = null
 ```
 
 Workaround: Use the escaped hyphen (-).
@@ -94,7 +103,7 @@ console.info('reg.exec(str) = ' + reg.exec(str));
 
 ### Unexpected Output of Named Capture Groups
 
-<!-- @[test_namedCaptureGroupAccess](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->  
+<!-- @[test_namedCaptureGroupAccess](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
 
 ``` TypeScript
 let reg = new RegExp('(a)(?<b>b)');
@@ -119,7 +128,7 @@ console.info('JSON.stringify(res?.groups) = {\'b\':' + JSON.stringify(res[2]) + 
 
 When regular expression matching is used, if the character before '|' is empty, the matching after '|' fails.
 
-<!-- @[test_beforeRegexAlternationOperator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->  
+<!-- @[test_beforeRegexAlternationOperator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
 
 ``` TypeScript
 let reg = /a(?:|x)$/;
@@ -140,7 +149,7 @@ let reg2 = /a(?:x)?$/;
 let reg3 = /a(?:x){0,1}$/;
 ```
 
-### Unexpected Floating-point Conversion Result in TypedArray.prototype.map Callback After Inline Cache Optimization
+### Inconsistent with expected when the `TypedArray.prototype.map()` interface triggers inline cache optimization and converts a numeric value number to a floating-point number in the callback
 
 <!-- @[test_int32ArrayMapIssue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Additional.ets) -->   
 
@@ -158,7 +167,7 @@ console.info('result[0]:', result[0]);
 // Actual output: result[0]:104
 ```
 
-Workaround: Convert the TypedArray to a plain array using **Array.from** before processing the numbers.
+Workaround: Use the Array.from() interface to first convert the TypedArray to an ordinary Array, and then handle the number.
 
 <!-- @[test_int32ArrayMapWorkaround](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Additional.ets) -->  
 
@@ -175,9 +184,9 @@ console.info('result[0]:', result[0]);
 // Output: result[0]:100
 ```
 
-### Unexpected Parsing Result of Denormalized Floating-point Numbers in Number.parseFloat
+### Number.parseFloat() Interface Parsing Denormalized Numbers of the Floating-Point Number Type Inconsistent with Expected
 
-The **parseFloat** API does not support parsing denormalized numbers. If the input string represents a denormalized floating-point number, the output is 0.
+The parseFloat() interface does not support parsing denormalized numbers. When the input string represents a denormalized number of the floating-point number type, it always outputs 0.
 
 <!-- @[test_parseFloatTinyNumber](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Additional.ets) -->  
 
@@ -188,9 +197,9 @@ console.info('testcase: ', result);
 // Actual output: testcase: 0
 ```
 
-Workaround: None. You should avoid using the **parseFloat** API to parse denormalized numbers.
+Workaround: not available. Developers should avoid using the parseFloat() interface for parsing denormalized numbers.
 
-### Unexpected Parsing Result of Multi-dimensional Array Arguments in the Set Constructor
+### Set constructor parse of a multidimensional array input parameter inconsistent with expected
 
 <!-- @[test_setArrayFrom](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Additional.ets) -->  
 
@@ -204,62 +213,62 @@ console.info('res: ', result);
 // Actual output: res: [2,4]
 ```
 
-Workaround: None. You should avoid using multi-dimensional arrays as arguments when constructing a Set.
+Workaround: not available. Developers should avoid constructing a Set object when the input parameter is a multidimensional array.
 
-### Unexpected Parsing Results of Uint8Array and Uint16Array in Object.entries
+### Object.entries() result not as expected when handling Uint8Array and Uint16Array arrays
 
-<!-- @[testOne_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/test1.js) -->  
+<!-- @[test_rangeError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArray.js) -->  
 
 ``` JavaScript
-// test1.js
+// TestArray.js
 const typedArr = new Uint8Array([10, 20, 30]);
 try {
-   const result = Object.entries(typedArr);
-   console.info('no error throw');
-} catch (e) {
-   console.info(e);
+  const result = Object.entries(typedArr);
+  console.info('no error throw');
+} catch(e) {
+  console.error(e);
 }
 // Expected output: no error throw
 // Actual output: RangeError: object entries is not supported IsJSUint8Array or IsJSUint16Array
 ```
 
-<!-- @[testTwo_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/test2.js) -->  
+<!-- @[testTwo_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArrayExt.js) -->  
 
 ``` JavaScript
-// test2.js
+// TestArrayExt.js
 const typedArr = new Uint16Array([10, 20, 30]);
 try {
    const result = Object.entries(typedArr);
    console.info('no error throw');
 } catch (e) {
-   console.info(e);
+   console.error(e);
 }
 // Expected output: no error throw
 // Actual output: RangeError: object entries is not supported IsJSUint8Array or IsJSUint16Array
 ```
 
-Workaround: Use **Array.from** to convert TypedArray to a plain array, and then use **Object.entries**.
+Workaround: Use the Array.from() interface to first convert the TypedArray to an ordinary array, and then use the Object.entries() interface.
 
-<!-- @[testOne_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/test1.js) -->  
+<!-- @[test_nothrow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArray.js) -->   
 
 ``` JavaScript
-// test1.js
+// TestArray.js
 const typedArr = new Uint8Array([10, 20, 30]);
 try {
-    const normalArr1 = Array.from(typedArr);
-    const result = Object.entries(normalArr1);
-    console.info('no error throw');
-} catch (e) {
-    console.info(e);
+  const normalArr1 = Array.from(typedArr);
+  const result = Object.entries(normalArr1);
+  console.info('no error throw');
+} catch(e) {
+  console.error(e);
 }
 // Output: no error throw
 ```
 
-### Unexpected Output of `replace` with an Empty String as the First Parameter
+### The `replace()` Interface for a String Returns a Result Inconsistent with Expected When the First Parameter Is an Empty String
 
-When the **replace** API is used, if the first parameter is an empty string, the original string is returned.
+When using the string `replace()` interface, if the first parameter is an empty string, the original string is returned directly.
 
-<!-- @[test_beforeStringReplaceWithEmptySearchValue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
+<!-- @[test_beforeStringReplaceWithEmptySearchValue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->    
 
 ``` TypeScript
 let str = 'dddd';
@@ -286,14 +295,17 @@ In ArkTS, uncaught exceptions within the **Async** function do not terminate the
 
 **How to Capture Exceptions**
 
-1. Use [errorManager.on()](../reference/apis-ability-kit/js-apis-app-ability-errorManager.md#errormanageronerror) to capture the **unhandledrejection** event generated by the **Async** function, and handle the exception via the callback function registered with **errorManager.on()**.
+1. Use [errorManager.on()](../reference/apis-ability-kit/js-apis-app-ability-errorManager.md#errormanageronunhandledrejection12) to catch the unhandledRejection event produced by an Async function, and then handle the exception through the callback function registered with errorManager.on().
 
-   ```ts
+   <!-- @[test_safeAsyncCall](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
+   
+   ``` TypeScript
    import { errorManager } from '@kit.AbilityKit';
-
-   errorManager.on("unhandledRejection", (a:ESObject, b:Promise<ESObject>) => {
-      console.info("Async test", a);
-   })
+     // ...
+     errorManager.on('unhandledRejection', (a:ESObject, b:Promise<ESObject>) => {
+       console.info('Async test', a);
+       // ...
+     })
    ```
 
 2. Within the **Async** function, add the **try-catch** logic to code blocks that may throw exceptions to directly catch potential errors.
@@ -321,87 +333,97 @@ When the **Array.flatMap()** API is used to process an array that contains proxi
 
 ### ArkTS Scenario
 
-```ts
+<!-- @[test_arrayFlatMapCompliance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
+
+``` TypeScript
 let arr1 = [0, 1];
 let arr2 = [2, 3];
-const emptyHandler = new Object() as ProxyHandler<number[]>;
+const emptyHandler = {} as ProxyHandler<number[]>;
 let proxy1 = new Proxy(arr1, emptyHandler);
 let proxy2 = new Proxy(arr2, emptyHandler);
 let arr3 = [proxy1, proxy2];
 let res = arr3.flatMap(x => x);
 
-console.info("res length:", res.length.toString());
+console.info('res length:', res.length.toString());
 // Expected output: res length: 4
 // Actual output: res length: 2
-console.info("res[0] is: ", res[0].toString());
+console.info('res[0] is: ', res[0].toString());
 // Expected output: res[0] is: 0
 // Actual output: res[0] is: 0,1
 ```
 
 ### ArkUI Scenario
 
-The ArkUI state management framework adds a proxy to arrays decorated with state variable decorators (such as @State, @Trace, and @Local) to observe changes caused by API calls. If state decorators are used with arrays and **Array.flatMap** is called, the following problem occurs.
+The ArkUI state management framework adds a proxy layer to an Array decorated with state variable decorators (such as @State, @Trace, and @Local) to observe the changes produced by API calls. If a state decorator is combined with an Array and the Array.flatMap() interface is called, the following issue occurs.
 
 Take state management V2 as an example:
 
-```ts
+<!-- @[test_componentV2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Local.ets) -->   
+
+``` TypeScript
 @Entry
 @ComponentV2
 struct Index {
-   @Local p: number[] = [0, 1];
-   @Local q: number[] = [2, 3];
-   c: number[][] = [this.p, this.q];
-   d: number[] = [];
+  @Local p: number[] = [0, 1];
+  @Local q: number[] = [2, 3];
+  c: number[][] = [this.p, this.q];
+  d: number[] = [];
 
-   aboutToAppear(): void {
-      this.d = this.c.flatMap(it => it);
-   }
+  aboutToAppear(): void {
+    this.d = this.c.flatMap(it => it);
+  }
 
-   build() {
-      Column() {
-         Text(`${this.d[0]}`); // Expected output: 0; actual output: 0,1
-      }
-   }
+  build() {
+    Column() {
+      Text(`${this.d[0]}`); // expected display: 0; actual display: 0,1
+    }
+  }
 }
 ```
 
-### Workaround
+### Array.flatMap() interface workaround
 
 Avoid using the **Array.flatMap()** API. Instead, call **Array.map()** and then call the **Array.flat()** API with the depth of 1. The preceding ArkTS scenario is used as an example:
 
-```ts
+<!-- @[test_afterArrayFlatMapCompliance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/Scene.ets) -->   
+
+``` TypeScript
 // Before workaround
 let res = arr3.flatMap(x => x);
+// ...
 // After workaround
 let res = arr3.map(x => x).flat();
 ```
 
-### Proxy Handler Key Type Mismatch with ECMAScript Specification
+### Inconsistency Between the Key Type in the Proxy Handler Object and the ECMAScript Specification Definition
 
-In the **handler** function of the **Proxy** object, ArkTS retains the number type of the key. However, according to the EcmaScript specifications, the key should be converted to the string type.
+In the handler function of a Proxy object, for numeric type keys, the current ArkTS implementation keeps the numeric type unchanged, but according to the ECMAScript specification, it should be converted to the string type.
 
-```ts
+<!-- @[testThree_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArray.js) -->
+
+``` JavaScript
+// TestArray.js
 {
-  let handler:ESObject = {
-    get(target: ESObject, key: ESObject): ESObject {
-      console.info("get", key, typeof key);
+  let handler = {
+    get(target, key) {
+      console.info('get', key, typeof key);
       return Reflect.get(target, key);
     },
-    set(target: ESObject, key: ESObject, value: ESObject): ESObject {
-      console.info("set", key, typeof key);
+    set(target, key, value) {
+      console.info('set', key, typeof key);
       return Reflect.set(target, key, value);
     },
-    deleteProperty(target: ESObject, key: ESObject):ESObject {
-      console.info("delete", key, typeof key);
+    deleteProperty(target, key) {
+      console.info('delete', key, typeof key);
       return Reflect.deleteProperty(target, key);
     },
-    has(target: ESObject, key: ESObject):ESObject {
-      console.info("has", key, typeof key);
+    has(target, key) {
+      console.info('has', key, typeof key);
       return Reflect.has(target, key);
     }
   }
-  let obj: ESObject = {};
-  let px: ESObject = new Proxy(obj, handler);
+  let obj = {};
+  let px = new Proxy(obj, handler);
   px[1];
   // Actual output: get 1 number
   px[2] = 2;
@@ -411,45 +433,46 @@ In the **handler** function of the **Proxy** object, ArkTS retains the number ty
   delete px[2];
   // Actual output: delete 2 number
 }
-
 ```
 Workaround: If the service logic depends on that the key must be of the string type, explicitly convert the key of the numeric type in the **handler** function. Example:
 
-```ts
-{
-  let handler:ESObject = {
-    get(target:ESObject,key:ESObject):ESObject {
-      if (typeof key === "number") {
-        key = String(key);
-      }
-      console.info("get",key,typeof key);
-      return Reflect.get(target,key);
+<!-- @[testThree_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArray.js) -->
 
-    },
-    set(target:ESObject,key:ESObject,value:ESObject):ESObject {
-      if (typeof key === "number") {
+``` JavaScript
+// TestArray.js
+{
+  let handler = {
+    get(target, key) {
+      if (typeof key === 'number') {
         key = String(key);
       }
-      console.info("set",key,typeof key);
-      return Reflect.set(target,key,value);
+      console.info('get', key, typeof key);
+      return Reflect.get(target, key);
     },
-    deleteProperty(target:ESObject,key:ESObject):ESObject {
-      if (typeof key === "number") {
+    set(target, key, value) {
+      if (typeof key === 'number') {
         key = String(key);
       }
-      console.info("delete",key,typeof key);
-      return Reflect.deleteProperty(target,key);
+      console.info('set', key, typeof key);
+      return Reflect.set(target, key, value);
     },
-    has(target:ESObject,key:ESObject) {
-      if (typeof key === "number") {
+    deleteProperty(target, key) {
+      if (typeof key === 'number') {
         key = String(key);
       }
-      console.info("has",key,typeof key);
-      return Reflect.has(target,key);
+      console.info('delete', key, typeof key);
+      return Reflect.deleteProperty(target, key);
+    },
+    has(target, key) {
+      if (typeof key === 'number') {
+        key = String(key);
+      }
+      console.info('has', key, typeof key);
+      return Reflect.has(target, key);
     }
   }
-  let obj:ESObject = {};
-  let px:ESObject = new Proxy(obj,handler);
+  let obj = {};
+  let px = new Proxy(obj, handler);
   px[1];
   // Actual output: get 1 string
   px[2] = 2;
@@ -465,16 +488,18 @@ Workaround: If the service logic depends on that the key must be of the string t
 >
 > Some syntaxes in the preceding demo, such as **3 in px**, **delete px[2]**, and **Reflect.deleteProperty**, are unavailable in .ets files.
 
-### Mismatch Between the Array Index Key Type in JSON.stringify Replacer and the ECMAScript Specification
+### Inconsistency Between the Array Index Key Type in the replacer Function of JSON.stringify() and the ECMAScript Specification
 
-In the **replacer** function of **JSON.stringify**, ArkTS keeps the array index key type unchanged, while according to the EcmaScript specifications, the array index key type should be converted to the string type.
+In the replacer function of JSON.stringify(), for the key type of array indexes, the current ArkTS implementation keeps the numeric type unchanged, but according to the ECMAScript specification, it should be converted to the string type.
 
-```ts
-// test1.js
+<!-- @[testOne_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArray.js) -->  
+
+``` JavaScript
+// TestArray.js
 {
   let arr = [10, 20, 30, 40];
   function replacer(key, value) {
-    if (key === "2") {
+    if (key === '2') {
         return value * 2;
     }
     return value;
@@ -486,15 +511,17 @@ In the **replacer** function of **JSON.stringify**, ArkTS keeps the array index 
 
 Workaround: If the service logic depends on that the key must be of the string type, explicitly convert the key of the numeric type in the **replacer** function. Example:
 
-```ts
-// test1.js
+<!-- @[testOne_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSRuntime/ArktsRuntimeFag/entry/src/main/ets/pages/TestArray.js) -->  
+
+``` JavaScript
+// TestArray.js
 {
   let arr = [10, 20, 30, 40];
   function replacer(key, value) {
-    if (typeof key === "number") {
+    if (typeof key === 'number') {
       key = String(key);
     }
-    if (key === "2") {
+    if (key === '2') {
         return value * 2;
     }
     return value;

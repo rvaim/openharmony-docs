@@ -28,11 +28,19 @@
 import { distributedKVStore } from '@kit.ArkData';
 ```
 
+## Options
+
+用于提供创建数据库的配置信息。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| dumpStackOnFileDeletion | boolean | 否 | 是 | 是否启用数据库文件删除时的调用栈打印功能，用于定位数据库文件被意外删除的问题。<br>true表示启用，直接通过文件接口删除数据库文件（db、wal、shm）时，打印删除操作的调用栈信息。<br>false表示不启用，且不改变已生效的调用栈打印开关。<br>默认值为false。仅对数据库的db、wal、shm文件生效。<br>该配置不会被保存，每次调用[getKVStore()](js-apis-distributedKVStore.md#getkvstore)打开数据库时需传入该参数。<br>通过数据库自身接口进行的删除、恢复、重建等操作不触发调用栈打印。<br>该参数依赖设备文件系统的文件删除调用栈打印能力，文件系统不支持时该参数不生效，且不影响数据库的打开。<br>**系统接口：** 此接口为系统接口。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.DistributedDataManager.KVStore.Core |
+
 ## SingleKVStore
 
 SingleKVStore数据库实例，提供增加数据、删除数据、订阅数据变更和订阅数据同步完成的方法。
 
-在调用SingleKVStore的方法前，需要先通过[getKVStore](js-apis-distributedKVStore.md#getkvstore)构建一个SingleKVStore实例。
+在调用SingleKVStore的方法前，需要先通过[getKVStore()](js-apis-distributedKVStore.md#getkvstore)构建一个SingleKVStore实例。
 
 ### putBatch
 
@@ -298,7 +306,7 @@ try {
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -362,7 +370,7 @@ try {
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates): Promise&lt;KVStoreResultSet&gt;
 
-获取与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -432,13 +440,13 @@ try {
 
 比如，可以使用设备协同数据库实现设备间的图片分享，可以查看其他设备的图片，但无法修改和删除其他设备的图片。
 
-在调用DeviceKVStore的方法前，需要先通过[getKVStore](js-apis-distributedKVStore.md#getkvstore)构建一个DeviceKVStore实例。
+在调用DeviceKVStore的方法前，需要先通过[getKVStore()](js-apis-distributedKVStore.md#getkvstore)构建一个DeviceKVStore实例。
 
 ### getResultSet
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -502,7 +510,7 @@ try {
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates): Promise&lt;KVStoreResultSet&gt;
 
-获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -567,10 +575,10 @@ try {
 
 getResultSet(deviceId: string, predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](js-apis-distributedKVStore.md#sync)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -636,10 +644,10 @@ try {
 
 getResultSet(deviceId: string, predicates: dataSharePredicates.DataSharePredicates): Promise&lt;KVStoreResultSet&gt;
 
-获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](js-apis-distributedKVStore.md#sync)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。

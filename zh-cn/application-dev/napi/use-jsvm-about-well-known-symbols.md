@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何使用OH_JSVM_GetSymbolToStringTag等JSVM-API接口快速获取Symbol.toStringTag、Symbol.iterator等11个JavaScript内建符号（Well-known symbols），供Native侧直接获取引用，适用于需要使用内建符号扩展对象行为的开发场景。"
 keywords: [OH_JSVM_GetSymbolToStringTag, OH_JSVM_GetSymbolIterator, OH_JSVM_GetSymbolToPrimitive, OH_JSVM_GetSymbolHasInstance, Well-known symbols, Symbol.toStringTag, Symbol.iterator]
 doctype: guide
@@ -16,7 +16,7 @@ status: active
 
 ## 简介
 
-JSVM-API中Well-known symbols相关接口可以通过不同API直接获取对应的11个Well-known symbols。
+从API版本18开始，支持通过[OH_JSVM_GetSymbolToStringTag](../reference/common/capi-jsvm-h.md#oh_jsvm_getsymboltostringtag)等接口直接获取对应的11个JavaScript内建符号（Well-known symbols）。
 
 ## 基本概念
 

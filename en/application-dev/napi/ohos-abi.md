@@ -12,10 +12,9 @@ status: active
 <!--Owner: @da_wei_li11-->
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
-<!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=eca66a0319f0c6395a34b0ae7a553ffcaa83c491 translatedAt=2026-11-09T08:52:17.316Z nl=2 -->
-
+<!--Adviser: @k1ngqaquuu-->
 <!--RP1-->
+<!-- md-trans-meta sourceCommit=8a7b59822a314f3dfd5c939f57adf801dca4dc8b translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 OpenHarmony supports diverse device forms, instruction sets, and operating system kernels. To ensure application compatibility on different OpenHarmony devices, follow the basic OHOS Application Binary Interface (ABI) standards provided in this topic.
 <!--RP1End-->
@@ -56,7 +55,7 @@ This section describes the ABIs supported by OpenHarmony and their differences.
 
 armeabi-v7a is developed on the [Application Binary Interface](https://developer.arm.com/Architectures/ABI) and applies to 32-bit ARMv7-A CPUs. It supports ARM processors Cortex-A5, Cortex-A7, Cortex-A8, Cortex-A9, Cortex-A12, Cortex-A15, and Cortex-A17. It also supports ARM32, Thumb-2, and VFPv3-D16 instructions.
 
-This ABI uses **-mfloat-cpu=softfp** to enforce the floating-point rule in function calls. The compiler still uses hardware floating point instructions. Other extensions including Neon are optional in this ABI. For better compatibility, you are advised to use **-mfpu=softvfp** to compile the native libraries.
+This ABI requires **-mfloat-abi=softfp** for floating-point calls. This setting does not determine whether the generated code uses hardware floating-point instructions. Extensions such as Neon are optional for this ABI. For better compatibility, use **-mfpu=vfpv3-d16** when compiling native libraries.
 
 This ABI uses 64-bit long double (IEEE binary64).
 <!--RP2--><!--RP2End-->
@@ -65,7 +64,7 @@ This ABI uses 64-bit long double (IEEE binary64).
 
 arm64-v8a is developed on the *Application Binary Interface (ABI) for the ARM Architecture*. It supports the AArch64 instruction set and the Neon feature by default.
 
-This ABI uses **-mfloat-cpu=softfp** to enforce the floating-point rule in function calls.
+This ABI requires **-mfloat-abi=softfp** for floating-point calls.
 
 This ABI uses 128-bit long double (IEEE binary128).
 

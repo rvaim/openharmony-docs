@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何使用JSVM-API创建ArrayBuffer二进制缓冲区，获取底层数据指针与长度，执行Detach分离操作并判断分离状态；并介绍如何使用SharedArrayBuffer与JSVM_BackingStore句柄实现跨线程、跨虚拟机共享二进制数据。"
 keywords: [OH_JSVM_CreateArraybuffer, OH_JSVM_GetArraybufferInfo, OH_JSVM_DetachArraybuffer, OH_JSVM_IsArraybuffer, OH_JSVM_IsDetachedArraybuffer, OH_JSVM_CreateSharedArrayBuffer, OH_JSVM_IsSharedArrayBuffer, JSVM_BackingStore, ArrayBuffer, SharedArrayBuffer, 二进制数据缓冲区, TypedArray, DataView]
 doctype: guide
@@ -17,6 +17,8 @@ status: active
 ## 简介
 
 ArrayBuffer 是 JavaScript 中的一种数据类型，用于表示通用的、固定长度的原始二进制数据缓冲区。它提供了一种在 JavaScript 中有效地表示和操作原始二进制数据的方式。SharedArrayBuffer是特殊的ArrayBuffer，主要用于表示可共享的、固定长度的原始二进制数据缓冲区。与ArrayBuffer不同，SharedArrayBuffer的底层内存可以被多个线程、甚至同一进程内的多个JSVM虚拟机实例同时引用，适用于Worker线程间共享数据、native与JS层共享一块热数据等场景。
+
+从API版本26.1.0开始，JSVM-API新增SharedArrayBuffer与JSVM_BackingStore相关接口（[OH_JSVM_CreateSharedArrayBuffer](../reference/common/capi-jsvm-h.md#oh_jsvm_createsharedarraybuffer)、[OH_JSVM_IsSharedArrayBuffer](../reference/common/capi-jsvm-h.md#oh_jsvm_issharedarraybuffer)、[OH_JSVM_GetSharedArrayBufferInfo](../reference/common/capi-jsvm-h.md#oh_jsvm_getsharedarraybufferinfo)、[OH_JSVM_GetSharedArrayBufferBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_getsharedarraybufferbackingstore)、[OH_JSVM_RetainBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_retainbackingstore)、[OH_JSVM_ReleaseBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_releasebackingstore)、[OH_JSVM_GetBackingStoreInfo](../reference/common/capi-jsvm-h.md#oh_jsvm_getbackingstoreinfo)、[OH_JSVM_CreateSharedArrayBufferFromBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_createsharedarraybufferfrombackingstore)），配合使用可实现跨虚拟机共享内存；本文其余ArrayBuffer接口从API版本11开始支持。
 
 ## 基本概念
 

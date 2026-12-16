@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=b6e5aee706258315d9808fa5605c66fc1e23c7b9 translatedAt=2026-11-03T06:04:50.083Z pushedAt=2026-11-03T12:08:25.587Z nl=1 -->
 
 This module provides the capability of apperceiving on-screen content, including obtaining page content, links, screenshots, and other information, identifying application scenarios such as reading and short video, providing entity information such as article titles and body text, as well as interaction information such as clicks and scrolling.
@@ -145,6 +145,9 @@ Users can use the on-screen awareness feature through capability items (**capLis
     |CollectStrategy|Obtains the screen collection strategy.<br> **Since:** 26.0.0|
     |SmartAutoFill|Intelligently fills the content of the page input box.<br> **Since:** 26.0.0|
     |SmartAutoFillSwitch|Subscribes to or unsubscribes from the smart fill switch status of page content.<br> **Usage Specification**: Only the smart fill application (com.huawei.hms.textautofill) is allowed to call this API. Calling by non-trustlisted applications returns error code 34000002.<br> **Since:** 26.0.0|
+    |PrivacyWindow|Monitors whether there are privacy windows.<br> **Since:** 26.1.0|
+    |ModalDialog|Monitors whether there are system modal dialogs.<br> **Since:** 26.1.0|
+    |SystemNotification|Monitors whether there are system notifications.<br> **Since:** 26.1.0|
 
   * groupId Capability List<br>
     A set of capabilities preset for business scenarios. Business scenarios can be subscribed to in a unified manner, as follows:
@@ -157,6 +160,9 @@ Users can use the on-screen awareness feature through capability items (**capLis
     |SmartEdge|Activity|Obtains the awareness information of basic services.|
     |CeliaMemory|Article|Obtains the awareness information of the reading scenario.|
     |SmartBar|SmartAutoFill|Intelligently fills the content of the page input box.|
+    |StateAwareness|PrivacyWindow|Monitors whether there are privacy windows.|
+    |StateAwareness|ModalDialog|Monitors whether there are system modal dialogs.|
+    |StateAwareness|SystemNotification|Monitors whether there are system notifications.|
 
 ## OnscreenAwarenessOptions<sup>23+</sup>
 

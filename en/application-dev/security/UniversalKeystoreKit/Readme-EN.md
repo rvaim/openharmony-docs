@@ -6,7 +6,7 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=c92bac3c952107588bdd3231954dabcb5241f18e translatedAt=2026-11-03T05:41:57.420Z pushedAt=2026-11-03T07:43:22.071Z nl=1 -->
+<!-- md-trans-meta sourceCommit=eed6119427d97b574af7813784cf402ae70606c5 translatedAt=2026-12-11T08:00:28.796Z pushedAt=2026-12-11T08:12:12.112Z nl=1 -->
 
 - [About This Kit](huks-overview.md)
 - Local Key Management<!--huks-local-key-management-->
@@ -61,6 +61,7 @@
     - [Anonymous Key Attestation (ArkTS)](huks-key-anon-attestation-arkts.md)
     - [Anonymous Key Attestation (C/C++)](huks-key-anon-attestation-ndk.md)
     - [Offline Anonymous Key Attestation (ArkTS)](huks-offline-anon-attestation-arkts.md)<!--RP3--><!--RP3End-->
+    - [Offline Anonymous Key Attestation (C/C++)](huks-offline-anon-attestation-ndk.md)
     <!--Del-->
     - [Non-anonymous Key Attestation (for System Applications Only) (ArkTS)](huks-key-attestation-arkts-sys.md)
     - [Non-anonymous Key Attestation (for System Applications Only) (C/C++)](huks-key-attestation-ndk-sys.md)

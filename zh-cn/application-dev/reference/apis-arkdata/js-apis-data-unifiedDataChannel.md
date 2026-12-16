@@ -2,7 +2,7 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
 
@@ -452,18 +452,18 @@ let types = unifiedData.getTypes();
 function parseSummary(summary: unifiedDataChannel.Summary) {
   let summaryRecord = summary.summary as Record<string, number>;
   if (summaryRecord) {
-    for (let item of Object.entries(summaryRecord)) {
+    Object.entries(summaryRecord).forEach((item) => {
       if (item && item.length <= 1) {
-        continue;
+        return;
       }
       let summaryStr: string = String(item[1]);
       let info: string[] = summaryStr.split(",");
       if (info.length <= 1) {
-        continue;
+        return;
       }
       let key: string = info[0];
       let value: string = info[1];
-    }
+    });
   }
   let overviewRecord = summary.overview as Record<string, number>;
   let totalSize = summary.totalSize;
@@ -719,19 +719,18 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let fileUriRead: uniformDataStruct.FileUri =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
   let formRead =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
   }
-}
+});
 ```
 
 ### getEntries<sup>15+</sup>
@@ -785,9 +784,8 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let entries : Record<string, unifiedDataChannel.ValueType> = unifiedDataRecord.getEntries();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let entries : Record<string, unifiedDataChannel.ValueType> = record.getEntries();
   let formRead : uniformDataStruct.Form = entries[uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM] as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
@@ -796,7 +794,7 @@ for (let i = 0; i < records.length; i++) {
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
-}
+});
 ```
 
 ### getTypes<sup>15+</sup>
@@ -850,13 +848,12 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let types: Array<string> = unifiedDataRecord.getTypes();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let types: Array<string> = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM)) {
     console.info(`Types include: ${uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM}`);
   }
-};
+});
 ```
 
 ## Text
@@ -1245,9 +1242,9 @@ image.createPixelMap(color, opts, (error, pixelMap) => {
 
     // 从unifiedData中读取pixelMap类型的record
     let records = unifiedData.getRecords();
-    for (let i = 0; i < records.length; i++) {
-      if (records[i].getType() === uniformTypeDescriptor.UniformDataType.OPENHARMONY_PIXEL_MAP) {
-        let pixelMapRecord = records[i] as unifiedDataChannel.SystemDefinedPixelMap;
+    records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+      if (record.getType() === uniformTypeDescriptor.UniformDataType.OPENHARMONY_PIXEL_MAP) {
+        let pixelMapRecord = record as unifiedDataChannel.SystemDefinedPixelMap;
         let newArrayBuf = pixelMapRecord.rawData.buffer;
         pixelMap.writeBufferToPixels(newArrayBuf).then(() => {
           console.info('Succeeded in writing data from buffer to a pixelMap');
@@ -1255,7 +1252,7 @@ image.createPixelMap(color, opts, (error, pixelMap) => {
           console.error(`Failed to write data from a buffer to a PixelMap. code is ${error.code}, message is ${error.message}`);
         })
       }
-    }
+    });
   }
 })
 ```
@@ -1375,7 +1372,7 @@ UDMF提供的数据操作接口包含三个可选参数：intention、key和visi
 
 | 名称     | 类型                                  | 只读 | 可选 | 说明                                                             |
 | -------- |-------------------------------------| ---- | ---- |----------------------------------------------------------------|
-| progress | number                              | 否   | 否   | 系统上报拖拽任务进度百分比。取值范围为[-1-100]的整数，其中-1时代表本次获取数据失败，100时表示本次获取数据完成。 |
+| progress | number                              | 否   | 否   | 系统上报拖拽任务进度百分比。取值范围为[-1, 100]的整数，其中-1时代表本次获取数据失败，100时表示本次获取数据完成。 |
 | status | [ListenerStatus](#listenerstatus15) | 否   | 否   | 系统上报拖拽任务的状态码。                                                  |
 
 ## DataProgressListener<sup>15+</sup>
@@ -1392,7 +1389,7 @@ type DataProgressListener = (progressInfo: ProgressInfo, data: UnifiedData | nul
 
 | 参数名      | 类型                            | 必填    | 说明           |
 |----------|-------------------------------|-------|--------------|
-| progressInfo | [ProgressInfo](#progressinfo15) | 是 | 定义进度上报的进度信息，用于接收拖拽任务的进度状态和进度百分比。包含progress（进度百分比，取值范围[-1-100]）和status（任务状态码）两个字段，其中progress为-1表示获取数据失败，100表示获取数据完成。 |
+| progressInfo | [ProgressInfo](#progressinfo15) | 是 | 定义进度上报的进度信息，用于接收拖拽任务的进度状态和进度百分比。包含progress（进度百分比，取值范围[-1, 100]）和status（任务状态码）两个字段，其中progress为-1表示获取数据失败，100表示获取数据完成。 |
 | data        | [UnifiedData](#unifieddata)  \| null  |  是    | 进度达到100时获取的数据，进度未到100时返回null。 |
 
 ## GetDataParams<sup>15+</sup>
@@ -1813,16 +1810,16 @@ try {
   unifiedDataChannel.queryData(options, (err, data) => {
     if (err === undefined) {
       console.info(`Succeeded in querying data. size = ${data.length}`);
-      for (let i = 0; i < data.length; i++) {
-        let records = data[i].getRecords();
-        for (let j = 0; j < records.length; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+        let records = dataItem.getRecords();
+        records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     } else {
       console.error(`Failed to query data. code is ${err.code}, message is ${err.message}`);
     }
@@ -1876,16 +1873,16 @@ let options: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.queryData(options).then((data) => {
     console.info(`Succeeded in querying data. size = ${data.length}`);
-    for (let i = 0; i < data.length; i++) {
-      let records = data[i].getRecords();
-      for (let j = 0; j < records.length; j++) {
-        if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+    data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+      let records = dataItem.getRecords();
+      records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+        if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
           let text =
-            records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-          console.info(`${i + 1}.${text.textContent}`);
+            record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+          console.info(`${index + 1}.${text.textContent}`);
         }
-      }
-    }
+      });
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to query data. code is ${err.code}, message is ${err.message}`);
   });
@@ -1934,16 +1931,16 @@ try {
   unifiedDataChannel.deleteData(options, (err, data) => {
     if (err === undefined) {
       console.info(`Succeeded in deleting data. size = ${data.length}`);
-      for (let i = 0; i < data.length; i++) {
-        let records = data[i].getRecords();
-        for (let j = 0; j < records.length; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+        let records = dataItem.getRecords();
+        records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     } else {
       console.error(`Failed to delete data. code is ${err.code}, message is ${err.message}`);
     }
@@ -1997,16 +1994,16 @@ let options: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.deleteData(options).then((data) => {
     console.info(`Succeeded in deleting data. size = ${data.length}`);
-    for (let i = 0; i < data.length; i++) {
-      let records = data[i].getRecords();
-      for (let j = 0; j < records.length; j++) {
-        if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+    data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+      let records = dataItem.getRecords();
+      records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+        if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
           let text =
-            records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-          console.info(`${i + 1}.${text.textContent}`);
+            record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+          console.info(`${index + 1}.${text.textContent}`);
         }
-      }
-    }
+      });
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to delete data. code is ${err.code}, message is ${err.message}`);
   });
@@ -2121,7 +2118,6 @@ convertRecordsToEntries(data: UnifiedData): void
 **示例：**
 
 ```ts
-import { unifiedDataChannel } from '@kit.ArkData';
 import { uniformDataStruct, uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -2150,7 +2146,7 @@ unifiedData.properties.tag = 'records_to_entries_data_format';
 try {
   unifiedDataChannel.convertRecordsToEntries(unifiedData);
   let records: Array<unifiedDataChannel.UnifiedRecord> = unifiedData.getRecords();
-  console.info(`Records size is ${records.length}`); // After conversion, its length must be less than 1
+  console.info(`Records size is ${records.length}`); // 转换后，长度必须不小于1
   if (records.length == 1) {
     let plainTextObjRead: uniformDataStruct.PlainText =
       records[0].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;

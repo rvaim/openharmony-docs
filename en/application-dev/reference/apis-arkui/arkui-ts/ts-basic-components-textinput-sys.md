@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=89682c631d1be2b78acdb9477c9eda01133e0baf translatedAt=2026-09-03T12:41:29.196Z pushedAt=2026-09-17T01:45:01.686Z -->
+<!-- md-trans-meta sourceCommit=71818b58187a6f1ba9920cefe5a638ae0a659afc translatedAt=2026-12-09T11:21:18.115Z pushedAt=2026-12-10T08:52:54.440Z nl=1 -->
 
 The **TextInput** component provides single-line text input, which is used to receive a single-line text input from a user. It supports multiple input types, such as password and voice, and can be used in scenarios such as form filling, search boxes, and login and registration, helping you quickly build user interaction interfaces.
 
@@ -23,7 +23,8 @@ Sets the single-line text input box type.
 
 | Name                                | Value| Description                                      |
 | ---------------------------------- | --- | ---------------------------------------- |
-| SCREEN_LOCK_PASSWORD<sup>11+</sup> | 9 | Lock screen password input mode. This mode accepts digits, letters, underscores (_), spaces, and special characters. An eye icon is used to show or hide the password, and the entered text is hidden behind dots by default. Since API version 12, on wearable, the entered text is displayed directly as dots. The password input mode does not support underlines. <br>**System API:** This is a system API.<br>**Model restriction:** This API can be used only in the stage model. |
+| SCREEN_LOCK_PASSWORD<sup>11+</sup> | 9 | Lock screen password input mode. This mode accepts digits, letters, underscores (_), spaces, and special characters. An icon is used to show or hide the password, and the entered text is hidden behind dots by default. Since API version 12, on wearables, the entered text is displayed directly as dots. The password input mode does not support underlines. <br>**System API:** This is a system API.<br>**Model restriction:** This API can be used only in the stage model. |
+
 ## voiceButton<sup>23+</sup>
 
 voiceButton(options: Optional\<VoiceButtonOptions\>)

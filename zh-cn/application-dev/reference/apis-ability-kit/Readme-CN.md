@@ -200,6 +200,7 @@
       - [FocusedApplicationInfo (获焦应用信息)](js-apis-inner-application-focusedApplicationInfo.md)
       - [FocusedApplicationObserver (获焦应用监听器)](js-apis-inner-application-focusedApplicationObserver.md)
       - [KioskStatus (Kiosk状态信息)](js-apis-application-KioskStatus.md)
+      - [LaunchServiceConnectCallback](js-apis-app-ability-launchServiceConnectCallback.md)
       - [LaunchServiceDescriptor](js-apis-app-ability-launchServiceDescriptor.md)
       - [LaunchServiceInformation](js-apis-app-ability-launchServiceInformation.md)
       - [LoopObserver](js-apis-inner-application-loopObserver.md)
@@ -215,6 +216,7 @@
       - [SendableContext](js-apis-inner-application-sendableContext.md)
       - [CliToolEvent (CLI工具会话事件)](js-apis-inner-application-cliToolEvent.md)
       - [ToolEventCallback (CLI工具事件回调)](js-apis-inner-application-toolEventCallback.md)
+      - [ToolInfo (CLI工具信息)](js-apis-inner-application-ToolInfo.md)
       - [ViewData (视图数据)](js-apis-inner-application-viewData.md)
       <!--Del-->
       - [AbilityFirstFrameStateData (首帧绘制状态数据)(系统接口)](js-apis-inner-application-abilityFirstFrameStateData-sys.md)
@@ -359,6 +361,7 @@
     - [bundle_manager_common.h](capi-bundle-manager-common-h.md)
     - [context.h](capi-abilityruntime-context-h.md)
     - [extension_ability.h](capi-extension-ability-h.md)
+    - [launch_service.h](capi-launch-service-h.md)
     - [modular_object_dispatcher.h](capi-modular-object-dispatcher-h.md)
     - [modular_object_extension_ability.h](capi-modular-object-extension-ability-h.md)
     - [modular_object_extension_context.h](capi-modular-object-extension-context-h.md)
@@ -401,6 +404,8 @@
     - [OH_AbilityRuntime_ModularObjectExtensionContext*](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md)
     - [OH_AbilityRuntime_ModularObjectExtensionInstance](capi-abilityruntime-oh-abilityruntime-modularobjectextensioninstance.md)
     - [OH_AbilityRuntime_ModObjExtensionInstance*](capi-abilityruntime-oh-abilityruntime-modobjextensioninstance8h.md)
+    - [OH_AbilityRuntime_LaunchService](capi-abilityruntime-oh-abilityruntime-launchservice.md)
+    - [OH_AbilityRuntime_LaunchService*](capi-abilityruntime-oh-abilityruntime-launchservice8h.md)
 - 错误码<!--ability-arkts-errcode-->
   - [元能力子系统错误码](errorcode-ability.md)
   - [DistributedSchedule错误码](errorcode-DistributedSchedule.md)

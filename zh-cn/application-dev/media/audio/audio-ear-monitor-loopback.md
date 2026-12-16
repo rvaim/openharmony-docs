@@ -9,7 +9,7 @@ status: active
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @tom_guo-->
-<!--Designer: @trytocalm-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -522,3 +522,6 @@ async function disable(updateCallback?: (msg: string, isError: boolean) => void)
 }
 ```
 
+## 相关资源
+
+- [实现自定义耳返](audio-ear-monitor.md)

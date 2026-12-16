@@ -113,61 +113,61 @@ Image支持加载存档图、多媒体像素图和可绘制描述符三种类型
   
   支持file://路径前缀的字符串，用于访问通过[选择器](../reference/apis-core-file-kit/js-apis-file-picker.md)提供的图片路径。
   1. 调用接口获取图库的照片url。
-      <!-- @[media_libraryfile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/LoadImageResources.ets) -->    
-  
-      ``` TypeScript
-      import { photoAccessHelper } from '@kit.MediaLibraryKit';
-      import { BusinessError } from '@kit.BasicServicesKit';
-      import { hilog } from '@kit.PerformanceAnalysisKit';
-      const DOMAIN = 0x0001;
-      const TAG = 'Sample_imagecomponent';
-    
-      @Entry
-      @Component
-      struct MediaLibraryFile {
-        @State imgDatas: string[] = [];
-        // 使用PhotoViewPicker唤起图片选择器，选择图片并且渲染到页面中
-        // 获取照片url集
-        getAllImg() {
-          try {
-            let photoSelectOptions:photoAccessHelper.PhotoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-            photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
-            photoSelectOptions.maxSelectNumber = 5;
-            let photoPicker:photoAccessHelper.PhotoViewPicker = new photoAccessHelper.PhotoViewPicker();
-            photoPicker.select(photoSelectOptions).then((photoSelectResult:photoAccessHelper.PhotoSelectResult) => {
-              this.imgDatas = photoSelectResult.photoUris;
-              hilog.info(DOMAIN, TAG,'PhotoViewPicker.select successfully, photoSelectResult uri: ' + JSON.stringify(photoSelectResult));
-            }).catch((err:Error) => {
-              let message = (err as BusinessError).message;
-              let code = (err as BusinessError).code;
-              hilog.error(DOMAIN, TAG,`PhotoViewPicker.select failed with. Code: ${code}, message: ${message}`);
-            });
-          } catch (err) {
-            let message = (err as BusinessError).message;
-            let code = (err as BusinessError).code;
-            hilog.error(DOMAIN, TAG,`PhotoViewPicker failed with. Code: ${code}, message: ${message}`);
-          };
-        };
-    
-        // aboutToAppear中调用上述函数，获取图库的所有图片url，存在imgDatas中
-        async aboutToAppear() {
-          this.getAllImg();
-        };
-        // 使用imgDatas的url加载图片
-        build() {
-          Column() {
-            Grid() {
-              ForEach(this.imgDatas, (item:string) => {
-                GridItem() {
-                  Image(item)
-                    .width(200)
-                }
-              }, (item:string):string => JSON.stringify(item))
-            }
-          }.width('100%').height('100%')
-        }
-      }
-      ```
+     <!-- @[media_libraryfile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/LoadImageResources.ets) -->    
+     
+     ``` TypeScript
+     import { photoAccessHelper } from '@kit.MediaLibraryKit';
+     import { BusinessError } from '@kit.BasicServicesKit';
+     import { hilog } from '@kit.PerformanceAnalysisKit';
+     const DOMAIN = 0x0001;
+     const TAG = 'Sample_imagecomponent';
+     
+     @Entry
+     @Component
+     struct MediaLibraryFile {
+       @State imgDatas: string[] = [];
+       // 使用PhotoViewPicker唤起图片选择器，选择图片并且渲染到页面中
+       // 获取照片url集
+       getAllImg() {
+         try {
+           let photoSelectOptions:photoAccessHelper.PhotoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
+           photoSelectOptions.MIMEType = photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE;
+           photoSelectOptions.maxSelectNumber = 5;
+           let photoPicker:photoAccessHelper.PhotoViewPicker = new photoAccessHelper.PhotoViewPicker();
+           photoPicker.select(photoSelectOptions).then((photoSelectResult:photoAccessHelper.PhotoSelectResult) => {
+             this.imgDatas = photoSelectResult.photoUris;
+             hilog.info(DOMAIN, TAG,'PhotoViewPicker.select successfully, photoSelectResult uri: ' + JSON.stringify(photoSelectResult));
+           }).catch((err:Error) => {
+             let message = (err as BusinessError).message;
+             let code = (err as BusinessError).code;
+             hilog.error(DOMAIN, TAG,`PhotoViewPicker.select failed with. Code: ${code}, message: ${message}`);
+           });
+         } catch (err) {
+           let message = (err as BusinessError).message;
+           let code = (err as BusinessError).code;
+           hilog.error(DOMAIN, TAG,`PhotoViewPicker failed with. Code: ${code}, message: ${message}`);
+         };
+       };
+     
+       // aboutToAppear中调用上述函数，获取图库的所有图片url，存在imgDatas中
+       async aboutToAppear() {
+         this.getAllImg();
+       };
+       // 使用imgDatas的url加载图片
+       build() {
+         Column() {
+           Grid() {
+             ForEach(this.imgDatas, (item:string) => {
+               GridItem() {
+                 Image(item)
+                   .width(200)
+               }
+             }, (item:string):string => JSON.stringify(item))
+           }
+         }.width('100%').height('100%')
+       }
+     }
+     ```
     2. 从媒体库获取的url格式通常如下。
        <!-- @[fileLibrary_format](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/LoadingResources.ets) -->
   
@@ -794,6 +794,58 @@ SVG图源通过`<image>`标签的`xlink:href`属性指定本地位图路径，�
   ```
 
 <!--RP2--><!--RP2End-->
+### 开启图像AI分析
+
+该示例使用[enableAnalyzer](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#enableanalyzer11)接口开启图像AI分析。
+<!--RP4-->
+
+<!-- @[enable_analyzer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/EnableAnalyzer.ets) -->
+
+``` TypeScript
+import { image } from '@kit.ImageKit';
+
+@Entry
+@Component
+struct ImageExample4 {
+  @State imagePixelMap: image.PixelMap | undefined = undefined;
+  private aiController: ImageAnalyzerController = new ImageAnalyzerController();
+  private options: ImageAIOptions = {
+    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT],
+    aiController: this.aiController
+  };
+
+  async aboutToAppear() {
+    // $r('app.media.app_icon')需要替换为开发者所需的图像资源文件。
+    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.startIcon'));
+  }
+
+  build() {
+    Column() {
+      Image(this.imagePixelMap, this.options)
+        .enableAnalyzer(true)
+        .width(200)
+        .height(200)
+        .margin({bottom:10})
+      Button('getTypes', { type: ButtonType.Circle, stateEffect: false })
+        .width(100)
+        .height(100)
+        .onClick(() => {
+          this.aiController.getImageAnalyzerSupportTypes();
+        })
+    }
+  }
+  private async getPixmapFromMedia(resource: Resource) {
+    let unit8Array = await this.getUIContext().getHostContext()?.resourceManager?.getMediaContent(resource.id);
+    let imageSource = image.createImageSource(unit8Array?.buffer.slice(0, unit8Array.buffer.byteLength));
+    let pixelMap: image.PixelMap = await imageSource.createPixelMap({
+      desiredPixelFormat: image.PixelMapFormat.RGBA_8888
+    });
+    await imageSource.release();
+    return pixelMap;
+  }
+}
+```
+<!--RP4End-->
 
 ## 事件调用
 

@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to establish NearLink connections through port channels and send and receive data for high-volume scenarios such as large file transfers."
+keywords: ["NearLink data transfer", "port channels", "createPort", "dataTransfer.connect", "writeData", "onReadData", "send queue congestion", "logical links", "link encryption"]
+doctype: guide
+status: active
+---
+
 # Transferring Data over NearLink
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=65aba76b23f23722db01c17547304738598df9ec translatedAt=2026-11-16T01:40:43.355Z pushedAt=2026-11-16T09:28:42.384Z nl=1 -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Provides NearLink data transfer capabilities such as port channel establishment and data sending/receiving. A device can act as both the data sender and the data receiver at the same time.
 
@@ -173,7 +181,7 @@ For the complete API description and sample code for transferring data over Near
     }
     ```
 
-9. Destroy the port. After data transfer is complete, destroy the port to release the port channel and related resources.
+9. After the data transfer is complete, destroy the port channel to release it and its resources.
 
     <!-- @[datatransfer_destroy_port](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/DataTransferPage.ets) -->
     

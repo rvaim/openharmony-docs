@@ -35,7 +35,7 @@ startAbility(parameter: StartAbilityParameter, callback: AsyncCallback\<number>)
 >
 > 组件启动规则详见：[组件启动规则（FA模型）](../../application-models/component-startup-rules-fa.md)。
 >
-> 如需获取被启动Ability返回的结果，请使用[startAbilityForResult](#featureabilitystartabilityforresult7)接口。
+> 如需获取被启动Ability返回的结果，请使用[startAbilityForResult()](#featureabilitystartabilityforresult7)接口。
 
 **模型约束**：此接口仅可在FA模型下使用。
 
@@ -92,7 +92,7 @@ startAbility(parameter: StartAbilityParameter): Promise\<number>
 >
 > 组件启动规则详见：[组件启动规则（FA模型）](../../application-models/component-startup-rules-fa.md)。
 >
-> 如需获取被启动Ability返回的结果，请使用[startAbilityForResult](#featureabilitystartabilityforresult7-1)接口。
+> 如需获取被启动Ability返回的结果，请使用[startAbilityForResult()](#featureabilitystartabilityforresult7-1)接口。
 
 **模型约束**：此接口仅可在FA模型下使用。
 
@@ -182,15 +182,15 @@ let dataAbilityHelper = featureAbility.acquireDataAbilityHelper(
 startAbilityForResult(parameter: StartAbilityParameter, callback: AsyncCallback\<AbilityResult>): void
 
 启动一个Ability。使用callback异步回调。启动Ability后，存在如下几种情况：
- - 正常情况下可通过调用[terminateSelfWithResult](#featureabilityterminateselfwithresult7)接口使之终止并且返回结果给调用方。
+ - 正常情况下可通过调用[terminateSelfWithResult()](#featureabilityterminateselfwithresult7)接口使之终止并且返回结果给调用方。
  - 异常情况下比如杀死Ability会返回异常信息给调用方，异常信息中resultCode为-1。
- - 如果被启动的Ability模式是单实例模式，不同应用多次调用该接口启动这个Ability，当这个Ability调用[terminateSelfWithResult](#featureabilityterminateselfwithresult7)接口使之终止时，只将正常结果返回给最后一个调用方，其它调用方返回异常信息，异常信息中resultCode为-1。
+ - 如果被启动的Ability模式是单实例模式，不同应用多次调用该接口启动这个Ability，当这个Ability调用[terminateSelfWithResult()](#featureabilityterminateselfwithresult7)接口使之终止时，只将正常结果返回给最后一个调用方，其它调用方返回异常信息，异常信息中resultCode为-1。
 
 > **说明：**
 >
 > 组件启动规则详见：[组件启动规则（FA模型）](../../application-models/component-startup-rules-fa.md)。
 >
-> 如不需要获取被启动Ability返回的结果，建议使用[startAbility](#featureabilitystartability)接口。
+> 如不需要获取被启动Ability返回的结果，建议使用[startAbility()](#featureabilitystartability)接口。
 
 **模型约束**：此接口仅可在FA模型下使用。
 
@@ -240,9 +240,9 @@ featureAbility.startAbilityForResult(
 startAbilityForResult(parameter: StartAbilityParameter): Promise\<AbilityResult>
 
 启动一个Ability。使用Promise异步回调。启动Ability后，存在如下几种情况：
- - 正常情况下可通过调用[terminateSelfWithResult](#featureabilityterminateselfwithresult7)接口使之终止并且返回结果给调用方。
+ - 正常情况下可通过调用[terminateSelfWithResult()](#featureabilityterminateselfwithresult7)接口使之终止并且返回结果给调用方。
  - 异常情况下比如杀死Ability会返回异常信息给调用方，异常信息中resultCode为-1。
- - 如果被启动的Ability模式是单实例模式，不同应用多次调用该接口启动这个Ability，当这个Ability调用[terminateSelfWithResult](#featureabilityterminateselfwithresult7)接口使之终止时，只将正常结果返回给最后一个调用方，其它调用方返回异常信息，异常信息中resultCode为-1。
+ - 如果被启动的Ability模式是单实例模式，不同应用多次调用该接口启动这个Ability，当这个Ability调用[terminateSelfWithResult()](#featureabilityterminateselfwithresult7)接口使之终止时，只将正常结果返回给最后一个调用方，其它调用方返回异常信息，异常信息中resultCode为-1。
 
 > **说明：**
 >
@@ -306,7 +306,7 @@ featureAbility.startAbilityForResult(
 
 terminateSelfWithResult(parameter: AbilityResult, callback: AsyncCallback\<void>): void
 
-停止当前的Ability。使用callback异步回调。如果该Ability是通过调用[startAbilityForResult](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时会将结果返回给调用者，如果该Ability不是通过调用[startAbilityForResult](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时不会有结果返回给调用者。
+停止当前的Ability。使用callback异步回调。如果该Ability是通过调用[startAbilityForResult()](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时会将结果返回给调用者，如果该Ability不是通过调用[startAbilityForResult()](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时不会有结果返回给调用者。
 
 **模型约束**：此接口仅可在FA模型下使用。
 
@@ -353,7 +353,11 @@ featureAbility.terminateSelfWithResult(
     },
   },
   (error) => {
-    console.error(`error: ${JSON.stringify(error)}`);
+    if (error && error.code !== 0) {
+      console.error(`terminateSelfWithResult failed, code: ${error.code}, message: ${error.message}`);
+    } else {
+      console.info('terminateSelfWithResult success');
+    }
   }
 );
 ```
@@ -362,7 +366,7 @@ featureAbility.terminateSelfWithResult(
 
 terminateSelfWithResult(parameter: AbilityResult): Promise\<void>
 
-停止当前的Ability。使用Promise异步回调。如果该Ability是通过调用[startAbilityForResult](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时会将结果返回给调用者，如果该Ability不是通过调用[startAbilityForResult](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时不会有结果返回给调用者。
+停止当前的Ability。使用Promise异步回调。如果该Ability是通过调用[startAbilityForResult()](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时会将结果返回给调用者，如果该Ability不是通过调用[startAbilityForResult()](#featureabilitystartabilityforresult7)接口被拉起的，调用terminateSelfWithResult接口时不会有结果返回给调用者。
 
 **模型约束**：此接口仅可在FA模型下使用。
 
@@ -579,7 +583,7 @@ terminateSelf(callback: AsyncCallback\<void>): void
 
 > **说明：**
 >
-> 如需返回结果给调用者，请使用[terminateSelfWithResult](#featureabilityterminateselfwithresult7)接口。
+> 如需返回结果给调用者，请使用[terminateSelfWithResult()](#featureabilityterminateselfwithresult7)接口。
 
 **模型约束**：此接口仅可在FA模型下使用。
 
@@ -600,9 +604,13 @@ import { featureAbility } from '@kit.AbilityKit';
 // 停止当前的Ability
 featureAbility.terminateSelf(
   (error) => {
-    console.error(`error: ${JSON.stringify(error)}`);
+    if (error && error.code !== 0) {
+      console.error(`terminateSelf failed, code: ${error.code}, message: ${error.message}`);
+    } else {
+      console.info('terminateSelf success');
+    }
   }
-)
+);
 ```
 
 ## featureAbility.terminateSelf<sup>7+</sup>

@@ -44,7 +44,7 @@
 
 **参数设置示例**
 
-导入头文件。
+编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，导入依赖模块。示例代码如下：
 
 <!-- @[AppfreezeConfig_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
 
@@ -52,6 +52,8 @@
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
 ```
+
+编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，设置页面切换日志参数。示例代码如下：
 
 <!-- @[SetAppfreeze_Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
 
@@ -96,7 +98,7 @@ hiAppEvent.configEventPolicy(policy).then(() => {
 | threads | object[] | 全量线程调用栈，详见[thread字段说明](#thread字段说明)。 |
 | memory | object | 内存信息，详见[memory字段说明](#memory字段说明)。 |
 | external_log<sup>12+</sup> | string[] | 故障日志文件路径。**为避免目录空间超限（参考log_over_limit），导致新生成的日志文件写入失败，日志文件处理完后请及时删除。** |
-| log_over_limit<sup>12+</sup> | boolean | 生成的故障日志文件与已存在的日志文件总大小是否超过5MB上限。true表示超过上限，日志写入失败；false表示未超过上限。<br>启用[minidump](performance-analysis-kit-terminology.md#minidump)时，上限调整至35MB；关闭minidump时，上限恢复到5MB。 |
+| log_over_limit<sup>12+</sup> | boolean | 生成的故障日志文件与已存在的日志文件总大小是否超过5MB上限。true表示超过上限，日志写入失败；false表示未超过上限。<br>启用[minidump](performance-analysis-kit-terminology.md#minidump轻量化内存转储文件)时，上限调整至35MB；关闭minidump时，上限恢复到5MB。 |
 | process_life_time | number | 故障进程存活时间。<br>**说明**：从API version 22开始支持。 |
 | external_callback_log | string | 自定义回调日志信息，可通过[OH_HiCollie_SetFreezeCallback](../reference/apis-performance-analysis-kit/capi-hicollie-h.md#oh_hicollie_setfreezecallback)写入。<br>**说明**：从API version 24开始支持。 |
 | page_switch_log | string | 页面切换日志路径，日志介绍详见[页面切换日志](pageswitch-log.md)。<br>**说明**：从API version 24开始支持。 |
@@ -154,15 +156,15 @@ hiAppEvent.configEventPolicy(policy).then(() => {
 
 | 名称 | 类型 | 说明 |
 | -------- | -------- | -------- |
-| rss | number | 进程实际占用内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Process Memory(kB)字段。|
+| rss | number | 进程实际占用内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Process Memory(KB)字段。|
 | vss | number | 进程向系统申请的虚拟内存大小，单位KB。 |
 | pss | number | 进程实际使用的物理内存大小，单位KB。 |
-| sys_free_mem | number | 空闲内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Device Memory(kB)字段的Free。|
-| sys_avail_mem | number | 可用内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Device Memory(kB)字段的Available。|
-| sys_total_mem | number | 总内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Device Memory(kB)字段的Total。|
-| vm_heap_total_size | number | 主虚拟机总堆内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志主干通用信息)中MainHeap(bytes)字段的Total。<br>**说明**：从API version 22开始支持。|
-| vm_heap_used_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志主干通用信息)中MainHeap(bytes)字段的Used。<br>**说明**：从API version 22开始支持。|
-| vm_heap_shared_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志主干通用信息)中SharedHeap(bytes)字段的Used。<br>**说明**：从API版本26.0.0开始支持。|
+| sys_free_mem | number | 空闲内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Device Memory(KB)字段的Free。|
+| sys_avail_mem | number | 可用内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Device Memory(KB)字段的Available。|
+| sys_total_mem | number | 总内存大小，单位KB。对应[Appfreeze日志](appfreeze-guidelines.md#日志头部信息)中Device Memory(KB)字段的Total。|
+| vm_heap_total_size | number | 主虚拟机总堆内存大小，单位byte。对应[Appfreeze日志](appfreeze-guidelines.md#日志主干通用信息)中MainHeap(bytes)字段的Total。<br>**说明**：从API version 22开始支持。|
+| vm_heap_used_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位byte。对应[Appfreeze日志](appfreeze-guidelines.md#日志主干通用信息)中MainHeap(bytes)字段的Used。<br>**说明**：从API version 22开始支持。|
+| vm_heap_shared_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位byte。对应[Appfreeze日志](appfreeze-guidelines.md#日志主干通用信息)中SharedHeap(bytes)字段的Used。<br>**说明**：从API版本26.0.0开始支持。|
 
 ### application_gc_info字段说明
 
@@ -188,7 +190,7 @@ hiAppEvent.configEventPolicy(policy).then(() => {
 | write_bytes | number | 进程向块设备实际写入的字节数，单位：字节。对应I/O真实落盘写入量。<br>**说明**：从API版本26.0.0开始支持。|
 | cancelled_write_bytes | number | 进程因截断或覆盖而取消的写入字节数，单位：字节。<br>**说明**：从API版本26.0.0开始支持。|
 
-## 应用冻屏规格自定义参数设置
+## 应用冻屏事件自定义参数设置
 
 ### 接口说明
 

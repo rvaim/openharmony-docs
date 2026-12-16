@@ -1,11 +1,11 @@
-# Immersive Mode of the Input Method Application
+# Adapting the Input Method to Immersive Mode
 <!--Kit: IME Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @codexu62-->
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=82cd7d8df08f9f009907ab6dc8749110ae837884 translatedAt=2026-11-03T08:26:27.517Z pushedAt=2026-11-03T08:26:27.517Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c04e839cb5b6f90ad40f585e673707258a3403f3 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 ## When to Use
 

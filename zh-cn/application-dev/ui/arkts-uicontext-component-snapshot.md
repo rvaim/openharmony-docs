@@ -1,4 +1,4 @@
-# 使用组件截图（ComponentSnapshot）
+# 使用组件截图 (ComponentSnapshot)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @zhou-chaobo-->

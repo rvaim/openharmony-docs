@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:37:38.102Z pushedAt=2026-11-23T08:04:39.143Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T03:03:36.637Z pushedAt=2026-12-10T08:32:29.666Z nl=1 -->
 
 For the corresponding algorithm specifications, see [Signing and Signature Verification Algorithm Specifications: RSA](crypto-sign-sig-verify-overview.md#rsa).
 
@@ -14,37 +14,37 @@ For the corresponding algorithm specifications, see [Signing and Signature Verif
 
 **Signing**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
    
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter `'RSA1024|PKCS1|SHA256'` to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the digest algorithm SHA256 for signing.
+2. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA1024|PKCS1|SHA256' to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the digest algorithm SHA256 for signing.
 
-3. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
+3. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
 
-4. Call [Sign.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-3) to pass in the data to be signed.
+4. Call [Sign.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-3) to pass in the data to be signed.
    
    There is no limit on the length of a single update. You can determine how to call update based on the amount of data.
 
    - When the data to be signed is short, you can call sign directly after init is complete.
    - When the amount of data is large, you can call update multiple times, that is, [Segmented Signing and Signature Verification](crypto-rsa-sign-sig-verify.md#signing-and-signature-verification-with-an-rsa-key-pair-pkcs1-mode-in-segments).
 
-5. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
+5. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
 
 **Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance to complete the verification operation.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA1024|PKCS1|SHA256', which must remain consistent with the Sign instance used for signing. Create a Verify instance to complete the signature verification operation.
 
-2. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
+2. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
 
-3. Call [Verify.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-5) to pass in the data to be verified.
+3. Call [Verify.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-5) to pass in the data to be verified.
 
    There is no limit on the length of a single update. You can determine how to call update based on the amount of data.
 
    - When the data to be verified is short, you can call `verify` directly after `init` completes.
    - When the amount of data is large, you can call update multiple times, that is, [Segmented Signing and Signature Verification](crypto-rsa-sign-sig-verify.md#signing-and-signature-verification-with-an-rsa-key-pair-pkcs1-mode-in-segments).
 
-4. Call [Verify.verify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the data.
+4. Call [Verify.verify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the signature of the data.
 
 - Asynchronous method example:
 
@@ -158,29 +158,29 @@ Starting from API version 26.0.0, signing and signature verification support the
 
 **Signing**
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) and specify the digest algorithm SHA256 to create a digest instance (Md).
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) and specify the digest algorithm SHA256 to generate a digest instance (Md).
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) and pass in a custom message to update the digest calculation. There is no limit on the length of a single update.
+2. Call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in a custom message and perform digest update calculation. A single **update()** operation has no length limit.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the digest calculation result.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the digest calculation result.
 
-4. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
+4. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
 
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-5. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA1024|PKCS1|SHA256|OnlySign' to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the digest algorithm SHA256 for signing.
+5. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA1024|PKCS1|SHA256|OnlySign' to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the digest algorithm SHA256 for signing.
 
-6. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
+6. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
 
-7. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature for the digest data.
+7. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature for the digest data.
 
 **Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA1024|PKCS1|SHA256|OnlyVerify', which must be consistent with the Sign instance used for signing. Create a Verify instance to complete the signature verification.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA1024|PKCS1|SHA256|OnlyVerify', which must be consistent with the Sign instance used for signing. Create a Verify instance to complete the signature verification.
 
-2. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
+2. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the **Verify** instance using the public key (**PubKey**).
 
-3. Call [Verify.verify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the digest data.
+3. Call [Verify.verify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the signature of the digest data.
 
 - Asynchronous method example:
 
@@ -294,23 +294,23 @@ Starting from API version 26.0.0, signing and signature verification support the
 
 **Signing**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
    
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA1024|PKCS1|NoHash|OnlySign' to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the signing mode OnlySign, for performing sign-only operations.
+2. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA1024|PKCS1|NoHash|OnlySign' to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the signing mode OnlySign, for performing sign-only operations.
 
-3. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
+3. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
 
-4. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
+4. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature.
 
 **Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA1024|PKCS1|NoHash|Recover', which must be consistent with the Sign instance used for signing. Create a Verify instance for performing verification operations.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA1024|PKCS1|NoHash|Recover', which must be consistent with the Sign instance used for signing. Create a Verify instance for performing verification operations.
 
-2. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
+2. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the **Verify** instance using the public key (**PubKey**).
 
-3. Call [Verify.recover](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#recover12) to recover the signature from the data.
+3. Call [Verify.recover()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#recover12) to recover the signature from the data.
 
 - Asynchronous method example:
 
@@ -414,27 +414,27 @@ Starting from API version 26.0.0, signing and signature verification support the
 
 **Signing**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
    
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-2. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter `'RSA1024|PKCS1|SHA256'` to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the digest algorithm SHA256 for signing.
+2. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA1024|PKCS1|SHA256' to create a Sign instance with the asymmetric key type RSA1024, the padding mode PKCS1, and the digest algorithm SHA256 for signing.
 
-3. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
+3. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
 
-4. Set the amount of data passed at a time to 64 bytes, and call [Sign.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-3) multiple times to pass in the data to be signed. There is no limit on the length of a single update call. You can determine how to call update based on the data volume.
+4. Set the amount of data passed at a time to 64 bytes, and call [Sign.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-3) multiple times to pass in the data to be signed. There is no limit on the length of a single update call. You can determine how to call update based on the data volume.
 
-5. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
+5. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature.
 
 **Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance to complete the verification operation.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify), specify the string parameter 'RSA1024|PKCS1|SHA256', which must be consistent with the Sign instance used for signing. Create a Verify instance to complete the verification operation.
 
-2. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
+2. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the **Verify** instance using the public key (**PubKey**).
 
-3. Call [Verify.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-5) to pass in the data to be verified. There is no limit on the length of a single update. You can determine how to call update based on the data volume.
+3. Call [Verify.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-5) to pass in the data to be verified. Currently, the amount of data to be passed in by a single **update()** is not limited. You can determine how to pass in data based on the data size.
 
-4. Call [Verify.verify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the data.
+4. Call [Verify.verify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the data signature.
 
 - Asynchronous method example:
 
@@ -586,33 +586,33 @@ Starting from API version 26.0.0, signing and signature verification support the
 
 **Signing**
 
-1. Call [cryptoFramework.createAsyKeyGeneratorBySpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygeneratorbyspec10) and [AsyKeyGeneratorBySpec.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair10), and specify the key parameters to generate an RSA asymmetric key pair (KeyPair).
+1. Call [cryptoFramework.createAsyKeyGeneratorBySpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygeneratorbyspec10) and [AsyKeyGeneratorBySpec.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair10), and specify the key parameters to generate an RSA asymmetric key pair (KeyPair).
 
    To generate an RSA asymmetric key, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Generating an Asymmetric Key Pair from Key Specifications](crypto-generate-asym-key-pair-from-key-spec.md). Note that the input parameters in the reference documents may differ from those in the current example.
 
-2. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter `'RSA|PSS|SHA256|MGF1_SHA256'` to create a `Sign` instance whose asymmetric key type is RSA without a length, padding mode is PSS, digest algorithm is SHA256, and mask algorithm is MGF1_SHA256, for signing.
+2. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter `'RSA|PSS|SHA256|MGF1_SHA256'` to create a `Sign` instance whose asymmetric key type is RSA without a length, padding mode is PSS, digest algorithm is SHA256, and mask algorithm is MGF1_SHA256, for signing.
 
-3. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
+3. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
 
-4. Call [Sign.setSignSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setsignspec10) to set the signing parameters. Here, set the salt length (`SignSpecItem.PSS_SALT_LEN_NUM`) to 32 bytes. This value is verified during signature verification.
+4. Call [Sign.setSignSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setsignspec10) to set the signing parameters. Here, set the salt length (`SignSpecItem.PSS_SALT_LEN_NUM`) to 32 bytes. This value is verified during signature verification.
 
-5. Call [Sign.getSignSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getsignspec10) to obtain other signing parameters.
+5. Call [Sign.getSignSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getsignspec10) to obtain other signing parameters.
 
-6. Call [Sign.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-3) to pass in the data to be signed. There is no limit on the length of a single `update` call. You can decide how to call `update` based on the data volume.
+6. Call [Sign.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-3) to pass in the data to be signed. Currently, the amount of data to be passed in by a single **update()** is not limited. You can determine how to pass in data based on the data size.
 
-7. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
+7. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a data signature.
 
 **Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) with the string parameter `'RSA2048|PSS|SHA256|MGF1_SHA256'` to create a `Verify` instance with the asymmetric key type `RSA2048`, padding mode `PSS`, digest algorithm `SHA256`, and mask algorithm `MGF1_SHA256` for the verification operation.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) with the string parameter `'RSA2048|PSS|SHA256|MGF1_SHA256'` to create a `Verify` instance with the asymmetric key type `RSA2048`, padding mode `PSS`, digest algorithm `SHA256`, and mask algorithm `MGF1_SHA256` for the signature verification operation.
 
-2. Call [Verify.setVerifySpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setverifyspec10) to set the signing parameters. They must be consistent with those set during signing.
+2. Call [Verify.setVerifySpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#setverifyspec10) to set the signing parameters. They must remain consistent with those set during signing.
 
-3. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
+3. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the `Verify` instance using the public key (`PubKey`).
 
-4. Call [Verify.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-5) to pass in the data to be verified. There is no limit on the length of a single update. You can determine how to call update based on the data volume.
+4. Call [Verify.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-5) to pass in the data to be verified. Currently, the amount of data to be passed in by a single **update()** is not limited. You can determine how to pass in data based on the data size.
 
-5. Call [Verify.verify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the data.
+5. Call [Verify.verify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the signature of data.
 
 - Asynchronous method example:
 
@@ -826,29 +826,29 @@ Starting from API version 26.0.0, signing and signature verification support the
 
 **Signing**
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) and specify the digest algorithm SHA256 to create a digest instance (Md).
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) to specify the digest algorithm `SHA256` and generate a digest instance (`Md`).
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) and pass in a custom message to update the digest calculation. There is no limit on the length of a single update.
+2. Call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in a custom message and perform digest update calculation. A single **update()** has no length limit.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the digest calculation result.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the digest calculation result.
 
-4. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
+4. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key object (KeyPair) with the RSA algorithm, a key length of 1024 bits, and two prime numbers. The KeyPair includes a public key (PubKey) and a private key (PriKey).
 
    To learn how to generate an RSA asymmetric key pair, refer to the following example together with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa) and [Randomly Generating an Asymmetric Key Pair](crypto-generate-asym-key-pair-randomly.md). Note that the reference documents may differ from the current example in input parameters, so read them carefully to distinguish the differences.
 
-5. Call [cryptoFramework.createSign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA|PSS|SHA256|MGF1_SHA256|OnlySign' to create a Sign instance whose asymmetric key type is RSA without a length, padding mode is PSS, digest algorithm is SHA256, mask algorithm is MGF1_SHA256, and signing mode is OnlySign, for completing the signing operation.
+5. Call [cryptoFramework.createSign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesign) and specify the string parameter 'RSA|PSS|SHA256|MGF1_SHA256|OnlySign' to create a Sign instance whose asymmetric key type is RSA without a length, padding mode is PSS, digest algorithm is SHA256, mask algorithm is MGF1_SHA256, and signing mode is OnlySign, for completing the signing operation.
 
-6. Call [Sign.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the Sign instance with the private key (PriKey).
+6. Call [Sign.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-3) to initialize the **Sign** instance with the private key (**PriKey**).
 
-7. Call [Sign.sign](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature for the digest data.
+7. Call [Sign.sign()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#sign-1) to generate a signature for the digest data.
 
 **Verification**
 
-1. Call [cryptoFramework.createVerify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA|PSS|SHA256|MGF1_SHA256|OnlyVerify' to create a Verify instance with the asymmetric key type RSA, padding mode PSS, digest algorithm SHA256, mask algorithm MGF1_SHA256, and verification mode OnlyVerify, for completing the verification operation.
+1. Call [cryptoFramework.createVerify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateverify) and specify the string parameter 'RSA|PSS|SHA256|MGF1_SHA256|OnlyVerify' to create a Verify instance with the asymmetric key type RSA, padding mode PSS, digest algorithm SHA256, mask algorithm MGF1_SHA256, and verification mode OnlyVerify, for completing the verification operation.
 
-2. Call [Verify.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the Verify instance with the public key (PubKey).
+2. Call [Verify.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-5) to initialize the **Verify** instance using the public key (**PubKey**).
 
-3. Call [Verify.verify](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the digest data.
+3. Call [Verify.verify()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#verify-1) to verify the digest data.
 
 - Asynchronous method example:
 

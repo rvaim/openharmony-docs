@@ -1,8 +1,16 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "说明融合短距通信服务的定位与分层架构，梳理应用层、框架层、系统服务层中PartnerAgent相关模块的职责，涵盖伙伴设备注册管理、Extension拉起与服务生命周期控制。"
+keywords: [融合短距, PartnerAgent, partnerAgent-sys, PartnerAgentExtensionAbility, 伙伴设备注册管理, 媒体控制, 电话反控, 健康监测, 代理通知]
+doctype: guide
+status: active
+---
+
 # 融合短距服务开发概述
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @guoxiadi-->
+<!--Owner: @enjoy_sunshine-->
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
@@ -44,7 +52,7 @@
     * 下述场景PartnerAgent服务会自动解注册设备：1）伙伴设备应用注册的伙伴设备蓝牙配对关系丢失超过30天，2）和已注册伙伴设备关联的伙伴设备应用被卸载。
   * **PartnerAgentExtensionAbility管理**：负责控制伙伴设备Extension，当伙伴设备应用注册的伙伴设备被蓝牙BLE扫描/蓝牙连接发现后，拉起伙伴设备Extension进程，并通过`onDeviceDiscovered`接口通知伙伴设备Extension。
   * **PartnerAgent服务生命周期管理**：该模块提供PartnerAgent服务进程的动态启停功能，防止资源浪费。
-  * **代理通知**：该模块负责管理负一屏的通知提醒，主要用于提醒用户，伙伴设备Extension进程正在后台运行，会增加一定的功耗耗电，并且可能会控制OpenHarmony设备的媒体能力和通话能力。
+  * **代理通知**：该模块负责管理负一屏的通知提醒，主要用于提醒用户，伙伴设备Extension进程正在后台运行，会增加一定的功耗，并且可能会控制OpenHarmony设备的媒体能力和通话能力。
   
   * **蓝牙服务/AbilityManager服务/SAMgr管理/通知服务**：OpenHarmony基础系统服务。蓝牙服务负责蓝牙扫描、蓝牙连接和蓝牙数据传输；AbilityManager服务提供拉起/销毁伙伴设备Extension的能力；SAMgr管理负责拉起/销毁PartnerAgent服务；通知服务负责在负一屏显示通知。
 

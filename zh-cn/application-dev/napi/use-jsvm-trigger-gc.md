@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何通过OH_JSVM_AddHandlerForGC在垃圾回收前后的Prologue与Epilogue阶段注册自定义回调，感知GC行为以执行性能监控与调优。"
 keywords: [OH_JSVM_AddHandlerForGC, OH_JSVM_RemoveHandlerForGC, 垃圾回收, GC回调, 回调注册, Prologue, Epilogue, JSVM_CB_TRIGGER_BEFORE_GC, 性能监控]
 doctype: guide
@@ -17,6 +17,8 @@ status: active
 ## 简介
 
 JSVM-API提供了注册回调函数的能力，用于监测JavaScript虚拟机的内存GC。开发者可以在垃圾回收前后添加自定义逻辑，从而在垃圾回收时执行优化、调试或性能监控操作。
+
+从API版本18开始，支持通过[OH_JSVM_AddHandlerForGC](../reference/common/capi-jsvm-h.md#oh_jsvm_addhandlerforgc)与[OH_JSVM_RemoveHandlerForGC](../reference/common/capi-jsvm-h.md#oh_jsvm_removehandlerforgc)注册和移除在垃圾回收前后触发的自定义回调。
 
 ## 基本概念
 

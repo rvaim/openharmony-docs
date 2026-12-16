@@ -1322,6 +1322,418 @@ try {
 }
 ```
 
+## usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount
+
+addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): void
+
+为指定用户添加外置USB光驱刻录设备可用名单，单次最多添加10000条可用名单数据。添加时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。可用名单添加完成后，仅允许可用名单中的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型                              | 必填 | 说明                                                         |
+| ---------- | --------------------------------- | ---- | ------------------------------------------------------------ |
+| usbDevices | Array\<[UsbDevice](#usbdevice)>   | 是   | 待添加的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。 |
+| accountId  | number                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit.                      |
+
+**示例：**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+let usbDevices: Array<usbManager.UsbDevice> = [{
+  vendorId: 1234,
+  productId: 5678,
+  serial: 'SN123456789'
+}];
+try {
+  usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId);
+  console.info('Succeeded in adding allowed optical disc drive burn USB devices for account.');
+} catch (err) {
+  console.error(`Failed to add allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount
+
+removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): void
+
+为指定用户移除外置USB光驱刻录设备可用名单，单次最多移除10000条可用名单数据。移除时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。移除后，仅允许可用名单中剩余的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型                              | 必填 | 说明                                                         |
+| ---------- | --------------------------------- | ---- | ------------------------------------------------------------ |
+| usbDevices | Array\<[UsbDevice](#usbdevice)>   | 是   | 待移除的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。 |
+| accountId  | number                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit.                      |
+
+**示例：**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+let usbDevices: Array<usbManager.UsbDevice> = [{
+  vendorId: 1234,
+  productId: 5678,
+  serial: 'SN123456789'
+}];
+try {
+  usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId);
+  console.info('Succeeded in removing allowed optical disc drive burn USB devices for account.');
+} catch (err) {
+  console.error(`Failed to remove allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount
+
+getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Array\<UsbDevice>
+
+获取指定用户的外置USB光驱刻录设备可用名单。可在修改策略前获取指定用户的现有可用名单进行评估，或在管理界面展示指定用户的可用名单状态。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                              | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| accountId   | number                                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| policyType  | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否   | 查询策略。通过policyType指定查询策略，默认值为common.QueryPolicy.SELF，表示查询当前设备管理应用设置的策略；传入common.QueryPolicy.ALL时，可查询当前设备设置的策略。 |
+
+**返回值：**
+
+| 类型                                       | 说明                                       |
+| ------------------------------------------ | ------------------------------------------ |
+| Array\<[UsbDevice](#usbdevice)> | 指定用户的外置USB光驱刻录设备可用名单数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+try {
+  // 参数需根据实际情况进行替换
+  let accountId: number = 100;
+  let result: Array<usbManager.UsbDevice> = usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting allowed optical disc drive burn USB devices for account. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.setUsbInterceptEnable
+
+setUsbInterceptEnable(enable: boolean): void
+
+设置USB拦截的启用状态，用于开启或关闭动态USB管控。启用拦截成功后，不会改变当前已连接USB设备的可用状态；之后新插入的非USB hub（端口扩展坞）设备默认禁用，无法被系统和应用正常使用，需再调用[setUsbDeviceStates](#usbmanagersetusbdevicestates)按设备、配置或接口启用；USB hub（端口扩展坞）不受动态管控影响。关闭拦截后，已下发的设备启用/禁用状态保持不变，不会自动回滚。
+
+本接口可与动态USB管控配套接口按如下流程配合使用：
+
+1. 调用本接口启用USB拦截。
+2. 通过[isUsbInterceptEnable](#usbmanagerisusbinterceptenable)确认拦截已启用；通过[getUsbDeviceInfos](#usbmanagergetusbdeviceinfos)查询当前已连接设备，或在[EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)回调中接收新插入设备信息（含序列号等）。
+3. 根据业务策略调用[setUsbDeviceStates](#usbmanagersetusbdevicestates)启用指定设备或其接口。
+4. 设备拔出后再次插入时仍默认禁用，需重新调用[setUsbDeviceStates](#usbmanagersetusbdevicestates)启用。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[从严管控](../../mdm/mdm-kit-multi-mdm.md#规则1从严管控)规则。只要任一MDM应用启用USB拦截，系统即保持拦截启用；仅当所有MDM应用均关闭USB拦截后，拦截才会解除。
+
+以下情况下，启用USB拦截（enable为true）会报策略冲突：
+
+已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口禁用了设备USB能力。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型    | 必填 | 说明                                                         |
+| ------ | ------- | ---- | ------------------------------------------------------------ |
+| enable | boolean | 是   | 是否启用USB拦截。true表示启用USB拦截，false表示禁用USB拦截。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+try {
+  usbManager.setUsbInterceptEnable(true);
+  console.info(`Succeeded in setting USB intercept enable.`);
+} catch (err) {
+  console.error(`Failed to set USB intercept enable. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.isUsbInterceptEnable
+
+isUsbInterceptEnable(): boolean
+
+查询USB拦截的启用状态。可在调用[setUsbInterceptEnable](#usbmanagersetusbinterceptenable)接口启用或禁用USB拦截前查询当前状态，也可在管理界面展示该状态。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型    | 说明                                                         |
+| ------- | ------------------------------------------------------------ |
+| boolean | USB拦截的启用状态。返回true表示已启用USB拦截；返回false表示未启用USB拦截。      |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+try {
+  let result: boolean = usbManager.isUsbInterceptEnable();
+  console.info(`Succeeded in querying USB intercept enable. Result: ${result}`);
+} catch (err) {
+  console.error(`Failed to query USB intercept enable. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.setUsbDeviceStates
+
+setUsbDeviceStates(usbDeviceConfigInfo: common.USBDeviceConfigInfo, isEnable: boolean): void
+
+在拦截管控模式下，启用或禁用指定USB设备，支持按device维度、config维度或interface维度操作。需先通过[setUsbInterceptEnable](#usbmanagersetusbinterceptenable)启用USB拦截（开启管控），否则调用本接口将返回错误码9201059。典型使用场景：企业需要对USB设备接入进行精细化管控时，在启用USB拦截后，按业务策略启用或禁用特定USB设备。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名               | 类型                                                                     | 必填 | 说明                                                         |
+| -------------------- | ------------------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| usbDeviceConfigInfo  | [common.USBDeviceConfigInfo](./js-apis-enterprise-common.md#usbdeviceconfiginfo) | 是   | USB设备配置信息。各字段含义及生效范围参见[USBDeviceConfigInfo](./js-apis-enterprise-common.md#usbdeviceconfiginfo)。 |
+| isEnable             | boolean                                                                  | 是   | 是否启用该USB设备。true表示启用，false表示禁用。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201059  | Failed to set the state because dynamic USB control is not enabled. |
+
+**示例：**
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换，busNum和devAddress可通过usbManager.getUsbDeviceInfos接口获取
+  let usbDeviceConfigInfo: common.USBDeviceConfigInfo = {
+    busNum: 1,
+    devAddress: 2
+  };
+  usbManager.setUsbDeviceStates(usbDeviceConfigInfo, false);
+  console.info(`Succeeded in setting USB device states.`);
+} catch (err) {
+  console.error(`Failed to set USB device states. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+场景示例：企业启用USB动态拦截后，按总线编号和设备地址禁用指定已连接设备，再查询确认该设备不可用。
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+async function disableConnectedUsbDevice(): Promise<void> {
+  // 步骤1：启用USB拦截
+  try {
+    usbManager.setUsbInterceptEnable(true);
+    console.info('Succeeded in enabling USB intercept.');
+  } catch (err) {
+    console.error(`Failed to enable USB intercept. Code: ${err.code}, message: ${err.message}`);
+    return;
+  }
+
+  // 步骤2：准备目标设备信息。busNum和devAddress可通过getUsbDeviceInfos接口查询，
+  // 也可在EnterpriseAdminExtensionAbility的onUsbDeviceAdded回调中获取
+  let usbDeviceConfigInfo: common.USBDeviceConfigInfo = {
+    busNum: 1,
+    devAddress: 2
+  };
+
+  // 步骤3：禁用指定的USB设备
+  try {
+    usbManager.setUsbDeviceStates(usbDeviceConfigInfo, false);
+    console.info('Succeeded in disabling the USB device.');
+  } catch (err) {
+    // 该错误通常因USB拦截未启用导致
+    console.error(`Failed to set USB device states. Code: ${err.code}, message: ${err.message}`);
+  }
+
+  // 步骤4：查询设备状态，验证策略是否生效
+  try {
+    let devices: Array<common.UsbDeviceInfo> = usbManager.getUsbDeviceInfos();
+    let target: common.UsbDeviceInfo | undefined = devices.find((item: common.UsbDeviceInfo) =>
+      item.busNum === usbDeviceConfigInfo.busNum && item.devAddress === usbDeviceConfigInfo.devAddress);
+    console.info(`Device mount state: ${target?.isMount}`);
+  } catch (err) {
+    console.error(`Failed to get USB device infos. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## usbManager.getUsbDeviceInfos
+
+getUsbDeviceInfos(): Array\<common.UsbDeviceInfo>
+
+获取当前已连接的全部USB设备信息（含已禁用设备）。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型                                                              | 说明                         |
+| ----------------------------------------------------------------- | ---------------------------- |
+| Array\<[common.UsbDeviceInfo](./js-apis-enterprise-common.md#usbdeviceinfo)> | USB设备信息数组。       |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+try {
+  let result: Array<common.UsbDeviceInfo> = usbManager.getUsbDeviceInfos();
+  console.info(`Succeeded in getting USB device infos. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get USB device infos. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## UsbDeviceId
 
 USB设备ID信息。

@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Select SourceType for speech recognition, calls, live streaming, and other purposes to match audio focus, input devices, and processing strategies."
+keywords: [SourceType, speech recognition, VoIP, live streaming recording, recording focus strategy, recording input device selection, echo cancellation, low-latency recording]
+doctype: guide
+status: active
+---
+
 # Choosing the Right Recording Stream Type
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=578060f8655ef0371fd6de1e6ded2de4b0bb5d49 translatedAt=2026-10-22T03:47:46.175Z pushedAt=2026-10-22T07:37:38.117Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3b1b348024adfbfeb850943edcd75d7e79fac0ec translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 The recording stream type is defined by [SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8), which identifies the usage scenario of the recording stream to the system. The system uses it for the [audio focus strategy](audio-playback-concurrency.md#audio-focus-strategy) and [audio channel configuration](audio-performance.md#understanding-the-system-audio-channel). Certain types also correspond to specific audio recording processing scenarios.
 
@@ -19,7 +27,7 @@ When selecting a `SourceType`, first determine the actual purpose of the recorde
 | SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup> | Speech recognition. | Corresponds to the speech recognition processing scenario. The system can match the speech recognition input path based on the device configuration. |
 | SOURCE_TYPE_PLAYBACK_CAPTURE | Records the raw audio data that other applications send to the system for playback. | Uses the audio played inside the device as the capture source for recording, unaffected by ambient noise. Deprecated since API version 12. To implement internal recording, use [AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md). Since API version 26.0.0, you can also configure the internal recording mode through [AudioCapturer](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md) (ArkTS) or [native_audiocapturer.h](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md) (C API). For details, see [Implementing System Audio Recording](implement-system-audio-recording.md). |
 | SOURCE_TYPE_VOICE_COMMUNICATION | VoIP voice or video calls. | Enhances voice recording and suppresses non-voice sounds such as ambient noise. According to the [SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8) definition, starting recording alone enables the 3A algorithm. |
-| SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup> | Records voice messages. | Identifies the voice message recording scenario. According to the system default [audio focus policy](audio-playback-concurrency.md#audio-focus-strategy), starting recording pauses the currently playing music, and notifies the music application to resume playback after recording ends. |
+| SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup> | Records voice messages. | Identifies voice message recording. Under the system's default [audio focus strategy](audio-playback-concurrency.md#audio-focus-strategy), music pauses when recording starts, and the music app is notified to resume playback when recording ends. |
 | SOURCE_TYPE_CAMCORDER<sup>13+</sup> | Camera recording. | Identifies the recording purpose to the system. The system can match the recording input path based on the device configuration. |
 | SOURCE_TYPE_UNPROCESSED<sup>14+</sup> | Obtains the raw audio collected by the microphone. | According to the [SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8) definition, the system does not apply algorithm processing to the collected data. |
 | SOURCE_TYPE_LIVE<sup>20+</sup> | Live streaming. | On supported devices, the system provides [echo cancellation](using-audiocapturer-for-recording.md#echo-cancellation). Before use, call [isAcousticEchoCancelerSupported](../../reference/apis-audio-kit/arkts-apis-audio-AudioStreamManager.md#isacousticechocancelersupported20) to check whether the current device supports this capability. |
@@ -59,3 +67,7 @@ You can call [isFastRecordingSupported](../../reference/apis-audio-kit/arkts-api
 >
 > - Support for audio channels depends on the device's hardware capabilities and system configuration, and varies by device.
 > - The result returned by the query API only indicates whether the system supports the corresponding audio channel under the specified parameters. The channel actually used must also be determined in combination with the system's current running state and resource configuration.
+
+## Related Resources
+
+- [Recording Concurrency Strategy Description](audio-recording-concurrency.md)

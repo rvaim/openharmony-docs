@@ -48,8 +48,8 @@ CodecBase模块提供用于音视频封装、解封装、编解码基础功能�
 | OH_AVCODEC_MIMETYPE_AUDIO_RAW | RAW音频码流的MIME类型。                         |
 | OH_AVCODEC_MIMETYPE_AUDIO_VORBIS | VORBIS音频解码器的MIME类型。                           |
 | OH_AVCODEC_MIMETYPE_AUDIO_MPEG | MP3音频编解码器的MIME类型。                              |
-| OH_AVCODEC_MIMETYPE_AUDIO_VIVID | Audio Vivid音频解码器的MIME类型。                       |
-| OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB | AMR_NB音频解码器的MIME类型。                           |
+| OH_AVCODEC_MIMETYPE_AUDIO_VIVID | Audio Vivid音频编解码器的MIME类型。<br>Audio Vivid编码器从API版本26.0.0开始支持。|
+| OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB | AMR_NB音频编解码器的MIME类型。                           |
 | OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB | AMR_WB音频解码器的MIME类型。                           |
 | OH_AVCODEC_MIMETYPE_AUDIO_APE | APE音频解码器的MIME类型。                         |
 | OH_AVCODEC_MIMETYPE_AUDIO_ALAC | ALAC（Apple Lossless Audio Codec）音频解码器的MIME类型。<br>从API version 22开始支持。 |

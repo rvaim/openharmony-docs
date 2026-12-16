@@ -6,11 +6,11 @@
 <!--Designer: @skye_you-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=0f15572057cde5e246e5efac8fa50aaf3207c8bf translatedAt=2026-10-31T06:42:29.778Z pushedAt=2026-10-31T08:35:16.384Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:01:11.798Z pushedAt=2026-12-10T02:09:20.579Z nl=1 -->
 
 ## Available APIs
 
-Since version 26.0.0, the system provides the asynchronous API [batchRemove](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchremove) for you to remove assets in batches.
+Since version 26.0.0, the system provides the asynchronous API [batchRemove()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchremove) for you to remove assets in batches.
 
 The following table describes the attributes of **AssetMap** for removing assets in batches.
 
@@ -94,5 +94,3 @@ Remove two assets whose aliases are demo_alias1 and demo_alias2 in batches.
      console.error(`Failed to batch remove Asset. Code is ${err.code}, message is ${err.message}`);
    }
    ```
-
-   <!--no_check-->

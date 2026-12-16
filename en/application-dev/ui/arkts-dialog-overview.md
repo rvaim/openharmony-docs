@@ -1,11 +1,11 @@
 # Popup Window Overview
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=9f1fe0bbde2944cf4a26bea4ef46c5e14988f7b7 translatedAt=2026-11-03T08:29:44.599Z pushedAt=2026-11-03T08:47:11.625Z nl=2 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:37:04.827Z pushedAt=2026-12-10T11:03:57.555Z nl=2 -->
 
 A popup window is a UI element that automatically appears when an application is launched or when a user performs a specific action. It is designed to present important information or actions that require the user's attention within a short timeframe.
 

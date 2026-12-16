@@ -5,7 +5,7 @@
 <!--Designer: @QRF-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=b9df51d7071146a150b14ebb45c78377aa8c5fa6 translatedAt=2026-11-20T09:39:59.412Z pushedAt=2026-11-23T08:05:10.918Z nl=1 -->
+<!-- md-trans-meta sourceCommit=39da7b9e9b095c4e73b9010026c51ba180e68c96 translatedAt=2026-12-11T08:04:50.311Z pushedAt=2026-12-11T08:12:30.439Z nl=1 -->
 
 ## When to Use
 
@@ -27,7 +27,7 @@ Data Protection Kit provides applications with the capability to obtain DLP file
 
     2.1 Request the permission: ohos.permission.ENTERPRISE_ACCESS_DLP_FILE.
 
-    2.2 Set the file identifier `ciphertextFd` of the DLP file whose policy is to be queried.
+    2.2 Set the file identifier `dlpFd` of the DLP file whose policy is to be queried.
 
     2.3 Call [dlpPermission.queryDlpPolicy](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionquerydlppolicy21) to obtain the DLP plaintext policy.
 
@@ -40,8 +40,8 @@ Data Protection Kit provides applications with the capability to obtain DLP file
         try {
           let context = this.context as common.UIAbilityContext;
           let fileDir = context.getApplicationContext().filesDir;
-          let ciphertextFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
-          this.result = await dlpPermission.queryDlpPolicy(ciphertextFd);
+          let dlpFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
+          this.result = await dlpPermission.queryDlpPolicy(dlpFd);
           console.info('res', this.result);
           hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'queryDlpPolicy result: ' + this.result);
         } catch (err) {

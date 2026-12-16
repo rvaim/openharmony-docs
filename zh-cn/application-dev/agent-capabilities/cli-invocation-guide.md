@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-在PC/2in1设备上，Agent应用需要通过Native（C/C++）代码以fork+execvp方式调用CLI，实现对其他应用的启动和停止操作。应用内调用CLI的整体流程如下图所示：
+在PC/2in1设备上，Agent应用需要通过Native（C/C++）代码以fork+execvp方式调用CLI，实现对其他应用的启动等操作。应用内调用CLI的整体流程如下图所示：
 
 ![cli-invocation-flow](figures/cli-invocation-flow.png)
 
@@ -44,49 +44,153 @@ CLI调用过程中可能出现的异常及处理建议：
 
 1. **配置module.json5**：在[module.json5配置文件](../quick-start/module-configuration-file.md#配置文件示例)中声明`ohos.permission.CUSTOM_SANDBOX`权限和`PC/2in1`设备类型，详见[申请CLI访问权限](cli-permission-guide.md)。
 
+    <!-- @[cli_start_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/module.json5) -->
     ```json5
     {
       "module": {
-        "deviceTypes": ["2in1"],
+        "name": "entry",
+        "type": "entry",
+        "deviceTypes": [
+          "2in1"
+        ],
+        "abilities": [
+          {
+            "name": "EntryAbility",
+            "srcEntry": "./ets/entryability/EntryAbility.ets",
+            "exported": true
+          }
+        ],
         "requestPermissions": [
-          { "name": "ohos.permission.CUSTOM_SANDBOX" }
+          {
+            "name": "ohos.permission.CUSTOM_SANDBOX"
+          }
         ]
       }
     }
     ```
 
-2. **Native层实现fork+execvp**：通过`fork()`创建子进程，在子进程中使用`execvp()`执行CLI可执行程序，父进程通过`waitpid()`等待并获取退出码。
+2. **Native层实现fork+execvp**：通过`fork()`创建子进程，在子进程中使用`execvp()`执行CLI可执行程序，父进程通过`waitpid()`等待并获取退出码。以下示例以ohos-aa的start命令为例。
 
+    <!-- @[cli_start_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/cpp/napi_init.cpp) -->
     ```cpp
-    std::string aaCmd = "/system/bin/cli_tool/executable/ohos-aa";
-    std::vector<char*> execArgs;
-    // 构造命令参数...
-    execArgs.push_back(nullptr);
+    #include "napi/native_api.h"
+    #include <unistd.h>
+    #include <sys/wait.h>
+    #include <string>
+    #include <vector>
 
-    pid_t pid = fork();
-    if (pid == 0) {
-        execvp(aaCmd.c_str(), execArgs.data());
-        _exit(127);
+    static napi_value ForkAndExecute(napi_env env, napi_callback_info info)
+    {
+        size_t argc = 2;
+        napi_value args[2] = {nullptr};
+        napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
+        // 获取bundleName和abilityName参数
+        const size_t bufSize = 1024;
+        char buf[bufSize];
+        size_t len = 0;
+        napi_get_value_string_utf8(env, args[0], buf, bufSize, &len);
+        std::string bundleName = std::string(buf);
+
+        char buf2[bufSize];
+        napi_get_value_string_utf8(env, args[1], buf2, bufSize, &len);
+        std::string abilityName = std::string(buf2);
+
+        // 构造ohos-aa命令参数
+        std::string aaCmd = "/system/bin/cli_tool/executable/ohos-aa";
+        std::string subCmd = "start";
+        std::string optBundleName = "--bundlename";
+        std::string optAbilityName = "--abilityname";
+        std::vector<char*> execArgs;
+        execArgs.push_back(const_cast<char *>(aaCmd.c_str()));
+        execArgs.push_back(const_cast<char *>(subCmd.c_str()));
+        execArgs.push_back(const_cast<char *>(optBundleName.c_str()));
+        execArgs.push_back(const_cast<char *>(bundleName.c_str()));
+        execArgs.push_back(const_cast<char *>(optAbilityName.c_str()));
+        execArgs.push_back(const_cast<char *>(abilityName.c_str()));
+        execArgs.push_back(nullptr);
+
+        // fork子进程执行ohos-aa
+        pid_t pid = fork();
+        if (pid < 0) {
+            napi_value result;
+            napi_create_int32(env, -1, &result);
+            return result;
+        }
+        if (pid == 0) {
+            // 子进程：执行ohos-aa命令
+            execvp(aaCmd.c_str(), execArgs.data());
+            const int exitExecFailed = 127;
+            _exit(exitExecFailed); // execvp失败时退出
+        }
+        // 父进程：等待子进程结束
+        int status = 0;
+        waitpid(pid, &status, 0);
+        napi_value result;
+        napi_create_int32(env, WIFEXITED(status) ? WEXITSTATUS(status) : -1, &result);
+        return result;
     }
-    int status = 0;
-    waitpid(pid, &status, 0);
-    // WEXITSTATUS(status) 获取退出码
+
+    EXTERN_C_START
+    static napi_value Init(napi_env env, napi_value exports)
+    {
+        napi_property_descriptor desc[] = {
+            { "forkAndExecute", nullptr, ForkAndExecute, nullptr, nullptr, nullptr, napi_default, nullptr },
+        };
+        napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+        return exports;
+    }
+    EXTERN_C_END
     ```
 
 3. **ArkTS层声明Native接口**：在Index.d.ts中声明对应的接口类型。
 
+    <!-- @[cli_start_declare](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/cpp/types/libentry/Index.d.ts) -->
     ```ts
     // Index.d.ts
     export const forkAndExecute: (bundleName: string, abilityName: string) => number;
     ```
 
-4. **ArkTS层调用Native接口**：通过按钮点击等事件触发Native接口调用CLI命令。
+4. **ArkTS层调用Native接口**：通过按钮点击等事件触发Native接口调用CLI命令，拉起目标应用。
 
-    ```typescript
+    <!-- @[cli_start_index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/ets/pages/Index.ets) -->
+    ``` TypeScript
+    import { hilog } from '@kit.PerformanceAnalysisKit';
     import testNapi from 'libentry.so';
 
-    Button($r('app.string.button_start_target_app'))
-      .onClick(() => {
-        const ret = testNapi.forkAndExecute('com.example.myapp', 'EntryAbility');
-      })
+    const DOMAIN = 0x0000;
+
+    @Entry
+    @Component
+    struct Index {
+      @State message: string | Resource = 'Hello World';
+
+      build() {
+        Row() {
+          Column() {
+            Text(this.message)
+              .id('text_message')
+              .fontSize($r('app.float.page_text_font_size'))
+              .fontWeight(FontWeight.Bold)
+
+            Button($r('app.string.button_start_target_app'))
+              .id('button_start_target_app')
+              .margin({ top: 20 })
+              .onClick(() => {
+                const ret = testNapi.forkAndExecute('com.example.agentExtension', 'EntryAbility');
+                hilog.info(DOMAIN, 'testTag', 'forkAndExecute ret = %{public}d', ret);
+                this.message = ret === 0 ? $r('app.string.message_start_success') : $r('app.string.message_start_failed', ret);
+              })
+          }
+          .width('100%')
+        }
+        .height('100%')
+      }
+    }
     ```
+
+## 调试验证
+
+安装并启动示例工程应用后，点击"启动目标应用 (ohos-aa)"按钮，即可通过ohos-aa拉起目标应用。若返回值为0表示启动成功，非0表示启动失败。
+
+![ohos-aa-pc-guide](figures/ohos-aa-pc.gif)

@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Configure blend modes, dashed lines, gradient shaders, and filters for brushes or pens to create compositing, gradient, and blur effects."
+keywords: [blend mode, dash effect, linear gradient, radial gradient, sweep gradient, color filter, image filter, mask filter]
+doctype: guide
+status: active
+---
+
 # Complex Drawing Effects (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=3c9498a5af1cedc12000d743f1689bf266862723 translatedAt=2026-10-19T01:17:21.564Z pushedAt=2026-10-19T06:17:52.933Z -->
+<!-- md-trans-meta sourceCommit=b7fba018ff7aca97b4fda1249147ffaa08f279f2 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 You can use a brush or a pen to implement complex drawing effects in addition to the basic fill color, stroke color, and style settings. For example:
 
@@ -338,7 +346,7 @@ Currently, only the following two types of image filters are supported:
 
 - Image filter with a given blur effect
 
-  You can use the **createBlurImageFilter()** API to implement this type of image filter. This API takes four parameters: **sigmaX**, **sigmaY**, **cTileMode**, and **imageFilter**. **sigmaX** and **sigmaY** are the standard deviations of the blur, **cTileMode** is the tiling mode, and **imageFilter** is the input image filter.
+  You can use the **createBlurImageFilter()** API to implement this type of image filter. This API takes four parameters: **sigmaX**, **sigmaY**, **tileMode**, and **imageFilter**. **sigmaX** and **sigmaY** are the standard deviations of the blur, **tileMode** is the tiling mode, and **imageFilter** is the input image filter.
 
   The final effect is to blur the input image filter **imageFilter**. That is, the filter effect can be superimposed. **imageFilter** can be empty, which means that only the blur effect is added.
 

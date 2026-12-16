@@ -6,7 +6,7 @@
 <!--Designer: @StevenLai1994-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=b8305a550528c0cbc83fb737a1c2658198f914df translatedAt=2026-08-21T03:18:17.058Z pushedAt=2026-08-21T09:00:24.535Z -->
+<!-- md-trans-meta sourceCommit=4ca70ecdc214cc0838903739ced25c1aad39dcc3 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Overview
 
@@ -48,7 +48,7 @@ Example:
 
 ```ts
 import { hilog, hiAppEvent } from '@kit.PerformanceAnalysisKit';
-import { deviceInfo, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let policy: hiAppEvent.EventPolicy = {
     "addressSanitizerPolicy": {
