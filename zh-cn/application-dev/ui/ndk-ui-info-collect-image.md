@@ -139,7 +139,11 @@ ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
 
 ## 开发步骤
 
-本节提供从获取节点ID到结果展示的完整流程。各接口返回值的判断与处理以接口声明及[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)为准。
+以ArkTS页面发起采集为例，按节点ID异步采集图片的流程如下图所示。Native侧从已挂载的锚点节点获取上下文句柄，提交节点ID数组和回调函数。请求受理后，ArkUI框架在目标UI实例的UI线程上回调一次。
+
+![按节点ID异步采集图片的流程](figures/ndk-ui-info-collect-image-arch.png)
+
+部分节点采集失败时，回调仍会收到结果集合。示例按节点ID逐项检查采集结果，将取出的PixelMap转换为ArkTS对象后释放对应的Native对象，最后销毁集合。各接口返回值的判断与处理以接口声明及[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)为准。
 
 1. 获取目标节点ID。
 
