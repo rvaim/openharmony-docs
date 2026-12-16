@@ -90,7 +90,7 @@ enum OH_AudioConverter_InputStatus
 
 **描述**
 
-定义回调函数[OH_AudioConverter_RequestDataCallback()](capi-native-audio-converter-h.md#oh_audioconverter_requestdatacallback)提供的输入音频数据的状态。转换器使用此状态来确定如何处理后续的转换逻辑。例如，继续提取数据，暂停或清除缓存数据。<br> 注意：即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，直到[OH_AudioConverter_Process()](capi-native-audio-converter-h.md#oh_audioconverter_process)返回AUDIOCONVERTER_SUCCESS，并且outputSize=0（表示所有缓存数据均已处理完成）。
+定义回调函数[OH_AudioConverter_RequestDataCallback()](capi-native-audio-converter-h.md#oh_audioconverter_requestdatacallback)提供的输入音频数据的状态。转换器使用此状态来确定如何处理后续的转换逻辑。例如，继续提取数据，暂停或清除缓存数据。<br> 注意：即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process()，直到[OH_AudioConverter_Process()](capi-native-audio-converter-h.md#oh_audioconverter_process)返回AUDIOCONVERTER_SUCCESS，并且outputSize=0（表示所有缓存数据均已处理完成）。
 
 **起始版本：** 26.0.0
 
@@ -174,7 +174,7 @@ typedef int32_t (*OH_AudioConverter_RequestDataCallback)(void* userData, const v
 
 **描述**
 
-请求数据的回调函数。转换器在[OH_AudioConverter_Process()](capi-native-audio-converter-h.md#oh_audioconverter_process)期间调用此回调函数以主动请求输入音频数据。<br> 调用者必须填充输出参数（outInputData，outStatus），并返回通过回调函数读取的数据大小。<br> 单个回调返回的最大数据大小为400KB。<br> outInputData指向的内存必须保持有效，直到OH_AudioConverter_Process返回处理完成为止。
+请求数据的回调函数。转换器在[OH_AudioConverter_Process()](capi-native-audio-converter-h.md#oh_audioconverter_process)期间调用此回调函数以主动请求输入音频数据。<br> 调用者必须填充输出参数（outInputData，outStatus），并返回通过回调函数读取的数据大小。<br> 单个回调返回的最大数据大小为400KB。<br> outInputData指向的内存必须保持有效，直到OH_AudioConverter_Process()返回处理完成为止。
 
 **起始版本：** 26.0.0
 
