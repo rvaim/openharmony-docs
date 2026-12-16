@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:37:00.236Z pushedAt=2026-11-05T06:04:18.858Z nl=2 -->
+<!-- md-trans-meta sourceCommit=5414d73e620c7092e35f8c8486258f48f24c7637 translatedAt=2026-12-15T01:17:46.071Z pushedAt=2026-12-15T08:47:14.263Z nl=2 -->
 
 Provides the capability of obtaining component screenshots, including screenshots of loaded and unloaded components. This is applicable to scenarios where the component rendering result needs to be obtained for display or subsequent processing.
 
@@ -190,6 +190,8 @@ Builds a passed [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) custom comp
 > - Due to the need to wait for the component to be built and rendered, there is a delay of not more than 500 ms in the callback for off-screen snapshot capturing. Therefore, this API is not recommended for performance-sensitive scenarios.
 >
 > - If a component is on a time-consuming task, for example, an [Image](arkui-ts/ts-basic-components-image.md) or [Web](../apis-arkweb/arkts-basic-components-web.md) component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
+>
+> - If no width or height is set for the root component of **CustomBuilder**, the system uses the screen size as the default measurement constraint, and the snapshot area does not exceed the screen range.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -284,6 +286,8 @@ Builds a passed [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) custom comp
 > - Due to the need to wait for the component to be built and rendered, there is a delay of not more than 500 ms in the callback for off-screen snapshot capturing. Therefore, this API is not recommended for performance-sensitive scenarios.
 >
 > - If a component is on a time-consuming task, for example, an [Image](arkui-ts/ts-basic-components-image.md) or [Web](../apis-arkweb/arkts-basic-components-web.md) component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
+>
+> - If no width or height is set for the root component of **CustomBuilder**, the system uses the screen size as the default measurement constraint, and the snapshot area does not exceed the screen range.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -594,9 +598,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+import { NodeController, FrameNode, typeNode, UIContext } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
-import { UIContext } from '@kit.ArkUI';
 // Create a FrameNode node that contains an Image component.
 class MyNodeController extends NodeController {
   public node: FrameNode | null = null;

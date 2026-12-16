@@ -25,7 +25,7 @@
 ### onMouse
 
 ```ts
-onMouse(event: (event?: MouseEvent) => void)
+onMouse(event: (event: MouseEvent) => void): T
 ```
 
 鼠标事件回调。每当鼠标指针在绑定该API的组件内产生行为（MouseAction）时，触发事件回调，参数为[MouseEvent](../reference/apis-arkui/arkui-ts/ts-universal-mouse-key.md#mouseevent对象说明)对象，表示触发此次的鼠标事件。该事件支持自定义冒泡设置，默认父子冒泡。常用于开发者自定义的鼠标行为逻辑处理。
@@ -166,7 +166,7 @@ struct StopPropagation {
 如果需要感知鼠标移入或移出控件范围，建议直接使用高级事件[onHover](../reference/apis-arkui/arkui-ts/ts-universal-events-hover.md#onhover)，建议避免直接处理鼠标move事件，以保持代码简洁。
 
 ```ts
-onHover(event: (isHover: boolean) => void)
+onHover(event: (isHover: boolean, event: HoverEvent) => void): T
 ```
 
 悬浮事件回调。参数isHover类型为boolean，表示鼠标进入组件或离开组件。该事件支持自定义冒泡设置，默认父子冒泡。

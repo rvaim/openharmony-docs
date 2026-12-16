@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=162967c12d854d79d44ff47f88b93df57a9bf51b translatedAt=2026-09-23T02:30:08.228Z pushedAt=2026-09-24T06:00:14.212Z -->
+<!-- md-trans-meta sourceCommit=e216900b8d5929dd3832f460d0a1fa1b99c96d57 translatedAt=2026-12-15T12:14:24.771Z pushedAt=2026-12-16T07:52:36.401Z nl=1 -->
 
 The VPN management module supports starting and stopping VPN connections.
 
@@ -56,7 +56,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -71,7 +71,7 @@ import { common } from '@kit.AbilityKit';
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
   private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
-  functiontest(): void {
+  functionTest(): void {
     console.info("vpn createVpnConnection: " + JSON.stringify(this.VpnConnection));
   }
   build() {  }
@@ -118,7 +118,7 @@ For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) a
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -201,7 +201,7 @@ For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) a
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -272,7 +272,7 @@ For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) a
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -353,7 +353,7 @@ For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) a
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -428,7 +428,7 @@ For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) a
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -483,7 +483,7 @@ For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) a
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 

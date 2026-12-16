@@ -7448,6 +7448,34 @@ With this permission, the system application can help users add the widgets to d
 
 **Valid since**: 20
 
+## ohos.permission.PARENT_CONTROL_UI
+
+Allows a system application to call the ExtensionAbility component of health devices.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
+
+**Since**: 20
+
+## ohos.permission.PARENT_CONTROL_SERVICE
+
+Allows a system application to call the service abilities of health devices.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
+
+**Since**: 20
+
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
 Allows users to add WiseCard widgets of other apps.
@@ -8760,6 +8788,20 @@ Allows a system application to access the file cache path of the file transfer s
 
 **Valid since**: 26.0.0
 
+## ohos.permission.UPDATE_TIPS_STATUS
+
+Allows a system application to report feature usage status to Smart Reminders.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.CONTROL_IMAGEVIDEO_ANALYSIS
 
 Allows an application to trigger smart analysis for assets.
@@ -9129,6 +9171,62 @@ Allows an application to enable the VoIP recording stream while another applicat
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | tablets | TVs | PCs/2-in-1 devices | cars | wearables
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_MANAGER
+
+Allows an application to sleep or wake up a device via CLI commands.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+Allows a system application to set the power mode via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+ 	  
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+Allows a system application to obtain the battery capacity via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+Allows a system application to set the screen brightness via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
 
 **Valid since**: 26.0.0
 
@@ -9768,6 +9866,34 @@ Allows an application to subscribe to automotive cloud mobile service events.
 
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.CLUSTER_INFO_GET
+
+Allows an application to obtain cluster information from the vehicle.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.CLUSTER_INFO_SET
+
+Allows an application to send information to the vehicle cluster.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
 ## ohos.permission.vehicle.VEHICLE_POWER
 
 Allows a system application to subscribe to and query the vehicle cabin power status.
@@ -10168,4 +10294,18 @@ With this permission, the authorized application can obtain the corresponding da
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
+**Valid since**: 26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+ 
+Allows a system application to use AI to proactively protect sensitive information.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
 **Valid since**: 26.1.0

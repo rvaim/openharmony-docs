@@ -18,19 +18,13 @@
 
 ## @Styles
 
-const Styles: MethodDecorator & ((version: VersionCondition) => MethodDecorator)
+declare const Styles: MethodDecorator & StylesVersionDecorator
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 名称 | 类型 | 必填 | 说明 |
-| ---- | ---- | ---- | ---- |
-| version | [VersionCondition](#versioncondition) | 是 | 版本条件参数，声明样式的生效系统版本区间。以调用形式`@Styles({...})`使用时必须传入，且仅能传入一个。**起始版本：** 26.1.0 |
 
 **示例：**
 

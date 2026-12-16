@@ -81,7 +81,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsDestroy(OH_Drawing_RecordCmdUtils*
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 函数返回执行错误码。<br> 返回OH_DRAWING_SUCCESS，表示执行成功。<br> 返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数recordCmdUtils为空。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数recordCmdUtils为空时，返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
 
 ### OH_Drawing_RecordCmdUtilsBeginRecording()
 
@@ -111,7 +111,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsBeginRecording(OH_Drawing_RecordCm
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 函数返回执行错误码。<br> 返回OH_DRAWING_SUCCESS，表示执行成功。<br> 返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数recordCmdUtils或者canvas为空。<br> 当width和height小于等于0时，也会返回OH_DRAWING_ERROR_INVALID_PARAMETER。<br> 返回OH_DRAWING_ERROR_ALLOCATION_FAILED，表示系统内存不足。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数recordCmdUtils或者canvas为空时，返回OH_DRAWING_ERROR_INVALID_PARAMETER。<br>当width或height小于等于0时，返回OH_DRAWING_ERROR_INVALID_PARAMETER。<br>当系统内存不足时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
 
 ### OH_Drawing_RecordCmdUtilsFinishRecording()
 
@@ -139,7 +139,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsFinishRecording(OH_Drawing_RecordC
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 函数返回执行错误码。<br> 返回OH_DRAWING_SUCCESS，表示执行成功。<br> 返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数recordCmdUtils或者recordCmd为空。<br> 返回OH_DRAWING_ERROR_ALLOCATION_FAILED，表示系统内存不足。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数recordCmdUtils或者recordCmd为空时，返回OH_DRAWING_ERROR_INVALID_PARAMETER。<br>当系统内存不足时，返回OH_DRAWING_ERROR_ALLOCATION_FAILED。 |
 
 ### OH_Drawing_RecordCmdUtilsGetHeight()
 
@@ -164,7 +164,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsGetHeight(const OH_Drawing_RecordC
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示参数recordCmdUtils或height为nullptr。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数recordCmdUtils或height为nullptr时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
 
 ### OH_Drawing_RecordCmdUtilsGetWidth()
 
@@ -189,7 +189,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsGetWidth(const OH_Drawing_RecordCm
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示参数recordCmdUtils或width为nullptr。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数recordCmdUtils或width为nullptr时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
 
 ### OH_Drawing_RecordCmdDestroy()
 
@@ -216,6 +216,6 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdDestroy(OH_Drawing_RecordCmd* recordCmd
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 函数返回执行错误码。<br> 返回OH_DRAWING_SUCCESS，表示执行成功。<br> 返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数recordCmd为空。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数recordCmd为空时，返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
 
 

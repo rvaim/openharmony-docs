@@ -9,9 +9,9 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 本模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
+> - 本模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
 
 **装饰器类型：**[\@Sendable](../../arkts-utils/arkts-sendable.md#sendable装饰器)
 
@@ -428,7 +428,7 @@ copyWithin(target: number, start: number, end?: number): Uint8Array
 
 | 类型         | 说明      |
 | ------------ | --------- |
-| Uint8Array | 修改后的ArkTS Uint8Array。（原地修改，返回原对象引用） |
+| Uint8Array | 修改后的ArkTS Uint8Array（原地修改，返回原对象引用）。 |
 
 **错误码：**
 

@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @ltttjs; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=595676e386ec1266ed5aa31649d3c376bf6ad8cc translatedAt=2026-11-16T01:56:46.397Z pushedAt=2026-11-20T07:27:36.859Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ea590b2d734f84621d635111d1c5712fe2ec4092 translatedAt=2026-12-15T12:50:18.756Z pushedAt=2026-12-16T07:52:36.505Z nl=1 -->
 
 The **cloudData** module provides APIs for implementing device-cloud synergy and device-cloud sharing.
 
@@ -110,6 +110,7 @@ Represents device-cloud sync information, including the time, result, and status
 | finishTime | Date                                                         | No  | No  | End time of the last device-cloud sync.|
 | code       | [relationalStore.ProgressCode](arkts-apis-data-relationalStore-e.md#progresscode10) | No| No| Result of the last device-cloud sync.|
 | syncStatus<sup>18+</sup> | [SyncStatus](#syncstatus18) | No| Yes| Status of the last device-cloud sync. The default value is **cloudData.SyncStatus.RUNNING**.|
+| message | string | No | Yes | Detailed error message when an error occurs. It is available only when code is an **error code** (that is, a value other than **ProgressCode.SUCCESS**); otherwise, it is an empty string.<br>The default value is "".<br/>**Since:** 26.1.0<br/>**Model restriction:** This field can only be used in the stage model. |
 
 ## DBSwitchInfo<sup>23+</sup>
 

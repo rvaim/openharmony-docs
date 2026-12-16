@@ -5,7 +5,7 @@
 <!--Designer: @CynthiaYeh-->
 <!--Tester: @logic42; @zhaofangyuan-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2dce00494a531365f1539a0b35b0f7ad3001bd09 translatedAt=2026-11-03T04:20:31.234Z pushedAt=2026-11-03T12:08:25.476Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2fe3aaf79f2439acdd418fc03c17136ed372b18f translatedAt=2026-12-15T12:47:57.259Z pushedAt=2026-12-16T07:52:36.500Z nl=1 -->
 
 > **NOTE**
 >
@@ -27,7 +27,7 @@ The internal state of the system service is abnormal, or a system error occurs (
 
 **Solution**
 
-Try calling the interface again. If the problem persists, prompt the user to restart the application, upgrade the application, or upgrade the device version.
+Try calling the API again. If the problem persists, prompt the user to restart the application, upgrade the application, or upgrade the device version.
 
 ## 36900002 Subscription Failed
 
@@ -79,7 +79,7 @@ This error code is reported when the parameters passed in are in the correct for
 
 1. Currently, only the commute navigation scenario is supported. This error code is reported when the passed scenario type is not the commute navigation scenario.
 
-2. During subscription or update, this error code is reported when the scenario type is the commute navigation scenario and the distance between the passed home and company is less than the minimum distance supported by the configuration.
+2. During the subscribe or update operation, this error code is generated when the scenario type is the commute navigation scenario and the passed-in distance between home and company is not greater than 500 meters.
 
 3. During update, this error code is reported when no subscription has been made yet.
 
@@ -87,9 +87,9 @@ This error code is reported when the parameters passed in are in the correct for
 
 1. Configure the scenario type as the commuting navigation scenario (currently only this scenario is supported).
 
-2. Ensure that the distance between the home and the company is not less than the minimum supported distance. The default value of this distance is 1000 meters, and it can be adjusted to other values through cloud-pushed configuration.
+2. Ensure that the passed-in distance between home and company is greater than 500 meters.
 
-3. If performing an update operation, first call the subscribe interface to subscribe successfully, and then perform the update.
+3. If performing an update operation, first call the subscribe API to subscribe successfully, and then perform the update.
 
 ## 36900005 Invalid Parameter
 
@@ -99,7 +99,7 @@ Invalid parameter.
 
 **Description**
 
-This error code is reported when an invalid parameter is passed in while calling an interface.
+This error code is reported when an invalid parameter is passed in while calling an API.
 
 **Possible Causes**
 

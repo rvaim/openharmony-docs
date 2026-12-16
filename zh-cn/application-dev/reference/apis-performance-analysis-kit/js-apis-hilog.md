@@ -561,7 +561,7 @@ hilog.info(0x0001, "testTag", 'last output type:%{public}d', last);
 
 getOutputDir(): string
 
-返回hilog日志在沙箱中的路径，如果hilog的输出类型为DEFAULT，则返回空。
+返回hilog日志在沙箱中的路径，如果hilog的输出类型为DEFAULT，则返回空字符串。
 
 **起始版本**：26.0.0
 

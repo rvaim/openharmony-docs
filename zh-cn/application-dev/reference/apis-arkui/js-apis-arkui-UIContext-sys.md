@@ -453,7 +453,7 @@ getLuminanceSampler(target: TargetInfo): LuminanceSampler | undefined
 
 | 类型                                              | 说明                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------ |
-| [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) | 返回背景亮度取色器。 |
+| [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) \| undefined | 返回背景亮度取色器；无法获取时返回undefined。 |
 
 **示例：**
 

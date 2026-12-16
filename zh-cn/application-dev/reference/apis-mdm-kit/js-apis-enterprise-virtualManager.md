@@ -6,25 +6,191 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供虚拟设备管理能力，包括管理虚拟设备内应用的安装允许名单、安装禁止名单和运行禁止名单。
+本模块对设备上的特定虚拟服务提供管控能力。当前提供应用应用的安装允许名单、安装禁止名单和卸载禁止名单能力
 
 **使用场景：**
-
 - 企业需要限制虚拟设备中可安装的应用时，可设置应用安装允许名单或安装禁止名单。
 - 企业需要限制虚拟设备中应用的运行时，可设置应用运行禁止名单，防止非企业应用或未授权应用运行。
+- 企业可通过该能力将必要的企业应用添加至卸载禁止名单，防止其被误卸载，保障企业设备管理的安全。
 
-> **说明：**
->
-> 本模块首批接口从API version 26.1.0开始支持。
->
-> 本模块接口仅可在Stage模型下使用。
->
-> 本模块接口仅对设备管理应用开放，调用接口前需激活设备管理应用，具体请参考[MDM Kit开发指南](../../mdm/mdm-kit-guide.md)。
+本模块接口仅对设备管理应用开放，且调用接口前需激活设备管理应用，具体请参考[MDM Kit开发指南](../../mdm/mdm-kit-guide.md)。
+
+**起始版本：** 26.1.0
 
 ## 导入模块
 
 ```ts
 import { virtualManager } from '@kit.MDMKit';
+```
+
+## virtualManager.addDisallowedUninstallApps
+
+addDisallowedUninstallApps(packageNames: Array\<string\>, accountId: number): void
+
+将应用添加至指定用户的应用卸载禁止名单。添加后，名单立即生效，名单中的应用无法被卸载。例如，企业可将必要的企业应用添加至卸载禁止名单，防止其被误卸载，保障企业设备管理的安全。
+
+可通过[getDisallowedUninstallApps()](#virtualmanagergetdisalloweduninstallapps)查询当前卸载禁止名单，通过[removeDisallowedUninstallApps()](#virtualmanagerremovedisalloweduninstallapps)将应用从禁止名单中移除。
+
+> **说明：**
+>
+> 单个用户下的名单总数不能超过200，该数量限制不区分MDM应用，即所有MDM应用为同一用户添加的名单总和的最大限制为200个。例如：若MDM应用A已为用户A添加150个应用，则MDM应用B最多还能通过本接口为用户A添加50个应用。
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名       | 类型                | 必填 | 说明                                                         |
+| ------------ | ------------------- | ---- | ------------------------------------------------------------ |
+| packageNames | Array\<string\>     | 是   | 待添加至禁止名单的应用包名数组。<br>取值范围：单次数组长度最大为200。 |
+| accountId    | number              | 是   | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { virtualManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let packageNames: Array<string> = ['com.example.myapplication'];
+let accountId: number = 100;
+
+try {
+  virtualManager.addDisallowedUninstallApps(packageNames, accountId);
+  console.info('Succeeded in adding disallowed uninstall apps.');
+} catch (err) {
+  console.error(`Failed to add disallowed uninstall apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## virtualManager.removeDisallowedUninstallApps
+
+removeDisallowedUninstallApps(packageNames: Array\<string\>, accountId: number): void
+
+将应用从指定用户的应用卸载禁止名单中移除。移除后，名单立即生效，应用可正常卸载。例如，当企业不再需要保护某些应用时，可将其从禁止名单中移除，以允许正常卸载。
+
+可通过[getDisallowedUninstallApps()](#virtualmanagergetdisalloweduninstallapps)查询当前卸载禁止名单，通过[addDisallowedUninstallApps()](#virtualmanageradddisalloweduninstallapps)将应用添加至禁止名单。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名       | 类型                | 必填 | 说明                                                         |
+| ------------ | ------------------- | ---- | ------------------------------------------------------------ |
+| packageNames | Array\<string\>     | 是   | 待从禁止名单中移除的应用包名数组。<br>取值范围：单次数组长度最大为200。 |
+| accountId    | number              | 是   | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { virtualManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let packageNames: Array<string> = ['com.example.myapplication'];
+let accountId: number = 100;
+
+try {
+  virtualManager.removeDisallowedUninstallApps(packageNames, accountId);
+  console.info('Succeeded in removing disallowed uninstall apps.');
+} catch (err) {
+  console.error(`Failed to remove disallowed uninstall apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## virtualManager.getDisallowedUninstallApps
+
+getDisallowedUninstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string\>
+
+获取指定用户的应用卸载禁止名单。例如，企业设备管理员可在下发卸载禁止策略前查询当前已设置的禁止名单，以便确认策略状态或调整管控范围。
+
+通过[addDisallowedUninstallApps()](#virtualmanageradddisalloweduninstallapps)可将应用添加至卸载禁止名单，通过[removeDisallowedUninstallApps()](#virtualmanagerremovedisalloweduninstallapps)可将应用从禁止名单中移除。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                          | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| accountId   | number                                                        | 是   | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否   | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的卸载禁止名单。 |
+
+**返回值：**
+
+| 类型                | 说明                                 |
+| ------------------- | ------------------------------------ |
+| Array\<string\>     | 返回卸载禁止名单中的应用包名。       |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { virtualManager, common } from '@kit.MDMKit';
+
+let accountId: number = 100;
+
+try {
+  let result: Array<string> = virtualManager.getDisallowedUninstallApps(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting disallowed uninstall apps, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get disallowed uninstall apps. Code is ${err.code}, message is ${err.message}`);
+}
 ```
 
 ## virtualManager.addAllowedInstallApps
