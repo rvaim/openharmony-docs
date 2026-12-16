@@ -292,11 +292,16 @@ onCreate(): void {
 
     开启深浅色切换优化选项后，可以采用AbilityStage的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate)或Ability的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)方式，主动监听系统深浅色模式变化，更新对应文本的文字颜色，示例代码如下：
 
+> **说明：**
+> 
+> 使用setColorMode手动设置深浅色的情况下，将不会收到onConfigurationUpdate回调。
+    
       <!-- @[update_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/entryability/EntryAbility.ets) -->
- 
+
       ```ts
       onConfigurationUpdate(newConfig: Configuration): void {
-        AppStorage.setOrCreate('colorMode', newConfig.colorMode);
+        AppStorage.setOrCreate('currentColorMode', newConfig.colorMode);
+        hilog.info(0x0000, 'testTag', 'the newConfig.colorMode is %{public}s', JSON.stringify(AppStorage.get('currentColorMode')) ?? '');
       }
       ```
       <!-- @[text_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/TextColorAdaptation.ets) -->
@@ -307,14 +312,14 @@ onCreate(): void {
       @Entry
       @Component
       struct MainPage {
-        @StorageLink('colorMode') @Watch('colorModeChange') colorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
-        @State textColor: Resource = $r("app.color.color_light");
+        @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+        @State textColor: Resource = $r('app.color.color_light');
 
         colorModeChange() {
-          if (this.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
-            this.textColor = $r("app.color.color_light")
+          if (this.currentColorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
+            this.textColor = $r('app.color.color_light')
           } else {
-            this.textColor = $r("app.color.color_night")
+            this.textColor = $r('app.color.color_night')
           }
         }
 
@@ -331,6 +336,10 @@ onCreate(): void {
 
     开启深浅色切换优化选项后，需要将Text中文本内容和文本颜色与状态变量进行绑定，在接收到深浅色切换事件后通过状态变量更新实现组件属性的更新，示例代码如下：
 
+> **说明：**
+> 
+> 使用setColorMode手动设置深浅色的情况下，将不会收到onConfigurationUpdate回调。
+
       <!-- @[resource_theme](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceTheme.ets) -->
 
       ```ts
@@ -340,20 +349,21 @@ onCreate(): void {
       }
 
       export class ResourceTheme {
-        fontColor: ResourceColor = this.getColor();
-        themeMode: ThemeMode = ThemeMode.mode1;
+        public themeMode: ThemeMode = ThemeMode.mode1;
+        public fontColor: ResourceColor = this.getColor();
 
         setThemeMode(mode: ThemeMode) {
           this.themeMode = mode
+          this.fontColor = this.getColor()
         }
         getThemeMode(): ThemeMode {
           return this.themeMode
         }
         getColor(): ResourceColor {
           if (this.themeMode === ThemeMode.mode1) {
-            return $r("app.color.color_light")
+            return $r('app.color.color_light')
           } else {
-            return $r("app.color.color_night")
+            return $r('app.color.color_night')
           }
         }
       }
@@ -367,13 +377,13 @@ onCreate(): void {
       @Entry
       @Component
       struct MainPage {
-        @StorageLink('colorMode') @Watch('colorModeChange') colorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+        @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
         resourceTheme = new ResourceTheme();
         @State textColor: ResourceColor = this.resourceTheme.getColor();
         @State textContent: string = this.resourceTheme.getThemeMode().toString();
 
         colorModeChange() {
-          if (this.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
+          if (this.currentColorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
             this.resourceTheme.setThemeMode(ThemeMode.mode1)
           } else {
             this.resourceTheme.setThemeMode(ThemeMode.mode2)
@@ -395,6 +405,10 @@ onCreate(): void {
 
     开启深浅色切换优化选项后，需要将文本文字颜色属性与状态变量绑定。在深浅色切换时通过回调函数更新状态变量，从而实现仅在下一次深浅色切换时发生属性更新的效果，示例代码如下：
 
+> **说明：**
+> 
+> 使用setColorMode手动设置深浅色的情况下，将不会收到onConfigurationUpdate回调。
+
       <!-- @[member_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/MemberColorAdaptation.ets) -->
 
       ```ts
@@ -404,14 +418,14 @@ onCreate(): void {
       @Component
       struct MainPage {
         mode: number = 0;
-        @StorageLink('colorMode') @Watch('colorModeChange') colorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
-        @State textColor: Resource = $r("app.color.color_light");
+        @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+        @State textColor: Resource = $r('app.color.color_light');
 
         colorModeChange() {
           if (this.mode % 2 === 0) {
-            this.textColor = $r("app.color.color_light")
+            this.textColor = $r('app.color.color_light')
           } else {
-            this.textColor = $r("app.color.color_night")
+            this.textColor = $r('app.color.color_night')
           }
         }
 
