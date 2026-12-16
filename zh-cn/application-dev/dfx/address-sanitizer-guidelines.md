@@ -34,7 +34,7 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 
 在运行态，日志默认都落盘至 /data/log/faultlog/faultlogger 下。在开发者选项打开的情况下，开发者可以通过hdc file recv /data/log/faultlog/faultlogger D:\命令导出故障日志到本地，故障日志文件名格式为[检测器类型]-[bundleName]-[uid]-[happenedTime].log。
 
-## 一般故障场景日志规格
+## 日志规格
 
 ### ASan日志规格
 
@@ -399,7 +399,7 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 * End GWP-ASan report *
 ```
 
-## 存在异步场景的故障日志规格
+### 异步线程栈跟踪故障场景日志规格
 
 从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-ASan的故障日志新增异步栈、ArkTS栈以及函数名解析能力：当异步线程发生地址越界后，日志会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题；同时在调用栈中解析并展示ArkTS源码帧，与native帧共同构成跨语言调用链；并解析展示native函数名及偏移，便于快速定位代码位置。
 
