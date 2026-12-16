@@ -16,7 +16,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 查看帮助信息和所有子命令。
 
 ```bash
-.\ohos-usbManager --help
+ohos-usbManager --help
 ```
 
 ## version
@@ -24,7 +24,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 查看工具版本号。
 
 ```bash
-.\ohos-usbManager --version
+ohos-usbManager --version
 ```
 
 ## get-device-list
@@ -39,7 +39,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 ### 命令格式
 
 ```bash
-.\ohos-usbManager get-device-list
+ohos-usbManager get-device-list
 ```
 
 ### 设备信息字段说明
@@ -104,7 +104,6 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 | MISSING_SUBCOMMAND | 缺少子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | UNKNOWN_SUBCOMMAND | 未知的子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | USB_SERVICE_UNAVAILABLE | USB服务不可用。 | 检查USB服务是否正常运行。 |
-| PERMISSION_DENIED | 权限校验失败。 | 检查是否具有相应的USB访问权限。 |
 | QUERY_FAILED | 查询失败。 | 检查设备是否连接正常，连接是否正常。 |
 
 ### 示例代码
@@ -113,7 +112,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 
 ```bash
 # 查询所有已连接的USB设备
-.\ohos-usbManager get-device-list
+ohos-usbManager get-device-list
 ```
 
 **输出示例：**
@@ -187,7 +186,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 ### 命令格式
 
 ```bash
-.\ohos-usbManager get-accessory-list
+ohos-usbManager get-accessory-list
 ```
 
 ### 配件信息字段说明
@@ -207,7 +206,6 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 | MISSING_SUBCOMMAND | 缺少子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | UNKNOWN_SUBCOMMAND | 未知的子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | USB_SERVICE_UNAVAILABLE | USB服务不可用。 | 检查USB服务是否正常运行。 |
-| PERMISSION_DENIED | 权限校验失败。 | 检查是否具有相应的USB访问权限。 |
 | QUERY_FAILED | 查询失败。 | 检查设备是否连接正常，连接是否正常。 |
 
 ### 示例代码
@@ -216,7 +214,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 
 ```bash
 # 查询所有已连接的USB配件
-.\ohos-usbManager get-accessory-list
+ohos-usbManager get-accessory-list
 ```
 
 **输出示例：**
@@ -251,7 +249,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 ### 命令格式
 
 ```bash
-.\ohos-usbManager get-serial-list
+ohos-usbManager get-serial-list
 ```
 
 ### 串口信息字段说明
@@ -268,8 +266,6 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 | MISSING_SUBCOMMAND | 缺少子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | UNKNOWN_SUBCOMMAND | 未知的子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | USB_SERVICE_UNAVAILABLE | USB服务不可用。 | 检查USB服务是否正常运行。 |
-| PERMISSION_DENIED | 权限校验失败。 | 检查是否具有相应的USB访问权限。 |
-| SERIAL_PORT_NOT_FOUND | 串口不存在。 | 检查串口设备是否已连接。 |
 | QUERY_FAILED | 查询失败。 | 检查设备是否连接正常，连接是否正常。 |
 
 ### 示例代码
@@ -278,7 +274,7 @@ ohos-usbManager是OpenHarmony提供的USB管理CLI（Command Line Interface，�
 
 ```bash
 # 查询所有可用的USB串口
-.\ohos-usbManager get-serial-list
+ohos-usbManager get-serial-list
 ```
 
 **输出示例：**
