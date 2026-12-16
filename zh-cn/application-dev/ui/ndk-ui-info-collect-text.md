@@ -50,7 +50,7 @@
 
    <!-- @[ui_agent_get_page_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
 
-   ``` C++
+   ```cpp
    #include <arkui/ui_info_collection.h>
    #include <arkui/ui_json_wrapper.h>
    #include <memory>
@@ -76,7 +76,7 @@
 
    <!-- @[ui_page_text_read_and_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
    
-   ``` C++
+   ```cpp
    static ArkUI_ErrorCode ReadAndReleasePageText(OH_ArkUI_NativeModule_UIJsonWrapper* pageText, std::string& json)
    {
        auto destroy = OH_ArkUI_NativeModule_UIJsonWrapperDestroy;
@@ -97,7 +97,7 @@
 
    <!-- @[ui_page_text_collect_in_ui](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
    
-   ``` C++
+   ```cpp
    std::string json;
    const auto collectCode = CollectPageText(context, json);
    if (collectCode != ARKUI_ERROR_CODE_NO_ERROR) {
