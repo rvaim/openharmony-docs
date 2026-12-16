@@ -1077,7 +1077,7 @@ int OH_Rdb_Insert(OH_Rdb_Store *store, const char *table, OH_VBucket *valuesBuck
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 如果插入成功，返回rowID，否则返回的结果小于0。<br>当插入失败时，返回RDB_ERR。该错误码为通用失败错误码，目标表不存在、违反表约束（如唯一约束、非空约束冲突）、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>约束冲突、数据库已关闭等失败场景，可通过[OH_Rdb_BatchInsert()](#oh_rdb_batchinsert)或[OH_Rdb_InsertWithConflictResolution()](#oh_rdb_insertwithconflictresolution)返回的RDB_E_SQLITE_CONSTRAINT、RDB_E_ALREADY_CLOSED等细粒度错误码区分；表不存在等SQL错误仅可通过[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR区分。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 如果插入成功，返回rowID，否则返回的结果小于0。<br>当插入失败时，返回RDB_ERR。该错误码为通用失败错误码，目标表不存在、违反表约束（如唯一约束、非空约束冲突）、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>约束冲突、数据库已关闭等失败场景，可通过[OH_Rdb_InsertWithConflictResolution()](#oh_rdb_insertwithconflictresolution)返回的RDB_E_SQLITE_CONSTRAINT、RDB_E_ALREADY_CLOSED等细粒度错误码区分；表不存在等SQL错误仅可通过[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR区分。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1141,7 +1141,7 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 |------------------------------------------------------------------------------------| -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) *store                                        | 指向[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)实例的指针。 |
 | const char *table                                                                 |  表示要插入数据的目标表名。 |
-| const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。<br>本接口执行时才读取各行数据，调用者须保证各行在本接口执行完成前保持有效；若某行通过[OH_VBuckets_PutRow()](capi-oh-data-values-buckets-h.md#oh_vbuckets_putrow)添加后、本接口调用前被销毁，本接口仍会返回成功，但该行数据不会被插入。 |
+| const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。<br>本接口执行时才读取各行数据，调用者须保证各行在本接口执行完成前保持有效；若某行在本接口调用前被销毁，将导致悬垂指针被解引用，属于未定义行为（use-after-free），可能崩溃或产生不可预期结果。 |
 | [Rdb_ConflictResolution](capi-oh-rdb-types-h.md#rdb_conflictresolution) resolution | 表示发生冲突时的解决策略。 |
 | int64_t *changes                                                                   | 输出参数，表示插入成功的次数。 |
 
@@ -1149,7 +1149,7 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 当操作成功时，返回RDB_OK（0）。<br>当出现数据库常见错误，如目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景时，返回RDB_E_ERROR，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已经关闭时，返回RDB_E_ALREADY_CLOSED。<br>当WAL日志文件大小超过默认值时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当数据库已满时，返回RDB_E_SQLITE_FULL。<br>当数据库损坏时，返回RDB_E_SQLITE_CORRUPT。<br>当访问权限被拒绝时，返回RDB_E_SQLITE_PERM。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当数据库内存不足时，返回RDB_E_SQLITE_NOMEM。<br>当尝试写入只读数据库时，返回RDB_E_SQLITE_READONLY。<br>当发生磁盘I/O错误时，返回RDB_E_SQLITE_IOERR。<br>当TEXT或BLOB超出大小限制时，返回RDB_E_SQLITE_TOO_BIG。<br>当数据类型不匹配时，返回RDB_E_SQLITE_MISMATCH。<br>当违反约束导致操作中止时，返回RDB_E_SQLITE_CONSTRAINT。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当SQL执行失败（如目标表不存在、约束冲突，繁忙与锁定除外）时，本接口仍返回RDB_OK并将changes置为-1，须检查changes是否小于0以发现此类失败；如需细粒度错误码，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)。<br>当出现其余未单独定义错误码的失败场景时，返回RDB_E_ERROR。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已经关闭时，返回RDB_E_ALREADY_CLOSED。<br>当WAL日志文件大小超过默认值时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当数据库已满时，返回RDB_E_SQLITE_FULL。<br>当数据库损坏时，返回RDB_E_SQLITE_CORRUPT。<br>当访问权限被拒绝时，返回RDB_E_SQLITE_PERM。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当数据库内存不足时，返回RDB_E_SQLITE_NOMEM。<br>当尝试写入只读数据库时，返回RDB_E_SQLITE_READONLY。<br>当发生磁盘I/O错误时，返回RDB_E_SQLITE_IOERR。<br>当TEXT或BLOB超出大小限制时，返回RDB_E_SQLITE_TOO_BIG。<br>当数据类型不匹配时，返回RDB_E_SQLITE_MISMATCH。<br>当违反约束导致操作中止时，返回RDB_E_SQLITE_CONSTRAINT。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 ### OH_Rdb_Update()
 
@@ -1470,7 +1470,7 @@ int OH_Rdb_BeginTransaction(OH_Rdb_Store *store)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当WAL文件大小超过默认限制时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已关闭时，返回RDB_E_STEP_RESULT_CLOSED。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当WAL文件大小超过默认限制时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1499,7 +1499,7 @@ int OH_Rdb_RollBack(OH_Rdb_Store *store)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当当前没有开启的事务时，返回RDB_E_NO_TRANSACTION_IN_SESSION。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已关闭时，返回RDB_E_STEP_RESULT_CLOSED。<br>当当前没有开启的事务时，返回RDB_E_NO_TRANSACTION_IN_SESSION。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1530,7 +1530,7 @@ int OH_Rdb_Commit(OH_Rdb_Store *store)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已关闭时，返回RDB_E_STEP_RESULT_CLOSED。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 

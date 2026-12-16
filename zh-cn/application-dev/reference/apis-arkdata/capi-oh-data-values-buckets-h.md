@@ -101,7 +101,7 @@ int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row)
 
 本接口仅将row的指针添加到OH_Data_VBuckets对象中，不拷贝row中的数据，也不接管row的所有权。row的生命周期由调用者管理：row须在所有使用该OH_Data_VBuckets对象的接口（例如[OH_Rdb_BatchInsert()](capi-relational-store-h.md#oh_rdb_batchinsert)）执行完成前保持有效，之后才可通过row的[destroy()](capi-rdb-oh-vbucket.md#destroy)方法销毁。
 
-若row在被添加后、批量插入执行前被销毁，批量插入接口仍会返回成功，但row的数据不会被插入。
+若row提前被销毁，OH_Data_VBuckets将持有悬垂指针，后续接口对其解引用属于未定义行为（use-after-free），可能崩溃或产生不可预期结果。
 
 **起始版本：** 18
 
