@@ -67,7 +67,7 @@ EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** 
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当pixelmap或filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当pixelmap或filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_Release()
 
@@ -91,7 +91,7 @@ EffectErrorCode OH_Filter_Release(OH_Filter* filter)
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_Blur()
 
@@ -116,7 +116,7 @@ EffectErrorCode OH_Filter_Blur(OH_Filter* filter, float radius)
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter为空指针或radius小于0时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter为空指针或radius小于0时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_BlurWithTileMode()
 
@@ -142,7 +142,7 @@ EffectErrorCode OH_Filter_BlurWithTileMode(OH_Filter* filter, float radius, Effe
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter为空指针或radius小于0时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter为空指针或radius小于0时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_Brighten()
 
@@ -167,7 +167,7 @@ EffectErrorCode OH_Filter_Brighten(OH_Filter* filter, float brightness)
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter为空指针或brightness超出取值范围[0, 1]时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter为空指针或brightness超出取值范围[0, 1]时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_GrayScale()
 
@@ -191,7 +191,7 @@ EffectErrorCode OH_Filter_GrayScale(OH_Filter* filter)
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_Invert()
 
@@ -215,7 +215,7 @@ EffectErrorCode OH_Filter_Invert(OH_Filter* filter)
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter为空指针时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_SetColorMatrix()
 
@@ -240,7 +240,7 @@ EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatri
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter或matrix为空指针时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter或matrix为空指针时，返回EFFECT_BAD_PARAMETER。 |
 
 ### OH_Filter_GetEffectPixelMap()
 
@@ -265,4 +265,4 @@ EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative
 
 | 类型 | 说明 |
 | -- | -- |
-| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 操作成功则返回EFFECT_SUCCESS。<br> 当filter或pixelmap为空指针时，返回EFFECT_BAD_PARAMETER。 |
+| [EffectErrorCode](capi-effect-types-h.md#effecterrorcode) | 当操作成功时，返回EFFECT_SUCCESS。<br>当filter或pixelmap为空指针时，返回EFFECT_BAD_PARAMETER。 |
