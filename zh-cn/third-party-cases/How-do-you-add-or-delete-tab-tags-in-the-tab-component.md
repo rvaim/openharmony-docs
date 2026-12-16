@@ -271,7 +271,7 @@ struct Drag {
 
 ## 参考
 
-[Tabs](../application-dev/ui/arkts-navigation-tabs-guide.md)
+[Tabs](../application-dev/ui/arkts-navigation-tabs.md)
 
 [@State装饰器：组件内状态](../application-dev/ui/state-management/arkts-state.md)
 
