@@ -693,6 +693,101 @@ struct EdgeLightExample {
 }
 ```
 
+### emboss
+
+emboss(picture: image.PixelMap, outlineWidth: number, embossParam: EmbossParam): Filter
+
+为组件内容添加浮雕效果。该效果提取内容中非透明区域的轮廓生成透明描边以呈现浮雕反光，并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
+
+> **说明：**
+>
+> 建议作为材质滤镜或背景滤镜使用。
+>
+> 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，不符合该标准的输入内容可能产生异常效果。
+>
+> 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| picture | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 是 | 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。 |
+| outlineWidth | number | 是 | 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0.0, +∞)。 |
+| embossParam | [EmbossParam](#embossparam) | 是 | 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [Filter](#filter) | 返回挂载了浮雕效果的Filter。 |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+import { uiEffect } from '@kit.ArkGraphics2D';
+import { common } from '@kit.AbilityKit';
+
+@Entry
+@Component
+struct EmbossExample {
+  @State picture: image.PixelMap | null = null;
+
+  aboutToAppear(): void {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    context.resourceManager.getRawFileContent('picture.png').then((fileData: Uint8Array) => {
+      const buffer: ArrayBuffer = fileData.buffer.slice(0);
+      const imageSource = image.createImageSource(buffer);
+      imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
+        this.picture = pixelMap;
+      }).finally(() => {
+        imageSource.release();
+      });
+    });
+  }
+
+  build() {
+    if (this.picture) {
+      Stack() {
+        Image($r('app.media.bg'))
+          .width('100%')
+          .height('100%')
+        Row()
+          .width('100%')
+          .height('100%')
+          // 为组件内容添加浮雕效果
+          .backgroundFilter(uiEffect.createFilter().emboss(
+            this.picture!,
+            9,
+            {
+              dirIntensity: 1.0,
+              edgeDarkIntensity: 0.5,
+              edgeLightFeatherRate: 0.5,
+              edgeLightIntensity: 1.0,
+              edgeLightWidth: 4,
+              refractionRate: 2.0,
+              specIntensity: 0.8,
+              specPow: 0.5,
+              spotLightCenter: { x: 150, y: 150 },
+              spotLightIntensity: 1.0
+            }
+          ))
+      }
+      .width('100%')
+      .height('100%')
+    }
+  }
+}
+```
+
 ### displacementDistort<sup>20+</sup>
 displacementDistort(displacementMap: Mask, factor?: [number, number]): Filter
 
@@ -1817,6 +1912,98 @@ struct GlassMarbleEffectExample {
     }
     .width('100%')
     .height('100%')
+  }
+}
+```
+
+### iridescence
+
+iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: number, shadowOptions?: ShadowOptions): VisualEffect
+
+为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱条纹，支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+
+> **说明：**
+>
+> 作用于组件的背景层。
+>
+> 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，不符合该标准的输入内容可能产生异常效果。
+>
+> 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| picture | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 是 | 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。 |
+| iridescenceParam | [IridescenceParam](#iridescenceparam) | 是 | 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。 |
+| outlineWidth | number | 否 | 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。 |
+| shadowOptions | [ShadowOptions](#shadowoptions) | 否 | 可选参数，阴影配置参数，不传时使用默认阴影配置。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [VisualEffect](#visualeffect) | 返回挂载了镭射效果的VisualEffect。 |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+import { uiEffect } from '@kit.ArkGraphics2D';
+import { common } from '@kit.AbilityKit';
+
+@Entry
+@Component
+struct IridescenceExample {
+  @State picture: image.PixelMap | null = null;
+
+  aboutToAppear(): void {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    context.resourceManager.getRawFileContent('picture.png').then((fileData: Uint8Array) => {
+      const buffer: ArrayBuffer = fileData.buffer.slice(0);
+      const imageSource = image.createImageSource(buffer);
+      imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
+        this.picture = pixelMap;
+      }).finally(() => {
+        imageSource.release();
+      });
+    });
+  }
+
+  build() {
+    if (this.picture) {
+      Stack() {
+        Image($r('app.media.bg'))
+          .width('100%')
+          .height('100%')
+          // 为组件内容添加镭射效果
+          .visualEffect(uiEffect.createEffect().iridescence(
+            this.picture!,
+            {
+              direction: { x: 1, y: 0 },
+              frequency: 1.0,
+              progress: 0.5
+            },
+            9,
+            {
+              radius: 16,
+              lightDirection: { x: 0, y: 1 },
+              shadowDistance: 9,
+              color: { red: 0, green: 0, blue: 0, alpha: 26 }
+            }
+          ))
+      }
+      .width('100%')
+      .height('100%')
+    }
   }
 }
 ```
@@ -3140,3 +3327,65 @@ BrightnessBlender的参数列表，用于配置提亮效果的各项属性，包
 | ------ | ----------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------- |
 | center | [number, number]  | 否   | 否   | 球体形状的归一化圆心位置。[0, 0]表示组件边界的左上角，[1, 1]表示组件边界的右下角。超出[0, 1]范围的值将在内部被截断。 |
 | radius | number            | 否   | 否   | 球体形状的归一化半径。取值范围为[0, 1]，超出范围的值将在内部被截断。值为0表示半径为0（不可见），值为1表示球的直径等于组件宽度和高度的较小值。 |
+
+## EmbossParam
+
+浮雕多重光效参数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| dirIntensity | number | 否 | 否 | 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。0.0表示方向光效果消失，2.0表示方向光亮度最大。 |
+| edgeDarkIntensity | number | 否 | 否 | 边缘光压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。与edgeLightIntensity同时设置时，面朝光的边缘由edgeLightIntensity提亮，背对的边缘由edgeDarkIntensity压暗。光照方向为spotLightCenter指向图片中心的方向。同一像素只会被提亮或压暗，不会同时作用。 |
+| edgeLightFeatherRate | number | 否 | 否 | 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示不羽化，1.0表示整个边缘光带均参与羽化。边缘羽化程度用于指定边缘光带内开始羽化的位置：0.0对应靠近图像的一端，1.0对应远离图像的一端。从该位置到远离图像的一端，边缘光强保持不变；从该位置到靠近图像的一端，边缘光强逐渐衰减至0.0，形成平滑过渡。 |
+| edgeLightIntensity | number | 否 | 否 | 边缘光提亮强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮。根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮。 |
+| edgeLightWidth | number | 否 | 否 | 边缘光带距离图像主体边缘的宽度，单位为px。边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制，该区间以图像主体边缘为起点向外测量。取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。0.0表示无边缘光带；取值为outlineWidth时，边缘光带宽度等于描边宽度，覆盖整个描边区域。 |
+| refractionRate | number | 否 | 否 | 折射率，用于控制折射采样的偏移距离。取值范围为[0.0, 10.0]，超出取值范围时按边界值截断。0.0表示无折射效果，10.0表示折射偏移距离最大。 |
+| specIntensity | number | 否 | 否 | 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示高光效果消失，1.0表示高光亮度最大。 |
+| specPow | number | 否 | 否 | 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示高光区域最大，1.0表示高光区域最小、最锐利。高光区域指点光源在主体表面形成镜面反射的区域。 |
+| spotLightCenter | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否 | 否 | 点光源位置，坐标原点为图像左上角，x轴向右为正，y轴向下为正，x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。 |
+| spotLightIntensity | number | 否 | 否 | 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示点光源效果消失，1.0表示点光源亮度最大。 |
+
+## IridescenceParam
+
+光谱相关的参数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| direction | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否 | 否 | 光谱流动方向，与光谱条纹垂直。坐标原点为图像左上角，x轴向右为正，y轴向下为正。取值为(0, 0)时，光谱条纹沿竖直方向排列。 |
+| frequency | number | 否 | 否 | 光谱条纹的空间频率，即沿direction方向每10px内的光谱周期数。一个光谱周期指沿direction方向完成一次完整光谱颜色变化的空间长度：周期内颜色连续变化，经过一个周期后回到相同颜色。周期宽度为10.0/frequency px。例如，取值为1.0表示每10px一个周期（周期宽度为10px），取值为0.5表示每20px一个周期。值越大，周期数越多、条纹越密集。取值范围为[0.0, +∞)，负值按0.0处理。取值为0时，不生成光谱条纹。 |
+| progress | number | 否 | 否 | 光谱的流动进度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；从0.0增大至1.0时，恰好移动一个周期。 |
+
+## ShadowOptions
+
+阴影配置参数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| color | [common2D.Color](js-apis-graphics-common2D.md#color) | 否 | 是 | 阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。 |
+| lightDirection | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否 | 是 | 光照方向向量，表示阴影偏移的方向，默认值为(0, 0)，取值范围为(-∞, +∞)。x轴向右为正，y轴向下为正。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。 |
+| radius | number | 否 | 是 | 阴影模糊半径，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。值为0.0时阴影消失，值越大阴影边缘越柔和。 |
+| shadowDistance | number | 否 | 是 | 阴影偏移距离，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域。当值为0.0时，lightDirection为任意方向时，阴影均不发生偏移。 |

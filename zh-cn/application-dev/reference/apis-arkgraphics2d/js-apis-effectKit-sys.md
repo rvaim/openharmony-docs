@@ -735,6 +735,129 @@ struct Index {
 }
 ```
 
+### emboss
+
+emboss(outlineWidth: number, embossParam: EmbossParam): Filter
+
+将浮雕效果添加至效果链表，并返回链表头节点。该效果提取图像中非透明区域的轮廓生成透明描边以呈现浮雕反光，并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
+
+> **说明：**
+>
+> 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，不符合该标准的输入图像可能产生异常效果。
+>
+> 输入图像的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| outlineWidth | number | 是 | 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0.0, +∞)。 |
+| embossParam | [EmbossParam](#embossparam) | 是 | 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [Filter](#filter) | 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。 |
+
+**示例：**
+
+``` ts
+import { image } from '@kit.ImageKit';
+import { effectKit } from '@kit.ArkGraphics2D';
+import { common } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+// 传入读取的抠图图像数据，添加浮雕效果
+function imageEmboss(imageBuffer: ArrayBuffer): Promise<image.PixelMap> {
+  return new Promise((resolve, reject) => {
+    let imageSource = image.createImageSource(imageBuffer);
+    imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
+      // 图像源使用完毕后及时释放
+      imageSource.release();
+      // 设置描边宽度
+      let outlineWidth = 9;
+      // 配置浮雕多重光效参数
+      let embossParam: effectKit.EmbossParam = {
+        dirIntensity: 1.0,
+        edgeDarkIntensity: 0.5,
+        edgeLightFeatherRate: 0.5,
+        edgeLightIntensity: 1.0,
+        edgeLightWidth: 4,
+        refractionRate: 2.0,
+        specIntensity: 0.8,
+        specPow: 0.5,
+        spotLightCenter: { x: 150, y: 150 },
+        spotLightIntensity: 1.0
+      };
+      // 创建Filter实例
+      let headFilter = effectKit.createEffect(pixelMap);
+      if (headFilter != null) {
+        // 对图片添加浮雕效果
+        headFilter.emboss(outlineWidth, embossParam);
+        // 按照添加的效果标识对图片进行处理并且返回处理好的图片数据
+        headFilter.getEffectPixelMap(false).then(imageData => {
+          resolve(imageData);
+        }).catch((err: BusinessError) => {
+          reject(err);
+        });
+      } else {
+        // 创建Filter实例失败，通过reject将错误传递给调用方
+        reject(new Error('Failed to create filter.'));
+      }
+    }).catch((err: BusinessError) => {
+      reject(err);
+    }).finally(() => {
+      imageSource.release();
+    });
+  });
+}
+
+@Entry
+@Component
+struct Index {
+  @State imagePixelMap: image.PixelMap | null = null;
+  private imageBuffer: ArrayBuffer | undefined = undefined;
+  // 读取rawfile文件夹下的抠图图像文件，也可根据需求更换读取方式，保证最终得到的是ArrayBuffer格式的图片数据即可
+  async getFileBuffer(): Promise<ArrayBuffer | undefined> {
+    try {
+      const context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      const fileData: Uint8Array = await context.resourceManager.getRawFileContent('picture.png');
+      const buffer: ArrayBuffer = fileData.buffer.slice(0);
+      return buffer;
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  async aboutToAppear(): Promise<void> {
+    this.imageBuffer = await this.getFileBuffer();
+    if (this.imageBuffer == undefined) {
+      return;
+    }
+    // 图片处理为异步操作，可以依据是否需要拿到处理好的图片数据再进行下一步逻辑，按需添加await进行同步
+    this.imagePixelMap = await imageEmboss(this.imageBuffer);
+  }
+
+  build() {
+    Column() {
+      Image(this.imagePixelMap)
+        .width(304)
+        .height(305)
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+```
+
 ### halftone
 
 halftone(halftoneParam: HalftoneParam, outlineWidth?: number, shadowOptions?: ShadowOptions): Filter
@@ -849,6 +972,130 @@ struct Index {
     }
     // 图片处理为异步操作，可以依据是否需要拿到处理好的图片数据再进行下一步逻辑，按需添加await进行同步
     this.imagePixelMap = await imageHalftone(this.imageBuffer);
+  }
+
+  build() {
+    Column() {
+      Image(this.imagePixelMap)
+        .width(304)
+        .height(305)
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+```
+
+### iridescence
+
+iridescence(iridescenceParam: IridescenceParam, outlineWidth?: number, shadowOptions?: ShadowOptions): Filter
+
+将镭射和阴影效果添加至效果链表，并返回链表头节点。该效果根据光谱参数在图像上生成光谱条纹，支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+
+> **说明：**
+>
+> 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，不符合该标准的输入图像可能产生异常效果。
+>
+> 输入图像的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| iridescenceParam | [IridescenceParam](#iridescenceparam) | 是 | 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。 |
+| outlineWidth | number | 否 | 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。 |
+| shadowOptions | [ShadowOptions](#shadowoptions) | 否 | 阴影配置参数，不传时使用默认阴影配置。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [Filter](#filter) | 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。 |
+
+**示例：**
+
+``` ts
+import { image } from '@kit.ImageKit';
+import { effectKit } from '@kit.ArkGraphics2D';
+import { common } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+// 传入读取的抠图图像数据，添加镭射和阴影效果
+function imageIridescence(imageBuffer: ArrayBuffer): Promise<image.PixelMap> {
+  return new Promise((resolve, reject) => {
+    let imageSource = image.createImageSource(imageBuffer);
+    imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
+      // 图像源使用完毕后及时释放
+      imageSource.release();
+      // 配置光谱参数
+      let iridescenceParam: effectKit.IridescenceParam = {
+        direction: { x: 1, y: 0 },
+        frequency: 1.0,
+        progress: 0.5
+      };
+      // 设置描边宽度
+      let outlineWidth = 9;
+      // 配置阴影参数
+      let shadowOptions: effectKit.ShadowOptions = {
+        radius: 16,
+        lightDirection: { x: 0, y: 1 },
+        shadowDistance: 9,
+        color: { red: 0, green: 0, blue: 0, alpha: 26 }
+      };
+      // 创建Filter实例
+      let headFilter = effectKit.createEffect(pixelMap);
+      if (headFilter != null) {
+        // 对图片添加镭射和阴影效果，同时配置描边宽度
+        headFilter.iridescence(iridescenceParam, outlineWidth, shadowOptions);
+        // 按照添加的效果标识对图片进行处理并且返回处理好的图片数据
+        headFilter.getEffectPixelMap(false).then(imageData => {
+          resolve(imageData);
+        }).catch((err: BusinessError) => {
+          reject(err);
+        });
+      } else {
+        // 创建Filter实例失败，通过reject将错误传递给调用方
+        reject(new Error('Failed to create filter.'));
+      }
+    }).catch((err: BusinessError) => {
+      reject(err);
+    }).finally(() => {
+      imageSource.release();
+    });
+  });
+}
+
+@Entry
+@Component
+struct Index {
+  @State imagePixelMap: image.PixelMap | null = null;
+  private imageBuffer: ArrayBuffer | undefined = undefined;
+  // 读取rawfile文件夹下的抠图图像文件，也可根据需求更换读取方式，保证最终得到的是ArrayBuffer格式的图片数据即可
+  async getFileBuffer(): Promise<ArrayBuffer | undefined> {
+    try {
+      const context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      const fileData: Uint8Array = await context.resourceManager.getRawFileContent('picture.png');
+      const buffer: ArrayBuffer = fileData.buffer.slice(0);
+      return buffer;
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  async aboutToAppear(): Promise<void> {
+    this.imageBuffer = await this.getFileBuffer();
+    if (this.imageBuffer == undefined) {
+      return;
+    }
+    // 图片处理为异步操作，可以依据是否需要拿到处理好的图片数据再进行下一步逻辑，按需添加await进行同步
+    this.imagePixelMap = await imageIridescence(this.imageBuffer);
   }
 
   build() {
@@ -1011,6 +1258,31 @@ type EllipticalMaskCenter = [ number, number ]
 | :------------- | :---------------------------------------------- |
 | [ number, number ] | 椭圆形遮罩的中心点坐标。<br>第一个值表示X轴坐标，取值为正表示在原点右方，取值为负表示在原点左方。<br>第二个值表示Y轴坐标，取值为正表示在原点下方，取值为负表示在原点上方。<br>原点坐标为[0,0]，对应为组件的左上角，[1, 1]对应为组件的右下角。|
 
+## EmbossParam
+
+浮雕多重光效参数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| dirIntensity | number | 否 | 否 | 方向光（轮廓光）亮度系数，其漫反射结果用于控制边缘光强度。取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。0.0表示方向光效果消失，2.0表示方向光亮度最大。 |
+| edgeDarkIntensity | number | 否 | 否 | 边缘光压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。与edgeLightIntensity同时设置时，面朝光的边缘由edgeLightIntensity提亮，背对的边缘由edgeDarkIntensity压暗。光照方向为spotLightCenter指向图片中心的方向。同一像素只会被提亮或压暗，不会同时作用。 |
+| edgeLightFeatherRate | number | 否 | 否 | 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示不羽化，1.0表示整个边缘光带均参与羽化。边缘羽化程度用于指定边缘光带内开始羽化的位置：0.0对应靠近图像的一端，1.0对应远离图像的一端。从该位置到远离图像的一端，边缘光强保持不变；从该位置到靠近图像的一端，边缘光强逐渐衰减至0.0，形成平滑过渡。 |
+| edgeLightIntensity | number | 否 | 否 | 边缘光提亮强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮。根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮。 |
+| edgeLightWidth | number | 否 | 否 | 边缘光带距离图像主体边缘的宽度，单位为px。边缘光带在[outlineWidth - edgeLightWidth, outlineWidth]区间内进行绘制，该区间以图像主体边缘为起点向外测量。取值范围为[0.0, outlineWidth]，超出取值范围时按边界值截断。0.0表示无边缘光带；取值为outlineWidth时，边缘光带宽度等于描边宽度，覆盖整个描边区域。 |
+| refractionRate | number | 否 | 否 | 折射率，用于控制折射采样的偏移距离。取值范围为[0.0, 10.0]，超出取值范围时按边界值截断。0.0表示无折射效果，10.0表示折射偏移距离最大。 |
+| specIntensity | number | 否 | 否 | 镜面反射强度，用于在主体正面模拟镜面反光，通过提亮形成高光效果。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示高光效果消失，1.0表示高光亮度最大。 |
+| specPow | number | 否 | 否 | 高光锐利度，对应Blinn-Phong模型中的高光指数。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示高光区域最大，1.0表示高光区域最小、最锐利。高光区域指点光源在主体表面形成镜面反射的区域。 |
+| spotLightCenter | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否 | 否 | 点光源位置，坐标原点为图像左上角，x轴向右为正，y轴向下为正，x和y分量分别表示横坐标和纵坐标，单位为px，取值不限。 |
+| spotLightIntensity | number | 否 | 否 | 点光源整体亮度系数，同时控制其漫反射和高光强度。取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示点光源效果消失，1.0表示点光源亮度最大。 |
+
 ## HalftoneParam
 
 网点的配置参数。
@@ -1032,6 +1304,24 @@ type EllipticalMaskCenter = [ number, number ]
 | saturation | number | 否 | 是 | 可选参数，彩色区域的饱和度插值系数，用于在采样颜色对应的灰度颜色与采样颜色之间进行插值。取值范围为[0, 1]，默认值为1，超出取值范围时按边界值截断。值为0时使用灰度颜色，值为1时保留采样颜色。 |
 | smoothness | number | 否 | 是 | 可选参数，边缘过渡带半宽与gridSize的比值，取值范围为[0, +∞)，默认值为0，超出取值范围时按边界值截断。分别以内圆和外圆的边界为中心，向两侧各延伸smoothness * gridSize，形成总宽度为2 * smoothness * gridSize的过渡带，先处理内圆边缘，再处理外圆边缘。值为0时无过渡带，边缘无平滑过渡，值越大，过渡带越宽，边缘越柔和。 |
 | angle | number | 否 | 是 | 可选参数，网格坐标的旋转角度，以逆时针为正方向，单位为rad（弧度），用于调整网点排列方向。取值范围为(-∞, +∞)，默认值为0。值为0时网格不旋转，网点排列方向为水平向右。 |
+
+## IridescenceParam
+
+光谱相关的参数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| direction | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否 | 否 | 光谱流动方向，与光谱条纹垂直。坐标原点为图像左上角，x轴向右为正，y轴向下为正。取值为(0, 0)时，光谱条纹沿竖直方向排列。 |
+| frequency | number | 否 | 否 | 光谱条纹的空间频率，即沿direction方向每10px内的光谱周期数。一个光谱周期指沿direction方向完成一次完整光谱颜色变化的空间长度：周期内颜色连续变化，经过一个周期后回到相同颜色。周期宽度为10.0/frequency px。例如，取值为1.0表示每10px一个周期（周期宽度为10px），取值为0.5表示每20px一个周期。值越大，周期数越多、条纹越密集。取值范围为[0.0, +∞)，负值按0.0处理。取值为0时，不生成光谱条纹。 |
+| progress | number | 否 | 否 | 光谱的流动进度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。随着值增大，颜色沿direction指定的方向移动；从0.0增大至1.0时，恰好移动一个周期。 |
 
 ## ShadowOptions
 
