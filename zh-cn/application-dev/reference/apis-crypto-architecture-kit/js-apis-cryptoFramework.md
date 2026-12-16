@@ -4207,7 +4207,7 @@ static genDHCommonParamsSpec(pLen: number, skLen?: number): DHCommonParamsSpec
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-  let DHCommonParamsSpec = cryptoFramework.DHKeyUtil.genDHCommonParamsSpec(2048);
+  let dhCommonParamsSpec = cryptoFramework.DHKeyUtil.genDHCommonParamsSpec(2048);
   console.info('genDHCommonParamsSpec result: success.');
 } catch (err) {
   let e: BusinessError = err as BusinessError;
@@ -5823,112 +5823,6 @@ sign(data: DataBlob | null, callback: AsyncCallback\<DataBlob>): void
 | 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
 | 17630001 | Crypto operation error. |
 
-### sign
-
-sign(data: DataBlob): Promise\<DataBlob>
-
-对数据进行签名，返回签名结果。使用Promise异步回调。Sign类不支持重复调用sign。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本9-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名 | 类型                  | 必填 | 说明               |
-| ---- | --------------------- | ---- | -------------------- |
-| data | [DataBlob](#datablob) | 是   | 待签名的数据。       |
-
-**返回值：**
-
-| 类型                            | 说明                                             |
-| ------------------------------- | ------------------------------------------------ |
-| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息                                          |
-| -------- | ------------------------------------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.                                     |
-| 17620002 | Failed to obtain the native object or convert parameters.                                    |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
-| 17630001 | Crypto operation error. |
-
-### sign<sup>10+</sup>
-
-sign(data: DataBlob | null): Promise\<DataBlob>
-
-对数据进行签名。使用Promise异步回调。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本10-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名 | 类型     | 必填 | 说明       |
-| ------ | -------- | ---- | ---------- |
-| data   | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。 |
-
-**返回值：**
-
-| 类型           | 说明          |
-| -------------- | ------------- |
-| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
-
-### signSync<sup>12+</sup>
-
-signSync(data: DataBlob | null): DataBlob
-
-对数据进行签名，通过同步方式返回签名结果。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.Security.CryptoFramework.Signature
-
-**参数：**
-
-| 参数名 | 类型     | 必填 | 说明       |
-| ------ | -------- | ---- | ---------- |
-| data   | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
-
-**返回值：**
-
-| 类型           | 说明          |
-| -------------- | ------------- |
-| [DataBlob](#datablob) | 返回签名结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
-
 **示例：**
 
 此外，更多签名验签的完整示例可参考[签名验签开发指导](../../security/CryptoArchitectureKit/crypto-rsa-sign-sig-verify.md)。
@@ -6009,6 +5903,78 @@ function signByCallback() {
 }
 ```
 
+### sign
+
+sign(data: DataBlob): Promise\<DataBlob>
+
+对数据进行签名，返回签名结果。使用Promise异步回调。Sign类不支持重复调用sign。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本9-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名 | 类型                  | 必填 | 说明               |
+| ---- | --------------------- | ---- | -------------------- |
+| data | [DataBlob](#datablob) | 是   | 待签名的数据。       |
+
+**返回值：**
+
+| 类型                            | 说明                                             |
+| ------------------------------- | ------------------------------------------------ |
+| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息                                          |
+| -------- | ------------------------------------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.                                     |
+| 17620002 | Failed to obtain the native object or convert parameters.                                    |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
+| 17630001 | Crypto operation error. |
+
+### sign<sup>10+</sup>
+
+sign(data: DataBlob | null): Promise\<DataBlob>
+
+对数据进行签名。使用Promise异步回调。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本10-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名 | 类型     | 必填 | 说明       |
+| ------ | -------- | ---- | ---------- |
+| data   | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。 |
+
+**返回值：**
+
+| 类型           | 说明          |
+| -------------- | ------------- |
+| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
+
 **示例：**
 
 此外，更多签名验签的完整示例可参考[签名验签开发指导](../../security/CryptoArchitectureKit/crypto-rsa-sign-sig-verify.md)。
@@ -6080,6 +6046,40 @@ async function signByPromise() {
   }
 }
 ```
+
+### signSync<sup>12+</sup>
+
+signSync(data: DataBlob | null): DataBlob
+
+对数据进行签名，通过同步方式返回签名结果。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Security.CryptoFramework.Signature
+
+**参数：**
+
+| 参数名 | 类型     | 必填 | 说明       |
+| ------ | -------- | ---- | ---------- |
+| data   | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
+
+**返回值：**
+
+| 类型           | 说明          |
+| -------------- | ------------- |
+| [DataBlob](#datablob) | 返回签名结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
 
 **示例：**
 
@@ -6705,115 +6705,6 @@ verify(data: DataBlob | null, signatureData: DataBlob, callback: AsyncCallback\<
 | 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
 | 17630001 | Crypto operation error. |
 
-### verify
-
-verify(data: DataBlob, signatureData: DataBlob): Promise\<boolean>
-
-对数据进行验签，返回验签结果。使用Promise异步回调。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本9-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名        | 类型                  | 必填 | 说明               |
-| ------------ | --------------------- | ---- | -------------------- |
-| data         | [DataBlob](#datablob) | 是   | 待验签的数据。       |
-| signatureData | [DataBlob](#datablob) | 是   | 签名数据。           |
-
-**返回值：**
-
-| 类型             | 说明                                             |
-| ---------------- | ------------------------------------------------ |
-| Promise\<boolean> | Promise对象，返回验签结果。true表示验签成功，false表示验签失败。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息                                          |
-| -------- | ------------------------------------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.                                     |
-| 17620002 | Failed to obtain the native object or convert parameters.                                    |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
-| 17630001 | Crypto operation error. |
-
-### verify<sup>10+</sup>
-
-verify(data: DataBlob | null, signatureData: DataBlob): Promise\<boolean>
-
-对数据进行验签。使用Promise异步回调。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本10-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名        | 类型     | 必填 | 说明       |
-| ------------- | -------- | ---- | ---------- |
-| data          | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。API 10之前只支持DataBlob， API 10之后增加支持null。 |
-| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
-
-**返回值：**
-
-| 类型              | 说明                           |
-| ----------------- | ------------------------------ |
-| Promise\<boolean> | Promise对象，表示验签结果。返回true表示验签成功，返回false表示验签失败。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
-
-### verifySync<sup>12+</sup>
-
-verifySync(data: DataBlob | null, signatureData: DataBlob): boolean
-
-对数据进行验签，通过同步方式返回验签结果。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.Security.CryptoFramework.Signature
-
-**参数：**
-
-| 参数名        | 类型     | 必填 | 说明       |
-| ------------- | -------- | ---- | ---------- |
-| data          | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
-| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
-
-**返回值：**
-
-| 类型              | 说明                           |
-| ----------------- | ------------------------------ |
-| boolean | 同步返回值，表示验签是否通过。true为通过，false为不通过。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
-
 **示例：**
 
 此外，更多签名验签的完整示例可参考[签名验签开发指导](../../security/CryptoArchitectureKit/crypto-rsa-sign-sig-verify.md)。
@@ -6904,6 +6795,80 @@ function verifyByCallback() {
 }
 ```
 
+### verify
+
+verify(data: DataBlob, signatureData: DataBlob): Promise\<boolean>
+
+对数据进行验签，返回验签结果。使用Promise异步回调。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本9-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名        | 类型                  | 必填 | 说明               |
+| ------------ | --------------------- | ---- | -------------------- |
+| data         | [DataBlob](#datablob) | 是   | 待验签的数据。       |
+| signatureData | [DataBlob](#datablob) | 是   | 签名数据。           |
+
+**返回值：**
+
+| 类型             | 说明                                             |
+| ---------------- | ------------------------------------------------ |
+| Promise\<boolean> | Promise对象，返回验签结果。true表示验签成功，false表示验签失败。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息                                          |
+| -------- | ------------------------------------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.                                     |
+| 17620002 | Failed to obtain the native object or convert parameters.                                    |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
+| 17630001 | Crypto operation error. |
+
+### verify<sup>10+</sup>
+
+verify(data: DataBlob | null, signatureData: DataBlob): Promise\<boolean>
+
+对数据进行验签。使用Promise异步回调。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本10-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名        | 类型     | 必填 | 说明       |
+| ------------- | -------- | ---- | ---------- |
+| data          | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。API 10之前只支持DataBlob， API 10之后增加支持null。 |
+| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
+
+**返回值：**
+
+| 类型              | 说明                           |
+| ----------------- | ------------------------------ |
+| Promise\<boolean> | Promise对象，表示验签结果。返回true表示验签成功，返回false表示验签失败。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
+
 **示例：**
 
 更多示例请参见[签名验签开发指导](../../security/CryptoArchitectureKit/crypto-rsa-sign-sig-verify.md)。
@@ -6985,6 +6950,41 @@ async function verifyByPromise() {
   }
 }
 ```
+
+### verifySync<sup>12+</sup>
+
+verifySync(data: DataBlob | null, signatureData: DataBlob): boolean
+
+对数据进行验签，通过同步方式返回验签结果。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Security.CryptoFramework.Signature
+
+**参数：**
+
+| 参数名        | 类型     | 必填 | 说明       |
+| ------------- | -------- | ---- | ---------- |
+| data          | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
+| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
+
+**返回值：**
+
+| 类型              | 说明                           |
+| ----------------- | ------------------------------ |
+| boolean | 同步返回值，表示验签是否通过。true为通过，false为不通过。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
 
 **示例：**
 
