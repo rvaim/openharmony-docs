@@ -20,6 +20,8 @@
 - 需要使用隐私密码进行认证。
 - 需要指定特定用户或特定凭据进行认证。
 - 需要支持远程认证场景，在远程设备发起认证时获取认证页面参数并返回认证结果。
+- 不控制认证界面的系统服务需要通过系统认证实例发起身份认证。
+- 需要签发定时认证令牌，并在兑换计划窗口内将其兑换为实时认证令牌。
 
 > **说明：**
 >
@@ -39,10 +41,17 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
+**系统接口：** 此接口为系统接口。
+
 | 名称           | 类型                               | 只读 | 可选 | 说明                                                         |
 | -------------- | ---------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| userId<sup>18+</sup> | number | 否   | 是   | 待认证的目标用户ID，用于指定需要认证的用户。当需要认证特定用户而非当前登录用户时传入此参数；若不传入则默认使用当前登录用户的ID。取值为非负整数。<br>**系统接口：** 此接口为系统接口。|
-| credentialIdList<sup>23+</sup> | Uint8Array[] | 否 | 是 | 凭据ID列表，用于指定需要认证的凭据。当需要只认证特定凭据而非用户的所有凭据时传入此参数；若不传入或传入空数组，则默认认证该用户的所有凭据。<br>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| userId<sup>18+</sup> | number | 否   | 是   | 待认证的目标用户ID，用于指定需要认证的用户。当需要认证特定用户而非当前登录用户时传入此参数；若不传入则默认使用当前登录用户的ID。取值为非负整数。|
+| credentialIdList<sup>23+</sup> | Uint8Array[] | 否 | 是 | 凭据ID列表，用于指定需要认证的凭据。当需要只认证特定凭据而非用户的所有凭据时传入此参数；若不传入或传入空数组，则默认认证该用户的所有凭据。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| authIntent | [AuthIntent](#authintent) | 否 | 是 | 认证意图，默认为undefined。<br>**起始版本：** 26.1.0|
+| remoteAuthOptions | [RemoteAuthOptions](#remoteauthoptions) | 否 | 是 | 远程认证选项，默认为undefined。不能与scheduledAuthTokenOptions同时指定。该参数仅系统认证支持（例如[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)）；在[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)中指定会导致参数错误。<br>**起始版本：** 26.1.0|
+| additionalInfo | string | 否 | 是 | 身份认证的附加信息，默认为undefined。最大长度为10000字符。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| scheduledAuthTokenOptions | [TokenRedemptionSchedule](#tokenredemptionschedule)[] | 否 | 是 | 签发定时认证令牌的选项，默认为undefined。不指定时签发普通认证令牌。不能与remoteAuthOptions同时指定。该参数仅系统认证支持（例如[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)）；在[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)中指定会导致参数错误。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+
 ## WindowModeType<sup>10+</sup>
 
 用户认证界面的显示类型枚举。该枚举定义了认证界面可使用的显示模式，用于控制系统身份认证组件的窗口样式。
@@ -62,10 +71,12 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
+**系统接口：** 此接口为系统接口。
+
 | 名称                 | 类型                                | 只读 | 可选 | 说明                                                         |
 | -------------------- | ----------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| windowMode           | [WindowModeType](#windowmodetype10) | 否   | 是   | 用户认证界面的显示类型。DIALOG_BOX适用于大多数认证场景（用户体验较好），FULLSCREEN适用于需要沉浸式认证体验或认证信息较多的场景。不传入时默认为WindowModeType.DIALOG_BOX。<br>**系统接口：** 此接口为系统接口。 |
-| appWindow          | [window.Window](../apis-arkui/arkts-apis-window-Window.md) | 否   | 是   | 应用窗口对象。用于以模应用弹窗方式显示身份认证对话框，适用于需要通过窗口对象控制认证对话框显示的场景。如果已提供此参数，则uiContext将被忽略；若不传入此参数，则认证界面的显示由uiContext控制。<br>**起始版本：** 26.0.0<br>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
+| windowMode           | [WindowModeType](#windowmodetype10) | 否   | 是   | 用户认证界面的显示类型。DIALOG_BOX适用于大多数认证场景（用户体验较好），FULLSCREEN适用于需要沉浸式认证体验或认证信息较多的场景。不传入时默认为WindowModeType.DIALOG_BOX。 |
+| appWindow          | [window.Window](../apis-arkui/arkts-apis-window-Window.md) | 否   | 是   | 应用窗口对象。用于以模应用弹窗方式显示身份认证对话框，适用于需要通过窗口对象控制认证对话框显示的场景。如果已提供此参数，则uiContext将被忽略；若不传入此参数，则认证界面的显示由uiContext控制。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 
 ## NoticeType<sup>10+</sup>
 
@@ -345,9 +356,13 @@ try {
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
+**系统接口：** 此接口为系统接口。
+
 | 名称        | 值   | 说明       |
 | ----------- | ---- | ---------- |
-| PRIVATE_PIN<sup>14+</sup>  | 16   | 隐私密码。一种特殊的PIN认证类型，一般用于解锁后的用户二次访问控制（即在设备解锁后，用户访问特定应用或内容前需再次进行身份验证）。例如用户可以选择使用隐私密码保护应用锁（应用锁是一种对应用启动进行二次验证的功能，可防止他人打开用户的应用），从而阻止知道锁屏密码的家人访问自己的某些应用。<br>**系统接口：** 此接口为系统接口。 |
+| RECOVERY_KEY | 8    | 恢复密钥。一种特殊的PIN认证类型。用户忘记PIN后，可使用此前录入的恢复密钥重置PIN。<br>**起始版本：** 26.1.0 |
+| PRIVATE_PIN<sup>14+</sup>  | 16   | 隐私密码。一种特殊的PIN认证类型，一般用于解锁后的用户二次访问控制（即在设备解锁后，用户访问特定应用或内容前需再次进行身份验证）。例如用户可以选择使用隐私密码保护应用锁（应用锁是一种对应用启动进行二次验证的功能，可防止他人打开用户的应用），从而阻止知道锁屏密码的家人访问自己的某些应用。 |
+| CUSTOM   | 128  | 自定义认证。用户通过预先配置的三方自定义认证凭据完成认证。主要用于使用UKey、短信、扫码等方式登录设备的场景。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 **示例：**
 
@@ -387,6 +402,100 @@ try {
   console.error(`Failed to auth. Code: ${err?.code}, message: ${err?.message}`);
 }
 ```
+
+## AuthIntent
+
+表示认证意图枚举。认证意图标识认证执行的业务场景，便于系统应用对应的认证策略。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+| 名称       | 值   | 说明       |
+| ---------- | ---- | ---------- |
+| UNLOCK     | 1    | 用于解锁设备或应用的认证。 |
+| SILENT_AUTH | 2   | 静默认证，认证过程中无需用户交互。 |
+| QUESTION_AUTH | 3 | 通过回答预设的安全问题完成认证。用户答对预先设置的安全问题即视为认证成功，常用于用户忘记锁屏密码时的身份认证。 |
+| ABANDONED_PIN_AUTH | 4 | 使用已废弃的密码完成认证、锁屏密码修改后，旧密码即被废弃；忘记当前密码的用户可使用旧密码完成认证，认证通过后重置锁屏密码。 |
+| SUDO_PIN_AUTH | 5 | 用于提权请求的认证。 |
+
+## RemoteAuthOptions
+
+表示远程认证的可选参数集合。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| verifierNetworkId | string | 否 | 是 | 凭据校验方的网络ID，默认为空字符串。最大长度为64字符。 |
+| collectorNetworkId | string | 否 | 是 | 凭据采集方的网络ID，默认为空字符串。最大长度为64字符。 |
+| collectorTokenId | number | 否 | 是 | 凭据采集方的令牌ID，默认为undefined。取值限定为整数。 |
+
+## TokenRedemptionSchedule
+
+表示定时认证令牌的兑换计划。整体有效期为[S, E)，其中S为validStartTime的值，E为validEndTime的值。不指定validStartTime时，计划从令牌签发时刻开始；不指定validEndTime时，计划无时间限制。不指定windowConfig时，整个[S, E)为一个可兑换窗口；指定windowConfig时，令牌仅在起点为S + n * windowConfig.repeatInterval（n为非负整数）、长度为windowConfig.windowDuration的窗口内可兑换，每个窗口在E处截断。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| validStartTime | number | 否 | 是 | 整体有效期的开始时间，epoch毫秒，long（64位）类型，同时是第一个兑换窗口的锚点。默认为undefined，表示计划从令牌签发时刻开始。 |
+| validEndTime | number | 否 | 是 | 整体有效期的结束时间，epoch毫秒，long（64位）类型，不含该时间点。取值必须大于validStartTime。默认为undefined，表示计划无时间限制。 |
+| windowConfig | [RedemptionWindow](#redemptionwindow) | 否 | 是 | 周期性兑换窗口的配置，默认为undefined。不指定时，整个[validStartTime, validEndTime)为一个兑换窗口。 |
+
+## RedemptionWindow
+
+表示定时认证令牌可兑换的周期性窗口。[TokenRedemptionSchedule](#tokenredemptionschedule)的validStartTime为第一个窗口的锚点，每个窗口在validEndTime处截断。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| repeatInterval | number | 否 | 否 | 相邻两个窗口起点之间的间隔，单位：ms。取值必须大于0，且不小于windowDuration，也不小于1小时（3600000毫秒）。 |
+| windowDuration | number | 否 | 否 | 每个兑换窗口的时长，单位：ms。取值必须大于0，且不大于repeatInterval。 |
+
+## UserAuthResult<sup>10+</sup>
+
+用户认证结果。当前文档仅定义系统接口特有的参数，完整参数定义参见[UserAuthResult](js-apis-useriam-userauth.md#userauthresult10)。
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+| 名称     | 类型                           | 只读 | 可选 | 说明       |
+| -------- | ------------------------------ | ---- | ---- | ---------- |
+| remainingAuthAttempts | number | 否 | 是 | 认证冻结前剩余的认证尝试次数。值为-1表示当前认证不适用剩余次数信息。取值限定为整数。<br>**起始版本：** 26.1.0|
+| lockoutDuration | number | 否 | 是 | 认证的锁定时长，单位：ms。值为-1表示认证未被锁定。取值限定为整数。<br>**起始版本：** 26.1.0|
+| nextPhaseLockoutDuration | number | 否 | 是 | 下一认证阶段的锁定时长，单位：ms。存在后续锁定阶段时返回该参数；未返回该参数时表示没有后续锁定阶段。取值限定为整数。<br>**起始版本：** 26.1.0|
+| credentialId | Uint8Array | 否 | 是 | 当前认证中匹配成功的凭据ID。用于将认证结果与具体凭据关联。<br>**起始版本：** 26.1.0|
+| userId | number | 否 | 是 | 完成认证的用户ID。未返回该参数时，表示当前用户。取值限定为整数。<br>**起始版本：** 26.1.0|
+| pinValidityPeriod | number | 否 | 是 | 认证使用的锁屏密码的有效期，单位：ms。系统策略配置了锁屏密码有效期时返回该参数；未返回该参数时表示未配置锁屏密码有效期。<br>**起始版本：** 26.1.0|
+
+## AuthTipInfo<sup>20+</sup>
+
+用户认证中间状态。当前文档仅定义系统接口特有的参数，完整参数定义参见[AuthTipInfo](js-apis-useriam-userauth.md#authtipinfo20)。
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+| 名称     | 类型                           | 只读 | 可选 | 说明       |
+| -------- | ------------------------------ | ---- | ---- | ---------- |
+| extraInfo | Uint8Array | 否 | 是 | 中间状态对应的扩展信息。该字段仅通过[SystemUserAuthInstance.onAcquireInfo()](#onacquireinfo)返回；对于UserAuthInstance的认证提示回调，该字段为undefined。认证执行器未提供扩展信息时，返回空的Uint8Array。<br>**起始版本：** 26.1.0|
 
 ## userAuth.queryReusableAuthResult<sup>20+</sup>
 
@@ -463,9 +572,12 @@ try {
 
 | 名称                    |   值   | 说明                 |
 | ----------------------- | ------ | -------------------- |
-| AUTH_TOKEN_CHECK_FAILED<sup>18+</sup> | 12500015      | AuthToken校验失败。verifyAuthToken系统接口错误码，表示验证的AuthToken完整性校验失败，令牌可能被篡改或损坏。|
-| AUTH_TOKEN_EXPIRED<sup>18+</sup>      | 12500016      | AuthToken已过期。verifyAuthToken系统接口错误码，表示AuthToken的签发时间至发起验证时的时间间隔超过传入的最大有效时长（allowableDuration）。|
+| AUTH_TOKEN_CHECK_FAILED<sup>18+</sup> | 12500015      | AuthToken校验失败。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌完整性校验失败，令牌可能被篡改或损坏。|
+| AUTH_TOKEN_EXPIRED<sup>18+</sup>      | 12500016      | AuthToken已过期。verifyAuthToken和redeemScheduledAuthToken系统接口错误码。对于verifyAuthToken，AuthToken的签发时间至发起验证时的时间间隔超过传入的最大有效时长（allowableDuration），或当前时间不在定时认证令牌声明的整体有效期内；对于redeemScheduledAuthToken，当前时间不在令牌声明的整体有效期内。|
 | REUSE_AUTH_RESULT_FAILED<sup>20+</sup>| 12500017      | 复用认证结果失败。queryReusableAuthResult系统接口错误码，表示查询可复用的身份认证结果失败，可能原因包括：不存在满足复用条件的认证结果、认证结果已失效或凭据已变更。|
+| AUTH_TOKEN_NOT_IN_WINDOW | 12500018 | 当前时间不在定时认证令牌的兑换窗口内。redeemScheduledAuthToken系统接口错误码，表示兑换操作发生在令牌声明的兑换窗口之外。<br>**起始版本：** 26.1.0|
+| AUTH_TOKEN_CREDENTIAL_INVALID | 12500019 | 定时认证令牌绑定的凭据已删除或变更。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌绑定的凭据与已录入的凭据不再匹配。<br>**起始版本：** 26.1.0|
+| AUTH_TOKEN_CALLER_MISMATCH | 12500020 | 兑换调用者与执行认证的调用者不一致。redeemScheduledAuthToken系统接口错误码，表示兑换操作不是由发起认证获取定时认证令牌的应用触发的。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## WidgetParamCallback
 
@@ -630,5 +742,514 @@ try {
 } catch (error) {
   const err: BusinessError = error as BusinessError;
   console.error(`Failed to unregister remote auth callback. Code: ${err?.code}, message: ${err?.message}`);
+}
+```
+
+## userAuth.getSystemUserAuthInstance
+
+getSystemUserAuthInstance(authParam: AuthParam): SystemUserAuthInstance
+
+获取[SystemUserAuthInstance](#systemuserauthinstance)对象，执行系统用户身份认证。该接口面向不控制认证界面的系统服务：不涉及控件配置，认证弹窗由系统托管并采用默认样式。
+
+> **说明：**
+>
+> 每个SystemUserAuthInstance只能进行一次认证，需要再次认证时，必须重新获取SystemUserAuthInstance。认证完成后（无论成功或失败），该实例将无法再次使用。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.ACCESS_USER_AUTH_INTERNAL
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| authParam | [AuthParam](#authparam10) | 是 | 用户认证相关参数。包含挑战值、认证类型列表、认证可信等级、待签发认证令牌的选项等。authType必须且只能包含一种认证类型，不支持空列表或多种认证类型。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [SystemUserAuthInstance](#systemuserauthinstance) | SystemUserAuthInstance对象。获取实例后，需调用[onResult()](#onresult)订阅认证结果，再调用[start()](#start)启动认证。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 12500002 | General operation error. |
+| 12500005 | The authentication type is not supported. |
+| 12500006 | The authentication trust level is not supported. |
+| 12500008 | The parameter is out of range. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  console.info('get system userAuth instance successfully.');
+  // 需要先订阅认证结果，再调用start()启动认证。
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+  // 启动认证。
+  systemAuthInstance.start();
+  console.info('auth start successfully.');
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to auth. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## SystemUserAuthInstance
+
+表示系统用户身份认证实例，供系统服务在无控件配置的情况下执行用户身份认证。认证弹窗由系统托管并采用默认样式。通过[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)获取实例。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+### onResult
+
+onResult(callback: AuthCallbackOnResultFunc): void
+
+订阅用户身份认证结果。使用callback异步回调。仅最终的认证结果（成功或失败）会通过该回调返回。如需感知认证中间信息，请使用[onAcquireInfo()](#onacquireinfo)。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthCallbackOnResultFunc](js-apis-useriam-userauth.md#authcallbackonresultfunc) | 是 | 用于返回用户身份认证结果的回调函数。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // 订阅认证结果，需在start()前调用。
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`onResult failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### offResult
+
+offResult(callback?: AuthCallbackOnResultFunc): void
+
+取消订阅用户身份认证结果。
+
+> **说明：**
+>
+> 需要使用订阅事件时的[SystemUserAuthInstance](#systemuserauthinstance)实例调用该接口进行取消订阅。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthCallbackOnResultFunc](js-apis-useriam-userauth.md#authcallbackonresultfunc) | 否 | 需要取消订阅的回调函数。不传该参数时，取消通过[onResult()](#onresult)注册的所有回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  const resultCallback = (result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  };
+  // 订阅认证结果。
+  systemAuthInstance.onResult(resultCallback);
+  // 取消订阅认证结果。
+  systemAuthInstance.offResult(resultCallback);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`offResult failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### onAcquireInfo
+
+onAcquireInfo(callback: AuthTipCallback): void
+
+订阅标准化的认证中间信息。使用callback异步回调。仅返回能够用[UserAuthType](js-apis-useriam-userauth.md#userauthtype8)和[UserAuthTipCode](js-apis-useriam-userauth.md#userauthtipcode20)表示的标准化信息；认证执行器特有且无法用这两个枚举表示的信息，不会通过该接口返回。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthTipCallback](js-apis-useriam-userauth.md#authtipcallback20) | 是 | 用于返回标准化认证中间信息的回调函数。认证类型、提示码和扩展信息由[AuthTipInfo](js-apis-useriam-userauth.md#authtipinfo20)承载。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // 订阅认证中间信息，需在start()前调用。
+  systemAuthInstance.onAcquireInfo((authTipInfo: userAuth.AuthTipInfo) => {
+    console.info(`onAcquireInfo tipType = ${authTipInfo.tipType}, tipCode = ${authTipInfo.tipCode}`);
+  });
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`onAcquireInfo failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### offAcquireInfo
+
+offAcquireInfo(callback?: AuthTipCallback): void
+
+取消订阅标准化的认证中间信息。
+
+> **说明：**
+>
+> 需要使用订阅事件时的[SystemUserAuthInstance](#systemuserauthinstance)实例调用该接口进行取消订阅。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthTipCallback](js-apis-useriam-userauth.md#authtipcallback20) | 否 | 需要取消订阅的回调函数。不传该参数时，取消通过[onAcquireInfo()](#onacquireinfo)注册的所有回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  const tipCallback = (authTipInfo: userAuth.AuthTipInfo) => {
+    console.info(`tipType = ${authTipInfo.tipType}, tipCode = ${authTipInfo.tipCode}`);
+  };
+  // 订阅认证中间信息。
+  systemAuthInstance.onAcquireInfo(tipCallback);
+  // 取消订阅认证中间信息。
+  systemAuthInstance.offAcquireInfo(tipCallback);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`offAcquireInfo failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### start
+
+start(): void
+
+发起系统用户身份认证。认证弹窗由系统托管并采用默认样式。
+
+> **说明：**
+>
+> 每个SystemUserAuthInstance实例只能用于一次认证。需要再次认证时，必须重新获取SystemUserAuthInstance实例。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.ACCESS_USER_AUTH_INTERNAL
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. |
+| 12500002 | General operation error. |
+| 12500003 | Authentication canceled. |
+| 12500005 | The authentication type is not supported. |
+| 12500006 | The authentication trust level is not supported. |
+| 12500009 | Authentication is locked out. |
+| 12500010 | The type of credential has not been enrolled. |
+| 12500013 | Operation failed because of PIN expired. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // 需先通过onResult()订阅认证结果，再启动认证。
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+  // 启动认证。
+  systemAuthInstance.start();
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`start failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### cancel
+
+cancel(): void
+
+取消本次认证。
+
+> **说明：**
+>
+> 需要使用正在认证的[SystemUserAuthInstance](#systemuserauthinstance)实例调用该接口。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.ACCESS_USER_AUTH_INTERNAL
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 12500002 | General operation error. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // 需先订阅认证结果并启动认证，认证过程中可调用cancel()取消本次认证。
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+  systemAuthInstance.start();
+  // 取消本次认证。
+  systemAuthInstance.cancel();
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`cancel failed. Code: ${err.code}, message: ${err.message}`);
 }
 ```

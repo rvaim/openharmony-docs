@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use the Image_NativeModule C APIs to decode animated images such as GIF and WebP, obtain the frame count and frame delays, and decode all frames or individual frames into PixelMap objects for native playback and processing."
+keywords: [animated image decoding, Image_NativeModule, GIF, WebP, frame delay, frame-by-frame decoding, decoding all frames, PixelMap, animated image frame count]
+doctype: guide
+status: active
+---
+
 # Decoding Animated Images Using Image_NativeModule
 
 <!--Kit: Image Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=02a76210ad9a480aced53e2ee2f43b01791ed8f2 translatedAt=2026-07-22T07:46:36.406Z pushedAt=2026-07-22T08:01:24.311Z -->
+<!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 You can use `Image_NativeModule` to decode animated image resources such as GIF and WebP, obtain the frame count and frame delay time, and choose full decoding or frame-by-frame decoding to obtain PixelMap objects based on your service requirements.
 
@@ -69,7 +77,7 @@ When you create a Native C++ app in DevEco Studio, the default generated project
 
    <!-- @[define_animatedSourceClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/imageKits.h) -->
 
-   ``` C
+   ``` C++
    class ImageAnimatedNative {
    public:
        OH_ImageSourceNative *source = nullptr;

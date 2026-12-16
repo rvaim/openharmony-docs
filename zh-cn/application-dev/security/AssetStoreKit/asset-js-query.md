@@ -46,7 +46,7 @@
 
 ## 约束和限制
 
-批量查询的关键资产需要通过IPC通道传输给业务。由于IPC缓冲区大小的限制，建议当查询超过40条关键资产时，进行分批查询，每次查询数量不超过40条。
+批量查询出的关键资产需要通过IPC通道传输给业务，受IPC缓冲区大小限制，查询超过40条关键资产时，建议进行分批查询，且每次查询数量不超过40条。
 
 ## 代码示例
 
@@ -95,7 +95,7 @@
          // 解析secret。
          let secret: Uint8Array = res[i].get(asset.Tag.SECRET) as Uint8Array;
          // 将Uint8Array转为string类型。
-         let secretStr: string = arrayToString(secret);
+         let secretStr: string = arrayToString(secret); // 密文变量不在示例代码中使用，实际情况中请根据业务需求使用。
        }
        // ...
      }).catch((err: BusinessError) => {

@@ -816,10 +816,9 @@ queryAbilityInfo(want: Want, abilityFlags: number, userId: number, callback: Asy
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -882,10 +881,9 @@ queryAbilityInfo(want: Want, abilityFlags: number, callback: AsyncCallback<Array
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -953,10 +951,9 @@ queryAbilityInfo(want: Want, abilityFlags: number, userId?: number): Promise<Arr
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -979,10 +976,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -1052,7 +1048,6 @@ queryAbilityInfoSync(want: Want, abilityFlags: number, userId?: number): Array\<
 import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -1073,10 +1068,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -1139,10 +1133,9 @@ queryAbilityInfo(wants: Array\<Want>, abilityFlags: number, userId?: number): Pr
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -1210,10 +1203,9 @@ queryExtensionAbilityInfo(want: Want, extensionAbilityType: ExtensionAbilityType
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1277,10 +1269,9 @@ queryExtensionAbilityInfo(want: Want, extensionAbilityType: ExtensionAbilityType
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1349,10 +1340,9 @@ queryExtensionAbilityInfo(want: Want, extensionAbilityType: ExtensionAbilityType
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1376,10 +1366,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1447,10 +1436,9 @@ queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: ExtensionAbility
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1472,10 +1460,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1756,6 +1743,58 @@ try {
 }
 ```
 
+## bundleManager.cleanAllBundleCacheAndGetSize
+
+cleanAllBundleCacheAndGetSize(): Promise\<number>
+
+清理全局缓存，并返回清理的缓存数据大小。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.REMOVE_CACHE_FILES
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**返回值：**
+
+| 类型                                       | 说明      |
+| ---------------------------------------- | ------- |
+| Promise\<number> | Promise对象。返回清理的缓存数据大小，以字节为单位。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息                                                   |
+| -------- | ---------------------------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17700101 | Bundle manager service exception. |
+| 17700102 | The cache cleaning task is in progress, Please try again later. |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+try {
+  bundleManager.cleanAllBundleCacheAndGetSize().then((data) => {
+    hilog.info(0x0000, 'testTag', 'cleanAllBundleCacheAndGetSize successful. Data: ' + JSON.stringify(data));
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'cleanAllBundleCacheAndGetSize failed: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'cleanAllBundleCacheAndGetSize failed: %{public}s', message);
+}
+```
+
 ## bundleManager.cleanBundleCacheFiles
 
 cleanBundleCacheFiles(bundleName: string, callback: AsyncCallback\<void>): void
@@ -1930,6 +1969,73 @@ try {
 } catch (err) {
   let message = (err as BusinessError).message;
   hilog.error(0x0000, 'testTag', 'cleanBundleCacheFiles failed: %{public}s', message);
+}
+```
+
+## bundleManager.cleanBundleCacheFilesAndGetSize
+
+cleanBundleCacheFilesAndGetSize(bundleName: string, appIndex: number): Promise\<number>
+
+根据给定的bundleName和appIndex清理BundleCache，并返回清理的缓存数据大小。使用Promise异步回调。
+
+调用方清理自身缓存数据时不需要权限。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.REMOVE_CACHE_FILES
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**参数：**
+
+| 参数名     | 类型   | 必填 | 说明                                       |
+| ---------- | ------ | ---- | ------------------------------------------ |
+| bundleName | string | 是   | 表示要清理其缓存数据的应用程序的bundleName。 |
+| appIndex | number | 是   | 表示要清理其缓存数据的应用程序的分身应用索引。<br>appIndex为0时，表示清理主应用缓存数据。appIndex大于0时，表示清理指定分身应用缓存数据。 |
+
+**返回值：**
+
+| 类型           | 说明                                                         |
+| -------------- | ------------------------------------------------------------ |
+| Promise\<number> | Promise对象。返回清理的缓存数据大小，以字节为单位。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息                                                   |
+| -------- | ---------------------------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17700001 | The specified bundleName is not found.                      |
+| 17700030 | The specified bundle does not support clearing of cache files. |
+| 17700061 | AppIndex not in valid range. |
+| 17700101 | Bundle manager service exception. |
+| 17700102 | The cache cleaning task is in progress, Please try again later. |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+let bundleName = "com.ohos.myapplication";
+let appIndex = 0;
+
+try {
+  bundleManager.cleanBundleCacheFilesAndGetSize(bundleName, appIndex).then((data) => {
+    hilog.info(0x0000, 'testTag', 'cleanBundleCacheFilesAndGetSize successful. Data: ' + JSON.stringify(data));
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'cleanBundleCacheFilesAndGetSize failed: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'cleanBundleCacheFilesAndGetSize failed: %{public}s', message);
 }
 ```
 
@@ -2186,10 +2292,9 @@ setAbilityEnabled(info: AbilityInfo, isEnabled: boolean, callback: AsyncCallback
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2260,10 +2365,9 @@ setAbilityEnabled(info: AbilityInfo, isEnabled: boolean): Promise\<void>
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2334,10 +2438,9 @@ setAbilityEnabled(info: AbilityInfo, appIndex: number, isEnabled: boolean): Prom
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2400,10 +2503,9 @@ setAbilityEnabledSync(info: AbilityInfo, isEnabled: boolean): void
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2673,10 +2775,9 @@ isAbilityEnabled(info: AbilityInfo, callback: AsyncCallback\<boolean>): void
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2743,10 +2844,9 @@ isAbilityEnabled(info: AbilityInfo): Promise\<boolean>
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2813,10 +2913,9 @@ isAbilityEnabled(info: AbilityInfo, appIndex: number): Promise\<boolean>
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -2881,10 +2980,9 @@ isAbilityEnabledSync(info: AbilityInfo): boolean
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 // userId可通过osAccountManager的getOsAccountLocalId接口获取
@@ -4596,9 +4694,8 @@ queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: string, extensio
 
 ```ts
 // 示例接口带userId参数查询
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let extensionAbilityType = "form";
@@ -4621,9 +4718,8 @@ try {
 
 ```ts
 // 示例接口不带userId参数查询
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let extensionAbilityType = "form";

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=cafe730c03f95c1273b115a81e96d29ade5b9ef8 translatedAt=2026-11-09T08:52:17.386Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## When to Use
 
@@ -95,7 +95,7 @@ A maximum of 64 runtime environments can be created for a process.
       .reserved = { 0 },
   };
 
-  extern "C" __attribute__((constructor)) void RegisterQueueWorkModule()
+  extern "C" __attribute__((constructor)) void RegisterEntryModule()
   {
       napi_module_register(&nativeModule);
   }
@@ -172,7 +172,7 @@ A maximum of 64 runtime environments can be created for a process.
   }
   ```
 
-- Import the header file of ArkTS.
+- Import the module in ArkTS.
   ``` TypeScript
   import testNapi from 'libentry.so';
   ```

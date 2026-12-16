@@ -162,7 +162,7 @@ ArkUI状态管理V1提供了多种装饰器，通过使用这些装饰器，状�
 | \@Track      | \@Trace                                                | V1装饰器\@Track为精确观察，可以不依赖@Observed单独使用。不使用@Track则无法做到类属性的精准观察。<br/>V2\@Trace装饰的属性可以被精确跟踪观察。 |
 | \@Component  | \@ComponentV2                                          | \@Component为搭配V1状态变量使用的自定义组件装饰器。<br/>\@ComponentV2为搭配V2状态变量使用的自定义组件装饰器。 |
 | \@State      | 无外部初始化：\@Local<br/>外部初始化一次：\@Param\@Once | \@State和\@Local类似都是数据源的概念，区别是\@State可以外部传入初始化，而\@Local无法外部传入初始化。 |
-| \@Prop       | \@Param                                                | \@Prop和\@Param类似都是自定义组件参数的概念。当输入参数为复杂类型时，\@Prop为深拷贝，\@Param为引用。 |
+| \@Prop       | \@Param                                                | \@Prop和\@Param类似都是自定义组件参数的概念。当输入参数为对象类型和内置类型（Array、Map、Set、Date）时，\@Prop为深拷贝，\@Param为引用。 |
 | \@Link       | \@Param\@Event                                         | \@Link是框架自己封装实现的双向同步，对于V2开发者可以通过\@Param\@Event自己实现双向同步。 |
 | \@ObjectLink            | \@Param                   | 直接兼容，\@ObjectLink需要被\@Observed装饰的class的实例初始化，\@Param没有此限制。 |
 | \@Provide    | \@Provider                                             | 兼容。                                                       |
@@ -182,3 +182,7 @@ ArkUI状态管理V1提供了多种装饰器，通过使用这些装饰器，状�
 | animateTo | 部分场景不支持 | 当前某些场景下，在状态管理V2中使用animateTo动画，会产生异常效果，详见：[在状态管理V2中使用animateTo动画效果异常](./arkts-new-local.md#在状态管理v2中使用animateto动画效果异常)。 |
 
 有关V1向V2的迁移可参考[迁移指导](./arkts-v1-v2-migration.md)，<!--RP3-->有关V1与V2的混用可参考[状态管理V1和V2混用场景](./arkts-v1-v2-mixusage-before-api-version.md)<!--RP3End-->。
+
+## 可恢复状态存储
+
+为了在应用被资源管控终止（如低内存）或因JS_ERROR、APP_FREEZE异常退出后恢复页面中的状态变量，开发者可以使用[RecoverableStorage：自动恢复UI状态](./arkts-new-recoverablestorage.md)。它与应用已有的恢复能力配合：系统负责恢复页面栈等UI结构，RecoverableStorage负责保存与恢复所声明的状态变量，且不依赖状态管理版本，V1、V2的状态变量均可使用。与PersistentStorage、PersistenceV2等持久化能力的区别在于，其值仅在系统恢复重启时读回，手动启动应用时返回默认值。

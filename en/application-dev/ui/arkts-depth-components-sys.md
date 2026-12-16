@@ -1,11 +1,11 @@
 # Depth-of-Field Component (DepthComponent, System Applications Only)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=db9d21ed57bcee19f1e49649d8f38f589c952504 translatedAt=2026-11-12T03:37:29.983Z pushedAt=2026-11-13T09:31:11.570Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:32:54.261Z pushedAt=2026-12-10T09:29:12.058Z nl=1 -->
 
 [DepthComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-depthcomponent-sys.md) is a DepthComponent that uses a background image and a depth map (or a 3D model with built-in depth information) to render originally flat content with a three-dimensional sense of spatial depth. It can be simply understood as adding a "glasses-free 3D" effect to a flat background. Each pixel in the background presents a different sense of layering based on its distance from the camera as described by the depth map; child components (such as text and icons) can blend into this three-dimensional scene through spatial effects, achieving realistic spatial interactions such as being occluded by background objects and visual tilting. This component is supported since API version 26.0.0.
 

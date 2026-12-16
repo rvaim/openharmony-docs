@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=5df4fc8b04ef26eabb172a74a5eb1f185b790e69 translatedAt=2026-11-03T05:25:07.762Z pushedAt=2026-11-03T12:08:25.552Z nl=1 -->
+<!-- md-trans-meta sourceCommit=abc6e9ed226d79e638e4b8c63b35d1e97fc9b531 translatedAt=2026-12-09T02:01:54.525Z pushedAt=2026-12-11T01:56:13.443Z nl=1 -->
 
 The **telephonyManager** module provides the telephony management capability.
 
@@ -1019,3 +1019,187 @@ try {
   console.error(`Failed to get default data on slot ${slotId}. Code: ${err.code}, message: ${err.message}`);
 }
 ```
+
+## telephonyManager.getCallLogs
+ 
+getCallLogs(queryConfig: TelephonyQueryConfig): Promise\<Array\<CallLogInfo\>\>
+ 
+Queries call logs based on the specified time range and phone number. An enterprise MDM application can read device call logs through this API for auditing. This API supports filtered queries by time range and number. The query time range cannot exceed 31 days, and suffix matching is currently supported. A maximum of 5000 call log entries are retained, and the earliest records are automatically deleted when the limit is exceeded. This API uses a promise to return the result asynchronously.
+
+> **NOTE**
+>
+> Before accessing and using this capability, you need to inform users of the types of personal information collected in the privacy policy (call logs and phone numbers), information such as purpose of use and privacy policy link, and obtain user consent or other legal basis.
+> The call logs queried by this API are sensitive user data. When call logs are queried for the first time, the system will send sensitive content access notification to the device user to inform users that the enterprise device management application is querying call logs. It is recommended that enterprise administrators inform end users in advance.
+
+**Since:** 26.1.0
+ 
+**Required permissions:** ohos.permission.ENTERPRISE_READ_CALL_LOG
+ 
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+ 
+**Model restriction:** This API can be used only in the stage model.
+ 
+**Parameters**
+ 
+| Name       | Type                                            | Mandatory | Description                                                         |
+| ------------ | ----------------------------------------------- | ---- | ------------------------------------------------------------ |
+| queryConfig  | [TelephonyQueryConfig](#telephonyqueryconfig)   | Yes   | Query configuration, including the time range and phone number. If telephoneNumber is not passed or is an empty string, the records are not filtered by number, and all call logs within the time range are returned. |
+ 
+**Return value**
+ 
+| Type                       | Description                                   |
+| -------------------------- | -------------------------------------- |
+| Promise\<Array\<[CallLogInfo](#callloginfo)\>\> | Promise object that returns the call logs meeting the query conditions. |
+ 
+**Error codes**
+ 
+For details about the error codes, refer to [enterprise device management error code](errorcode-enterpriseDeviceManager.md) and [common error code](../errorcode-universal.md).
+ 
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+ 
+**Example**
+ 
+```ts
+import { telephonyManager } from '@kit.MDMKit';
+ 
+let queryConfig: telephonyManager.TelephonyQueryConfig = {
+  startTime: Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60, // Query the call log of the last 7 days (second-level timestamp)
+  endTime: Math.floor(Date.now() / 1000),
+  telephoneNumber: '138xxxxxxxx' // Optional. Filter by number.
+};
+ 
+async function queryCallLogs() {
+  try {
+    // Asynchronously query the call log.
+    let callLogs: Array<telephonyManager.CallLogInfo> = await telephonyManager.getCallLogs(queryConfig);
+    console.info('Succeeded in getting call logs.');
+    for (let log of callLogs) {
+      console.info(`Call: number=${log.telephoneNumber}, incoming=${log.isIncoming}, slot=${log.slotId}`);
+      console.info(`createTime=${log.createTime}, start=${log.startTime}, end=${log.endTime}`);
+    }
+  } catch (err) {
+    console.error(`Failed to get call logs. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+
+queryCallLogs();
+```
+
+## telephonyManager.getSmsMessages
+
+getSmsMessages(queryConfig: TelephonyQueryConfig): Promise\<Array\<SmsMessageInfo>>
+
+Queries SMS messages based on the specified time range and phone number. Enterprise MDM applications can read device SMS content through this API for auditing, and it supports filtered queries by time range and number. If no SMS messages that meet the conditions are found, an empty array is returned. The maximum SMS query capacity is 128 MB. This API is applicable to enterprise scenarios such as auditing device SMS messages.
+
+> **NOTE**
+>
+> Before accessing and using this capability, you need to inform users of the types of personal information collected (SMS content and phone number), information such as purpose of use and privacy policy link, and obtain user consent or other legal basis.
+> The SMS content queried by this API is sensitive user data. When this API is called for the first time to query SMS messages, the system will send a sensitive content access notification to the device user, informing the user that the enterprise device management application is querying SMS content. It is recommended that enterprise administrators inform end users in advance.
+
+**Since:** 26.1.0
+
+**Requires permission:** ohos.permission.ENTERPRISE_READ_MESSAGES
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name       | Type                                                    | Mandatory | Description                                                         |
+| ------------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| queryConfig  | [TelephonyQueryConfig](#telephonyqueryconfig)                                    | Yes   | Query options, including time range and phone number. The time range is from 0 to the current timestamp, in seconds.                           |
+
+**Return value**
+
+| Type                               | Description                      |
+| ---------------------------------- | ------------------------- |
+| Promise\<Array\<[SmsMessageInfo](#smsmessageinfo)>> | Promise object that returns the list of SMS messages that meet the query conditions. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Common Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { telephonyManager } from '@kit.MDMKit';
+
+let queryConfig: telephonyManager.TelephonyQueryConfig = {
+  startTime: Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60, // Query the SMS of the last 7 days (second-level timestamp)
+  endTime: Math.floor(Date.now() / 1000),
+  telephoneNumber: ''
+};
+
+telephonyManager.getSmsMessages(queryConfig).then((result) => {
+  console.info(`Succeeded in getting SMS messages, result:${JSON.stringify(result)}`);
+}).catch((err) => {
+  console.error(`Failed to get SMS messages. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## TelephonyQueryConfig
+
+Defines the query configuration for SMS and call logs. It provides common query parameters for call/SMS queries, including the time range and phone number. The value of startTime must be less than or equal to that of endTime. To query all records, pass in 0 for startTime and the current timestamp for endTime.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name            | Type   | Read-Only | Optional | Description                                                              |
+| --------------- | ------ | ---- | ---- | ----------------------------------------------------------------- |
+| startTime       | number | No   | No   | Start time of the query (timestamp in seconds), matched against the creation time of call/SMS records. |
+| endTime         | number | No   | No   | End time of the query (timestamp in seconds), matched against the creation time of call/SMS records. |
+| telephoneNumber | string | No   | Yes  | Phone number filter. The filter rule is suffix match. The default value is an empty string, which indicates that all records are queried.                |
+
+## SmsMessageInfo
+
+Provides detailed information about an SMS message, including the message content, sender/receiver information, and timestamp.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name            | Type    | Read-Only | Optional | Description                                                        |
+| --------------- | ------- | ---- | ---- | ----------------------------------------------------------- |
+| time            | number  | No   | No   | Time when the SMS is received or sent (timestamp, in seconds).                           |
+| isSender        | boolean | No   | No   | SMS direction: **true** indicates sending, and **false** indicates receiving.             |
+| telephoneNumber | string  | No   | No   | Phone number of the other party.                                              |
+| content         | string  | No   | No   | SMS content. There is no length restriction on a single SMS, and the total queried SMS capacity does not exceed 128 MB.                |
+
+## CallLogInfo
+ 
+Call log information. Provides details of a call log, including the call duration, call direction (incoming/outgoing), timestamp, and the SIM slot used.
+ 
+**Since:** 26.1.0
+ 
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+ 
+| Name              | Type    | Read-Only | Optional | Description                                                      |
+| ----------------- | ------- | ---- | ---- | --------------------------------------------------------- |
+| createTime        | number  | No   | No   | Time when the call log is created (timestamp, in seconds). For an incoming call, it is the time when ringing starts. For an outgoing call, it is the time when the call is dialed. |
+| startTime         | number  | No   | No   | Time when the call is connected (timestamp, in seconds). The value is 0 if the call is not connected.          |
+| endTime           | number  | No   | No   | Time when the call ends (timestamp, in seconds). If the call is not connected, it is the time when the call is hung up.    |
+| isIncoming        | boolean | No   | No   | Call direction. **true** indicates an incoming call, and **false** indicates an outgoing call.   |
+| slotId            | number  | No   | No   | SIM slot ID. 0 indicates SIM slot 1, and 1 indicates SIM slot 2.                      |
+| telephoneNumber   | string  | No   | No   | Phone number of the peer.                                            |

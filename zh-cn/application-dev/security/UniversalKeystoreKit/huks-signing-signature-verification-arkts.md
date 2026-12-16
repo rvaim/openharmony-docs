@@ -14,7 +14,7 @@
 - 密钥算法为SM2、摘要算法为NoDigest，请见开发案例：[SM2/NoDigest](#sm2nodigest)
 - 密钥算法为RSA、摘要算法为SHA256、填充模式为PSS，请见开发案例：[RSA/SHA256/PSS](#rsasha256pss)
 - 密钥算法为RSA、摘要算法为SHA256、填充模式为PKCS1_V1_5，请见开发案例：[RSA/SHA256/PKCS1_V1_5](#rsasha256pkcs1_v1_5)
-- 密钥算法为RSA、摘要算法为SHA384、填充模式为PSS，请见开发案例：[RSA2048/SHA384/PSS](#rsa2048sha384pss)
+- 密钥算法为RSA、摘要算法为SHA384、填充模式为PSS，请见开发案例：[RSA/SHA384/PSS](#rsasha384pss)
 - 密钥算法为ML-DSA，支持纯模式、预哈希模式和外部μ模式，请见：[ML-DSA签名模式](#ml-dsa签名模式)
 <!--RP1--><!--RP1End-->
 
@@ -48,15 +48,15 @@
 
 1. 获取密钥别名。
 
-2. 获取待验证的签名signature。
+2. 获取待验证的明文数据和签名signature。
 
-3. 获取属性参数[HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions)，包括两个字段properties和inData。inData传入签名signature，properties使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置算法参数配置。
+3. 获取属性参数[HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions)，包括两个字段properties和inData。inData传入待验证的明文数据，properties使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置算法参数配置。
 
 4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话。
+5. 调用[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话，传入待验证的明文数据。
 
-6. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，验证签名。
+6. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，inData传入签名signature，验证签名。
 
 **删除密钥**
 
@@ -921,12 +921,12 @@ export async function testSignVerify() {
   await deleteRsaKey(keyAlias);
 }
 ```
-### RSA2048/SHA384/PSS
+### RSA/SHA384/PSS
 <!-- @[key_algorithm_RSA2048SHA384PSS](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/KeyUsage/SigningVerification/entry/src/main/ets/pages/RSA2048SHA384PSS.ets) -->
 
 ``` TypeScript
 /*
- * 密钥算法为RSA2048、摘要算法为SHA384、填充模式为PSS
+ * 密钥算法为RSA、摘要算法为SHA384、填充模式为PSS
  */
 import { huks } from '@kit.UniversalKeystoreKit';
 

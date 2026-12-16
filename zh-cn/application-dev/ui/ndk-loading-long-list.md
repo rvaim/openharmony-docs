@@ -594,38 +594,38 @@ private:
    #endif // MYAPPLICATION_ARKUILISTITEMNODE_H
    ```
 2. 设置创建ListItem和复用ListItem的回调函数。当创建[ListItem](../reference/apis-arkui/arkui-ts/ts-container-listitem.md)时，创建ListItem的滑出组件，并绑定点击事件，在点击事件中执行删除数据源操作。ListItem复用时，更新滑出组件的绑定事件。
-    <!-- @[SetCallBack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NdkCreateList/entry/src/main/cpp/LazyTextListExample1.h) -->
-
+   <!-- @[SetCallBack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NdkCreateList/entry/src/main/cpp/LazyTextListExample1.h) -->
+   
    ``` C
    // LazyTextListExample
    // 懒加载列表示例代码。
-
+   
    #ifndef MYAPPLICATION_LAZYTEXTLISTEXAMPLE1_H
    #define MYAPPLICATION_LAZYTEXTLISTEXAMPLE1_H
-
+   
    #include "ArkUIBaseNode.h"
    #include "ArkUIListNode.h"
    #include "ArkUITextNode.h"
-
+   
    #include <algorithm>
    #include <memory>
    #include <string>
    #include <vector>
-
+   
    namespace NativeModule {
    using StringAdapter = ArkUIListItemAdapterT<std::string>;
    using AdapterWeakHolder = std::shared_ptr<std::weak_ptr<StringAdapter>>;
-
+   
    std::vector<std::string> BuildSampleData()
    {
        std::vector<std::string> data;
-       data.reserve(1000); // 每个分组预分配1000条数据空间。
+       data.reserve(1000); // 预分配1000条数据空间。
        for (int32_t i = 0; i < 1000; i++) { // 1000：1000条数据空间
            data.emplace_back(std::to_string(i));
        }
        return data;
    }
-
+   
    void RegisterDeleteClick(const std::shared_ptr<ArkUINode> &target, const AdapterWeakHolder &adapterWeakHolder,
        const std::string &item)
    {
@@ -646,19 +646,19 @@ private:
            }
        });
    }
-
+   
    std::shared_ptr<ArkUIListItemNode> BuildListItemNode(const std::string &item,
        const AdapterWeakHolder &adapterWeakHolder)
    {
        // 构建一个 ListItem：主文本区域 + 右滑删除操作区。
        auto listItem = std::make_shared<ArkUIListItemNode>();
-
+   
        // 主内容文本，展示当前数据项。
        auto textNode = std::make_shared<ArkUITextNode>();
        textNode->SetTextContent(item);
        // ...
        listItem->AddChild(textNode);
-
+   
        // 右滑动作区文本，点击后触发删除当前 item。
        auto swipeNode = std::make_shared<ArkUITextNode>();
        swipeNode->SetTextContent("del");
@@ -667,7 +667,7 @@ private:
        listItem->SetSwipeAction(swipeNode);
        return listItem;
    }
-
+   
    void ReuseListItemNode(const std::shared_ptr<ArkUIListItemNode> &listItem, const std::string &item,
        const AdapterWeakHolder &adapterWeakHolder)
    {
@@ -685,11 +685,10 @@ private:
            RegisterDeleteClick(swipeContent, adapterWeakHolder, item);
        }
    }
-
    // ...
-
+   
    } // namespace NativeModule
-
+   
    #endif // MYAPPLICATION_LAZYTEXTLISTEXAMPLE1_H
    ```
 

@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供对设备状态的感知能力，通过传感器实时感知设备物理状态，可帮助开发者根据设备物理状态调整应用行为。
 

@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @chenwan188; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=290991ba34a14252faa986897a6b8fc4198384bb translatedAt=2026-09-04T03:15:55.215Z pushedAt=2026-09-09T09:11:03.694Z -->
+<!-- md-trans-meta sourceCommit=6f913ee6137c2eab523d71a94256de5b315a0d41 translatedAt=2026-12-15T12:48:40.523Z pushedAt=2026-12-16T07:52:36.501Z nl=1 -->
 
 > **NOTE**
 >
@@ -173,3 +173,27 @@ The permission required to access the specified data has not been requested.
 **Solution**
 
 Consult the data provider about the permission required to access the specified data.
+
+<!--Del-->
+## 15700016 Subscriber List Parameter Error
+
+**Error Message**
+
+Parameter error.
+
+**Description**
+
+Invalid parameter.
+
+**Possible Causes**
+
+1. The length of the array parameter exceeds the range.
+
+2. The array parameter is empty.
+
+**Solution**
+
+1. Check whether the length of the array passed in the interface exceeds 50.
+
+2. Check whether the length of the array passed in the interface is 0.
+<!--DelEnd-->

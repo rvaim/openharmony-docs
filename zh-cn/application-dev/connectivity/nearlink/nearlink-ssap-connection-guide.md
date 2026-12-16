@@ -14,7 +14,7 @@ status: active
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
 
-星闪设备间的服务管理与交互基于星闪服务交互协议（SparkLink Service Access Protocol，SSAP）实现。该协议定义了服务的结构、发现与访问过程，以及过程中使用的信令，使星闪设备能够在服务层面互联互通。应用可分别以服务端或客户端角色参与：
+星闪设备间的服务管理与交互基于星闪服务交互协议（SparkLink Service Access Protocol，SSAP）实现。该协议定义了服务结构的发现与访问过程，以及过程中使用的信令，使星闪设备能够在服务层面互联互通。应用可分别以服务端或客户端角色参与：
 
 - 服务端：服务的承载方，创建服务并声明其中的属性（Property），接收并响应客户端对属性的读写请求；属性值变化时，可向已开启通知的客户端推送更新。
 - 客户端：服务的使用方，扫描发现服务端设备并发起连接，连接后可获取服务端支持的服务列表，读取或写入属性，并订阅属性变化通知。
@@ -246,7 +246,7 @@ SSAP客户端连接功能，完整的API说明以及示例代码请参考：[@oh
     }
     ```
 
-4. 订阅连接状态变化事件。
+4. 订阅连接状态变化事件。不再需要订阅事件时，调用[offConnectionStateChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offconnectionstatechange)取消订阅。
 
     <!-- @[ssap_client_on_conn_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/SsapClientPage.ets) -->
     
@@ -262,7 +262,7 @@ SSAP客户端连接功能，完整的API说明以及示例代码请参考：[@oh
     }
     ```
 
-5. 订阅属性变化事件。不再需要订阅事件时，调用[offConnectionStateChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offconnectionstatechange)、[offPropertyChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offpropertychange)取消订阅。
+5. 订阅属性变化事件。不再需要订阅事件时，调用[offPropertyChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offpropertychange)取消订阅。
 
     <!-- @[ssap_client_on_property_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/SsapClientPage.ets) -->
     

@@ -6,7 +6,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-AbilityRunningInfo是记录Ability运行信息和状态的数据结构，包含Ability的标识信息、进程信息、启动时间和当前状态等。通过[getAbilityRunningInfos](js-apis-app-ability-abilityManager.md#abilitymanagergetabilityrunninginfos14)方法获取。
+AbilityRunningInfo是记录Ability运行信息和状态的数据结构，包含Ability的标识信息、进程信息、启动时间和当前状态等。通过[getAbilityRunningInfos()](js-apis-app-ability-abilityManager.md#abilitymanagergetabilityrunninginfos14)方法获取。
 > **说明：**
 > 
 > 本模块首批接口从API version 14开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。

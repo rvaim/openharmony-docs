@@ -5,6 +5,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T09:58:42.586Z pushedAt=2026-12-14T03:37:47.725Z nl=1 -->
 
 ## Overview
 
@@ -26,7 +27,7 @@ The file declares the APIs related to an audio device enhancement manager. The A
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [OH_AudioDeviceEnhanceManager](capi-ohaudio-oh-audiodeviceenhancemanager.md) | OH_AudioDeviceEnhanceManager | Defines the handle type for the audio device enhancement manager. This manager enables device selection at both the application level and the stream level.|
+| [OH_AudioDeviceEnhanceManager](capi-ohaudio-oh-audiodeviceenhancemanager.md) | OH_AudioDeviceEnhanceManager | Defines the handle type of the audio device enhancement manager. The audio device enhancement manager enables device selection at both the application level and the stream level. |
 
 ### Functions
 
@@ -51,11 +52,11 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioDeviceEnhanceManager(OH_AudioDevic
 
 Obtains the handle to the audio device enhancement manager.
 
-> **NOTE**
+> **NOTE** 
 >
 > This handle should be passed as the first parameter to APIs related to audio device enhancement management.
 > The capabilities provided by this manager are available only on specific devices.
-> Before using this manager, applications should call [OH_AudioDeviceEnhanceManager_IsEnhancedRoutingSupported](capi-native-audio-device-enhance-manager-h.md#oh_audiodeviceenhancemanager_isenhancedroutingsupported) to confirm whether the system supports the audio device enhancement management feature.
+> Before using the manager, applications should call [OH_AudioDeviceEnhanceManager_IsEnhancedRoutingSupported](capi-native-audio-device-enhance-manager-h.md#oh_audiodeviceenhancemanager_isenhancedroutingsupported) to confirm whether the system supports the audio device enhancement management feature.
 
 **Since:** 26.0.0
 
@@ -113,10 +114,10 @@ OH_AudioCommon_Result OH_AudioDeviceEnhanceManager_SelectOutputDevice(OH_AudioDe
 
 Selects an output device for an application.
 
-> **NOTE**
+> **NOTE** 
 > 
 > This setting applies to all playback streams created by the application, except for streams that have already been assigned a dedicated output device.
-> When implementing output device selection, the application can obtain the list of available output devices via [OH_AudioRoutingManager_GetAvailableDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getavailabledevices), 
+> When implementing output device selection, the application can obtain the list of available output devices via [OH_AudioRoutingManager_GetAvailableDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getavailabledevices),
 > and retrieve the current preferred output device via [OH_AudioRoutingManager_GetPreferredOutputDevice](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getpreferredoutputdevice).
 > This selection becomes invalid after the application exits or the selected device goes offline. After the application restarts or when the device comes back online, the selection needs to be re-configured.
 > If the system does not support this feature, the default output device will be used for the application.
@@ -146,10 +147,10 @@ OH_AudioCommon_Result OH_AudioDeviceEnhanceManager_SelectInputDevice(OH_AudioDev
 
 Selects an input device for an application.
 
-> **NOTE**
+> **NOTE** 
 >
 > This setting applies to all recording streams created by the application, except for streams that have already been assigned a dedicated input device.
-> When implementing input device selection, the application can obtain the list of available input devices via [OH_AudioRoutingManager_GetAvailableDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getavailabledevices), 
+> When implementing input device selection, the application can obtain the list of available input devices via [OH_AudioRoutingManager_GetAvailableDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getavailabledevices),
 > and retrieve the current preferred input device via [OH_AudioRoutingManager_GetPreferredInputDevice](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getpreferredinputdevice).
 > This selection becomes invalid after the application exits or the selected device goes offline. After the application restarts or when the device comes back online, the selection needs to be re-configured.
 > If the system does not support this feature, the default input device will be used for the application.
@@ -179,7 +180,7 @@ OH_AudioCommon_Result OH_AudioDeviceEnhanceManager_SelectOutputDeviceForAudioRen
 
 Selects an output device for a specified audio playback stream.
 
-> **NOTE**
+> **NOTE** 
 > 
 > The application must ensure that the specified audio playback stream is valid.
 > This selection applies only to the specified stream. Other playback streams in the application will continue to use the application-level selected device or the system default output device.
@@ -212,7 +213,7 @@ OH_AudioCommon_Result OH_AudioDeviceEnhanceManager_SelectInputDeviceForAudioCapt
 
 Selects an input device for a specified audio recording stream.
 
-> **NOTE**
+> **NOTE** 
 > 
 > The application must ensure that the specified audio recording stream is valid.
 > This selection applies only to the specified stream. Other recording streams in the application will continue to use the application-level selected device or the system default input device.
@@ -234,4 +235,5 @@ Selects an input device for a specified audio recording stream.
 | Type| Description|
 | -- | -- |
 | OH_AudioCommon_Result | **AUDIOCOMMON_RESULT_SUCCESS**: The function is executed successfully.<br>         **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: The **audioDeviceEnhanceManager** or **capturer** parameter is **nullptr**.<br>         The **deviceDescriptor** parameter is invalid or the specified input device is offline.<br>         **AUDIOCOMMON_RESULT_ERROR_SYSTEM**: The audio client failed to call the audio service or a system error occurred.|
-<!--no_check-->
+
+

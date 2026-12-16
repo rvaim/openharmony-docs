@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Combine OHAudio playback and recording to implement custom audio loopback, process recorded data in the application, and add custom audio effects before playing it to headphones in real time."
+keywords: [audio loopback, custom audio loopback, audio playback, audio recording, low latency, karaoke]
+doctype: guide
+status: active
+---
 # Implementing Custom Audio Loopback
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3a950535b864b2283998869951f913a9a23e92f7 translatedAt=2026-09-18T01:45:55.027Z pushedAt=2026-09-18T10:37:24.571Z -->
+<!-- md-trans-meta sourceCommit=47702f825b10108fbdd5ec552679e381b13b9867 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Audio loopback enables real-time transmission of audio to headphones, allowing users to hear themselves or other relevant sounds in real time.
 
@@ -274,3 +281,9 @@ When the builder is no longer required, release the resources as follows:
 ``` C++
 OH_AudioStreamBuilder_Destroy(builder);
 ```
+
+## Related Resources
+
+- [Implementing Low-Latency Audio Loopback](audio-ear-monitor-loopback.md)
+- [(Recommended) Using OHAudio for Audio Recording (C/C++)](using-ohaudio-for-recording.md)
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)

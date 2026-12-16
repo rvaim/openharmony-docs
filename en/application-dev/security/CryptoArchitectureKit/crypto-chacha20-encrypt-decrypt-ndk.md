@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:51:36.029Z pushedAt=2026-11-28T01:12:20.934Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:25:11.026Z pushedAt=2026-12-10T03:07:08.302Z nl=1 -->
 
 The algorithm library supports this algorithm since API version 22.
 
@@ -22,21 +22,21 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 **Creating an Object**
 
-Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**OH_CryptoSymKey**) with the key algorithm being ChaCha20.
+Call [OH_CryptoSymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**OH_CryptoSymKey**) with the key algorithm being ChaCha20.
    
 For how to generate a ChaCha20 symmetric key, refer to the following example and also see [Symmetric Key Generation and Conversion Specifications: ChaCha20](crypto-key-generation-conversion.md#chacha20) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly-ndk.md). Note that the reference documents and examples may differ in input parameters.
 
 **Encryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20'** to create a **Cipher** instance for encryption. The key type is ChaCha20.
+1. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20'** to create a **Cipher** instance for encryption. The key type is ChaCha20.
 
-2. Call [OH_CryptoSymCipherParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object and call [OH_CryptoSymCipherParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set encryption parameters.
+2. Call [OH_CryptoSymCipherParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object, and call [OH_CryptoSymCipherParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set the corresponding encryption parameters.
 
-3. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**OH_CryptoSymKey**) and the encryption parameter instance (**OH_CryptoSymCipherParams**).
+3. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**OH_CryptoSymKey**) and the encryption parameter instance (**OH_CryptoSymCipherParams**).
 
-4. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in plaintext).
+4. Call [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in plaintext).
 
-5. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the encrypted data.
+5. Call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the encrypted data.
    
     > **NOTE**
     >
@@ -44,17 +44,17 @@ For how to generate a ChaCha20 symmetric key, refer to the following example and
     >
     > The final output may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
-6. Call [OH_CryptoSymKeyGenerator_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_destroy), [OH_CryptoSymCipher_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy), and [OH_CryptoSymCipherParams_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_destroy) to destroy the objects.
+6. Call [OH_CryptoSymKeyGenerator_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_destroy), [OH_CryptoSymCipher_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy), and [OH_CryptoSymCipherParams_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_destroy) to destroy each object.
 
 **Decryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20'** to create a **Cipher** instance for decryption. The key type is ChaCha20.
+1. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20'** to create a **Cipher** instance for decryption. The key type is ChaCha20.
 
-2. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the decryption key (**OH_CryptoSymKey**) and the decryption parameter instance (**OH_CryptoSymCipherParams**).
+2. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the decryption key (**OH_CryptoSymKey**) and the decryption parameter instance (**OH_CryptoSymCipherParams**).
 
-3. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in ciphertext).
+3. Call [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in ciphertext).
 
-4. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data.
+4. Call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data.
 
 <!-- @[encrypt_decrypt_chacha20_symkey](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/cpp/types/project/chacha20_encryption_decryption.cpp) -->
 
@@ -65,7 +65,7 @@ For how to generate a ChaCha20 symmetric key, refer to the following example and
 #include "file.h"
 
 // Set the parameter.
-static OH_Crypto_ErrCode doChaCha20SetParams(Crypto_DataBlob *ivBlob, OH_CryptoSymCipherParams **params)
+static OH_Crypto_ErrCode DoChaCha20SetParams(Crypto_DataBlob *ivBlob, OH_CryptoSymCipherParams **params)
 {
     OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
     if (ret != CRYPTO_SUCCESS) {
@@ -81,10 +81,11 @@ static OH_Crypto_ErrCode doChaCha20SetParams(Crypto_DataBlob *ivBlob, OH_CryptoS
 }
 
 // Encrypt data.
-static OH_Crypto_ErrCode doChaCha20Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *msgBlob, Crypto_DataBlob *encData)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
+    Crypto_DataBlob finalOut = {.data = nullptr, .len = 0};
     OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("ChaCha20", &encCtx);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
@@ -93,21 +94,28 @@ static OH_Crypto_ErrCode doChaCha20Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSym
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Final(encCtx, msgBlob, encData);
+    ret = OH_CryptoSymCipher_Update(encCtx, msgBlob, encData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    // The encrypted data has been passed in through update, so null is passed in for data here.
+    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, &finalOut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
 end:
+    OH_Crypto_FreeDataBlob(&finalOut);
     OH_CryptoSymCipher_Destroy(encCtx);
     return ret;
 }
 
 // Decrypt data.
-static OH_Crypto_ErrCode doChaCha20Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *encData, Crypto_DataBlob *decData)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
+    Crypto_DataBlob finalOut = {.data = nullptr, .len = 0};
     OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("ChaCha20", &decCtx);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
@@ -116,17 +124,23 @@ static OH_Crypto_ErrCode doChaCha20Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSym
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Final(decCtx, encData, decData);
+    ret = OH_CryptoSymCipher_Update(decCtx, encData, decData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    // The decrypted data has been passed in through update, so null is passed in for data here.
+    ret = OH_CryptoSymCipher_Final(decCtx, nullptr, &finalOut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
 end:
+    OH_Crypto_FreeDataBlob(&finalOut);
     OH_CryptoSymCipher_Destroy(decCtx);
     return ret;
 }
 
-OH_Crypto_ErrCode doTestChaCha20()
+OH_Crypto_ErrCode DoTestChaCha20()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -148,19 +162,19 @@ OH_Crypto_ErrCode doTestChaCha20()
     }
 
     // Set the parameter.
-    ret = doChaCha20SetParams(&ivBlob, &params);
+    ret = DoChaCha20SetParams(&ivBlob, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // Encrypt data.
-    ret = doChaCha20Encrypt(keyCtx, params, &msgBlob, &encData);
+    ret = DoChaCha20Encrypt(keyCtx, params, &msgBlob, &encData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // Decrypt data.
-    ret = doChaCha20Decrypt(keyCtx, params, &encData, &decData);
+    ret = DoChaCha20Decrypt(keyCtx, params, &encData, &decData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
@@ -179,21 +193,21 @@ end:
 
 **Creating an Object**
 
-Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (OH_CryptoSymKey) with the key algorithm ChaCha20.
+Call [OH_CryptoSymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**OH_CryptoSymKey**) with the key algorithm being ChaCha20.
    
 For how to generate a ChaCha20 symmetric key, refer to the following example and also see [Symmetric Key Generation and Conversion Specifications: ChaCha20](crypto-key-generation-conversion.md#chacha20) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly-ndk.md). Note that the reference documents and examples may differ in input parameters.
 
 **Encryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20|Poly1305'** to create a Cipher instance with the symmetric key type ChaCha20 and mode Poly1305 for encryption.
+1. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20|Poly1305'** to create a Cipher instance with the symmetric key type ChaCha20 and mode Poly1305 for encryption.
 
-2. Call [OH_CryptoSymCipherParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object, and call [OH_CryptoSymCipherParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set the corresponding encryption parameters.
+2. Call [OH_CryptoSymCipherParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object, and call [OH_CryptoSymCipherParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set the corresponding encryption parameters.
 
-3. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to set the mode to encryption (CRYPTO_ENCRYPT_MODE), specify the encryption key (OH_CryptoSymKey) and the encryption parameters (OH_CryptoSymCipherParams) for Poly1305 mode, and initialize the encryption Cipher instance.
+3. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to set the mode to encryption (CRYPTO_ENCRYPT_MODE), specify the encryption key (OH_CryptoSymKey) and the encryption parameters (OH_CryptoSymCipherParams) for Poly1305 mode, and initialize the encryption Cipher instance.
 
-4. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (plaintext).
+4. Call [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in plaintext).
 
-5. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the encrypted data.
+5. Call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the encrypted data.
 
     > **NOTE**
     >
@@ -201,19 +215,19 @@ For how to generate a ChaCha20 symmetric key, refer to the following example and
     >
     > The final output may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
-6. Use [OH_CryptoSymCipherParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create Params, and use [OH_CryptoSymCipherParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set authTag as the authentication information for decryption. In Poly1305 mode, extract the last 16 bytes from the encrypted data as the authentication information for decryption initialization.
+6. Use [OH_CryptoSymCipherParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create Params, and use [OH_CryptoSymCipherParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set authTag as the authentication information for decryption. In Poly1305 mode, extract the last 16 bytes from the encrypted data as the authentication information for decryption initialization.
 
-7. Call [OH_CryptoSymKeyGenerator_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_destroy), [OH_CryptoSymCipher_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy), and [OH_CryptoSymCipherParams_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_destroy) to destroy the objects.
+7. Call [OH_CryptoSymKeyGenerator_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_destroy), [OH_CryptoSymCipher_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy), and [OH_CryptoSymCipherParams_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_destroy) to destroy each object.
 
 **Decryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20|Poly1305'** to create a Cipher instance with the symmetric key type ChaCha20 and mode Poly1305 for decryption.
+1. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) with the string parameter **'ChaCha20|Poly1305'** to create a Cipher instance with the symmetric key type ChaCha20 and mode Poly1305 for decryption.
 
-2. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to set the mode to decryption (CRYPTO_DECRYPT_MODE), specify the decryption key (OH_CryptoSymKey) and the decryption parameters (OH_CryptoSymCipherParams) for Poly1305 mode, and initialize the decryption Cipher instance.
+2. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to set the mode to decryption (CRYPTO_DECRYPT_MODE), specify the decryption key (OH_CryptoSymKey) and the decryption parameters (OH_CryptoSymCipherParams) for Poly1305 mode, and initialize the decryption Cipher instance.
 
-3. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (ciphertext).
+3. Call [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in ciphertext).
 
-4. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data.
+4. Call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data.
 
 <!-- @[poly1305_encrypt_decrypt_chacha20_symkey](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/cpp/types/project/chacha20_poly1305_encryption_decryption.cpp) -->
 
@@ -224,7 +238,7 @@ For how to generate a ChaCha20 symmetric key, refer to the following example and
 #include "file.h"
 
 // Parameter assignment function.
-static OH_Crypto_ErrCode doChaCha20Poly1305SetParams(Crypto_DataBlob *ivData, Crypto_DataBlob *aadData,
+static OH_Crypto_ErrCode DoChaCha20Poly1305SetParams(Crypto_DataBlob *ivData, Crypto_DataBlob *aadData,
     Crypto_DataBlob *tagData, OH_CryptoSymCipherParams **params)
 {
     OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
@@ -252,7 +266,7 @@ end:
 }
 
 // Encryption function.
-static OH_Crypto_ErrCode doChaCha20Poly1305Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Poly1305Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *msgBlob, Crypto_DataBlob *outUpdate, Crypto_DataBlob *tagOutPut)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
@@ -279,7 +293,7 @@ end:
 }
 
 // Decryption function.
-static OH_Crypto_ErrCode doChaCha20Poly1305Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Poly1305Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *tagOutPut, Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
@@ -305,7 +319,7 @@ end:
     return ret;
 }
 
-OH_Crypto_ErrCode doTestChaCha20Poly1305()
+OH_Crypto_ErrCode DoTestChaCha20Poly1305()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -333,19 +347,19 @@ OH_Crypto_ErrCode doTestChaCha20Poly1305()
     }
 
     // Assign parameters.
-    ret = doChaCha20Poly1305SetParams(&ivData, &aadData, &tagData, &params);
+    ret = DoChaCha20Poly1305SetParams(&ivData, &aadData, &tagData, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // Encrypt.
-    ret = doChaCha20Poly1305Encrypt(keyCtx, params, &msgBlob, &outUpdate, &tagOutPut);
+    ret = DoChaCha20Poly1305Encrypt(keyCtx, params, &msgBlob, &outUpdate, &tagOutPut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // Decrypt.
-    ret = doChaCha20Poly1305Decrypt(keyCtx, params, &tagOutPut, &outUpdate, &decUpdate);
+    ret = DoChaCha20Poly1305Decrypt(keyCtx, params, &tagOutPut, &outUpdate, &decUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }

@@ -5,7 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3f351fc8648ac97a9ff826e6f679d8cc1612f837 translatedAt=2026-11-02T12:55:04.698Z pushedAt=2026-11-09T02:08:23.962Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9776128d5e1e654463c877477cc636f1e8246df4 translatedAt=2026-12-15T01:22:29.459Z pushedAt=2026-12-15T11:30:22.247Z nl=1 -->
 
 This module provides APIs for system materials. Different system materials correspond to different UI effects, including the background color ([backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)), border color ([borderColor](arkui-ts/ts-universal-attributes-border.md#bordercolor)), border width ([borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)), and shadow ([shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)).
 
@@ -60,6 +60,106 @@ Enumerates the material styles. The enum values suffixed with EC are set on [Eff
 | REGULAR_EC_SUB | 12 | Regular style. The material layer is of moderate thickness and has a moderate transparency and blur effect.<br>Applicable to the child component of **EffectComponent**. Used together with the corresponding **REGULAR_EC** style enum to implement merge optimization of material effect rendering. |
 | THICK_EC_SUB | 13 | Thick style. The blur effect is strong.<br>Applicable to the child component of **EffectComponent**. Used together with the corresponding **THICK_EC** style enum to implement merge optimization of material effect rendering. |
 | ULTRA_THICK_EC_SUB | 14 | Ultra-thick style. The blur effect is very strong.<br>Applicable to the child component of **EffectComponent**. Used together with the corresponding **ULTRA_THICK_EC** style enum to implement merge optimization of material effect rendering. |
+
+## MaterialColorBlendMode
+
+Enumerates the material color blend modes, which are used to specify how the material color ([materialColor](arkts-apis-uimaterial.md#immersiveoptions)) is blended with the material background.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**System API**: This is a system API.
+
+| Name    | Value | Description             |
+| ------ | --- | --------------- |
+| LINEAR_MIX | 0 | Normal blend mode. The material color is blended with the material background in a linear manner. |
+| TINTED_GLASS | 1 | Tinted glass mode. The material color is presented as a tinted glass effect, keeping the background transparent. |
+
+## ImmersiveOptions
+
+Provides the immersive material options. The current page contains only the system APIs of this module. For other public APIs, see [ImmersiveOptions](arkts-apis-uimaterial.md#immersiveoptions).
+
+**Since**: 26.0.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name       | Type                                                        | Read-Only | Optional | Description                                                     |
+| ---------- | ----------------------------------------------------------- | ---- | ------- | ----------------------------------------------------- |
+| colorBlendMode   | [MaterialColorBlendMode](#materialcolorblendmode)                                   | No | Yes   | Material color blend mode, which is used to specify how the material color ([materialColor](arkts-apis-uimaterial.md#immersiveoptions)) is blended with the material background.<br>Default value: **uiMaterial.MaterialColorBlendMode.LINEAR_MIX**.<br>**NOTE**<br>1. This parameter takes effect only on the display of high- and medium-computing-power devices that support immersive material.<br>2. **TINTED_GLASS** takes effect only on some components. The currently supported components include [Button](arkui-ts/ts-basic-components-button.md), [Chip](arkui-ts/ohos-arkui-advanced-Chip.md), [ChipGroup](arkui-ts/ohos-arkui-advanced-ChipGroup.md), and [Toggle](arkui-ts/ts-basic-components-toggle.md). The setting is invalid for other components.<br>**Since:** 26.1.0<br>**System API:** This is a system API. |
+
+**Example**
+
+This example shows how to set the blend mode of the material color through the **colorBlendMode** attribute in [ImmersiveOptions](#immersiveoptions). The example demonstrates the difference between the normal blend mode (**LINEAR_MIX**) and the tinted glass mode (**TINTED_GLASS**) on the **Button** component in the navigation title bar.
+
+```ts
+import { uiMaterial } from '@kit.ArkUI';
+
+@Styles
+function systemMaterialStyle() {
+  .margin(5)
+  .width(120)
+  .height(50)
+  .borderRadius(25)
+}
+
+@Entry
+@Component
+struct ColorBlendModeDemo {
+  @State myMaterialLinearMix: uiMaterial.ImmersiveMaterial = new uiMaterial.ImmersiveMaterial({
+    style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+    materialColor: Color.Blue,
+    colorBlendMode: uiMaterial.MaterialColorBlendMode.LINEAR_MIX,
+  });
+  @State myMaterialTintedGlass: uiMaterial.ImmersiveMaterial = new uiMaterial.ImmersiveMaterial({
+    style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+    materialColor: Color.Blue,
+    colorBlendMode: uiMaterial.MaterialColorBlendMode.TINTED_GLASS,
+  });
+  @State titleHeight: number = 100;
+
+  @Builder
+  CustomMenuBuilder() {
+    Stack() {
+      Row() {
+        // Normal blend mode: The material color is blended with the material background in a linear manner.
+        Button('LINEAR_MIX')
+          .systemMaterialStyle()
+          .systemMaterial(this.myMaterialLinearMix)
+
+        // Tinted glass mode: The material color is rendered as a tinted glass effect, keeping the background transparent.
+        Button('TINTED_GLASS')
+          .systemMaterialStyle()
+          .systemMaterial(this.myMaterialTintedGlass)
+      }
+      .justifyContent(FlexAlign.End)
+    }
+    .width('100%')
+    .height(this.titleHeight)
+  }
+
+  build() {
+    Stack() {
+      // Replace $r('app.media.bg1') with the image resource file you use.
+      Image($r('app.media.bg1'))
+        .width('100%')
+        .height('100%')
+      Navigation() {
+        // Page content.
+      }
+      .title({ builder: this.CustomMenuBuilder(), height: this.titleHeight })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![materialColorBlendMode](figures/materialColorBlendMode.png)
 
 ## uiMaterial.convertToECMaterial
 
@@ -195,7 +295,7 @@ struct SystemMaterialPage {
 
 ![systemMaterial](figures/uiMaterial.jpg)
 
-### Example 2 (Setting the System Material Using EffectComponent)
+### Example 2: Setting the System Material Using EffectComponent
 
 This example shows how to set [uiMaterial.ImmersiveMaterial](arkts-apis-uimaterial.md#immersivematerial) on [EffectComponent](arkui-ts/ts-container-effectcomponent-sys.md) and its child components, including directly using EC-style materials and applying the materials after conversion through [uiMaterial.convertToECMaterial](#uimaterialconverttoecmaterial) and [uiMaterial.convertToECSubMaterial](#uimaterialconverttoecsubmaterial).
 

@@ -5,9 +5,9 @@
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-02T12:36:02.760Z pushedAt=2026-11-03T07:58:43.823Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1e6bef763ec2b86e6ddb53b9423ea3236003aa96 translatedAt=2026-12-15T01:16:42.244Z pushedAt=2026-12-15T08:18:28.245Z nl=1 -->
 
-This module provides the capabilities of registering, unregistering, and querying scrolling placeholder templates. In fast scrolling scenarios, when the framework predicts that creating the next list item within the remaining frame budget will cause a frame overrun, a scrollable component (such as [List](arkui-ts/ts-container-list.md)) first displays a placeholder component for that item. The real list item replaces the placeholder after its frame-by-frame creation on the UI thread is complete, thereby reducing frame drops. After a placeholder template is registered through [register](#register), it can be referenced by ID through the [scrollPlaceholder](arkui-ts/ts-container-list.md#scrollplaceholder) attribute of [List](arkui-ts/ts-container-list.md).
+This module provides the capabilities of registering, unregistering, and querying scrolling placeholder templates. In fast scrolling scenarios, when the framework predicts that creating the next list item within the remaining frame budget will cause a frame overrun, a scrollable component (such as [List](arkui-ts/ts-container-list.md), [WaterFlow](arkui-ts/ts-container-waterflow.md), and [Grid](arkui-ts/ts-container-grid.md)) first displays a placeholder component for that item. The real list item replaces the placeholder after its frame-by-frame creation on the UI thread is complete, thereby reducing frame drops. After a placeholder template is registered through [register](#register), it can be referenced by ID through the [scrollPlaceholder](arkui-ts/ts-container-list.md#scrollplaceholder) attribute of [List](arkui-ts/ts-container-list.md), [WaterFlow](arkui-ts/ts-container-waterflow.md), and [Grid](arkui-ts/ts-container-grid.md).
 
 > **NOTE**
 >
@@ -148,13 +148,13 @@ Describes the placeholder information of a single list item in a scrollable comp
 | Name   | Type                                       | Read-Only | Optional | Description                                       |
 | ------ | ------------------------------------------ | ---- | ---- | ------------------------------------------ |
 | id     | string                                     | No   | Yes   | ID of the placeholder template. The registry is obtained through [getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister) of UIContext, and the placeholder builder is registered through its [register](#register) method.<br/>If it is not set, set to an empty string, or not registered, the system default placeholder is used.<br/>Default value: **undefined** |
-| size   | [SizeOptions](arkui-ts/ts-types.md#sizeoptions) | No   | Yes   | Recommended size of the placeholder. It affects only the measurement of the placeholder component, not the layout of the real list item. After the real list item is created, it is laid out again according to the normal layout constraints of the list item. The closer the recommended size is to the size of the real list item, the smaller the visual jump during replacement.<br/>Default value: **undefined**. If it is not set, no recommended size is specified, and the placeholder component is measured according to its own estimated size. |
+| size   | [SizeOptions](arkui-ts/ts-types.md#sizeoptions) | No   | Yes   | Recommended size of the placeholder. It affects only the measurement of the placeholder component, not the layout of the real list item. After the real list item is created, it is laid out again according to the normal layout constraints of the list item. The closer the recommended size is to the size of the real list item, the smaller the visual jump during replacement. It is not recommended that the width and height exceed the width and height of the visible area of the current scrollable container; otherwise, performance degradation or AppFreeze may occur.<br/>Default value: **undefined**. If it is not set, no recommended size is specified, and the placeholder component is measured according to its own estimated size. |
 
 ## PlaceholderProvider
 
 type PlaceholderProvider = (index: number) => PlaceholderOptions | undefined
 
-Provider for the placeholder information of a list item, used by the [scrollPlaceholder](arkui-ts/ts-container-list.md#scrollplaceholder) attribute of [List](arkui-ts/ts-container-list.md). This API is called synchronously during UI thread scrolling and must be only for computation; it must not perform time-consuming operations.
+Provider for the placeholder information of a list item, used by the [scrollPlaceholder](arkui-ts/ts-container-list.md#scrollplaceholder) attribute of [List](arkui-ts/ts-container-list.md), [WaterFlow](arkui-ts/ts-container-waterflow.md), and [Grid](arkui-ts/ts-container-grid.md). This API is called synchronously during UI thread scrolling and must be only for computation; it must not perform time-consuming operations.
 
 **Since:** 26.1.0
 
@@ -270,5 +270,3 @@ struct PlaceholderRegisterExample {
   }
 }
 ```
-
-<!--no_check-->

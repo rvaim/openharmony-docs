@@ -1025,6 +1025,40 @@ Allows a device management application to control user behavior.
  
 **Since**: 26.1.0
 
+## ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+Allows a device management application to manage notifications.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+Allows a device management application to manage virtual machine services.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
 ## ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE
  
 Allows an MDM application to register and unregister daemon services.
@@ -1076,9 +1110,9 @@ Allows a device management application to receive SMS broadcasts.
  
 **Valid since**: 26.1.0
 
-## ohos.permission.GET_NETWORK_STATS
+## ohos.permission.ENTERPRISE_READ_CALL_LOG
 
-Allows an application to query traffic data of other applications.
+Allows a device management application to read call logs.
 
 <!--RP1--><!--RP1End-->
 
@@ -1089,11 +1123,9 @@ Allows an application to query traffic data of other applications.
 <!--Del-->
 **Certificate-based authorization**: true<!--DelEnd-->
 
-**Supported devices**: general devices
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
 
-**Since**: 10
-
-**Changelog**: **Certificate-based authorization** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available only to system applications. Starting from API version 26.0.0, it is available to normal applications. Starting from API version 26.0.1, it is available to MDM applications.
+**Since**: 26.1.0
 
 ## ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED
 

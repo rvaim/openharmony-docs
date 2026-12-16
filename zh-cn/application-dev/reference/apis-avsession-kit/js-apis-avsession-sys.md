@@ -325,7 +325,7 @@ avSession.getHistoricalAVQueueInfos(3, 5).then((avQueueInfos: avSession.AVQueueI
 
 ## avSession.getHistoricalAVQueueInfos<sup>11+</sup>
 
-getHistoricalAVQueueInfos(maxSize: number, maxAppSize: number, callback: AsyncCallback\<Array\<Readonly\<AVQueueInfo>>>): void;
+getHistoricalAVQueueInfos(maxSize: number, maxAppSize: number, callback: AsyncCallback\<Array\<Readonly\<AVQueueInfo>>>): void
 
 根据指定数量限制获取历史播放歌单。使用callback异步回调。
 
@@ -578,6 +578,56 @@ startAVPlayback(bundleName: string, assetId: string): Promise\<void>
 import { avSession } from '@kit.AVSessionKit';
 
 avSession.startAVPlayback("com.example.myapplication", "121278").then(() => {
+  console.info('Succeeded in starting AV playback.');
+});
+```
+
+## avSession.startAVPlayback<sup>22+</sup>
+
+startAVPlayback(bundleName: string, assetId: string, info: CommandInfo): Promise\<void>
+
+启动媒体播放应用程序，并携带命令信息。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES，仅系统应用可用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
+
+**系统接口：** 该接口为系统接口。
+
+**参数：**
+
+| 参数名        | 类型           | 必填 | 说明 |
+| ------------ | -------------- |------|------|
+| bundleName   | string         | 是   | 指定应用包名。 |
+| assetId      | string         | 是   | 指定媒体ID。  |
+| info         | [CommandInfo](arkts-apis-avsession-i.md#commandinfo22) | 是   | 发送到会话的命令信息。  |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. Interface caller is not a system app. |
+| 6600101  | Session service exception. |
+
+**示例：**
+
+```ts
+import { avSession } from '@kit.AVSessionKit';
+
+let info: avSession.CommandInfo = {
+  callerModuleName: 'entry'
+};
+
+avSession.startAVPlayback("com.example.myapplication", "121278", info).then(() => {
   console.info('Succeeded in starting AV playback.');
 });
 ```
@@ -1410,7 +1460,7 @@ avSession.startCastDeviceDiscovery(() => {
 
 表示远端分布式设备支持的会话类型枚举。
 
-**系统能力：** SystemCapability.Multimedia.AVSession.Message
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
 
 **系统接口：** 该接口为系统接口。
 
@@ -2029,6 +2079,67 @@ avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
 });
 ```
 
+## avSession.startCasting
+
+startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise\<void>
+
+启动投播，支持携带投播服务需要的部分扩展信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 该接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填 | 说明                                  |
+| -------- | ------------------------------------- | ---- | ------------------------------------- |
+| session      | [SessionToken](#sessiontoken) | 是   | 会话令牌。SessionToken表示单个token。 |
+| device | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)                        | 是   | 设备相关信息。 |
+| extraInfo | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 否   | 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 6600101  | Session service exception. |
+| 6600108 | Device connecting failed.       |
+
+**示例：**
+
+```ts
+
+let sessionId = 'xxx'; // sessionId需要通过avSession.createAVSession创建会话后获取。
+let myToken: avSession.SessionToken = {
+  sessionId: sessionId,
+}
+let myExtraInfo: avSession.ExtraInfo = {
+  key: 'xxx'
+}
+avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
+  let castDevice: avSession.OutputDeviceInfo = device;
+  console.info(`on deviceAvailable: ${device} `);
+  avSession.startCasting(myToken, castDevice, myExtraInfo).then(() => {
+    console.info('Succeeded in starting casting.');
+  });
+});
+```
+
 ## avSession.stopCasting<sup>10+</sup>
 
 stopCasting(session: SessionToken, callback: AsyncCallback\<void>): void
@@ -2453,73 +2564,6 @@ media.createAVRecorder().then((avRecorder) => {
     }
   });
 })
-```
-
-### on('videoSizeChange')<sup>12+</sup>
-
-on(type: 'videoSizeChange', callback: (width:number, height:number) => void): void
-
-设置video尺寸更改监听事件。
-
-**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
-
-**系统接口：** 该接口为系统接口。
-
-**参数：**
-
-| 参数名   | 类型         | 必填 | 说明                                                         |
-| -------- | ------------------------------------------------------------ | ---- |---- |
-| type     | string      | 是   | 事件回调类型，支持事件'videoSizeChange'：当video尺寸更改时，触发该事件。 |
-| callback | (width:number, height:number) => void    | 是   | 回调函数，返回video的宽度和高度。     |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------- |
-| 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
-| 6600101  | Session service exception. |
-
-**示例：**
-
-```ts
-// 需先通过avSession.getAVCastController获取avCastController实例。
-avCastController.on('videoSizeChange', (width: number, height: number) => {
-  console.info(`width ：${width} `);
-  console.info(`height：${height} `);
-});
-```
-
-### off('videoSizeChange')<sup>12+</sup>
-
-off(type: 'videoSizeChange'): void
-
-取消设置video尺寸更改监听事件。
-
-**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
-
-**系统接口：** 该接口为系统接口。
-
-**参数：**
-
-| 参数名   | 类型     | 必填 | 说明      |
-| -------- | ------------------------------------------------------------ | ---- |---- |
-| type     | string  | 是   | 需要取消的监听事件类型，当前支持的事件类型为'videoSizeChange'。    |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------- |
-| 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
-| 6600101  | Session service exception. |
-
-**示例：**
-
-```ts
-avCastController.off('videoSizeChange');
 ```
 
 ## avSession.onActiveSessionChanged<sup>23+</sup>

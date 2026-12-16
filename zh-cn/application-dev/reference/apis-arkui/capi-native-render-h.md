@@ -2029,8 +2029,8 @@ ArkUI_Vector2PropertyHandle OH_ArkUI_RenderNodeUtils_CreateVector2Property(float
 **参数：**
 | 参数项 | 描述 |
 | -- | -- |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2052,8 +2052,8 @@ int32_t OH_ArkUI_RenderNodeUtils_SetVector2PropertyValue(ArkUI_Vector2PropertyHa
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_Vector2PropertyHandle](./capi-arkui-nativemodule-arkui-vector2propertyhandle.md) property | 二维向量属性。 |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2281,8 +2281,8 @@ ArkUI_Vector2AnimatablePropertyHandle OH_ArkUI_RenderNodeUtils_CreateVector2Anim
 **参数：**
 | 参数项 | 描述 |
 | -- | -- |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2304,8 +2304,8 @@ int32_t OH_ArkUI_RenderNodeUtils_SetVector2AnimatablePropertyValue(ArkUI_Vector2
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_Vector2AnimatablePropertyHandle](./capi-arkui-nativemodule-arkui-vector2animatablepropertyhandle.md) property | 可动画的二维向量属性。 |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -3282,8 +3282,8 @@ void OH_ArkUI_RenderNodeUtils_SetRectShapeOptionValue(ArkUI_RectShapeOption* opt
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_RectShapeOption](./capi-arkui-nativemodule-arkui-rectshapeoption.md)* option | 指向待配置矩形形状选项的指针。 |
-| float x | 矩形左上角的X坐标，用于确定左边界位置。 |
-| float y | 矩形左上角的Y坐标，用于确定上边界位置。 |
+| float x | 矩形左上角的X坐标，用于确定左边界位置，单位：px。 |
+| float y | 矩形左上角的Y坐标，用于确定上边界位置，单位：px。 |
 | float width | 矩形宽度，表示从X坐标起的水平跨度，用于确定右侧边界的位置，即矩形右下角的X坐标 = x + width。 |
 | float height | 矩形高度，表示从Y坐标起的垂直跨度，用于确定底部边界的位置，即矩形右下角的Y坐标 = y + height。 |
 
@@ -3302,8 +3302,8 @@ void OH_ArkUI_RenderNodeUtils_SetRoundRectShapeOptionValue(ArkUI_RoundRectShapeO
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_RoundRectShapeOption](./capi-arkui-nativemodule-arkui-roundrectshapeoption.md)* option | 指向待配置圆角矩形形状选项的指针。 |
-| float x | 矩形左上角的X坐标，用于确定左边界位置。 |
-| float y | 矩形左上角的Y坐标，用于确定上边界位置。 |
+| float x | 矩形左上角的X坐标，用于确定左边界位置，单位：px。 |
+| float y | 矩形左上角的Y坐标，用于确定上边界位置，单位：px。 |
 | float width | 矩形宽度，表示从X坐标起的水平跨度，用于确定右侧边界的位置，即矩形右下角的X坐标 = x + width。 |
 | float height | 矩形高度，表示从Y坐标起的垂直跨度，用于确定底部边界的位置，即矩形右下角的Y坐标 = y + height。 |
 

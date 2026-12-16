@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Overview of the positioning and features of the container class library: containers are implemented in a static language, do not support custom properties and methods, provide efficient data access performance, and are divided into linear containers and nonlinear containers, neither of which is thread-safe, helping developers select appropriate containers."
 keywords: [container class library, linear container, nonlinear container, data structure, high-performance access, static language implementation, container selection]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:31:51.571Z pushedAt=2026-11-12T03:22:24.554Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:48:39.299Z pushedAt=2026-12-11T07:45:07.147Z nl=1 -->
 
 The container class library is used to store elements of various data types and provides a series of methods for processing data. As a pure data structure container, it features efficient processing capabilities.
 

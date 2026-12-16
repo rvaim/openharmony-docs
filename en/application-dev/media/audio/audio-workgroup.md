@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use OH_AudioWorkgroup in C/C++ to create audio workgroups, add key threads, and periodically report runtime information to improve audio thread stability."
+keywords: [audio workgroup, OH_AudioWorkgroup, audio thread, audio performance, OH_AudioResourceManager]
+doctype: guide
+status: active
+---
 # Audio Workgroup Management
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ae0f76f239c21806b95d0f359f48114cf63a6fb3 translatedAt=2026-09-18T03:21:16.274Z pushedAt=2026-09-18T10:10:40.121Z -->
+<!-- md-trans-meta sourceCommit=aa03da414b58905cf7b433ba0beddb040bdaf8c1 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 The audio workgroup is a set of APIs that help the system identify critical audio threads within an app through tagging. By providing critical audio threads and workgroup runtime information, the system can improve the stability of audio thread execution.
 
@@ -77,3 +84,8 @@ OH_AudioWorkgroup_RemoveThread(grp, g_tokenId);
 OH_AudioResourceManager_ReleaseWorkgroup(resMgr, grp);
 grp = nullptr;
 ```
+
+## Related Resources
+
+- [Enhancing Audio Performance Experience](audio-performance.md)
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)

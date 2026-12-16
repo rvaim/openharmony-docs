@@ -5,7 +5,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=0b33afb3b0837f1e73762177d3d49fd25d98291f translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## When to Use

@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @zou_ye-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 - ArkTS API<!--multimodal-awareness-arkts-->
   - [@ohos.stationary (设备状态感知框架)](js-apis-stationary.md)

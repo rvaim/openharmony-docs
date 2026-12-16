@@ -109,6 +109,8 @@ getCdsmInfo(): CdsmInfo
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **返回值：** 
@@ -156,6 +158,8 @@ onCdsmInfoChange(callback: Callback&lt;CdsmInfo&gt;): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -188,7 +192,7 @@ try {
 
 offCdsmInfoChange(callback?: Callback&lt;CdsmInfo&gt;): void
 
-取消订阅远端设备合作设备集合信息变化事件。使用callback异步回调。
+取消订阅远端设备合作设备集合信息变化事件。
 
 **起始版本：** 26.0.0
 

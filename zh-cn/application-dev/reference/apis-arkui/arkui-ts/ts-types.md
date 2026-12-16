@@ -463,7 +463,7 @@ type LengthConstrain = { minLength: Length; maxLength: Length; }
 | -------------- | ---------------------- | --------| -----| ------------------------------ |
 | width          | [Length](#length)      | 否 | 否 | 目标元素的宽度。<br/>单位：vp |
 | height         | [Length](#length)      | 否 | 否 | 目标元素的高度。<br/>单位：vp |
-| position       | [Position](#position) | 否 | 否 | 目标元素左上角在以父元素为基准的[组件坐标系](../../../ui/arkui-glossary.md#组件坐标系)中的位置。            |
+| position       | [Position](#position) | 否 | 否 | 目标元素左上角在以父元素为基准的[组件坐标系](../../../ui/arkui-glossary.md#component-coordinate-system组件坐标系)中的位置。            |
 | globalPosition | [Position](#position) | 否 | 否 | 目标元素左上角在当前窗口坐标系中的位置。             |
 
 ## Position
