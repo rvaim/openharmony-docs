@@ -106,7 +106,7 @@ Timestamp:2025-05-17 19:17:07.000
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | name | const char* | 是 | 应用崩溃事件名称，此处为宏**EVENT_APP_CRASH**。 |
-| config | HiAppEvent_Config* | 是 | 应用崩溃事件配置参数，可使用[OH_HiAppEvent_SetConfigItem](../reference/apis-performance-analysis-kit/capi-hiappevent-h.md#oh_hiappevent_setconfigitem)函数设置config参数的配置项。 |
+| config | HiAppEvent_Config* | 是 | 应用崩溃事件配置参数，可使用[OH_HiAppEvent_SetConfigItem()](../reference/apis-performance-analysis-kit/capi-hiappevent-h.md#oh_hiappevent_setconfigitem)函数设置config参数的配置项。 |
 
 | 配置项名称 | 类型 | 必须配置 | 说明 |
 | --- | --- | --- | --- |
