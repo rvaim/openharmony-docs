@@ -9132,6 +9132,62 @@ Allows an application to enable the VoIP recording stream while another applicat
 
 **Valid since**: 26.0.0
 
+## ohos.permission.cli.POWER_MANAGER
+
+Allows an application to sleep or wake up a device via CLI commands.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+Allows a system application to set the power mode via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+ 	  
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+Allows a system application to obtain the battery capacity via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+Allows a system application to set the screen brightness via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.MULTI_SCREEN_MANAGER
 
 Allows a system application to manage the on/off states of multiple screens.
