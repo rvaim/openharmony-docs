@@ -7458,7 +7458,7 @@ Allows a system application to call the ExtensionAbility component of health dev
 
 **Certificate-based authorization**：true
 
-**Supported devices**：General
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
 
 **Since**：20
 
