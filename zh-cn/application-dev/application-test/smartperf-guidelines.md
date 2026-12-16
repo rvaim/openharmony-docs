@@ -1032,9 +1032,9 @@ SmartPerf Device是一款基于系统开发的性能功耗测试工具，操作�
 | 命令参数   |必选| 说明                   |
 | :-----|:-----| :--------------------- |
 | -editor|是|    场景化采集标识，后可添加参数配置项。         |
-| -responseTime|否|    响应时延。         |
-| -completeTime|否|    完成时延。         |
-| -fpsohtest|否|    validator用于获取fps，1秒采集一次，默认采集10次。       |
+| responseTime|否|    响应时延。         |
+| completeTime|否|    完成时延。         |
+| fpsohtest|否|    validator用于获取fps，1秒采集一次，默认采集10次。       |
 
 - 应用响应时延（命令仅支持RK）
 
