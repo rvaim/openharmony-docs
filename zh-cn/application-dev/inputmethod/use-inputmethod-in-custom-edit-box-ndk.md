@@ -46,7 +46,7 @@ libhilog_ndk.z.so
 
 ## 绑定输入法
 
-开发者需要在输入框获焦时，通过调用接口[OH_InputMethodController_Attach](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)绑定输入法，绑定成功后用户可以通过输入法输入文字。
+开发者需要在输入框获焦时，通过调用接口[OH_InputMethodController_Attach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)绑定输入法，绑定成功后用户可以通过输入法输入文字。
 
 1. 创建InputMethod_TextEditorProxy实例，示例代码如下所示：
 
@@ -66,7 +66,7 @@ libhilog_ndk.z.so
    ```
 
 
-3. 调用OH_InputMethodController_Attach发起绑定输入法服务，调用成功后，可以获取到用于和输入法交互的InputMethod_InputMethodProxy。示例代码如下所示：
+3. 调用[OH_InputMethodController_Attach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)发起绑定输入法服务，调用成功后，可以获取到用于和输入法交互的InputMethod_InputMethodProxy。示例代码如下所示：
 
    <!-- @[input_case_input_OH_InputMethodController_Attach](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/PreviewTextStyleJS/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -82,7 +82,7 @@ libhilog_ndk.z.so
 
 ## 显示/隐藏面板功能
 
-绑定成功后，调用OH_InputMethodProxy_ShowKeyboard显示键盘。本示例在ShowInputMethodKeyboard中检查代理是否存在，再调用显示接口：
+绑定成功后，调用[OH_InputMethodProxy_ShowKeyboard()](../reference/apis-ime-kit/capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard)显示键盘。本示例在ShowInputMethodKeyboard()中检查代理是否存在，再调用显示接口：
 
 <!-- @[preview_style_c_show_keyboard](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/PreviewTextStyleJS/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -91,7 +91,7 @@ const auto code = inputMethodProxy == nullptr ? IME_ERR_NULL_POINTER :
     OH_InputMethodProxy_ShowKeyboard(inputMethodProxy);
 ```
 
-解绑前，调用OH_InputMethodProxy_HideKeyboard隐藏键盘。本示例在ReleaseCEditor中调用：
+解绑前，调用[OH_InputMethodProxy_HideKeyboard()](../reference/apis-ime-kit/capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_hidekeyboard)隐藏键盘。本示例在ReleaseCEditor()中调用：
 
 <!-- @[preview_style_c_hide_keyboard](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/PreviewTextStyleJS/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -233,9 +233,9 @@ OH_InputMethodProxy_HideKeyboard(inputMethodProxy);
    }
    ```
 
-2. 在ConstructTextEditorProxy中，调用OH_TextEditorProxy_SetGetTextConfigFunc、OH_TextEditorProxy_SetInsertTextFunc等Set接口，将上述回调注册到[InputMethod_TextEditorProxy](../reference/apis-ime-kit/capi-inputmethod-inputmethod-texteditorproxy.md)。随后，AttachEditor调用[OH_InputMethodController_Attach](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)绑定输入法，框架通过已注册的回调传递请求或通知。回调注册代码如下；AttachEditor的调用顺序见[完整示例](#完整示例)的第二段代码。
+2. 在ConstructTextEditorProxy()中，调用OH_TextEditorProxy_SetGetTextConfigFunc()、OH_TextEditorProxy_SetInsertTextFunc()等Set接口，将上述回调注册到[InputMethod_TextEditorProxy](../reference/apis-ime-kit/capi-inputmethod-inputmethod-texteditorproxy.md)。随后，AttachEditor()调用[OH_InputMethodController_Attach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)绑定输入法，框架通过已注册的回调传递请求或通知。回调注册代码如下；AttachEditor()的调用顺序见[完整示例](#完整示例)的第二段代码。
 
-   这些设置函数将输入配置、文本插入与删除、光标查询等处理函数保存到textEditorProxy。预上屏相关设置检查返回值；样式回调设置后还会读取并核对函数指针。注册完成后再调用OH_InputMethodController_Attach绑定输入法。
+   这些设置函数将输入配置、文本插入与删除、光标查询等处理函数保存到textEditorProxy。预上屏相关设置检查返回值；样式回调设置后还会读取并核对函数指针。注册完成后再调用[OH_InputMethodController_Attach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)绑定输入法。
 
    <!-- @[input_case_input_ConstructTextEditorProxy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/PreviewTextStyleJS/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -278,7 +278,7 @@ OH_InputMethodProxy_HideKeyboard(inputMethodProxy);
 
 ## 解绑输入法
 
-当编辑框失焦，需要结束使用输入法，通过接口[OH_InputMethodController_Detach](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_detach)与输入法框架解绑。
+当编辑框失焦，需要结束使用输入法，通过接口[OH_InputMethodController_Detach()](../reference/apis-ime-kit/capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_detach)与输入法框架解绑。
 
 
    <!-- @[input_case_input_OH_InputMethodController_Detach](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/PreviewTextStyleJS/entry/src/main/cpp/napi_init.cpp) -->
