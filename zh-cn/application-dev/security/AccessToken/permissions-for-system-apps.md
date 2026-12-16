@@ -9820,6 +9820,34 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.CLUSTER_INFO_GET
+ 
+允许应用获取车机上的仪表信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+ 
+## ohos.permission.vehicle.CLUSTER_INFO_SET
+ 
+允许应用向车机仪表发送信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
 ## ohos.permission.vehicle.VEHICLE_POWER
 
 允许系统应用订阅和查询座舱电源状态。
