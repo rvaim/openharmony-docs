@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=a92c62906a53dbb211f0a7456ddb51494343703a translatedAt=2026-09-04T03:08:11.466Z pushedAt=2026-09-09T09:11:03.688Z -->
+<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-12-15T12:46:56.777Z pushedAt=2026-12-16T07:52:36.494Z nl=1 -->
 
 ```c
 typedef struct OH_UdsPixelMap OH_UdsPixelMap
