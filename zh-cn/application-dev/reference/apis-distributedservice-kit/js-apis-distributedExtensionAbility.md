@@ -101,7 +101,7 @@ Extension生命周期回调，在多设备限定协同场景下，协同方应�
 
 | 参数名    | 类型   | 必填 | 说明                                                                                                                                   |
 | --------- | ------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| wantParam | Record<string, Object> | 是   | 协同回调参数，键值对对象，携带调用方传输的协同相关数据。开发者可通过"ohos.extra.param.key.supportCollaborateIndex"和"CollaborationValues"等key值获取这些数据，以决定是否接受协同请求及处理协同逻辑，影响协同流程是否继续。 |
+| wantParam | Record<string, Object> | 是   | Want参数，仅支持**"ohos.extra.param.key.supportCollaborateIndex"**这一key。通过该key可获取调用方传递的数据，并进行相应处理。 |
 
 **返回值：**
 
@@ -112,18 +112,18 @@ Extension生命周期回调，在多设备限定协同场景下，协同方应�
 **示例**
 
 ```ts
-import { abilityConnectionManager, DistributedExtensionAbility } from '@kit.DistributedServiceKit';
+import { DistributedExtensionAbility } from '@kit.DistributedServiceKit';
 import { AbilityConstant } from '@kit.AbilityKit';
 
 export default class DistributedExtension extends DistributedExtensionAbility {
   onCollaborate(wantParam: Record<string, Object>) {
     console.info(`DistributedExtension onCollabRequest Accept to the result of Ability collaborate`);
-    const collaborationValues = wantParam["CollaborationValues"] as abilityConnectionManager.CollaborationValues;
-    if (!collaborationValues) {
-      console.error('Failed to get collaborationValues.');
+    const supportCollaborateIndex = wantParam["ohos.extra.param.key.supportCollaborateIndex"];
+    if (!supportCollaborateIndex) {
+      console.error('Failed to get supportCollaborateIndex.');
       return AbilityConstant.CollaborateResult.REJECT;
     }
-    console.info(`onCollab, collaborationValues: ${JSON.stringify(collaborationValues)}`);
+    console.info(`onCollab, supportCollaborateIndex: ${JSON.stringify(supportCollaborateIndex)}`);
     return AbilityConstant.CollaborateResult.ACCEPT;
   }
 }

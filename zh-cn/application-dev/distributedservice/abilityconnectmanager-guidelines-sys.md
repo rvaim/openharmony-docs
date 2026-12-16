@@ -112,7 +112,7 @@ hidumper -s 4700 -a "buscenter -l remote_device_info"
 | on(type:&nbsp;'connect'&nbsp;\| &nbsp;'disconnect'&nbsp;\| &nbsp;'receiveMessage'&nbsp;\| &nbsp;'receiveData',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp;Callback&lt;EventCallbackInfo&gt;):&nbsp;void | 监听connect/disconnect/receiveMessage/receiveData事件。 |
 | off(type:&nbsp;'connect'&nbsp;\| &nbsp;'disconnect'&nbsp;\| &nbsp;'receiveMessage'&nbsp;\| &nbsp;'receiveData',&nbsp;sessionId:&nbsp;number,&nbsp;callback?:&nbsp;Callback&lt;EventCallbackInfo&gt;):&nbsp;void | 取消connect/disconnect/receiveMessage/receiveData事件的监听。 |
 | sendMessage(sessionId:&nbsp;number,&nbsp;msg:&nbsp;string):&nbsp;Promise&lt;void&gt;; | 发送文本信息。 |
-|<!--DelRow--> sendData(sessionId:&nbsp;number,&nbsp;data:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;; | 发送字节流（仅支持系统应用调用）。 |
+|<!--DelRow--> sendData(sessionId:&nbsp;number,&nbsp;data:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;; | 发送字节流。 |
 |<!--DelRow--> sendImage(sessionId:&nbsp;number,&nbsp;image:&nbsp;image.PixelMap):&nbsp;Promise&lt;void&gt;; | 发送图片（仅支持系统应用调用）。 |
 |<!--DelRow--> createStream(sessionId:&nbsp;number,&nbsp;param:&nbsp;StreamParam):&nbsp;Promise&lt;number&gt;; | 创建传输流（仅支持系统应用调用）。 |
 |<!--DelRow--> destroyStream(sessionId:&nbsp;number):&nbsp;void; | 关闭传输流（仅支持系统应用调用）。 |
@@ -150,7 +150,6 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 let dmClass: distributedDeviceManager.DeviceManager;
 
 function initDmClass(): void {
-  // 其中createDeviceManager接口为系统API
   try {
     dmClass = distributedDeviceManager.createDeviceManager('com.example.remotephotodemo');
   } catch (err) {
@@ -207,7 +206,7 @@ function getRemoteDeviceId(): string | undefined {
     let context = this.getUIContext().getHostContext();
     try {
       this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-      hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
+      hilog.info(0x0000, 'testTag', 'createSession sessionId is %{public}s', `${this.sessionId}`);
       abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
         if (!connectResult.isConnected) {
           hilog.error(0x0000, 'testTag', 'connect failed');
@@ -217,7 +216,7 @@ function getRemoteDeviceId(): string | undefined {
         hilog.error(0x0000, 'testTag', 'connect failed');
       })
     } catch (error) {
-      hilog.error(0x0000, 'testTag', error);
+      hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', `${error}`);
     }
   }
 ```
@@ -262,7 +261,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
   try {
     sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', this.context, peerInfo, options);
   } catch (error) {
-    console.error(error);
+    console.error(TAG + 'createSession failed: ' + error);
   }
   return sessionId;
 }
@@ -312,13 +311,13 @@ registerSessionEvent(sessionId: number) {
   abilityConnectionManager.sendMessage(this.sessionId, "message send success").then(() => {
     hilog.info(0x0000, 'testTag', "sendMessage success");
   }).catch(() => {
-    hilog.error(0x0000, 'testTag', "connect failed");
+    hilog.error(0x0000, 'testTag', "sendMessage failed");
   })
   ```
 
 **2.发送字节流数据**
 
-应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据（仅支持系统应用调用）。
+应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据。
 
   ```ts
   import { abilityConnectionManager } from '@kit.DistributedServiceKit';
@@ -390,7 +389,7 @@ registerSessionEvent(sessionId: number) {
       format: 1
     }
     let surfaceId = abilityConnectionManager.getSurfaceId(streamId, surfaceParam);
-    hilog.info(0x0000, 'testTag', 'surfaceId is'+surfaceId);
+    hilog.info(0x0000, 'testTag', 'surfaceId is ' + surfaceId);
     AppStorage.setOrCreate<string>('surfaceId', surfaceId);
     abilityConnectionManager.startStream(streamId);
   })

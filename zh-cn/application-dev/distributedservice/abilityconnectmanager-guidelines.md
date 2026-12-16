@@ -142,7 +142,6 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 let dmClass: distributedDeviceManager.DeviceManager;
 
 function initDmClass(): void {
-  // 其中createDeviceManager接口为系统API
   try {
     dmClass = distributedDeviceManager.createDeviceManager('com.example.remotephotodemo');
   } catch (err) {
@@ -199,7 +198,7 @@ createSession(): void {
   let context = this.getUIContext().getHostContext();
   try {
     this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-    hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
+    hilog.info(0x0000, 'testTag', 'createSession sessionId is %{public}s', `${this.sessionId}`);
     abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
       if (!connectResult.isConnected) {
         hilog.error(0x0000, 'testTag', 'connect failed');
@@ -209,7 +208,7 @@ createSession(): void {
       hilog.error(0x0000, 'testTag', 'connect failed');
     })
   } catch (error) {
-    hilog.error(0x0000, 'testTag', error);
+    hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', `${error}`);
   }
 }
 ```
@@ -254,7 +253,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
   try {
     sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', this.context, peerInfo, options);
   } catch (error) {
-    console.error(error);
+    console.error(TAG + 'createSession failed: ' + error);
   }
   return sessionId;
 }
