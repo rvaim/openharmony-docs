@@ -537,7 +537,7 @@ if (resultSet != undefined) {
 
 ### getRows
 
-getRows(maxCount: number): Promise&lt;ValuesBucket[]&gt;
+getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 获取指定行中所有列的值，使用Promise异步回调。调用getRows后，结果集的当前行会自动移动到已获取的最后一行的下一行。
 
@@ -548,6 +548,7 @@ getRows(maxCount: number): Promise&lt;ValuesBucket[]&gt;
 | **参数名** | **类型** | **必填** | 说明 |
 | ---------- | -------- | -------- | -------- |
 | maxCount | number | 是 | 正整数，指定需要获取的最大行数。 |
+| position | number | 否 | 非负整数，指定获取数据的起始位置。不填时从当前行开始获取。 |
 
 **返回值：**
 
