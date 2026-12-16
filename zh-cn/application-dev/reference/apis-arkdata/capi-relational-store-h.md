@@ -1077,7 +1077,7 @@ int OH_Rdb_Insert(OH_Rdb_Store *store, const char *table, OH_VBucket *valuesBuck
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 如果插入成功，返回rowID，否则返回的结果小于0。<br>RDB_ERR表示插入失败。该错误码为通用失败错误码，目标表不存在、违反表约束（如唯一约束、非空约束冲突）、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>RDB_E_INVALID_ARGS表示无效参数。<br>约束冲突、数据库已关闭等失败场景，可通过[OH_Rdb_BatchInsert()](#oh_rdb_batchinsert)或[OH_Rdb_InsertWithConflictResolution()](#oh_rdb_insertwithconflictresolution)返回的RDB_E_SQLITE_CONSTRAINT、RDB_E_ALREADY_CLOSED等细粒度错误码区分；表不存在等SQL错误仅可通过[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR区分。 |
+| int | 如果插入成功，返回rowID，否则返回的结果小于0。<br>当插入失败时，返回RDB_ERR。该错误码为通用失败错误码，目标表不存在、违反表约束（如唯一约束、非空约束冲突）、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>约束冲突、数据库已关闭等失败场景，可通过[OH_Rdb_BatchInsert()](#oh_rdb_batchinsert)或[OH_Rdb_InsertWithConflictResolution()](#oh_rdb_insertwithconflictresolution)返回的RDB_E_SQLITE_CONSTRAINT、RDB_E_ALREADY_CLOSED等细粒度错误码区分；表不存在等SQL错误仅可通过[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR区分。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1114,7 +1114,7 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行结果。<br>返回RDB_OK表示执行成功。<br>返回RDB_E_ERROR表示数据库常见错误，目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景均返回该错误码，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR。<br>返回RDB_E_INVALID_ARGS表示输入参数无效。<br>返回RDB_E_ALREADY_CLOSED表示数据库已关闭。<br>返回RDB_E_WAL_SIZE_OVER_LIMIT表示WAL文件大小超过默认限制。<br>返回RDB_E_SQLITE_FULL表示SQLite错误：数据库已满。<br>返回RDB_E_SQLITE_CORRUPT表示数据库已损坏。<br>返回RDB_E_SQLITE_PERM表示SQLite错误：访问权限被拒绝。<br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。<br>返回RDB_E_SQLITE_LOCKED表示SQLite错误：数据库中的表被锁定。<br>返回RDB_E_SQLITE_NOMEM表示SQLite错误：数据库内存不足。<br>返回RDB_E_SQLITE_READONLY表示SQLite错误：尝试写入只读数据库。<br>返回RDB_E_SQLITE_IOERR表示SQLite错误：磁盘I/O错误。<br>返回RDB_E_SQLITE_TOO_BIG表示SQLite错误：TEXT或BLOB超出大小限制。<br>返回RDB_E_SQLITE_MISMATCH表示SQLite错误：数据类型不匹配。<br>返回RDB_E_SQLITE_CONSTRAINT表示SQLite错误：违反约束导致操作中止。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当出现数据库常见错误，如目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景时，返回RDB_E_ERROR，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR。<br>当输入参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已关闭时，返回RDB_E_ALREADY_CLOSED。<br>当WAL文件大小超过默认限制时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当数据库已满时，返回RDB_E_SQLITE_FULL。<br>当数据库损坏时，返回RDB_E_SQLITE_CORRUPT。<br>当访问权限被拒绝时，返回RDB_E_SQLITE_PERM。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当数据库内存不足时，返回RDB_E_SQLITE_NOMEM。<br>当尝试写入只读数据库时，返回RDB_E_SQLITE_READONLY。<br>当发生磁盘I/O错误时，返回RDB_E_SQLITE_IOERR。<br>当TEXT或BLOB超出大小限制时，返回RDB_E_SQLITE_TOO_BIG。<br>当数据类型不匹配时，返回RDB_E_SQLITE_MISMATCH。<br>当违反约束导致操作中止时，返回RDB_E_SQLITE_CONSTRAINT。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 ### OH_Rdb_BatchInsert()
 
@@ -1132,10 +1132,6 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 
 请确保在调用接口时遵守此限制，以避免因参数数量过多而导致错误。
 
-本接口在执行时才从rows中读取各行（[OH_VBucket](capi-rdb-oh-vbucket.md)）的数据，行数据的所有权与生命周期由调用者负责，各行须在本接口执行完成前保持有效。
-
-若某行在通过[OH_VBuckets_PutRow()](capi-oh-data-values-buckets-h.md#oh_vbuckets_putrow)添加后、本接口调用前已被销毁（已调用row的[destroy()](capi-rdb-oh-vbucket.md#destroy)方法），本接口仍会返回成功，但该行数据不会被插入（数据静默丢失），该场景不属于接口缺陷。正确做法：先完成批量插入，再逐行销毁各行，最后调用[OH_VBuckets_Destroy()](capi-oh-data-values-buckets-h.md#oh_vbuckets_destroy)销毁rows。
-
 **起始版本：** 18
 
 
@@ -1145,7 +1141,7 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 |------------------------------------------------------------------------------------| -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) *store                                        | 指向[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)实例的指针。 |
 | const char *table                                                                 |  表示要插入数据的目标表名。 |
-| const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。<br>行数据的所有权由调用者负责，各行须在本接口执行完成前保持有效。 |
+| const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。<br>本接口执行时才读取各行数据，调用者须保证各行在本接口执行完成前保持有效；若某行通过[OH_VBuckets_PutRow()](capi-oh-data-values-buckets-h.md#oh_vbuckets_putrow)添加后、本接口调用前被销毁，本接口仍会返回成功，但该行数据不会被插入。 |
 | [Rdb_ConflictResolution](capi-oh-rdb-types-h.md#rdb_conflictresolution) resolution | 表示发生冲突时的解决策略。 |
 | int64_t *changes                                                                   | 输出参数，表示插入成功的次数。 |
 
@@ -1153,7 +1149,7 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行结果。<br>返回RDB_OK表示成功。<br>返回RDB_E_ERROR表示数据库常见错误，目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景均返回该错误码，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR。<br>返回RDB_E_INVALID_ARGS表示无效参数。<br>返回RDB_E_ALREADY_CLOSED表示数据库已经关闭。<br>返回RDB_E_WAL_SIZE_OVER_LIMIT表示WAL日志文件大小超过默认值。<br>返回RDB_E_SQLITE_FULL表示SQLite错误码：数据库已满。<br>返回RDB_E_SQLITE_CORRUPT表示数据库损坏。<br>返回RDB_E_SQLITE_PERM表示SQLite错误码：访问权限被拒绝。<br>返回RDB_E_SQLITE_BUSY表示SQLite错误码：数据库文件被锁定。<br>返回RDB_E_SQLITE_LOCKED表示SQLite错误码：数据库中的表被锁定。<br>返回RDB_E_SQLITE_NOMEM表示SQLite错误码：数据库内存不足。<br>返回RDB_E_SQLITE_READONLY表示SQLite错误码：尝试写入只读数据库。<br>返回RDB_E_SQLITE_IOERR表示SQLite错误码：磁盘I/O错误。<br>返回RDB_E_SQLITE_TOO_BIG表示SQLite错误码：TEXT或BLOB超出大小限制。<br>返回RDB_E_SQLITE_MISMATCH表示SQLite错误码：数据类型不匹配。<br>返回RDB_E_SQLITE_CONSTRAINT表示SQLite错误码：SQLite约束。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当出现数据库常见错误，如目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景时，返回RDB_E_ERROR，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)返回的RDB_E_SQLITE_ERROR。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已经关闭时，返回RDB_E_ALREADY_CLOSED。<br>当WAL日志文件大小超过默认值时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当数据库已满时，返回RDB_E_SQLITE_FULL。<br>当数据库损坏时，返回RDB_E_SQLITE_CORRUPT。<br>当访问权限被拒绝时，返回RDB_E_SQLITE_PERM。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当数据库内存不足时，返回RDB_E_SQLITE_NOMEM。<br>当尝试写入只读数据库时，返回RDB_E_SQLITE_READONLY。<br>当发生磁盘I/O错误时，返回RDB_E_SQLITE_IOERR。<br>当TEXT或BLOB超出大小限制时，返回RDB_E_SQLITE_TOO_BIG。<br>当数据类型不匹配时，返回RDB_E_SQLITE_MISMATCH。<br>当违反约束导致操作中止时，返回RDB_E_SQLITE_CONSTRAINT。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 ### OH_Rdb_Update()
 
@@ -1180,7 +1176,7 @@ int OH_Rdb_Update(OH_Rdb_Store *store, OH_VBucket *valuesBucket, OH_Predicates *
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 如果更新成功，返回更新的行数，否则返回的结果小于0。<br>RDB_ERR表示更新失败。该错误码为通用失败错误码，目标表不存在、违反表约束（如唯一约束、非空约束冲突）、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>RDB_E_INVALID_ARGS表示无效参数。<br>约束冲突、数据库已关闭等失败场景，可通过[OH_Rdb_UpdateWithConflictResolution()](#oh_rdb_updatewithconflictresolution)返回的RDB_E_SQLITE_CONSTRAINT、RDB_E_ALREADY_CLOSED等细粒度错误码区分；表不存在等SQL错误仅可通过[OH_Rdb_UpdateWithReturning()](#oh_rdb_updatewithreturning)返回的RDB_E_SQLITE_ERROR区分。 |
+| int | 如果更新成功，返回更新的行数，否则返回的结果小于0。<br>当更新失败时，返回RDB_ERR。该错误码为通用失败错误码，目标表不存在、违反表约束（如唯一约束、非空约束冲突）、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>约束冲突、数据库已关闭等失败场景，可通过[OH_Rdb_UpdateWithConflictResolution()](#oh_rdb_updatewithconflictresolution)返回的RDB_E_SQLITE_CONSTRAINT、RDB_E_ALREADY_CLOSED等细粒度错误码区分；表不存在等SQL错误仅可通过[OH_Rdb_UpdateWithReturning()](#oh_rdb_updatewithreturning)返回的RDB_E_SQLITE_ERROR区分。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1219,7 +1215,7 @@ int OH_Rdb_UpdateWithConflictResolution(OH_Rdb_Store *store, OH_VBucket *row, OH
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行结果。<br>返回RDB_OK表示执行成功。<br>返回RDB_E_ERROR 表示数据库常见错误，目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景均返回该错误码，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_UpdateWithReturning()](#oh_rdb_updatewithreturning)返回的RDB_E_SQLITE_ERROR。<br>返回RDB_E_INVALID_ARGS表示输入参数无效。<br>返回RDB_E_ALREADY_CLOSED表示数据库已关闭。<br>返回RDB_E_WAL_SIZE_OVER_LIMIT表示WAL文件大小超过默认限制。<br>返回RDB_E_SQLITE_FULL表示SQLite错误：数据库已满。<br>返回RDB_E_SQLITE_CORRUPT表示数据库已损坏。<br>返回RDB_E_SQLITE_PERM表示SQLite错误：访问权限被拒绝。<br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。<br>返回RDB_E_SQLITE_LOCKED表示SQLite错误：数据库中的表被锁定。<br>返回RDB_E_SQLITE_NOMEM表示SQLite错误：数据库内存不足。<br>返回RDB_E_SQLITE_READONLY表示SQLite错误：尝试写入只读数据库。<br>返回RDB_E_SQLITE_IOERR表示SQLite错误：磁盘I/O错误。<br>返回RDB_E_SQLITE_TOO_BIG表示SQLite错误：TEXT或BLOB超出大小限制。<br>返回RDB_E_SQLITE_MISMATCH表示SQLite错误：数据类型不匹配。<br>返回RDB_E_SQLITE_CONSTRAINT表示SQLite错误：违反约束导致操作中止。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当出现数据库常见错误，如目标表不存在等SQL语法类错误以及其余未单独定义错误码的失败场景时，返回RDB_E_ERROR，无法通过错误码进一步区分；如需区分表不存在等SQL错误，可使用[OH_Rdb_UpdateWithReturning()](#oh_rdb_updatewithreturning)返回的RDB_E_SQLITE_ERROR。<br>当输入参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已关闭时，返回RDB_E_ALREADY_CLOSED。<br>当WAL文件大小超过默认限制时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当数据库已满时，返回RDB_E_SQLITE_FULL。<br>当数据库损坏时，返回RDB_E_SQLITE_CORRUPT。<br>当访问权限被拒绝时，返回RDB_E_SQLITE_PERM。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当数据库内存不足时，返回RDB_E_SQLITE_NOMEM。<br>当尝试写入只读数据库时，返回RDB_E_SQLITE_READONLY。<br>当发生磁盘I/O错误时，返回RDB_E_SQLITE_IOERR。<br>当TEXT或BLOB超出大小限制时，返回RDB_E_SQLITE_TOO_BIG。<br>当数据类型不匹配时，返回RDB_E_SQLITE_MISMATCH。<br>当违反约束导致操作中止时，返回RDB_E_SQLITE_CONSTRAINT。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 ### OH_Rdb_Delete()
 
@@ -1245,7 +1241,7 @@ int OH_Rdb_Delete(OH_Rdb_Store *store, OH_Predicates *predicates)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 如果删除成功，返回删除的行数；如果失败，则返回的结果小于0。<br>RDB_ERR表示删除失败。该错误码为通用失败错误码，目标表不存在、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>RDB_E_INVALID_ARGS表示无效参数。<br>表不存在等SQL错误可通过[OH_Rdb_DeleteWithReturning()](#oh_rdb_deletewithreturning)返回的RDB_E_SQLITE_ERROR区分。 |
+| int | 如果删除成功，返回删除的行数；如果失败，则返回的结果小于0。<br>当删除失败时，返回RDB_ERR。该错误码为通用失败错误码，目标表不存在、数据库已关闭等多种失败场景均返回该错误码，本接口无法通过返回值区分具体失败原因。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>表不存在等SQL错误可通过[OH_Rdb_DeleteWithReturning()](#oh_rdb_deletewithreturning)返回的RDB_E_SQLITE_ERROR区分。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1474,7 +1470,7 @@ int OH_Rdb_BeginTransaction(OH_Rdb_Store *store)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回操作是否成功，出错时返回对应的错误码。<br>RDB_OK 表示成功。<br>RDB_E_INVALID_ARGS 表示无效参数。<br>RDB_E_NOT_SUPPORTED 表示数据库只读或为向量数据库，不支持事务。<br>RDB_E_WAL_SIZE_OVER_LIMIT 表示WAL文件大小超过默认限制。<br>RDB_E_ERROR 表示数据库常见错误。详细信息请参阅[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当WAL文件大小超过默认限制时，返回RDB_E_WAL_SIZE_OVER_LIMIT。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1503,7 +1499,7 @@ int OH_Rdb_RollBack(OH_Rdb_Store *store)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回操作是否成功，出错时返回对应的错误码。<br>RDB_OK 表示成功。<br>RDB_E_INVALID_ARGS 表示无效参数。<br>RDB_E_NO_TRANSACTION_IN_SESSION 表示当前没有开启的事务。<br>RDB_E_NOT_SUPPORTED 表示数据库只读或为向量数据库，不支持事务。<br>RDB_E_ERROR 表示数据库常见错误。详细信息请参阅[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当当前没有开启的事务时，返回RDB_E_NO_TRANSACTION_IN_SESSION。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
@@ -1534,7 +1530,7 @@ int OH_Rdb_Commit(OH_Rdb_Store *store)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回操作是否成功，出错时返回对应的错误码。<br>RDB_OK 表示成功。<br>RDB_E_INVALID_ARGS 表示无效参数。<br>RDB_E_NOT_SUPPORTED 表示数据库只读或为向量数据库，不支持事务。<br>RDB_E_ERROR 表示数据库常见错误。详细信息请参阅[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0）。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库只读或为向量数据库，不支持事务时，返回RDB_E_NOT_SUPPORTED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 **参考：**
 
