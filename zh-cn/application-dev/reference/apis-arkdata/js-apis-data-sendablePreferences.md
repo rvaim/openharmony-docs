@@ -888,7 +888,7 @@ on(type: 'change', callback: Callback&lt;string&gt;): void
 > - on('dataChange')：精确订阅指定Key的变化，适合关注特定数据场景，可回调返回具体值。
 > 
 > **选取建议：** 需要监听所有数据变更时使用on('change')；需要精确知道特定Key变化并获取新值时使用on('dataChange')。
-
+>
   > **说明：**
   >
   > 当调用[removePreferencesFromCache](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
