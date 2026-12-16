@@ -15,7 +15,7 @@
 
 ## 采集范围
 
-应用可以单独采集Image、Text、Button等组件的图片，也可以采集Row、Column等容器组件的整体截图。目标组件无需处于可见状态。单次请求可传入1到20个互不重复的节点ID，结果集合中每个ID对应一个结果项。
+应用可以单独采集Image、Text、Button等组件的图片，也可以采集Row、Column等容器组件的整体截图。目标组件不必处于可见状态。单次请求可以传入1到20个互不重复的节点ID；结果集合中每个ID对应一个结果项。
 
 框架默认截取目标节点边界内的渲染内容。对于Image和ImageSpan，框架优先获取源图。下表列出常见组件的采集内容。
 
@@ -28,9 +28,9 @@
 
 ### 常见采集场景
 
-- 当Column中包含一个Text和两个Image时，要获取**图文组合的整体截图**，请传入Column的节点ID。要分别获取两张图片，请传入两个Image的节点ID。
-- 当Text中包含多个[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)时，要获取**整段文字的截图**，请传入Text的节点ID。
-- 使用[ForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-foreach.md)生成列表项时，要截取**列表当前显示的内容**，请传入列表容器的节点ID。要单独截取某一项，请传入该列表项的节点ID。
+- 当Column中包含一个Text和两个Image时，要获取图文组合的整体截图，请传入Column的节点ID。要分别获取两张图片，请传入两个Image的节点ID。
+- 当Text中包含多个[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)时，要获取整段文字的截图，请传入Text的节点ID。
+- 使用[ForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-foreach.md)生成列表项时，要截取列表当前显示的内容，请传入列表容器的节点ID。要单独截取某一项，请传入该列表项的节点ID。
 
 > **说明：**
 >

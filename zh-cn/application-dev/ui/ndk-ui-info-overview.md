@@ -37,7 +37,7 @@ UI信息采集和交互注入提供如下场景开发指导，建议先了解数
 ![推荐先监听页面变化或全局手势，收到目标事件后采集UI信息，再按需注入命令](figures/ndk-ui-info-overview-flow.png)
 
 - 获取上下文句柄：Native侧可以调用[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换ArkTS页面传入的UIContext，也可以调用[OH_ArkUI_GetContextByNode](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_getcontextbynode)从已挂载到目标页面的节点获取上下文句柄。
-- 监听事件：可根据业务需要选择[监听页面变化事件](ndk-ui-content-change-event.md)或[监听全局手势](ndk-sense-gestures-and-events.md)。事件JSON仅在回调期间有效，如需保留，请在回调内进行拷贝。持续监听时无需重复注册，不再需要接收事件时注销对应的监听。
+- 监听事件：可根据业务需要选择[监听页面变化事件](ndk-ui-content-change-event.md)或[监听全局手势](ndk-sense-gestures-and-events.md)。事件JSON仅在回调期间有效；如需保留，请在回调内进行拷贝。持续监听时无需重复注册，不再需要接收事件时注销对应的监听。
 - 采集节点图片或注入控件命令：需要指定整数节点ID。例如，设置输入框文本时，可以在控件树采集结果中按组件标识`compid`找到输入框，读取其`$ID`字段，再用该ID向输入框注入[setText](ndk-ui-appendix.md#settext)命令，并在完成回调中检查执行结果。如果已持有目标节点句柄，可以调用[OH_ArkUI_NodeUtils_GetNodeUniqueId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodeuniqueid)直接获取节点ID，跳过控件树采集。
 
 接口和回调类型的详细说明见[ui_info_collection.h](../reference/apis-arkui/capi-ui-info-collection-h.md)、[ui_json_wrapper.h](../reference/apis-arkui/capi-ui-json-wrapper-h.md)和[ui_event_injection.h](../reference/apis-arkui/capi-ui-event-injection-h.md)。
