@@ -57,7 +57,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 >
 > 推荐用户显式调用OH_AVScreenCapture_StrategyForPickerPopUp()控制是否弹出屏幕捕获Picker。
 >
-> 从API版本26.0.1开始，当录屏模式为[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN时，无论OH_AVScreenCapture_StrategyForPickerPopUp()设置为任何值，都不会弹出Picker。
+> 从API版本26.0.1开始，当录屏模式为[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN时，无论OH_AVScreenCapture_StrategyForPickerPopUp设置为任何值，都不会弹出Picker。
 
 ### 弹出隐私保护弹窗
 

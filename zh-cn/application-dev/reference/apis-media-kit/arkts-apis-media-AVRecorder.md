@@ -50,7 +50,7 @@ prepare(config: AVRecorderConfig, callback: AsyncCallback\<void>): void
 | 参数名   | 类型                                   | 必填 | 说明                                  |
 | -------- | -------------------------------------- | ---- | ------------------------------------- |
 | config   | [AVRecorderConfig](arkts-apis-media-i.md#avrecorderconfig9) | 是   | 配置音视频录制的相关参数。音频录制时需设置audioSourceType，视频录制时需设置videoSourceType。 |
-| callback | AsyncCallback\<void>                   | 是   | 回调函数。当prepare()接口成功，err为undefined，否则为错误对象。 |
+| callback | AsyncCallback\<void>                   | 是   | 回调函数。当prepare接口成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -722,7 +722,7 @@ stop(callback: AsyncCallback\<void>): void
 
 停止录制。使用callback异步回调。
 
-必须在[start()](#start9)或[pause()](#pause9)之后调用，调用成功后进入stopped状态。当prepare()配置中将FileGenerationMode设置为系统创建媒体文件模式时，本接口调用结束后会触发[on('photoAssetAvailable')](#onphotoassetavailable12)回调。
+必须在[start()](#start9)或[pause()](#pause9)之后调用，调用成功后进入stopped状态。当prepare配置中将FileGenerationMode设置为系统创建媒体文件模式时，本接口调用结束后会触发[on('photoAssetAvailable')](#onphotoassetavailable12)回调。
 
 纯音频录制时，需要重新调用[prepare()](#prepare9)接口才能重新录制；纯视频录制、音视频录制时，需要重新调用[prepare()](#prepare9)和[getInputSurface()](#getinputsurface9)接口才能重新录制。
 
@@ -764,7 +764,7 @@ stop(): Promise\<void>
 
 停止录制。使用Promise异步回调。
 
-必须在[start()](#start9-1)或[pause()](#pause9-1)之后调用，调用成功后进入stopped状态。当prepare()配置中将FileGenerationMode设置为系统创建媒体文件模式时，本接口调用结束后会触发[on('photoAssetAvailable')](#onphotoassetavailable12)回调。
+必须在[start()](#start9-1)或[pause()](#pause9-1)之后调用，调用成功后进入stopped状态。当prepare配置中将FileGenerationMode设置为系统创建媒体文件模式时，本接口调用结束后会触发[on('photoAssetAvailable')](#onphotoassetavailable12)回调。
 
 纯音频录制时，需要重新调用[prepare()](#prepare9-1)接口才能重新录制；纯视频录制、音视频录制时，需要重新调用[prepare()](#prepare9-1)和[getInputSurface()](#getinputsurface9-1)接口才能重新录制。
 
@@ -1513,7 +1513,7 @@ on(type: 'photoAssetAvailable', callback: Callback\<photoAccessHelper.PhotoAsset
 | 参数名   | 类型     | 必填 | 说明                                                         |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
 | type     | string   | 是   |媒体资源创建完成的回调类型，支持的事件：'photoAssetAvailable'。 |
-| callback | Callback\<[photoAccessHelper.PhotoAsset](../apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAsset.md)> | 是 | 回调函数，用于接收系统创建的资源文件对应的PhotoAsset对象。需在prepare()配置中将FileGenerationMode设置为系统创建媒体文件模式，stop()结束后才会触发此回调。 |
+| callback | Callback\<[photoAccessHelper.PhotoAsset](../apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAsset.md)> | 是 | 回调函数，用于接收系统创建的资源文件对应的PhotoAsset对象。需在prepare配置中将FileGenerationMode设置为系统创建媒体文件模式，stop结束后才会触发此回调。 |
 
 **错误码：**
 

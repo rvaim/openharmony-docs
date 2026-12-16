@@ -26,7 +26,7 @@
 
 | 名称 | typedef关键字 | 描述 | 
 | -- | -- | -- | 
-| [AVPlayerCallback](capi-avplayer-avplayercallback.md) | AVPlayerCallback | 包含了[OH_AVPlayerOnInfo()](#oh_avplayeroninfo)和[OH_AVPlayerOnError()](#oh_avplayeronerror)回调函数指针的集合。<br>应用需通过OH_AVPlayer_SetPlayerCallback()方法将此结构体注册到OH_AVPlayer实例中，并处理回调上报的信息，以保证AVPlayer的正常运行。 |
+| [AVPlayerCallback](capi-avplayer-avplayercallback.md) | AVPlayerCallback | 包含了[OH_AVPlayerOnInfo()](#oh_avplayeroninfo)和[OH_AVPlayerOnError()](#oh_avplayeronerror)回调函数指针的集合。<br>应用需通过OH_AVPlayer_SetPlayerCallback方法将此结构体注册到OH_AVPlayer实例中，并处理回调上报的信息，以保证AVPlayer的正常运行。 |
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) | OH_AVPlayer | 初始化AVPlayer。 | 
 | [OH_AVSeiMessageArray](./capi-avplayer-oh-avseimessagearray.md) | OH_AVSeiMessageArray | SEI消息数组。 | 
 | [OH_AVPlaybackStrategy](capi-avplayer-oh-avplaybackstrategy.md) | OH_AVPlaybackStrategy | 音视频播放策略的结构体类型。 |
@@ -38,7 +38,7 @@
 | [AVPlayerState](#avplayerstate) | AVPlayerState | 播放状态。 |
 | [AVPlayerSeekMode](#avplayerseekmode) | AVPlayerSeekMode | 跳转模式。 |
 | [AVPlaybackSpeed](#avplaybackspeed) | AVPlaybackSpeed | 播放速度。 |
-| [AVPlayerOnInfoType](#avplayeroninfotype) | AVPlayerOnInfoType | OnInfo类型，用于表示收到的播放器信息类型。<br>可用于OH_AVPlayerOnInfoCallback()和OH_AVPlayerOnInfo()（已废弃）。<br>从API版本12开始，推荐使用[OH_AVPlayerOnInfoCallback()](#oh_avplayeroninfocallback)。不同的OnInfo类型可获取不同信息（infoBody），infoBody中包含key-value关系表，详见下述枚举值表。<br>针对API版本11的开发者，需要使用旧接口。已废弃接口OH_AVPlayerOnInfo()的使用方法，参见[OH_AVPlayerOnInfo()](#oh_avplayeroninfo)。 |
+| [AVPlayerOnInfoType](#avplayeroninfotype) | AVPlayerOnInfoType | OnInfo类型，用于表示收到的播放器信息类型。<br>可用于OH_AVPlayerOnInfoCallback和OH_AVPlayerOnInfo（已废弃）。<br>从API版本12开始，推荐使用[OH_AVPlayerOnInfoCallback()](#oh_avplayeroninfocallback)。不同的OnInfo类型可获取不同信息（infoBody），infoBody中包含key-value关系表，详见下述枚举值表。<br>针对API版本11的开发者，需要使用旧接口。已废弃接口OH_AVPlayerOnInfo的使用方法，参见[OH_AVPlayerOnInfo()](#oh_avplayeroninfo)。 |
 | [AVPlayerBufferingType](#avplayerbufferingtype) | AVPlayerBufferingType | 播放缓冲消息类型。 |
 | [AVPlayerTrackSwitchMode](#avplayertrackswitchmode) | AVPlayerTrackSwitchMode | 枚举轨道切换模式。 |
 | [OH_VideoOutputResult](#oh_videooutputresult) | OH_VideoOutputResult | 视频输出结果。 |
@@ -48,11 +48,11 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [typedef void (\*OH_AVPlayerOnInfo)(OH_AVPlayer *player, AVPlayerOnInfoType type, int32_t extra)](#oh_avplayeroninfo) | OH_AVPlayerOnInfo | 从API版本11开始支持，从API版本12开始废弃，建议使用[OH_AVPlayerOnInfoCallback()](#oh_avplayeroninfocallback)替代。 |
-| [typedef void (\*OH_AVPlayerOnInfoCallback)(OH_AVPlayer \*player, AVPlayerOnInfoType type, OH_AVFormat\* infoBody, void \*userData)](#oh_avplayeroninfocallback) | OH_AVPlayerOnInfoCallback | 收到播放器消息时被调用。如果应用成功设置该回调，则不会回调OH_AVPlayerOnInfo()函数。 |
-| [typedef void (\*OH_AVPlayerOnError)(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg)](#oh_avplayeronerror) | OH_AVPlayerOnError | 在API版本11及以上的版本发生错误时调用。如果应用成功设置OH_AVPlayerOnErrorCallback()回调，则不会调用此函数。 |
-| [typedef void (\*OH_AVPlayerOnErrorCallback)(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg, void *userData)](#oh_avplayeronerrorcallback) | OH_AVPlayerOnErrorCallback | 发生错误时被调用。如果应用成功设置该回调，则不会调用OH_AVPlayerOnError()函数。 |
+| [typedef void (\*OH_AVPlayerOnInfoCallback)(OH_AVPlayer \*player, AVPlayerOnInfoType type, OH_AVFormat\* infoBody, void \*userData)](#oh_avplayeroninfocallback) | OH_AVPlayerOnInfoCallback | 收到播放器消息时被调用。如果应用成功设置该回调，则不会回调OH_AVPlayerOnInfo函数。 |
+| [typedef void (\*OH_AVPlayerOnError)(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg)](#oh_avplayeronerror) | OH_AVPlayerOnError | 在API版本11及以上的版本发生错误时调用。如果应用成功设置OH_AVPlayerOnErrorCallback回调，则不会调用此函数。 |
+| [typedef void (\*OH_AVPlayerOnErrorCallback)(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg, void *userData)](#oh_avplayeronerrorcallback) | OH_AVPlayerOnErrorCallback | 发生错误时被调用。如果应用成功设置该回调，则不会调用OH_AVPlayerOnError函数。 |
 | [typedef void (\*OH_AVPlayerOnAmplitudeUpdateCallback)(OH_AVPlayer *player, double *amplitudes, uint32_t size, void *userData)](#oh_avplayeronamplitudeupdatecallback) | OH_AVPlayerOnAmplitudeUpdateCallback | 当计算出最大音频电平值时调用。 |
-| [typedef void (\*OH_AVPlayerOnSeiMessageReceivedCallback)(OH_AVPlayer *player, OH_AVSeiMessageArray *message, int32_t playbackPosition, void *userData)](#oh_avplayeronseimessagereceivedcallback) | OH_AVPlayerOnSeiMessageReceivedCallback | 获取SEI消息的回调。需先通过OH_AVPlayer_EnableSeiMessageReporting()接口订阅SEI消息事件，订阅后回调返回SEI信息（含负载类型和负载内容）。适用于获取视频流中的字幕、时间码、元数据等信息。 |
+| [typedef void (\*OH_AVPlayerOnSeiMessageReceivedCallback)(OH_AVPlayer *player, OH_AVSeiMessageArray *message, int32_t playbackPosition, void *userData)](#oh_avplayeronseimessagereceivedcallback) | OH_AVPlayerOnSeiMessageReceivedCallback | 获取SEI消息的回调。需先通过OH_AVPlayer_EnableSeiMessageReporting接口订阅SEI消息事件，订阅后回调返回SEI信息（含负载类型和负载内容）。适用于获取视频流中的字幕、时间码、元数据等信息。 |
 | [typedef void (\*OH_AVPlayerPCMOutputCallback)(OH_AVPlayer *player, OH_AVBuffer *pcmBuffer, void *userData)](#oh_avplayerpcmoutputcallback) | OH_AVPlayerPCMOutputCallback | 用于获取音频PCM（Pulse Code Modulation，脉冲编码调制）数据输出的回调处理函数。适用于音频数据分析、可视化等场景。 |
 | [typedef void (\*OH_AVPlayerPCMProcessorCallback)(OH_AVPlayer *player, OH_AVBuffer *pcmBuffer, void *userData)](#oh_avplayerpcmprocessorcallback) | OH_AVPlayerPCMProcessorCallback | 用于获取待进行后处理的音频PCM数据的回调处理函数。AVPlayer需要使用处理后的数据进行音频播放，且处理必须在回调返回前及时完成，否则会阻塞播放。适用于音频实时处理、特效添加等场景。<br> 使用本方法期间请勿更改采样率、声道数或采样格式，避免数据获取出现异常。 |
 
@@ -61,7 +61,7 @@
 | 名称 | 描述 |
 | -- | -- |
 | const char * OH_PLAYER_STATE | 获取播放状态的关键字，对应值类型是int32_t。<br>**起始版本：** 12 |
-| const char * OH_PLAYER_STATE_CHANGE_REASON | 获取播放状态变更原因的关键字，对应值类型是int32_t。<br> 1：用户操作触发，如应用调用play()/pause()/stop()等接口；2：系统变更触发，如应用切换到后台时播放状态自动暂停。<br>**起始版本：** 12 |
+| const char * OH_PLAYER_STATE_CHANGE_REASON | 获取播放状态变更原因的关键字，对应值类型是int32_t。<br> 1：用户操作触发，如应用调用play/pause/stop等接口；2：系统变更触发，如应用切换到后台时播放状态自动暂停。<br>**起始版本：** 12 |
 | const char * OH_PLAYER_VOLUME | 获取音量的关键字，对应值类型是float，取值范围[0.0, 1.0]。<br>**起始版本：** 12 |
 | const char * OH_PLAYER_BITRATE_ARRAY | 获取比特率列表的关键字，对应值类型是uint8_t字节数组，单位为bps。通过该关键字获取信息时：<br> 需要先使用uint8_t类型指针变量保存比特率列表，使用size_t类型变量保存字节数组长度。<br> 然后分配若干个uint32_t类型的存储空间，接收将uint8_t字节数组转换为uint32_t类型比特率整数值。<br>**起始版本：** 12 |
 | const char * OH_PLAYER_AUDIO_INTERRUPT_TYPE | 获取音频打断类型的关键字，对应值类型是int32_t。取值为1表示中断事件开始；取值为2，表示中断事件结束。<br>**起始版本：** 12 |
@@ -186,7 +186,7 @@ enum AVPlayerOnInfoType
 
 **描述**
 
-OnInfo类型，用于表示收到的播放器信息类型。<br>可用于OH_AVPlayerOnInfoCallback()和OH_AVPlayerOnInfo()（已废弃）。<br>从API版本12开始，推荐使用[OH_AVPlayerOnInfoCallback()](#oh_avplayeroninfocallback)。不同的OnInfo类型可获取不同信息（infoBody），infoBody中包含key-value关系表，详见下述枚举值表。<br>针对API版本11的开发者，需要使用旧接口。已废弃接口OH_AVPlayerOnInfo()的使用方法，参见[OH_AVPlayerOnInfo()](#oh_avplayeroninfo)。
+OnInfo类型，用于表示收到的播放器信息类型。<br>可用于OH_AVPlayerOnInfoCallback和OH_AVPlayerOnInfo（已废弃）。<br>从API版本12开始，推荐使用[OH_AVPlayerOnInfoCallback()](#oh_avplayeroninfocallback)。不同的OnInfo类型可获取不同信息（infoBody），infoBody中包含key-value关系表，详见下述枚举值表。<br>针对API版本11的开发者，需要使用旧接口。已废弃接口OH_AVPlayerOnInfo的使用方法，参见[OH_AVPlayerOnInfo()](#oh_avplayeroninfo)。
 
 **起始版本：** 11
 
@@ -331,7 +331,7 @@ typedef void (*OH_AVPlayerOnInfoCallback)(OH_AVPlayer *player, AVPlayerOnInfoTyp
 
 **描述**
 
-收到播放器消息时被调用。如果应用成功设置该回调，则不会回调OH_AVPlayerOnInfo()函数。
+收到播放器消息时被调用。如果应用成功设置该回调，则不会回调OH_AVPlayerOnInfo函数。
 
 **起始版本：** 12
 
@@ -352,7 +352,7 @@ typedef void (*OH_AVPlayerOnError)(OH_AVPlayer *player, int32_t errorCode, const
 
 **描述**
 
-在API版本11及以上的版本发生错误时调用。如果应用成功设置OH_AVPlayerOnErrorCallback()回调，则不会调用此函数。
+在API版本11及以上的版本发生错误时调用。如果应用成功设置OH_AVPlayerOnErrorCallback回调，则不会调用此函数。
 
 使用场景：在播放器应用中，用于监听并处理播放过程中发生的各类错误。常用于音乐播放器的错误提示、视频播放器的播放失败处理、直播应用的连接异常处理等场景，帮助应用根据错误类型进行相应处理。
 
@@ -378,7 +378,7 @@ typedef void (*OH_AVPlayerOnErrorCallback)(OH_AVPlayer *player, int32_t errorCod
 
 **描述**
 
-发生错误时被调用。如果应用成功设置该回调，则不会调用OH_AVPlayerOnError()函数。
+发生错误时被调用。如果应用成功设置该回调，则不会调用OH_AVPlayerOnError函数。
 
 **起始版本：** 12
 
@@ -422,7 +422,7 @@ typedef void (*OH_AVPlayerOnSeiMessageReceivedCallback)(OH_AVPlayer *player, OH_
 
 **描述**
 
-获取SEI消息的回调。需先通过OH_AVPlayer_EnableSeiMessageReporting()接口订阅SEI消息事件，订阅后回调返回SEI信息（含负载类型和负载内容）。适用于获取视频流中的字幕、时间码、元数据等信息。
+获取SEI消息的回调。需先通过OH_AVPlayer_EnableSeiMessageReporting接口订阅SEI消息事件，订阅后回调返回SEI信息（含负载类型和负载内容）。适用于获取视频流中的字幕、时间码、元数据等信息。
 
 **使用场景：**
 
