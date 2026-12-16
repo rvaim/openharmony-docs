@@ -181,7 +181,7 @@ status: active
 <!-- @[SetCapturerReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->  
 
 ``` C++
-void MyOnReadData_NewAPI(
+void MyOnReadData(
     OH_AudioCapturer* capturer,
     void* userData,
     void* audioData,
@@ -191,7 +191,7 @@ void MyOnReadData_NewAPI(
 }
 // ...
     // 配置读入音频数据回调函数。
-    OH_AudioCapturer_OnReadDataCallback readDataCb = MyOnReadData_NewAPI;
+    OH_AudioCapturer_OnReadDataCallback readDataCb = MyOnReadData;
     OH_AudioStreamBuilder_SetCapturerReadDataCallback(builder, readDataCb, nullptr);
 ```
 
