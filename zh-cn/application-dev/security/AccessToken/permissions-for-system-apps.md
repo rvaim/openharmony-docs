@@ -3592,48 +3592,6 @@
 
 **起始版本**：7
 
-## ohos.permission.cli.POWER_OPTIMIZATION
-
-允许系统应用通过CLI命令设置电源模式。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：PC/2in1 | Phone | Tablet
-
-**起始版本**：26.0.0
-
-## ohos.permission.cli.BATTERY_INFO
-
-允许系统应用通过CLI命令获取电池容量。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：PC/2in1 | Phone | Tablet
-
-**起始版本**：26.0.0
-
-## ohos.permission.cli.BRIGHTNESS_MANAGER
-
-允许系统应用通过CLI命令设置屏幕亮度。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：PC/2in1 | Phone | Tablet
-
-**起始版本**：26.0.0
-
 ## ohos.permission.PROVISIONING_MESSAGE
 
 允许激活超级设备管理器应用。
@@ -9209,6 +9167,48 @@
 **是否支持证书授权**：true
 
 **支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+允许系统应用通过CLI命令设置电源模式。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+允许系统应用通过CLI命令获取电池容量。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+允许系统应用通过CLI命令设置屏幕亮度。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
 
 **起始版本**：26.0.0
 

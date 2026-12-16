@@ -3596,48 +3596,6 @@ Allows an application to set power saving mode, obtain configuration of the powe
 
 **Since**: 7
 
-## ohos.permission.cli.POWER_OPTIMIZATION
-
-Allows a system application to set the power mode via CLI commands.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices | phones | tablets
- 	  
-**Valid since**: 26.0.0
-
-## ohos.permission.cli.BATTERY_INFO
-
-Allows a system application to obtain the battery capacity via CLI commands.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices | phones | tablets
-
-**Valid since**: 26.0.0
-
-## ohos.permission.cli.BRIGHTNESS_MANAGER
-
-Allows a system application to set the screen brightness via CLI commands.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices | phones | tablets
-
-**Valid since**: 26.0.0
-
 ## ohos.permission.PROVISIONING_MESSAGE
 
 Allows the Super Device Manager application to be activated.
@@ -9185,6 +9143,48 @@ Allows an application to sleep or wake up a device via CLI commands.
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+Allows a system application to set the power mode via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+ 	  
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+Allows a system application to obtain the battery capacity via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+Allows a system application to set the screen brightness via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
 
 **Valid since**: 26.0.0
 
