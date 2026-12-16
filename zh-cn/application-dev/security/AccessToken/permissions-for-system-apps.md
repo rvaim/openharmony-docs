@@ -7460,6 +7460,34 @@
 
 **起始版本**：20
 
+## ohos.permission.PARENT_CONTROL_UI
+
+允许系统应用调用健康使用设备的ExtensionAbility。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：20
+
+## ohos.permission.PARENT_CONTROL_SERVICE
+
+允许系统应用调用健康使用设备SA。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：20
+
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
 允许添加其他应用的WiseCard卡片。

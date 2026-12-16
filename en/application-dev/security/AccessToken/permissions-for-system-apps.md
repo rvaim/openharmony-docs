@@ -7448,6 +7448,34 @@ With this permission, the system application can help users add the widgets to d
 
 **Valid since**: 20
 
+## ohos.permission.PARENT_CONTROL_UI
+
+Allows a system application to call the ExtensionAbility component of health devices.
+
+**Permission level**：system_basic
+
+**Authorization mode**：system_grant
+
+**Certificate-based authorization**：true
+
+**Supported devices**：General
+
+**Since**：20
+
+## ohos.permission.PARENT_CONTROL_SERVICE
+
+Allows a system application to call the service abilities of health devices.
+
+**Permission level**：system_basic
+
+**Authorization mode**：system_grant
+
+**Certificate-based authorization**：true
+
+**Supported devices**：General
+
+**Since**：20
+
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
 Allows users to add WiseCard widgets of other apps.
