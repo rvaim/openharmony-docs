@@ -60,7 +60,7 @@ ohos-usbManager get-device-list
 | serial | 设备序列号。 |
 | configs | 设备配置列表，详见[配置信息字段说明](#配置信息字段说明)。 |
 
-#### 配置信息字段说明
+### 配置信息字段说明
 
 | 字段名 | 说明 |
 |--------|------|
@@ -72,7 +72,7 @@ ohos-usbManager get-device-list
 | isSelfPowered | 是否自供电。 |
 | interfaces | 接口列表，详见[接口信息字段说明](#接口信息字段说明)。 |
 
-#### 接口信息字段说明
+### 接口信息字段说明
 
 | 字段名 | 说明 |
 |--------|------|
@@ -84,7 +84,7 @@ ohos-usbManager get-device-list
 | alternateSetting | 备用设置索引。 |
 | endpoints | 端点列表，详见[端点信息字段说明](#端点信息字段说明)。 |
 
-#### 端点信息字段说明
+### 端点信息字段说明
 
 | 字段名 | 说明 |
 |--------|------|
