@@ -10,7 +10,7 @@
 
 ## Overview
 
-This module provides APIs for background child process management. You can use these APIs to suppress and unsuppress child processes to prevent child processes from occupying too many system resources and causing the system to stutter. The APIs take effect only for the child processes created through [OH_Ability_StartNativeChildProcess()](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess).
+This module provides APIs for background child process management. You can use these APIs to suppress and unsuppress child processes to prevent child processes from occupying too many system resources and causing the system to stutter. The APIs take effect only for the child processes created through [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess).
 
 **File to include**: <background_process_manager/background_process_manager.h>
 
@@ -95,7 +95,7 @@ Sets the child process suppression level. After a child process is suppressed, t
 
 | Name| Description|
 | -- | -- |
-| int pid | ID of the child process to be suppressed, which is the value of the **pid** parameter after the child process is created through the [OH_Ability_StartNativeChildProcess()](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
+| int pid | ID of the child process to be suppressed, which is the value of the **pid** parameter after the child process is created through the [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
 | [BackgroundProcessManager_ProcessPriority](#backgroundprocessmanager_processpriority) priority | Suppression priority. |
 
 **Returns**
@@ -121,7 +121,7 @@ Decompresses the child process. In this case, the child process scheduling polic
 
 | Name| Description|
 | -- | -- |
-| int pid | ID of the child process, which is the value of the **pid** parameter of the [OH_Ability_StartNativeChildProcess()](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
+| int pid | ID of the child process, which is the value of the **pid** parameter of the [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess) API.|
 
 **Returns**
 
