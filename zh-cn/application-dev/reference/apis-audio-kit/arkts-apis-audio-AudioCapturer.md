@@ -790,7 +790,7 @@ getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
 
 ```ts
 let info: audio.AudioCapturerChangeInfo = audioCapturer.getCurrentAudioCapturerChangeInfo();
-if (!info || !info.deviceDescriptors || info.deviceDescriptors.length === 0) {
+if (info.deviceDescriptors.length === 0) {
   console.error('getCurrentAudioCapturerChangeInfo: no device descriptors');
 } else {
   console.info(`Info streamId: ${info.streamId}`);
