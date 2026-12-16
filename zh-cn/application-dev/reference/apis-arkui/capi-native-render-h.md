@@ -621,7 +621,7 @@ int32_t OH_ArkUI_RenderNodeUtils_GetChildren(ArkUI_RenderNodeHandle node, ArkUI_
 **描述：**
 获取父渲染节点的所有子渲染节点。
 
-调用者负责释放返回的子节点数组。
+调用方负责释放返回的子节点数组。
 
 **起始版本：** 20
 
