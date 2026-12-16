@@ -30,7 +30,7 @@ status: active
 | 多轮交互 | [connectServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability) | 支持跨设备启动ExtensionAbility组件。 |
 | 多轮交互 | [startAbilityByCall()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilitybycall) | 支持跨设备启动UIAbility组件，并支持多轮交互。 |
 | 单次交互 | [startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) | 支持跨设备启动UIAbility组件的单次交互，仅返回启动结果。 |
-| 单次交互 | [startAbilityForResult()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilityforresult)<br>[terminateSelfWithResult()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult) | 支持跨设备启动UIAbility组件的单次交互，且支持由目标方组件调用terminateSelfWithResult销毁时返回详细结果。 |
+| 单次交互 | [startAbilityForResult()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilityforresult)<br>[terminateSelfWithResult()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult) | 支持跨设备启动UIAbility组件的单次交互，且支持由目标方组件调用terminateSelfWithResult()销毁时返回详细结果。 |
 
 ## 启动条件
 

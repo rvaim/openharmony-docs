@@ -158,7 +158,7 @@ export default class DistributedExtAbility extends DistributedExtensionAbility {
 
 disconnectServiceExtensionAbility(connection: number): Promise\<void\>
 
-断开与远端ServiceExtensionAbility的连接，与[connectServiceExtensionAbility()](#distributedextensioncontextconnectserviceextensionability)配对使用。调用connectServiceExtensionAbility后，必须在使用完毕后调用此方法释放连接资源，需要使用connectServiceExtensionAbility返回的连接ID调用此方法。断开连接之后开发者需要将连接成功时onConnect回调中返回的remote对象置空，以避免后续误用已失效的代理对象。使用Promise异步回调。
+断开与远端ServiceExtensionAbility的连接，与[connectServiceExtensionAbility()](#distributedextensioncontextconnectserviceextensionability)配对使用。调用connectServiceExtensionAbility()后，必须在使用完毕后调用此方法释放连接资源，需要使用connectServiceExtensionAbility()返回的连接ID调用此方法。断开连接之后开发者需要将连接成功时onConnect回调中返回的remote对象置空，以避免后续误用已失效的代理对象。使用Promise异步回调。
 
 **起始版本：** 26.0.0
 
