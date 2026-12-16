@@ -99,7 +99,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 >
 > - 开启HDR输出后，获取到的视频像素格式为RGBA1010102，可使用[OH_AVCapability_GetVideoSupportedPixelFormats](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideosupportedpixelformats)查询设备是否支持该格式。
 
-在录屏取码流模式（dataType配置为OH_ORIGINAL_STREAM）下开启HDR输出时，还需在视频编码器的format中配置HDR相关参数，包括视频色域（BT.2020）、传递函数（HLG）、矩阵系数（BT2020_NCL）和编码档次（Main_10）。其中，Buffer模式与Surface模式的配置存在差异：Buffer模式下源数据为full range，且编码器输入像素格式需设置为RGBA1010102；Surface模式下数据range和像素格式由surface决定，无需额外设置。
+在录屏取码流模式（dataType配置为OH_ORIGINAL_STREAM）下开启HDR输出时，还需在视频编码器的format中配置HDR相关参数，包括视频色域（BT.2020）、传递函数（HLG）、矩阵系数（BT2020_NCL）和编码档次（Main_10）。其中，Buffer模式与Surface模式的配置存在差异：Buffer模式下编码器输入像素格式需设置为RGBA1010102；Surface模式下像素格式由Surface决定，无需额外设置。
 
 <!-- @[screenCapture_buffer_strategy_HDRCaptureEncodeFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
