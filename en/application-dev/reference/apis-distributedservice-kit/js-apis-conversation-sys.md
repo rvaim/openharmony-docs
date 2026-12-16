@@ -4,8 +4,8 @@
 <!--Owner: @wangrui7-->
 <!--Designer: @yangyang2-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=55df9c11d6d7c450cc6d9d1ac7b0b998394459f6 translatedAt=2026-11-03T10:55:09.988Z pushedAt=2026-11-03T11:30:31.973Z nl=1 -->
+<!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=951edb63b07f207bbb4fcf80eb63c2ad5eabd6ff translatedAt=2026-12-15T01:17:06.932Z pushedAt=2026-12-16T01:32:36.150Z nl=1 -->
 
 The DSoftBus module **conversation** provides APIs for cross-device interaction of apps, including obtaining the trusted device list, and sending and receiving session data. With this module, your app can obtain trusted devices under the same account, register a listener to receive cross-device data, and send data to a specified device through a session channel. This module is applicable to scenarios that require cross-device collaboration and multi-device data transfer, simplifying the development of cross-device interaction.
 
@@ -25,9 +25,9 @@ import { conversation } from '@kit.DistributedServiceKit';
 
 getTrustedDevices(): DeviceNodeInfo[]
 
-Obtains the list of historical trusted devices. Typical use scenarios include querying available target devices before sending data across devices.
+Obtains the trusted device list. Typical use scenarios include querying available target devices before sending data across devices.
 
-**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC (mandatory); ohos.permission.sec.ACCESS_UDID (optional)
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -39,7 +39,7 @@ Obtains the list of historical trusted devices. Typical use scenarios include qu
 
 | Type                 | Description              |
 | ------------------- | ---------------- |
-| [DeviceNodeInfo[]](#devicenodeinfo) | Device node information.|
+| [DeviceNodeInfo[]](#devicenodeinfo) | List of obtained device information. The **udid** field in the returned device information is valid only when the **ohos.permission.sec.ACCESS_UDID** permission is configured. Otherwise, it is an empty string. |
 
 **Error codes**
 
@@ -76,7 +76,7 @@ postConversationData(deviceId:&nbsp;string,&nbsp;bundleName:&nbsp;string,&nbsp;a
 
 Sends session data to the target device. The target device must be a trusted device under the same account. The network ID or UDID of the target device is used for device addressing. Data is sent to the app with the registered listener on the target device based on the specified bundle name and ability name. Typical use scenarios include sending collaboration commands across devices.
 
-**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -88,7 +88,7 @@ Sends session data to the target device. The target device must be a trusted dev
 
 | Name      | Type                                      | Mandatory  | Description      |
 | --------- | ---------------------------------------- | ---- | -------- |
-| deviceId  | string  | Yes   | Network ID or UDID of the target device, which can be obtained by calling [getTrustedDevices()](#conversationgettrusteddevices). The length of both the network ID and UDID must be 64 bytes. If an invalid value is passed, error code 401 is returned. |
+| deviceId  | string  | Yes    | Network ID or UDID of the target device. It can be obtained by calling [getTrustedDevices()](#conversationgettrusteddevices). When **UDID** is passed, a wider range of cross-device message transmission scenarios is supported. When a **networkId** is passed, basic message transmission requirements can be met. You are advised to pass **UDID** first. Both the **networkId** and **UDID** must contain 64 bytes. Error code 401 is returned when an invalid value is passed.  |
 | bundleName | string  | Yes   | Name of the target bundle to which data is sent. The value contains 1 to 127 bytes and must be the same as the bundle name of the app registered with a listener on the target device by calling [registerConversationListener](#conversationregisterconversationlistener). If this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed, error code 401 is returned. |
 | abilityName | string  | Yes   | Name of the target ability to which data is sent. The value contains 1 to 127 bytes and must be the same as the ability name of the app registered with a session listener on the target device. If this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed, error code 401 is returned. |
 | msg | ArrayBuffer  | Yes   | Message to be sent. A maximum of 10,240 bytes can be sent at a time. The data structure is defined by the application layer protocol. If empty or invalid data is passed, error code 401 is returned. |
@@ -142,7 +142,7 @@ Registers a listener to receive data from trusted devices under the same account
 
 **API called in pairs:** This API must be used in pairs with [unregisterConversationListener](#conversationunregisterconversationlistener), which is called to unregister the listener to release resources.
 
-**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -196,7 +196,7 @@ unregisterConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;s
 
 Unregisters the listener with the specified bundle name and ability name. This API must be used in pairs with [registerConversationListener](#conversationregisterconversationlistener) to unregister a registered listener. When the listener is no longer needed, call this API to unregister the listener to release resources. If the listener is not unregistered, resources will be continuously occupied. Only one listener can be registered for the same bundle name and ability name. Duplicate registration will overwrite the previously registered listener. After the listener is unregistered, the listener that is currently in effect will be removed. After this API is called, the app will no longer receive session data of the specified bundle name and ability name. If no listener has been registered for the specified bundle name and ability name, this API returns a success message.
 
-**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC and ohos.permission.sec.ACCESS_UDID
+**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -253,11 +253,11 @@ Defines the device node information, including the network ID, device name, devi
 
 | Name                   | Type      |Read-Only  | Optional  | Description                |
 | ----------------- | ------ | ----  | ---- | ------------------ |
-| networkId          | string | No   |No   | Network ID of the device, which uniquely identifies a device on a distributed network and is used for device addressing during data sending. It is an alternative to UDID. Either of them can be used for data sending.    |
+| networkId          | string | No    | No    | Network ID of the device, which uniquely identifies a device in the distributed network and is used for device addressing when sending data. It may change with the network topology, and you are advised to obtain the network ID in real time before use.     |
 | deviceName           | string | No   |No  | Device name.|
 | deviceTypeId            | number | No    | No    | Device type ID, which indicates the device type. The value is an integer, for example, **0x0E** is the mobile phone ID, **0x11** is the tablet ID, **0x9C** is the TV ID, and **0x0C** is the PC ID. The specific value is subject to the system definition. |
 | nearby            | boolean | No   |No   | Whether the device is in the near field. The value **true** indicates that the device is in the near field, and the value **false** indicates that the device is not in the near field.|
-| udid            | string | No   |No   | UDID of the device, which uniquely identifies a device and is used for device addressing during data sending. Different from the network ID, the UDID is a permanent and unique ID of a device and does not change with the network topology. They are alternative to each other and either of them can be used for data sending.|
+| udid            | string | No    | No    | UDID of the device, which uniquely identifies a device and is used for device addressing when sending data. The UDID is a permanent unique identifier of the device and does not change with the network topology. This field is valid only when the **ohos.permission.sec.ACCESS_UDID** permission is configured; otherwise, it is an empty string. |
 
 ## DataCallback
 
