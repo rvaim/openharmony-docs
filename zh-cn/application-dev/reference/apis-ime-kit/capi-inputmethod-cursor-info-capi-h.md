@@ -14,7 +14,7 @@
 
 使用场景：在两种场景下使用CursorInfo：
 1. 在TextConfig中设置光标信息：应用在GetTextConfig回调中返回TextConfig时，其中包含的CursorInfo告知输入法当前光标位置，输入法据此定位光标区域。
-2. 主动通知光标更新：当光标位置发生变化时（如用户移动光标、文本插入导致光标偏移），应用通过OH_InputMethodProxy_NotifyCursorUpdate主动通知输入法最新的光标位置。
+2. 主动通知光标更新：当光标位置发生变化时（如用户移动光标、文本插入导致光标偏移），应用通过[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)主动通知输入法最新的光标位置。
 
 使用后效果：输入法根据CursorInfo中的光标位置调整键盘面板位置以实现光标跟随效果，同时在光标附近显示候选词区域。
 
@@ -40,7 +40,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double width, double height)](#oh_cursorinfo_create) | 创建一个新的InputMethod_CursorInfo实例。必须与OH_CursorInfo_Destroy配对调用。 |
+| [InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double width, double height)](#oh_cursorinfo_create) | 创建一个新的InputMethod_CursorInfo实例。必须与OH_CursorInfo_Destroy()配对调用。 |
 | [void OH_CursorInfo_Destroy(InputMethod_CursorInfo *cursorInfo)](#oh_cursorinfo_destroy) | 销毁一个InputMethod_CursorInfo实例，释放由Create函数分配的内存。 |
 | [InputMethod_ErrorCode OH_CursorInfo_SetRect(InputMethod_CursorInfo *cursorInfo, double left, double top, double width, double height)](#oh_cursorinfo_setrect) | 设置光标信息内容。坐标必须为物理屏幕绝对坐标，单位px，取值范围≥0。 |
 | [InputMethod_ErrorCode OH_CursorInfo_GetRect(InputMethod_CursorInfo *cursorInfo, double *left, double *top, double *width, double *height)](#oh_cursorinfo_getrect) | 获取光标信息内容。输出值为物理屏幕绝对坐标，单位px，取值范围≥0。 |
@@ -57,7 +57,7 @@ InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double wid
 
 创建一个新的[InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md)实例，初始化光标的位置和尺寸信息。
 
-配对调用：必须与[OH_CursorInfo_Destroy](#oh_cursorinfo_destroy)配对调用，Create创建的对象必须通过Destroy销毁，否则会导致内存泄漏。
+配对调用：必须与[OH_CursorInfo_Destroy()](#oh_cursorinfo_destroy)配对调用，Create创建的对象必须通过Destroy销毁，否则会导致内存泄漏。
 
 生命周期管理：
 - 创建后可通过SetRect修改光标信息，通过GetRect读取光标信息。
@@ -81,7 +81,7 @@ InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double wid
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) * | 返回指针类型。<br>创建成功：返回一个指向新创建的InputMethod_CursorInfo实例的指针，该指针有效且可用于后续操作。<br>创建失败：返回NULL，可能的失败原因包括应用程序的地址空间耗尽（内存不足）。<br>NULL判断：调用者必须在使用返回值前检查是否为NULL，若为NULL则不可使用该指针，应排查内存状况或稍后重试。<br>内存管理：返回的指针由Create函数内部分配内存，调用者需通过OH_CursorInfo_Destroy释放，不可使用free()或其他方式释放。 |
+| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) * | 返回指针类型。<br>创建成功：返回一个指向新创建的InputMethod_CursorInfo实例的指针，该指针有效且可用于后续操作。<br>创建失败：返回NULL，可能的失败原因包括应用程序的地址空间耗尽（内存不足）。<br>NULL判断：调用者必须在使用返回值前检查是否为NULL，若为NULL则不可使用该指针，应排查内存状况或稍后重试。<br>内存管理：返回的指针由Create函数内部分配内存，调用者需通过OH_CursorInfo_Destroy()释放，不可使用free()或其他方式释放。 |
 
 ### OH_CursorInfo_Destroy()
 
@@ -93,7 +93,7 @@ void OH_CursorInfo_Destroy(InputMethod_CursorInfo *cursorInfo)
 
 销毁一个[InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md)实例，释放由Create函数分配的内存资源。
 
-配对调用：必须与OH_CursorInfo_Create配对调用。每个Create创建的实例必须且只能调用一次Destroy。
+配对调用：必须与[OH_CursorInfo_Create()](#oh_cursorinfo_create)配对调用。每个Create创建的实例必须且只能调用一次Destroy。
 
 生命周期管理：
 - Destroy后，cursorInfo指针不再有效，不可继续使用。
@@ -118,7 +118,7 @@ InputMethod_ErrorCode OH_CursorInfo_SetRect(InputMethod_CursorInfo *cursorInfo, 
 
 设置光标信息内容，更新光标的位置和尺寸。适用于在已有的CursorInfo实例上修改光标信息，无需重新创建实例。
 
-前置条件：cursorInfo必须是通过OH_CursorInfo_Create创建的有效实例。
+前置条件：cursorInfo必须是通过[OH_CursorInfo_Create()](#oh_cursorinfo_create)创建的有效实例。
 
 **起始版本：** 12
 
@@ -126,7 +126,7 @@ InputMethod_ErrorCode OH_CursorInfo_SetRect(InputMethod_CursorInfo *cursorInfo, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向InputMethod_CursorInfo实例的指针。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>前提条件：必须通过OH_CursorInfo_Create创建的有效实例。 |
+| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向InputMethod_CursorInfo实例的指针。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>前提条件：必须通过OH_CursorInfo_Create()创建的有效实例。 |
 | double left | 输入参数，光标靠左点与物理屏幕左侧距离的绝对值。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：必须为物理屏幕的绝对坐标值，不可使用相对坐标。<br>生效机制：设置后覆盖原有的left值，下次GetRect将返回新值。 |
 | double top | 输入参数，光标顶点与物理屏幕上侧距离的绝对值。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：必须为物理屏幕的绝对坐标值，不可使用相对坐标。 |
 | double width | 输入参数，光标的宽度。<br>使用场景：描述光标的水平尺寸，输入法据此判断光标区域大小。<br>使用后效果：输入法根据光标宽度调整候选词区域的定位。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：通常设置为光标的实际显示宽度，单字符光标宽度通常为1-2px，选区光标宽度为选区文本的宽度。 |
@@ -148,7 +148,7 @@ InputMethod_ErrorCode OH_CursorInfo_GetRect(InputMethod_CursorInfo *cursorInfo, 
 
 获取光标信息内容，读取光标的位置和尺寸。
 
-前置条件：cursorInfo必须是通过OH_CursorInfo_Create创建的有效实例。left、top、width、height必须指向有效的double变量。
+前置条件：cursorInfo必须是通过[OH_CursorInfo_Create()](#oh_cursorinfo_create)创建的有效实例。left、top、width、height必须指向有效的double变量。
 
 **起始版本：** 12
 
@@ -156,7 +156,7 @@ InputMethod_ErrorCode OH_CursorInfo_GetRect(InputMethod_CursorInfo *cursorInfo, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向InputMethod_CursorInfo实例的指针。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>前提条件：必须通过OH_CursorInfo_Create创建的有效实例。 |
+| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向InputMethod_CursorInfo实例的指针。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>前提条件：必须通过OH_CursorInfo_Create()创建的有效实例。 |
 | double *left | 输出指针，靠左点与物理屏幕左侧距离的绝对值。<br>参数单位：px（物理像素）。<br>输出值范围：≥0。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>内存分配责任：由调用者分配double变量的内存，GetRect仅写入值，不分配内存。 |
 | double *top | 输出指针，顶点与物理屏幕上侧距离的绝对值。<br>参数单位：px（物理像素）。<br>输出值范围：≥0。<br>NULL指针处理：不可为NULL。<br>内存分配责任：由调用者分配double变量的内存。 |
 | double *width | 输出指针，光标的宽度。<br>参数单位：px（物理像素）。<br>输出值范围：≥0。<br>NULL指针处理：不可为NULL。<br>内存分配责任：由调用者分配double变量的内存。 |
