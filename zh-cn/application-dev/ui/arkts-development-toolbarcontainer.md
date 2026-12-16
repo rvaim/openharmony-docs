@@ -62,8 +62,7 @@ import {
   promptAction,
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
-  LengthMetrics,
-  ToolBarV2
+  LengthMetrics
 } from '@kit.ArkUI';
 
 @Entry
@@ -75,10 +74,14 @@ struct BasicUsage {
   @Local private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Edit' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
+    // 相同groupID的子项为一组
     groupID: 'edit-group',
+    // groupStyle.placement为分组放置位置的默认值，分组内子项的placement不生效
     groupStyle: new ToolBarV2ItemGroupStyle({
       placement: ToolBarV2ItemPlacement.MAIN,
+      // 分组内子项间距
       space: LengthMetrics.vp(8),
+      // 是否显示分组内子项按压态效果
       stateEffect: true
     }),
     action: () => {
@@ -109,10 +112,12 @@ struct BasicUsage {
     groupID: 'search-group',
     groupStyle: new ToolBarV2ItemGroupStyle({
       placement: ToolBarV2ItemPlacement.MAIN,
+      // 分组容器主轴内边距
       padding: { mainAxisStart: LengthMetrics.vp(4), mainAxisEnd: LengthMetrics.vp(4) },
       stateEffect: false
     }),
     itemSize: { width: 100, height: 56 },
+    // 自定义子项构建函数
     builder: this.searchInputBuilder
   })
 
@@ -131,8 +136,11 @@ struct BasicUsage {
     Stack() {
       ToolBarContainer({
         toolbars: [new ToolBarConfigs({
+          // 工具栏子项列表
           toolBarList: [this.item1, this.item2, this.item3, this.searchItem],
+          // 初始停靠位置为顶部，固定态
           initialParams: { dockArea: DockArea.TOP, state: ToolBarState.FIXED },
+          // 设置工具栏交叉轴长度为56vp
           advancedToolBarModifier: new AdvancedToolBarV2Modifier()
             .crossAxisLength(LengthMetrics.vp(56))
         })]
@@ -170,7 +178,7 @@ struct BasicUsage {
 
 ### 配置子项与分组
 
-工具栏项使用[AdvancedToolBarV2Item](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)，与在ToolBarV2中的使用方式一致。子项支持配置内容、图标、放置区域、显示优先级、分组、标题、自定义内容等，各字段的完整说明请参考[AdvancedToolBarV2Item API参考](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)。
+工具栏项使用[AdvancedToolBarV2Item](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)，与在ToolBarV2中的使用方式一致。子项支持配置内容、图标、放置区域、显示优先级、分组、标题、自定义内容等，各字段的完整说明请参考[AdvancedToolBarV2Item API参考](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)。子项的状态（启用、禁用、激活）通过[ToolBarV2ItemState](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#toolbarv2itemstate)控制，激活态可用于标识当前选中的操作项。
 
 > **说明：**
 >
@@ -185,16 +193,22 @@ struct BasicUsage {
 private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
   content: new ToolBarV2ItemText({ text: 'Title' }),
   placement: ToolBarV2ItemPlacement.MAIN,
+  // 将该子项配置为标题载体，仅在水平布局时生效
   titleConfigs: new ToolBarV2TitleConfigs({
+    // 主标题文本
     content: 'Main Title',
+    // 副标题文本
     subTitleContent: 'Subtitle content',
+    // 标题所在区域
     placement: ToolBarV2ItemPlacement.LEADING,
     visible: true,
+    // 主标题样式，minLength为空间不足时标题压缩的最小宽度
     style: new ToolBarV2TitleStyle({
       fontSize: LengthMetrics.vp(18),
       fontWeight: FontWeight.Bold,
       minLength: LengthMetrics.vp(48)
     }),
+    // 副标题样式
     subTitleStyle: new ToolBarV2TitleStyle({
       fontSize: LengthMetrics.vp(10),
       fontWeight: FontWeight.Regular
@@ -213,7 +227,9 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
 @Local private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
   content: new ToolBarV2ItemText({ text: 'Edit' }),
   icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
+  // 相同groupID的子项为一组
   groupID: 'edit-group',
+  // groupStyle.placement为分组放置位置的默认值，分组内子项的placement不生效
   groupStyle: new ToolBarV2ItemGroupStyle({
     placement: ToolBarV2ItemPlacement.MAIN,
     space: LengthMetrics.vp(8),
@@ -243,8 +259,11 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
 
    ``` TypeScript
    advancedToolBarModifier: new AdvancedToolBarV2Modifier()
+     // 主轴长度（水平布局时即宽度）
      .mainAxisLength(LengthMetrics.vp(320))
+     // 交叉轴长度（水平布局时即高度）
      .crossAxisLength(LengthMetrics.vp(48))
+     // 布局方向
      .direction(Axis.Horizontal)
    ```
 
@@ -270,34 +289,39 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
    @Entry
    @ComponentV2
    struct SystemMaterial {
-     @Local private styleIndex: number = 0;
-     private styleNames: string[] = ['ULTRA_THIN', 'THIN', 'REGULAR', 'THICK', 'ULTRA_THICK'];
-     private immersiveStyles: uiMaterial.ImmersiveStyle[] = [
-       uiMaterial.ImmersiveStyle.ULTRA_THIN,
-       uiMaterial.ImmersiveStyle.THIN,
-       uiMaterial.ImmersiveStyle.REGULAR,
-       uiMaterial.ImmersiveStyle.THICK,
-       uiMaterial.ImmersiveStyle.ULTRA_THICK,
-     ];
+    @Local private styleIndex: number = 0;
+    private styleNames: string[] = ['ULTRA_THIN', 'THIN', 'REGULAR', 'THICK', 'ULTRA_THICK'];
+    // 可切换的系统材质样式
+    private immersiveStyles: uiMaterial.ImmersiveStyle[] = [
+      uiMaterial.ImmersiveStyle.ULTRA_THIN,
+      uiMaterial.ImmersiveStyle.THIN,
+      uiMaterial.ImmersiveStyle.REGULAR,
+      uiMaterial.ImmersiveStyle.THICK,
+      uiMaterial.ImmersiveStyle.ULTRA_THICK,
+    ];
 
-     private modifier: AdvancedToolBarV2Modifier = new AdvancedToolBarV2Modifier()
-       .crossAxisLength(LengthMetrics.vp(56))
-       .style(new ToolBarV2StyleConfigs({
-         systemBackgroundMaterial: new uiMaterial.ImmersiveMaterial({
-           style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
-           interactive:true,
-           lightEffect:{color:undefined}
-         }),
-         itemSize: { width: 48, height: 48 }
-       }));
+    private modifier: AdvancedToolBarV2Modifier = new AdvancedToolBarV2Modifier()
+      // 交叉轴长度
+      .crossAxisLength(LengthMetrics.vp(56))
+      .style(new ToolBarV2StyleConfigs({
+        // 系统材质效果，设置后接管背景、边框等视觉属性
+        systemBackgroundMaterial: new uiMaterial.ImmersiveMaterial({
+          style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+          interactive:true,
+          lightEffect:{color:undefined}
+        }),
+        // 子项尺寸
+        itemSize: { width: 48, height: 48 }
+      }));
 
-     @Local private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
-       content: new ToolBarV2ItemText({ text: 'Edit' }),
-       icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
-       placement: ToolBarV2ItemPlacement.MAIN,
-       isShowText: false,
-       action: () => { promptAction.showToast({ message: 'Edit' }); }
-     })
+    @Local private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+      content: new ToolBarV2ItemText({ text: 'Edit' }),
+      icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
+      placement: ToolBarV2ItemPlacement.MAIN,
+      // 仅显示图标
+      isShowText: false,
+      action: () => { promptAction.showToast({ message: 'Edit' }); }
+    })
      @Local private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
        content: new ToolBarV2ItemText({ text: 'Delete' }),
        icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.trash')) }),
@@ -312,23 +336,28 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
        isShowText: false,
        action: () => { promptAction.showToast({ message: 'Share' }); }
      })
-     @Local private item4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
-       content: new ToolBarV2ItemText({ text: 'More' }),
-       icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
-       placement: ToolBarV2ItemPlacement.TRAILING,
-       isShowText: false,
-       isShowOverflowMenu: true
-     })
+    @Local private item4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+      content: new ToolBarV2ItemText({ text: 'More' }),
+      icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
+      // 尾随区域
+      placement: ToolBarV2ItemPlacement.TRAILING,
+      isShowText: false,
+      // 该子项作为溢出菜单按钮
+      isShowOverflowMenu: true
+    })
 
      @Builder
      toolbardemo(){
-       ToolBarContainer({
-         toolbars: [new ToolBarConfigs({
-           toolBarList: [this.item1, this.item2, this.item3, this.item4],
-           initialParams: { dockArea: DockArea.BOTTOM, state: ToolBarState.FIXED },
-           advancedToolBarModifier: this.modifier
-         })]
-       }) {
+      ToolBarContainer({
+        toolbars: [new ToolBarConfigs({
+          // 工具栏子项列表
+          toolBarList: [this.item1, this.item2, this.item3, this.item4],
+          // 停靠底部，固定态
+          initialParams: { dockArea: DockArea.BOTTOM, state: ToolBarState.FIXED },
+          // 应用系统材质样式
+          advancedToolBarModifier: this.modifier
+        })]
+      }) {
          Column({ space: 16 }) {
            Text('System Material Toolbar (systemBackgroundMaterial)')
              .fontSize(20)
@@ -340,12 +369,13 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
 
            Column({ space: 8 }) {
              ForEach(this.styleNames, (name: string, index: number) => {
-               Button(`${name}`)
-                 .fontSize(13)
-                 .width('80%')
-                 .onClick(() => {
-                   this.styleIndex = index;
-                   this.modifier.style(new ToolBarV2StyleConfigs({
+                Button(`${name}`)
+                  .fontSize(13)
+                  .width('80%')
+                  .onClick(() => {
+                    this.styleIndex = index;
+                    // 动态切换系统材质
+                    this.modifier.style(new ToolBarV2StyleConfigs({
                      systemBackgroundMaterial: new uiMaterial.ImmersiveMaterial({
                        style: this.immersiveStyles[index]
                      }),
@@ -392,13 +422,21 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
 
    ``` TypeScript
    .style(new ToolBarV2StyleConfigs({
+     // 背景模糊
      backgroundBlurStyle: BlurStyle.COMPONENT_THICK,
+     // 按压态效果
      stateEffect: true,
+     // 分组间距
      groupSpace: LengthMetrics.vp(16),
+     // 圆角半径
      borderRadius: LengthMetrics.vp(24),
+     // 边框宽度
      borderWidth: LengthMetrics.vp(1),
+     // 主轴两端内边距
      padding: { mainAxisStart: LengthMetrics.vp(12), mainAxisEnd: LengthMetrics.vp(12) },
+     // 子项文本字号
      fontSize: LengthMetrics.vp(14),
+     // 子项尺寸
      itemSize: { width: 48, height: 40 }
    }))
    ```
@@ -415,7 +453,9 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
      content: new ToolBarV2ItemText({ text: 'Share' }),
      icon: new ToolBarV2SymbolGlyph(
        { normal: new SymbolGlyphModifier($r('sys.symbol.arrow_up_left_and_arrow_down_right')) }),
+     // 主内容区域
      placement: ToolBarV2ItemPlacement.MAIN,
+     // 在该子项后显示分割线
      isShowSeparator: true,
      action: () => {
        promptAction.showToast({ message: 'Share' });
@@ -425,12 +465,12 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
    private item4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
      content: new ToolBarV2ItemText({ text: 'More' }),
      icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
+     // 尾随区域
      placement: ToolBarV2ItemPlacement.TRAILING,
      action: () => {
        promptAction.showToast({ message: 'More' });
      }
    })
-
    ```
 
 ## 自适应与避让
@@ -462,9 +502,12 @@ import {
 @ComponentV2
 struct PriorityAndOverflow {
   private modifier: AdvancedToolBarV2Modifier = new AdvancedToolBarV2Modifier()
+    // 初始主轴长度
     .mainAxisLength(LengthMetrics.vp(300))
+    // 交叉轴长度
     .crossAxisLength(LengthMetrics.vp(48))
     .style(new ToolBarV2StyleConfigs({
+      // 统一子项尺寸
       itemSize: { width: 40, height: 40 }
     }));
 
@@ -474,13 +517,18 @@ struct PriorityAndOverflow {
     content: new ToolBarV2ItemText({ text: 'Favorite' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }),
     placement: ToolBarV2ItemPlacement.MAIN,
+    // 相同groupID的子项为一组
     groupID: 'actions',
     groupStyle: new ToolBarV2ItemGroupStyle({
       placement: ToolBarV2ItemPlacement.MAIN,
+      // 分组内子项间距
       space: LengthMetrics.vp(8),
+      // 是否显示分组内子项按压态效果
       stateEffect: true
     }),
+    // 仅显示图标
     isShowText: false,
+    // 显示优先级，值越小越先折叠
     displayPriority: 10,
     action: () => { promptAction.showToast({ message: 'Favorite (Priority 10 · folds last)' }); }
   })
@@ -499,6 +547,7 @@ struct PriorityAndOverflow {
     placement: ToolBarV2ItemPlacement.MAIN,
     groupID: 'actions',
     isShowText: false,
+    // 优先级最低，最先折叠
     displayPriority: 1,
     action: () => { promptAction.showToast({ message: 'Share (Priority 1 · folds first)' }); }
   })
@@ -517,15 +566,18 @@ struct PriorityAndOverflow {
     placement: ToolBarV2ItemPlacement.MAIN,
     groupID: 'actions',
     isShowText: false,
+    // 0表示始终收纳至溢出菜单
     displayPriority: 0,
     action: () => { promptAction.showToast({ message: 'Settings (Priority 0 · always collapsed)' }); }
   })
   @Local private item6: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'More' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
+    // 尾随区域
     placement: ToolBarV2ItemPlacement.TRAILING,
     groupID: 'actions',
     isShowText: false,
+    // 该子项作为溢出菜单按钮，收纳被折叠的子项
     isShowOverflowMenu: true
   })
 
@@ -533,8 +585,11 @@ struct PriorityAndOverflow {
     Stack() {
       ToolBarContainer({
         toolbars: [new ToolBarConfigs({
+          // 工具栏子项列表
           toolBarList: [this.item1, this.item2, this.item3, this.item4, this.item5, this.item6],
+          // 停靠底部，固定态
           initialParams: { dockArea: DockArea.BOTTOM, state: ToolBarState.FIXED },
+          // 工具栏尺寸与样式
           advancedToolBarModifier: this.modifier
         })]
       }) {
@@ -548,6 +603,7 @@ struct PriorityAndOverflow {
               .fontSize(14)
               .onClick(() => {
                 this.currentWidth = Math.max(120, this.currentWidth - 60);
+                // 动态调整主轴长度，触发子项折叠重排
                 this.modifier.mainAxisLength(LengthMetrics.vp(this.currentWidth));
               })
             Text(`${this.currentWidth}vp`)
@@ -559,6 +615,7 @@ struct PriorityAndOverflow {
               .fontSize(14)
               .onClick(() => {
                 this.currentWidth = Math.min(600, this.currentWidth + 60);
+                // 动态调整主轴长度，触发子项折叠重排
                 this.modifier.mainAxisLength(LengthMetrics.vp(this.currentWidth));
               })
           }
@@ -583,6 +640,7 @@ struct PriorityAndOverflow {
 <!-- @[overflowMenuStyle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/OverflowMenuStyle.ets) -->
 
 ``` TypeScript
+// 溢出菜单样式，radius为菜单圆角半径
 advancedToolBarModifier: new AdvancedToolBarV2Modifier()
   .overflowMenuStyle({ radius: 16 })
 ```
@@ -621,13 +679,16 @@ advancedToolBarModifier: new AdvancedToolBarV2Modifier()
 
 ```ts
 containerConfigs: new ToolBarContainerConfigs({
+  // 多工具栏之间的间距
   gutter: LengthMetrics.vp(16),
+  // 各边停靠偏移
   dockOffset: {
     top: LengthMetrics.vp(16),
     bottom: LengthMetrics.vp(16),
     left: LengthMetrics.vp(12),
     right: LengthMetrics.vp(12)
   },
+  // 逐边避让策略
   safeArea: { top: ToolBarSafeAreaMode.PADDING, bottom: ToolBarSafeAreaMode.PADDING }
 })
 ```
@@ -642,13 +703,10 @@ import {
   ToolBarConfigs,
   ToolBarContainerConfigs,
   DockArea,
-  ToolBarState,
   ToolBarSafeAreaMode,
   AdvancedToolBarV2Item,
-  AdvancedToolBarV2Modifier,
   ToolBarV2ItemPlacement,
   ToolBarV2ItemText,
-  ToolBarV2TitleConfigs,
   promptAction,
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
@@ -663,7 +721,9 @@ struct MultiToolBar {
   private topItem1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Copy' }),
     icon: new ToolBarV2ItemImage({ src: $r('sys.media.ohos_ic_public_copy') }),
+    // 仅显示图标
     isShowText: false,
+    // 相同groupID的子项为一组
     groupID: 'edit',
     action: () => {
       promptAction.showToast({ message: 'Copy' });
@@ -684,6 +744,7 @@ struct MultiToolBar {
   private topItem3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'More' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
+    // 尾随区域独立项，不参与分组
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
@@ -694,6 +755,7 @@ struct MultiToolBar {
   private bottomItem1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Favorite' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }),
+    // 相同groupID的子项为一组
     groupID: 'edit-group',
     action: () => {
       promptAction.showToast({ message: 'Fav' });
@@ -713,6 +775,7 @@ struct MultiToolBar {
   private bottomItem3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Delete' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.trash')) }),
+    // 尾随区域独立项，不参与分组
     placement: ToolBarV2ItemPlacement.TRAILING,
     action: () => {
       promptAction.showToast({ message: 'Delete' });
@@ -723,23 +786,32 @@ struct MultiToolBar {
     Stack() {
       ToolBarContainer({
         toolbars: [
+          // 右侧工具栏
           new ToolBarConfigs({
+            // 工具栏子项列表
             toolBarList: [this.topItem1, this.topItem2, this.topItem3],
+            // 停靠右侧
             initialParams: { dockArea: DockArea.RIGHT },
           }),
+          // 底部工具栏
           new ToolBarConfigs({
             toolBarList: [this.bottomItem1, this.bottomItem2, this.bottomItem3],
+            // 停靠底部
             initialParams: { dockArea: DockArea.BOTTOM },
           })
         ],
+        // 容器级配置
         containerConfigs: new ToolBarContainerConfigs({
+          // 多工具栏之间的间距
           gutter: LengthMetrics.vp(16),
+          // 各边停靠偏移
           dockOffset: {
             top: LengthMetrics.vp(16),
             bottom: LengthMetrics.vp(16),
             left: LengthMetrics.vp(12),
             right: LengthMetrics.vp(12)
           },
+          // 逐边避让策略
           safeArea: { top: ToolBarSafeAreaMode.PADDING, bottom: ToolBarSafeAreaMode.PADDING }
         })
       }) {
@@ -767,11 +839,13 @@ struct MultiToolBar {
 [ToolBarController](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarcontroller)提供命令式API，用于在代码中主动切换工具栏状态和停靠位置。控制器实例由开发者持有并传入[ToolBarConfigs](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarconfigs)的controller字段。控制器会静默忽略不合法的命令，既不触发回调，也不抛出异常。
 
 ``` TypeScript
+// 命令式控制器，用于主动切换工具栏状态和停靠位置
 private controller = new ToolBarController();
 
 new ToolBarConfigs({
   toolBarList: [...],
   initialParams: { dockArea: DockArea.BOTTOM },
+  // 控制器传入工具栏配置
   controller: this.controller
 })
 ```
@@ -803,18 +877,23 @@ new ToolBarConfigs({
 
 ``` TypeScript
 callbacks: {
+  // 停靠位置或方向变化时触发
   onDock: (area: DockArea, direction: Axis) => {
     this.callbackLog = `onDock: area=${area}, direction=${direction}`;
   },
+  // 拖拽开始时触发
   onDragStart: () => {
     this.callbackLog = 'onDragStart: Drag started';
   },
+  // 拖拽过程中触发，x/y为拖拽位置
   onDrag: (x: number, y: number) => {
     this.callbackLog = `onDrag: x=${Math.round(x)}, y=${Math.round(y)}`;
   },
+  // 拖拽结束时触发
   onDragEnd: () => {
     this.callbackLog = 'onDragEnd: Drag ended';
   },
+  // 状态切换成功时触发
   onStateChange: (state: ToolBarState) => {
     this.callbackLog = `onStateChange: ${state}`;
   }
@@ -841,8 +920,10 @@ callbacks: {
 private controller = new ToolBarController();
 
 private togglePin(): void {
+  // 悬浮态时切换为固定态，否则切换回悬浮态
   if (this.controller.getState() === ToolBarState.FLOATING) {
     this.controller.pin();
+    // 固定时将item1置为激活态
     this.item1.state = ToolBarV2ItemState.ACTIVATE;
   } else {
     this.controller.unpin();
@@ -859,10 +940,15 @@ private togglePin(): void {
 
 ``` TypeScript
 floatingConfigs: new ToolBarFloatingConfigs({
+  // 最小化悬浮球配置
   minimizeConfigs: new ToolBarMinimizeConfigs({
+    // 悬浮球图标
     icon: $r('sys.symbol.gearshape'),
+    // 悬浮球文本
     text: 'Tool',
+    // 悬浮球尺寸
     buoySize: LengthMetrics.vp(56),
+    // 图标尺寸
     iconSize: LengthMetrics.vp(24)
   })
 })
@@ -871,9 +957,11 @@ floatingConfigs: new ToolBarFloatingConfigs({
 <!-- @[minimizeRestore](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/MinimizeFloat.ets) -->
 
 ``` TypeScript
+// 最小化为悬浮球
 Button('minimize()')
   .onClick(() => { this.controller.minimize(); })
   .margin(8)
+// 从悬浮球恢复展开
 Button('restore()')
   .onClick(() => { this.controller.restore(); })
   .margin(8)
@@ -890,12 +978,13 @@ Button('restore()')
 - 停靠在左右两侧时，工具栏调整到操作手对应侧。
 - 水平停靠时，工具栏调整到操作手对应边的相邻角。
 
-操作跟手仅在容器宽度大于600vp且容器内只有一个工具栏时生效。[adaptToHandedness](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarcontaineroptions)通过[HandednessAdaptationMode](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#handednessadaptationmode)枚举设置，默认值为NONE。
+操作跟手仅在容器宽度大于600vp且容器内只有一个工具栏时生效。[adaptToHandedness](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarcontaineroptions)通过[HandednessAdaptationMode](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#handednessadaptationmode)枚举设置，默认值为NONE（不启用跟手）。设置为DEFAULT时启用操作跟手，工具栏将根据用户点击位置自动调整到操作手对应侧。
 
 <!-- @[adaptToHandedness](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/HandednessAdaptation.ets) -->
 
 ``` TypeScript
 containerConfigs: new ToolBarContainerConfigs({
+  // 启用操作跟手，根据操作手自动调整停靠位置
   adaptToHandedness: HandednessAdaptationMode.DEFAULT
 })
 ```
@@ -912,11 +1001,13 @@ containerConfigs: new ToolBarContainerConfigs({
 
 ``` TypeScript
 floatingConfigs: new ToolBarFloatingConfigs({
+  // 允许停靠的边和角热区集合
   dockAreas: [
     DockArea.TOP, DockArea.BOTTOM, DockArea.LEFT, DockArea.RIGHT,
     DockArea.TOP_LEFT, DockArea.TOP_RIGHT,
     DockArea.BOTTOM_LEFT, DockArea.BOTTOM_RIGHT
   ],
+  // 释放到角后保持展开贴角停靠，默认MINIMIZE为切换最小化
   cornerMode: DockCornerMode.EXPAND
 })
 ```
@@ -960,7 +1051,9 @@ ToolBarScrollController继承自[ToolBarHideController](../reference/apis-arkui/
 <!-- @[scrollController](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/ScrollHide.ets) -->
 
 ``` TypeScript
+// 外部滚动组件的Scroller
 private scroller: Scroller = new Scroller();
+// 滚动隐藏控制器，SCROLL_UP模式：内容向上滚动时隐藏工具栏
 private scrollController: ToolBarScrollController =
   new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
 
@@ -978,10 +1071,12 @@ build() {
   Stack() {
     ToolBarContainer({
       toolbars: [new ToolBarConfigs({
+        // 工具栏子项列表
         toolBarList: [
           new AdvancedToolBarV2Item({
             content: new ToolBarV2ItemText({ text: 'Edit' }),
             icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
+            // 相同groupID的子项为一组
             groupID: 'main',
             placement: ToolBarV2ItemPlacement.MAIN,
             action: () => { promptAction.showToast({ message: 'Edit' }); }
@@ -1001,8 +1096,10 @@ build() {
             action: () => { promptAction.showToast({ message: 'Save' }); }
           })
         ],
+        // 停靠底部，固定态
         initialParams: { dockArea: DockArea.BOTTOM, state: ToolBarState.FIXED },
         advancedToolBarModifier: new AdvancedToolBarV2Modifier(),
+        // 关联滚动隐藏控制器
         hideController: this.scrollController
 ```
 
@@ -1011,6 +1108,7 @@ build() {
 <!-- @[listScrollCallbacks](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/ScrollHide.ets) -->
 
 ``` TypeScript
+// 滚动组件使用与控制器相同的Scroller
 Scroll(this.scroller) {
   Column() {
     ForEach(this.listItems, (item: string) => {
@@ -1028,12 +1126,15 @@ Scroll(this.scroller) {
 .width('100%')
 .layoutWeight(1)
 .scrollBar(BarState.Auto)
+// 滚动回调委托给控制器
 .onWillScroll((xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource) => {
   this.scrollController.onWillScroll(yOffset, scrollState, scrollSource);
 })
+// 滚动停止回调
 .onScrollStop(() => {
   this.scrollController.onScrollStop();
 })
+// 滚动到边缘回调
 .onScrollEdge((edge: Edge) => {
   this.scrollController.onScrollEdge(edge);
 })
@@ -1043,7 +1144,7 @@ Scroll(this.scroller) {
 
 > **说明：**
 >
-> - hideOffsetThreshold默认56vp，滚动超过该阈值才触发隐藏/显示。
+> - [hideOffsetThreshold](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarscrollcontroller)默认56vp，滚动超过该阈值才触发隐藏/显示。
 > - SCROLL_UP_WITHMINI和SCROLL_DOWN_WITHMINI模式下，最小化悬浮球也会跟随隐藏。
 > - 如只需命令式显隐，不需要跟随滚动，可直接使用ToolBarHideController的hide()和show()方法。
 
@@ -1062,9 +1163,13 @@ Scroll(this.scroller) {
 
 ``` TypeScript
 new AdvancedToolBarV2Modifier()
+  // 主轴长度（水平布局时即宽度）
   .mainAxisLength(LengthMetrics.vp(560))
+  // 交叉轴长度（水平布局时即高度）
   .crossAxisLength(LengthMetrics.vp(48))
+  // 布局方向
   .direction(Axis.Horizontal)
+  // 弹性伸缩：MAIN区域启用伸缩，空间不足时自动压缩
   .resizeConfigs(new ToolBarV2ResizeConfigs({
     main: ToolBarV2ResizeMode.ENABLED
   }));
@@ -1086,11 +1191,9 @@ new AdvancedToolBarV2Modifier()
 import {
   ToolBarContainer,
   ToolBarConfigs,
-  ToolBarContainerConfigs,
   DockArea,
   ToolBarState,
   ToolBarFloatingConfigs,
-  ToolBarSafeAreaMode,
   ToolBarHideMode,
   ToolBarScrollController,
   AdvancedToolBarV2Item,
@@ -1111,8 +1214,10 @@ import {
 @ComponentV2
 struct AutoHideReading {
   private scroller: Scroller = new Scroller();
+  // 滚动隐藏控制器：向上滚动时隐藏工具栏
   private topScrollController: ToolBarScrollController =
     new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
+  // 底部工具栏的滚动隐藏控制器，与顶部共用同一Scroller
   private bottomScrollController: ToolBarScrollController =
     new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
   private times: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
@@ -1124,6 +1229,7 @@ struct AutoHideReading {
   private topItem1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Back' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.chevron_left')) }),
+    // 前导区域
     placement: ToolBarV2ItemPlacement.LEADING,
     isShowText: false,
     action: () => {
@@ -1135,8 +1241,10 @@ struct AutoHideReading {
     content: new ToolBarV2ItemText({ text: 'Memo 1' }),
     placement: ToolBarV2ItemPlacement.LEADING,
     isShowText: false,
+    // 标题配置，该子项作为标题载体
     titleConfigs: new ToolBarV2TitleConfigs({
       content: 'Memo 1',
+      // 标题所在区域
       placement: ToolBarV2ItemPlacement.LEADING,
       visible: true
     })
@@ -1145,6 +1253,7 @@ struct AutoHideReading {
   private topItem2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Refresh' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.arrow_clockwise')) }),
+    // 尾随区域
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
@@ -1187,6 +1296,7 @@ struct AutoHideReading {
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
+    // 溢出菜单按钮
     isShowOverflowMenu: true
   })
 
@@ -1196,9 +1306,13 @@ struct AutoHideReading {
     content: new ToolBarV2ItemText({ text: 'Settings' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.barrage_setting')) }),
     placement: ToolBarV2ItemPlacement.MAIN,
+    // 相同groupID的子项为一组
     groupID: 'edit',
+    // 分组样式，仅组首项配置生效
     groupStyle: new ToolBarV2ItemGroupStyle({
+      // 分组内子项间距
       space: LengthMetrics.vp(8),
+      // 是否显示分组内子项按压态效果
       stateEffect: false
     }),
     isShowText: false,
@@ -1244,32 +1358,41 @@ struct AutoHideReading {
     Stack() {
       ToolBarContainer({
         toolbars: [
+          // 顶部工具栏：停靠顶部，固定态
           new ToolBarConfigs({
             toolBarList: [this.topItem1, this.topItemTitle, this.topItem2, this.topItem3, this.topItem4, this.topItem5,
               this.topItem6],
             initialParams: { dockArea: DockArea.TOP, state: ToolBarState.FIXED },
+            // 禁止拖拽
             floatingConfigs: new ToolBarFloatingConfigs({ draggable: false }),
             advancedToolBarModifier: new AdvancedToolBarV2Modifier()
+              // 交叉轴长度
               .crossAxisLength(LengthMetrics.vp(40))
+              // 轻量化样式：小尺寸子项、浅色背景加背景模糊
               .style(new ToolBarV2StyleConfigs({
                 itemSize: { width: 32, height: 32 },
                 stateEffect: false,
                 backgroundColor: ColorMetrics.numeric(0xFAF8F0),
                 backgroundBlurStyle: BlurStyle.COMPONENT_ULTRA_THIN
               })),
+            // 滚动隐藏联动
             hideController: this.topScrollController
           }),
+          // 底部工具栏：停靠底部
           new ToolBarConfigs({
             toolBarList: [this.bottomItem1, this.bottomItem2, this.bottomItem3, this.bottomItem4],
             initialParams: { dockArea: DockArea.BOTTOM },
             advancedToolBarModifier: new AdvancedToolBarV2Modifier()
+              // 交叉轴长度
               .crossAxisLength(LengthMetrics.vp(40))
+              // 轻量化样式：小尺寸子项、浅色背景加背景模糊
               .style(new ToolBarV2StyleConfigs({
                 itemSize: { width: 32, height: 32 },
                 stateEffect: false,
                 backgroundColor: ColorMetrics.numeric(0xFAF8F0),
                 backgroundBlurStyle: BlurStyle.COMPONENT_ULTRA_THIN
               })),
+            // 滚动隐藏联动
             hideController: this.bottomScrollController
           })
         ],
@@ -1296,6 +1419,7 @@ struct AutoHideReading {
         .height('100%')
         .scrollBar(BarState.Auto)
         .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
+        // 滚动回调同时委托给顶部和底部控制器
         .onWillScroll((xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource) => {
           this.topScrollController.onWillScroll(yOffset, scrollState, scrollSource);
           this.bottomScrollController.onWillScroll(yOffset, scrollState, scrollSource);
@@ -1335,8 +1459,7 @@ import {
   ToolBarSafeAreaMode,
   AdvancedToolBarV2Item, AdvancedToolBarV2Modifier, ToolBarV2StyleConfigs, ToolBarV2ItemGroupStyle,
   ToolBarV2ItemPlacement, ToolBarV2ItemText,
-  promptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics,ToolBarFloatingConfigs,
-  ColorMetrics
+  promptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics, ToolBarFloatingConfigs
 } from '@kit.ArkUI';
 
 @Entry
@@ -1353,6 +1476,7 @@ struct MemoEditor {
   @Local private topItem2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Favorite' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }),
+    // 尾随区域
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => { promptAction.showToast({ message: 'Favorite' }); }
@@ -1376,6 +1500,7 @@ struct MemoEditor {
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
+    // 溢出菜单按钮
     isShowOverflowMenu: true
   })
 
@@ -1384,6 +1509,7 @@ struct MemoEditor {
     content: new ToolBarV2ItemText({ text: 'Edit' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.ai_edit')) }),
     placement: ToolBarV2ItemPlacement.MAIN,
+    // 相同groupID的子项为一组
     groupID: 'edit',
     groupStyle: new ToolBarV2ItemGroupStyle({
       space: LengthMetrics.vp(8),
@@ -1429,10 +1555,12 @@ struct MemoEditor {
     Stack() {
       ToolBarContainer({
         toolbars: [
+          // 顶部工具栏：停靠顶部，固定态，禁止拖拽
           new ToolBarConfigs({
             toolBarList: [this.topItem1, this.topItem2, this.topItem3, this.topItem4, this.topItem5],
             initialParams: { dockArea: DockArea.TOP, state: ToolBarState.FIXED },
-            floatingConfigs: new ToolBarFloatingConfigs({draggable:false}),
+            // 禁止拖拽
+            floatingConfigs: new ToolBarFloatingConfigs({ draggable: false }),
             advancedToolBarModifier: new AdvancedToolBarV2Modifier()
               .crossAxisLength(LengthMetrics.vp(40))
               .style(new ToolBarV2StyleConfigs({
@@ -1440,25 +1568,29 @@ struct MemoEditor {
                 stateEffect: false
               }))
           }),
+          // 底部工具栏：停靠底部
           new ToolBarConfigs({
             toolBarList: [this.bottomItem1, this.bottomItem2, this.bottomItem3, this.bottomItem4, this.bottomItem5],
             initialParams: { dockArea: DockArea.BOTTOM },
             advancedToolBarModifier: new AdvancedToolBarV2Modifier()
+              // 交叉轴长度
               .crossAxisLength(LengthMetrics.vp(40))
+              // 子项尺寸样式
               .style(new ToolBarV2StyleConfigs({
                 itemSize: { width: 32, height: 32 },
                 stateEffect: false
               }))
           })
         ],
+        // 容器级配置
         containerConfigs: new ToolBarContainerConfigs({
+          // 顶部PADDING避让，编辑区避开工具栏
           safeArea: {
             top: ToolBarSafeAreaMode.PADDING,
           }
         })
       }) {
         Stack() {
-          // 内容层：在PADDING避让区域内
           Column() {
             TextArea({ text: 'Enter memo content here...' })
               .width('100%')
@@ -1500,11 +1632,7 @@ import {
   ToolBarContainerConfigs,
   DockArea,
   ToolBarState,
-  ToolBarFloatingConfigs,
   ToolBarSafeAreaMode,
-  ToolBarMinimizeConfigs,
-  ToolBarHideMode,
-  ToolBarScrollController,
   AdvancedToolBarV2Item,
   AdvancedToolBarV2Modifier,
   ToolBarV2StyleConfigs,
@@ -1516,7 +1644,6 @@ import {
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
   LengthMetrics,
-  ColorMetrics,
   ToolBarV2TitleStyle
 } from '@kit.ArkUI';
 
@@ -1535,14 +1662,16 @@ struct AdaptiveCollapse {
           promptAction.showToast({ message: 'Back' });
         }
       }),
-      // 左侧：标题（标题 + 副标题）
+      // 左侧：标题（含副标题）
       new AdvancedToolBarV2Item({
         content: new ToolBarV2ItemText({ text: 'File' }),
         placement: ToolBarV2ItemPlacement.LEADING,
         isShowText: false,
         titleConfigs: new ToolBarV2TitleConfigs({
           content: 'File',
+          // 副标题
           subTitleContent: 'December 5, 2026',
+          // 空间不足时标题压缩至的最小宽度
           style: new ToolBarV2TitleStyle({ minLength: LengthMetrics.vp(100) })
         })
       }),
@@ -1561,11 +1690,14 @@ struct AdaptiveCollapse {
         content: new ToolBarV2ItemText({ text: 'Font' }),
         icon: new ToolBarV2SymbolGlyph(
           { normal: new SymbolGlyphModifier($r('sys.symbol.doc_text_badge_checkmark_fill')) }),
+        // 相同groupID的子项为一组
         groupID: 'edit-group',
+        // 分组样式，仅组首项配置生效
         groupStyle: new ToolBarV2ItemGroupStyle({
           space: LengthMetrics.vp(8),
           placement: ToolBarV2ItemPlacement.TRAILING,
           padding: { mainAxisStart: LengthMetrics.vp(4), mainAxisEnd: LengthMetrics.vp(4) },
+          // 是否显示分组内子项按压态效果
           stateEffect: false
         }),
         isShowText: false,
@@ -1609,17 +1741,16 @@ struct AdaptiveCollapse {
           promptAction.showToast({ message: 'Pencil' });
         }
       }),
-      // 右侧：搜索
       new AdvancedToolBarV2Item({
         content: new ToolBarV2ItemText({ text: 'Search' }),
         icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.search_things')) }),
+        // 尾随区域独立项，不参与分组
         placement: ToolBarV2ItemPlacement.TRAILING,
         isShowText: false,
         action: () => {
           promptAction.showToast({ message: 'Search' });
         }
       }),
-      // 右侧：分享
       new AdvancedToolBarV2Item({
         content: new ToolBarV2ItemText({ text: 'Share' }),
         icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.share')) }),
@@ -1629,16 +1760,18 @@ struct AdaptiveCollapse {
           promptAction.showToast({ message: 'Share' });
         }
       }),
-      // 右侧：更多菜单
       new AdvancedToolBarV2Item({
         content: new ToolBarV2ItemText({ text: 'More' }),
         placement: ToolBarV2ItemPlacement.TRAILING,
         isShowText: false,
+        // 溢出菜单按钮，收纳空间不足的子项
         isShowOverflowMenu: true
       })
     ],
+    // 停靠顶部，固定态
     initialParams: { dockArea: DockArea.TOP, state: ToolBarState.FIXED },
     advancedToolBarModifier: new AdvancedToolBarV2Modifier()
+      // 交叉轴长度
       .crossAxisLength(LengthMetrics.vp(40))
       .style(new ToolBarV2StyleConfigs({
         itemSize: { width: 32, height: 32 },
@@ -1652,6 +1785,7 @@ struct AdaptiveCollapse {
       ToolBarContainer({
         toolbars: [this.topBar],
         containerConfigs: new ToolBarContainerConfigs({
+          // 顶部PADDING避让，标题区不被内容覆盖
           safeArea: {
             top: ToolBarSafeAreaMode.PADDING,
           }
