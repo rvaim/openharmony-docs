@@ -20,7 +20,7 @@ CameraPicker的相机交互界面由系统提供，在用户点击拍摄和确�
 
 1. 导入相关接口，导入方法如下。
 
-   <!-- @[camera_picker_imports](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/CameraPicker/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[camera_picker_imports](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/CameraPicker/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    import { camera, cameraPicker as picker } from '@kit.CameraKit';
