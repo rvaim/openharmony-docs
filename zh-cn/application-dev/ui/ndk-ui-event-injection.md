@@ -8,7 +8,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，可以通过[OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口向指定的UI实例注入交互命令，模拟点击、滚动、内容切换、返回和按键等操作。交互命令通过JSON描述，由系统根据执行模式决定如何执行，执行结果通过回调通知。多条命令不会保证执行和回调顺序，[OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction()](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口也不支持取消。高频提交时应由应用控制调用频率，并根据业务状态决定是否提交下一条命令。
+从API版本26.1.0开始，可以通过[OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口向指定的UI实例注入交互命令，模拟点击、滚动、内容切换、返回和按键等操作。交互命令通过JSON描述，由系统根据执行模式决定如何执行，执行结果通过回调通知。
 
 ## 约束与限制
 
