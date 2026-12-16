@@ -7454,27 +7454,27 @@ Allows a system application to call the ExtensionAbility component of health dev
 
 **Permission level**: system_basic
 
-**Authorization mode**：system_grant
+**Authorization mode**: system_grant
 
-**Certificate-based authorization**：true
+**Certificate-based authorization**: true
 
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
 
-**Since**：20
+**Since**: 20
 
 ## ohos.permission.PARENT_CONTROL_SERVICE
 
 Allows a system application to call the service abilities of health devices.
 
-**Permission level**：system_basic
+**Permission level**: system_basic
 
-**Authorization mode**：system_grant
+**Authorization mode**: system_grant
 
-**Certificate-based authorization**：true
+**Certificate-based authorization**: true
 
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
 
-**Since**：20
+**Since**: 20
 
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
