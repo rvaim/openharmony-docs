@@ -1104,11 +1104,11 @@ onGetSimActiveState\(slotId: number, callback: Callback\<boolean\>\): void
 import { BusinessError } from '@kit.BasicServicesKit';
 import { sim } from '@kit.TelephonyKit';
 
-let sislotId = 0;
+let simslotId = 0;
 let simActiveState: Callback<boolean> = (isSimActive: boolean) => {
     console.info(`simActiveState slotId ${JSON.stringify(isSimActive)}`);
 }
-observer.onGetSimActiveState(sislotId, simActiveState);
+observer.onGetSimActiveState(simslotId, simActiveState);
 ```
 
 ## observer.offGetSimActiveState<sup>23+</sup>
