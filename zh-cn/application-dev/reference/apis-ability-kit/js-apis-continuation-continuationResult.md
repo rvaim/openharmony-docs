@@ -15,7 +15,7 @@
 
 ## ContinuationResult<sup>(deprecated)</sup>
 
-ContinuationManager的[on](js-apis-continuation-continuationManager.md#continuationmanagerondeviceselecteddeprecated)接口返回此对象表示流转管理入口返回的设备信息。
+ContinuationManager的[on()](js-apis-continuation-continuationManager.md#continuationmanagerondeviceselecteddeprecated)接口返回此对象表示流转管理入口返回的设备信息。
 
 > **说明：**
 > 
