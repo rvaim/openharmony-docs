@@ -829,7 +829,7 @@ export class TemplateManager {
       currentPlayDuration: 10,
       isSupportProgress: false,
     }
-    let favoriteData: avMusicTemplate.FavoriteData = {
+    let favSubscribeData: avMusicTemplate.FavoriteData = {
       isSupportFav: true,
       isFavorite: false,
       favCounts: '1000+'
@@ -847,7 +847,7 @@ export class TemplateManager {
       singer: '',
       tags: [],
       playInfo: playInfo,
-      favSubscribeData: favoriteData
+      favSubscribeData: favSubscribeData
     }
     return single;
   };
