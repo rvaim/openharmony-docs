@@ -18,7 +18,7 @@
 | [Navigation自定义转场](#navigation自定义转场) | 当前Navigation内所有页面的转场 | 开发者自行调用[animateTo()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)驱动，动画结束后必须调用[finishTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#finishtransition)通知系统。 | 支持 | 需要全局统一的转场风格，或需要手势跟手。 |
 | [NavDestination自定义转场](#navdestination自定义转场) | 单个NavDestination页面参与的转场 | 在event闭包中修改状态变量，系统按duration、curve、delay自动生成动画，无需调用animateTo()与finishTransition()。 | 不支持 | 个别页面需要特殊转场效果，如底部弹起、淡入淡出。 |
 | [可交互转场](#可交互转场) | 当前Navigation内所有页面的转场 | 由手势进度调用[updateTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#updatetransition12)驱动，结束时调用finishTransition()完成转场，或[cancelTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#canceltransition12)取消转场。 | 支持 | 侧滑返回跟手，由手指滑动进度决定完成还是取消转场。 |
-| [共享元素转场](#共享元素转场) | 两个NavDestination中设置了相同id的组件 | 将路由操作放入animateTo()闭包，并关闭系统默认转场，避免两种动画叠加。 | 不支持 | 一镜到底效果，如列表项图片过渡到详情页大图。 |
+| [共享元素转场](#共享元素转场) | 两个NavDestination设置了相同id的组件 | 将路由操作放入animateTo()闭包，并关闭系统默认转场，避免两种动画叠加。 | 不支持 | 一镜到底效果，如列表项图片过渡到详情页大图。 |
 
 > **说明：**
 >
@@ -57,7 +57,7 @@
 
 ## 自定义转场
 
-Navigation提供了两种自定义转场接口：作用于整个Navigation的[customNavContentTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#customnavcontenttransition11)、作用于单个页面的[customTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#customtransition15)，两者的差异见[使用场景](#使用场景)。同时使用时，customNavContentTransition()优先级更高。
+Navigation提供了两种自定义转场接口：作用于整个Navigation的[customNavContentTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#customnavcontenttransition11)、作用于单个页面的[customTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#customtransition15)（从API版本15开始支持），两者的差异见[使用场景](#使用场景)。同时使用时，customNavContentTransition()优先级更高。
 
 ### Navigation自定义转场
 

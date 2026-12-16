@@ -6,15 +6,15 @@
 <!--Tester: @Giacinta-->
 <!--Adviser: @Brilliantry_Rui-->
 
-沉浸式页面是指应用内容延伸到状态栏、导航条（导航指示条）等系统栏区域，获得更大显示面积和更强视觉沉浸感的页面形态，常见于图片浏览、视频播放、阅读、地图等场景。[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)和[NavDestination](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md)提供了页面级的沉浸式能力：状态栏样式、状态栏与导航条显隐、页面显示方向均跟随页面切换自动生效与还原，无需开发者监听页面切换并手动调用window接口完成设置与还原。关于组件导航与页面路由的整体介绍，请参考[组件导航和页面路由概述](arkts-navigation-introduction.md)。
+沉浸式页面是指应用内容延伸到状态栏、导航条（导航指示条）等系统栏区域，获得更大显示面积和更强视觉沉浸感的页面形态，常见于图片浏览、视频播放、阅读、地图等场景。[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)和[NavDestination](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md)提供了页面级的沉浸式能力：状态栏样式、状态栏与导航条显隐、页面显示方向均跟随页面切换自动生效与还原，无需开发者监听页面切换并手动调用window接口（如[setWindowSystemBarProperties()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowsystembarproperties9)）完成设置与还原。关于组件导航与页面路由的整体介绍，请参考[组件导航和页面路由概述](arkts-navigation-introduction.md)。
 
 ## 使用场景
 
-### 与安全区延伸的关系
+### 与安全区域延伸的关系
 
 Navigation与NavDestination从API版本11开始已默认开启安全区延伸，页面背景及标题栏、工具栏背景可直接延伸到状态栏、导航条之下，无需额外配置；内容区延伸到标题栏之下等更多用法详见[Navigation与安全区延伸](#navigation与安全区延伸)。
 
-### 与窗口沉浸式方案的选择
+### 对比窗口沉浸式方案
 
 窗口沉浸式基于window接口（[setWindowLayoutFullScreen](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)、[setWindowSystemBarProperties](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowsystembarproperties9)、[setSpecificSystemBarEnabled](../reference/apis-arkui/arkts-apis-window-Window.md#setspecificsystembarenabled11)、[setPreferredOrientation](../reference/apis-arkui/arkts-apis-window-Window.md#setpreferredorientation9-1)）实现，作用范围是整个窗口；Navigation页面级能力的作用范围是单个页面。
 
@@ -208,7 +208,7 @@ struct NavigationBarStyle {
 
 ### 设置页面级状态栏样式
 
-从API版本12开始，支持通过[systemBarStyle()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#systembarstyle12)设置页面显示时的状态栏内容颜色（文字、图标等），Navigation与NavDestination均可配置，具体配置指导及约束如下：
+通过[systemBarStyle()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#systembarstyle12)，可以设置页面显示时的状态栏内容颜色（文字、图标等），Navigation与NavDestination均可配置，具体配置指导及约束如下：
 
 - 配置位置：在Navigation上设置，对Navigation首页（路由栈内没有NavDestination时）生效；在NavDestination上设置，对该页面处于栈顶显示时生效。
 - 样式生效与恢复：页面切换时，系统以首页或栈顶NavDestination设置的样式为准，即栈顶页面设置了有效样式则使用该样式，否则恢复为初次设置前备份的样式；页面设置了不同样式时，在页面转场开始时生效。
@@ -335,7 +335,7 @@ struct DarkPage {
 
 ![navigation-page-level-config-systemBarStyle](figures/navigation-page-level-config-systemBarStyle.gif)
 
-若设置了systemBarStyle()但状态栏样式未变化，常见原因与解决措施参考[常见问题](#常见问题)中对应条目。
+如果设置了systemBarStyle()但状态栏样式未变化，请参考[组件导航和页面路由常见问题](./arkts-navigation-faq.md)。
 
 ### 设置页面级状态栏与导航条显隐
 
@@ -409,7 +409,7 @@ struct PhotoPage {
 
 ![navigation-page-level-config-enableStatusBar](figures/navigation-page-level-config-enableStatusBar.gif)
 
-若设置了enableStatusBar()/enableNavigationIndicator()但系统栏显隐未变化，常见原因与解决措施参考[常见问题](#常见问题)中对应条目。
+如果设置了enableStatusBar()/enableNavigationIndicator()但系统栏显隐未变化，请参考[组件导航和页面路由常见问题](./arkts-navigation-faq.md)。
 
 ### 设置页面级方向
 
@@ -527,7 +527,7 @@ struct NavigationOrientation {
 
 ![navigation-page-level-config-preferredOrientation](figures/navigation-page-level-config-preferredOrientation.gif)
 
-若preferredOrientation()不生效，常见原因与解决措施参考[常见问题](#常见问题)中对应条目；此外还需注意不要同时使用window的接口设置应用的Orientation，两者会相互覆盖。
+如果preferredOrientation()不生效，请参考[组件导航和页面路由常见问题](./arkts-navigation-faq.md)；此外还需注意不要同时使用window的接口设置应用的Orientation，两者会相互覆盖。
 
 ### 视频竖屏小窗与横屏全屏切换示例
 
@@ -1057,41 +1057,3 @@ struct NavigationOrientation {
 
 ![navigation-page-level-config-videoDemo](figures/navigation-page-level-config-videoDemo.gif)
 
-## 常见问题
-
-### 设置systemBarStyle()后状态栏样式未变化
-
-设置了systemBarStyle()但状态栏样式未变化时，可能有如下原因：
-
-1. 在应用非主窗场景中使用该接口，比如子窗中。
-2. 应用处于非全屏窗口状态，比如悬浮小窗状态。
-3. 对应的Navigation没有占满整个主页面大小，比如设置了'90%'的宽度值。
-4. 对应NavDestination不是栈顶页面。
-5. 同时使用了window的接口设置了系统状态栏的样式。
-
-解决措施：
-
-1. 必须满足[接口的使用条件](#设置页面级状态栏样式)。
-2. 建议不要混用Navigation页面级属性接口和window对应全局接口，因为会存在相互覆盖影响的问题。
-
-### 设置enableStatusBar()与enableNavigationIndicator()后系统栏显隐未变化
-
-设置了enableStatusBar()/enableNavigationIndicator()但系统栏显隐未变化时，可能有如下原因：
-
-1. 在PC/2in1设备，或者自由多窗模式中使用该接口。
-2. 在应用非主页面中使用该接口，比如全模态、半模态中。
-3. 在应用非主窗场景中使用该接口，比如子窗中。
-4. 应用处于非全屏窗口状态，比如悬浮小窗状态。
-5. 在UEC提供方中使用该接口。
-6. 对应的Navigation没有占满整个主页面大小，比如设置了'90%'的宽度值。
-7. NavDestination没有占满整个页面大小，比如Navigation设置了Auto模式，但是转到横屏后进入了分栏状态。
-
-解决措施：
-
-1. 必须满足[生效条件](#设置页面级状态栏与导航条显隐)。
-2. 建议不要把Navigation设置为Auto模式，因为Auto模式时容易因为窗口断点的原因进入分栏状态，从而导致页面级属性无法生效。
-3. 建议不要混用Navigation页面级属性接口和window对应全局接口，因为会存在相互覆盖影响的问题。
-
-### preferredOrientation()不生效
-
-常见原因与解决措施同[设置enableStatusBar()与enableNavigationIndicator()后系统栏显隐未变化](#设置enablestatusbar与enablenavigationindicator后系统栏显隐未变化)；此外还需注意不要同时使用window的接口设置应用的Orientation，两者会相互覆盖。

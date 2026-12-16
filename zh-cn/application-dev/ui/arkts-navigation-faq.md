@@ -285,3 +285,58 @@ struct NavDestinationSystemTransition {
   }
 }
 ```
+
+## 设置systemBarStyle()后状态栏样式未变化
+
+**问题现象**
+
+在Navigation或NavDestination上设置了[systemBarStyle()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#systembarstyle12)，进入页面后状态栏内容颜色未变化。
+
+**可能原因**
+
+1. 在应用非主窗场景中使用该接口，比如子窗中。
+2. 应用处于非全屏窗口状态，比如悬浮小窗状态。
+3. 对应的Navigation没有占满整个主页面大小，比如设置了'90%'的宽度值。
+4. 对应NavDestination不是栈顶页面。
+5. 同时使用了window的接口设置了系统状态栏的样式。
+
+**解决措施**
+
+1. 必须满足接口的使用条件，详见[使用Navigation实现页面级沉浸式效果](./arkts-navigation-page-level-config.md#设置页面级状态栏样式)。
+2. 建议不要混用Navigation页面级属性接口和window对应全局接口，因为会存在相互覆盖影响的问题。
+
+## 设置enableStatusBar()与enableNavigationIndicator()后系统栏显隐未变化
+
+**问题现象**
+
+在NavDestination上设置了[enableStatusBar()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#enablestatusbar19)或[enableNavigationIndicator()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#enablenavigationindicator19)，进入页面后系统状态栏、导航条未隐藏。
+
+**可能原因**
+
+1. 在PC/2in1设备，或者自由多窗模式中使用该接口。
+2. 在应用非主页面中使用该接口，比如全模态、半模态中。
+3. 在应用非主窗场景中使用该接口，比如子窗中。
+4. 应用处于非全屏窗口状态，比如悬浮小窗状态。
+5. 在UEC提供方中使用该接口。
+6. 对应的Navigation没有占满整个主页面大小，比如设置了'90%'的宽度值。
+7. NavDestination没有占满整个页面大小，比如Navigation设置了Auto模式，但是转到横屏后进入了分栏状态。
+
+**解决措施**
+
+1. 必须满足生效条件，详见[设置页面级状态栏与导航条显隐](./arkts-navigation-page-level-config.md#设置页面级状态栏与导航条显隐)。
+2. 建议不要把Navigation设置为Auto模式，因为Auto模式时容易因为窗口断点的原因进入分栏状态，从而导致页面级属性无法生效。
+3. 建议不要混用Navigation页面级属性接口和window对应全局接口，因为会存在相互覆盖影响的问题。
+
+## preferredOrientation()不生效
+
+**问题现象**
+
+在NavDestination上设置了[preferredOrientation()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#preferredorientation19)，进入页面后窗口方向未切换到指定方向。
+
+**可能原因**
+
+与“设置enableStatusBar()与enableNavigationIndicator()后系统栏显隐未变化”相同。
+
+**解决措施**
+
+参考“设置enableStatusBar()与enableNavigationIndicator()后系统栏显隐未变化”；此外还需注意不要同时使用window的接口设置应用的Orientation，两者会相互覆盖。
