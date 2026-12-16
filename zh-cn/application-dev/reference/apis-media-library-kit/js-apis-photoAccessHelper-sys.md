@@ -8360,7 +8360,7 @@ getFaceId(): Promise\<string>
 
 | 类型                | 说明                                |
 | :------------------ | :---------------------------------- |
-| Promise&lt;string&gt; | Promise对象，人像相册返回tag_id，合影相册返回group_tag，未找到返回空字符串。<br>从API版本26.1.0开始，宠物相册返回tag_id，人和宠物合影相册、宠物和宠物合影相册返回group_tag。 |
+| Promise&lt;string&gt; | Promise对象，人像相册返回group_tag，合影相册返回group_tag，未找到返回空字符串。<br>从API版本26.1.0开始，宠物相册返回group_tag，人和宠物合影相册、宠物和宠物合影相册返回group_tag。 |
 
 **错误码：**
 
@@ -12602,6 +12602,7 @@ getRelationship(): Promise&lt;string&gt;
 | :------- | :-------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | Parameter error. Possible causes:<br>The album is not a portrait album.<br> 适用版本：26.1.0+ |
 | 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out.            |
 
 **示例：**
