@@ -176,10 +176,10 @@ status: active
          console.info(`transcode complete`);
          await transcoder?.release()
          if (transcoder.fdDst != undefined) {
-           fs.closeSync(transcoder.fdDst);
+           fileIo.closeSync(transcoder.fdDst);
          }
          if (transcoder.fdSrc != undefined) {
-           fs.closeSync(transcoder.fdSrc.fd);
+           fileIo.closeSync(transcoder.fdSrc.fd);
          }
          // 向主线程发送转码结束的消息。
          workerPort.postMessage('complete');
@@ -189,10 +189,10 @@ status: active
        transcoder.on('error', async (err: BusinessError) => {
          await transcoder?.release();
          if (transcoder.fdDst != undefined) {
-           fs.closeSync(transcoder.fdDst);
+           fileIo.closeSync(transcoder.fdDst);
          }
          if (transcoder.fdSrc != undefined) {
-           fs.closeSync(transcoder.fdSrc.fd);
+           fileIo.closeSync(transcoder.fdSrc.fd);
          }
        })
        // 转码进度更新回调函数。
@@ -209,7 +209,7 @@ status: active
          console.error('Failed to get the file descriptor, please check the resource and path.');
        }
        let fdPath = context.filesDir + '/' + 'VID_' + Date.parse(new Date().toString()) + '.mp4';
-       let file = fs.openSync(fdPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+       let file = fileIo.openSync(fdPath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
        let fd = file.fd;
        console.info(`file fd ${fd}`);
        transcoder.fdDst = file.fd;
@@ -238,10 +238,10 @@ status: active
      console.info(`transcode complete`);
      await transcoder?.release()
      if (transcoder.fdDst != undefined) {
-       fs.closeSync(transcoder.fdDst);
+       fileIo.closeSync(transcoder.fdDst);
      }
      if (transcoder.fdSrc != undefined) {
-       fs.closeSync(transcoder.fdSrc.fd);
+       fileIo.closeSync(transcoder.fdSrc.fd);
      }
      // 向主线程发送转码结束的消息。
      workerPort.postMessage('complete');
