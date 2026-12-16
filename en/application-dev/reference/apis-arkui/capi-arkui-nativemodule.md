@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=2ce914dd87246593768d8f928b987e3e564ce2ea translatedAt=2026-11-09T11:50:23.818Z pushedAt=2026-11-10T06:09:34.135Z nl=1 -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:41:29.687Z pushedAt=2026-12-16T02:56:48.732Z nl=1 -->
 
 ## Overview
 
@@ -32,6 +32,7 @@ The preceding APIs are applicable to scenarios where input events, drag operatio
 | Name | Description |
 | -- | -- |
 | [common_attributes.h](capi-common-attributes-h.md) | Defines the types of common attributes and events of **NativeModule**. |
+| [common_type.h](capi-common-type-h.md) | Defines the common types of ArkUI native APIs. |
 | [embedded_component.h](capi-embedded-component-h.md) | Defines the structs and APIs of the **EmbeddedComponent** component. |
 | [image.h](capi-image-h.md) | Defines **Image** node types for **NativeNode** APIs. |
 | [image_animator.h](capi-image-animator-h.md) | Defines **ImageAnimator** node types for **NativeNode** APIs. |

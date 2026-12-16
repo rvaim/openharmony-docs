@@ -5,6 +5,7 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:35:42.439Z pushedAt=2026-12-16T02:36:42.365Z nl=1 -->
 
 ```c
 typedef struct ArkUI_DrawContext ArkUI_DrawContext
@@ -18,4 +19,5 @@ Defines component drawing context, which is used to provide drawing context info
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)
+
