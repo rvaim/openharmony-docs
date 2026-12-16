@@ -211,7 +211,7 @@ import { companionDeviceAuth } from '@kit.UserAuthenticationKit';
 | isValid | boolean | 否 | 否 | 模板有效性。true表示模板有效，可用于认证；false表示模板无效，可能已被删除或失效，无法用于认证。 |
 | localUserId | number | 否 | 否 | 本地用户ID。主设备上与该模板关联的用户标识，为非负整数。 |
 | addedTime | Date | 否 | 否 | 模板添加时间，类型为Date对象。 |
-| enabledBusinessIds | number[] | 否 | 否 | 支持的业务ID列表。该模板已启用的业务场景范围，可通过[updateEnabledBusinessIds](#companiondeviceauthupdateenabledbusinessids)接口更新。 |
+| enabledBusinessIds | number[] | 否 | 否 | 支持的业务ID列表。该模板已启用的业务场景范围，可通过[updateEnabledBusinessIds()](#companiondeviceauthupdateenabledbusinessids)接口更新。 |
 | deviceStatus | [DeviceStatus](#devicestatus) | 否 | 否 | 设备状态信息。与该模板关联的伴随设备的当前状态，包括在线状态、设备名等。 |
 | authTrustLevel | [userAuth.AuthTrustLevel](js-apis-useriam-userauth.md#authtrustlevel8) | 否 | 是 | 伴随设备当前能达到的最高认证可信等级。值为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4（40000），等级越高表示认证安全性越强。<br>**起始版本：** 26.1.0 |
 
@@ -286,7 +286,7 @@ type AvailableDeviceStatusCallback = (deviceStatusList: DeviceStatus[]) => void
 
 ## StatusMonitor
 
-状态监听器对象。用于监听或获取模板状态、持续认证状态、可添加设备状态等信息。通过[getStatusMonitor](#companiondeviceauthgetstatusmonitor)获取此对象。
+状态监听器对象。用于监听或获取模板状态、持续认证状态、可添加设备状态等信息。通过[getStatusMonitor()](#companiondeviceauthgetstatusmonitor)获取此对象。
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
 
@@ -671,7 +671,7 @@ getStatusMonitor(localUserId: number): StatusMonitor
 
 | 类型 | 说明 |
 | --------------------------------- | ------------------------------ |
-| [StatusMonitor](#statusmonitor) | 状态监听器对象。可用于查询模板状态（[getTemplateStatus](#gettemplatestatus)）、订阅模板变化（[onTemplateChange](#ontemplatechange)）、订阅可添加设备变化（[onAvailableDeviceChange](#onavailabledevicechange)）、订阅持续认证状态（[onContinuousAuthChange](#oncontinuousauthchange)）等操作。 |
+| [StatusMonitor](#statusmonitor) | 状态监听器对象。可用于查询模板状态（[getTemplateStatus()](#gettemplatestatus)）、订阅模板变化（[onTemplateChange()](#ontemplatechange)）、订阅可添加设备变化（[onAvailableDeviceChange()](#onavailabledevicechange)）、订阅持续认证状态（[onContinuousAuthChange()](#oncontinuousauthchange)）等操作。 |
 
 **错误码：**
 
@@ -877,7 +877,7 @@ updateEnabledBusinessIds(templateId: Uint8Array, enabledBusinessIds: number[]): 
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------------------ | ---------- | ---- | ------------------------ |
-| templateId | Uint8Array | 是 | 目标模板ID。要更新业务范围的模板的唯一标识，可通过[getTemplateStatus](#gettemplatestatus)获取。 |
+| templateId | Uint8Array | 是 | 目标模板ID。要更新业务范围的模板的唯一标识，可通过[getTemplateStatus()](#gettemplatestatus)获取。 |
 | enabledBusinessIds | number[] | 是 | 模板支持的业务ID集合。要启用的业务场景列表，如[BusinessId.DEFAULT]。不同业务ID对应不同的认证场景，应用可根据业务需求配置（厂商自定义业务ID需 ≥ 10000）。 |
 
 **返回值：**
