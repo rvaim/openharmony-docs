@@ -20,3 +20,4 @@
     - [字体管理命令（ohos-fontManager）](cli-command-font-manager.md)
     - [窗口管理命令（ohos-window）](cli-command-window.md)
     - [输入法框架命令（ohos-imf）](cli-command-imf.md)
+    - [通知管理命令（ohos-notificationManager）](cli-command-notification-manager.md)
