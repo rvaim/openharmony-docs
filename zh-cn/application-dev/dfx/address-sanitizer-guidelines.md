@@ -401,7 +401,7 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 
 ## 存在异步场景的故障日志规格
 
-从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-ASan 的故障日志新增异步栈、ArkTS 栈以及函数名解析能力：当异步线程发生地址越界后，日志会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题；同时在调用栈中解析并展示 ArkTS 源码帧，与 native 帧共同构成跨语言调用链；并解析展示 native 函数名及偏移，便于快速定位代码位置。
+从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-ASan的故障日志新增异步栈、ArkTS栈以及函数名解析能力：当异步线程发生地址越界后，日志会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题；同时在调用栈中解析并展示ArkTS源码帧，与native帧共同构成跨语言调用链；并解析展示native函数名及偏移，便于快速定位代码位置。
 
 异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
 
