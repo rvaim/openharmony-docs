@@ -163,6 +163,6 @@ Unregisters the callback for audio scene changes.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | Returns **AUDIOCOMMON_RESULT_SUCCESS** if the function is executed successfully.<br>         Returns **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM** if:<br>                                                    1. The **manager** parameter is **nullptr**.<br>                                                    2. The **callback** parameter is **nullptr**.<br>         Returns **AUDIOCOMMON_RESULT_ERROR_SYSTEM** if a system error occured. |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | Returns **AUDIOCOMMON_RESULT_SUCCESS** if the function is executed successfully.<br>         Returns **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM** if:<br>                                                    1. The **manager** parameter is **nullptr**.<br>                                                    2. The **callback** parameter is **nullptr**.<br>         Returns **AUDIOCOMMON_RESULT_ERROR_SYSTEM** if a system error occurred. |
 
 
