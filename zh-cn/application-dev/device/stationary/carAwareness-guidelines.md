@@ -136,6 +136,141 @@ carAwareness（车辆感知）模块面向车载应用提供基于摄像头的�
 
 ---
 
+## 多目标隔空手势感知开发指导
+
+### 场景介绍
+
+隔空手势感知可获取用户手部在屏幕上的坐标与动作事件，适用于车内无接触操控中控屏幕、互动游戏手势交互等场景。
+
+### 接口说明
+
+| 接口名 | 描述 |
+| ------ | ---- |
+| onMultiSpatialMotion(callback: Callback\<SpatialMotionInfo[]\>): void; | 开启隔空手势感知，订阅隔空手势感知结果,当使用场景是识别多人时，使用本接口 |
+| offMultiSpatialMotion(callback?: Callback\<SpatialMotionInfo[]\>): void; | 关闭多人隔空手势感知，取消订阅。 |
+| getAllCapabilityList(): Promise\<Capability[]\>; | 获取当前设备支持的所有车辆感知能力列表。 |
+
+### 需要权限
+
+使用隔空手势感知时，需要权限：ohos.permission.vehicle.MMA_SPATIALACTION。
+
+具体申请方式请参考[声明权限](../../security/AccessToken/declare-permissions.md)。
+
+```JSON5
+"requestPermissions": [
+  {
+    "name": "ohos.permission.vehicle.MMA_SPATIALACTION",
+    // reason和usedScene按需填写
+    "reason" : "", // 用于应用上架校验
+    "usedScene" : {
+        "abilities" : [
+          "" // 使用权限的名称
+        ],
+        "when" : "" // 调用时机
+    },
+  }
+]
+```
+
+### 参数说明
+
+**SpatialMotionInfo**
+
+
+| 参数名 | 类型 | 说明 |
+| ------ | ---- | ---- |
+| timestamp | number | 识别结果时间戳，单位毫秒 |
+| handId | number | 识别隔空手势的手臂ID，使用此ID可区分不同手臂 |
+| pointX | number | 手部在屏幕上的X轴坐标 |
+| pointY | number | 手部在屏幕上的Y轴坐标 |
+| event | number | 手势事件类型：<br>-1：无效 <br>0：准备就绪<br> 1：移动<br> 2：点击 |
+
+### 约束与限制
+
+- 依赖后排摄像头，能力不支持时返回34000002指定能力不支持错误码。
+- 摄像头被遮挡、用户手势超出识别区域时，无法正常识别。
+
+### 开发步骤
+
+1. 导入模块
+
+   <!-- @[carAwareness_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/CarAwareness/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   import { carAwareness } from '@kit.MultimodalAwarenessKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
+   ```
+
+2. 检测设备是否支持多目标隔空手势能力
+
+   <!-- @[multi_spatialMotion_query](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/CarAwareness/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   async function queryMultiSpatialMotionCapability(): Promise<boolean> {
+     try {
+       const capabilityList = await carAwareness.getAllCapabilityList();
+       const isSupported = capabilityList.includes(carAwareness.Capability.MULTI_SPATIAL_MOTION);
+       hilog.info(DOMAIN, TAG, 'Multi spatial motion supported: %{public}s', isSupported);
+       return isSupported;
+     } catch (error) {
+       const err: BusinessError = error as BusinessError;
+       hilog.error(DOMAIN, TAG, 'Failed to get capability list, error code: %{public}d', err.code);
+       return false;
+     }
+   }
+   ```
+
+3. 注册手势感知回调，处理识别结果
+
+   <!-- @[multi_spatialMotion_subscribe](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/CarAwareness/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   function subscribeMultiSpatialMotion(onUpdate: (data: string) => void): boolean {
+     try {
+       carAwareness.onMultiSpatialMotion((motionInfoList: carAwareness.SpatialMotionInfo[]) => {
+         const dataStr: string = motionInfoList.map((motionInfo: carAwareness.SpatialMotionInfo) => {
+           const eventType: string = getSpatialMotionEventType(motionInfo.event);
+           const retStr: string =
+             `HandId: ${motionInfo.handId}, Event: ${eventType}, Position: (${motionInfo.pointX}, ${motionInfo.pointY})`;
+           return retStr;
+         }).join('; ');
+         motionInfoList.forEach((motionInfo: carAwareness.SpatialMotionInfo) => {
+           hilog.info(DOMAIN, TAG, 'Hand id: %{public}d', motionInfo.handId);
+           hilog.info(DOMAIN, TAG, 'Spatial motion event: %{public}d', motionInfo.event);
+           hilog.info(DOMAIN, TAG, 'Hand coordinate: (%{public}d, %{public}d)', motionInfo.pointX, motionInfo.pointY);
+         });
+         hilog.info(DOMAIN, TAG, 'Multi spatial motion event count: %{public}d', motionInfoList.length);
+         onUpdate(dataStr);
+       });
+       hilog.info(DOMAIN, TAG, 'Succeeded in subscribing multi spatial motion.');
+       return true;
+     } catch (error) {
+       const err: BusinessError = error as BusinessError;
+       hilog.error(DOMAIN, TAG, 'Failed to subscribe multi spatial motion, error code: %{public}d', err.code);
+       return false;
+     }
+   }
+   ```
+
+4. 取消手势感知订阅
+
+   <!-- @[multi_spatialMotion_unsubscribe](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/CarAwareness/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   function unsubscribeMultiSpatialMotion(): void {
+     try {
+       carAwareness.offMultiSpatialMotion();
+       hilog.info(DOMAIN, TAG, 'Succeeded in unsubscribing multi spatial motion.');
+     } catch (error) {
+       const err: BusinessError = error as BusinessError;
+       hilog.error(DOMAIN, TAG, 'Failed to unsubscribe multi spatial motion, error code: %{public}d', err.code);
+     }
+   }
+   ```
+
+---
+
 ## 实时天气感知开发指导
 
 ### 场景介绍

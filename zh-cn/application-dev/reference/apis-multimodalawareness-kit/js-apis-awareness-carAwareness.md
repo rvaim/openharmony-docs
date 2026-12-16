@@ -29,6 +29,7 @@ import { carAwareness } from '@kit.MultimodalAwarenessKit';
 | 名称 | 值 | 说明 |
 | ---- | ---- | ---- |
 | SPATIAL_MOTION | 'SpatialMotion' | 隔空手势感知能力，支持识别用户隔空操作屏幕的动作。 |
+| MULTI_SPATIAL_MOTION | 'MultiSpatialMotion' | 隔空手势感知能力，支持识别单排多人的隔空操作屏幕动作。 |
 | REALTIME_WEATHER | 'RealTimeWeather' | 实时天气感知能力，支持识别车辆当前所处环境的天气状态。 |
 | REFUELING | 'Refueling' | 补能识别能力，支持识别车辆加油的开始与结束状态。 |
 
@@ -45,15 +46,16 @@ import { carAwareness } from '@kit.MultimodalAwarenessKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | timestamp | number | 否 | 否 | 识别结果的时间戳。<br>单位：ms。 |
+| handId | number | 否 | 否 | 识别隔空手势的手臂ID，使用此ID可区分不同手臂。 |
 | pointX | number | 否 | 否 | 手部在屏幕上的 X 轴坐标。 |
 | pointY | number | 否 | 否 | 手部在屏幕上的 Y 轴坐标。 |
-| event | number | 否 | 否 | 手势事件类型。<br>-1：无效<br>0：准备就绪<br>1：移动<br>2：点击 |
+| event | number | 否 | 否 | 手势事件类型。<br>-1：无效。<br>0：准备就绪。<br>1：移动。<br>2：点击。 |
 
 ## carAwareness.onSpatialMotion
 
 onSpatialMotion(callback: Callback\<SpatialMotionInfo\>): void
 
-订阅隔空手势感知结果。设备不支持该能力时抛出34000002错误码，可调用getAllCapabilityList查询设备可用能力。通过callback异步返回数据。
+订阅隔空手势感知结果，当使用场景是识别单人时，使用本接口。设备不支持该能力时抛出34000002错误码，可调用 getAllCapabilityList查询设备可用能力。通过callback异步返回数据。
 
 **起始版本：** 26.0.1
 
@@ -161,6 +163,123 @@ try {
 }
 ```
 
+## carAwareness.onMultiSpatialMotion
+
+onMultiSpatialMotion(callback: Callback\<SpatialMotionInfo[]\>): void
+
+订阅隔空手势感知结果，当使用场景是识别多人时，使用本接口。设备不支持该能力时抛出34000002错误码，可调用 getAllCapabilityList查询设备可用能力。通过callback异步返回数据。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.vehicle.MMA_SPATIALACTION
+
+**系统能力：** SystemCapability.MultimodalAwareness.CarAwareness
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| callback | Callback\<SpatialMotionInfo[]\> | 是 | 回调函数，用于返回隔空手势感知数据。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息 |
+| ---- | ---- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 34000001 | Service exception. |
+| 34000002 | Specific capability not supported. |
+
+**示例：**
+
+```ts
+import { carAwareness } from '@kit.MultimodalAwarenessKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
+const TAG = 'CarAwareness';
+
+  try {
+    carAwareness.onMultiSpatialMotion((motionInfoList: carAwareness.SpatialMotionInfo[]) => {
+      const dataStr: string = motionInfoList.map((motionInfo: carAwareness.SpatialMotionInfo) => {
+        const eventType: string = getSpatialMotionEventType(motionInfo.event);
+        hilog.info(DOMAIN, TAG, 'Hand id: %{public}d', motionInfo.handId);
+        return `HandId: ${motionInfo.handId}, Event: ${eventType}, Position: (${motionInfo.pointX}, ${motionInfo.pointY})`;
+      }).join('; ');
+      hilog.info(DOMAIN, TAG, 'Multi spatial motion event count: %{public}d', motionInfoList.length);
+    });
+    hilog.info(DOMAIN, TAG, 'Succeeded in subscribing multi spatial motion.');
+  } catch (error) {
+    const err: BusinessError = error as BusinessError;
+    hilog.error(DOMAIN, TAG, 'Failed to subscribe multi spatial motion, error code: %{public}d', err.code);
+  }
+```
+
+## carAwareness.offMultiSpatialMotion
+
+offMultiSpatialMotion(callback?: Callback\<SpatialMotionInfo[]\>): void
+
+取消订阅隔空手势结果。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.vehicle.MMA_SPATIALACTION
+
+**系统能力：** SystemCapability.MultimodalAwareness.CarAwareness
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| callback | Callback\<SpatialMotionInfo[]\> | 否 | 回调函数。传入指定回调则注销对应监听，不传入则注销所有监听。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息 |
+| ---- | ---- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 34000001 | Service exception. |
+
+**示例：**
+
+```ts
+import { carAwareness } from '@kit.MultimodalAwarenessKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
+const TAG = 'CarAwareness';
+
+// 注销指定监听
+let motionCallback = (motionInfo : carAwareness.SpatialMotionInfo[]) => {
+  hilog.info(DOMAIN, TAG, 'Multi spatial motion data received');
+};
+
+try {
+  carAwareness.offMultiSpatialMotion(motionCallback);
+  hilog.info(DOMAIN, TAG, 'Unsubscribe multi spatial motion succeed');
+} catch (err) {
+  let e: BusinessError = err as BusinessError;
+  hilog.error(DOMAIN, TAG, 'Unsubscribe multi spatial motion failed, error code: %{public}d', e.code);
+}
+
+// 注销所有监听
+try {
+  carAwareness.offMultiSpatialMotion();
+} catch (err) {
+  let e: BusinessError = err as BusinessError;
+  hilog.error(DOMAIN, TAG, 'Unsubscribe all multi spatial motion failed, error code: %{public}d', e.code);
+}
+```
+
 ## RealTimeWeatherInfo
 
 实时天气感知的结果信息接口。
@@ -174,7 +293,7 @@ try {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | timestamp | number | 否 | 否 | 识别结果的时间戳。<br>单位：ms。 |
-| weather | number | 否 | 否 | 天气状态。<br>-1：无效<br>0：其他<br>1：雾<br>2：浓雾<br>3：雪<br>4：大雪<br>5：雨<br>6：大雨 |
+| weather | number | 否 | 否 | 天气状态。<br>-1：无效。<br>0：其他。<br>1：雾。<br>2：浓雾。<br>3：雪。<br>4：大雪。<br>5：雨。<br>6：大雨。 |
 
 ## carAwareness.onRealTimeWeather
 
@@ -289,7 +408,7 @@ try {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | timestamp | number | 否 | 否 | 识别结果的时间戳。<br>单位：ms。 |
-| status | number | 否 | 否 | 加油状态。<br>-1：无效<br>0：空闲（未开始加油）<br>1：开始加油<br>2：加油结束 |
+| status | number | 否 | 否 | 加油状态。<br>-1：无效。<br>0：空闲（未开始加油）。<br>1：开始加油。<br>2：加油结束。 |
 
 ## carAwareness.onRefueling
 

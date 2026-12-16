@@ -30,6 +30,7 @@ Enumerates the capability types supported by car awareness.
 | Name | Value | Description |
 | ---- | ---- | ---- |
 | SPATIAL_MOTION | 'SpatialMotion' | Air gesture awareness capability. Supports recognition of the user's air gestures for operating the screen. |
+| MULTI_SPATIAL_MOTION | 'MultiSpatialMotion' | The gesture sensing capability can recognize the screen actions of multiple people in a single row. |
 | REALTIME_WEATHER | 'RealTimeWeather' | Real-time weather awareness capability. Supports recognition of the weather status of the environment where the vehicle is currently located. |
 | REFUELING | 'Refueling' | Recharge recognition capability. Supports recognition of the start and end status of vehicle refueling. |
 
@@ -46,15 +47,16 @@ Interface for spatial motion response info.
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
 | timestamp | number | No | No | Timestamp of the recognition result.<br>Unit: ms. |
+| handId | number | No | No | Recognizes the arm ID of the air gesture, which can be used to distinguish different arms.|
 | pointX | number | No | No | X-axis coordinate of the hand on the screen. |
 | pointY | number | No | No | Y-axis coordinate of the hand on the screen. |
-| event | number | No | No | Gesture event type.<br>-1: invalid<br>0: ready<br>1: move<br>2: tap |
+| event | number | No | No | Gesture event type.<br>-1: invalid.<br>0: ready.<br>1: move.<br>2: tap. |
 
 ## carAwareness.onSpatialMotion
 
 onSpatialMotion(callback: Callback\<SpatialMotionInfo\>): void
 
-Subscribes to spatial motion awareness results. If the device does not support this capability, error code 34000002 is thrown. You can obtain the supported capabilities by calling getAllCapabilityList. The data is returned asynchronously via callback.
+This API is used to subscribe to the gesture perception result. This API is used when the scenario is to recognize a single person. If the device does not support the capability, the 34000002 error code is displayed. You can invoke the getAllCapabilityList interface to query the available capabilities of the device. Data is returned asynchronously through callback.
 
 **Since:** 26.0.1
 
@@ -161,6 +163,122 @@ try {
   hilog.error(DOMAIN, TAG, 'Unsubscribe all spatial motion failed, error code: %{public}d', e.code);
 }
 ```
+## carAwareness.onMultiSpatialMotion
+
+onMultiSpatialMotion(callback: Callback\<SpatialMotionInfo[]\>): void
+
+This API is used to subscribe to the gesture perception result. This API is used when multiple users are identified. If the device does not support the capability, the error code 34000002 is displayed. You can invoke the getAllCapabilityList interface to query the available capabilities of the device. Data is returned asynchronously through callback.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permission:** ohos.permission.vehicle.MMA_SPATIALACTION
+
+**System capability:** SystemCapability.MultimodalAwareness.CarAwareness
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ---- | ---- | ---- | ---- |
+| callback | Callback\<SpatialMotionInfo[]\> | Yes | Callback function, which is used to return the space gesture perception data. |
+
+**Error codes**
+
+For details about the error codes, see [Car Awareness Error Codes](errorcode-carAwareness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| Error Code ID | Error Message |
+| ---- | ---- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 34000001 | Service exception. |
+| 34000002 | Specific capability not supported. |
+
+**Example**:
+
+```ts
+import { carAwareness } from '@kit.MultimodalAwarenessKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
+const TAG = 'CarAwareness';
+
+  try {
+    carAwareness.onMultiSpatialMotion((motionInfoList: carAwareness.SpatialMotionInfo[]) => {
+      const dataStr: string = motionInfoList.map((motionInfo: carAwareness.SpatialMotionInfo) => {
+        const eventType: string = getSpatialMotionEventType(motionInfo.event);
+        hilog.info(DOMAIN, TAG, 'Hand id: %{public}d', motionInfo.handId);
+        return `HandId: ${motionInfo.handId}, Event: ${eventType}, Position: (${motionInfo.pointX}, ${motionInfo.pointY})`;
+      }).join('; ');
+      hilog.info(DOMAIN, TAG, 'Multi spatial motion event count: %{public}d', motionInfoList.length);
+    });
+    hilog.info(DOMAIN, TAG, 'Succeeded in subscribing multi spatial motion.');
+  } catch (error) {
+    const err: BusinessError = error as BusinessError;
+    hilog.error(DOMAIN, TAG, 'Failed to subscribe multi spatial motion, error code: %{public}d', err.code);
+  }
+```
+
+## carAwareness.offMultiSpatialMotion
+
+offMultiSpatialMotion(callback?: Callback\<SpatialMotionInfo[]\>): void
+
+This interface is used to unsubscribe from the result of space gestures.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required Permission:** ohos.permission.vehicle.MMA_SPATIALACTION
+
+**System Capability:** SystemCapability.MultimodalAwareness.CarAwareness
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ---- | ---- | ---- | ---- |
+| callback | Callback\<SpatialMotionInfo[]\> | No | Callback function. If the specified callback is transferred, the corresponding listener is deregistered. If the specified callback is not transferred, all listeners are deregistered. |
+
+**Error Codes**
+
+For details about the error codes, see [Car Awareness Error Codes](errorcode-carAwareness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| Error Code ID | Error Message |
+| ---- | ---- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 34000001 | Service exception. |
+
+**Example**:
+
+```ts
+import { carAwareness } from '@kit.MultimodalAwarenessKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
+const TAG = 'CarAwareness';
+
+// Unsubscribe the specified listener.
+let motionCallback = (motionInfo : carAwareness.SpatialMotionInfo[]) => {
+  hilog.info(DOMAIN, TAG, 'Multi spatial motion data received');
+};
+
+try {
+  carAwareness.offMultiSpatialMotion(motionCallback);
+  hilog.info(DOMAIN, TAG, 'Unsubscribe multi spatial motion succeed');
+} catch (err) {
+  let e: BusinessError = err as BusinessError;
+  hilog.error(DOMAIN, TAG, 'Unsubscribe multi spatial motion failed, error code: %{public}d', e.code);
+}
+
+// Unsubscribe all listeners.
+try {
+  carAwareness.offMultiSpatialMotion();
+} catch (err) {
+  let e: BusinessError = err as BusinessError;
+  hilog.error(DOMAIN, TAG, 'Unsubscribe all multi spatial motion failed, error code: %{public}d', e.code);
+}
+```
 
 ## RealTimeWeatherInfo
 
@@ -175,7 +293,7 @@ Interface for real-time weather response info.
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
 | timestamp | number | No | No | Timestamp of the recognition result.<br>Unit: ms. |
-| weather | number | No | No | Weather status.<br>-1: invalid<br>0: other<br>1: fog<br>2: dense fog<br>3: snow<br>4: heavy snow<br>5: rain<br>6: heavy rain |
+| weather | number | No | No | Weather status.<br>-1: invalid.<br>0: other.<br>1: fog.<br>2: dense fog.<br>3: snow.<br>4: heavy snow.<br>5: rain.<br>6: heavy rain. |
 
 ## carAwareness.onRealTimeWeather
 
@@ -290,7 +408,7 @@ Interface for refueling response info.
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
 | timestamp | number | No | No | Timestamp of the recognition result.<br>Unit: ms. |
-| status | number | No | No | Refueling status.<br>-1: invalid<br>0: idle (refueling not started)<br>1: refueling started<br>2: refueling finished |
+| status | number | No | No | Refueling status.<br>-1: invalid.<br>0: idle (refueling not started).<br>1: refueling started.<br>2: refueling finished. |
 
 ## carAwareness.onRefueling
 
