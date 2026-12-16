@@ -6,7 +6,7 @@
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
 
-为了动态添加或删除状态管理V2的状态变量的监听函数，开发者可以使用[addMonitor](../../reference/apis-arkui/js-apis-stateManagement.md#addmonitor20)或[clearMonitor](../../reference/apis-arkui/js-apis-stateManagement.md#clearmonitor20)。
+为了动态添加或删除状态管理V2的状态变量的监听函数，开发者可以使用[addMonitor()](../../reference/apis-arkui/js-apis-stateManagement.md#addmonitor20)或[clearMonitor()](../../reference/apis-arkui/js-apis-stateManagement.md#clearmonitor20)。
 
 在阅读本文档前，建议提前阅读：[\@ObservedV2/\@Trace](./arkts-new-observedV2-and-trace.md)、[\@Monitor](./arkts-new-monitor.md)。
 
@@ -18,7 +18,7 @@
 ## 概述
 装饰器[\@Monitor](./arkts-new-monitor.md)如果声明在[\@ObservedV2](./arkts-new-observedV2-and-trace.md)和[\@ComponentV2](./arkts-create-custom-components.md#componentv2)中，会使得开发者构造出的所有的\@ObservedV2和\@ComponentV2的实例，都默认有同样的\@Monitor的监听回调，且无法取消或删除对应的监听回调。
 
-如果开发者希望动态给\@ObservedV2和\@ComponentV2实例添加或者删除监听函数，则可以使用[addMonitor](../../reference/apis-arkui/js-apis-stateManagement.md#addmonitor20)和[clearMonitor](../../reference/apis-arkui/js-apis-stateManagement.md#clearmonitor20)接口。
+如果开发者希望动态给\@ObservedV2和\@ComponentV2实例添加或者删除监听函数，则可以使用[addMonitor()](../../reference/apis-arkui/js-apis-stateManagement.md#addmonitor20)和[clearMonitor()](../../reference/apis-arkui/js-apis-stateManagement.md#clearmonitor20)接口。
 
 - 使用addMonitor/clearMonitor接口需要导入UIUtils工具。
 
@@ -431,8 +431,8 @@ addMonitor和装饰器[\@Monitor](./arkts-new-monitor.md)监听变化的主要�
 ### 监听\@ObservedV2类中@Trace修饰属性和\@ComponentV2组件中状态变量的变化
 
 在下面的例子中：
-- 在User的构造函数中添加对`age`和`name`的监听函数`onChange`。
-- 在自定义组件`Page`的`aboutToAppear`的生命周期中，添加对`user`的监听函数`onChangeInView`。
+- 在User的构造函数中添加对`age`和`name`的监听函数`onChange()`。
+- 在自定义组件`Page`的`aboutToAppear()`的生命周期中，添加对`user`的监听函数`onChangeInView`。
 - 点击```Text(`User name ${this.user.name}`)```，改变`name`的值，触发`onChange`方法。
 - 点击```Text(`User age ${this.user.age}`)```，改变`age`的值，触发`onChange`方法。
 - 点击```Text(`reset User`)```，对`user`整体赋值，触发`onChangeInView`方法。
@@ -955,7 +955,7 @@ struct MonitorWildcardObject {
 
 **使用通配符监听Array对象的变化**
 
-使能通配符的addMonitor可以监听到数组的API调用。任意数组的方法被调用时，addMonitor注册的回调都会被执行，即使数组为空或并未实际修改数组的内容。API包括`push`、`pop`、`shift`、`splice`、`unshift`、`copyWithin`、`fill`、`reverse`、`sort`。
+使能通配符的addMonitor可以监听到数组的API调用。任意数组的方法被调用时，addMonitor注册的回调都会被执行，即使数组为空或并未实际修改数组的内容。API包括`push()`、`pop()`、`shift()`、`splice()`、`unshift()`、`copyWithin()`、`fill()`、`reverse()`、`sort()`。
 
 <!-- @[MonitorWildcardArray](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AddMonitorClearMonitorSample/entry/src/main/ets/pages/MonitorWildcardArray.ets) -->
 
@@ -1098,7 +1098,7 @@ UIUtils.addMonitor(target, 'dateInstance.*', callback, { enableWildcard: true })
 addMonitor注册的监听会在以下情况回调：
 
 - `dateInstance`被赋新值。
-- 调用Date的任意API，包括`setFullYear`、`setMonth`、`setDate`、`setHours`、`setMinutes`、`setSeconds`、`setMilliseconds`、`setTime`、`setUTCFullYear`、`setUTCMonth`、`setUTCDate`、`setUTCHours`、`setUTCMinutes`、`setUTCSeconds`、`setUTCMilliseconds`。即使这些API未实际对Date的值产生更改，addMonitor注册的监听回调也会触发。
+- 调用Date的任意API，包括`setFullYear()`、`setMonth()`、`setDate()`、`setHours()`、`setMinutes()`、`setSeconds()`、`setMilliseconds()`、`setTime()`、`setUTCFullYear()`、`setUTCMonth()`、`setUTCDate()`、`setUTCHours()`、`setUTCMinutes()`、`setUTCSeconds()`、`setUTCMilliseconds()`。即使这些API未实际对Date的值产生更改，addMonitor注册的监听回调也会触发。
 
 使用通配符监听Date对象的示例如下。
 
@@ -1165,7 +1165,7 @@ UIUtils.addMonitor(target, 'mapInstance.*', callback, { enableWildcard: true });
 addMonitor注册的监听会在以下情况回调：
 
 - `mapInstance`被赋新值。
-- 调用Map的API，例如`set`、`delete`、`clear`时触发。与Array、Date不同的是，只有当变化真的发生时，回调才会触发。这意味着，当对空Map调用`clear`，对不存在的Map键值调用`delete`，以及不实际改变值的`set`调用都不会触发addMonitor注册的监听回调。
+- 调用Map的API，例如`set()`、`delete()`、`clear()`时触发。与Array、Date不同的是，只有当变化真的发生时，回调才会触发。这意味着，当对空Map调用`clear()`，对不存在的Map键值调用`delete()`，以及不实际改变值的`set()`调用都不会触发addMonitor注册的监听回调。
 
 与Array不同，addMonitor无法对Map的某一个key做监听。
 
@@ -1274,7 +1274,7 @@ UIUtils.addMonitor(target, 'setInstance.*', callback, { enableWildcard: true });
 addMonitor注册的监听会在以下情况回调：
 
 - `setInstance`被赋新值。
-- 调用Set的API，例如`add`、`delete`、`clear`时触发。与Array、Date不同的是，只有当变化真的发生时，回调才会触发。这意味着，当对空Set调用`clear`，对不存在的Set元素调用`delete`，以及不实际新增元素的`add`调用都不会触发addMonitor注册的监听回调。
+- 调用Set的API，例如`add()`、`delete()`、`clear()`时触发。与Array、Date不同的是，只有当变化真的发生时，回调才会触发。这意味着，当对空Set调用`clear()`，对不存在的Set元素调用`delete()`，以及不实际新增元素的`add()`调用都不会触发addMonitor注册的监听回调。
 
 与Array不同，addMonitor无法对Set的某一个key做监听。
 

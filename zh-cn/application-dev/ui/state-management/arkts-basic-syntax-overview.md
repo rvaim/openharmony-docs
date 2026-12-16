@@ -42,4 +42,4 @@
 
 - [@Extend](arkts-extend.md)/[@Styles](arkts-style.md)：扩展系统组件和封装属性样式，更灵活地组合系统组件。
 
-- [stateStyles](arkts-statestyles.md)：多态样式，可以依据组件的内部状态的不同，设置不同样式。
+- [stateStyles()](arkts-statestyles.md)：多态样式，可以依据组件的内部状态的不同，设置不同样式。

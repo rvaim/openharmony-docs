@@ -167,7 +167,7 @@ const keys: Array<string> = AppStorageV2.keys();
 
 static globalConnect\<T extends object\>(type: ConnectOptions\<T\>): T | undefined
 
-将键值对数据存储在应用磁盘中。如果给定的key已经存在于[PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md)中，返回对应的值；否则，会通过获取默认值的构造器构造默认值，并返回。如果通过globalConnect连接的对象是[\@ObservedV2](../../ui/state-management/arkts-new-observedV2-and-trace.md)对象，该对象[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md)属性的变化，会触发整个关联对象的自动刷新；非\@Trace属性变化则不会自动持久化，如需持久化非\@Trace属性的变化，可调用[PersistenceV2.save](#save)接口手动存储。
+将键值对数据存储在应用磁盘中。如果给定的key已经存在于[PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md)中，返回对应的值；否则，会通过获取默认值的构造器构造默认值，并返回。如果通过globalConnect连接的对象是[\@ObservedV2](../../ui/state-management/arkts-new-observedV2-and-trace.md)对象，该对象[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md)属性的变化，会触发整个关联对象的自动刷新；非\@Trace属性变化则不会自动持久化，如需持久化非\@Trace属性的变化，可调用[PersistenceV2.save()](#save)接口手动存储。
 
 > **说明：**
 >
@@ -255,7 +255,7 @@ static globalConnect\<T extends CollectionType<S\>, S extends object\>( <br>
   &nbsp;&nbsp;&nbsp;&nbsp;type: ConnectOptionsCollections\<T, S\> | ConnectOptions\<T\> <br>
 ): T | undefined
 
-将键值对数据存储在应用磁盘中。支持[集合类型](../../ui/state-management/arkts-new-persistencev2.md#globalconnect支持的集合类型)（Array、Map、Set、collections.Array、collections.Map、collections.Set）和Date类型的持久化。注意在持久化`Array<ClassA>`类型的数据时，需要调用[`makeObserved`](#makeobserved)使返回的对象被观察到。不支持多个嵌套集合，例如不支持`Array<Array<ClassA>>`的持久化。
+将键值对数据存储在应用磁盘中。支持[集合类型](../../ui/state-management/arkts-new-persistencev2.md#globalconnect支持的集合类型)（Array、Map、Set、collections.Array、collections.Map、collections.Set）和Date类型的持久化。注意在持久化`Array<ClassA>`类型的数据时，需要调用[`makeObserved()`](#makeobserved)使返回的对象被观察到。不支持多个嵌套集合，例如不支持`Array<Array<ClassA>>`的持久化。
 
 > **说明：**
 >
@@ -279,7 +279,7 @@ static globalConnect\<T extends CollectionType<S\>, S extends object\>( <br>
 | -------- | ------ | ---- | ---------------------- |
 | type | [ConnectOptionsCollections\<T, S\>](#connectoptionscollectionst-s23) \| [ConnectOptions\<T\>](#connectoptionst18) |  是   | globalConnect的配置参数，支持ConnectOptions和ConnectOptionsCollections两种类型，包含类型、key、默认构造器、集合项构造器等配置项，详细说明见ConnectOptions和ConnectOptionsCollections参数说明。<br>当开发者在ConnectOptionsCollections中提供默认defaultSubCreator时，则需要同时提供默认创建器defaultCreator，如果不提供，会导致持久化失败。且集合项类型S必须与defaultSubCreator的返回类型相同。如果返回类型不一致，编译会报错。|  
 
-当开发者在`globalConnect`中使用`defaultSubCreator`选项时，必须要提供`defaultCreator`。且`defaultSubCreator`函数的返回类型必须与`defaultCreator`返回的集合项类型相同。<br>当`globalConnect`持久化`Array<ClassA>`类型的数据时，开发者需要使用`defaultSubCreator`选项去告诉状态管理框架创建`ClassA`类的一个实例。如下是`globalConnect`持久化`Array<ClassA>`类型的数据的示例：
+当开发者在`globalConnect()`中使用`defaultSubCreator`选项时，必须要提供`defaultCreator`。且`defaultSubCreator`函数的返回类型必须与`defaultCreator`返回的集合项类型相同。<br>当`globalConnect()`持久化`Array<ClassA>`类型的数据时，开发者需要使用`defaultSubCreator`选项去告诉状态管理框架创建`ClassA`类的一个实例。如下是`globalConnect()`持久化`Array<ClassA>`类型的数据的示例：
 
 <!--code_no_check-->
 ```typescript
@@ -431,7 +431,7 @@ globalConnect参数类型。
 
 ## ConnectOptionsCollections\<T, S\><sup>23+</sup>
 
-[globalConnect](#globalconnect23)接口参数类型，ConnectOptionsCollections继承自[ConnectOptions\<T\>](#connectoptionst18)。当开发者需要持久化容器类型数据（如`Array<S>`）时，需要使用`ConnectOptionsCollections`入参。
+[globalConnect()](#globalconnect23)接口参数类型，ConnectOptionsCollections继承自[ConnectOptions\<T\>](#connectoptionst18)。当开发者需要持久化容器类型数据（如`Array<S>`）时，需要使用`ConnectOptionsCollections`入参。
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
 
@@ -562,7 +562,7 @@ globalConnect的入参泛型，用于定义globalConnect支持的持久化集合
 | 名称 | 类型 | 只读  |可选 | 说明     |
 | ------ | ---- | ---- | ---- | ------------ |
 | isObserved | boolean  | 否 |  否   | 对象是否可被观察。<br>true：表示是可被观察对象。<br>false：表示不是可被观察对象。 |
-| reason | string  | 否 | 否   | 对象是否可被观察的原因。<br>不可被观察原因：对象本身是不可被观察的。<br>可被观察原因或使用场景：<br> 1. V1对象被[@Observed](./../../ui/state-management/arkts-observed-and-objectlink.md)装饰器装饰或对象是被[makeV1Observed](#makev1observed19)方法转换的。 <br> 2. V1对象被[@Observed](./../../ui/state-management/arkts-observed-and-objectlink.md)装饰器装饰或对象是被[makeV1Observed](#makev1observed19)方法转换的，但对象没有被UI组件使用。 <br> 3. V1对象被[enableV2Compatibility](#enablev2compatibility19)方法转换后传入V2组件。 <br> 4. V1对象被[enableV2Compatibility](#enablev2compatibility19)方法转换后传入V2组件，但没有被V2组件使用。 <br> 5. V2对象是被[@ObservedV2/@Trace](./../../ui/state-management/arkts-new-observedV2-and-trace.md)装饰的。<br> 6. V2对象是被[makeObserved](#makeobserved)方法转换的。 <br> 7. V2对象属于Array/Map/Set/Date类型。 <br> 8. V2对象是被[@ObservedV2/@Trace](./../../ui/state-management/arkts-new-observedV2-and-trace.md)装饰的，但对象没有被UI组件使用。 <br> 9. V2对象是被[makeObserved](#makeobserved)方法转换的，但没有被UI组件使用。 <br> 10. V2对象属于Array/Map/Set/Date类型，但没有被UI组件使用。 |
+| reason | string  | 否 | 否   | 对象是否可被观察的原因。<br>不可被观察原因：对象本身是不可被观察的。<br>可被观察原因或使用场景：<br> 1. V1对象被[@Observed](./../../ui/state-management/arkts-observed-and-objectlink.md)装饰器装饰或对象是被[makeV1Observed()](#makev1observed19)方法转换的。 <br> 2. V1对象被[@Observed](./../../ui/state-management/arkts-observed-and-objectlink.md)装饰器装饰或对象是被[makeV1Observed()](#makev1observed19)方法转换的，但对象没有被UI组件使用。 <br> 3. V1对象被[enableV2Compatibility()](#enablev2compatibility19)方法转换后传入V2组件。 <br> 4. V1对象被[enableV2Compatibility()](#enablev2compatibility19)方法转换后传入V2组件，但没有被V2组件使用。 <br> 5. V2对象是被[@ObservedV2/@Trace](./../../ui/state-management/arkts-new-observedV2-and-trace.md)装饰的。<br> 6. V2对象是被[makeObserved()](#makeobserved)方法转换的。 <br> 7. V2对象属于Array/Map/Set/Date类型。 <br> 8. V2对象是被[@ObservedV2/@Trace](./../../ui/state-management/arkts-new-observedV2-and-trace.md)装饰的，但对象没有被UI组件使用。 <br> 9. V2对象是被[makeObserved()](#makeobserved)方法转换的，但没有被UI组件使用。 <br> 10. V2对象属于Array/Map/Set/Date类型，但没有被UI组件使用。 |
 | decoratorInfo | Array\<[DecoratorInfo](#decoratorinfo23)\>  | 否 | 否   | 对象可被观察时，数组中内容为对象关联的装饰器和组件信息。对象不可被观察时，此数组为空。 |
 
 ## DecoratorInfo<sup>23+</sup>
@@ -577,7 +577,7 @@ globalConnect的入参泛型，用于定义globalConnect支持的持久化集合
 
 | 名称 | 类型 | 只读  | 可选 | 说明     |
 | ------ | ---- | ---- |---- | ------------ |
-| decoratorName | string  | 否 | 否   | 当对象是V1对象时，值是对象关联的装饰器名称。<br> 当V1对象使用[@Track](./../../ui/state-management/arkts-track.md)时，值为：'@Track'。<br> 当V2对象使用[@Trace](./../../ui/state-management/arkts-new-observedV2-and-trace.md)时，值为：'@Trace'。<br> 当V2对象使用[makeObserved](#makeobserved)时，值为：'MakeObserved'。<br> 当V2对象使用[enableV2Compatibility](#enablev2compatibility19)时，值为：'EnableV2Compatible'。 <br> 当V2对象使用built-in类型数据时，值为：'ProxyObservedV2'。 |
+| decoratorName | string  | 否 | 否   | 当对象是V1对象时，值是对象关联的装饰器名称。<br> 当V1对象使用[@Track](./../../ui/state-management/arkts-track.md)时，值为：'@Track'。<br> 当V2对象使用[@Trace](./../../ui/state-management/arkts-new-observedV2-and-trace.md)时，值为：'@Trace'。<br> 当V2对象使用[makeObserved()](#makeobserved)时，值为：'MakeObserved'。<br> 当V2对象使用[enableV2Compatibility()](#enablev2compatibility19)时，值为：'EnableV2Compatible'。 <br> 当V2对象使用built-in类型数据时，值为：'ProxyObservedV2'。 |
 | stateVariableName | string  | 否 | 否   | 被装饰器装饰的属性名称。 |
 | owningComponentOrClassName | string  | 否 | 否   | V1对象返回被使用的组件名称。<br> V1对象有属性使用[@Track](./../../ui/state-management/arkts-track.md)装饰器时返回对象名称。<br> V2对象返回对象名称。 |
 | owningComponentId | number  | 否 | 否   | V1对象返回被使用的组件id。<br> **当V1对象有属性使用[@Track](./../../ui/state-management/arkts-track.md)装饰器时，无组件id，返回-1；V2对象同样无组件id，返回-1。** |
@@ -953,7 +953,7 @@ static makeV1Observed\<T extends object\>(source: T): T
 
 将不可观察的对象包装成状态管理V1可观察的对象，其能力等同于@Observed，可初始化@ObjectLink。
 
-该接口可搭配[enableV2Compatibility](#enablev2compatibility19)应用于状态管理V1和V2混用场景，详见[状态管理V1和V2混用指导（API version 19及之后）](../../ui/state-management/arkts-v1-v2-mixusage.md)。
+该接口可搭配[enableV2Compatibility()](#enablev2compatibility19)应用于状态管理V1和V2混用场景，详见[状态管理V1和V2混用指导（API version 19及之后）](../../ui/state-management/arkts-v1-v2-mixusage.md)。
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
 
@@ -963,7 +963,7 @@ static makeV1Observed\<T extends object\>(source: T): T
 
 | 参数名 | 类型 | 必填 | 说明     |
 | ------ | ---- | ---- | ------------ |
-| source | T    | 是   | 数据源。支持普通class、Array、Map、Set、Date类型。<br>不支持[@arkts.collections (ArkTS容器集)](../apis-arkts/arkts-apis-arkts-collections.md)和[@Sendable](../../arkts-utils/arkts-sendable.md)修饰的class。<br>不支持undefined和null。不支持状态管理V2的数据和[makeObserved](#makeobserved)的返回值。 |
+| source | T    | 是   | 数据源。支持普通class、Array、Map、Set、Date类型。<br>不支持[@arkts.collections (ArkTS容器集)](../apis-arkts/arkts-apis-arkts-collections.md)和[@Sendable](../../arkts-utils/arkts-sendable.md)修饰的class。<br>不支持undefined和null。不支持状态管理V2的数据和[makeObserved()](#makeobserved)的返回值。 |
 
 **返回值：**
 
@@ -1180,8 +1180,8 @@ static addMonitor(target: object, path: string | string[], monitorCallback: Moni
 
 **示例：**
 下面的示例：
-1. 在`ObservedClass`的构造方法里，添加对`name`属性的同步监听回调`onChange`。
-2. 点击Text组件，将`name`改为`Jack`和`Jane`，触发两次`onChange`回调，打印日志如下。
+1. 在`ObservedClass`的构造方法里，添加对`name`属性的同步监听回调`onChange()`。
+2. 点击Text组件，将`name`改为`Jack`和`Jane`，触发两次`onChange()`回调，打印日志如下。
 <!--code_no_check-->
 ```text
 ObservedClass property name change from Tom to Jack
@@ -1228,7 +1228,7 @@ struct Index {
 ### clearMonitor<sup>20+</sup>
 static clearMonitor(target: object, path: string | string[], monitorCallback?: MonitorCallback): void
 
-删除通过[addMonitor](#addmonitor20)给状态管理V2的状态变量添加的监听方法，详见[addMonitor/clearMonitor](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md)。
+删除通过[addMonitor()](#addmonitor20)给状态管理V2的状态变量添加的监听方法，详见[addMonitor()/clearMonitor](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md)。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1253,14 +1253,14 @@ static clearMonitor(target: object, path: string | string[], monitorCallback?: M
 
 **示例：**
 在下面的示例中：
-1. 在`ObservedClass`的构造方法中，添加对`age`属性的同步监听回调`onChange`。
-2. 点击Text组件，触发`age`自增，`onChange`的监听回调函数被触发。打印日志如下。
+1. 在`ObservedClass`的构造方法中，添加对`age`属性的同步监听回调`onChange()`。
+2. 点击Text组件，触发`age`自增，`onChange()`的监听回调函数被触发。打印日志如下。
    <!--code_no_check-->
    ```text
    ObservedClass property age change from 10 to 11
    ```
-3. 点击`clear monitor`，删除`age`的监听函数`onChange`。
-4. 再次点击Text组件，触发`age`自增，`onChange`不会被触发。
+3. 点击`clear monitor`，删除`age`的监听函数`onChange()`。
+4. 再次点击Text组件，触发`age`自增，`onChange()`不会被触发。
 
 ```ts
 import { UIUtils } from '@kit.ArkUI';
@@ -1614,7 +1614,7 @@ type TaskCallback = () => T
 
 ## MonitorOptions<sup>20+</sup>
 
-[addMonitor](#addmonitor20)的可选参数，用于配置回调类型以及是否使能通配符能力。
+[addMonitor()](#addmonitor20)的可选参数，用于配置回调类型以及是否使能通配符能力。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2175,7 +2175,7 @@ struct CompV2 {
 
 ## CustomComponentContext
 
-`CustomComponentContext`类提供对组件级服务的访问，包括复用池。通过[UIUtils.getCustomComponentContext](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
+`CustomComponentContext`类提供对组件级服务的访问，包括复用池。通过[UIUtils.getCustomComponentContext()](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.0.0
 
@@ -2246,7 +2246,7 @@ struct PoolOwner {
 
 getDefaultReusePool(): IDefaultReusePool | undefined
 
-返回该自定义组件拥有的默认复用池。与[getReusePool](#getreusepool)返回的全局复用池不同，默认复用池用于缓存该组件回收的直接子组件，无需开发者配置。当组件存在默认复用池时返回默认复用池，否则返回`undefined`。
+返回该自定义组件拥有的默认复用池。与[getReusePool()](#getreusepool)返回的全局复用池不同，默认复用池用于缓存该组件回收的直接子组件，无需开发者配置。当组件存在默认复用池时返回默认复用池，否则返回`undefined`。
 
 **起始版本：** 26.1.0
 
@@ -2334,7 +2334,7 @@ struct Index {
 
 enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
-将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build](arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
+将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build()](arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
 
 调用成功后，该自定义组件进入由组件上下文管理的异步加载状态。
 
@@ -2379,7 +2379,7 @@ struct HeavyComponent {
 
 ## CustomComponentAsyncLoadOptions
 
-描述自定义组件异步加载的配置选项，作为[enableAsyncLoad](#enableasyncload)的入参。
+描述自定义组件异步加载的配置选项，作为[enableAsyncLoad()](#enableasyncload)的入参。
 
 ### 属性
 
@@ -2427,7 +2427,7 @@ struct HeavyComponent {
 
 ## IReusePool
 
-`IReusePool`接口提供自定义组件上的全局复用池的相关功能，包括查询回收组件的当前数量和上限信息、预渲染可复用组件到复用池中等，适用于开发者需要手动管理和优化组件复用效率的场景。通过[CustomComponentContext.getReusePool](#getreusepool)获取实例，开发者请勿自行实现或重写该接口。
+`IReusePool`接口提供自定义组件上的全局复用池的相关功能，包括查询回收组件的当前数量和上限信息、预渲染可复用组件到复用池中等，适用于开发者需要手动管理和优化组件复用效率的场景。通过[CustomComponentContext.getReusePool()](#getreusepool)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.0.0
 
@@ -2539,7 +2539,7 @@ preRender(builder: WrappedBuilder\<[]\>, times: number): Promise\<void\>
 
 > **说明：**
 >
-> 1. `preRender`仅将池配置为接受的组件放入池中。预渲染池不接受的组件会立即创建并销毁。
+> 1. `preRender()`仅将池配置为接受的组件放入池中。预渲染池不接受的组件会立即创建并销毁。
 >
 > 2. 预渲染期间不会从池中复用组件；池仅接收新创建的实例。
 >
@@ -2650,7 +2650,7 @@ struct CompA {
 
 ## IDefaultReusePool
 
-`IDefaultReusePool`接口提供自定义组件上的默认复用池的相关功能，包括清理复用池中的组件。通过[CustomComponentContext.getDefaultReusePool](#getdefaultreusepool)获取实例，开发者请勿自行实现或重写该接口。
+`IDefaultReusePool`接口提供自定义组件上的默认复用池的相关功能，包括清理复用池中的组件。通过[CustomComponentContext.getDefaultReusePool()](#getdefaultreusepool)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.1.0
 
@@ -2870,7 +2870,7 @@ type ReusableComponentConstructor = Function
 
 ## RecoverableStorage
 
-提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage：自动恢复UI状态](../../ui/state-management/arkts-new-recoverablestorage.md)。
+提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect()](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage：自动恢复UI状态](../../ui/state-management/arkts-new-recoverablestorage.md)。
 
 >**说明：**
 >
@@ -2878,9 +2878,9 @@ type ReusableComponentConstructor = Function
 >
 >- 资源管控终止（如低内存）场景：恢复应用退后台时保存的值。前提是应用已调用[setRestoreEnabled](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)(true)开启恢复能力。
 >
->- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）、在UIAbility的onCreate中调用[restoreWindowStage](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)，已在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable`为true，且未注册错误观察者。
+>- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery()](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）、在UIAbility的onCreate中调用[restoreWindowStage()](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)，已在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable()`为true，且未注册错误观察者。
 >
->仅系统携带恢复重启参数拉起的启动会执行恢复。用户手动启动应用始终为冷启动，[connect](#connect-1)返回默认值。
+>仅系统携带恢复重启参数拉起的启动会执行恢复。用户手动启动应用始终为冷启动，[connect()](#connect-1)返回默认值。
 
 **起始版本：** 26.1.0
 
@@ -2904,13 +2904,13 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 >
 >2. 同一实例的同一key以相同类型重复连接时，返回已有引用；类型不匹配时抛出错误码。
 >
->3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError`上报错误。
+>3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError()`上报错误。
 >
 >4. 典型用法为修改所连接对象的属性（如`this.draft.text = 'new text'`）。反之，若对变量整体重新赋值（如`this.draft = new Draft()`）会导致已存引用失效，此后的修改不被跟踪。
 >
 >5. 变量按component入参获取的窗口级实例ID隔离，归属于不同窗口实例的变量互不影响。
 >
->6. 单实例可保存的序列化数据上限为150KB，推荐数据总量不超过100KB。超出上限的数据不会被保存，并经`notifyOnError`上报错误。
+>6. 单实例可保存的序列化数据上限为150KB，推荐数据总量不超过100KB。超出上限的数据不会被保存，并经`notifyOnError()`上报错误。
 
 **起始版本：** 26.1.0
 
@@ -3039,7 +3039,7 @@ struct MyPage {
 
 static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs\<T\>):&nbsp;void
 
-注销指定组件实例中指定key的可恢复状态变量，实例以窗口级实例ID区分。注销后该变量不再保存与恢复，再次通过[connect](#connect-1)连接该key时返回默认值。
+注销指定组件实例中指定key的可恢复状态变量，实例以窗口级实例ID区分。注销后该变量不再保存与恢复，再次通过[connect()](#connect-1)连接该key时返回默认值。
 
 >**说明：**
 >
@@ -3097,7 +3097,7 @@ struct MyPage {
 
 ## RecoverableConnectOptions\<T, S\>
 
-定义[RecoverableStorage.connect](#connect-1)的连接选项，用于指定连接的组件实例（component）、变量类型（type）与默认值构造器（defaultCreator），可选配置key、容器元素构造器与错误回调。
+定义[RecoverableStorage.connect()](#connect-1)的连接选项，用于指定连接的组件实例（component）、变量类型（type）与默认值构造器（defaultCreator），可选配置key、容器元素构造器与错误回调。
 
 **起始版本：** 26.1.0
 
