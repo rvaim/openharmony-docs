@@ -9,7 +9,7 @@
 
 ## Overview
 
-The file declares the functions related to an audio manager.
+The file declares the APIs for basic audio management.
 
 **File to include**: <ohaudio/native_audio_manager.h>
 
@@ -33,11 +33,11 @@ The file declares the functions related to an audio manager.
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [typedef void (\*OH_AudioManager_OnAudioSceneChangeCallback)(void *userData, OH_AudioScene scene)](#oh_audiomanager_onaudioscenechangecallback) | OH_AudioManager_OnAudioSceneChangeCallback | Defines the prototype of the audio scene change callback function, which is passed in [OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback).|
-| [OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)](#oh_getaudiomanager) | - |Obtains the audio manager instance.<br>To use audio manager related functions, you must first obtain the audio manager instance. |
+| [typedef void (\*OH_AudioManager_OnAudioSceneChangeCallback)(void *userData, OH_AudioScene scene)](#oh_audiomanager_onaudioscenechangecallback) | OH_AudioManager_OnAudioSceneChangeCallback | Defines the prototype of the callback for audio scene changes, which is passed in [OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback).|
+| [OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)](#oh_getaudiomanager) | - |Obtains an audio manager instance.<br>To use audio manager related functions, you must first obtain the audio manager instance. |
 | [OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene)](#oh_getaudioscene) | - | Obtains the audio scene.|
-| [OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback, void *userData)](#oh_audiomanager_registeraudioscenechangecallback) | - | Registers the audio scene change callback function.|
-| [OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback)](#oh_audiomanager_unregisteraudioscenechangecallback) | - | Unregisters the audio scene change callback function.|
+| [OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback, void *userData)](#oh_audiomanager_registeraudioscenechangecallback) | - | Registers a callback for audio scene changes.|
+| [OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback)](#oh_audiomanager_unregisteraudioscenechangecallback) | - | Unregisters the callback for audio scene changes.|
 
 ## Function Description
 
@@ -49,7 +49,7 @@ typedef void (*OH_AudioManager_OnAudioSceneChangeCallback) (void *userData, OH_A
 
 **Description**
 
-Defines the prototype of the audio scene change callback function, which is passed in [OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback).
+Defines the prototype of the callback for audio scene changes, which is passed in [OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback).
 
 **Since**: 20
 
@@ -69,7 +69,7 @@ OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)
 
 **Description**
 
-Obtains the audio manager instance.<br>To use the audio manager features, you must first obtain the audio manager instance.
+Obtains an audio manager instance.<br>To use the audio manager features, you must first obtain the audio manager instance.
 
 **Since**: 12
 
@@ -120,7 +120,7 @@ OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioM
 
 **Description**
 
-Registers the audio scene change callback function.
+Registers a callback for audio scene changes.
 
 **Since**: 20
 
@@ -147,7 +147,7 @@ OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_Audi
 
 **Description**
 
-Unregisters the audio scene change callback function.
+Unregisters the callback for audio scene changes.
 
 **Since**: 20
 
@@ -156,13 +156,13 @@ Unregisters the audio scene change callback function.
 
 | Name| Description|
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | Pointer to the audio manager instance obtained through [OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager). |
-| [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | Pointer to the callback function passed in [OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback), used for unregistration. |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | Pointer to the audio manager instance obtained using [OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager). |
+| [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | Pointer to the callback passed in [OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback), which is used to unregister the callback. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS: function execution success.<br>         AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM:<br>                                                    1. parameter manager is nullptr;<br>                                                    2. parameter callback is nullptr.<br>         AUDIOCOMMON_RESULT_ERROR_SYSTEM: system error. |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | Returns **AUDIOCOMMON_RESULT_SUCCESS** if the function is executed successfully.<br>         Returns **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM** if:<br>                                                    1. The **manager** parameter is **nullptr**.<br>                                                    2. The **callback** parameter is **nullptr**.<br>         Returns **AUDIOCOMMON_RESULT_ERROR_SYSTEM** if a system error occured. |
 
 
