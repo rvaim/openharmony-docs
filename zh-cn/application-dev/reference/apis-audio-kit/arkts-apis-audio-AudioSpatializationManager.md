@@ -6,7 +6,7 @@
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
-AudioSpatializationManager是音频系统中的空间音频管理模块。本模块提供空间音频渲染能力，包括开启或关闭当前设备的空间音频渲染、监听空间音频渲染开关状态变化等。当开发者需要使用空间音频技术增强音频体验时，使用本模块接口完成相关操作，适用于音视频播放、游戏等场景。
+AudioSpatializationManager是音频系统中的空间音频管理模块。本模块提供空间音频渲染能力，包括查询当前设备的空间音频渲染开关状态与订阅开关状态变化等。当开发者需要使用空间音频技术增强音频体验时，使用本模块接口完成相关操作，适用于音视频播放、游戏等场景。
 
 在使用AudioSpatializationManager的接口之前，需先通过[getSpatializationManager](arkts-apis-audio-AudioManager.md#getspatializationmanager18)获取AudioSpatializationManager实例。
 
