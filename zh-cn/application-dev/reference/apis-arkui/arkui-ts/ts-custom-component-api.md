@@ -416,7 +416,7 @@ getDialogController(): PromptActionDialogController | undefined
 
 | 类型                                                         | 说明                         |
 | ------------------------------------------------------------ | ---------------------------- |
-| [PromptActionDialogController](#promptactiondialogcontroller18) \| undefined | 返回PromptActionDialogController实例对象。 |
+| [PromptActionDialogController](#promptactiondialogcontroller18) \| undefined | 返回PromptActionDialogController实例对象；如果不可用，则返回undefined。 |
 
 **示例：**
 

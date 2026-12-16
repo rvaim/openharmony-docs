@@ -530,7 +530,6 @@ struct Demo3 {
   @State btnCount: number = 0; // 按钮点击计数
   @State textClickCount: number = 0; // 文本点击计数
   @State toggleOn: boolean = false; // Toggle开关状态
-  @State sliderVal: number = 30; // Slider滑块值
 
   // Monitor回调接收BaseGestureHandlingProposal参数，根据手势动作类型动态决策处理方案
   // BaseGestureHandlingProposal是基类，包含action(动作类型)和operateIntention(操作意图)

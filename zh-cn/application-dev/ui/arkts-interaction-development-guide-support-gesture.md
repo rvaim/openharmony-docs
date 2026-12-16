@@ -17,7 +17,7 @@
 | [PanGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-pangesture.md)             | 滑动（按下后开始移动）                                                                            | 手指或触控笔点击触屏后移动、按下鼠标左键后移动、单指点击触控板后移动、鼠标指针指向可滑动组件后滚动鼠标滚轮、双指并拢在触控板上滑动。 |
 | [PinchGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-pinchgesture.md)         | 捏合（双指按下后向内捏合或向外扩大）                                                              | 双指在触屏上捏合、双指在触控板上捏合、鼠标指针指向可响应捏合手势的组件时，按下物理键盘Ctrl键的同时，滚动鼠标滚轮。                   |
 | [RotationGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-rotationgesture.md)   | 旋转（双指按下后旋转双指）                                                                        | 双指在触屏上旋转。                                                                                                                   |
-| [SwipeGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-swipegesture.md)         | 快滑，与Pan的区别：swipe手势是以离手时的速度为判定条件；而pan是以位移距离为判定条件，跟手触发； | 单指在触屏上快速滑动、双指在触控板上快速滑动、快速滑动鼠标滚轮。                                                                     |
+| [SwipeGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-swipegesture.md)         | 快滑，与PanGesture的区别：SwipeGesture是以离手时的速度为判定条件；而PanGesture是以位移距离为判定条件，跟手触发 | 单指在触屏上快速滑动、双指在触控板上快速滑动、快速滑动鼠标滚轮。                                                                     |
 
 
 ## 手势响应规则

@@ -7184,6 +7184,20 @@
 
 **起始版本**：20
 
+## ohos.permission.CLOUD_ROM_UPDATE
+
+允许系统应用调用升级接口下载、更新和卸载云ROM特性。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.READ_DIAGNOSTIC_LOGS
 
 允许应用读取诊断日志。
@@ -10197,6 +10211,20 @@
 允许应用访问并管控数据更新代理服务组件。
 
 获取该权限后，授权应用可以通过数据更新代理服务应用获取对应数据。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+
+允许系统应用使用AI主动保护敏感信息。
 
 **权限级别**：system_basic
 

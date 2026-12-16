@@ -676,7 +676,7 @@ Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState)
 
 **描述**
 
-查询按键状态的结构体对象。
+查询按键状态的结构体对象。仅支持查询键值为2012-2015、2045-2049、2054-2055、2067-2077、2079-2083、2090-2102的按键状态，键值定义请参考[Input_KeyCode](capi-oh-key-code-h.md#input_keycode)；查询其他键值时返回参数错误。
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
@@ -693,7 +693,7 @@ Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState)
 
 | 类型 | 说明 |
 | -- | -- |
-| [Input_Result](#input_result) | 操作成功返回[INPUT_SUCCESS](#input_result)；参数校验失败返回[INPUT_PARAMETER_ERROR](#input_result)。 |
+| [Input_Result](#input_result) | 操作成功返回[INPUT_SUCCESS](#input_result)；查询的键值不在支持范围内或参数校验失败时返回[INPUT_PARAMETER_ERROR](#input_result)。 |
 
 ### OH_Input_CreateKeyState()
 

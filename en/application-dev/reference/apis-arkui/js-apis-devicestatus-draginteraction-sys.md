@@ -5,7 +5,7 @@
 <!--Owner: @wuliangdong-->
 <!--Designer: @guo867-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 The **dragInteraction** module provides the APIs to enable and disable listening for dragging status changes.
 
