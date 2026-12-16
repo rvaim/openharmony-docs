@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=795678d6d6efd468f2c7707f1e103147c856438a translatedAt=2026-09-04T02:36:54.461Z pushedAt=2026-09-09T09:11:03.623Z -->
+<!-- md-trans-meta sourceCommit=36d125c8e08131160b9c7143b74f124563b93fc8 translatedAt=2026-12-15T12:26:01.147Z pushedAt=2026-12-16T07:52:36.419Z nl=1 -->
 
 Defines the predicates for an RDB store. This class determines whether the conditional expression for the RDB store is true or false. Multiple predicate statements can be concatenated by using **and()** by default. **RdbPredicates** cannot be passed across threads using Sendable.
 
@@ -92,9 +92,9 @@ let deviceIds: Array<string> = [];
 try {
   dmInstance = distributedDeviceManager.createDeviceManager("com.example.appdatamgrverify");
   let devices: Array<distributedDeviceManager.DeviceBasicInfo> = dmInstance.getAvailableDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    deviceIds[i] = devices[i].networkId!;
-  }
+  devices.forEach((item: distributedDeviceManager.DeviceBasicInfo) => {
+    deviceIds.push(item.networkId!);
+  });
 } catch (err) {
   let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;

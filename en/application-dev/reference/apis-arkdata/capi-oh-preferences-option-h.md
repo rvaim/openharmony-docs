@@ -5,7 +5,7 @@
 <!--Designer: @cuile44-->
 <!--Tester: @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7bb09177f6bf495f92c99f48762e5bc556535030 translatedAt=2026-11-16T01:25:34.501Z pushedAt=2026-11-20T07:26:55.631Z nl=1 -->
+<!-- md-trans-meta sourceCommit=34f1134a719e24bcb3180dec52f5ce77cca45b85 translatedAt=2026-12-15T12:34:51.727Z pushedAt=2026-12-16T07:52:36.437Z nl=1 -->
 
 ## Overview
 
@@ -113,9 +113,9 @@ Sets the file name for an [OH_PreferencesOption](capi-preferences-oh-preferences
 | ---- | ------------------------------------------------------------ |
 | int  | Error code.<br>**PREFERENCES_OK** indicates the operation is successful.<br>**PREFERENCES_ERROR_INVALID_PARAM** indicates invalid parameters are specified.|
 
-**See**
+**See also**
 
-OH_Preferences_ErrCode
+[OH_Preferences_ErrCode](capi-oh-preferences-err-code-h.md#oh_preferences_errcode)
 
 ### OH_PreferencesOption_SetBundleName()
 
