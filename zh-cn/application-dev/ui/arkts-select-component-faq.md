@@ -190,21 +190,21 @@ struct ButtonTypeDemo {
 
 ![ButtonType枚举与数值示意图](figures/ButtonTypeValue.png)
 
-## Rating组件stars设置过多导致卡顿或崩溃
+## Rating组件的stars()属性值设置过大时，组件卡顿或崩溃
 
 **问题现象**
 
-Rating组件通过[stars](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md#stars)属性设置评分星星的总数。当stars设置的值过大时，可能出现组件渲染卡顿，严重时甚至导致应用崩溃。
+Rating组件通过[stars()](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md#stars)属性设置评分星星的总数。当stars()设置的值过大时，可能出现组件渲染卡顿，严重时甚至导致应用崩溃。
 
 **可能原因**
 
-[stars](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md#stars)属性的取值范围为大于0的数，API未对上限进行校验（小于等于0时按默认值5显示）。stars设置的星星数量越多，Rating组件需要渲染的星星图形及触摸响应区域越多，单帧渲染与布局计算的开销随stars数量增长。当数量超出合理范围时，会触发渲染性能问题，极端情况下出现内存异常或崩溃。
+[stars()](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md#stars)属性的取值范围为大于0的数，接口未对上限进行校验（小于等于0时按默认值5显示）。stars()设置的星星数量越多，Rating组件需要渲染的星星图形及触摸响应区域越多，单帧渲染与布局计算的开销随stars()数量增长。当数量超出合理范围时，会触发渲染性能问题，极端情况下出现内存异常或崩溃。
 
 **解决措施**
 
-建议stars设置在10以内，避免设置过多导致的渲染问题。如确需展示更多分级，建议拆分为多个Rating组件分段展示。
+建议stars()设置在10以内，避免设置过多导致的渲染问题。如确需展示更多分级，建议拆分为多个Rating组件分段展示。
 
-**示例**
+**代码示例**
 
 <!-- @[rating_stars_faq](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonAttribute/entry/src/main/ets/pages/RatingStarsFAQ.ets) -->
 
