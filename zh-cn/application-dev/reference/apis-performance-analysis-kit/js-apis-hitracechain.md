@@ -321,9 +321,9 @@ isValid(id: HiTraceId): boolean
 ```ts
 // 开始跟踪，跟踪标志是DEFAULT。
 let traceId = hiTraceChain.begin("business", hiTraceChain.HiTraceFlag.DEFAULT);
-// traceIdIsvalid为true
-let traceIdIsvalid = hiTraceChain.isValid(traceId);
-if (traceIdIsvalid) {
+// traceIdIsValid为true
+let traceIdIsValid = hiTraceChain.isValid(traceId);
+if (traceIdIsValid) {
 // 基于跟踪标识合法性校验成功的场景的处理逻辑。
 }
 // 业务结束，结束跟踪。
