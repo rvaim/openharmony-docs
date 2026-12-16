@@ -583,7 +583,7 @@ setNetworkWaterMark(mark: number): void
 | 错误码ID | 错误信息                                            |
 | -------  | ----------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
 | 2100001  | Invalid parameter value.                            |
 | 2100002  | Failed to connect to the service.                   |
 | 2100003  | System internal error.                              |
