@@ -682,5 +682,3 @@ notificationContent的所有类型都包含`type`、`title`和`text`字段，设
       "type": "result"
     }
     ```
-
-通知业务错误码的详细说明请参见[通知错误码](../reference/apis-notification-kit/errorcode-notification.md)。
