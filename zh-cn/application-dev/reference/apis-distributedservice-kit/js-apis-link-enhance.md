@@ -525,7 +525,7 @@ try {
 
 connect():&nbsp;void
 
-创建Connection对象成功后，在客户端执行，向服务端设备发起连接，最大连接个数限制为10。建议先注册connectResult事件回调监听，再调用本方法获取连接结果，连接成功后，可通过sendData()发送数据，当连接不再使用时调用disconnect() 断开连接。
+创建Connection对象成功后，在客户端执行，向服务端设备发起连接，最大连接个数限制为10。建议先注册connectResult事件的回调监听，再调用本方法获取连接结果，连接成功后，可通过sendData()发送数据，当连接不再使用时调用disconnect() 断开连接。
 
 **需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
 
