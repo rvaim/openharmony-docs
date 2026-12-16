@@ -10,7 +10,7 @@
 
 > **说明：**
 > 
-> 本模块首批接口从API version 8开始支持，从API version 22开始废弃，建议使用[分布式设备管理](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md)替代。
+> 本模块首批接口从API version 8开始支持，从API version 22开始废弃，建议使用[设备管理](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md)替代。
 >
 > 本模块接口仅可在Stage模型下使用。
 
