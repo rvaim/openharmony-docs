@@ -3164,7 +3164,7 @@ async function queryCredentialId(): Promise<void> {
 | DEFAULT | 0  | 默认，表示无策略。 |
 | IN_APP | 1  | 剪贴板可在同一应用使用。 |
 | LOCAL_DEVICE | 2  | 剪贴板可在同一设备使用。 |
-| CROSS_DEVICE | 3  | 剪贴板可跨设备使用。需保持系统设置中跨设备剪贴板开关开启；该开关关闭时，禁止跨设备复制粘贴。 |
+| CROSS_DEVICE | 3  | 剪贴板可跨设备使用。需保持系统设置中跨设备剪贴板开关开启；该开关关闭时，禁止跨设备使用剪贴板。 |
 
 ## ApplicationInstance<sup>20+</sup>
 
