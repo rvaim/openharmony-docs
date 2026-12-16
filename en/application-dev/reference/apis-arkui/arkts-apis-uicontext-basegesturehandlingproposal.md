@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:35:18.292Z pushedAt=2026-11-05T02:59:33.962Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0bd31f970e01071c145da3999973e5a7342949bd translatedAt=2026-12-15T01:16:18.818Z pushedAt=2026-12-15T08:18:54.609Z nl=1 -->
 
 Base class for smart gesture handling. When the [registerMonitor](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor) API is used to dynamically customize smart gesture behaviors, the callback parameter is an instance of a specific subclass type.
 
@@ -32,7 +32,7 @@ This example demonstrates how to obtain smart gesture handling information from 
 
 ```ts
 import {
-  BaseGestureHandlingProposal, GestureHandlingResolution, GestureShortcut,
+  BaseGestureHandlingProposal, GestureHandlingResolution
 } from '@kit.ArkUI';
 
 @Entry

@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:48:12.911Z pushedAt=2026-11-06T10:51:09.172Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0bd31f970e01071c145da3999973e5a7342949bd translatedAt=2026-12-15T01:20:43.840Z pushedAt=2026-12-15T08:49:50.509Z nl=1 -->
 
 Smart gesture scroll action handling, with the default direction being forward scrolling, including rightward and downward. It inherits from [TargetedGestureProposal](arkts-apis-uicontext-targetedgestureproposal.md). When dynamically customizing smart gesture behavior through the [registerMonitor](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor) API, setting **selectedProposal** of the return value [Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md) to an object of this type triggers the scroll operation of the target component.
 
@@ -54,8 +54,7 @@ This example implements custom smart gesture action handling as smart gesture sc
 import {
   BaseGestureHandlingProposal,
   GestureHandlingResolution,
-  ScrollActionProposal,
-  GestureShortcut,
+  ScrollActionProposal
 } from '@kit.ArkUI';
 
 @Entry

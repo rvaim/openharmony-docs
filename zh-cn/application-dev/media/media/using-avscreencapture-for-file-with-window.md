@@ -70,6 +70,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
    <!-- @[screenCapture_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->   
    
    ``` C++
+   // 在设置完所需要的参数后调用OH_AVScreenCapture_Init()方法将配置项设置到OH_AVScreenCapture中。
    void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo)
    {
        // 录屏时如果要获取麦克风或者内录，内录参数必填。如果内录和麦克风都设置了，两者参数设置需要一致。

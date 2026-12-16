@@ -6,11 +6,13 @@
 <!--Designer: @gcw_3Lx1FoMT-->
 <!--Tester: @WIFIroam-test-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=06f26ddc98a61fec0504f596ec2fbe414c98aaa1 translatedAt=2026-09-23T02:03:30.332Z pushedAt=2026-09-24T06:00:14.193Z -->
+<!-- md-trans-meta sourceCommit=8cd03315db50028a9e779d2e68d3d09c5fc35625 translatedAt=2026-12-15T11:55:48.462Z pushedAt=2026-12-16T07:52:36.374Z nl=1 -->
 
-The **eap** module provides the extensible authentication mechanism to enable third-party clients to access custom 802.1X (a port-based network access control protocol) authentication, such as Extensible Authentication Protocol (EAP) authentication.
+This module provides the mechanism for third-party clients to access the 802.1X authentication process, supports functions such as customized authentication for clients, and provides Ethernet 802.1X authentication configuration management, authentication control, and authentication status listening.
 
-> **NOTE**
+802.1X is a port-based network access control protocol used to perform identity authentication when a terminal accesses the network. EAP (Extensible Authentication Protocol) is an authentication framework that supports multiple authentication methods. The Ethernet 802.1X authentication of this module uses EAP to complete identity authentication.
+
+> **NOTE** 
 >
 > The initial APIs of this module are supported since API version 20. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
@@ -28,6 +30,10 @@ Registers a custom handler of Extensible Authentication Protocol (EAP) packets f
 
 The system will encapsulate the eligible EAP packets into the callback function for enterprise applications to retrieve.
 
+When the value of **eapCode** is 99, it is used to subscribe to packets of all non-standard EAP codes. Such packets will not enter the system EAP state machine, and applications can handle them in the callback.
+
+At the same time, only one network interface (WLAN or Ethernet) supports the 99 subscription, and a later registered subscription overwrites the previous one.
+
 **Required permissions**: ohos.permission.MANAGE_ENTERPRISE_WIFI_CONNECTION
 
 **System capability**: SystemCapability.Communication.NetManager.Eap
@@ -37,9 +43,9 @@ The system will encapsulate the eligible EAP packets into the callback function 
 | Name                             | Type|Mandatory|Description|
 | ----------------------------- | ---------- |---------- |---------- |
 | netType| number| Yes| Network type. The value is 1 or 2.<br>netType=1 indicates WLAN (WLAN is supported only on PC/2-in-1 devices), and netType=2 indicates Ethernet.|
-| eapCode|number |Yes|EAP code. The value can be any of the following:<br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure.|
+| eapCode|number |Yes|EAP code to be customized. The value is 1, 2, 3, 4, or 99.<br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure. Since API version 26.1.0, a non-standard EAP code can be customized through code=99.|
 | eapType| number |Yes|EAP method. The value range is [0, 255].<br>Common values include the following: eapType=1 Identity, eapType=2 Notification, eapType=3 NAK, eapType=4 MD5-Challenge, eapType=5 OTP (One-Time Password), eapType=6 GTC (Generic Token Card), eapType=13 EAP-TLS, eapType=21 EAP-TTLS, eapType=25 EAP-PEAP, eapType=254 Expanded Types, and eapType=255 Experimental use.|
-| callback| Callback\<[EapData](#eapdata)\> |Yes|Callback function, which returns the packet of the specified eapCode+eapType.|
+| callback| Callback\<[EapData](#eapdata)\> |Yes|Callback function used to return the specified eapCode+eapType packet. When the value of eapCode is 99, a non-standard EAP packet is returned, and the actual eapCode can be parsed from the EAP header of EapData.eapBuffer.|
 
 **Error codes**
 
@@ -64,7 +70,7 @@ let eapType = 25;
 let eapData = (eapData:eap.EapData):void => {
   console.info("rsp result", JSON.stringify(eapData));
 };
-    
+
 eap.regCustomEapHandler(netType, eapCode, eapType, eapData);
 console.info('regCustomEapHandler success');
 ```
@@ -75,6 +81,8 @@ unregCustomEapHandler(netType:number, eapCode: number, eapType: number, callback
 
 Unregisters the custom handler of EAP packets for extensible authentication. This API returns the result asynchronously through a callback.
 
+Only the registered callback through [eap.regCustomEapHandler](#eapregcustomeaphandler) is canceled. The callback is matched by (**netType**, **eapCode**, **eapType**), and the **callback** input parameter does not participate in the matching. The same application keeps only one callback for the same (**netType**, **eapCode**, **eapType**), and repeated registration does not add a callback. When the value of **eapCode** is 99, all callbacks of non-standard EAP codes registered by the current process under the **netType** are canceled.
+
 **Required permissions**: ohos.permission.MANAGE_ENTERPRISE_WIFI_CONNECTION
 
 **System capability**: SystemCapability.Communication.NetManager.Eap
@@ -84,8 +92,8 @@ Unregisters the custom handler of EAP packets for extensible authentication. Thi
 | Name                           | Type|Mandatory|Description|
 | ----------------------------- | ---------- |---------- |---------- |
 | netType| number|Yes|Network type. The value 1 indicates WLAN (WLAN is supported only on PCs/2-in-1 devices), and the value 2 indicates Ethernet.|
-| eapCode|number |Yes|EAP code. The value can be any of the following:<br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure.|
-| eapType| number |Yes|EAP method. The value range is [0, 255].<br>Common values include the following: eapType=1 Identity, eapType=2 Notification, eapType=3 NAK, eapType=4 MD5-Challenge, eapType=5 OTP (One-Time Password), eapType=6 GTC (Generic Token Card), eapType=13 EAP-TLS, eapType=21 EAP-TTLS, eapType=25 EAP-PEAP, eapType=254 Expanded Types, and eapType=255 Experimental use.|
+| eapCode|number |Yes|EAP code that needs to cancel customized handling. The value is 1, 2, 3, 4, or 99. For other values, error code 33200007 is returned.<br>code=1 Request, code=2 Response, code=3 Success, code=4 Failure. Since API version 26.1.0, the customization of a non-standard EAP code can be canceled through code=99.|
+| eapType| number |Yes|EAP method that needs to cancel customized handling. The value range is [0, 255].<br>Common values include the following: eapType=1 Identity, eapType=2 Notification, eapType=3 NAK, eapType=4 MD5-Challenge, eapType=5 OTP (One-Time Password), eapType=6 GTC (Generic Token Card), eapType=13 EAP-TLS, eapType=21 EAP-TTLS, eapType=25 EAP-PEAP, eapType=254 Expanded Types, and eapType=255 Experimental use.|
 | callback| Callback\<[EapData](#eapdata)\> |Yes|Callback function, which returns the packet of the specified eapCode+eapType.|
 
 **Error codes**
@@ -111,7 +119,7 @@ let eapType = 25;
 let eapData = (eapData:eap.EapData):void => {
   console.info("rsp result", JSON.stringify(eapData));
 };
-    
+
 eap.unregCustomEapHandler(netType, eapCode, eapType, eapData);
 console.info('unregCustomEapHandler success');
 ```
@@ -272,6 +280,369 @@ try{
 }
 ```
 
+## eap.setEthEapConfig
+
+setEthEapConfig(config: EthEapConfig): void
+
+Sets the Ethernet 802.1X authentication configuration. The configuration is encrypted and persistently saved.
+
+When this API is called multiple times, if any field in the **config** parameter changes, an automatic authentication process is triggered once. If the 802.1X function or automatic authentication is disabled, the configuration is saved and automatic authentication is stopped. If the current authentication is initiated by an enterprise application through [eap.startEthEap](#eapstartetheap), only the configuration is saved, automatic authentication is not triggered, and the enterprise application still keeps the authentication control. The authentication result is returned through the callback registered by [eap.onStateChange](#eaponstatechange). A return from this API does not indicate authentication success.
+
+**Since:** 26.0.1
+
+**Required permissions**: ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| config | [EthEapConfig](#etheapconfig) | Yes | Ethernet 802.1X authentication configuration to be set. When the sensitive fields **password** and **certPassword** in **EthEapProfile** are passed in as empty strings, or **certEntry** is passed in as an empty array, it indicates retaining the original value. When retrieved through **getEthEapConfig**, **password** and **certPassword** return empty strings, and **certEntry** returns an empty array. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Replace the identity, password, certificate, and other configurations based on the actual authentication environment.
+let profile: eap.EthEapProfile = {
+  eapMethod: eap.EapMethod.EAP_PEAP,
+  phase2Method: eap.Phase2Method.PHASE2_MSCHAPV2,
+  identity: 'identity',
+  anonymousIdentity: '',
+  password: 'password',
+  caCertAliases: 'caCertAliases',
+  caPath: '',
+  clientCertAliases: '',
+  certEntry: new Uint8Array(0),
+  certPassword: '',
+  altSubjectMatch: '',
+  domainSuffixMatch: 'example.com',
+  realm: '',
+  plmn: '',
+  eapSubId: 0
+};
+let config: eap.EthEapConfig = {
+  profile: profile,
+  enabled: true,
+  autoAuth: true,
+  locked: false
+};
+
+try {
+  eap.setEthEapConfig(config);
+  console.info('setEthEapConfig success');
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`setEthEapConfig failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## eap.getEthEapConfig
+
+getEthEapConfig(): Promise\<EthEapConfig\>
+
+Obtains the saved Ethernet 802.1X authentication configuration. This API uses a promise to return the result.
+
+The sensitive fields **password** and **certPassword** in the returned profile always return an empty string, and **certEntry** always returns an empty array.
+
+**Since:** 26.0.1
+
+**Required permissions**: ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise\<[EthEapConfig](#etheapconfig)\> | Promise used to return the saved Ethernet 802.1X authentication configuration, where **password** and **certPassword** return an empty string and **certEntry** returns an empty array. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  eap.getEthEapConfig().then((config: eap.EthEapConfig) => {
+    console.info(`enabled: ${config.enabled}, autoAuth: ${config.autoAuth}, locked: ${config.locked}`);
+  }).catch((err: BusinessError) => {
+    console.error(`getEthEapConfig failed. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`getEthEapConfig failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## eap.deleteEthEapConfig
+
+deleteEthEapConfig(): Promise\<void\>
+
+Deletes the persistently saved Ethernet 802.1X EAP configuration. If an automatic authentication is in progress, this API stops the authentication process. This API uses a promise to return the result asynchronously.
+
+**Since:** 26.0.1
+
+**Required permissions**: ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise\<void\> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  eap.deleteEthEapConfig().then(() => {
+    console.info('deleteEthEapConfig success');
+  }).catch((err: BusinessError) => {
+    console.error(`deleteEthEapConfig failed. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`deleteEthEapConfig failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## eap.getEthEapStateInfo
+
+getEthEapStateInfo(): EthEapStateInfo
+
+Synchronously obtains the current Ethernet 802.1X authentication status information, including the authentication status, retry count, and supplementary information.
+
+**Since:** 26.0.1
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| [EthEapStateInfo](#etheapstateinfo) | Current Ethernet 802.1X authentication status information. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let stateInfo: eap.EthEapStateInfo = eap.getEthEapStateInfo();
+  console.info(`state: ${stateInfo.state}, retryCount: ${stateInfo.retryCount}`);
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`getEthEapStateInfo failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## eap.onStateChange
+
+onStateChange(callback: Callback\<EthEapStateInfo\>): void
+
+Subscribes to Ethernet 802.1X authentication status changes. This API uses an asynchronous callback to return the result.
+
+**Since:** 26.0.1
+
+**Required permissions**: ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| callback | Callback\<[EthEapStateInfo](#etheapstateinfo)\> | Yes | Callback invoked to return the Ethernet 802.1X authentication status information. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callback = (stateInfo: eap.EthEapStateInfo): void => {
+  console.info(`state: ${stateInfo.state}, retryCount: ${stateInfo.retryCount}`);
+};
+
+try {
+  eap.onStateChange(callback);
+  console.info('onStateChange success');
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`onStateChange failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## eap.offStateChange
+
+offStateChange(callback?: Callback\<EthEapStateInfo\>): void
+
+Unsubscribes from the Ethernet 802.1X authentication status change.
+
+**Since:** 26.0.1
+
+**Required permissions**: ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| callback | Callback\<[EthEapStateInfo](#etheapstateinfo)\> | No | Callback for the authentication status change event. It must be the same object as the callback function passed in when subscribing. If it is not passed in, all callbacks of this event are canceled. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callback = (stateInfo: eap.EthEapStateInfo): void => {
+  console.info(`state: ${stateInfo.state}, retryCount: ${stateInfo.retryCount}`);
+};
+
+try {
+  eap.onStateChange(callback);
+  // When listening is no longer required, pass in the same callback function used when subscribing.
+  eap.offStateChange(callback);
+  // When no callback function is passed in, cancel all callbacks of this event.
+  eap.offStateChange();
+  console.info('offStateChange success');
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`offStateChange failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## eap.connect
+
+connect(action: EthEapConnectAction): Promise\<void\>
+
+Manually triggers or disconnects Ethernet 802.1X authentication. This API uses a promise to return the result.
+
+When **action** is **ACTION_CONNECT**, the saved 802.1X authentication configuration is used to trigger authentication again. If no 802.1X authentication configuration is saved, the operation fails. The authentication result is returned through the callback registered by [eap.onStateChange](#eaponstatechange). If the current authentication is initiated by an enterprise application through **eap.startEthEap**, this API does not take effect and the original authentication is still kept.
+
+When **action** is **ACTION_DISCONNECT**, automatic authentication and retry are stopped, the current Ethernet 802.1X authentication exits, and the authentication status is reset to [STATE_IDLE](#etheapstate).
+
+**Since:** 26.0.1
+
+**Required permissions**: ohos.permission.ENTERPRISE_MANAGE_EAP
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| action | [EthEapConnectAction](#etheapconnectaction) | Yes | Manual connection operation. **ACTION_CONNECT** indicates triggering authentication again, and **ACTION_DISCONNECT** indicates disconnecting authentication. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise\<void\> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { eap } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // Before calling, save the configuration through setEthEapConfig.
+  // To disconnect authentication, replace action with eap.EthEapConnectAction.ACTION_DISCONNECT.
+  eap.connect(eap.EthEapConnectAction.ACTION_CONNECT).then(() => {
+    console.info('connect request completed');
+  }).catch((err: BusinessError) => {
+    console.error(`connect failed. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (error) {
+  let err = error as BusinessError;
+  console.error(`connect failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## EapData
 
 Defines the EAP data.
@@ -339,7 +710,7 @@ Represents the EAP profile information.
 
 | Name             | Type                         | Read-Only| Optional| Description                            |
 | ----------------- | ----------------------------- | ---- |----| -------------------------------- |
-| eapMethod         | [EapMethod](#eapmethod)      | No  | No| EAP authentication method.                    |
+| eapMethod         | [EapMethod](#eapmethod)      | No   | No | EAP authentication method.                     |
 | phase2Method      | [Phase2Method](#phase2method)| No  | No| Phase 2 authentication method.              |
 | identity          | string                        | No  | No| Identity information.                      |
 | anonymousIdentity | string                        | No  | No| Anonymous identity.                      |
@@ -354,3 +725,69 @@ Represents the EAP profile information.
 | realm             | string                        | No  | No| Realm for the passpoint credential.              |
 | plmn              | string                        | No  | No| Public land mobile network (PLMN) of the passpoint credential provider.|
 | eapSubId          | number                        | No  | No| Sub-ID of the SIM card.                   |
+
+## EthEapConfig
+
+Defines the Ethernet 802.1X authentication configuration, including EAP configuration information and the function switch.
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| profile | [EthEapProfile](#etheapprofile) | No | No | EAP configuration information. When setting through [eap.setEthEapConfig](#eapsetetheapconfig), passing in an empty string for **password** and **certPassword** or passing in an empty array for **certEntry** indicates retaining the original value. When retrieving through [eap.getEthEapConfig](#eapgetetheapconfig), **password** and **certPassword** return an empty string, and **certEntry** returns an empty array. |
+| enabled | boolean | No | No | Whether to enable the 802.1X function. **true** indicates enabled, and **false** indicates disabled. |
+| autoAuth | boolean | No | No | Whether to automatically initiate authentication when the network cable is connected or the device starts. **true** indicates automatic initiation, and **false** indicates no automatic initiation. |
+| locked | boolean | No | No | Whether to lock the configuration. **true** indicates locked, and **false** indicates unlocked. After locking, the configuration cannot be modified except by unlocking. |
+
+## EthEapState
+
+Enumerates the Ethernet 802.1X authentication states.
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| STATE_IDLE | 0 | Idle. Authentication has not been initiated. |
+| STATE_AUTHENTICATING | 1 | Ethernet 802.1X authentication is in progress. |
+| STATE_AUTHENTICATED | 2 | The authentication is successful. |
+| STATE_FAILED | 3 | Authentication failure. The maximum retry count has been reached. |
+| STATE_RETRYING | 4 | Waiting for the next retry. |
+
+## EthEapStateInfo
+
+Defines the Ethernet 802.1X authentication state information, which can be obtained through [eap.getEthEapStateInfo](#eapgetetheapstateinfo) or returned by the registered callback of [eap.onStateChange](#eaponstatechange).
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| state | [EthEapState](#etheapstate) | No | No | Current authentication status. |
+| retryCount | number | No | No | Current retry count. The value is an integer and is reset to 0 after authentication success. |
+| message | string | No | Yes | Supplementary information, for example, the authentication failure cause. It is empty when authentication succeeds. |
+
+## EthEapConnectAction
+
+Enumerates the Ethernet 802.1X authentication operations, used for [eap.connect](#eapconnect).
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.Communication.NetManager.Eap
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| ACTION_CONNECT | 0 | Uses the saved configuration to re-trigger authentication. |
+| ACTION_DISCONNECT | 1 | Stops automatic authentication and retry, exits the current Ethernet 802.1X authentication, and resets the authentication status to idle. |

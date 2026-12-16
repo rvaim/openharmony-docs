@@ -1,10 +1,11 @@
 # ArkUI_NativeDialogAPI_2
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:37:26.675Z pushedAt=2026-12-16T02:47:07.378Z nl=1 -->
 
 ```c
 typedef struct {...} ArkUI_NativeDialogAPI_2
@@ -50,7 +51,7 @@ int32_t (*setKeyboardAvoidDistance)(ArkUI_NativeDialogHandle handle, float dista
 
 Sets the distance between the dialog box and the keyboard after keyboard avoidance is applied.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -81,7 +82,7 @@ int32_t (*setLevelMode)(ArkUI_NativeDialogHandle handle, ArkUI_LevelMode levelMo
 
 Sets the display level of a dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > The **setLevelMode** API must be called before [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) is called. If **setLevelMode** needs to be used together with [setLevelUniqueId](#setleveluniqueid), it must be called after **setLevelUniqueId** is called.
 
@@ -111,7 +112,7 @@ int32_t (*setLevelUniqueId)(ArkUI_NativeDialogHandle handle, int32_t uniqueId)
 
 Sets the ID of the node under the dialog box's display level.
 
-> **NOTE**
+> **NOTE** 
 >
 > The **setLevelUniqueId** API must be called before [setLevelMode](#setlevelmode) and [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) are called.
 
@@ -141,7 +142,7 @@ int32_t (*setImmersiveMode)(ArkUI_NativeDialogHandle handle, ArkUI_ImmersiveMode
 
 Sets the display area of the embedded dialog box overlay.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -159,3 +160,5 @@ Sets the display area of the embedded dialog box overlay.
 | Type| Description|
 | -- | -- |
 | int32_t | Result code.<br>             Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>             Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. Ensure that the parameter is valid.|
+
+

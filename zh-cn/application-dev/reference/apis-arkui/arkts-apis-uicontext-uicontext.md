@@ -4767,6 +4767,7 @@ import { UIContext } from '@kit.ArkUI';
 struct Index {
   build() {
     Column() {
+      Button('Enable TouchPad Event')
         .onClick(() => {
           UIContext.enableTouchPadEvent(true);
         })

@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=1f6a707ca936446d60386695c7ad678a6fa39392 translatedAt=2026-11-02T12:46:22.950Z pushedAt=2026-11-05T08:46:03.897Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-15T01:19:14.032Z pushedAt=2026-12-15T08:48:29.412Z nl=1 -->
 
 The MeasureUtils class provides text width, height, and other related measurement capabilities, suitable for scenarios such as text-adaptive layout, multi-line text truncation, and dynamic UI adaptation. With this class, you can accurately calculate text dimensions, helping you predict text display effects before layout, and thereby avoiding issues such as text overflow or layout misalignment.
 
@@ -273,7 +273,7 @@ Converts a styled string into an array of corresponding [Paragraph](../apis-arkg
 | Name| Type  | Mandatory| Description          |
 | ----- | ------ | ---- | -------------- |
 | styledString | [StyledString](arkui-ts/ts-universal-styled-string.md#styledstring) | Yes  | Styled string to be converted.|
-| options | [TextLayoutOptions](arkui-ts/ts-text-common.md#textlayoutoptions20) | No | Text layout options. If omitted, the default layout configuration is used.|
+| options | [TextLayoutOptions](arkui-ts/ts-text-common.md#textlayoutoptions20) | No | Text layout options. If omitted, the default layout configuration is used. |
 
 **Return value**
 
