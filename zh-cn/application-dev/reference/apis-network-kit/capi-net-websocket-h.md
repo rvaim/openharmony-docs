@@ -195,9 +195,9 @@ int OH_WebSocketClient_Destroy(struct WebSocket *client)
 **描述**
 
 释放WebSocket连接上下文和资源。使用方式如下：
-1. 调用[WebSocket_OnCloseCallback](capi-net-websocket-type-h.md#websocket_onclosecallback)订阅WebSocket连接关闭事件，并在该回调函数中调用[OH_WebSocketClient_Destroy](#oh_websocketclient_destroy)方法。
+1. 调用[WebSocket_OnCloseCallback](capi-net-websocket-type-h.md#websocket_onclosecallback)订阅WebSocket连接关闭事件，并在该回调函数中调用[OH_WebSocketClient_Destroy()](#oh_websocketclient_destroy)方法。
 
-2. 调用[OH_WebSocketClient_Close](#oh_websocketclient_close)关闭WebSocket连接。
+2. 调用[OH_WebSocketClient_Close()](#oh_websocketclient_close)关闭WebSocket连接。
 
 >**注意**
 >
