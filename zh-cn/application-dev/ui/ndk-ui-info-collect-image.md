@@ -127,7 +127,7 @@ ArkUI_ContextHandle GetImageContext(napi_env env)
 }
 ```
 
-也可以由页面把[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)作为参数传给Native侧，通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。这条路径不需要挂载锚点节点，两条路径得到的是同一UI实例的句柄，按工程需要选择其一。示例对取得的句柄做了缓存，避免每次调用重复获取。
+也可以由页面把[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)作为参数传给Native侧，通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。这条路径不需要挂载锚点节点，两条路径得到的是同一UI实例的句柄，按工程需要选择其一。下方GetContext只缓存首次获取的句柄，仅适用于单个UI实例。多窗口场景请参考[按UI实例缓存和清理句柄](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
 
 <!-- @[ui_change_event_context_cache](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 

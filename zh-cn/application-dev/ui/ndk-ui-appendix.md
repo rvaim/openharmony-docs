@@ -672,7 +672,7 @@
 
 应用可以通过[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)获取页面中的标题、正文、按钮文字和提示等内容。具体调用方法见[采集文本信息](ndk-ui-info-collect-text.md)。
 
-组件中的字符串能否采集，取决于它的用途。以[Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md)为例，显示文本`content`设置为“查看详情”时，采集结果包含“查看详情”，不包含跳转地址；省略`content`且没有子组件时，链接直接显示跳转地址。此时可以采集到该地址。
+字符串能否被采集取决于它在组件中的用途。以[Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md)为例，当显示文本`content`为“查看详情”时，采集结果包含“查看详情”，不包含跳转地址；省略`content`且没有子组件时，跳转地址会作为链接文本显示并被采集。
 
 采集结果还会随页面状态变化。
 
@@ -695,7 +695,7 @@
 | 背景和浮层 | 使用[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)或[overlay](../reference/apis-arkui/arkui-ts/ts-universal-attributes-overlay.md#overlay)添加的Text可作为单独的文本项返回。给`overlay`直接传入字符串时，若组件有正文，正文和浮层文字会出现在同一个`content`中，以换行符分隔。没有正文的Blank、图形组件和XComponent也可返回浮层文字。 |
 | 菜单、弹窗和提示 | 与目标UI实例关联的菜单、弹窗、半模态和全屏模态页面显示时，可采集其中的标题、正文、按钮文字和自定义文本。例如，按钮通过[bindPopup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)绑定的气泡提示展开后，提示消息和气泡中的按钮文字均可采集。 |
 
-> **说明**
+> **说明：**
 >
 > Text使用[textCase](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#textcase)显示大写字母时，采集结果仍可能保留原始大小写。即使页面上只显示了部分文字或通过[obscured](../reference/apis-arkui/arkui-ts/ts-universal-attributes-obscured.md#obscured)设置了隐私遮罩，采集结果也可能包含完整文本。保存或记录采集结果前，请检查其中是否包含敏感信息。
 
@@ -703,9 +703,9 @@
 
 例如，某个Search的占位文本为“请输入关键词”，按钮文字为“搜索”。搜索框为空时，两段文字都可以采集。输入关键词后，只能采集到按钮文字“搜索”，输入的关键词和原占位文本都不会返回。
 
-| 场景 | 可采集的内容 | 实测未采集到的内容 |
+| 场景 | 可采集的内容 | 不可采集到的内容 |
 | --- | --- | --- |
-| [TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md) | 输入框为空时显示的占位文本，包括空密码框的占位文本。TextInput的错误提示和自定义单位文本也可采集。 | 用户输入的正文、密码和输入后不再显示的占位文本。开启字数统计后，输入正文仍不返回。 |
+| [TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md) | 输入框为空时显示的占位文本，包括空密码框为空时的占位文本、TextInput的错误提示、自定义单位文本。 | 用户输入的正文、密码和输入后不再显示的占位文本。开启字数统计后，输入正文仍不返回。 |
 | [Search](../reference/apis-arkui/arkui-ts/ts-basic-components-search.md) | 输入为空时的占位文本、搜索按钮的文字。 | 输入值、输入后不再显示的占位文本。 |
 | [RichEditor](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md) | 编辑区为空时的普通占位文本和带样式的占位文本。自定义选择菜单中的文字可独立采集。 | 通过`addTextSpan`或`setStyledString`设置的正文、通过`addBuilderSpan`插入编辑区的Text，以及输入后不再显示的占位文本。选中正文也不会使其出现在结果中。 |
 | [AtomicServiceSearch](../reference/apis-arkui/arkui-ts/ohos-atomicservice-AtomicServiceSearch.md) | 空输入框的占位文本、非空时的搜索值、搜索按钮文字、选择区的当前值和选项文字。 | 输入后的占位文本，以及功能区`auxiliaryItem`和`independentItem`的`value`。 |

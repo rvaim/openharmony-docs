@@ -82,7 +82,7 @@
 
 > **说明：**
 >
-> 被省略的节点只代表能确定被遮挡的部分。需要判断用户实际看到的内容时，应结合全量树和业务状态；需要完整结构时关闭遮挡过滤并使用全量树。开启遮挡过滤会增加计算量，界面越复杂越明显，建议只在需要缩减结果体积时开启。
+> 遮挡过滤默认关闭，启用后仅省略能确定被完全遮挡的节点。需要判断用户实际看到的内容时，应结合全量树和业务状态。需要完整结构时，请使用全量树。遮挡判断需要额外计算节点间的覆盖区域，建议在目标页面上比较启用前后的采集耗时和结果大小。
 
 - 配置遮挡过滤。
 
@@ -169,35 +169,55 @@
 
 1. ArkTS侧取得当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)对象（UIContext三种获取方式见该文档说明），并将其作为参数传给Native函数。示例工程中，ArkTS侧在页面事件内通过调用[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取UIContext对象并传给Native函数collectTree，真实调用代码见[解析控件树采集结果](#解析控件树采集结果)中collect()方法的开头。
 
-2. Native侧调用[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。示例工程中，Native侧把传入的UIContext对象转换为ArkUI_ContextHandle并缓存，供同一UI实例复用。
-
-   <!-- @[ui_change_event_context](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
-
-   ```C++
-   ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
-   {
-       std::lock_guard<std::mutex> lock(g_contextMutex);
-       if (g_cachedContext != nullptr) {
-           return g_cachedContext;
-       }
-       ArkUI_ContextHandle context = nullptr;
-       if (OH_ArkUI_GetContextFromNapiValue(env, value, &context) != ARKUI_ERROR_CODE_NO_ERROR ||
-           context == nullptr) {
-           napi_throw_type_error(env, nullptr, "Cannot obtain the ArkUI context of this UI instance");
-           return nullptr;
-       }
-       g_cachedContext = context;
-       return context;
-   }
-   ```
+2. Native侧调用[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。[示例工程中的GetContext](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp)只缓存首次获取的句柄，仅适用于单个UI实例。多窗口场景请按下文所示区分UI实例。
 
 ### 管理上下文生命周期
 
-ArkUI上下文实例对象指针（[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)）的获取、复用需遵循下列限制：
+同一UI实例多次采集时，应复用首次获取的ArkUI_ContextHandle。缓存不会延长UI实例的生命周期。多个窗口即使共用同一UI线程，也需要按UI实例分别缓存句柄。
 
-1. 在同一有效UI实例内多次采集时，应缓存并复用首次获取的ArkUI_ContextHandle，避免每次采集都重新获取；但缓存仅减少重复获取的开销，不延长UI实例生命周期。
-2. 多窗口、多实例场景需按实例分别保存，不跨实例混用。
-3. UI实例退出后不得继续使用其ArkUI_ContextHandle发起请求。
+以下示例适用于Stage模型。使用时，将示例工程中的单实例缓存和GetContext函数替换为以下代码。每次调用时，先通过传入的[UIContext.getId()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getid22)取得实例ID。仅在当前实例没有缓存时才转换句柄。实例ID为-1时，停止本次采集。
+
+```C++
+#include <map>
+
+// 在目标UI实例的UI线程上访问和清理缓存。
+thread_local std::map<int32_t, ArkUI_ContextHandle> g_contexts;
+
+ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
+{
+    napi_value getId = nullptr;
+    napi_value id = nullptr;
+    int32_t instanceId = -1;
+    if (napi_get_named_property(env, value, "getId", &getId) != napi_ok ||
+        napi_call_function(env, value, getId, 0, nullptr, &id) != napi_ok ||
+        napi_get_value_int32(env, id, &instanceId) != napi_ok || instanceId < 0) {
+        bool pending = false;
+        if (napi_is_exception_pending(env, &pending) == napi_ok && !pending) {
+            napi_throw_type_error(env, nullptr, "Invalid UIContext");
+        }
+        return nullptr;
+    }
+    auto it = g_contexts.find(instanceId);
+    if (it != g_contexts.end()) {
+        return it->second;
+    }
+    ArkUI_ContextHandle context = nullptr;
+    if (OH_ArkUI_GetContextFromNapiValue(env, value, &context) != ARKUI_ERROR_CODE_NO_ERROR ||
+        context == nullptr) {
+        napi_throw_type_error(env, nullptr, "Cannot obtain the ArkUI context of this UI instance");
+        return nullptr;
+    }
+    g_contexts.emplace(instanceId, context);
+    return context;
+}
+
+void RemoveCachedContext(int32_t instanceId)
+{
+    g_contexts.erase(instanceId);
+}
+```
+
+应用应在UI实例有效时保存实例ID，在实例销毁时将该ID传给示例中的RemoveCachedContext，移除对应的缓存。实例退出后不得再使用原句柄发起请求。
 
 ### 创建并配置控件树采集请求
 
@@ -206,7 +226,7 @@ ArkUI上下文实例对象指针（[ArkUI_ContextHandle](../reference/apis-arkui
 <!-- @[ui_tree_create_request](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ```C++
-// 遮挡过滤及其不透明度阈值只支持可见树请求：对全量树调用会返回
+// 对全量树请求启用遮挡过滤或设置不透明度阈值会返回
 // ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED，因此两项配置都放在可见树分支内。
 bool ApplyOcclusion(napi_env env, OH_ArkUI_NativeModule_UIAgentTreeRequest* request,
     bool visible, bool occluded, double threshold)
