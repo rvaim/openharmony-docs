@@ -2535,18 +2535,6 @@ Allows an application to hibernate or wake up the device by calling an API of th
 
 **Since**: 7
 
-## ohos.permission.cli.POWER_MANAGER
-
-Allows an application to sleep or wake up a device via CLI commands.
-
-**Permission level**: system_core
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Since**: 26.0.0
-
 ## ohos.permission.GET_SCENE_CODE
 
 Allows an application to obtain the scene code of the specified application.
@@ -3617,8 +3605,10 @@ Allows a system application to set the power mode via CLI commands.
 **Authorization mode**: system_grant
 
 **Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
  	  
-**Since**: 26.0.0
+**Valid since**: 26.0.0
 
 ## ohos.permission.cli.BATTERY_INFO
 
@@ -3630,7 +3620,9 @@ Allows a system application to obtain the battery capacity via CLI commands.
 
 **Certificate-based authorization**: true
 
-**Since**: 26.0.0
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
 
 ## ohos.permission.cli.BRIGHTNESS_MANAGER
 
@@ -3642,7 +3634,9 @@ Allows a system application to set the screen brightness via CLI commands.
 
 **Certificate-based authorization**: true
 
-**Since**: 26.0.0
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
 
 ## ohos.permission.PROVISIONING_MESSAGE
 
@@ -9177,6 +9171,20 @@ Allows an application to enable the VoIP recording stream while another applicat
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | tablets | TVs | PCs/2-in-1 devices | cars | wearables
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_MANAGER
+
+Allows an application to sleep or wake up a device via CLI commands.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.0.0
 
