@@ -296,41 +296,42 @@ onCreate(): void {
 > 
 > 使用setColorMode手动设置深浅色的情况下，将不会收到onConfigurationUpdate回调。
     
-      <!-- @[update_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/entryability/EntryAbility.ets) -->
+    <!-- @[update_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
-      ```ts
-      onConfigurationUpdate(newConfig: Configuration): void {
-        AppStorage.setOrCreate('currentColorMode', newConfig.colorMode);
-        hilog.info(0x0000, 'testTag', 'the newConfig.colorMode is %{public}s', JSON.stringify(AppStorage.get('currentColorMode')) ?? '');
-      }
-      ```
-      <!-- @[text_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/TextColorAdaptation.ets) -->
+    ```TypeScript
+    onConfigurationUpdate(newConfig: Configuration): void {
+      AppStorage.setOrCreate('currentColorMode', newConfig.colorMode);
+      hilog.info(0x0000, 'testTag', 'the newConfig.colorMode is %{public}s', JSON.stringify(AppStorage.get('currentColorMode')) ?? '');
+    }
+    ```
 
-      ```ts
-      import { ConfigurationConstant } from '@kit.AbilityKit';
+    <!-- @[text_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/TextColorAdaptation.ets) -->
 
-      @Entry
-      @Component
-      struct MainPage {
-        @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
-        @State textColor: Resource = $r('app.color.color_light');
+    ```TypeScript
+    import { ConfigurationConstant } from '@kit.AbilityKit';
 
-        colorModeChange() {
-          if (this.currentColorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
-            this.textColor = $r('app.color.color_light')
-          } else {
-            this.textColor = $r('app.color.color_night')
-          }
-        }
+    @Entry
+    @Component
+    struct MainPage {
+      @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+      @State textColor: Resource = $r('app.color.color_light');
 
-        build() {
-          Column() {
-            Text('fontColor')
-              .fontColor(this.textColor)
-          }
+      colorModeChange() {
+        if (this.currentColorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
+          this.textColor = $r('app.color.color_light')
+        } else {
+          this.textColor = $r('app.color.color_night')
         }
       }
-      ```
+
+      build() {
+        Column() {
+          Text('fontColor')
+            .fontColor(this.textColor)
+        }
+      }
+    }
+    ```
 
   - 根据判断自定义主题模式返回不同资源值。
 
@@ -340,66 +341,66 @@ onCreate(): void {
 > 
 > 使用setColorMode手动设置深浅色的情况下，将不会收到onConfigurationUpdate回调。
 
-      <!-- @[resource_theme](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceTheme.ets) -->
+    <!-- @[resource_theme](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceTheme.ets) -->
 
-      ```ts
-      export enum ThemeMode {
-        mode1 = 0,
-        mode2
+    ```TypeScript
+    export enum ThemeMode {
+      mode1 = 0,
+      mode2
+    }
+
+    export class ResourceTheme {
+      public themeMode: ThemeMode = ThemeMode.mode1;
+      public fontColor: ResourceColor = this.getColor();
+
+      setThemeMode(mode: ThemeMode) {
+        this.themeMode = mode
+        this.fontColor = this.getColor()
       }
-
-      export class ResourceTheme {
-        public themeMode: ThemeMode = ThemeMode.mode1;
-        public fontColor: ResourceColor = this.getColor();
-
-        setThemeMode(mode: ThemeMode) {
-          this.themeMode = mode
-          this.fontColor = this.getColor()
-        }
-        getThemeMode(): ThemeMode {
-          return this.themeMode
-        }
-        getColor(): ResourceColor {
-          if (this.themeMode === ThemeMode.mode1) {
-            return $r('app.color.color_light')
-          } else {
-            return $r('app.color.color_night')
-          }
-        }
+      getThemeMode(): ThemeMode {
+        return this.themeMode
       }
-      ```
-      <!-- @[resource_theme_adaption](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceThemeAdaptation.ets) -->
-
-      ```ts
-      import { ConfigurationConstant } from '@kit.AbilityKit';
-      import { ResourceTheme, ThemeMode } from './ResourceTheme';
-
-      @Entry
-      @Component
-      struct MainPage {
-        @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
-        resourceTheme = new ResourceTheme();
-        @State textColor: ResourceColor = this.resourceTheme.getColor();
-        @State textContent: string = this.resourceTheme.getThemeMode().toString();
-
-        colorModeChange() {
-          if (this.currentColorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
-            this.resourceTheme.setThemeMode(ThemeMode.mode1)
-          } else {
-            this.resourceTheme.setThemeMode(ThemeMode.mode2)
-          }
-          this.textContent = this.resourceTheme.getThemeMode().toString()
-          this.textColor = this.resourceTheme.getColor()
-        }
-
-        build() {
-          Column() {
-            Text('ThemeMode is ' + this.textContent)
-              .fontColor(this.textColor)
-          }
+      getColor(): ResourceColor {
+        if (this.themeMode === ThemeMode.mode1) {
+          return $r('app.color.color_light')
+        } else {
+          return $r('app.color.color_night')
         }
       }
-      ```
+    }
+    ```
+    <!-- @[resource_theme_adaption](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/ResourceThemeAdaptation.ets) -->
+
+    ```TypeScript
+    import { ConfigurationConstant } from '@kit.AbilityKit';
+    import { ResourceTheme, ThemeMode } from './ResourceTheme';
+
+    @Entry
+    @Component
+    struct MainPage {
+      @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+      resourceTheme = new ResourceTheme();
+      @State textColor: ResourceColor = this.resourceTheme.getColor();
+      @State textContent: string = this.resourceTheme.getThemeMode().toString();
+
+      colorModeChange() {
+        if (this.currentColorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
+          this.resourceTheme.setThemeMode(ThemeMode.mode1)
+        } else {
+          this.resourceTheme.setThemeMode(ThemeMode.mode2)
+        }
+        this.textContent = this.resourceTheme.getThemeMode().toString()
+        this.textColor = this.resourceTheme.getColor()
+      }
+
+      build() {
+        Column() {
+          Text('ThemeMode is ' + this.textContent)
+            .fontColor(this.textColor)
+        }
+      }
+    }
+    ```
 
   - 根据读取的成员变量值返回不同资源值。
 
@@ -409,38 +410,38 @@ onCreate(): void {
 > 
 > 使用setColorMode手动设置深浅色的情况下，将不会收到onConfigurationUpdate回调。
 
-      <!-- @[member_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/MemberColorAdaptation.ets) -->
+    <!-- @[member_color](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ColorAdaptionApp/entry/src/main/ets/pages/MemberColorAdaptation.ets) -->
 
-      ```ts
-      import { ConfigurationConstant } from '@kit.AbilityKit';
+    ```TypeScript
+    import { ConfigurationConstant } from '@kit.AbilityKit';
 
-      @Entry
-      @Component
-      struct MainPage {
-        mode: number = 0;
-        @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
-        @State textColor: Resource = $r('app.color.color_light');
+    @Entry
+    @Component
+    struct MainPage {
+      mode: number = 0;
+      @StorageLink('currentColorMode') @Watch('colorModeChange') currentColorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
+      @State textColor: Resource = $r('app.color.color_light');
 
-        colorModeChange() {
-          if (this.mode % 2 === 0) {
-            this.textColor = $r('app.color.color_light')
-          } else {
-            this.textColor = $r('app.color.color_night')
-          }
-        }
-
-        build() {
-          Column() {
-            Button('change mode')
-              .onClick((event: ClickEvent) => {
-                this.mode++
-              })
-            Text('fontColor')
-              .fontColor(this.textColor)
-          }
+      colorModeChange() {
+        if (this.mode % 2 === 0) {
+          this.textColor = $r('app.color.color_light')
+        } else {
+          this.textColor = $r('app.color.color_night')
         }
       }
-      ```
+
+      build() {
+        Column() {
+          Button('change mode')
+            .onClick((event: ClickEvent) => {
+              this.mode++
+            })
+          Text('fontColor')
+            .fontColor(this.textColor)
+        }
+      }
+    }
+    ```
 
 ## 利用反色能力快速适配深色模式
 
