@@ -410,7 +410,7 @@ struct Index {
             avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
               console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
               if (descriptors.length > 0) {
-                avSession.createController(descriptors[0]?.sessionId, (avcontroller: avSession.AVSessionController) => { 
+                avSession.createController(descriptors[0]?.sessionId, (avSessionController: avSession.AVSessionController) => { 
                   console.info('Succeeded in creating controller.'); 
                 });
               }
@@ -1883,8 +1883,8 @@ struct Index {
           let sessionId = descriptors[0].sessionId;
 
           let avCastController: avSession.AVCastController;
-          avSession.getAVCastController(sessionId, (avcontroller: avSession.AVCastController) => {
-            avCastController = avcontroller;
+          avSession.getAVCastController(sessionId, (controller: avSession.AVCastController) => {
+            avCastController = controller;
             console.info('Succeeded in getting AV cast controller.');
           });
         })
@@ -1957,8 +1957,8 @@ struct Index {
           let sessionId = descriptors[0].sessionId;
 
           let avCastController: avSession.AVCastController;
-          avSession.getAVCastController(sessionId).then((avcontroller: avSession.AVCastController) => {
-            avCastController = avcontroller;
+          avSession.getAVCastController(sessionId).then((controller: avSession.AVCastController) => {
+            avCastController = controller;
             console.info('Succeeded in getting AV cast controller.');
           });
         })

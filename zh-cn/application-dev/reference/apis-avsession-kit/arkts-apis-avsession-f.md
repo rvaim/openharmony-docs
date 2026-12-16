@@ -326,7 +326,7 @@ struct Index {
             avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
               console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
               if (descriptors.length > 0 ) {
-                avSession.createController(descriptors[0]?.sessionId).then((avcontroller: avSession.AVSessionController) => {
+                avSession.createController(descriptors[0]?.sessionId).then((avSessionController: avSession.AVSessionController) => {
                   console.info('Succeeded in creating controller.');
                 });
               }

@@ -1624,8 +1624,8 @@ getController(): Promise\<AVSessionController>
 **示例：**
 
 ```ts
-currentAVSession.getController().then((avcontroller: avSession.AVSessionController) => {
-  console.info(`Succeeded in getting controller, sessionId: ${avcontroller.sessionId}`);
+currentAVSession.getController().then((avSessionController: avSession.AVSessionController) => {
+  console.info(`Succeeded in getting controller, sessionId: ${avSessionController.sessionId}`);
 });
 ```
 
@@ -1655,12 +1655,12 @@ getController(callback: AsyncCallback\<AVSessionController>): void
 **示例：**
 
 ```ts
-currentAVSession.getController((err: BusinessError, avcontroller: avSession.AVSessionController) => {
+currentAVSession.getController((err: BusinessError, avSessionController: avSession.AVSessionController) => {
   if (err) {
     console.error(`Failed to get controller, code: ${err.code}, message: ${err.message}`);
     return;
   }
-  console.info(`Succeeded in getting controller, sessionId: ${avcontroller.sessionId}`);
+  console.info(`Succeeded in getting controller, sessionId: ${avSessionController.sessionId}`);
 });
 ```
 
@@ -1693,8 +1693,8 @@ getAVCastController(): Promise\<AVCastController>
 
 ```ts
 let avCastController: avSession.AVCastController;
-currentAVSession.getAVCastController().then((avcontroller: avSession.AVCastController) => {
-  avCastController = avcontroller;
+currentAVSession.getAVCastController().then((controller: avSession.AVCastController) => {
+  avCastController = controller;
   console.info('Succeeded in getting AV cast controller.');
 });
 ```
@@ -1728,12 +1728,12 @@ getAVCastController(callback: AsyncCallback\<AVCastController>): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let avCastController: avSession.AVCastController;
-currentAVSession.getAVCastController((err: BusinessError, avcontroller: avSession.AVCastController) => {
+currentAVSession.getAVCastController((err: BusinessError, controller: avSession.AVCastController) => {
   if (err) {
     console.error(`Failed to get AV cast controller, code: ${err.code}, message: ${err.message}`);
     return;
   }
-  avCastController = avcontroller;
+  avCastController = controller;
   console.info('Succeeded in getting AV cast controller.');
 });
 ```
