@@ -55,7 +55,7 @@ target_link_libraries(entry PUBLIC libohavsession.so)
    - SESSION_TYPE_VIDEO
    - SESSION_TYPE_VOICE_CALL 
    - SESSION_TYPE_VIDEO_CALL
-
+   - SESSION_TYPE_PHOTO
 
 2. 应用内播放对应的媒体资源时，同步设置媒体元数据信息。
 
