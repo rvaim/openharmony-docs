@@ -7452,7 +7452,7 @@ With this permission, the system application can help users add the widgets to d
 
 Allows a system application to call the ExtensionAbility component of health devices.
 
-**Permission level**：system_basic
+**Permission level**: system_basic
 
 **Authorization mode**：system_grant
 
