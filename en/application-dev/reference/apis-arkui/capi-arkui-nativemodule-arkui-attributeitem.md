@@ -1,12 +1,11 @@
 # ArkUI_AttributeItem
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @piggyguy; @wangyang2022-->
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e7bbac8df342a3329dc5f8c5db3d9883d3c9dda2 translatedAt=2026-08-19T04:16:42.846Z pushedAt=2026-08-19T06:56:33.951Z -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:32:13.126Z pushedAt=2026-12-16T02:28:46.913Z nl=1 -->
 
 ```c
 typedef struct {...} ArkUI_AttributeItem
@@ -20,7 +19,7 @@ Defines the [setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#seta
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_node.h](capi-native-node-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)
 
 ## Summary
 
