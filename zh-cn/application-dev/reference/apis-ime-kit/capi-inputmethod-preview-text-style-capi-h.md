@@ -102,7 +102,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | OH_INPUTMETHOD_ERR_OK：成功。OH_INPUTMETHOD_ERR_NULL_POINTER：传入了非预期的空指针。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | IME_ERR_OK：成功。IME_ERR_NULL_POINTER：传入了非预期的空指针。 |
 
 ### OH_InputMethod_PreviewTextStyle_GetUnderlineStyle()
 
@@ -128,7 +128,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | OH_INPUTMETHOD_ERR_OK：成功。OH_INPUTMETHOD_ERR_NULL_POINTER：传入了非预期的空指针。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | IME_ERR_OK：成功。IME_ERR_NULL_POINTER：传入了非预期的空指针。 |
 
 ### OH_InputMethod_PreviewTextStyle_SetUnderlineColor()
 
@@ -154,7 +154,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | OH_INPUTMETHOD_ERR_OK：成功。OH_INPUTMETHOD_ERR_NULL_POINTER：传入了非预期的空指针。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | IME_ERR_OK：成功。IME_ERR_NULL_POINTER：传入了非预期的空指针。 |
 
 ### OH_InputMethod_PreviewTextStyle_GetUnderlineColor()
 
@@ -180,7 +180,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | OH_INPUTMETHOD_ERR_OK：成功。OH_INPUTMETHOD_ERR_NULL_POINTER：传入了非预期的空指针。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | IME_ERR_OK：成功。IME_ERR_NULL_POINTER：传入了非预期的空指针。 |
 
 ### OH_InputMethod_PreviewTextStyle_HasUnderlineColor()
 
@@ -206,4 +206,4 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_HasUnderlineColor(
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | OH_INPUTMETHOD_ERR_OK：成功。OH_INPUTMETHOD_ERR_NULL_POINTER：传入了非预期的空指针。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | IME_ERR_OK：成功。IME_ERR_NULL_POINTER：传入了非预期的空指针。 |
