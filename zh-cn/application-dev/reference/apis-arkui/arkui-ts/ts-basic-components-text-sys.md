@@ -9,9 +9,7 @@
 Text组件用于显示文本内容，支持设置字体样式、文本对齐、行高、装饰线等属性，支持图文混排、文本选择、文本识别等功能，还支持通过系统接口vibrancyMode设置提亮压暗模式，提升半透明材质背景下的文本可读性，适用于需要展示文本信息的各类应用场景。
 
 > **说明：**
->
 > - 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。从API版本26.0.0开始，新增接口通过“起始版本”字段标注。
->
 > - 当前页面仅包含本模块的系统接口，其他公开接口参见[Text](ts-basic-components-text.md)。
 
 ## 属性
@@ -25,7 +23,6 @@ vibrancyMode(mode: VibrancyMode \| undefined)
 设置文本的提亮压暗模式，用于提升半透明材质背景下的可读性。未调用该接口时，默认值为VibrancyMode.DISABLED，不应用提亮或压暗效果。
 
 > **注意：**
->
 > 在同一组件节点上，vibrancyMode与[advancedBlendMode](ts-universal-attributes-image-effect-sys.md#advancedblendmode13)、[blendMode](ts-universal-attributes-image-effect.md#blendmode11)存在冲突，不应同时设置。将vibrancyMode与上述混合模式属性分别设置在不同组件节点上时，不存在该冲突。
 
 **起始版本：** 26.1.0
@@ -47,10 +44,10 @@ vibrancyMode(mode: VibrancyMode \| undefined)
 本示例在绿、黄、红三色渐变背景上展示文本的提亮、压暗和自动模式效果。单击用于显示当前模式的文本，可按AUTO、BRIGHTEN、DARKEN、DISABLED的顺序循环切换模式，界面同步显示当前模式名称。
 
 > **注意：**
->
 > 请在高算力或中算力设备上运行本示例。
 
-> **说明：** 本示例未配置可自动反色的系统材质，因此AUTO跟随当前设置vibrancyMode的组件所处的深浅色模式：深色模式时提亮，浅色模式时压暗。若自身或祖先组件的系统材质能够自动反色，AUTO优先跟随材质取色结果，具体规则参见[VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)。
+> **说明：**
+> 本示例未配置可自动反色的系统材质，因此AUTO跟随当前设置vibrancyMode的组件所处的深浅色模式：深色模式时提亮，浅色模式时压暗。若自身或祖先组件的系统材质能够自动反色，AUTO优先跟随材质取色结果，具体规则参见[VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)。
 
 ```ts
 // xxx.ets

@@ -9,9 +9,7 @@
 SymbolGlyph组件用于显示系统预置的图标小符号，支持设置颜色、大小、粗细、渲染策略、动效策略等样式属性，适用于需要在应用中展示系统图标的场景，如导航栏图标、按钮图标、状态指示图标等。相比使用图片资源，SymbolGlyph具有体积小、可动态着色、支持动效等优势。
 
 > **说明：**
->
 > - 该组件从API version 11开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。从API版本26.0.0开始，新增接口通过“起始版本”字段标注。
->
 > - 当前页面仅包含本模块的系统接口，其他公开接口参见[SymbolGlyph](ts-basic-components-symbolGlyph.md)。
 
 ## 属性
@@ -25,7 +23,6 @@ vibrancyMode(mode: VibrancyMode \| undefined)
 设置图标内容的提亮压暗模式，用于提升半透明材质背景下的可读性。未调用该接口时，默认值为VibrancyMode.DISABLED，不应用提亮或压暗效果。
 
 > **注意：**
->
 > 在同一组件节点上，vibrancyMode与[advancedBlendMode](ts-universal-attributes-image-effect-sys.md#advancedblendmode13)、[blendMode](ts-universal-attributes-image-effect.md#blendmode11)存在冲突，不应同时设置。将vibrancyMode与上述混合模式属性分别设置在不同组件节点上时，不存在该冲突。
 
 **起始版本：** 26.1.0
@@ -47,11 +44,9 @@ vibrancyMode(mode: VibrancyMode \| undefined)
 本示例在绿、黄、红三色渐变背景上展示图标的提亮、压暗和自动模式效果。单击星形图标，可按AUTO、BRIGHTEN、DARKEN、DISABLED的顺序循环切换模式，界面同步显示当前模式名称。
 
 > **说明：**
->
 > 请在高算力或中算力设备上运行本示例。
 
 > **说明：**
->
 > 本示例未配置可自动反色的系统材质，因此AUTO跟随当前设置vibrancyMode的组件所处的深浅色模式：深色模式时提亮，浅色模式时压暗。若自身或祖先组件的系统材质能够自动反色，AUTO优先跟随材质取色结果，具体规则参见[VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)。
 
 ```ts
