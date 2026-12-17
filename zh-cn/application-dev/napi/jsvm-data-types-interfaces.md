@@ -423,7 +423,7 @@ JSVM 提供了多种配置选项，允许开发者在执行 `OH_JSVM_Init` 时�
 ```c++
 static void NormalInit(bool &vmInit) {
     if (!vmInit) {
-        // JSVM only need init once
+        // JSVM 仅需初始化一次
         JSVM_InitOptions initOptions;
         memset(&initOptions, 0, sizeof(initOptions));
         JSVM_Status cond = OH_JSVM_Init(&initOptions);
@@ -442,7 +442,7 @@ static void NormalInit(bool &vmInit) {
 ```c++
 static void LowMemoryInit(bool &vmInit) {
     if (!vmInit) {
-        // JSVM only need init once
+        // JSVM 仅需初始化一次
         JSVM_InitOptions initOptions;
         int argc = 4;
         initOptions.argc = &argc;
@@ -464,7 +464,7 @@ static void LowMemoryInit(bool &vmInit) {
 ```c++
 static void LowGCFrequencyInit(bool &vmInit) {
     if (!vmInit) {
-        // JSVM only need init once
+        // JSVM 仅需初始化一次
         JSVM_InitOptions initOptions;
         int argc = 4;
         initOptions.argc = &argc;
@@ -529,7 +529,7 @@ static napi_value MyJSVMDemo([[maybe_unused]] napi_env _env, [[maybe_unused]] na
         // 2. 初始化低内存占用的 VM 平台：调用'LowMemoryInit'接口。
         // 3. 初始化低 GC 触发频次的 VM 平台：调用'LowGCFrequencyInit'接口。
         NormalInit(VM_INIT);
-        // create vm, and open vm scope
+        // 创建虚拟机，并打开虚拟机作用域
         JSVM_VM vm;
         JSVM_CreateVMOptions options;
         memset(&options, 0, sizeof(options));
@@ -546,14 +546,14 @@ static napi_value MyJSVMDemo([[maybe_unused]] napi_env _env, [[maybe_unused]] na
             {"consoleinfo", NULL, &param[0], NULL, NULL, NULL, JSVM_DEFAULT},
             {"add", NULL, &param[1], NULL, NULL, NULL, JSVM_DEFAULT},
         };
-        // create env, register native method, and open env scope
+        // 创建环境，注册native方法，并打开环境作用域
         JSVM_Env env;
         OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env);
 
         JSVM_EnvScope envScope;
         OH_JSVM_OpenEnvScope(env, &envScope);
 
-        // open handle scope
+        // 打开HandleScope作用域
         JSVM_HandleScope handleScope;
         OH_JSVM_OpenHandleScope(env, &handleScope);
 
@@ -562,19 +562,19 @@ static napi_value MyJSVMDemo([[maybe_unused]] napi_env _env, [[maybe_unused]] na
             let value = add(4.96, 5.28);\
             consoleinfo('Result is:' + value);\
         }";
-        // compile js script
+        // 编译js脚本
         JSVM_Value sourceCodeValue;
         OH_JSVM_CreateStringUtf8(env, sourceCodeStr.c_str(), sourceCodeStr.size(), &sourceCodeValue);
         JSVM_Script script;
         OH_JSVM_CompileScript(env, sourceCodeValue, nullptr, 0, true, nullptr, &script);
         JSVM_Value result;
-        // run js script
+        // 执行js脚本
         OH_JSVM_RunScript(env, script, &result);
         JSVM_ValueType type;
         OH_JSVM_Typeof(env, result, &type);
         OH_LOG_INFO(LOG_APP, "JSVM API TEST type: %{public}d", type);
 
-        // exit vm and clean memory
+        // 退出虚拟机并清理内存
         OH_JSVM_CloseHandleScope(env, handleScope);
 
         OH_JSVM_CloseEnvScope(env, envScope);
@@ -766,13 +766,17 @@ void RunWithOrigin(uint8_t **dataPtr, size_t *lengthPtr) {
     JSVM_VM vm;
     JSVM_CreateVMOptions options;
     memset(&options, 0, sizeof(options));
-    options.isForSnapshotting = true;
+    if (dataPtr && *dataPtr && lengthPtr) {
+        options.snapshotBlobData = *dataPtr;
+        options.snapshotBlobSize = *lengthPtr;
+    }
     OH_JSVM_CreateVM(&options, &vm);
     JSVM_VMScope vmScope;
     OH_JSVM_OpenVMScope(vm, &vmScope);
 
     // 从快照中创建env
     JSVM_Env env;
+    OH_JSVM_CreateEnvFromSnapshot(vm, 0, &env);
     // 将native函数注册成js可调用的方法，hello_cb中记录该native方法的指针和参数等信息
     JSVM_PropertyDescriptor descriptors[] = {
         { "hello", NULL, &hello_cb, NULL, NULL, NULL, JSVM_DEFAULT }
@@ -1335,7 +1339,7 @@ param.data = nullptr;
 param.callback = SayHello;
 OH_JSVM_CreateFunction(env, "func", JSVM_AUTO_LENGTH, &param, &value);
 bool isConstructor = false;
-OH_JSVM_IsConstructor(env, value, &isConstructor); // 这里isConstructor的值是true
+OH_JSVM_IsConstructor(env, value, &isConstructor); // 这里isConstructor调用后的值是true
 ```
 
 判断传入的JS值是否为Map类型
@@ -1684,7 +1688,7 @@ static JSVM_Value GetPropertyCbInfo(JSVM_Env env, JSVM_Value name, JSVM_Value th
     // 该回调是由对象上的获取请求触发的
     char strValue[100];
     size_t size = 0;
-    OH_JSVM_GetValueStringUtf8(env, name, strValue, 300, &size);
+    OH_JSVM_GetValueStringUtf8(env, name, strValue, 100, &size);
     JSVM_Value newResult = nullptr;
     char newStr[] = "new return value hahaha from name listening";
     OH_JSVM_CreateStringUtf8(env, newStr, strlen(newStr), &newResult);
@@ -1706,7 +1710,7 @@ static JSVM_Value SetPropertyCbInfo(JSVM_Env env, JSVM_Value name, JSVM_Value pr
     // 该回调是由对象上的设置请求触发的
     char strValue[100];
     size_t size = 0;
-    OH_JSVM_GetValueStringUtf8(env, name, strValue, 300, &size);
+    OH_JSVM_GetValueStringUtf8(env, name, strValue, 100, &size);
     JSVM_Value newResult = nullptr;
     char newStr[] = "new return value hahaha from name listening";
     OH_JSVM_CreateStringUtf8(env, newStr, strlen(newStr), &newResult);
@@ -1728,7 +1732,7 @@ static JSVM_Value DeleterPropertyCbInfo(JSVM_Env env, JSVM_Value name, JSVM_Valu
     // 该回调是由对象上的删除请求触发的
     char strValue[100];
     size_t size = 0;
-    OH_JSVM_GetValueStringUtf8(env, name, strValue, 300, &size);
+    OH_JSVM_GetValueStringUtf8(env, name, strValue, 100, &size);
     JSVM_Value newResult = nullptr;
     bool returnValue = false;
     OH_JSVM_GetBoolean(env, returnValue, &newResult);
@@ -2098,7 +2102,7 @@ OH_JSVM_GetVersion(env, &versionId);
 ```c++
 // 分别在调用OH_JSVM_AdjustExternalMemory前后来查看底层虚拟机视角下外部分配的内存大小
 int64_t result = 0;
-OH_JSVM_AdjustExternalMemory(env, 0, &result); // 假设外部分配内存的变化不变
+OH_JSVM_AdjustExternalMemory(env, 0, &result); // 假设外部分配内存的大小不变
 OH_LOG_INFO(LOG_APP, "Before AdjustExternalMemory: %{public}lld\n", result); // 得到调整前的数值
 // 调整外部分配的内存大小通知给底层虚拟机（此示例假设内存使用量增加）
 int64_t memoryIncrease = 1024 * 1024; // 增加 1 MB
@@ -2293,7 +2297,7 @@ static JSVM_Value NapiIsCallable(JSVM_Env env, JSVM_CallbackInfo info) {
 
 static napi_value MyJSVMDemo([[maybe_unused]] napi_env _env, [[maybe_unused]] napi_callback_info _info) {
     std::thread t([]() {
-        // create vm, and open vm scope
+        // 创建虚拟机，并打开虚拟机作用域
         JSVM_VM vm;
         JSVM_CreateVMOptions options;
         memset(&options, 0, sizeof(options));
@@ -2306,12 +2310,12 @@ static napi_value MyJSVMDemo([[maybe_unused]] napi_env _env, [[maybe_unused]] na
         JSVM_PropertyDescriptor descriptor[] = {
             {"napiIsCallable", NULL, &param[0], NULL, NULL, NULL, JSVM_DEFAULT},
         };
-        // create env, register native method, and open env scope
+        // 创建环境，注册native方法，并打开环境作用域
         JSVM_Env env;
         OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env);
         JSVM_EnvScope envScope;
         OH_JSVM_OpenEnvScope(env, &envScope);
-        // open handle scope
+        // 打开HandleScope作用域
         JSVM_HandleScope handleScope;
         OH_JSVM_OpenHandleScope(env, &handleScope);
         std::string sourceCodeStr = R"JS(
@@ -2322,18 +2326,18 @@ static napi_value MyJSVMDemo([[maybe_unused]] napi_env _env, [[maybe_unused]] na
         }
         let rst = napiIsCallable(addNumbers);
         )JS";
-        // compile js script
+        // 编译js脚本
         JSVM_Value sourceCodeValue;
         OH_JSVM_CreateStringUtf8(env, sourceCodeStr.c_str(), sourceCodeStr.size(), &sourceCodeValue);
         JSVM_Script script;
         OH_JSVM_CompileScript(env, sourceCodeValue, nullptr, 0, true, nullptr, &script);
         JSVM_Value result;
-        // run js script
+        // 执行js脚本
         OH_JSVM_RunScript(env, script, &result);
         JSVM_ValueType type;
         OH_JSVM_Typeof(env, result, &type);
         OH_LOG_INFO(LOG_APP, "JSVM API TEST type: %{public}d", type);
-        // exit vm and clean memory
+        // 退出虚拟机并清理内存
         OH_JSVM_CloseHandleScope(env, handleScope);
         OH_JSVM_CloseEnvScope(env, envScope);
         OH_JSVM_DestroyEnv(env);
@@ -2405,11 +2409,11 @@ static napi_value Add([[maybe_unused]] napi_env _env, [[maybe_unused]] napi_call
     if (aa == 0) {
         OH_JSVM_Init(nullptr);
         aa++;
-        // create vm
+        // 创建虚拟机
         JSVM_CreateVMOptions options;
         memset(&options, 0, sizeof(options));
         OH_JSVM_CreateVM(&options, &vm);
-        // create env
+        // 创建环境
         OH_JSVM_CreateEnv(vm, 0, nullptr, &env);
     }
 
@@ -2418,7 +2422,7 @@ static napi_value Add([[maybe_unused]] napi_env _env, [[maybe_unused]] napi_call
         JSVM_HandleScope handleScope;
         OH_JSVM_OpenHandleScope(env, &handleScope);
         JSVM_Value value;
-        JSVM_Status rst = OH_JSVM_CreateInt32(env, 32, &value); // 32: numerical value
+        JSVM_Status rst = OH_JSVM_CreateInt32(env, 32, &value); // 32: 数值
         if (rst == JSVM_OK) {
             OH_LOG_INFO(LOG_APP, "JSVM:t1 OH_JSVM_CreateInt32 suc");
         } else {
@@ -2434,7 +2438,7 @@ static napi_value Add([[maybe_unused]] napi_env _env, [[maybe_unused]] napi_call
         JSVM_HandleScope handleScope;
         OH_JSVM_OpenHandleScope(env, &handleScope);
         JSVM_Value value;
-        JSVM_Status rst = OH_JSVM_CreateInt32(env, 32, &value); // 32: numerical value
+        JSVM_Status rst = OH_JSVM_CreateInt32(env, 32, &value); // 32: 数值
         if (rst == JSVM_OK) {
             OH_LOG_INFO(LOG_APP, "JSVM:t2 OH_JSVM_CreateInt32 suc");
         } else {
@@ -2516,7 +2520,6 @@ void InstanceFinalizeCallback(JSVM_Env env, void *finalizeData, void *finalizeHi
     if (finalizeData) {
         InstanceData *data = reinterpret_cast<InstanceData *>(finalizeData);
         free(data);
-        *(InstanceData **)finalizeData = nullptr;
     }
 }
 

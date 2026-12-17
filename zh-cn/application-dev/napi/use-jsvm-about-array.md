@@ -393,9 +393,9 @@ const char *SRC_CALL_NATIVE = R"JS(
 
 预计的输出结果：
 ```txt
-JSVM CreateDataView success, returnLength: 12
+JSVM CreateDataView success, returnLength: 4
 JSVM CreateDataView success, isArraybuffer: 1
-JSVM CreateDataView success, returnOffset: 4
+JSVM CreateDataView success, returnOffset: 12
 ```
 ### OH_JSVM_GetArrayLength
 
@@ -424,7 +424,7 @@ static JSVM_Value GetArrayLength(JSVM_Env env, JSVM_CallbackInfo info)
     bool isArray = false;
     OH_JSVM_IsArray(env, args[0], &isArray);
     if (!isArray) {
-        OH_LOG_INFO(LOG_APP, "JSVM Argument must be an array");
+        OH_LOG_ERROR(LOG_APP, "JSVM Argument must be an array");
         return nullptr;
     }
     JSVM_Status status = OH_JSVM_GetArrayLength(env, args[0], &length);
@@ -844,7 +844,7 @@ JSVM GetElement success
 ```
 ### OH_JSVM_HasElement
 
-若给定对象的指定索引处拥有属性，获取元素。
+判断传入的对象在指定索引位置是否存在元素。
 
 cpp 部分代码：
 
