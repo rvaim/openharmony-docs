@@ -169,55 +169,35 @@
 
 1. ArkTS侧取得当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)对象（UIContext三种获取方式见该文档说明），并将其作为参数传给Native函数。示例工程中，ArkTS侧在页面事件内通过调用[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)方法获取UIContext对象并传给Native函数collectTree，真实调用代码见[解析控件树采集结果](#解析控件树采集结果)中collect()方法的开头。
 
-2. Native侧调用[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。[示例工程中的GetContext](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp)只缓存首次获取的句柄，仅适用于单个UI实例。多窗口场景请按下文所示区分UI实例。
+2. Native侧调用[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)，把传入的UIContext对象映射为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。示例工程中，Native侧把传入的UIContext对象转换为ArkUI_ContextHandle并缓存，供同一UI实例复用。
+
+   <!-- @[ui_change_event_context](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
+
+   ```C++
+   ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
+   {
+       std::lock_guard<std::mutex> lock(g_contextMutex);
+       if (g_cachedContext != nullptr) {
+           return g_cachedContext;
+       }
+       ArkUI_ContextHandle context = nullptr;
+       if (OH_ArkUI_GetContextFromNapiValue(env, value, &context) != ARKUI_ERROR_CODE_NO_ERROR ||
+           context == nullptr) {
+           napi_throw_type_error(env, nullptr, "Cannot obtain the ArkUI context of this UI instance");
+           return nullptr;
+       }
+       g_cachedContext = context;
+       return context;
+   }
+   ```
 
 ### 管理上下文生命周期
 
-同一UI实例多次采集时，应复用首次获取的ArkUI_ContextHandle。缓存不会延长UI实例的生命周期。多个窗口即使共用同一UI线程，也需要按UI实例分别缓存句柄。
+ArkUI上下文实例对象指针（[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)）的获取、复用需遵循下列限制：
 
-以下示例适用于Stage模型。使用时，将示例工程中的单实例缓存和GetContext函数替换为以下代码。每次调用时，先通过传入的[UIContext.getId()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getid22)取得实例ID。仅在当前实例没有缓存时才转换句柄。实例ID为-1时，停止本次采集。
-
-```C++
-#include <map>
-
-// 在目标UI实例的UI线程上访问和清理缓存。
-thread_local std::map<int32_t, ArkUI_ContextHandle> g_contexts;
-
-ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
-{
-    napi_value getId = nullptr;
-    napi_value id = nullptr;
-    int32_t instanceId = -1;
-    if (napi_get_named_property(env, value, "getId", &getId) != napi_ok ||
-        napi_call_function(env, value, getId, 0, nullptr, &id) != napi_ok ||
-        napi_get_value_int32(env, id, &instanceId) != napi_ok || instanceId < 0) {
-        bool pending = false;
-        if (napi_is_exception_pending(env, &pending) == napi_ok && !pending) {
-            napi_throw_type_error(env, nullptr, "Invalid UIContext");
-        }
-        return nullptr;
-    }
-    auto it = g_contexts.find(instanceId);
-    if (it != g_contexts.end()) {
-        return it->second;
-    }
-    ArkUI_ContextHandle context = nullptr;
-    if (OH_ArkUI_GetContextFromNapiValue(env, value, &context) != ARKUI_ERROR_CODE_NO_ERROR ||
-        context == nullptr) {
-        napi_throw_type_error(env, nullptr, "Cannot obtain the ArkUI context of this UI instance");
-        return nullptr;
-    }
-    g_contexts.emplace(instanceId, context);
-    return context;
-}
-
-void RemoveCachedContext(int32_t instanceId)
-{
-    g_contexts.erase(instanceId);
-}
-```
-
-应用应在UI实例有效时保存实例ID，在实例销毁时将该ID传给示例中的RemoveCachedContext，移除对应的缓存。实例退出后不得再使用原句柄发起请求。
+1. 在同一有效UI实例内多次采集时，应缓存并复用首次获取的ArkUI_ContextHandle，避免每次采集都重新获取；但缓存仅减少重复获取的开销，不延长UI实例生命周期。
+2. 多窗口、多实例场景需按实例分别保存，不跨实例混用。
+3. UI实例退出后不得继续使用其ArkUI_ContextHandle发起请求。
 
 ### 创建并配置控件树采集请求
 

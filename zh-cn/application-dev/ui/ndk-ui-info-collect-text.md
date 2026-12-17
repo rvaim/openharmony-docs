@@ -28,19 +28,21 @@
 | 接口名 | 描述 |
 | --- | --- |
 | [OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext) | 同步采集当前页面的文本，并以JSON格式输出。 |
-| [OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata) | 获取只读JSON字符串。返回的指针仅在JSON封装对象销毁前有效，不可单独释放。 |
+| [OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata) | 获取只读JSON字符串。返回的指针仅在JSON对象销毁前有效，不可单独释放。 |
 | [OH_ArkUI_NativeModule_UIJsonWrapperGetSize](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetsize) | 获取完整JSON字符串的UTF-8字节数，不含末尾的空字符。 |
-| [OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy) | 销毁JSON封装对象并释放其资源。 |
+| [OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy) | 销毁JSON对象并释放其资源。 |
 
 ## 采集前准备
 
-在Native工程中链接`libace_ndk.z.so`。已有目标页面的节点句柄时，可通过`<arkui/native_node.h>`中的[OH_ArkUI_GetContextByNode](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_getcontextbynode)获取ArkUI_ContextHandle。若返回`nullptr`，请检查节点是否已挂载到目标页面。
+在Native工程中链接`libace_ndk.z.so`。
+
+如果已获取目标页面上的节点句柄，可将其传入`<arkui/native_node.h>`中声明的[OH_ArkUI_GetContextByNode](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_getcontextbynode)接口，获取该页面的上下文句柄（`ArkUI_ContextHandle`）。如果接口返回`nullptr`，请检查该节点是否已挂载到目标页面。
 
 如果由ArkTS页面发起采集，可通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换页面传入的UIContext，桥接方式见[UIAgentGetPageText示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/UIAgentGetPageText)。
 
 ## 开发步骤
 
-以ArkTS页面发起采集为例，页面文本采集成功时的调用流程如下图所示。Native侧在目标UI实例的UI线程上同步调用采集接口，将返回的JSON字符串复制到`std::string`中，再释放JSON封装对象。
+以ArkTS页面发起采集为例，页面文本采集成功时的调用流程如下图所示。Native侧在目标UI实例的UI线程上同步调用采集接口，将返回的JSON字符串复制到`std::string`中，再释放JSON对象。
 
 ![页面文本采集流程](figures/ndk-ui-info-collect-text-arch.png)
 
@@ -72,7 +74,7 @@
 
 2. 读取并释放采集结果。
 
-   `ReadAndReleasePageText`按UTF-8字节数将只读JSON字符串复制到`json`中。函数返回时，`std::unique_ptr`自动调用`OH_ArkUI_NativeModule_UIJsonWrapperDestroy`释放JSON封装对象。调用方无需再次释放该对象，可继续使用`json`。
+   `ReadAndReleasePageText`按UTF-8字节数将只读JSON字符串复制到`json`中。函数返回时，`std::unique_ptr`自动调用`OH_ArkUI_NativeModule_UIJsonWrapperDestroy`释放JSON对象。调用方无需再次释放该对象，可继续使用`json`。
 
    <!-- @[ui_page_text_read_and_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
    
