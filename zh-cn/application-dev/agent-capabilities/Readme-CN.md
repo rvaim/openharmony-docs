@@ -21,3 +21,4 @@
     - [窗口管理命令（ohos-window）](cli-command-window.md)
     - [输入法框架命令（ohos-imf）](cli-command-imf.md)
     - [WiFi管理工具（ohos-wifiManager）](cli-command-wifimanager.md)
+    - [网络共享管理工具（ohos-networkShare）](cli-command-networkshare.md)
