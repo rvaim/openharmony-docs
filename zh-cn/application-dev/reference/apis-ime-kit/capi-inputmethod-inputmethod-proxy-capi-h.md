@@ -323,7 +323,7 @@ InputMethod_ErrorCode OH_InputMethod_InputMethodProxy_RequestSystemInputCapabili
 
 | 参数项 | 描述 |
 | -- | -- |
-| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) *inputMethodProxy | 输入指针，表示指向[InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md)实例的指针。inputMethodProxy由调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该指针不可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效。 |
+| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) *inputMethodProxy | 输入指针，表示指向[InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md)实例的指针。inputMethodProxy由调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该指针不可为NULL，若传入NULL指针将返回OH_INPUTMETHOD_ERR_NULL_POINTER错误码。Detach后该指针失效。 |
 | [OH_InputMethod_InputCapabilityType](capi-inputmethod-types-capi-h.md#oh_inputmethod_inputcapabilitytype) type | 输入参数，表示输入能力类型。取值范围：[OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION](capi-inputmethod-types-capi-h.md#oh_inputmethod_inputcapabilitytype)（0）表示请求系统输入能力。传入其他值将返回OH_INPUTMETHOD_ERR_PARAMCHECK错误码。 |
 
 **返回：**

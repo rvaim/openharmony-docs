@@ -37,7 +37,7 @@
 | [InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodProxy *inputMethodProxy)](#oh_inputmethodcontroller_detach) | 将应用从输入法服务解除绑定。必须在OH_InputMethodController_Attach或AttachWithUIContext之后调用，解绑后inputMethodProxy不再有效，不可继续使用。 |
 | [InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(char **bundleName, uint32_t *bundleNameLength, char **abilityName, uint32_t *abilityNameLength)](#oh_inputmethod_inputmethodcontroller_getcurrentinputmethod) | 查询当前正在使用的输入法信息。 |
 | [InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttext) | 向当前获焦、与输入法应用绑定且处于编辑状态的编辑框插入文本。 |
-| [InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttextwithwindowid) | 向指定窗口关联的编辑对象插入文本，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。必须在OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext之后调用。返回IME_ERR_OK仅表示请求发送成功，不确认编辑完成。 |
+| [InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttextwithwindowid) | 向指定窗口关联的编辑对象插入文本，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。必须在OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext之后调用。返回OH_INPUTMETHOD_ERR_OK仅表示请求发送成功，不确认编辑完成。 |
 
 ## 函数说明
 
@@ -308,7 +308,7 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 | -- | -- |
 | int32_t windowId | 入参，表示目标编辑对象所在窗口的ID，取值必须大于等于0。窗口不存在时返回OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST；窗口不支持此操作时返回OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION。 |
 | const char *text | 入参，指向以NULL结尾的UTF-8编码文本字符串。指针不可为NULL，且至少有textLen字节可读。缓冲区由调用方管理，须保持有效至函数返回，返回后可释放。 |
-| uint32_t textLen | 入参，表示待插入文本的字节数，取值范围为0到512，不含末尾终止符。超过512时返回IME_ERR_PARAMCHECK。 |
+| uint32_t textLen | 入参，表示待插入文本的字节数，取值范围为0到512，不含末尾终止符。超过512时返回OH_INPUTMETHOD_ERR_PARAMCHECK。 |
 
 **返回：**
 
