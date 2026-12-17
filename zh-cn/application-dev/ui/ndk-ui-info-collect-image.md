@@ -26,8 +26,7 @@
 | [Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)、[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)等容器组件 | 截取容器边界内的整体渲染内容，包括在该范围内绘制的子组件。不会为子组件单独生成结果项。 |
 | [Web](../reference/apis-arkweb/arkts-basic-components-web.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)等 | 对ArkUI组件节点进行截图。自渲染内容可能无法完整截取，详见[自渲染场景截图](arkts-uicontext-component-snapshot.md#使用其他能力对自渲染场景实现截图)。Web组件不支持按网页内部元素的ID采集图片。 |
 
-### 常见采集场景
-
+常见采集场景如下：
 - 当Column中包含一个Text和两个Image时，要获取图文组合的整体截图，请传入Column的节点ID。要分别获取两张图片，请传入两个Image的节点ID。
 - 当Text中包含多个[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)时，要获取整段文字的截图，请传入Text的节点ID。
 - 使用[ForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-foreach.md)生成列表项时，要截取列表当前显示的内容，请传入列表容器的节点ID。要单独截取某一项，请传入该列表项的节点ID。
