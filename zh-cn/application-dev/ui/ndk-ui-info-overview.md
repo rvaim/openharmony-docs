@@ -16,12 +16,12 @@ UI信息采集和交互注入提供如下场景开发指导，建议先了解数
 - **[UI信息数据格式说明](ndk-ui-info-data-structure.md)**：介绍JSONWrapper的创建、读取和销毁方法，以及业务JSON的组织方式。适用于构造控件命令或解析采集结果的场景。
 - **[采集控件树信息](ndk-ui-info-collect-tree.md)**：说明控件树采集从树类型选择、属性配置到同步/异步结果解析的流程。适用于定位节点，或获取交互、无障碍及高级属性信息的场景。
 - **[采集图片信息](ndk-ui-info-collect-image.md)**：提供按节点ID采集目标节点图片并获取PixelMap的开发指导。适用于获取节点图像内容的场景。
-- **[采集文本信息](ndk-ui-info-collect-text.md)**：介绍UI线程如何同步采集当前页面文本并以JSON格式输出。适用于获取页面文本信息的场景。
+- **[采集文本信息](ndk-ui-info-collect-text.md)**：介绍如何在UI线程同步采集当前页面文本并以JSON格式输出，说明各类组件的[文本采集范围](ndk-ui-info-collect-text.md#文本采集范围)及页面状态对采集结果的影响。
 - **[注入控件命令](ndk-ui-command-injection.md)**：说明控件命令从构造、提交到回调与验证的完整流程。命令支持文本的设置、插入、删除、选择与复制，以及[Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md)、[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)切换。适用于通过命令修改组件内容或切换页面的场景。
 - **[注入交互命令](ndk-ui-event-injection.md)**：介绍如何模拟点击、滚动、内容切换、返回和按键操作，无需指定节点ID。
 - **[监听页面变化事件](ndk-ui-content-change-event.md)**：介绍如何订阅页面切换、滚动和浮层显隐事件，以便在界面变化后决定何时采集或注入命令。
 - **[监听全局手势](ndk-sense-gestures-and-events.md)**：介绍如何在指定UI实例中监听点击、长按、拖动等交互事件，获取命中的节点信息。
-- **[UI结构化数据映射附录](ndk-ui-appendix.md)**：汇总控件命令参数和控件树字段解析，并说明各类组件的[文本采集范围](ndk-ui-appendix.md#文本采集范围)及页面状态对采集结果的影响。用于提交前核对组件与参数，或解析采集结果。
+- **[UI结构化数据映射附录](ndk-ui-appendix.md)**：汇总控件命令参数和控件树字段解析。用于提交前核对组件与参数，或解析采集结果。
 
 ## 亮点特征
 

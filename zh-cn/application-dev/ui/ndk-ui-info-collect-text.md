@@ -11,8 +11,6 @@
 
 从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_UIAgentGetPageText](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagentgetpagetext)接口同步采集自身页面上的文本。接口以JSON格式返回每个文本项的内容、节点ID、相对于目标窗口的位置和布局尺寸。
 
-不同组件可以采集哪些文字，详见附录[文本采集范围](ndk-ui-appendix.md#文本采集范围)。
-
 ## 约束与限制
 
 调用前应确认目标UI实例、接口调用线程和采集时机。通用约束见[UI信息采集和交互注入概述](ndk-ui-info-overview.md#约束与限制)。
@@ -205,5 +203,5 @@ TextInput、TextArea、Search和RichEditor使用自定义键盘时，还可以�
 接口返回成功时，空数组无需按错误处理。如果结果中缺少预期的文字，可按以下步骤排查。
 
 1. 确认传入的ArkUI_ContextHandle属于目标窗口的UI实例。
-2. 参照附录[文本采集范围](ndk-ui-appendix.md#文本采集范围)，确认目标组件在当前状态下能否返回这段文字。
+2. 参照[文本采集范围](#文本采集范围)，确认目标组件在当前状态下能否返回这段文字。
 3. 等待页面显示目标文本后再采集。例如，在示例工程中，先点击“切换示例文本”，待页面显示“示例文本已更新”后，再点击“采集页面文本”，即可在返回的`texts`数组中找到这段文字。
