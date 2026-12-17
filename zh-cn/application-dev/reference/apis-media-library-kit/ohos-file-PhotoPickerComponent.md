@@ -19,7 +19,7 @@ PhotoPickerComponent是图片选择器组件，应用可以在布局中嵌入图
 
 ## 导入模块
 
-```ts
+```tsitemGap 
 // 在API version 23之前的版本中，需要使用 "import { api1, api2, ... } from '@ohos.file.PhotoPickerComponent'"的导入方式。
 import {
   PhotoPickerComponent, PickerController, PickerOptions,
@@ -835,6 +835,7 @@ completed(): Promise\<CompletedResult>
 | itemDisplayRatio | [ItemDisplayRatio](#itemdisplayratio20) | 否   | 是 | 宫格显示宽高比，支持1:1，原图宽高比两种模式，默认为宽高比1:1显示。 |
 | itemBorderRadius | [Length](../apis-arkui/arkui-ts/ts-types.md#length) &verbar; [BorderRadiuses](../apis-arkui/arkui-ts/ts-types.md#borderradiuses9) &verbar; [LocalizedBorderRadiuses](../apis-arkui/arkui-ts/ts-types.md#localizedborderradiuses12) | 否   | 是 |宫格圆角属性。 |
 | itemGap | [Length](../apis-arkui/arkui-ts/ts-types.md#length) | 否   | 是 | 宫格间距。 |
+| maxDisplayCount | number | 否   | 是 | 单行模式下最多展示的资产数量。<br>未设置，或设置为负数、非整数、0时，均视为不限制，按当前顺序展示全部资产。<br>设置为正整数N时，按当前顺序仅展示前N张资产。<br>取值范围：0或正整数。实际展示数量受当前相册资产数量约束。<br>当配置生效时，由于单行模式有最大显示数量限制，因此不支持图片选择器内的搜索能力。<br>默认值：0。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## BadgeConfig<sup>21+</sup>
 
