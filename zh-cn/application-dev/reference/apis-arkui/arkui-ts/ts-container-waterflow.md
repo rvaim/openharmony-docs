@@ -698,6 +698,14 @@ sticky(style: StickyStyle)
 >
 > - 吸附相对于WaterFlow向上查找到的第一个滚动父容器生效，该滚动父容器须为[Scroll](ts-container-scroll.md)、[List](ts-container-list.md)、可滚动的[Grid](ts-container-grid.md)或[WaterFlow](ts-container-waterflow.md)等合法的纵向滚动容器；中间的非滚动容器（如Column）不影响查找，若向上查找到的第一个滚动容器为其他类型（非法），本属性不生效。
 >
+> - 吸附是随滚动位置连续演进的渐进过程，并非瞬时完成的状态切换：滚动时，框架将滚动父容器视口的起始边和末尾边（计入父容器[contentStartOffset()](ts-container-scrollable-common.md#contentstartoffset22)、[contentEndOffset()](ts-container-scrollable-common.md#contentendoffset22)等偏移量）投影至WaterFlow的内容坐标系中，头部和尾部组件的吸附位置由该视口边界与WaterFlow内容边界共同约束，随滚动连续变化，不产生位置跳变。该判定只取决于上述几何关系，与滚动来源无关：无论父容器滚动、WaterFlow自身滚动还是两者联动滚动，吸附位置均随几何关系的变化实时更新。
+>
+> - 以头部组件为例：瀑布流内容起始边位于父容器视口顶边之下时，头部保持内容起始位置的自然布局，随内容一起滚动、逐步露出；当瀑布流内容起始边越过父容器视口顶边（即头部完全露出）时，吸附开始生效，头部位置无跳变地转为跟随父容器视口顶边，实现持续吸顶。尾部组件相对父容器视口末尾边的吸底过程同理对称。
+>
+> - 未设置嵌套滚动时，仅滚动WaterFlow同样会使吸附生效，但父容器不会联动滚动。此时父容器中位于WaterFlow上方或下方的内容无法随之滚出视口，被吸附的头部或尾部组件持续悬浮在父容器视口对应边缘，滚动体验不自然。
+>
+> - 因此当滚动父容器与WaterFlow不等高时，建议使用[nestedScroll](#nestedscroll10)属性，使父容器与WaterFlow联动滚动，获得更自然的滚动体验。
+>
 > - 通过[WaterFlowOptions对象说明](#waterflowoptions对象说明)中的footer或footerContent设置的尾部组件不受本属性影响，不参与吸底。
 
 **起始版本：** 26.1.0
