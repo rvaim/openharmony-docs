@@ -42,7 +42,7 @@ Navigation/router等多页面应用的页面栈恢复配置与深栈补推，详
 
 ## 接口说明
 
-[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)备份恢复接口由[UIAbilityContext (UIAbility上下文)](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md)模块提供，开发者可在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)中通过'this.context'直接调用该接口，详见[开发步骤](#开发步骤)。
+[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)备份恢复接口由[UIAbilityContext (UIAbility上下文)](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md)模块提供，开发者可在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)中通过this.context直接调用该接口，详见[开发步骤](#开发步骤)。
 
 | 接口名称                                                       | 说明                                                 |
 | ------------------------------------------------------------ | ---------------------------------------------------- |
