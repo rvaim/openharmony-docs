@@ -357,7 +357,7 @@ off(type: 'selfPermissionStateChange', permissionList: Array&lt;Permissions&gt;,
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
-| 12100004 | The API is not used in pair with "on()". |
+| 12100004 | The API is not used in pair with 'on()'. |
 | 12100007 | Service exception. |
 
 **示例：**
