@@ -282,7 +282,7 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 
 前置条件：
 1. 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功绑定输入法，且目标窗口中的编辑框已与输入法应用绑定并处于编辑状态。
-2. windowId对应的窗口必须存在且支持此操作，否则分别返回IME_ERR_WINDOW_NOT_EXIST、IME_ERR_WINDOW_NOT_SUPPORT_OPERATION。
+2. windowId对应的窗口必须存在且支持此操作，否则分别返回OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST、OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION。
 
 约束限制：仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_UNSUPPORTED。
 
@@ -306,7 +306,7 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t windowId | 入参，表示目标编辑对象所在窗口的ID，取值必须大于等于0。窗口不存在时返回IME_ERR_WINDOW_NOT_EXIST；窗口不支持此操作时返回IME_ERR_WINDOW_NOT_SUPPORT_OPERATION。 |
+| int32_t windowId | 入参，表示目标编辑对象所在窗口的ID，取值必须大于等于0。窗口不存在时返回OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST；窗口不支持此操作时返回OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION。 |
 | const char *text | 入参，指向以NULL结尾的UTF-8编码文本字符串。指针不可为NULL，且至少有textLen字节可读。缓冲区由调用方管理，须保持有效至函数返回，返回后可释放。 |
 | uint32_t textLen | 入参，表示待插入文本的字节数，取值范围为0到512，不含末尾终止符。超过512时返回IME_ERR_PARAMCHECK。 |
 
