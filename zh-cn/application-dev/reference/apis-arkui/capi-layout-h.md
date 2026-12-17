@@ -779,7 +779,7 @@ void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, c
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_BarrierOption](capi-arkui-nativemodule-arkui-barrieroption.md)* barrierStyle | 指向屏障信息对象的指针。 |
-| const char* value | 指向屏障依赖的组件Id值的指针。 |
+| const char* value | 指向屏障依赖的组件id值的指针。 |
 | int32_t index | 屏障索引值。 |
 
 ### OH_ArkUI_BarrierOption_GetId()
@@ -790,7 +790,7 @@ const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int3
 
 **描述**
 
-获取屏障的Id。
+获取屏障的id。
 
 **起始版本：** 12
 
@@ -805,7 +805,7 @@ const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int3
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 指向屏障Id值的指针。 |
+| const char* | 指向屏障id值的指针。 |
 
 ### OH_ArkUI_BarrierOption_GetDirection()
 
@@ -850,13 +850,13 @@ const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierS
 | -- | -- |
 | [ArkUI_BarrierOption](capi-arkui-nativemodule-arkui-barrieroption.md)* barrierStyle | 指向屏障信息对象的指针。 |
 | int32_t index | 屏障索引值。 |
-| int32_t referencedIndex | 依赖的组件Id索引值。 |
+| int32_t referencedIndex | 依赖的组件id索引值。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 指向屏障依赖的组件Id值的指针。 |
+| const char* | 指向屏障依赖的组件id值的指针。 |
 
 ### OH_ArkUI_BarrierOption_GetReferencedIdSize()
 
