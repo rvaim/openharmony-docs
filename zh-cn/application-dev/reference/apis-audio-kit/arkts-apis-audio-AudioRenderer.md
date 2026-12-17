@@ -1968,9 +1968,7 @@ on(type: 'markReach', frame: number, callback: Callback&lt;number&gt;): void
 
 ```ts
 audioRenderer.on('markReach', 1000, (position: number) => {
-  if (position == 1000) {
-    console.info('ON Triggered successfully');
-  }
+  console.info('ON Triggered successfully');
 });
 ```
 
@@ -1998,9 +1996,7 @@ audioRenderer.off('markReach');
 
 // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
 let markReachCallback = (position: number) => {
-  if (position == 1000) {
-    console.info('ON Triggered successfully');
-  }
+  console.info('ON Triggered successfully');
 };
 
 audioRenderer.on('markReach', 1000, markReachCallback);
@@ -2030,9 +2026,7 @@ on(type: 'periodReach', frame: number, callback: Callback&lt;number&gt;): void
 
 ```ts
 audioRenderer.on('periodReach', 1000, (position: number) => {
-  if (position == 1000) {
-    console.info('ON Triggered successfully');
-  }
+  console.info('ON Triggered successfully');
 });
 ```
 
@@ -2059,9 +2053,7 @@ audioRenderer.off('periodReach');
 
 // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
 let periodReachCallback = (position: number) => {
-  if (position == 1000) {
-    console.info('ON Triggered successfully');
-  }
+  console.info('ON Triggered successfully');
 };
 
 audioRenderer.on('periodReach', 1000, periodReachCallback);
