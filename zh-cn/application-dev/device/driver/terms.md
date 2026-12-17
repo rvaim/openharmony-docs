@@ -30,7 +30,7 @@
 
   DDK（Driver Development Kit）是OpenHarmony基于扩展外设框架，为开发者提供的驱动应用开发的工具包，可针对非标USB设备，开发对应的驱动。
 
-## F
+## N
 
 ### Non-standard Peripheral；非标外设
 
