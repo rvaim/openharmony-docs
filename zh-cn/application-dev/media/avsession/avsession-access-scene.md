@@ -449,7 +449,7 @@ struct Index {
 | [skipToQueueItem](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onskiptoqueueitem10)    | 设置播放列表其中某项被选中播放的命令。 |
 | [handleKeyEvent](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onhandlekeyevent10)    | 设置按键事件的命令。 |
 | [commonCommand](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#oncommoncommand10)    | 设置自定义控制命令。 |
-| [setTargetLoopMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setTargetLoopMode)    | 设置目标循环模式的命令。 |
+| [setTargetLoopMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onsettargetloopmode18)    | 设置目标循环模式的命令。 |
 
 通话类应用支持的控制：
 
