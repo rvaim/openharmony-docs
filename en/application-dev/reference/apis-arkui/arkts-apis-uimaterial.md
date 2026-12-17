@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=07e4c170d10fc14e80ac3c30707d1da7d2983284 translatedAt=2026-12-15T01:27:23.890Z pushedAt=2026-12-15T11:42:02.746Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ff8a796f6e3c9d9cc71e2c7cfb1c7898721d0c96 translatedAt=2026-12-16T08:41:45.265Z pushedAt=2026-12-17T02:45:18.830Z nl=1 -->
 
 This module provides APIs for system materials. Different system materials correspond to different UI effects, including the [background color](arkui-ts/ts-universal-attributes-background.md#backgroundcolor), [border color](arkui-ts/ts-universal-attributes-border.md#bordercolor), [border width](arkui-ts/ts-universal-attributes-border.md#borderwidth), [shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow), and [material filter](arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23) effects. The system material currently provided is the immersive material type [ImmersiveMaterial](#immersivematerial). For its device compatibility and computing power performance, see the description of [ImmersiveMaterial](#immersivematerial).
 
@@ -141,7 +141,7 @@ Provides material configuration information, including the material enabling sta
 
 | Name      | Type                                                       | Read-Only| Optional| Description                                                    |
 | ---------- | ----------------------------------------------------------- | ---- | ------- | ----------------------------------------------------- |
-| state   | [MaterialState](#materialstate)                                   | No | No   | Material enable state configuration, which determines the enabling state of the immersive system material for the current application. Different states affect whether the immersive system material effect is enabled by default for components. For details, see the [MaterialState](#materialstate) enumeration description. |
+| state   | [MaterialState](#materialstate)                                   | No | No   | Material enabling state configuration, which determines the enabling state of the immersive system material for the current application. Different states affect whether the immersive system material effect is enabled by default for components. For details, see the [MaterialState](#materialstate) enumeration description. |
 | type   | [MaterialType](#materialtype)                                   | No | No   | System material type identifier, which indicates the material type corresponding to the current configuration. You do not need to and cannot set it through the configuration file. This value is used only for type identification and is not mapped to any underlying function. |
 
 ## uiMaterial.getMaterialInfo
