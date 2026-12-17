@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块是操作系统提供的内置VPN功能，允许用户通过系统的网络设置进行VPN连接，通常提供的功能较少，而且有比较严格的限制。
+本模块对应操作系统内置VPN功能。公开接口主要提供LinkAddress、RouteInfo、AbilityContext等类型定义：VPN连接管理接口（createVpnConnection、VpnConnection等）为系统接口，参见[js-apis-net-vpn-sys.md](js-apis-net-vpn-sys.md)。
 
 > **说明：**
 > 
