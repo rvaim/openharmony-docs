@@ -675,5 +675,5 @@ getCfgDirListSync(): Array&lt;string&gt;
 | SIM_DEFAULT                   | 10  | 跟随默认卡模式，会根据默认卡的opkey在各配置层级下的etc/carrier/${opkey}下查找文件。                   |
 | SIM_1                         | 11  | 跟随卡1模式，会根据卡1的opkey在各配置层级下的etc/carrier/${opkey}下查找文件。                        |
 | SIM_2                         | 12  | 跟随卡2模式，会根据卡2的opkey在各配置层级下的etc/carrier/${opkey}下查找文件。                        |
-| SIM_3                         | 13  | 跟随卡3模式，会根据卡3的opkey在各配置层级下的etc/carrier/${opkey}下查找文件。<br />**ArkTS模式：** 同时支持ArkTS-Dyn、ArkTS-Sta，起始版本为26.1.0。 <br />**模型约束：** 此接口可在Stage模型和FA模型下使用。   |
+| SIM_3                         | 13  | 跟随卡3模式，会根据卡3的opkey在各配置层级下的etc/carrier/${opkey}下查找文件。<br />**起始版本**：26.1.0 <br />**模型约束：** 此接口可在Stage模型和FA模型下使用。   |
 | USER_DEFINED                  | 100 | 用户自定义模式，会根据入参extra提供的跟随规则进行配置文件获取，忽略各配置层级下的followx_file_list.cfg文件。 | 
