@@ -340,7 +340,15 @@ getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 **示例：**
 
 ```ts
-import { virtualManager } from '@kit.MDMKit';
+import { virtualManager, common } from '@kit.MDMKit';
+
+let accountId: number = 100;
+try {
+  let result: Array<string> = virtualManager.getDisallowedRunningApps(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
+}
 
 let accountId = 100;
 try {
