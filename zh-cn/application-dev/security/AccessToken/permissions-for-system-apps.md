@@ -5874,6 +5874,20 @@
 
 **起始版本**：12
 
+## ohos.permission.CAMERA_CONTROL
+
+允许系统应用和系统SA持久化禁用相机。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：12
+
 ## ohos.permission.CALLED_UIEXTENSION_ON_LOCK_SCREEN
 
 允许UIExtensionAbility显示在锁屏之上。

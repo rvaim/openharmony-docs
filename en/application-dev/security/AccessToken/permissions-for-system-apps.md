@@ -5864,6 +5864,20 @@ Allows a system ability to send the projection cable plug-in and plug-out events
 
 **Since**: 12
 
+## ohos.permission.CAMERA_CONTROL
+
+Allows a system application or SA to mute the camera persistently.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 12
+
 ## ohos.permission.ALLOW_SHOW_NON_SECURE_WINDOWS
 
 Allows a modal UIExtension to unhide non-secure windows.
