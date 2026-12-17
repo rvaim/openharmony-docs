@@ -104,7 +104,7 @@ ohos-usbManager get-device-list
 | MISSING_SUBCOMMAND | 缺少子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | UNKNOWN_SUBCOMMAND | 未知的子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | USB_SERVICE_UNAVAILABLE | USB服务不可用。 | 检查USB服务是否正常运行。 |
-| QUERY_FAILED | 查询失败。 | 检查设备是否连接正常，连接是否正常。 |
+| QUERY_FAILED | 查询失败。 | 检查设备是否连接正常。 |
 
 ### 示例代码
 
@@ -206,7 +206,7 @@ ohos-usbManager get-accessory-list
 | MISSING_SUBCOMMAND | 缺少子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | UNKNOWN_SUBCOMMAND | 未知的子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | USB_SERVICE_UNAVAILABLE | USB服务不可用。 | 检查USB服务是否正常运行。 |
-| QUERY_FAILED | 查询失败。 | 检查设备是否连接正常，连接是否正常。 |
+| QUERY_FAILED | 查询失败。 | 检查设备是否连接正常。 |
 
 ### 示例代码
 
@@ -266,7 +266,7 @@ ohos-usbManager get-serial-list
 | MISSING_SUBCOMMAND | 缺少子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | UNKNOWN_SUBCOMMAND | 未知的子命令。 | 使用`ohos-usbManager --help`查看可用命令。 |
 | USB_SERVICE_UNAVAILABLE | USB服务不可用。 | 检查USB服务是否正常运行。 |
-| QUERY_FAILED | 查询失败。 | 检查设备是否连接正常，连接是否正常。 |
+| QUERY_FAILED | 查询失败。 | 检查设备是否连接正常。 |
 
 ### 示例代码
 
