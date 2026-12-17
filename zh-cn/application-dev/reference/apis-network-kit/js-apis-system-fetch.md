@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供网络数据请求能力，可通过URL发起HTTP/HTTPS请求并获取服务器返回的数据，支持自定义请求头、请求方法和响应类型，适用于应用需要访问网络资源或与后端服务交互的场景，可满足应用内网络通信需求。
+本模块提供网络数据请求能力，可通过URL发起HTTP/HTTPS请求并获取服务器返回的数据，支持自定义请求头、请求方法和响应数据类型（文本/JSON）。该接口已不再维护，推荐使用[@ohos.net.http(数据请求)](js-apis-http.md)。
 
 > **说明：**
 > - 从API Version 6开始，该接口不再维护，推荐使用新接口[@ohos.net.http (数据请求)](js-apis-http.md)。
