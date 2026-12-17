@@ -134,8 +134,6 @@
 
 - 点击“取消长时任务”按钮，取消长时任务，通知栏撤销相关通知。
 
-### Stage模型
-
 1. 需要申请ohos.permission.KEEP_BACKGROUND_RUNNING权限，配置方式请参见[声明权限](../security/AccessToken/declare-permissions.md)。
 
 2. 声明后台模式类型。
