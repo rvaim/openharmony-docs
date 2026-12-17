@@ -17,14 +17,15 @@
 
 应用可以单独采集Image、Text、Button等组件的图片，也可以采集Row、Column等容器组件的整体截图。目标组件不必处于可见状态。单次请求可以传入1到20个互不重复的节点ID；结果集合中每个ID对应一个结果项。
 
-框架默认截取目标节点边界内的渲染内容。对于Image和ImageSpan，框架优先获取源图。下表列出常见组件的采集内容。
+框架默认截取目标节点边界内的渲染内容。对于Image和ImageSpan，框架优先获取源图。下表列出常见组件的采集内容和典型采集场景。
 
-| 目标组件 | 采集内容 |
-| --- | --- |
-| [Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)、[ImageSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-imagespan.md) | 返回完整的源PixelMap。无法获取源PixelMap时，改为截取节点边界内的渲染内容。 |
-| [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)、[Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)、[ImageAnimator](../reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md)等 | 截取节点边界内的渲染内容。例如，采集ImageAnimator时只返回一张截图，不会逐帧返回图片。 |
-| [Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)、[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)等容器组件 | 截取容器边界内的整体渲染内容，包括在该范围内绘制的子组件。不会为子组件单独生成结果项。 |
-| [Web](../reference/apis-arkweb/arkts-basic-components-web.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)等 | 对ArkUI组件节点进行截图。自渲染内容可能无法完整截取，详见[自渲染场景截图](arkts-uicontext-component-snapshot.md#使用其他能力对自渲染场景实现截图)。Web组件不支持按网页内部元素的ID采集图片。 |
+| 目标组件 | 采集内容 | 典型采集场景 |
+| --- | --- | --- |
+| [Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)、[ImageSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-imagespan.md) | 返回完整的源PixelMap。无法获取源PixelMap时，改为截取节点边界内的渲染内容。 | 单独获取商品主图（Image）或正文中的行内图标（ImageSpan）。 |
+| [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)、[Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)等 | 截取节点边界内的渲染内容。 | 检查标题是否被截断，查看按钮禁用时的样式，或保存Canvas绘制的图表。 |
+| [ImageAnimator](../reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md) | 仅返回采集时的节点截图，不会逐帧返回图片。 | 在动画播放过程中截取一张图片作为预览图。 |
+| [Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)、[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)等容器组件 | 截取容器边界内的整体渲染内容，包括在该范围内绘制的子组件。不会为子组件单独生成结果项。 | 截取整张商品卡片，保留商品主图、名称和价格的相对位置。 |
+| [Web](../reference/apis-arkweb/arkts-basic-components-web.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)等 | 对ArkUI组件节点进行截图。自渲染内容可能无法完整截取，详见[自渲染场景截图](arkts-uicontext-component-snapshot.md#使用其他能力对自渲染场景实现截图)。Web组件不支持按网页内部元素的ID采集图片。 | 截取内嵌网页或视频播放区域时，传入对应的Web或Video组件的节点ID。 |
 
 常见采集场景如下：
 - 当Column中包含一个Text和两个Image时，要获取图文组合的整体截图，请传入Column的节点ID。要分别获取两张图片，请传入两个Image的节点ID。
