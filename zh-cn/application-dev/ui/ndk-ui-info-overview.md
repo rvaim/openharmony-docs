@@ -42,26 +42,10 @@ UI信息采集和交互注入提供如下场景开发指导，建议先了解数
 
 接口和回调类型的详细说明见[ui_info_collection.h](../reference/apis-arkui/capi-ui-info-collection-h.md)、[ui_json_wrapper.h](../reference/apis-arkui/capi-ui-json-wrapper-h.md)和[ui_event_injection.h](../reference/apis-arkui/capi-ui-event-injection-h.md)。
 
-下表列出了[配置控件树采集请求](ndk-ui-info-collect-tree.md#配置控件树采集请求)和[在回调中读取页面变化事件快照](ndk-ui-content-change-event.md#接口说明)时可按需调用的接口。
-
-| 操作 | 接口 |
-| --- | --- |
-| 过滤纯布局节点 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilterpurelayoutnodes) |
-| 过滤被完全遮挡的节点（仅限可见树） | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes) |
-| 设置遮挡方的不透明度阈值（仅在可见树启用遮挡过滤时生效） | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold) |
-| 采集交互信息 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo) |
-| 采集无障碍信息 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo) |
-| 采集高级视觉属性 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties) |
-| 采集高级功能属性 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) |
-| 获取页面变化事件类型 | [OH_ArkUI_NativeModule_UIContentChangeEventGetType](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uicontentchangeeventgettype) |
-| 获取事件时间戳 | [OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uicontentchangeeventgettimestamp) |
-| 获取事件所属的UI上下文 | [OH_ArkUI_NativeModule_UIContentChangeEventGetContext](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uicontentchangeeventgetcontext) |
-| 获取事件详情JSON | [OH_ArkUI_NativeModule_UIContentChangeEventGetContentChangeEventJson](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uicontentchangeeventgetcontentchangeeventjson) |
-
 ## 约束与限制
 
 - 上下文必须取自当前应用的目标UI实例，不得手动构造句柄；获取与复用限制见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
 - 页面或窗口销毁后，原上下文随之失效，不得继续使用其发起请求；需要继续操作时，应在当前有效实例中重新获取。
-- 采集控件树和页面文本、注入控件命令、注册和注销页面变化事件监听时，必须在目标实例的UI线程调用相应接口。全局手势观察者的注册和注销须在UI主线程执行。采集节点图片和注入交互命令可在任意线程发起。
-- 避免逐帧采集或在UI线程循环重试。异步采集控件树仍会占用UI线程。对于异步控件树采集、节点图片采集和控件命令注入，应等前一次同类请求完成后再提交下一次请求。
+- 采集信息、注入命令、注册和注销页面变化事件监听时，必须在目标实例的UI线程调用相应接口。
+- 避免逐帧采集或在UI线程循环重试，应等前一次同类请求完成后再提交下一次请求。
 - 编译时需使用API版本26.1.0及以上的SDK；运行设备的API版本需不低于26.1.0。
