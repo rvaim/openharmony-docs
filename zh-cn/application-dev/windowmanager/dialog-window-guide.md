@@ -119,4 +119,3 @@
      console.info('Succeeded in destroying the window.');
    });
    ```
-   ![DialogWindow](figures/dialogWindowDeve.gif)
