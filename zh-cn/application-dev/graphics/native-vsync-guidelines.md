@@ -26,6 +26,7 @@ NativeVSync模块用于获取系统VSync信号，提供OH_NativeVSync实例的�
 | OH_NativeVSync_FrameCallback(long long timestamp, void \*data) | 回调函数的形式，timestamp表示时间戳，data为回调函数入参。回调的处理在vsync初始化时创建的线程内。 | 
 | OH_NativeVSync_RequestFrame(OH_NativeVSync\* nativeVsync, OH_NativeVSync_FrameCallback callback, void\* data) | 请求下一次VSync信号，当信号到来时，调用回调函数callback。 | 
 | OH_NativeVSync_GetPeriod(OH_NativeVSync\* nativeVsync, long long\* period) | 获取当前Vsync信号周期。 | 
+| OH_NativeVSync_SetExpectedFrameRateRange(OH_NativeVSync\* nativeVsync, OH_NativeVSync_ExpectedRateRange\* range) | 设置VSync期望帧率及其范围。实际帧率可能因系统功耗、性能和硬件规格等限制而与设置的期望值不一致。 | 
 
 详细的接口说明请参考[NativeVsync](../reference/apis-arkgraphics2d/capi-nativevsync.md)。
 
@@ -70,7 +71,22 @@ libnative_vsync.so
     nativeVsync_ = OH_NativeVSync_Create(demoName, strlen(demoName));
     ```
 
-3. **通过OH_NativeVSync实例设置VSync回调函数**。
+3. **从API20版本开始，支持使用[OH_NativeVSync_SetExpectedFrameRateRange()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_setexpectedframeraterange)设置期望帧率范围**。
+    <!-- @[set_expected_frame_rate_range](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) --> 
+    
+    ``` C++
+    OH_NativeVSync_ExpectedRateRange range;
+    range.min = MIN_FRAME_RATE;
+    range.max = MAX_FRAME_RATE;
+    range.expected = EXPECTED_FRAME_RATE;
+    int32_t ret = OH_NativeVSync_SetExpectedFrameRateRange(nativeVsync_, &range);
+    if (ret != 0) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "RenderEngine",
+                     "OH_NativeVSync_SetExpectedFrameRateRange failed, ret: %{public}d", ret);
+    }
+    ```
+
+4. **通过OH_NativeVSync实例设置VSync回调函数**。
     <!-- @[request_vsync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++
@@ -84,7 +100,7 @@ libnative_vsync.so
     ```
 
 
-4. **销毁OH_NativeVSync实例**。
+5. **销毁OH_NativeVSync实例**。
     <!-- @[destroy_vsync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++
