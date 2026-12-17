@@ -62,7 +62,8 @@
       private selectionPanel: selectionManager.Panel | undefined;
       private context: SelectionExtensionContext | undefined;
       private listener: (selectionInfo: selectionManager.SelectionInfo) => void;
-    
+      private static instance: SelectionModel | undefined = undefined;
+
       private constructor() {
         this.selectionInfo = undefined;
         this.selectionContent = undefined;
@@ -72,46 +73,46 @@
           hilog.info(0x0000, 'SelectionModel', `Received selection selectionInfo: ${selectionInfo}`);
         }
       }
-    
+
       public static getInstance(): SelectionModel {
-        if (globalThis.instance == null) {
-          globalThis.instance = new SelectionModel();
+        if (SelectionModel.instance == null) {
+          SelectionModel.instance = new SelectionModel();
         }
-        return globalThis.instance;
+        return SelectionModel.instance;
       }
-    
+
       public getSelectionInfo(): selectionManager.SelectionInfo | undefined {
         return this.selectionInfo;
       }
-    
+
       public setSelectionInfo(selectionInfo: selectionManager.SelectionInfo) {
         this.selectionInfo = selectionInfo;
       }
-    
+
       public getSelectionContent(): string | undefined {
         return this.selectionContent;
       }
-    
+
       public setSelectionContent(selectionContent: string) {
         this.selectionContent = selectionContent;
       }
-    
+
       public getSelectionPanel(): selectionManager.Panel | undefined {
         return this.selectionPanel;
       }
-    
+
       public setSelectionPanel(selectionPanel: selectionManager.Panel | undefined) {
         this.selectionPanel = selectionPanel;
       }
-    
+
       public getContext(): SelectionExtensionContext | undefined {
         return this.context;
       }
-    
+
       public setContext(context: SelectionExtensionContext) {
         this.context = context;
       }
-    
+
       public registerListener(listener: (selectionInfo: selectionManager.SelectionInfo) => void) {
         this.listener = listener;
       }
@@ -183,25 +184,35 @@
         return true;
       }
     }
-    
+
     class SelectionExtAbility extends SelectionExtensionAbility {
       private panel_: selectionManager.Panel | undefined = undefined;
-    
+
       onConnect(want: Want): rpc.RemoteObject {
-        SelectionModel.getInstance().setContext(this.context);
-        selectionManager.on('selectionCompleted', async (info: selectionManager.SelectionInfo) => {
-          if (this.panel_ == undefined) {
-            await this.createSelectionPanel();
-          }
-          this.onSelected(info);
-        });
+        try {
+          SelectionModel.getInstance().setContext(this.context);
+          selectionManager.on('selectionCompleted', async (info: selectionManager.SelectionInfo) => {
+            if (this.panel_ == undefined) {
+              await this.createSelectionPanel();
+            }
+            this.onSelected(info);
+          });
+        } catch(error) {
+          hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to onConnect, error: ${JSON.stringify(error)}`);
+        }
         return new SelectionAbilityStub('remote');
       }
-    
+
       onDisconnect(): void {
-        selectionManager.destroyPanel(this.panel_);
+        if (this.panel_) {
+          try {
+            selectionManager.destroyPanel(this.panel_);
+          } catch (error) {
+            hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to destroyPanel, error: ${JSON.stringify(error)}`);
+          }
+        }
       }
-    
+
       async createSelectionPanel() {
         let panelInfo: PanelInfo = {
           panelType: PanelType.MENU_PANEL,
@@ -230,7 +241,7 @@
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to createPanel, error: ${JSON.stringify(error)}`);
         }
       }
-    
+
       async onSelected(info: selectionManager.SelectionInfo) {
         SelectionModel.getInstance().setSelectionInfo(info);
         try {
@@ -251,7 +262,7 @@
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to move, error: ${JSON.stringify(error)}`);
           return;
         }
-    
+
         try {
           await this.panel_.show()    // 显示弹窗
           hilog.info(0x0000, 'SelectionExtensionAbility', 'Show succeed.');
@@ -261,7 +272,7 @@
         }
       }
     }
-    
+
     export default SelectionExtAbility;
     ```
 
