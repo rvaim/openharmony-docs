@@ -2850,6 +2850,7 @@ avSession.offSystemCommonEvent();
 | 名称          | 类型              | 只读 | 可选 | 说明  |
 | --------------| ---------------- | ---------------- | ---------------- |------|
 | outputDevice | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)    | 否 | 否 | 分布式设备相关信息。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager        |
+| userId | int | 是 | 是 | 对应会话所属的userId。取值限定为整数。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Core |
 
 ## DeviceLogEventCode<sup>13+</sup>
 

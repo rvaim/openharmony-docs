@@ -2807,6 +2807,7 @@ Declares the session descriptor.
 | Name         | Type             | Read-Only| Optional| Description |
 | --------------| ---------------- | ---------------- | ---------------- |------|
 | outputDevice | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)    | No| No| Information about the output device.<br>**System API**: This is a system API.<br> **System capability**: SystemCapability.Multimedia.AVSession.Manager       |
+| userId | int | Yes | Yes | The userId to which this session belongs. The value should be an integer.<br>**System API**: This is a system API.<br>**Model restriction**: This API can be used only in the stage model.<br> **System capability**: SystemCapability.Multimedia.AVSession.Manager |
 
 ## DeviceLogEventCode<sup>13+</sup>
 
