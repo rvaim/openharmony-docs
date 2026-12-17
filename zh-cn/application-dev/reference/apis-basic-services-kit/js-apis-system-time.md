@@ -829,7 +829,7 @@ setTimezone(timezone: string, callback: AsyncCallback&lt;void&gt;): void
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME_ZONE
+**需要权限：** ohos.permission.SET_TIME_ZONE（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -877,7 +877,7 @@ setTimezone(timezone: string): Promise&lt;void&gt;
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME_ZONE
+**需要权限：** ohos.permission.SET_TIME_ZONE（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
