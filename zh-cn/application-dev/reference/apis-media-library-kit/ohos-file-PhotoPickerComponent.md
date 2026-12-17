@@ -498,7 +498,7 @@ type PickerStateChangedCallback = (pickerState: PickerState) => void
  
 type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabel) => void
  
-在搜索页面内推荐标签点击事件的回调。
+推荐标签点击事件的回调。
  
 **起始版本：** 26.1.0
  
@@ -804,9 +804,10 @@ enterSearchPage(): Promise\<void>
 > **说明：**
 >
 > - 图片选择器组件已完成初始化，即[onPickerControllerReady](#photopickercomponent)回调已被触发。
+>
 > - 图片选择器组件选项isSearchSupported设置为false，即搜索框由应用自绘。
-
-调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.SEARCH](#pickerstate)。
+>
+> - 调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.SEARCH](#pickerstate)。
 
 **起始版本：** 26.1.0
 
@@ -839,7 +840,9 @@ exitSearchPage(): Promise\<void>
 
 > **说明：** 
 >
-> 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br> 调用成功后，图片选择器组件返回首页宫格界面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
+> - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
+>
+> - 调用成功后，图片选择器组件返回首页宫格界面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
 
 **起始版本：** 26.1.0
 
@@ -905,7 +908,8 @@ search(searchInfo: SearchInfo): Promise\<void>
 
 > **说明：**
 >
-> - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。<br>若图片选择器组件处于默认状态，需先调用[enterSearchPage](#entersearchpage)进入搜索状态。
+> - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。若图片选择器组件处于默认状态，需先调用[enterSearchPage](#entersearchpage)进入搜索状态。
+>
 > - 搜索信息[searchInfo](#searchinfo)不为空。
 
 **起始版本：** 26.1.0
@@ -1159,7 +1163,7 @@ Picker上次退出时现场的信息。
 | 名称 | 类型                                             | 只读 | 可选 | 说明      |
 | ---- | ------------------------------------------------ | ---- | ---- |---------|
 | text | string | 否   | 是 | 搜索文本。 |
-| smartEntityIds | Array&lt;number&gt;  | 否   | 是 | 智能实体ID列表，ID来源于推荐标签回调[onRecommendedLabelClicked](#photopickercomponent)返回的[SmartEntity#id](#smartentity)。每个ID仅在当前图片选择器组件会话生命周期内有效。|
+| smartEntityIds | Array&lt;number&gt;  | 否   | 是 | 智能实体ID列表，ID来源于推荐标签回调[onRecommendedLabelClicked](#photopickercomponent)返回的[id](#smartentity)。每个ID仅在当前图片选择器组件会话生命周期内有效。|
 
 ## SmartEntity
  
