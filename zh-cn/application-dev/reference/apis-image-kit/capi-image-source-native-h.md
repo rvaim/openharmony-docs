@@ -2312,7 +2312,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNati
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_SOURCE：源错误。<br>         IMAGE_SOURCE_INVALID_PARAMETER：rawData对象无效。<br>         IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持的MIME类型。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_SOURCE：源错误。<br>         IMAGE_SOURCE_INVALID_PARAMETER：rawData对象无效。<br>         IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持的MIME类型。<br>         IMAGE_SOURCE_ALLOC_FAILED：内存分配失败。 |
 
 ### OH_ImageSourceNative_GetBufferFromRawData()
 
