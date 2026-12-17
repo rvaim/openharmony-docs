@@ -44,7 +44,7 @@ getWantAgent(info: WantAgentInfo, callback: AsyncCallback\<WantAgent\>): void
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -130,7 +130,7 @@ getWantAgent(info: WantAgentInfo): Promise\<WantAgent\>
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -207,7 +207,7 @@ getBundleName(agent: WantAgent, callback: AsyncCallback\<string\>): void
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -308,7 +308,7 @@ getBundleName(agent: WantAgent): Promise\<string\>
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -399,7 +399,7 @@ getUid(agent: WantAgent, callback: AsyncCallback\<number\>): void
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -504,7 +504,7 @@ getUid(agent: WantAgent): Promise\<number\>
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -600,7 +600,7 @@ cancel(agent: WantAgent, callback: AsyncCallback\<void\>): void
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -705,7 +705,7 @@ cancel(agent: WantAgent): Promise\<void\>
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000151   | Invalid wantAgent object.|
 
@@ -804,7 +804,7 @@ trigger(agent: WantAgent, triggerInfo: TriggerInfo, callback?: AsyncCallback\<Co
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -909,7 +909,7 @@ equal(agent: WantAgent, otherAgent: WantAgent, callback: AsyncCallback\<boolean\
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -1013,7 +1013,7 @@ equal(agent: WantAgent, otherAgent: WantAgent): Promise\<boolean\>
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -1105,7 +1105,7 @@ getOperationType(agent: WantAgent, callback: AsyncCallback\<number\>): void
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000015   | Service timeout.|
 | 16000151   | Invalid wantAgent object.|
@@ -1207,7 +1207,7 @@ getOperationType(agent: WantAgent): Promise\<number>
 
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000015   | Service timeout.|
 | 16000151   | Invalid wantAgent object.|

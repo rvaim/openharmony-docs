@@ -60,7 +60,7 @@ queryAssociatedDomains(bundleName: string): string[]
 | -------- | ----------------------------------------- |
 | 201 | Permission denied. |
 | 202 | System API accessed by non-system app. |
-| 401 | Parameter error.|
+| 401 | [Sync] Parameter error.|
 | 29900001 |  Internal error. |
 
 **示例：**
@@ -111,7 +111,7 @@ queryAssociatedBundleNames(domain: string): string[]
 | -------- | ----------------------------------------- |
 | 201 | Permission denied. |
 | 202 | System API accessed by non-system app. |
-| 401 | Parameter error.|
+| 401 | [Sync] Parameter error.|
 | 29900001 |  Internal error. |
 
 **示例：**
