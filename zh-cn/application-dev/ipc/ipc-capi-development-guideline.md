@@ -122,7 +122,7 @@ void NativeChildProcess_MainProc()
 
 **主进程实现**
 
-主进程调用`OH_Ability_CreateNativeChildProcess`启动子进程。子进程启动成功后，通过`OnNativeChildProcessStarted`回调获取与子进程Stub对象对应的`remoteProxy`，后续可基于该对象向子进程发送IPC请求。
+主进程调用`OH_Ability_CreateNativeChildProcess()`启动子进程。子进程启动成功后，通过`OnNativeChildProcessStarted`回调获取与子进程Stub对象对应的`remoteProxy`，后续可基于该对象向子进程发送IPC请求。
 
 <!-- @[main_processIpc_launch_native_child](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessIpc/entry/src/main/cpp/MainProcessSample.cpp) -->
 
@@ -167,7 +167,7 @@ void CreateNativeChildProcess()
 
 **Proxy侧实现**
 
-Proxy端用于向远端Stub发送IPC请求。以下示例展示了创建`OHIPCParcel`对象、写入接口描述符和请求数据、调用`OH_IPCRemoteProxy_SendRequest`发送请求，以及从回应数据对象中读取处理结果的过程。不同操作通过不同的`code`值进行区分。
+Proxy端用于向远端Stub发送IPC请求。以下示例展示了创建`OHIPCParcel`对象、写入接口描述符和请求数据、调用`OH_IPCRemoteProxy_SendRequest()`发送请求，以及从回应数据对象中读取处理结果的过程。不同操作通过不同的`code`值进行区分。
 
 <!-- @[proxy_implement](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessIpc/entry/src/main/cpp/IpcProxy.cpp) -->
 
