@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @ltttjs; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4dbe4a8881c6a45966d16b8767732fc4575d115a translatedAt=2026-09-04T03:21:49.654Z pushedAt=2026-09-09T09:11:03.702Z -->
+<!-- md-trans-meta sourceCommit=4e33eccdd805b8bd60f774190c904ddee581ffe7 translatedAt=2026-12-15T12:50:26.043Z pushedAt=2026-12-16T07:52:36.508Z nl=1 -->
 
 The Device-Cloud Service provides device-cloud strategy capabilities.
 
@@ -13,7 +13,7 @@ The device-cloud strategy provides the capability of configuring device-cloud sy
 
 > **NOTE**
 >
-> - The initial APIs of this module are supported since API version 12. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+> - The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
 ## Modules to Import
 
@@ -21,7 +21,7 @@ The device-cloud strategy provides the capability of configuring device-cloud sy
 import { cloudData } from '@kit.ArkData';
 ```
 
-## StrategyType
+## StrategyType<sup>12+</sup>
 
 Enumerates the cloud sync strategy types.
 
@@ -31,7 +31,7 @@ Enumerates the cloud sync strategy types.
 | --------- |---|-----------|
 | NETWORK | 0 | Synchronization over the network. |
 
-## NetWorkStrategy
+## NetWorkStrategy<sup>12+</sup>
 
 Enumerates the network policy parameters.
 
@@ -74,20 +74,20 @@ Automatic synchronization trigger information.
 |------|------|------|------|------|
 | mode | [AutoSyncTriggerMode](#autosynctriggermode) | No | No | Automatic synchronization trigger mode. |
 
-## cloudData.setCloudStrategy
+## cloudData.setCloudStrategy<sup>12+</sup>
 
 setCloudStrategy(strategy: StrategyType, param?: Array&lt;commonType.ValueType&gt;): Promise&lt;void&gt;
 
 Sets the cloud sync strategy of the application itself. This API uses a promise to return the result.
-
+ 
 **System capability:** SystemCapability.DistributedDataManager.CloudSync.Client
 
 **Parameters**
 
 | Parameter Name | Type                                                                          | Required | Description                             |
 | -------------- |-----------------------------------------------------------------------------| -------- | --------------------------------------- |
-| strategy  | [StrategyType](#strategytype)                                               | Yes   | Type of the strategy to configure.             |
-| param | Array&lt;[commonType.ValueType](js-apis-data-commonType.md#valuetype)&gt; | No   | Strategy parameter, of the Array&lt;commonType.ValueType&gt; type. The actual value passed in is a [NetWorkStrategy](#networkstrategy) enum value, which can be WIFI or CELLULAR. By default, both the Wi-Fi and cellular network strategies are supported. |
+| strategy  | [StrategyType](#strategytype12)                                               | Yes   | Type of the strategy to configure.             |
+| param | Array&lt;[commonType.ValueType](js-apis-data-commonType.md#valuetype)&gt; | No   | Strategy parameter, of the Array&lt;commonType.ValueType&gt; type. The actual value passed in is a [NetWorkStrategy](#networkstrategy12) enum value, which can be **WIFI** or **CELLULAR**. By default, both the Wi-Fi and cellular network strategies are supported. |
 
 **Return value**
 
@@ -102,7 +102,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | **Error Code ID** | **Error Message**                                                 |
 |-----------| ------------------------------------------------------------ |
 | 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 801       | Capability not supported.|
+| 801       | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **Example**
 
@@ -142,7 +142,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message                                             |
 | -------- | ---------------------------------------------------- |
-| 801      | Capability not supported. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **Example**
 
@@ -178,7 +178,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message                                             |
 | -------- | ---------------------------------------------------- |
-| 801      | Capability not supported. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **Example**
 

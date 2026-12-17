@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=a0d227a70bf8ecafb5564bb98a4a48f5b6c05f9c translatedAt=2026-11-03T04:20:17.108Z pushedAt=2026-11-03T12:08:25.472Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-12-15T12:42:01.528Z pushedAt=2026-12-16T07:52:36.468Z nl=1 -->
 
 ```c
 typedef struct OH_UDMF_Summary OH_UDMF_Summary

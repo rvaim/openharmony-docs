@@ -53,7 +53,7 @@ let huksOptions: huks.HuksOptions = {
   inData: new Uint8Array([])
 }
 
-/* 3.生成密钥 */
+/* 2. 生成密钥 */
 function generateKeyItem(keyAlias: string, huksOptions: huks.HuksOptions) {
   return new Promise<void>((resolve, reject) => {
     try {

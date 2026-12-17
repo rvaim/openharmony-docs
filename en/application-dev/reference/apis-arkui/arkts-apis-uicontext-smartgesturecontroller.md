@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:49:40.700Z pushedAt=2026-11-03T06:45:19.246Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0bd31f970e01071c145da3999973e5a7342949bd translatedAt=2026-12-15T01:20:58.040Z pushedAt=2026-12-15T09:02:08.669Z nl=1 -->
 
 Provides the capabilities of smart gestures enabling, listening, selected state control, and dynamic smart gesture behaviors decision. It is suitable for scenarios where an app integrates smart gestures, listens for the system's default gesture handling intent, and customizes gesture response behaviors, helping the app flexibly control the smart gesture interaction process.
 
@@ -469,8 +469,7 @@ import {
   NoneActionProposal,
   PageSwitchActionProposal,
   ScrollActionProposal,
-  SelectActionProposal,
-  SmartGestureAction
+  SelectActionProposal
 } from '@kit.ArkUI';
 
 @Entry
@@ -596,7 +595,7 @@ struct SmartGestureControllerExample {
       this.controller.enableSmartTapAndSlideGestures(true);
       this.controller.registerMonitor(this.callback);
     })
-    .onDisappear(() => {
+    .onDisAppear(() => {
       this.controller.unregisterMonitor(this.callback);
       this.controller.enableSmartTapAndSlideGestures(false);
     })

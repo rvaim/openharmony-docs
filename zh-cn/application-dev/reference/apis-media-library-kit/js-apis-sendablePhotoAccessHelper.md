@@ -257,7 +257,7 @@ createAsset(photoType: PhotoType, extension: string, options?: photoAccessHelper
 | -------- | ------------------------------------------------------------ |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error, possible causes: (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs. |
 
 **示例：**
 
@@ -602,7 +602,7 @@ set(member: string, value: string): void
 | 参数名 | 类型   | 必填 | 说明                                                         |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
 | member | string | 是   | 成员属性名称例如：[PhotoKeys](arkts-apis-photoAccessHelper-e.md#photokeys).TITLE。字符串长度的取值范围为[1, 255]。 |
-| value  | string | 是   | 设置成员属性的值，只能修改[PhotoKeys](arkts-apis-photoAccessHelper-e.md#photokeys).TITLE的值。value的参数规格为：<br>- 不应包含扩展名。<br>- 文件名字符串长度的取值范围为[1, 255]（资产文件名为标题+扩展名）。<br>- 不允许出现的非法英文字符，包括：. \ / : * ? " ' ` < > \| { } [ ]  |
+| value  | string | 是   | 设置成员属性的值，只能修改[PhotoKeys](arkts-apis-photoAccessHelper-e.md#photokeys).TITLE的值。value的参数规格为：<br>1. 不应包含扩展名。<br>2. 文件名字符串长度的取值范围为[1, 255]，资产文件名为标题+扩展名。<br>3. 不允许出现非法英文字符。<br>（1）在API版本26.1.0之前，非法字符包括：` . \ / : * ? " ' < > \| { } [ ] `。<br>（2）从API版本26.1.0开始，非法字符包括：`` \ / : * ? " ' ` < > \| { } [ ] ``，允许包含英文句点`.`，但不允许以英文句点`.`作为首字符。 |
 
 **错误码：**
 
@@ -728,8 +728,8 @@ getThumbnail(size?: image.Size): Promise&lt;image.PixelMap&gt;
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14000011 | MediaLibrary inner fail. |
 
 **示例：**

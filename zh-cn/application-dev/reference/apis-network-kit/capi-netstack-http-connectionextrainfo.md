@@ -23,7 +23,7 @@ typedef struct OH_Http_ConnectionExtraInfo {
 
 ## 概述
 
-定义HTTP响应的扩展连接信息，包括网络协议、TLS版本、加密套件、IP地址和端口、连接复用、代理及重定向等信息。可通过[OH_Http_GetResponseConnectionExtraInfo](capi-net-http-interceptor-h.md#oh_http_getresponseconnectionextrainfo)接口在拦截器处理函数回调中获取。发生重定向时，上述连接信息为最终一跳连接的信息。
+定义HTTP响应的扩展连接信息，包括网络协议、TLS版本、加密套件、IP地址和端口、连接复用、代理及重定向等信息。可通过[OH_Http_GetResponseConnectionExtraInfo()](capi-net-http-interceptor-h.md#oh_http_getresponseconnectionextrainfo)接口在拦截器处理函数回调中获取。发生重定向时，上述连接信息为最终一跳连接的信息。
 
 **起始版本：** 26.1.0
 

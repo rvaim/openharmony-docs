@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T02:15:20.467Z pushedAt=2026-09-24T06:00:14.204Z -->
+<!-- md-trans-meta sourceCommit=e19796ede2bc7979a85b61871a1cfc25d7fbb0f2 translatedAt=2026-12-15T12:10:19.136Z pushedAt=2026-12-16T07:52:36.389Z nl=1 -->
 
 The Network Sharing module allows you to share your device's Internet connection with other connected devices by means of Wi-Fi hotspot, Bluetooth, and USB sharing. It also allows you to query the network sharing state and shared mobile data volume.
 
@@ -213,7 +213,7 @@ Enables sharing of a specified type. This API uses an asynchronous callback to r
 
 | Name  | Type                                 | Mandatory| Description                                    |
 | -------- | ------------------------------------- | ---- | ---------------------------------------- |
-| type     | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type     | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 | callback | AsyncCallback\<void>                  | Yes  | Callback used to return the result.        |
 
 **Error codes**
@@ -262,7 +262,7 @@ Enables sharing of a specified type. This API uses a promise to return the resul
 
 | Name| Type                                 | Mandatory| Description                                    |
 | ------ | ------------------------------------- | ---- | ---------------------------------------- |
-| type   | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type   | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 
 **Return value**
 
@@ -321,7 +321,7 @@ Disables sharing of a specified type. This API uses an asynchronous callback to 
 
 | Name  | Type                                 | Mandatory| Description                                    |
 | -------- | ------------------------------------- | ---- | ---------------------------------------- |
-| type     | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type     | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 | callback | AsyncCallback\<void>                  | Yes   | Callback invoked to return the result of stopping network sharing.          |
 
 **Error codes**
@@ -369,7 +369,7 @@ Disables sharing of a specified type. This API uses a promise to return the resu
 
 | Name| Type                                 | Mandatory| Description                                    |
 | ------ | ------------------------------------- | ---- | ---------------------------------------- |
-| type   | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type   | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 
 **Return value**
 
@@ -790,7 +790,7 @@ Obtains the network sharing state of the specified type. This API uses an asynch
 
 | Name  | Type                                                   | Mandatory| Description                                    |
 | -------- | ------------------------------------------------------- | ---- | ---------------------------------------- |
-| type     | [SharingIfaceType](#sharingifacetype)                   | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type     | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype)                   | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 | callback | AsyncCallback\<[SharingIfaceState](#sharingifacestate)> | Yes  | Callback used to return the network sharing state.    |
 
 **Error codes**
@@ -835,7 +835,7 @@ Obtains the network sharing state of the specified type. This API uses a promise
 
 | Name| Type                                 | Mandatory| Description                                    |
 | ------ | ------------------------------------- | ---- | ---------------------------------------- |
-| type   | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type   | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 
 **Error codes**
 
@@ -889,7 +889,7 @@ Obtains the list of regular expressions for network interface card names of the 
 
 | Name  | Type                                 | Mandatory| Description                                          |
 | -------- | ------------------------------------- | ---- | ---------------------------------------------- |
-| type     | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.      |
+| type     | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.       |
 | callback | AsyncCallback\<Array\<string>>        | Yes  | Callback used to return an array of regular expressions.|
 
 **Error codes**
@@ -934,7 +934,7 @@ Obtains regular expressions of NICs of a specified type. This API uses a promise
 
 | Name| Type                                 | Mandatory| Description                                    |
 | ------ | ------------------------------------- | ---- | ---------------------------------------- |
-| type   | [SharingIfaceType](#sharingifacetype) | Yes  | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing.|
+| type   | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype) | Yes   | Sharing type. The value **0** means Wi-Fi hotspot sharing, **1** means USB sharing, and **2** means Bluetooth sharing. |
 
 **Return value**
 
@@ -1216,7 +1216,7 @@ Wakes up the listener for network sharing state changes of an NIC.
 
 | Name    | Type                                             | Read-Only|Optional| Description                |
 | -------- | ------------------------------------------------- | ---- | ----|--------------- |
-| type     | [SharingIfaceType](#sharingifacetype)             | No |No|Enumerates the network sharing types of an NIC.      |
+| type     | [SharingIfaceType](js-apis-net-sharing.md#sharingifacetype)             | No  |No |Enumerates the network sharing types of an NIC.       |
 | iface    | string                                            | No  |No|NIC name.|
 | state    | [SharingIfaceState](#sharingifacestate)           | No |No|Network sharing state of the NIC.      |
 
@@ -1233,17 +1233,3 @@ Enumerates the network sharing states of an NIC.
 | SHARING_NIC_SERVING    | 1   | Network sharing is in progress.  |
 | SHARING_NIC_CAN_SERVER | 2   | Network sharing is supported.|
 | SHARING_NIC_ERROR      | 3   | An error occurred during network sharing.  |
-
-## SharingIfaceType
-
-Enumerates the network sharing types of an NIC.
-
-**System API**: This is a system API.
-
-**System capability**: SystemCapability.Communication.NetManager.NetSharing
-
-| Name             | Value | Description                |
-| ----------------- | --- | -------------------- |
-| SHARING_WIFI      | 0   | Wi-Fi hotspot sharing.|
-| SHARING_USB       | 1   | USB sharing.  |
-| SHARING_BLUETOOTH | 2   | Bluetooth sharing.  |

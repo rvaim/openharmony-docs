@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @LiuChao-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 The **@ohos.sensor** module is a sensor service module provided by HarmonyOS in Sensor Service Kit. This page describes the system APIs of this module, which support subscribing to and unsubscribing from color sensor and SAR sensor data.
 

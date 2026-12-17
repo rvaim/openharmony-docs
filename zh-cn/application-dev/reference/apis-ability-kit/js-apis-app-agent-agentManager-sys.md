@@ -186,7 +186,7 @@ connectAgentExtensionAbility(want: Want, agentId: string, callback: AgentExtensi
 
 > **说明：**
 >
-> - 当目标Agent的AgentCard为[LOW_CODE](js-apis-app-agent-agentConstant-sys.md#agentconstantagentcardtype)类型时，AgentExtensionAbility的[onConnect](js-apis-app-agent-agentExtensionAbility.md#onconnect)只在此类Agent连接成功时回调；后续连接的此类Agent，只回调[onAgentInvoked](js-apis-app-agent-agentExtensionAbility-sys.md#onagentinvoked)。
+> - 当目标Agent的AgentCard为[LOW_CODE](js-apis-app-agent-agentConstant-sys.md#agentconstantagentcardtype)类型时，AgentExtensionAbility的[onConnect()](js-apis-app-agent-agentExtensionAbility.md#onconnect)只在此类Agent连接成功时回调；后续连接的此类Agent，只回调[onAgentInvoked()](js-apis-app-agent-agentExtensionAbility-sys.md#onagentinvoked)。
 >
 > - 同一个AgentExtensionAbility中，最多只能同时运行100个LOW_CODE类型的Agent，否则会报35600003错误码。
 >
@@ -385,7 +385,7 @@ agentManager.registerAgentCard(agentCard)
 
 updateAgentCard(agentCard: AgentCard): Promise\<void>
 
-更新系统中已存在的AgentCard信息，当[SemVer版本](https://semver.org/)不低于当前已存在的AgentCard时执行覆盖更新。当SemVer版本相同时，系统优先保存通过[registerAgentCard](#agentmanagerregisteragentcard)或[updateAgentCard](#agentmanagerupdateagentcard)接口调用时传入的AgentCard。
+更新系统中已存在的AgentCard信息，当[SemVer版本](https://semver.org/)不低于当前已存在的AgentCard时执行覆盖更新。当SemVer版本相同时，系统优先保存通过[registerAgentCard()](#agentmanagerregisteragentcard)或[updateAgentCard()](#agentmanagerupdateagentcard)接口调用时传入的AgentCard。
 
 系统会根据类型对appInfo进行校验：
 - APP、LOW_CODE类型：校验bundle和ability是否存在，并验证ability是否为agent类型。
@@ -543,7 +543,7 @@ disconnectAgentExtensionAbility(proxy: AgentProxy): Promise\<void>
 
 | 参数名 | 类型                                             | 必填 | 说明           |
 | ------ | ------------------------------------------------ | ---- | ------------ |
-| proxy  | [AgentProxy](js-apis-inner-application-agentProxy-sys.md) | 是   | 要断开连接的[AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md)对应的Proxy对象，在调用[connectAgentExtensionAbility](#agentmanagerconnectagentextensionability)接口连接[AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md)时会返回其对应的proxy对象。 |
+| proxy  | [AgentProxy](js-apis-inner-application-agentProxy-sys.md) | 是   | 要断开连接的[AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md)对应的Proxy对象，在调用[connectAgentExtensionAbility()](#agentmanagerconnectagentextensionability)接口连接[AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md)时会返回其对应的proxy对象。 |
 
 **返回值：**
 
@@ -684,7 +684,7 @@ connectServiceExtensionAbility(context: AgentExtensionContext, want: Want, callb
 
 | 类型 | 说明 |
 | ---- | ------------------------------------------------------------ |
-| number | 返回一个连接ID，用于标识当前AgentExtensionAbility与ServiceExtensionAbility之间的连接。该连接ID可用于后续调用[disconnectServiceExtensionAbility](#agentmanagerdisconnectserviceextensionability)接口断开连接。 |
+| number | 返回一个连接ID，用于标识当前AgentExtensionAbility与ServiceExtensionAbility之间的连接。该连接ID可用于后续调用[disconnectServiceExtensionAbility()](#agentmanagerdisconnectserviceextensionability)接口断开连接。 |
 
 **错误码：**
 
@@ -765,7 +765,7 @@ disconnectServiceExtensionAbility(context: AgentExtensionContext, connectId: num
 | 参数名     | 类型                                                        | 必填 | 说明                                           |
 | ---------- | ----------------------------------------------------------- | ---- | ---------------------------------------------- |
 | context    | [AgentExtensionContext](js-apis-inner-application-agentExtensionContext.md) | 是   | 当前Agent扩展能力的上下文，包含AgentCard信息。    |
-| connectId  | number                                                        | 是   | [connectServiceExtensionAbility](#agentmanagerconnectserviceextensionability)返回的连接ID，用于标识要断开的目标连接。 |
+| connectId  | number                                                        | 是   | [connectServiceExtensionAbility()](#agentmanagerconnectserviceextensionability)返回的连接ID，用于标识要断开的目标连接。 |
 
 **返回值：**
 
