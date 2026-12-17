@@ -109,7 +109,7 @@ get命令支持以下11个字段，分为字符串型和整数型两类。
       "type": "result",
       "status": "success",
       "data": {
-        "osFullName": "OpenHarmony"
+        "osFullName": "OpenHarmony-7.0.0.30(Canary1)"
       }
     }
     ```
@@ -218,17 +218,17 @@ all命令直接读取系统参数共享内存，正常情况下不会返回错�
       "type": "result",
       "status": "success",
       "data": {
-        "osFullName": "OpenHarmony",
-        "osReleaseType": "Release",
-        "displayVersion": "OpenHarmony 5.0.1",
-        "distributionOSName": "OpenHarmony",
-        "distributionOSVersion": "5.0.1",
-        "distributionOSApiName": "5.0.1(API18)",
-        "distributionOSReleaseType": "Release",
-        "sdkApiVersion": 18,
-        "sdkMinorApiVersion": 0,
-        "sdkPatchApiVersion": 1,
-        "distributionOSApiVersion": 18
+        "osFullName": "OpenHarmony-7.0.0.30(Canary1)",
+        "osReleaseType": "Canary1",
+        "displayVersion": "XXX X.X.X.X",
+        "distributionOSName": "HarmonyOS",
+        "distributionOSVersion": "7.0.0",
+        "distributionOSApiName": "26.1.0",
+        "distributionOSReleaseType": "Canary1",
+        "sdkApiVersion": 26,
+        "sdkMinorApiVersion": 1,
+        "sdkPatchApiVersion": 0,
+        "distributionOSApiVersion": 260100
       }
     }
     ```
