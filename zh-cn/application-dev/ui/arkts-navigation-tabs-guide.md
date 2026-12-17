@@ -309,7 +309,7 @@ Tabs({ barPosition: BarPosition.End, index: this.currentIndex, controller: this.
 <!--RP2-->
 ![适老化弹窗](figures/tabs11.png)
 
-<!-- @[age_friendly_tab](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/AgeFriendlyTabs.ets) -->
+<!-- @[age_friendly_tab](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/AgeFriendlyTabs.ets) --> 
 
 ``` TypeScript
 import { ConfigurationConstant } from '@kit.AbilityKit';
