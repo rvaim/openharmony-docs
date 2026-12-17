@@ -904,7 +904,7 @@ NODE_TEXT_EDITOR_UNDERLINE_COLOR = 22039
 ```
 
 开启下划线时，支持配置下划线颜色，支持属性设置、属性重置和属性获取。<br>
-需先设置NODE_TEXT_EDITOR_SHOW_UNDERLINE属性为1以开启下划线后，本属性设置才生效。<br>
+需先设置[NODE_TEXT_EDITOR_SHOW_UNDERLINE](#node_text_editor_show_underline)属性为1以开启下划线后，本属性设置才生效。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 26.1.0
@@ -1176,10 +1176,10 @@ NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].i32 | 是否弹出键盘。默认值1。<br>0表示获取焦点时不弹出键盘，1表示获取焦点时弹出键盘。 |
-
+| .value[0].i32 | 是否弹出软键盘。默认值1。<br>0表示获取焦点时不弹出软键盘，1表示获取焦点时弹出软键盘。 |
+ 
 **返回：**
-
+ 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].i32 | 是否弹出键盘。1表示弹出键盘，0表示不弹出键盘。 |
+| .value[0].i32 | 是否弹出软键盘。1表示弹出软键盘，0表示不弹出软键盘。 |
