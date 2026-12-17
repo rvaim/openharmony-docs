@@ -173,7 +173,7 @@ Stack() {
 
 ## 控制自动反色的作用范围
 
-自动反色（[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)）会对材质子树中通过资源接口设置的颜色逐个计算反色。子树越大、参与反色的组件越多，计算量越高。应控制反色的作用范围，避免在包含大量文本、图标的大范围内整体开启反色。
+从API版本26.0.0开始，支持设置沉浸式系统材质自动反色。自动反色（[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)）会对材质子树中通过资源接口设置的颜色逐个计算反色。子树越大、参与反色的组件越多，计算量越高。应控制反色的作用范围，避免在包含大量文本、图标的大范围内整体开启反色。
 
 ```ts
 // 正例：缩小反色范围，仅对需要保证可读性的局部区域开启
@@ -219,7 +219,7 @@ setInterval(() => {
 
 ## 避免重复叠加阴影
 
-沉浸式系统材质默认已通过[applyShadow](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)提供阴影，再额外设置通用[shadow](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow)属性既与材质效果冲突，又造成重复绘制开销。如需自定义阴影，应将applyShadow置为false后再使用shadow，避免重复叠加阴影造成额外开销。
+从API版本26.0.0开始，支持设置沉浸式系统材质阴影效果。沉浸式系统材质默认已通过[applyShadow](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)提供阴影，再额外设置通用[shadow](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow)属性既与材质效果冲突，又造成重复绘制开销。如需自定义阴影，应将applyShadow置为false后再使用shadow，避免重复叠加阴影造成额外开销。
 
 ```ts
 // 正例：如需自定义阴影，先关闭沉浸式系统材质自带阴影（applyShadow:false）
