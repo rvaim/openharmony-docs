@@ -71,7 +71,7 @@ await atManager.queryStatusByPermission([permissionName]);
 
 场景2：监听目标应用权限状态变化。
 
-场景说明：系统应用需要感知指定应用的权限状态变化时，可使用[on](#on9)注册监听；不再关注该变化时，使用[off](#off9)注销监听。注册和注销时的tokenID列表、权限列表以及回调函数需要对应。
+场景说明：系统应用需要感知指定应用的权限状态变化时，可使用[on()](#on9)注册监听；不再关注该变化时，使用[off()](#off9)注销监听。注册和注销时的tokenID列表、权限列表以及回调函数需要对应。
 
 典型使用流程如下：
 
@@ -106,7 +106,7 @@ import { abilityAccessCtrl } from '@kit.AbilityKit';
 
 管理访问控制模块的实例。该类作为本模块的核心管理类，提供跨应用权限授予、撤销、查询、状态监听等能力。
 
-AtManager接口调用依赖于tokenID，系统应用可通过[bundleManager.getBundleInfoSync](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)或[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取tokenID。
+AtManager接口调用依赖于tokenID，系统应用可通过[bundleManager.getBundleInfoSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)或[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取tokenID。
 
 ### grantUserGrantedPermission
 
@@ -114,7 +114,7 @@ grantUserGrantedPermission(tokenID: number, permissionName: Permissions, permiss
 
 授予应用user_grant权限。调用成功后，应用获得该user_grant权限，可以访问相应的受保护资源。使用Promise异步回调。
 
-本接口仅支持授予user_grant类型的权限。若需要授予user_grant或manual_settings类型权限，建议使用[grantPermission](#grantpermission21)。
+本接口仅支持授予user_grant类型的权限。若需要授予user_grant或manual_settings类型权限，建议使用[grantPermission()](#grantpermission21)。
 
 **系统接口：** 此接口为系统接口。
 
@@ -227,7 +227,7 @@ revokeUserGrantedPermission(tokenID: number, permissionName: Permissions, permis
 
 撤销应用user_grant权限。调用成功后，应用失去该user_grant权限，无法访问相应的受保护资源。使用Promise异步回调。
 
-本接口仅支持撤销user_grant类型的权限，且不支持控制是否终止应用进程。若需要撤销user_grant或manual_settings类型权限，或需要控制撤销权限后是否终止应用进程，建议使用[revokePermission](#revokepermission21)。
+本接口仅支持撤销user_grant类型的权限，且不支持控制是否终止应用进程。若需要撤销user_grant或manual_settings类型权限，或需要控制撤销权限后是否终止应用进程，建议使用[revokePermission()](#revokepermission21)。
 
 当权限状态从“已授权”变为“未授权”时，应用进程会被终止。
 
@@ -427,7 +427,7 @@ setPermissionRequestToggleStatus(permissionName: Permissions, status: Permission
 | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The permissionName exceeds 256 characters, the specified permission is not a user_grant permission, or the status value is invalid. |
 | 12100003 | The specified permission does not exist. |
-| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus](#setpermissionrequesttogglestatus).<br>适用版本：26.0.1+ |
+| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus()](#setpermissionrequesttogglestatus).<br>适用版本：26.0.1+ |
 | 12100007 | Service exception. |
 | 12100009 | Common inner error. A database error occurs. |
 
@@ -488,7 +488,7 @@ setPermissionRequestToggleStatus(permissionName: Permissions, status: Permission
 | 801 | Capability not supported. |
 | 12100001 | Invalid parameter. The permissionName exceeds 256 characters, the specified permission is not a user_grant permission, the status value is invalid, or the specified subProfileId does not exist for the current user. |
 | 12100003 | The specified permission does not exist. |
-| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus](#setpermissionrequesttogglestatus12). |
+| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus()](#setpermissionrequesttogglestatus12). |
 | 12100007 | Service exception. |
 | 12100009 | Common inner error. A database error occurs. |
 
@@ -543,7 +543,7 @@ getPermissionRequestToggleStatus(permissionName: Permissions): Promise&lt;Permis
 | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The permissionName exceeds 256 characters, or the specified permission is not a user_grant permission. |
 | 12100003 | The specified permission does not exist. |
-| 12100004 | This API must be used together with [setPermissionRequestToggleStatus](#setpermissionrequesttogglestatus12).<br>适用版本：26.0.1+ |
+| 12100004 | This API must be used together with [setPermissionRequestToggleStatus()](#setpermissionrequesttogglestatus12).<br>适用版本：26.0.1+ |
 | 12100007 | Service exception. |
 
 **示例：**
@@ -727,7 +727,7 @@ on(type: 'permissionStateChange', tokenIDList: Array&lt;number&gt;, permissionLi
 
 若新的订阅与已有订阅在tokenID列表和权限列表上存在交集，不允许使用相同的callback进行订阅。
 
-该接口通常与[off](#off9)配套使用，当不再需要监听时应调用off取消订阅。
+该接口通常与[off()](#off9)配套使用，当不再需要监听时应调用off()取消订阅。
 
 **系统接口：** 此接口为系统接口。
 
@@ -788,7 +788,7 @@ off(type: 'permissionStateChange', tokenIDList: Array&lt;number&gt;, permissionL
 
 取消订阅时，若不传入callback，则批量取消与tokenIDList和permissionList完全匹配的所有监听回调。
 
-该接口通常与[on](#on9)配套使用，用于取消通过on创建的监听关系。
+该接口通常与[on()](#on9)配套使用，用于取消通过on()创建的监听关系。
 
 **系统接口：** 此接口为系统接口。
 
@@ -801,9 +801,9 @@ off(type: 'permissionStateChange', tokenIDList: Array&lt;number&gt;, permissionL
 | 参数名             | 类型                   | 必填 | 说明                                                          |
 | ------------------ | --------------------- | ---- | ------------------------------------------------------------ |
 | type               | string         | 是   | 订阅事件类型，固定为'permissionStateChange'，权限状态变更事件。  |
-| tokenIDList        | Array&lt;number&gt;   | 是   | 取消订阅的tokenID列表，为空时表示取消订阅所有应用的权限状态变化，必须与[on](#on9)的输入一致。应用的身份标识可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。列表中的tokenID必须为大于0的整数。该数组长度不能超过1024，超出限制时返回错误码12100001。 |
-| permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt;   | 是   | 取消订阅的权限名列表，为空时表示取消订阅所有的权限状态变化，必须与[on](#on9)的输入一致。权限名长度不能超过256个字符，超过限制时返回错误码12100001。 |
-| callback | Callback&lt;[PermissionStateChangeInfo](js-apis-abilityAccessCtrl.md#permissionstatechangeinfo18)&gt; | 否 | 回调函数。返回取消订阅指定tokenID与指定权限名状态变更事件的对象，需与[on](#on9)注册时的callback一致。不传入此参数时，将取消与tokenIDList和permissionList完全匹配的所有监听回调。|
+| tokenIDList        | Array&lt;number&gt;   | 是   | 取消订阅的tokenID列表，为空时表示取消订阅所有应用的权限状态变化，必须与[on()](#on9)的输入一致。应用的身份标识可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。列表中的tokenID必须为大于0的整数。该数组长度不能超过1024，超出限制时返回错误码12100001。 |
+| permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt;   | 是   | 取消订阅的权限名列表，为空时表示取消订阅所有的权限状态变化，必须与[on()](#on9)的输入一致。权限名长度不能超过256个字符，超过限制时返回错误码12100001。 |
+| callback | Callback&lt;[PermissionStateChangeInfo](js-apis-abilityAccessCtrl.md#permissionstatechangeinfo18)&gt; | 否 | 回调函数。返回取消订阅指定tokenID与指定权限名状态变更事件的对象，需与[on()](#on9)注册时的callback一致。不传入此参数时，将取消与tokenIDList和permissionList完全匹配的所有监听回调。|
 
 **错误码：**
 
@@ -889,7 +889,7 @@ atManager.requestPermissionOnApplicationSetting(tokenID).then(() => {
 
 grantPermission(tokenID: number, permissionName: Permissions, permissionFlags: number): Promise&lt;void&gt;
 
-授予应用权限。调用成功后，指定应用获得该权限，可以访问相应的受保护资源。与[grantUserGrantedPermission](#grantusergrantedpermission)仅支持user_grant类型权限不同，该接口同时支持user_grant和manual_settings类型的权限授予。使用Promise异步回调。
+授予应用权限。调用成功后，指定应用获得该权限，可以访问相应的受保护资源。与[grantUserGrantedPermission()](#grantusergrantedpermission)仅支持user_grant类型权限不同，该接口同时支持user_grant和manual_settings类型的权限授予。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1017,7 +1017,7 @@ requestPermissionsFromUserWithWindowId(context: Context, windowId: number, permi
 
 适用于系统应用需要将权限申请弹窗明确附着到指定窗口的场景。
 
-如果用户拒绝授权，将无法再次拉起弹窗，可通过以下方式重新获取权限：1. 在系统设置界面中手动授权；2. 调用[requestPermissionOnSetting](js-apis-abilityAccessCtrl.md#requestpermissiononsetting12)，拉起权限设置弹窗引导用户授权。
+如果用户拒绝授权，将无法再次拉起弹窗，可通过以下方式重新获取权限：1. 在系统设置界面中手动授权；2. 调用[requestPermissionOnSetting()](js-apis-abilityAccessCtrl.md#requestpermissiononsetting12)，拉起权限设置弹窗引导用户授权。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1030,7 +1030,7 @@ requestPermissionsFromUserWithWindowId(context: Context, windowId: number, permi
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | context | [Context](js-apis-inner-application-context.md#context) | 是 | 请求权限的UIAbility/UIExtensionAbility的Context。若传入其他应用、无效页面或非Stage模型的Context，接口可能报错或无法拉起弹窗。 |
-| windowId | number | 是 | 应用窗口的ID。可通过[window.findWindow](../apis-arkui/arkts-apis-window-f.md#windowfindwindow9)(窗口名).[getWindowProperties()](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9).id获取。该参数必须对应当前有效窗口，传入已销毁、不可见或无效窗口ID时将返回12100001。 |
+| windowId | number | 是 | 应用窗口的ID。可通过[window.findWindow()](../apis-arkui/arkts-apis-window-f.md#windowfindwindow9)(窗口名).[getWindowProperties()](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9).id获取。该参数必须对应当前有效窗口，传入已销毁、不可见或无效窗口ID时将返回12100001。 |
 | permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt; | 是 | 权限名列表。该数组不能为空，权限名长度不能超过256个字符。建议仅传入当前窗口场景下真正需要的敏感权限。|
 
 **返回值：**
@@ -1398,8 +1398,8 @@ try {
 
 | 名称               |    值 | 说明        |
 | ------------------ | ----- | ----------- |
-| CLOSED  | 0    | 表示关闭指定权限的弹窗开关。应用调用[requestPermissionsFromUser](js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9)等接口请求该权限时，不会弹出权限弹窗。 |
-| OPEN | 1     | 表示开启指定权限的弹窗开关。应用调用[requestPermissionsFromUser](js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9)等接口请求该权限时，会正常弹出权限弹窗。 |
+| CLOSED  | 0    | 表示关闭指定权限的弹窗开关。应用调用[requestPermissionsFromUser()](js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9)等接口请求该权限时，不会弹出权限弹窗。 |
+| OPEN | 1     | 表示开启指定权限的弹窗开关。应用调用[requestPermissionsFromUser()](js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9)等接口请求该权限时，会正常弹出权限弹窗。 |
 
 ## AutomationControlStatus
 
