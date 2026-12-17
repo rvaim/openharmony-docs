@@ -75,11 +75,11 @@ HiAppEvent associates application events based on the event domain and event nam
 |Task execution timeout event|   Supported |   Not supported  |   Supported  |
 |Application killed event|   Supported |   Supported  |   Supported  |
 |Time-consuming launch event|   Not supported |   Supported  |   Not supported  |
-|Scrolling frame loss event|   Not supported |   Supported  |   Not supported  |
+|Scrolling frame drop event|   Not supported |   Supported  |   Not supported  |
 |High CPU usage event|   Not supported |   Not supported  |   Supported  |
 |Battery usage statistics event|   Not supported |   Not supported  |   Supported  |
 |Audio jank event|   Not supported |   Not supported  |   Not supported  |
-|ArkWeb scrolling frame loss event|   Supported |   Supported  |   Supported  |
+|ArkWeb fling jank event|   Supported |   Supported  |   Supported  |
 
 ## System Event Fault Log Directory Specifications
 
@@ -88,6 +88,6 @@ HiAppEvent supports subscribing to system events. Some event information contain
 |Fault Log File Directory|Directory Contents|Directory Space Limit|
 |--------------|--------|-----------|
 |/data/storage/el2/log/hiappevent|Crash event logs, app freeze logs, address boundary violation event logs, task execution timeout event logs, and CPU high-load event logs.|5 MB by default.<br>**Note:** When minidump is enabled, the limit is adjusted to 35 MB. When minidump is disabled, the limit is restored to 5 MB.|
-|/data/storage/el2/log/watchdog|Main thread timeout event logs and scroll frame drop event logs.|10 MB|
+|/data/storage/el2/log/watchdog|Main thread timeout event logs and scrolling frame drop event logs.|10 MB|
 |/data/storage/el2/log/resourcelimit|Resource leak event logs.|2048 MB|
 |/data/storage/el2/log/page_switch|Page switch logs.|18320 KB. Page switch logs are automatically aged by the system when the limit is reached.|

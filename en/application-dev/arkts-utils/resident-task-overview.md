@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS"]
-description: "Introduces the definition and selection of concurrency scenarios for resident tasks: a resident task can run for more than 3 minutes, is bound to a thread, and has a small concurrency volume. Typical scenarios include the main logic thread of a game middleware, background model prediction, and hardware testing. It is recommended to use Worker to execute tasks in a background thread."
-keywords: [resident task, Worker, game middleware, model prediction, hardware testing, background thread, task selection]
+kits: ["ArkTS Kit"]
+description: "Describes the definition and selection of resident task concurrency scenarios: a resident task has a runtime that can exceed 3 minutes, is bound to a thread, and has a small concurrency volume. Typical scenarios include the main logic thread of a game middleware platform, background model prediction, and hardware testing. It is recommended to use a Worker to execute the task on a background thread."
+keywords: [resident task, Worker, game middleware platform, model prediction, hardware testing, background thread, task selection]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:41:59.733Z pushedAt=2026-11-12T09:10:09.557Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:00:37.613Z pushedAt=2026-12-11T09:11:05.855Z nl=1 -->
 
 In application service development, time-consuming tasks (those lasting over 3 minutes) with low concurrency are best handled in background threads using Worker. This approach prevents such tasks from blocking the UI main thread, which could otherwise lead to performance issues such as frame loss and freezing, ultimately degrading user experience.
 

@@ -16,9 +16,9 @@
 
 ## 约束与限制
 
-- 当前编辑框须支持预上屏。输入法可调用`getEditorAttribute()`获取[EditorAttribute](../reference/apis-ime-kit/js-apis-inputmethodengine.md#editorattribute)，通过`isTextPreviewSupported`判断。`true`表示支持，`false`表示不支持。
+- 当前编辑框须支持预上屏。输入法可调用[getEditorAttribute()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#geteditorattribute9)获取[EditorAttribute](../reference/apis-ime-kit/js-apis-inputmethodengine.md#editorattribute)，通过`isTextPreviewSupported`判断。`true`表示支持，`false`表示不支持。
 - 设置预上屏文本及样式时，当前编辑框须已获焦并与输入法绑定。
-- 以系统编辑组件TextInput为例，[enablePreviewText](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#enablepreviewtext12)默认开启预上屏。若已关闭，可将该属性设为true。
+- 以系统编辑组件TextInput为例，[enablePreviewText()](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#enablepreviewtext12)默认开启预上屏。若已关闭，可将该属性设为true。
 
 ## 输入法发送预上屏文本
 
@@ -35,7 +35,7 @@
    hdc shell ime -g
    ```
 
-   `-f`用于完整体验模式，运行设备需支持该模式。确认当前输入法为com.samples.previewstylejs后，继续以下步骤。
+   `-f`用于完整访问模式，运行设备需支持该模式。确认当前输入法为com.samples.previewstylejs后，继续以下步骤。
 
 2. 返回默认的编辑框页面，点击“绑定编辑器”。输入法通过[on('inputStart')](../reference/apis-ime-kit/js-apis-inputmethodengine.md#oninputstart9)监听绑定成功事件，并取得当前[InputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputclient9)。输入法扩展从`app.string.preview_text`读取示例文本，交由`PreviewSender`保存。previewSender为同工程PreviewSender模块导出的实例。
 
@@ -54,7 +54,7 @@
    }
    ```
 
-3. 点击“发送预上屏”，调用[setPreviewTextWithStyle](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setpreviewtextwithstyle)，在当前预上屏范围显示红色波浪线。
+3. 点击“发送预上屏”，调用[setPreviewTextWithStyle()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setpreviewtextwithstyle)，在当前预上屏范围显示红色波浪线。
 
    [PreviewTextStyle](../reference/apis-ime-kit/js-apis-inputmethodengine.md#previewtextstyle)的`underlineStyle`指定下划线样式。`underlineColor`为可选颜色值，颜色格式为0xRRGGBB。透明度通道无效，由编辑框忽略。省略时默认跟随光标颜色，显式传入0表示黑色。
 
@@ -75,7 +75,7 @@
        underlineStyle: inputMethodEngine.UnderlineStyle.WAVY,
        underlineColor: 0x00FF0000
      };
-     // 省略underlineColor使用编辑框主题色；显式传入0表示黑色。
+     // 省略underlineColor由编辑框处理，默认跟随光标颜色；显式传入0表示黑色。
      try {
        await client.setPreviewTextWithStyle(this.previewText, range, style);
        this.status($r('app.string.preview_displayed'));
@@ -88,7 +88,7 @@
    }
    ```
 
-4. 需要同步发送时，调用[setPreviewTextWithStyleSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setpreviewtextwithstylesync)设置预上屏文本和样式。
+4. 需要同步发送时，调用[setPreviewTextWithStyleSync()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setpreviewtextwithstylesync)设置预上屏文本和样式。
 
    同步方法使用相同的范围和样式，通过try/catch处理调用失败。此方法用于说明同步接口的调用方式，示例页面仍使用前面的异步方法。
 
@@ -117,7 +117,7 @@
    }
    ```
 
-5. 点击“结束预上屏”，调用[finishTextPreview](../reference/apis-ime-kit/js-apis-inputmethodengine.md#finishtextpreview12)。编辑框保留正文并清除下划线。
+5. 点击“结束预上屏”，调用[finishTextPreview()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#finishtextpreview12)。编辑框保留正文并清除下划线。
 
    方法先检查输入连接和操作状态，再结束预上屏；成功或失败时分别更新提示，finally中恢复busy状态。
 

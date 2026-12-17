@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to use photoAccessHelper to manage user albums, including obtaining and renaming albums, adding or removing images and videos, and retrieving assets from an album."
+keywords: [user albums, obtaining user albums, getAlbums, renaming albums, setAlbumName, adding images and videos to albums, addAssets, removing album assets, removeAssets]
+doctype: guide
+status: active
+---
+
 # Managing User Albums
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b58dba3224bad72223acb52f1bfa49789af21175 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e12a2776f79e38d2122b9a7ce7b953fb2db2d313 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 **photoAccessHelper** provides APIs for managing user albums, including querying and renaming albums, as well as adding and deleting images and videos within albums.
 
@@ -43,13 +51,18 @@ Example: Create a user album.
 2. Call **MediaAlbumChangeRequest.createAlbumRequest** to create an album change request object.
 3. Call **PhotoAccessHelper.applyChanges** to apply the changes.
 
-```ts
+<!-- @[create_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/createuseralbumability/CreateUserAlbumAbility.ets) -->
+
+``` TypeScript
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
   try {
     let albumName = 'albumName';
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = photoAccessHelper.MediaAlbumChangeRequest.createAlbumRequest(context, albumName);
+    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest =
+      photoAccessHelper.MediaAlbumChangeRequest.createAlbumRequest(context, albumName);
     await phAccessHelper.applyChanges(albumChangeRequest);
     let album: photoAccessHelper.Album = albumChangeRequest.getAlbum();
     console.info('create album successfully, album name: ' + album.albumName + ' uri: ' + album.albumUri);
@@ -408,9 +421,13 @@ The following example describes how to delete the user album **albumName**.
 3. Call **FetchResult.getFirstObject** to obtain the first user album.
 4. Call **MediaAlbumChangeRequest.deleteAlbums** to delete the user album.
 
-```ts
+<!-- @[delete_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/deleteuseralbumability/DeleteUserAlbumAbility.ets) -->
+
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
   let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
@@ -422,7 +439,12 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
   };
 
   try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.USER, photoAccessHelper.AlbumSubtype.USER_GENERIC, fetchOptions);
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> =
+      await phAccessHelper.getAlbums(
+        photoAccessHelper.AlbumType.USER,
+        photoAccessHelper.AlbumSubtype.USER_GENERIC,
+        fetchOptions
+      );
     let album: photoAccessHelper.Album = await fetchResult.getFirstObject();
     console.info('getAlbums successfully, albumName: ' + album.albumName);
     await photoAccessHelper.MediaAlbumChangeRequest.deleteAlbums(context, [album]);

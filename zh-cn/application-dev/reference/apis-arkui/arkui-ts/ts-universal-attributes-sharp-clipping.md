@@ -168,7 +168,7 @@ clipShape(shape: Optional\<CircleShape | EllipseShape | PathShape | RectShape | 
 
 > **说明：**  
 >
-> - 仅支持两个不同的AnimatableRectShape对象之间切换做过渡动画。AnimatableRectShape对象与其他形状对象切换，或一个AnimatableRectShape对象内参数更新，不支持做过渡动画。
+> - 仅支持两个不同的AnimatableRectShape对象之间切换时执行过渡动画。AnimatableRectShape对象与其他形状对象之间切换，或在同一AnimatableRectShape对象内参数更新，均不支持过渡动画。
 >
 > - 不同的形状支持的属性范围不同，路径是一种形状，除此之外还有椭圆、矩形等形状。
 >

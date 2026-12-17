@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 - [Multimodal Awareness Kit简介](multimodalawareness-kit-intro.md)
 - [Stationary开发指导](stationary-guidelines.md)

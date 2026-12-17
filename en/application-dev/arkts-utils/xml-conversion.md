@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
+kits: ["ArkTS Kit / Ark Programming Language"]
 description: "Introduces the XML conversion capability of the language basic class library: use ConvertXML to convert XML text into JSON objects for easier data processing, covering development steps and precautions, applicable to data processing scenarios involving mutual conversion between XML and JSON formats."
 keywords: [XML conversion, ConvertXML, XML to JSON, text conversion, data format conversion, development steps]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:54:13.854Z pushedAt=2026-11-12T13:46:10.257Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:14:52.009Z pushedAt=2026-12-11T09:22:31.272Z nl=1 -->
 
 
 Converting XML text into JavaScript objects can simplify data handling and manipulation, making it more suitable for use in JavaScript applications.

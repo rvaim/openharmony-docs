@@ -62,8 +62,8 @@ Ability启动原因，该类型为枚举，可配合UIAbility的[onCreate(want, 
 | 名称                          | 值   | 说明                                                         |
 | ----------------------------- | ---- | ------------------------------------------------------------ |
 | UNKNOWN          | 0    | 未知原因。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| START_ABILITY          | 1    | 通过[startAbility](js-apis-inner-application-uiAbilityContext.md#startability)接口启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| CALL | 2    | 通过[startAbilityByCall](js-apis-inner-application-uiAbilityContext.md#startabilitybycall)接口启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| START_ABILITY          | 1    | 通过[startAbility()](js-apis-inner-application-uiAbilityContext.md#startability)接口启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| CALL | 2    | 通过[startAbilityByCall()](js-apis-inner-application-uiAbilityContext.md#startabilitybycall)接口启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | CONTINUATION           | 3    | 跨端迁移启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | APP_RECOVERY           | 4    | 设置应用恢复后，应用故障时自动恢复启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | SHARE<sup>10+</sup>           | 5    | 通过原子化服务分享启动Ability。<br>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
@@ -217,8 +217,8 @@ Ability迁移结果，该类型为枚举，可配合UIAbility的[onContinue()](j
 | 名称                          | 值   | 说明                                                         |
 | ----------------------------- | ---- | ------------------------------------------------------------ |
 | AGREE           | 0    | 表示同意。 |
-| REJECT           | 1    | 表示拒绝：如应用在[onContinue](js-apis-app-ability-uiAbility.md#oncontinue)中异常会导致迁移以后数据恢复时显示异常，则可以返回REJECT。 |
-| MISMATCH  | 2    | 表示版本不匹配：迁移发起端应用可以在[onContinue](js-apis-app-ability-uiAbility.md#oncontinue)中获取到迁移目标端应用的版本号，进行协商后，如果版本不匹配导致无法迁移，可以返回该结果。|
+| REJECT           | 1    | 表示拒绝：如应用在[onContinue()](js-apis-app-ability-uiAbility.md#oncontinue)中异常会导致迁移以后数据恢复时显示异常，则可以返回REJECT。 |
+| MISMATCH  | 2    | 表示版本不匹配：迁移发起端应用可以在[onContinue()](js-apis-app-ability-uiAbility.md#oncontinue)中获取到迁移目标端应用的版本号，进行协商后，如果版本不匹配导致无法迁移，可以返回该结果。|
 
 **示例：**
 
@@ -274,7 +274,7 @@ export default class MyAbility extends UIAbility {
 
 ## WindowMode<sup>12+</sup>
 
-启动UIAbility时窗口的创建模式，类型为枚举。可配合[startAbility](js-apis-inner-application-uiAbilityContext.md#startability-2)方法使用。
+启动UIAbility时窗口的创建模式，类型为枚举。可配合[startAbility()](js-apis-inner-application-uiAbilityContext.md#startability-2)方法使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -370,7 +370,7 @@ export default class MyAbility extends UIAbility {
 
 ## ContinueState<sup>10+</sup>
 
-流转状态枚举值。用于表示当前应用任务流转的状态。可配合[UIAbilityContext (UIAbility上下文)](js-apis-inner-application-uiAbilityContext.md)的[setMissionContinueState](js-apis-inner-application-uiAbilityContext.md#setmissioncontinuestate10)方法进行设置。
+流转状态枚举值。用于表示当前应用任务流转的状态。可配合[UIAbilityContext (UIAbility上下文)](js-apis-inner-application-uiAbilityContext.md)的[setMissionContinueState()](js-apis-inner-application-uiAbilityContext.md#setmissioncontinuestate10)方法进行设置。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -391,8 +391,12 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 export default class MyAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-    this.context.setMissionContinueState(AbilityConstant.ContinueState.INACTIVE, (result: BusinessError) => {
-      console.info(`setMissionContinueState: ${JSON.stringify(result)}`);
+    this.context.setMissionContinueState(AbilityConstant.ContinueState.INACTIVE, (err: BusinessError) => {
+      if (err && err.code) {
+        console.error(`setMissionContinueState failed, code: ${err.code}, message: ${err.message}`);
+        return;
+      }
+      console.info('setMissionContinueState success');
     });
   }
 }
@@ -423,7 +427,7 @@ export default class MyAbility extends UIAbility {
 
 ## PrepareTermination<sup>15+</sup>
 
-应用准备关闭时返回的动作，该类型为枚举。需要配合[AbilityStage](js-apis-app-ability-abilityStage.md)的[onPrepareTermination](js-apis-app-ability-abilityStage.md#onpreparetermination15)或者[onPrepareTerminationAsync](js-apis-app-ability-abilityStage.md#onprepareterminationasync15)方法使用。
+应用准备关闭时返回的动作，该类型为枚举。需要配合[AbilityStage](js-apis-app-ability-abilityStage.md)的[onPrepareTermination()](js-apis-app-ability-abilityStage.md#onpreparetermination15)或者[onPrepareTerminationAsync()](js-apis-app-ability-abilityStage.md#onprepareterminationasync15)方法使用。
 
 **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
 

@@ -5,13 +5,13 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=07cb5ef0ecc6524c0d465d1376b4e4a6c4ba79e7 translatedAt=2026-11-09T11:42:19.106Z pushedAt=2026-11-10T02:27:03.142Z nl=1 -->
+<!-- md-trans-meta sourceCommit=118323ca1005f04b0609425ef7383ad5219d134c translatedAt=2026-12-15T01:36:06.129Z pushedAt=2026-12-16T02:46:00.048Z nl=1 -->
 
 ## Overview
 
 Enumerates error codes of ArkUI native APIs, which are used to indicate the results or failure causes of API calls.
 
-**File to include:** <arkui/error_code.h>
+**File to include:** \<arkui/error_code.h\>
 
 **Library:** libace_ndk.z.so
 
@@ -51,6 +51,7 @@ Enumerates error codes of ArkUI native APIs, which are used to indicate the resu
 | ARKUI_ERROR_CODE_INTERNAL_ERROR = 100001 | Internal error, such as API call failure due to abnormal running environment or operation failure caused by API internal execution errors.<br>**Since:** 15 |
 | ARKUI_ERROR_CODE_PARAM_ERROR = 100023 | Parameter error. For details about the error code, see [100023 Parameter Error](errorcode-node.md#100023-parameter-error).<br>**Since:** 21|
 | ARKUI_ERROR_CODE_XCOMPONENT_STATE_INVALID = 103501 | The **XComponent** is in an invalid or unsupported state. For details about the error code, see [XComponent Error Codes](errorcode-xcomponent.md).<br>**Since:** 18|
+| ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED = 103502 |  The **XComponent** does not support the requested operation. For details about the error code, see [XComponent Error Codes](errorcode-xcomponent.md).<br>**Since:** 26.1.0 |
 | ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED = 106102 | The component does not support specific attributes or events. For details about the error code, see [Interaction Event Error Codes](errorcode-event.md).<br>**Since:** 12|
 | ARKUI_ERROR_CODE_ARKTS_NODE_NOT_SUPPORTED = 106103 | The corresponding operations cannot be performed on the node created by ArkTS. For details about the error code, see [106103 Operation Not Allowed on Nodes Created by ArkTS](errorcode-node.md#106103-operation-not-allowed-on-nodes-created-by-arkts).<br>**Since:** 12|
 | ARKUI_ERROR_CODE_ADAPTER_NOT_BOUND = 106104 | The adapter for lazy loading is not bound to the component. For details about the error code, see [106104 NodeAdapter Not Bound](errorcode-nodeadapter.md#106104-nodeadapter-not-bound).<br>**Since:** 12 |
@@ -79,7 +80,7 @@ Enumerates error codes of ArkUI native APIs, which are used to indicate the resu
 | ARKUI_ERROR_CODE_TARGET_NODE_NOT_IN_SAME_CONTEXT = 106216 | The resolved target node does not belong to the UIContext of the context passed in when registering the animation group. For details about the error code, see [106216 Resolved Target Node Not Belong to the UIContext of the Context Passed for Registering the Animation Group](errorcode-animation.md#106216-resolved-target-node-not-belong-to-the-uicontext-of-the-context-passed-for-registering-the-animation-group).<br>**Since:** 26.0.1 |
 | ARKUI_ERROR_CODE_NOT_CUSTOM_NODE = 106401 | The current node is not a custom node. For details, see [Render Node Error Codes](errorcode-node-render.md).<br>**Since:** 20|
 | ARKUI_ERROR_CODE_CHILD_EXISTED = 106402 | The current node already has child nodes. For details, see [Render Node Error Codes](errorcode-node-render.md).<br>**Since:** 20|
-| ARKUI_ERROR_CODE_RENDER_PARENT_EXISTED = 106403 | The current render node has a parent component. For details, see [Render Node Error Codes](errorcode-node-render.md).<br>**Since:** 20|
+| ARKUI_ERROR_CODE_RENDER_PARENT_EXISTED = 106403 | The current render node has a parent node. For details, see [Render Node Error Codes](errorcode-node-render.md).<br>**Since:** 20|
 | ARKUI_ERROR_CODE_RENDER_CHILD_NOT_EXIST = 106404 | Corresponding render child node not found. For details, see [Render Node Error Codes](errorcode-node-render.md).<br>**Since:** 20|
 | ARKUI_ERROR_CODE_PARAM_OUT_OF_RANGE = 106405 | The parameter value is out of range. For details, see [Render Node Error Codes](errorcode-node-render.md).<br>**Since:** 20|
 | ARKUI_ERROR_CODE_RENDER_IS_FROM_FRAME_NODE = 106406 | The current render node is obtained from a [FrameNode](js-apis-arkui-frameNode.md). For details about the error code, see [106406 Current Render Node Is Obtained from FrameNode](errorcode-node-render.md#106406-current-render-node-is-obtained-from-framenode).<br>**Since:** 22|

@@ -23,9 +23,6 @@
 <!--DelEnd-->
 - [param工具](param-tool.md)
 - [power-shell工具](power-shell.md)
-<!--Del-->
-- [OpenHarmony SDK升级助手](openharmony-sdk-upgrade-assistant.md)
-<!--DelEnd-->
 - [atm工具](atm-tool.md)
 - [network-cfg工具](network-cfg.md)
 - [hilog](../dfx/hilog.md)<!--RP2--><!--RP2End-->
@@ -48,5 +45,12 @@
   - [rawheap-translator工具](rawheap-translator.md)
   - [js-rawheap-translator工具](js-rawheap-translator.md)
   - [SourceMap Splitter工具](sourcemap-splitter-tool.md)
+  <!--cn-->
+  - [mem-analyzer工具](../dfx/mem-analyzer-overview.md)
+    - [使用profiler采集内存日志](../dfx/mem-analyzer-profiler.md)
+    - [使用jsleak分析ArkTS堆快照](../dfx/mem-analyzer-jsleak.md)
+    - [使用trace分析native内存日志](../dfx/mem-analyzer-trace.md)
+    - [使用tshandle分析跨语言内存日志](../dfx/mem-analyzer-tshandle.md)
+  <!--cnEnd-->
   <!--RP1--><!--RP1End-->
 - [二进制签名工具](binary-sign-tool.md)

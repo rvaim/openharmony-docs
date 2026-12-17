@@ -6,14 +6,13 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ee3aff3c192b61804c6eafd655527edff9eb980a translatedAt=2026-08-07T03:23:59.463Z pushedAt=2026-08-07T07:42:27.417Z -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:16:17.229Z pushedAt=2026-12-10T03:02:41.817Z nl=1 -->
 
 Starting from API version 22, the algorithm library supports encryption and decryption using this algorithm.
 
 See [AES-WRAP Encryption and Decryption Algorithm Specifications](crypto-encryption-decryption.md#aes-wrap).
 
 ## Adding the Dynamic Library in the CMake Script
-
 ```txt
 target_link_libraries(entry PUBLIC libohcrypto.so)
 ```
@@ -22,31 +21,31 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 **Creating an Object**
 
-Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**OH_CryptoSymKey**) with the key algorithm being AES and the key length being 128 bits.
-
+Call [OH_CryptoSymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (`OH_CryptoSymKey`) with the AES algorithm and a key length of 128 bits.
+   
    For details about how to generate an AES symmetric key, refer to the following example and also see [Symmetric Key Generation and Conversion Specifications: AES](crypto-key-generation-conversion.md#aes) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly-ndk.md). Note that the referenced documents may differ from the current example in input parameters.
 
 **Encryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) and specify the string parameter **AES128-WRAP** to create a **Cipher** instance whose symmetric key type is **AES128-WRAP** for encryption.
+1. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) and specify the string parameter **AES128-WRAP** to create a **Cipher** instance whose symmetric key type is **AES128-WRAP** for encryption.
 
-2. Call [OH_CryptoSymCipherParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object and call [OH_CryptoSymCipherParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set encryption parameters.
+2. Call [OH_CryptoSymCipherParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object, and call [OH_CryptoSymCipherParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set the encryption parameters.
 
-3. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**OH_CryptoSymKey**) and the encryption parameter instance (**OH_CryptoSymCipherParams**).
+3. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_ENCRYPT_MODE**, and specify the key for encryption (**OH_CryptoSymKey**) and the encryption parameter instance (**OH_CryptoSymCipherParams**).
 
-4. When the content to be encrypted is short, call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the encrypted data, without calling [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update).
+4. If the content to encrypt is short, call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) directly to obtain the encrypted data, without calling [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update).
 
 **Decryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) and specify the string parameter **AES128-WRAP** to create a **Cipher** instance whose symmetric key type is **AES128-WRAP** for decryption.
+1. Call [OH_CryptoSymCipher_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) and specify the string parameter **AES128-WRAP** to create a **Cipher** instance whose symmetric key type is **AES128-WRAP** for decryption.
 
-2. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the decryption key (**OH_CryptoSymKey**) and the decryption parameter instance (**OH_CryptoSymCipherParams**).
+2. Call [OH_CryptoSymCipher_Init()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to initialize the **Cipher** instance. Specifically, set **mode** to **CRYPTO_DECRYPT_MODE**, and specify the decryption key (**OH_CryptoSymKey**) and the decryption parameter instance (**OH_CryptoSymCipherParams**).
 
-3. When the content to be decrypted is short, call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the decrypted data, without calling [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update).
+3. When the content to decrypt is short, call [OH_CryptoSymCipher_Final()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) directly to obtain the decrypted data, without calling [OH_CryptoSymCipher_Update()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update).
 
 **Destroying Objects**
 
-Call [OH_CryptoSymKeyGenerator_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_destroy), [OH_CryptoSymCipher_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy), [OH_CryptoSymKey_Destroy](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkey_destroy), and [OH_Crypto_FreeDataBlob](../../reference/apis-crypto-architecture-kit/capi-crypto-common-h.md#oh_crypto_freedatablob) to release the allocated memory and destroy the object.
+Call [OH_CryptoSymKeyGenerator_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_destroy), [OH_CryptoSymCipher_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy), [OH_CryptoSymKey_Destroy()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkey_destroy), and [OH_Crypto_FreeDataBlob()](../../reference/apis-crypto-architecture-kit/capi-crypto-common-h.md#oh_crypto_freedatablob) to release the allocated memory and destroy the objects.
 
 <!-- @[encrypt_decrypt_aes_wrap_symkey](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceAesWrap/entry/src/main/cpp/project/aes_wrap_encryption_decryption.cpp) -->
 
@@ -57,7 +56,7 @@ Call [OH_CryptoSymKeyGenerator_Destroy](../../reference/apis-crypto-architecture
 #include "file.h"
 
 // Encryption function.
-static OH_Crypto_ErrCode doAesWrapEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoAesWrapEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *msgBlob, Crypto_DataBlob *encData)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
@@ -80,7 +79,7 @@ end:
 }
 
 // Decryption function.
-static OH_Crypto_ErrCode doAesWrapDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoAesWrapDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *encData, Crypto_DataBlob *decData)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
@@ -102,7 +101,7 @@ end:
     return ret;
 }
 
-OH_Crypto_ErrCode doTestAesWrap()
+OH_Crypto_ErrCode DoTestAesWrap()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -136,13 +135,13 @@ OH_Crypto_ErrCode doTestAesWrap()
     }
 
     // Encrypt data.
-    ret = doAesWrapEncrypt(keyCtx, params, &msgBlob, &encData);
+    ret = DoAesWrapEncrypt(keyCtx, params, &msgBlob, &encData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // Decrypt data.
-    ret = doAesWrapDecrypt(keyCtx, params, &encData, &decData);
+    ret = DoAesWrapDecrypt(keyCtx, params, &encData, &decData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
@@ -156,5 +155,3 @@ end:
     return ret;
 }
 ```
-
-<!--no_check-->

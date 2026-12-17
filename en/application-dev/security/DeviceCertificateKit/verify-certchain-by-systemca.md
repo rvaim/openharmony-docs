@@ -6,9 +6,9 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:39:00.067Z pushedAt=2026-11-20T06:09:55.818Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T08:02:26.768Z pushedAt=2026-12-11T09:10:22.410Z nl=1 -->
 
-Starting from API version 20, the system prebuilt CA certificate is supported for verifying certificate chains.
+Starting from API version 20, the system preset CA certificate is supported for verifying the certificate chain.
 
 To do so, you need to create a certificate chain object first.
 
@@ -20,9 +20,9 @@ To do so, you need to create a certificate chain object first.
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. Based on the existing certificate data, call [cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create an X.509 certificate chain object and return the result.
+2. Based on the existing certificate data, call [cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11) to create an X.509 certificate chain object and return the result.
 
-3. Call [x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) to set **trustSystemCa** to **true** and use the prebuilt CA certificate to validate the certificate chain and return the result.
+3. Call [x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) to set **trustSystemCa** to **true** and use the system preset CA certificate to verify the certificate chain and return the result.
 
 <!-- @[verify-certchain-by-systemca](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/VerifyCertchainBySystemca.ets) -->
 

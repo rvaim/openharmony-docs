@@ -15,7 +15,7 @@
 
 当需要在应用中随时掌握该功能的开启/关闭状态时，可使用本模块的接口。
 
-本模块接口在使用前，需先通过[videoProcessing.createVideoProcessor](#videoprocessingcreatevideoprocessor)获取[VideoProcessor](#videoprocessor)实例，并在应用退出或不再需要视频处理能力时释放相关资源，以避免资源占用。
+本模块接口在使用前，需先通过[videoProcessing.createVideoProcessor()](#videoprocessingcreatevideoprocessor)获取[VideoProcessor](#videoprocessor)实例，并在应用退出或不再需要视频处理能力时释放相关资源，以避免资源占用。
 
 > **说明：**
 >
@@ -33,7 +33,7 @@ import { videoProcessing } from '@kit.MediaKit';
 
 createVideoProcessor(): VideoProcessor
 
-创建视频处理实例。如果操作成功，返回VideoProcessor实例，否则返回null。
+创建视频处理器。如果操作成功，返回VideoProcessor实例，否则返回null。
 
 **起始版本：** 26.0.0
 
@@ -43,7 +43,7 @@ createVideoProcessor(): VideoProcessor
 
 |  类型 | 说明  |
 | ------------ | ------------ |
-|  [VideoProcessor](#videoprocessor) | 视频处理实例。如果操作成功，返回VideoProcessor实例，否则返回null。 |
+|  [VideoProcessor](#videoprocessor) | 视频处理器。如果操作成功，返回VideoProcessor实例，否则返回null。 |
 
 **错误码：**
 

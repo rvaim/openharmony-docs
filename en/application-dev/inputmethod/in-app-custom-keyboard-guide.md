@@ -18,7 +18,7 @@ To provide an input method that other applications can use, see [Implementing an
 ## Constraints
 
 - The device must support the `SystemCapability.MiscServices.InputMethodFramework` system capability.
-- In-app proxy input methods are available only to regular stage model applications. An input method extension cannot register an in-app proxy or obtain proxy-related objects. Otherwise, error code [12800028](../reference/apis-ime-kit/errorcode-inputmethod-framework.md#12800028-input-method-extension-not-allowed-to-call-this-api) is returned.
+- In-app proxy input methods are available only to regular stage model applications. An input method extension cannot register an in-app proxy or obtain proxy-related objects. Otherwise, error code [12800028](../reference/apis-ime-kit/errorcode-inputmethod-framework.md#12800028-input-method-extension-call-not-allowed) is returned.
 
 ## How to Develop
 

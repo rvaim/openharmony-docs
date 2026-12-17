@@ -5,6 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=5d4bd4f6549c72aacd594baf22f914ba37f1d0b5 translatedAt=2026-12-09T11:25:50.020Z pushedAt=2026-12-14T08:05:20.801Z nl=1 -->
 
 The **TimePicker** component is used to select time by sliding. It supports the 12-hour and 24-hour formats, multiple time formats (hour/minute/second), cyclic scrolling, style customization, and time range limitation. It is applicable to scenarios where users need to select time, such as schedule arrangement, time reservation, and task management. It improves user experience, reduces input errors, and can be quickly integrated into applications.
 
@@ -48,8 +49,8 @@ Describes the parameters of the time picker.
 | -------------------- | ----------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
 | selected             | Date                                            | No  | Yes  | Time of the selected item.<br>Default value: current system time<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | format<sup>11+</sup> | [TimePickerFormat](#timepickerformat11)| No  | Yes  | Time format.<br>Default value: **TimePickerFormat.HOUR_MINUTE**<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
-| start<sup>18+</sup>  | Date                                            | No  | Yes  | Start time of the time picker.<br>Default value: **00:00:00** (hour = 0, minute = 0)<br>**NOTE**<br>1. Only the hour and minute values take effect.<br>2. If **start** or **end** is set and is not the default value, **loop** does not take effect.<br>**Atomic service API**: This API can be used in atomic services since API version 18.<br>**Model restriction**: This API can be used only in the stage model.|
-| end<sup>18+</sup>    | Date                                            | No  | Yes  | End time of the time picker.<br>Default value: **23:59:59** (hour = 23, minute = 59)<br>**NOTE**<br>1. Only the hour and minute values take effect.<br>2. If **start** or **end** is set and is not the default value, **loop** does not take effect.<br>**Atomic service API**: This API can be used in atomic services since API version 18.<br>**Model restriction**: This API can be used only in the stage model.|
+| start<sup>18+</sup>  | Date                                            | No   | Yes   | Start time of the time picker.<br>Default value: **00:00:00** (hour = 0, minute = 0)<br>**NOTE**<br>1. Only the hour and minute values take effect.<br>2. If **start** or **end** is set and is not the default value, **loop** does not take effect before API version 26.1.0. Since API version 26.1.0, **loop** takes effect on non-boundary columns but not on boundary columns.<br>**Atomic service API**: This API can be used in atomic services since API version 18.<br>**Model restriction**: This API can be used only in the stage model. |
+| end<sup>18+</sup>    | Date                                            | No   | Yes   | End time of the time picker.<br>Default value: **23:59:59** (hour = 23, minute = 59)<br>**NOTE**<br>1. Only the hour and minute values take effect.<br>2. If **start** or **end** is set and is not the default value, **loop** does not take effect before API version 26.1.0. Since API version 26.1.0, **loop** takes effect on non-boundary columns but not on boundary columns.<br>**Atomic service API**: This API can be used in atomic services since API version 18.<br>**Model restriction**: This API can be used only in the stage model. |
 
 Property modifications made to **TimePickerOptions** during the **TimePicker** scrolling process may not take effect.
 
@@ -117,7 +118,7 @@ Sets whether the time is displayed in 24-hour format. If this attribute is not s
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                      |
 | ------ | ------- | ---- | ------------------------------------------ |
@@ -153,7 +154,7 @@ Sets the text color, font size, and font weight of edge items (the second item a
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -197,7 +198,7 @@ Sets the text color, font size, and font weight of candidate items (the item imm
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -281,7 +282,7 @@ Sets whether to enable loop scrolling. The loop mode is applicable to scenarios 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| value  | boolean | Yes  | Whether to enable loop scrolling.<br>- **true**: Enable loop scrolling.<br>- **false**: Disable loop scrolling.<br>Default value: **true**.<br>**Note**: If **start** or **end** is set and is not the default value, **loop** does not take effect.|
+| value  | boolean | Yes   | Whether to enable loop mode.<br>- **true**: Enable the loop mode.<br>- **false**: Disable the loop mode.<br>Default value: **true** |
 
 ### loop<sup>18+</sup>
 
@@ -317,7 +318,7 @@ Sets whether to display a leading zero for the hours, minutes, and seconds. **'2
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -465,7 +466,7 @@ This callback is triggered only after the scroll animation completes. To obtain 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description          |
 | ------ | --------------------------------------------- | ---- | -------------- |
@@ -509,7 +510,7 @@ Compared with the [onChange](#onchange) event, this event is triggered earlier, 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                      | Mandatory| Description                                      |
 | -------- | -------------------------- | ---- | ------------------------------------------ |
@@ -543,7 +544,7 @@ Triggered when a time is selected.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description          |
 | ------ | --------------------------------------------- | ---- | -------------- |
@@ -723,6 +724,7 @@ struct TimePickerExample {
       TimePicker({
         selected: this.selectedTime,
         format: TimePickerFormat.HOUR_MINUTE_SECOND,
+        // In the scenario where start or end is set to a non-default value, loop does not take effect before API version 26.1.0. Since API version 26.1.0, loop takes effect on non-boundary columns but not on boundary columns.
         start: new Date('2022-07-22T08:30:00')
       })
         .dateTimeOptions({ hour: "numeric", minute: "2-digit", second: "2-digit" })
@@ -736,7 +738,8 @@ struct TimePickerExample {
   }
 }
 ```
-![timePicker](figures/TimePickerDemo5.png)
+
+![timePicker](figures/TimePickerDemo5.gif)
 
 ### Example 6: Setting the End Time
 
@@ -754,6 +757,7 @@ struct TimePickerExample {
       TimePicker({
         selected: this.selectedTime,
         format: TimePickerFormat.HOUR_MINUTE_SECOND,
+        // In the scenario where start or end is set to a non-default value, loop does not take effect before API version 26.1.0. Since API version 26.1.0, loop takes effect on non-boundary columns but not on boundary columns.
         end: new Date('2022-07-22T15:20:00'),
       })
         .dateTimeOptions({ hour: "numeric", minute: "2-digit", second: "2-digit" })
@@ -768,7 +772,7 @@ struct TimePickerExample {
 }
 ```
 
-![timePicker](figures/TimePickerDemo6.png)
+![timePicker](figures/TimePickerDemo6.gif)
 
 ### Example 7: Enabling the AM/PM Indicator to Automatically Switch Based on the Hour Value in 12-hour Format
 

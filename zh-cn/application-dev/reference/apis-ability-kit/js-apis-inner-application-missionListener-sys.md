@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-定义系统任务状态监听，可以通过[on](js-apis-app-ability-missionManager-sys.md#missionmanageronmission)注册。
+定义系统任务状态监听，可以通过[on()](js-apis-app-ability-missionManager-sys.md#missionmanageronmission)注册。
 
 > **说明：**
 > 
@@ -40,7 +40,7 @@ onMissionCreated(mission: number): void
 
 **示例**：
 
-详细示例请见[onMissionClosed](#onmissionclosed9)。
+详细示例请见[onMissionClosed()](#onmissionclosed9)。
 
 ### onMissionDestroyed
 
@@ -60,7 +60,7 @@ onMissionDestroyed(mission: number): void
 
 **示例**：
 
-详细示例请见[onMissionClosed](#onmissionclosed9)。
+详细示例请见[onMissionClosed()](#onmissionclosed9)。
 
 ### onMissionSnapshotChanged
 
@@ -80,7 +80,7 @@ onMissionSnapshotChanged(mission: number): void
 
 **示例**：
 
-详细示例请见[onMissionClosed](#onmissionclosed9)。
+详细示例请见[onMissionClosed()](#onmissionclosed9)。
 
 ### onMissionMovedToFront
 
@@ -100,7 +100,7 @@ onMissionMovedToFront(mission: number): void
 
 **示例**：
 
-详细示例请见[onMissionClosed](#onmissionclosed9)。
+详细示例请见[onMissionClosed()](#onmissionclosed9)。
 
 ### onMissionLabelUpdated<sup>9+</sup>
 
@@ -120,7 +120,7 @@ onMissionLabelUpdated(mission: number): void
 
 **示例**：
 
-详细示例请见[onMissionClosed](#onmissionclosed9)。
+详细示例请见[onMissionClosed()](#onmissionclosed9)。
 
 ### onMissionIconUpdated<sup>9+</sup>
 
@@ -141,7 +141,7 @@ onMissionIconUpdated(mission: number, icon: image.PixelMap): void
 
 **示例**：
 
-详细示例请见[onMissionClosed](#onmissionclosed9)。
+详细示例请见[onMissionClosed()](#onmissionclosed9)。
 
 ### onMissionClosed<sup>9+</sup>
 

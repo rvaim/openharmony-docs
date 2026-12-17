@@ -163,6 +163,8 @@
 
 表示音频采样格式的枚举。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称                                |  值    | 说明                       |
@@ -197,6 +199,8 @@
 
 表示音频声道的枚举。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称      |  值       | 说明   |
@@ -218,6 +222,8 @@
 ## AudioSamplingRate<sup>8+</sup>
 
 表示音频采样率的枚举（具体设备支持的采样率规格会存在差异）。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -269,6 +275,8 @@
 ## AudioChannelLayout<sup>11+</sup>
 
 表示音频文件声道布局类型的枚举。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -534,6 +542,8 @@
 
 表示录制音频流类型的枚举。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 | 名称                                         |  值     | 说明                   |
 | :------------------------------------------- | :----- | :--------------------- |
 | SOURCE_TYPE_INVALID                          | -1     | 无效的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core  |
@@ -560,7 +570,7 @@
 | :--- | :--- | :--- |
 | MODE_DEFAULT | 0x0 | 默认模式。录制大部分音频流，但不包括提示音流和隐私流。 |
 | MODE_MEDIA | 0x1 | 媒体模式。录制媒体、语音消息和未知类型的音频流。 |
-| MODE_EXCLUDING_SELF | 0x8000 | 排除自身模式。录制除应用自身播放的音频以外的音频流。 |
+| MODE_EXCLUDING_SELF | 0x8000 | 排除自身模式。不录制发起内录的进程播放的音频。 |
 
 ## PlaybackCaptureStartState
 

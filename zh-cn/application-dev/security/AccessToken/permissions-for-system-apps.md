@@ -443,6 +443,20 @@
 
 **起始版本**：8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+允许系统服务或系统应用发起与具身机械的连接。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 允许系统应用强制恢复设备至出厂设置，中途无法打断。
@@ -5860,6 +5874,20 @@
 
 **起始版本**：12
 
+## ohos.permission.CAMERA_CONTROL
+
+允许系统应用和系统SA持久化禁用相机。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：12
+
 ## ohos.permission.CALLED_UIEXTENSION_ON_LOCK_SCREEN
 
 允许UIExtensionAbility显示在锁屏之上。
@@ -6624,7 +6652,7 @@
 
 **权限级别**：system_basic
 
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
 
 **是否支持证书授权**：true
 
@@ -7058,20 +7086,6 @@
 
 **起始版本**：20
 
-## ohos.permission.MOUNT_HDCDEBUG_PATH
-
-允许应用挂载hdc调试路径。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：PC/2in1
-
-**起始版本**：20
-
 ## ohos.permission.ACCESS_CAMERA_SCENARIOS_CARD
 
 允许应用访问遥控拍照场景卡片服务。
@@ -7181,6 +7195,20 @@
 **是否支持证书授权**：true
 
 **支持设备**：General
+
+**起始版本**：20
+
+## ohos.permission.CLOUD_ROM_UPDATE
+
+允许系统应用调用升级接口下载、更新和卸载云ROM特性。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
 
 **起始版本**：20
 
@@ -7446,6 +7474,34 @@
 
 **起始版本**：20
 
+## ohos.permission.PARENT_CONTROL_UI
+
+允许系统应用调用健康使用设备的ExtensionAbility。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet
+
+**起始版本**：20
+
+## ohos.permission.PARENT_CONTROL_SERVICE
+
+允许系统应用调用健康使用设备SA。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
 允许添加其他应用的WiseCard卡片。
@@ -7544,6 +7600,20 @@
 
 **起始版本**：23
 
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+允许系统应用进行语音通话检测。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：23
+
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
 允许应用获取本地账号授权。
@@ -7587,34 +7657,6 @@
 **支持设备**：General
 
 **起始版本**：24
-
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-允许系统应用读取应用保护记录。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-允许系统应用修改应用保护记录。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：26.0.0
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
@@ -7955,20 +7997,6 @@
 **是否支持证书授权**：true
 
 **支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：24
-
-## ohos.permission.DCAS_OTA_PERMISSION
-
-允许应用和服务接入端侧模型部署态管理。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
 
 **起始版本**：24
 
@@ -8699,7 +8727,21 @@
 **支持设备**：Car
 
 **起始版本**：26.0.0
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+允许应用调用跨OS互通相关API。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**支持设备**：Phone | Tablet
+ 
+**起始版本**：26.0.0
 
+**变更信息**：从API版本26.0.1 开始，增加支持在平板上申请。
+ 
 ## ohos.permission.TV_ACCESSORY_MANAGE
 
 允许系统应用查询与设置智慧屏配件信息。
@@ -8784,6 +8826,20 @@
 
 **起始版本**：26.0.0
 
+## ohos.permission.UPDATE_TIPS_STATUS
+
+允许系统应用上报特性使用状态到智能提醒。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.0.0
+
 ## ohos.permission.CONTROL_IMAGEVIDEO_ANALYSIS
 
 允许应用触发资产的智慧分析。
@@ -8798,7 +8854,7 @@
 
 **起始版本**：26.0.1
 
-## ohos.permission.vehicle.CREATE_SIGN_CONTENT_TRUST
+## ohos.permission.CREATE_SIGN_CONTENT_TRUST
 
 允许应用创建内容证真签名。
 
@@ -8812,7 +8868,7 @@
 
 **起始版本**：26.0.0
 
-## ohos.permission.vehicle.APPEND_SIGN_CONTENT_TRUST
+## ohos.permission.APPEND_SIGN_CONTENT_TRUST
 
 允许应用追加内容证真签名。
 
@@ -9072,7 +9128,7 @@
 
 ## ohos.permission.FILE_MANAGER_SERVICE_DATA_ACCESS
 
-允许应用获取和管理文件管理文件。
+允许应用获取和管理文件管理应用的文件。
 
 获取该权限后，应用可以添加文件事件记录、搜索文件、管理最近文件、以及获取音乐文件、重复文件、聚合文件。
 
@@ -9153,6 +9209,62 @@
 **是否支持证书授权**：true
 
 **支持设备**：Phone | Tablet | TV | PC/2in1 | Car | Wearable
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.POWER_MANAGER
+
+允许应用通过CLI命令设置休眠或者唤醒设备。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+允许系统应用通过CLI命令设置电源模式。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+允许系统应用通过CLI命令获取电池容量。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+允许系统应用通过CLI命令设置屏幕亮度。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
 
 **起始版本**：26.0.0
 
@@ -9297,6 +9409,20 @@
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
 
 **起始版本**：26.1.0
+
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+允许系统文件管理类应用通过网盘管理服务获取应用注册的同步根目录。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：21
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -9806,6 +9932,34 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.CLUSTER_INFO_GET
+ 
+允许应用获取车机上的仪表信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+ 
+## ohos.permission.vehicle.CLUSTER_INFO_SET
+ 
+允许应用向车机仪表发送信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
 ## ohos.permission.vehicle.VEHICLE_POWER
 
 允许系统应用订阅和查询座舱电源状态。
@@ -10026,7 +10180,7 @@
  
 **权限级别**：system_basic
  
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
  
 **是否支持证书授权**：true
  
@@ -10040,7 +10194,7 @@
  
 **权限级别**：system_basic
  
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
  
 **是否支持证书授权**：true
  
@@ -10060,6 +10214,20 @@
 
 **支持设备**：Phone | PC/2in1 | Tablet | TV
 
+**起始版本**：26.1.0
+
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+允许应用使用心电测量订阅能力。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Phone
+ 
 **起始版本**：26.1.0
 
 ## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
@@ -10097,6 +10265,20 @@
 允许系统应用管理daemon服务。
 
 获取该权限后，系统应用可查询daemon服务信息、设置使能状态。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1 | Tablet
+ 
+**起始版本**：26.1.0
+ 
+## ohos.permission.ALLOW_PROFESSION_UPGRADE
+ 
+允许应用升级到专业版。
  
 **权限级别**：system_basic
  
@@ -10148,4 +10330,48 @@
  
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
  
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+允许系统应用控制WI-FI P2P组客户端的接入。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_DATA_PROXY_SERVICE
+
+允许应用访问并管控数据更新代理服务组件。
+
+获取该权限后，授权应用可以通过数据更新代理服务应用获取对应数据。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+
+允许系统应用使用AI主动保护敏感信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
 **起始版本**：26.1.0

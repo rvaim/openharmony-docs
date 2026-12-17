@@ -243,13 +243,13 @@ Failed to install the HAP because the HAP path is invalid or the HAP is too larg
 
 1. 输入错误，HAP或APP的文件路径不存在。
 2. HAP或APP的路径无法访问。
-3. HAP的大小超过最大限制4GB。
+3. HAP大小超过上限。从API 26.1.0开始，仅支持PC/2in1的模块对应的HAP大小上限为200GB。详见[安装包大小限制](../../quick-start/application-package-install-uninstall.md#安装包大小限制)。
 
 **处理步骤**
 
 1. 确认HAP或APP是否存在。
 2. 查看HAP或APP的可执行权限，是否可读。
-3. 查看HAP的大小是否超过4GB。
+3. 检查安装包大小。如果超过4GB，请确认各HAP和HSP的`module.json5`中，`deviceTypes`均为`["2in1"]`，并检查安装包、各子包及子包总大小是否均在200GB以内。
 
 ## 17700015 多个HAP配置信息不同导致应用安装失败
 
@@ -1803,6 +1803,26 @@ Bundle manager service exception.
     ```
 
 <!--Del-->
+## 17700102 缓存清理任务冲突
+
+**错误信息**
+
+The cache cleaning task is in progress, Please try again later.
+
+**错误描述**
+
+调用[cleanBundleCacheFilesAndGetSize()](js-apis-bundleManager-sys.md#bundlemanagercleanbundlecachefilesandgetsize)或[cleanAllBundleCacheAndGetSize()](js-apis-bundleManager-sys.md#bundlemanagercleanallbundlecacheandgetsize)接口时，已有缓存清理任务正在执行。
+
+**可能原因**
+
+1. 调用cleanAllBundleCacheAndGetSize接口时，已有全局缓存清理任务正在执行。
+2. 调用cleanBundleCacheFilesAndGetSize接口时，指定应用的缓存清理任务正在执行。
+
+**处理步骤**
+
+1. 等待当前缓存清理任务执行完成后，再重新调用cleanAllBundleCacheAndGetSize接口。
+2. 等待当前缓存清理任务执行完成后，再重新调用cleanBundleCacheFilesAndGetSize接口。
+
 ## 17700201 abc文件校验失败
 **错误信息**
 

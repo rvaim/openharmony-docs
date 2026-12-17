@@ -27,7 +27,7 @@
 
 ``` TypeScript
 
-/* 以下以导入AES256密钥的Callback操作使用为例。 */
+/* 以下以导入AES256密钥的Promise操作使用为例。 */
 import { huks } from '@kit.UniversalKeystoreKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -85,7 +85,7 @@ async function testImport() {
 <!-- @[import_keys_in_plaintext_RSA2048](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/ImportKeyPlainText/entry/src/main/ets/pages/RSA2048.ets) -->
 
 ``` TypeScript
-/* 以下以导入RSA2048密钥的Callback操作使用为例。 */
+/* 以下以导入RSA2048密钥的Promise操作使用为例。 */
 import { huks } from '@kit.UniversalKeystoreKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -187,7 +187,7 @@ async function testImport() {
 <!-- @[import_keys_in_plaintext_X25519](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/ImportKeyPlainText/entry/src/main/ets/pages/X25519.ets) -->
 
 ``` TypeScript
-/* 以下以导入X25519密钥的Callback操作使用为例。 */
+/* 以下以导入X25519密钥的Promise操作使用为例。 */
 import { huks } from '@kit.UniversalKeystoreKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -253,7 +253,7 @@ async function testImport() {
 
 ```ts
 import { huks } from '@kit.UniversalKeystoreKit';
-import { BusinessError } from "@kit.BasicServicesKit";
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let keyAlias = 'AES256Alias_sample';
 let keyProperties: Array<huks.HuksParam> = [{

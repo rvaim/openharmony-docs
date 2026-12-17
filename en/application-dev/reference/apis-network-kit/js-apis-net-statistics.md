@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T02:29:11.803Z pushedAt=2026-09-24T06:00:14.210Z -->
+<!-- md-trans-meta sourceCommit=7cee4c6232ae912019b6d68001bacbc1915d47e9 translatedAt=2026-12-15T12:14:09.503Z pushedAt=2026-12-16T07:52:36.403Z nl=1 -->
 
 The Traffic Management module provides the capability to obtain device network traffic data. This module supports querying packet traffic usage from multiple dimensions, for example:
 - Obtaining the uplink/downlink traffic data of a specified NIC.
@@ -209,7 +209,8 @@ Obtains the total downlink traffic (in bytes) of the NIC corresponding to the cu
 
 > **NOTE**
 >
-> It is recommended to call this API when the cellular network is in the connected state. Otherwise, error code 2103012 will be thrown.<br>
+> - Before API version 26.1.0, call this API when the cellular network is connected; otherwise, error code 2103012 will be thrown.
+> - Since API version 26.1.0, this API can also be called when the cellular network is not connected to query the consumed downlink cellular network traffic data.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -254,7 +255,8 @@ Obtains the total downlink traffic (in bytes) of the NIC corresponding to the cu
 
 > **NOTE**
 >
-> It is recommended to call this API when the cellular network is in the connected state. Otherwise, error code 2103012 will be thrown.<br>
+> - Before API version 26.1.0, call this API when the cellular network is connected; otherwise, error code 2103012 will be thrown.
+> - Since API version 26.1.0, this API can also be called when the cellular network is not connected to query the consumed downlink cellular network traffic data.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -295,7 +297,8 @@ Obtains the total uplink traffic (in bytes) of the NIC corresponding to the curr
 
 > **NOTE**
 >
-> It is recommended to call this API when the cellular network is in the connected state. Otherwise, error code 2103012 will be thrown.<br>
+> - Before API version 26.1.0, call this API when the cellular network is connected; otherwise, error code 2103012 will be thrown.
+> - Since API version 26.1.0, this API can also be called when the cellular network is not connected to query the consumed uplink cellular network traffic data.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -340,7 +343,8 @@ Obtains the total uplink traffic (in bytes) of the NIC corresponding to the curr
 
 > **NOTE**
 >
-> It is recommended to call this API when the cellular network is in the connected state. Otherwise, error code 2103012 will be thrown.<br>
+> - Before API version 26.1.0, call this API when the cellular network is connected; otherwise, error code 2103012 will be thrown.
+> - Since API version 26.1.0, this API can also be called when the cellular network is not connected to query the consumed uplink cellular network traffic data.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -740,7 +744,125 @@ statistics.getUidTxBytes(uid).then((stats: number) => {
   console.info(JSON.stringify(stats));
 });
 ```
+## statistics.getUidRxBytesByBearType
 
+getUidRxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
+
+Obtains the total downlink traffic (in bytes) of the specified application from the last boot to the time of the API call, grouped by network type. This API uses a promise to return the result.
+
+> **NOTE**
+>
+>- The permission is required only when the value of the uid parameter differs from the UID of the API caller, that is, you need to apply for permission when querying traffic data of non-self applications.
+>- Currently, only the downlink traffic of the cellular network and Wi-Fi network types is supported. The returned object always contains the keys corresponding to the cellular network and Wi-Fi network. When the corresponding network type has no traffic, its value is 0.
+>- The cellular traffic of multi-card devices is merged into the cellular network type.
+>- The sum of traffic of all network types may differ from the return value of [getUidRxBytes()](#statisticsgetuidrxbytes-1), because the latter counts the traffic of all network types (such as cellular network, Wi-Fi network, and Ethernet). Also affected by differences in kernel statistics, there may be slight discrepancies between the two.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Required permissions:** ohos.permission.GET_NETWORK_STATS
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                 |
+| ------ | ------ | ---- | -------------------- |
+| uid    | number | Yes   | Application UID. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise\<[NetBytesByBearType](#netbytesbybeartype)> | Promise object that returns a collection of downlink traffic keyed by network type (in bytes). |
+
+**Error codes**
+
+For details about the error codes, see [Traffic Management Error Codes](errorcode-net-statistics.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                          |
+| --------- | --------------------------------- |
+| 201       | Permission denied. The application does not have the permission required to call the API.                |
+| 2100002   | Failed to connect to the service. |
+| 2100003   | System internal error.            |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { connection, statistics } from '@kit.NetworkKit';
+
+let uid = 123456789;  // uid example, please pass in the correct uid
+statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearType) => {
+  let statsMap: Record<string, number> = stats as Record<string, number>;
+  let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
+  let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
+  console.info(`getUidRxBytesByBearType success, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
+}).catch((err: BusinessError) => {
+  console.error(`getUidRxBytesByBearType error, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## statistics.getUidTxBytesByBearType
+
+getUidTxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
+
+Obtains the total uplink traffic of the specified application from the last startup to the time when this API is called, by network type (in bytes). This API uses a promise to return the result.
+
+> **NOTE**
+>
+>- The permission is required only when the value of **uid** differs from the uid of the API caller, that is, when querying traffic data of non-self applications.
+>- Currently, only the uplink traffic of the cellular network and Wi-Fi network types can be obtained. The returned object always contains the keys corresponding to the cellular network and Wi-Fi network. When the corresponding network type has no traffic, its value is 0.
+>- The cellular traffic of multi-card devices is merged into the cellular network type.
+>- The sum of traffic of all network types may differ from the return value of [getUidTxBytes()](#statisticsgetuidtxbytes-1), because the latter counts the traffic of all network types (such as cellular network, Wi-Fi network, and Ethernet). Also affected by differences in kernel statistics, there may be slight discrepancies between the two.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Required permissions:** ohos.permission.GET_NETWORK_STATS
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                 |
+| ---- | ------ | -------- | --------------------------- |
+| uid  | number | Yes      | Application UID. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise\<[NetBytesByBearType](#netbytesbybeartype)> | Promise object that returns the uplink traffic collection keyed by network type (in bytes). |
+
+**Error codes**
+
+For details about the error codes, see [Traffic Management Error Codes](errorcode-net-statistics.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                          |
+| --------- | --------------------------------- |
+| 201       | Permission denied. The application does not have the permission required to call the API.               |
+| 2100002   | Failed to connect to the service. |
+| 2100003   | System internal error.            |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { connection, statistics } from '@kit.NetworkKit';
+
+let uid = 123456789;  // uid example, please pass in the correct uid
+statistics.getUidTxBytesByBearType(uid).then((stats: statistics.NetBytesByBearType) => {
+  let statsMap: Record<string, number> = stats as Record<string, number>;
+  let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
+  let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
+  console.info(`getUidTxBytesByBearType success, cellular tx: ${cellularBytes}, wifi tx: ${wifiBytes}`);
+}).catch((err: BusinessError) => {
+  console.error(`getUidTxBytesByBearType error, code: ${err.code}, message: ${err.message}`);
+});
+```
 
 ## statistics.getSockfdRxBytes<sup>11+</sup>
 
@@ -758,7 +880,7 @@ Obtains the downlink traffic (in bytes) of the specified socket. This API uses a
 
 | Name  | Type                  | Mandatory| Description                                                        |
 | -------- | ---------------------- | ---- | ------------------------------------------------------------ |
-| sockfd   | number                 | Yes  | File description (FD) of the socket to query.                     |
+| sockfd   | number                 | Yes   | File descriptor (FD) of the socket to query.                     |
 | callback | AsyncCallback\<number> | Yes | Callback function. When the downlink traffic of the Socket is obtained successfully, err is undefined; otherwise, it is an error object. |
 
 **Error codes**
@@ -804,7 +926,7 @@ Obtains the downlink traffic (in bytes) of the specified socket. This API uses a
 
 | Name| Type  | Mandatory| Description                                    |
 | ------ | ------ | ---- | ---------------------------------------- |
-| sockfd | number | Yes | FD of the socket to query. |
+| sockfd | number | Yes | File description (FD) of the socket to query. |
 
 **Return value**
 
@@ -853,7 +975,7 @@ Obtains the uplink traffic of the specified socket (in bytes). This API uses an 
 
 | Name  | Type                  | Mandatory| Description                                                        |
 | -------- | ---------------------- | ---- | ------------------------------------------------------------ |
-| sockfd   | number                 | Yes  | FD of the socket to query.                     |
+| sockfd   | number                 | Yes   | File descriptor (FD) of the socket to query.                     |
 | callback | AsyncCallback\<number> | Yes | Callback function. If the uplink traffic of the Socket is obtained successfully, err is undefined; otherwise, it is an error object. |
 
 **Error codes**
@@ -899,7 +1021,7 @@ Obtains the uplink traffic (in bytes) of the specified socket. This API uses a p
 
 | Name| Type  | Mandatory| Description                                    |
 | ------ | ------ | ---- | ---------------------------------------- |
-| sockfd | number | Yes | FD of the socket to query. |
+| sockfd | number | Yes | File description (FD) of the socket to query. |
 
 **Return value**
 
@@ -931,7 +1053,7 @@ statistics.getSockfdTxBytes(sockfd).then((stats: number) => {
   console.error(JSON.stringify(err));
 });
 ```
-
+            
 ## statistics.getSelfTrafficStats<sup>22+</sup>
 
 getSelfTrafficStats(networkInfo: NetworkInfo): Promise\<NetStatsInfo\>
@@ -1027,3 +1149,26 @@ Defines the historical traffic information.
 | txBytes   | number | No   |No |Uplink traffic data (unit: bytes). |
 | rxPackets | number | No  |No|Number of downlink packets.         |
 | txPackets | number | No  |No|Number of uplink packets.         |
+
+
+## NetBytesByBearType
+
+type NetBytesByBearType = Record<NetBearType, number>
+
+Traffic collection keyed by network type.
+
+> **NOTE**
+>
+>- Always contains the keys corresponding to BEARER_CELLULAR (cellular network) and BEARER_WIFI (Wi-Fi network). When the corresponding network type has no traffic, its value is 0.
+>- The keys corresponding to other network types (such as Ethernet) will not be returned currently.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+|       Type       |            Description             |
+| ---------------- | --------------------------- |
+| [NetBearType](#netbeartype12) | Key. Network type. |
+| number | Value. Total traffic of the corresponding network type (unit: byte). |

@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2ef7a1e44e8b87b446030917cb226504c52da997 translatedAt=2026-11-16T01:22:42.803Z pushedAt=2026-11-20T07:26:50.454Z nl=1 -->
+<!-- md-trans-meta sourceCommit=af62dbf6135d038d448789ac2b1ca4561a85b90f translatedAt=2026-12-15T12:29:24.613Z pushedAt=2026-12-16T07:52:36.420Z nl=1 -->
 
 Provides APIs for managing databases in transaction mode. A transaction object is created by using [createTransaction](arkts-apis-data-relationalStore-RdbStore.md#createtransaction14). Operations on different transaction objects are isolated. For details about the transaction types, see [TransactionType](arkts-apis-data-relationalStore-e.md#transactiontype14).
 
@@ -1696,7 +1696,7 @@ if (store != undefined) {
         const salary = resultSet.getDouble(resultSet.getColumnIndex('SALARY'));
         console.info(`id=${id}, name=${name}, age=${age}, salary=${salary}`);
       }
-      // Release the memory of the result set. Failure to release it may cause fd leakage and memory leakage.
+      // Release the memory of the result set. Failure to release it may cause fd leaks and memory leaks.
       resultSet.close();
       await transaction.commit();
     } catch (error) {
@@ -2161,7 +2161,7 @@ Statements that start with a comment are not supported.
 | Name| Type                                | Mandatory| Description                                                        |
 | ------ | ------------------------------------ | ---- | ------------------------------------------------------------ |
 | sql    | string                               | Yes   | SQL statement to execute. It cannot be an empty string.                                        |
-| args   | Array&lt;[ValueType](arkts-apis-data-relationalStore-t.md#valuetype)&gt; | No  | Arguments in the SQL statement. The value corresponds to the placeholders in the SQL parameter statement. If this parameter is left blank or set to **null** or **undefined**, the SQL statement is complete. The default value is null.|
+| args   | Array&lt;[ValueType](arkts-apis-data-relationalStore-t.md#valuetype)&gt; | No   | Arguments in the SQL statement. The value corresponds to the placeholders in the SQL parameter statement. If this parameter is left blank or set to **null** or **undefined**, the SQL statement is complete. The default value is an empty array. |
 
 **Return value**
 

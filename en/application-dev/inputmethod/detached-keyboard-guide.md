@@ -5,11 +5,11 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=7d7c71898185063fadbefd7341f5f93062e652bb translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3563b89c4bd38647bf7e151b860e45b7f07fb5cf translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
-On large-screen devices, such as unfolded foldable devices and tablets, a conventional keyboard fixed at the bottom of the screen does not provide a comfortable typing experience when users hold both sides of the device. A detached keyboard (`FLAG_DETACHED`) splits the soft keyboard into left and right halves with an open area in the middle. This layout lets users rest their hands naturally on the keyboard halves while displaying more application content in the middle.
+Since API version 26.1.0, input method apps can support detached keyboards. On large-screen devices, such as unfolded foldable devices and tablets, a conventional keyboard fixed at the bottom of the screen does not provide a comfortable typing experience when users hold both sides of the device. A detached keyboard (`FLAG_DETACHED`) splits the soft keyboard into left and right halves with an open area in the middle. This layout lets users rest their hands naturally on the keyboard halves while displaying more application content in the middle.
 
 This topic assumes that you have implemented an input method application. It describes how to adapt the application to a detached keyboard, including switching the panel to the detached state, configuring its UI layout and hot zones, dragging the detached keyboard, and switching back to the fixed state.
 

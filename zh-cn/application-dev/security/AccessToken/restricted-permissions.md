@@ -13,7 +13,7 @@
 
 以下权限的开放范围为普通应用，但需要通过[访问控制列表（ACL）](app-permission-mgmt-overview.md#权限机制中的基本概念)的方式跨级别申请。
 
-normal等级的应用需要将自身的APL等级声明为system_basic及以上，在开发应用安装包时，需要修改应用的HarmonyAppProvision配置文件即SDK目录下的“`Toolchains / _{Version} _/ lib / UnsgnedReleasedProfileTemplate.json`”文件，并重新进行应用签名。
+normal等级的应用需要将自身的APL等级声明为system_basic及以上，在开发应用安装包时，需要修改应用的HarmonyAppProvision配置文件即SDK目录下的“`toolchains/lib/UnsgnedReleasedProfileTemplate.json`”文件，并重新进行应用签名。
 
 **修改方式：**
 
@@ -730,7 +730,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.GET_ABILITY_INFO
 
-允许应用根据URI或者FileType查询Ability信息。
+允许应用根据URI（统一资源标识符）或者FileType（文件类型）查询系统中匹配的Ability组件信息，获取对应组件的名称、所属包名、权限配置等元数据。
 
 <!--RP42--><!--RP42End-->
 
@@ -1470,6 +1470,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：24
 
+<!--Del-->
 ## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
 
 允许应用访问多屏贯穿显示的能力。
@@ -1484,7 +1485,8 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **支持设备**：Car
 
-**起始版本**：26.0.0
+**起始版本**：26.0.1
+<!--DelEnd-->
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
@@ -1516,7 +1518,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.ALLOW_USE_BM
 
-允许应用在开发者模式下调用BM工具。
+允许应用通过Bundle Manager工具执行应用安装、卸载、更新等基础调试操作，以及清理缓存数据、执行快速修复等功能。
 
 <!--RP94--><!--RP94End-->
 
@@ -1891,3 +1893,19 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：PC/2in1
 
 **起始版本**：26.1.0
+
+## ohos.permission.MOUNT_HDCDEBUG_PATH
+
+允许应用挂载hdc调试路径。
+
+<!--RP133--><!--RP133End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1
+
+**起始版本**：20
+
+**变更信息**：对于API版本20-26.0.0，权限的开放范围为系统应用；从API版本26.0.1开始，开放范围变更为普通应用。

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use ImageSource to obtain format-specific metadata from GIF, HEIFS, DNG, WebP, PNG, and TIFF images, including frame delays, canvas size, and DNG parameters."
+keywords: [format-specific metadata, ImageSource, GIF metadata, HEIFS metadata, DNG metadata, WebP metadata, PNG metadata, TIFF metadata, readImageMetadataByType]
+doctype: guide
+status: active
+---
+
 # Obtaining Specific Metadata Using ImageSource
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=478e32b69333330d8922a96b7f6414b45eb5ecb5 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Starting from API version 23, you can use `ImageSource` to obtain specific metadata from various image formats, including GIF, HEIFS, DNG, WebP, PNG, JFIF, TIFF, and AVIS.
 
@@ -37,7 +45,7 @@ The following table lists the starting API version supported by each format.
 
 ## How to Develop
 
-For details about the APIs for obtaining image-specific metadata, see [ImageSource](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md) and [Metadata](../../reference/apis-image-kit/arkts-apis-image-Metadata.md).
+For details about the APIs for obtaining image-specific metadata, see [ImageSource](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md) and [ImageMetadata](../../reference/apis-image-kit/arkts-apis-image-i.md#imagemetadata23).
 
 1. Import the `Image` module globally, and import the corresponding Kit modules as needed.
 

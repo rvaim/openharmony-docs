@@ -4,7 +4,7 @@
 <!--Owner: @ultimate_lin-->
 <!--Designer: @charlie3wx-->
 <!--Tester: @fhzs-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=24b4df4dc27495886e9363f251875137a29942b4 translatedAt=2026-11-03T05:58:04.565Z pushedAt=2026-11-03T12:08:25.578Z nl=1 -->
 
 This module provides car awareness capabilities, including spatial motion interaction, real-time weather recognition, and refueling status recognition.

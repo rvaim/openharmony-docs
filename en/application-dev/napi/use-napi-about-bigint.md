@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=168caf601a8ed7899a458e51351d604fc48a1943 translatedAt=2026-11-09T08:52:17.362Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -188,7 +188,7 @@ try {
     testNapi.createBigintWords());
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiCreateValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_create_bigint_words error: %{public}s', error.message);
   // ...
 }
 ```
@@ -253,7 +253,7 @@ try {
     JSON.stringify(testNapi.getValueBigintInt64t(bigInt)));
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiGetValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_value_bigint_int64 error: %{public}s', error.message);
   // ...
 }
 ```
@@ -313,7 +313,7 @@ try {
     JSON.stringify(testNapi.getValueBigintUint64t(bigUint)));
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiGetValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_value_bigint_uint64 error: %{public}s', error.message);
   // ...
 }
 ```
@@ -404,7 +404,7 @@ try {
     testNapi.getValueBigintWords(bigUint));
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiGetValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_value_bigint_words error: %{public}s', error.message);
   // ...
 }
 ```

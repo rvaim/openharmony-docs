@@ -38,7 +38,7 @@
                jsoncpp:    //  放置jsoncpp关联三方库的文件夹
            - types:
                libentry:
-                 - index.d.ts
+                 - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
@@ -188,7 +188,7 @@
 
    - onTrigger类型观察者：
 
-      编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义OnTrigger类型观察者相关方法：
+      编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义onTrigger类型观察者相关方法：
 
       <!-- @[AppFreezeWarning_OnTrigger](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
       
@@ -216,7 +216,7 @@
               auto peerBindSize = eventInfo["peer_binder"].size();
               auto threadSize = eventInfo["threads"].size();
               auto memory = writer.write(eventInfo["memory"]);
-              auto process_life_time = eventInfo["process_life_time"].asString();
+              auto process_life_time = eventInfo["process_life_time"].asInt();
               OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent eventInfo.params.time=%{public}lld", time);
               OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent eventInfo.params.foreground=%{public}d", foreground);
               OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent eventInfo.params.app_running_unique_id=%{public}s",
@@ -242,8 +242,8 @@
                   threadSize);
               OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent eventInfo.params.memory=%{public}s",
                   memory.c_str());
-              OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent eventInfo.params.process_life_time=%{public}s",
-                  process_life_time.c_str());
+              OH_LOG_INFO(LogType::LOG_APP, "HiAppEvent eventInfo.params.process_life_time=%{public}d",
+                  process_life_time);
           }
       }
       
@@ -292,7 +292,7 @@
       }
       ```
 
-6. 将RegisterWatcher注册为ArkTS接口。
+6. 将RegisterAppFreezeWarningReceiveWatcher和RegisterAppFreezeWarningTriggerWatcher注册为ArkTS接口。
 
    编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，将RegisterAppFreezeWarningReceiveWatcher和RegisterAppFreezeWarningTriggerWatcher注册为ArkTS接口：
    
@@ -334,7 +334,7 @@
    testNapi.registerAppFreezeWarningTriggerWatcher();
    ```
 
-8. 编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，新增按钮触发冻屏告警事件。示例代码如下：
+8. 编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，新增按钮触发应用冻屏告警事件。示例代码如下：
 
    <!-- @[AppFreezeWarning_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    
@@ -373,7 +373,7 @@ HiAppEvent eventInfo.params.bundle_name=com.example.myapplication
 HiAppEvent eventInfo.params.process_name=com.example.myapplication
 HiAppEvent eventInfo.params.pid=1587
 HiAppEvent eventInfo.params.uid=20010043
-HiAppEvent eventInfo.params.exception={""message":"App main thread is not response!Main handler dump start time: 2026-04-23 20:19:28.903","name":"THREAD_BLOCK_3S"}
+HiAppEvent eventInfo.params.exception={"message":"App main thread is not response!Main handler dump start time: 2026-04-23 20:19:28.903","name":"THREAD_BLOCK_3S"}
 HiAppEvent eventInfo.params.hilog.size=6
 HiAppEvent eventInfo.params.event_handler.size=16
 HiAppEvent eventInfo.params.peer_binder.size=0
@@ -406,7 +406,7 @@ HiAppEvent eventInfo.params.process_life_time=18
    ``` C++
    static napi_value DestroyAppFreezeWarningWatcher(napi_env env, napi_callback_info info)
    {
-       // 销毁创建的观察者，并置systemEventWatcher为nullptr。
+       // 销毁创建的观察者，并置appFreezeWarningWatcherR和appFreezeWarningWatcherT为nullptr。
        OH_HiAppEvent_DestroyWatcher(appFreezeWarningWatcherR);
        OH_HiAppEvent_DestroyWatcher(appFreezeWarningWatcherT);
        appFreezeWarningWatcherR = nullptr;

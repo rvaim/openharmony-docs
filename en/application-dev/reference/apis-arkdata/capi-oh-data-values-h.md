@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7ef9b5061ca4cac695cf7b193861ba482e2c784a translatedAt=2026-09-04T02:43:28.373Z pushedAt=2026-09-09T09:11:03.640Z -->
+<!-- md-trans-meta sourceCommit=41a9dd3a6b60c25fa7d467f06465b564199b891b translatedAt=2026-12-15T12:34:04.146Z pushedAt=2026-12-16T07:52:36.439Z nl=1 -->
 
 ## Overview
 
@@ -80,6 +80,10 @@ Creates an [OH_Data_Values](capi-rdb-oh-data-values.md) instance to store multip
 | Type                                    | Description                                                        |
 | ---------------------------------------- | ------------------------------------------------------------ |
 | [OH_Data_Values](capi-rdb-oh-data-values.md) * | Pointer to the [OH_Data_Values](capi-rdb-oh-data-values.md) instance if the operation is successful; **nullptr** otherwise.<br>After use, you must call [OH_Values_Destroy](#oh_values_destroy) to free the memory. |
+
+**See also**
+
+[OH_Values_Destroy](capi-oh-data-values-h.md#oh_values_destroy)
 
 ### OH_Values_Destroy()
 
@@ -669,6 +673,10 @@ Obtains the assets from an **OH_Data_Values** instance.
 | ---- | ------------------------------------------------------------ |
 | int  | Returns an error code.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters are specified.<br>**RDB_E_DATA_TYPE_NULL** indicates the stored data is empty.<br>**RDB_E_TYPE_MISMATCH** indicates the data types do not match.|
 
+**See also**
+
+[OH_Values_GetAssetsCount](capi-oh-data-values-h.md#oh_values_getassetscount)
+
 ### OH_Values_GetFloatVectorCount()
 
 ```c
@@ -724,6 +732,10 @@ Obtains the float array from an **OH_Data_Values** instance.
 | Type| Description                                                        |
 | ---- | ------------------------------------------------------------ |
 | int  | Returns an error code.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters are specified.<br>**RDB_E_DATA_TYPE_NULL** indicates the stored data is empty.<br>**RDB_E_TYPE_MISMATCH** indicates the data types do not match.|
+
+**See also**
+
+[OH_Values_GetFloatVectorCount](capi-oh-data-values-h.md#oh_values_getfloatvectorcount)
 
 ### OH_Values_GetUnlimitedIntBand()
 
@@ -781,4 +793,8 @@ Obtains the unlimited integer from an **OH_Data_Values** instance.
 | Type| Description                                                        |
 | ---- | ------------------------------------------------------------ |
 | int  | Returns an error code.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters are specified.<br>**RDB_E_DATA_TYPE_NULL** indicates the stored data is empty.<br>**RDB_E_TYPE_MISMATCH** indicates the data types do not match.|
+
+**See also**
+
+[OH_Values_GetUnlimitedIntBand](capi-oh-data-values-h.md#oh_values_getunlimitedintband)
 

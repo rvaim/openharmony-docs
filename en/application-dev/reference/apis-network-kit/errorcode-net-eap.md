@@ -1,6 +1,6 @@
 # Extended Authentication Error Codes
 
-<!-- md-trans-meta sourceCommit=7b8b9d8ce742c4a1126ab4e1f2ad4f9170b54175 translatedAt=2026-09-23T01:44:39.256Z pushedAt=2026-09-24T06:00:14.166Z -->
+<!-- md-trans-meta sourceCommit=f703dd4e6d5a5972947664d68deba156b878bf33 translatedAt=2026-12-15T11:50:21.010Z pushedAt=2026-12-16T07:52:36.365Z nl=1 -->
 
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -138,7 +138,7 @@ The input **eapCode** is not within the valid value range.
 
 **Solution**
 
-The valid values of **eapCode** are **1**, **2**, **3**, and **4**.
+The valid values of **eapCode** are 1, 2, 3, 4, and 99. code=99 is used to customize or cancel customization of a non-standard EAP code.
 
 ## 33200008 Invalid eapType Value
 

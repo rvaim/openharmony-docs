@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=72b6bf3dfcf1f6e95afed9d4636166e890b11e73 translatedAt=2026-08-29T09:38:11.998Z pushedAt=2026-09-01T02:28:21.300Z -->
+<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-04T11:12:56.367Z pushedAt=2026-12-07T02:40:32.935Z nl=1 -->
 
 In the stage model, a window stage or window can use the [loadContent](arkts-apis-window-Window.md#loadcontent9) API to load pages, create a UI instance, and render page content to the associated window. Therefore, UI instances and windows are associated on a one-to-one basis. Some global UI APIs are executed in the context of certain UI instances. When calling these APIs, you must identify the UI context, and consequently UI instance, by tracing the call chain. If these APIs are called on a non-UI page or in some asynchronous callback not bound to the current UI context, the current UI context may fail to be identified, resulting in API execution errors.
 
@@ -143,7 +143,7 @@ struct Index {
         })
         .onWillShow(() => {
           // When the TabContent with id 'tab2' is shown, set the freeze state of the node with id 'tab1' to true.
-          // Change the width of the Column node in the tab1 node based on the state variable. Because tab1 is in frozen state, dirty state marking stops at the TabContent level, and no layout update will be triggered.
+          // Change the width of the Column node in the tab1 node based on the state variable. Because tab1 is in freeze state, dirty marking stops at the TabContent level, and no layout update will be triggered.
           this.getUIContext().freezeUINode('tab1', true);
           this.columnWidth1 = '50%';
           // Configure a delayed task.
@@ -440,7 +440,7 @@ Obtains the [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) col
 
 **Model restriction**: This API can be used only in the stage model.
 
-**System API**: This is a system API.
+**System API**: This is a system API. 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -470,7 +470,7 @@ This API is mainly used for optimization in memory-sensitive scenarios, such as 
 
 **Model restriction**: This API can be used only in the stage model.
 
-**System API**: This is a system API.
+**System API**: This is a system API. 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -504,6 +504,216 @@ struct ImageRecycleSample {
 }
 ```
 
+### createModalUIExtension
+
+createModalUIExtension(want: Want, options?: ModalUIExtensionOptions, callback?: ModalUIExtensionCallback): number
+
+Creates and displays a modal UIExtension. This API returns the result asynchronously through a callback. **sessionId** returned can be used to call [closeModalUIExtension](#closemodaluiextension) to close the modal UIExtension.
+
+The modal UIExtension created by this API is displayed as a modal pop-up layer. Its content runs in the process corresponding to the launched [UIExtensionAbility](../apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md), and the host application does not participate in its internal layout and rendering.
+
+If no [transition](arkui-ts/ts-transition-animation-component.md#transitioneffect10) effect is specified, the modal UIExtension is displayed without animation. If a transition is specified, the appear and disappear transition animations are played when the modal is displayed and closed, respectively.
+
+The launched ability must be a UI-enabled ability extension. For details about how to implement a UI-enabled ability extension, see [@ohos.app.ability.UIExtensionAbility (ExtensionAbility with UI)](../apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md).
+
+**Since**: 26.0.1
+
+**System API**: This is a system API.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name    | Type                                                         | Mandatory | Description                                                       |
+| ------- | ------------------------------------------------------------ | --------- | ---------------------------------------------------------- |
+| want      | [Want](../apis-ability-kit/js-apis-app-ability-want.md)  | Yes   | Want corresponding to the UIExtensionAbility to be launched.                     |
+| options   | [ModalUIExtensionOptions](#modaluiextensionoptions)        | No   | Creation options of the modal UIExtension, including the DPI follow policy, window mode follow policy, and transition effect. |
+| callback  | [ModalUIExtensionCallback](#modaluiextensioncallback)     | No   | Set of lifecycle callbacks of the modal UIExtension.                         |
+
+**Return value**
+
+| Type   | Description                                                         |
+| ------ | ------------------------------------------------------------ |
+| number | **sessionId** of the modal UIExtension. Value range: [0, +∞). A value of 0 indicates creation failure, and a value greater than 0 indicates creation success. This **sessionId** can be used to call [closeModalUIExtension](#closemodaluiextension) to close the modal UIExtension. |
+
+**Example**
+
+```ts
+import { ComponentContent, UIContext } from '@kit.ArkUI';
+import { Want } from '@kit.AbilityKit';
+
+@Entry
+@Component
+struct ModalUIExtensionExample {
+  @State windowModeStrategy: WindowModeFollowStrategy = WindowModeFollowStrategy.FOLLOW_HOST_WINDOW_MODE;
+  @State dpiFollowStrategy: DpiFollowStrategy = DpiFollowStrategy.FOLLOW_HOST_DPI;
+  @State sessionId: number = 0;
+  private uiContext: UIContext = this.getUIContext();
+  build() {
+    Column() {
+      Button('Create Modal UIExtension')
+        .onClick(() => {
+          const want: Want = {
+            bundleName: 'com.example.modalprovider',
+            abilityName: 'ModalUIExtensionAbility',
+            parameters: {
+              'ability.want.params.uiExtensionType': 'sys/commonUI'
+            }
+          };
+          // Create and display the modal UIExtension.
+          this.sessionId = this.uiContext.createModalUIExtension(
+            want,
+            {
+              transition: TransitionEffect.SLIDE.animation({ duration: 5000, curve: Curve.LinearOutSlowIn }),
+              dpiFollowStrategy: this.dpiFollowStrategy,
+              windowModeFollowStrategy: this.windowModeStrategy
+            },
+            {
+              onRemoteReady: (proxy) => {
+                console.info('UIExtension onRemoteReady');
+              },
+              onReceive: () => {
+                console.info('UIExtension onReceive');
+              },
+              onError: (error) => {
+                console.info('UIExtension onReceive');
+              },
+              onTerminated: (info) => {
+                console.info('UIExtension onTerminated');
+                this.uiContext.closeModalUIExtension(this.sessionId);
+              },
+              onDrawReady: () => {
+                console.info('UIExtension onDrawReady');
+              },
+            });
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+### closeModalUIExtension
+
+closeModalUIExtension(sessionId: number): void
+
+Closes the modal UIExtension.
+
+If a [transition](arkui-ts/ts-transition-animation-component.md#transitioneffect10) effect is specified when the modal UIExtension is created, the disappear transition animation is played first upon closure, and the UIExtension is closed after the animation ends. An invalid, already closed, or currently closing modal UIExtension specified by **sessionId** is silently ignored.
+
+**Since**: 26.0.1
+
+**System API**: This is a system API.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name      | Type   | Mandatory | Description                                                                 |
+| --------- | ------ | --------- | --------------------------------------------------------------------------- |
+| sessionId | number | Yes       | **sessionId** returned by [createModalUIExtension](#createmodaluiextension). Value range: [0, +∞). A value of 0 indicates creation failure, and a value greater than 0 indicates creation success. |
+
+**Example**
+
+```ts
+import { ComponentContent, UIContext } from '@kit.ArkUI';
+import { Want } from '@kit.AbilityKit';
+
+@Entry
+@Component
+struct ModalUIExtensionExample {
+  @State windowModeStrategy: WindowModeFollowStrategy = WindowModeFollowStrategy.FOLLOW_HOST_WINDOW_MODE;
+  @State dpiFollowStrategy: DpiFollowStrategy = DpiFollowStrategy.FOLLOW_HOST_DPI;
+  @State sessionId: number = 0;
+  private uiContext: UIContext = this.getUIContext();
+  build() {
+    Column() {
+      Button('Create Modal UIExtension')
+        .onClick(() => {
+          const want: Want = {
+            bundleName: 'com.example.modalprovider',
+            abilityName: 'ModalUIExtensionAbility',
+            parameters: {
+              'ability.want.params.uiExtensionType': 'sys/commonUI'
+            }
+          };
+          this.sessionId = this.uiContext.createModalUIExtension(
+            want,
+            {
+              transition: TransitionEffect.SLIDE.animation({ duration: 5000, curve: Curve.LinearOutSlowIn }),
+              dpiFollowStrategy: this.dpiFollowStrategy,
+              windowModeFollowStrategy: this.windowModeStrategy
+            },
+            {
+              onRemoteReady: (proxy) => {
+                console.info('UIExtension onRemoteReady');
+              },
+              onReceive: () => {
+                console.info('UIExtension onReceive');
+              },
+              onError: (error) => {
+                console.info('UIExtension onReceive');
+              },
+              onTerminated: (info) => {
+                console.info('UIExtension onTerminated');
+                // Close the modal UIExtension.
+                this.uiContext.closeModalUIExtension(this.sessionId);
+              },
+              onDrawReady: () => {
+                console.info('UIExtension onDrawReady');
+              },
+            });
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+## ModalUIExtensionOptions
+
+Options for creating a modal UIExtension.
+
+**Since**: 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name                    | Type                                                           | Read-Only | Optional | Description                                                   |
+| ----------------------- | -------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------ |
+| dpiFollowStrategy       | [DpiFollowStrategy](arkui-ts/ts-container-ui-extension-component-sys.md#dpifollowstrategy12) | No   | Yes   | DPI follow policy.</br>Default value: **DpiFollowStrategy.FOLLOW_HOST_DPI** |
+| windowModeFollowStrategy | [WindowModeFollowStrategy](arkui-ts/ts-container-ui-extension-component-sys.md#windowmodefollowstrategy18) | No | Yes | Window mode follow policy.</br>Default value: **WindowModeFollowStrategy.FOLLOW_HOST_WINDOW_MODE** |
+| transition              | [TransitionEffect](arkui-ts/ts-transition-animation-component.md#transitioneffect10) | No   | Yes   | Transition animation effect played when the modal UIExtension is displayed and closed.</br>Default value: **TransitionEffect.IDENTITY** (no animation) |
+
+## ModalUIExtensionCallback
+
+Collection of lifecycle callbacks for a modal UIExtension.
+
+**Since**: 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name          | Type                                                         | Read-Only | Optional | Description                                                         |
+| ------------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
+| onRemoteReady | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[UIExtensionProxy](arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy)&gt; | No | Yes | Callback invoked after the UIExtensionAbility is connected. The callback parameter is a [UIExtensionProxy](arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy) instance, through which data can be sent to the launched ability. |
+| onReceive     | [ReceiveCallback](arkui-ts/ts-container-ui-extension-component-sys.md#receivecallback18) | No   | Yes   | Callback invoked when data sent by the launched ability is received.                  |
+| onError       | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | No   | Yes   | Callback invoked when an exception occurs during the running of the launched ability extension. The error information can be obtained through **code**, **name**, and **message** in the callback parameter. For details about the service error codes, see [UIExtension Error Codes](errorcode-uiextension.md). |
+| onTerminated  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[TerminationInfo](arkui-ts/ts-container-ui-extension-component-sys.md#terminationinfo12)&gt; | No | Yes | Callback invoked when the launched UIExtensionAbility exits normally by calling [terminateSelfWithResult](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult) or [terminateSelf](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself). |
+| onDrawReady   | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;void&gt; | No   | Yes   | Callback invoked when the launched UIExtensionAbility draws the first frame.           |
+
 ## ComponentSnapshot<sup>12+</sup>
 
 In the following API examples, you must first use [getComponentSnapshot()](arkts-apis-uicontext-uicontext.md#getcomponentsnapshot12) in **UIContext** to obtain a **ComponentSnapshot** instance, and then call the APIs using the obtained instance.
@@ -511,7 +721,7 @@ In the following API examples, you must first use [getComponentSnapshot()](arkts
 Transformation properties such as scaling, translation, and rotation only apply to the child components of the target component. Applying these transformation properties directly to the target component itself has no effect; the snapshot will still display the component as it appears before any transformations are applied.
 
 ### getWithRange<sup>20+</sup>
-getWithRange(start: NodeIdentity, end: NodeIdentity, isStartRect: boolean, options?: componentSnapshot.SnapshotOptions): Promise<image.PixelMap>;
+getWithRange(start: NodeIdentity, end: NodeIdentity, isStartRect: boolean, options?: componentSnapshot.SnapshotOptions): Promise\<image.PixelMap\>;
 
 Captures a snapshot of the area between two specified components. This API uses a promise to return the result.
 
@@ -538,7 +748,7 @@ Captures a snapshot of the area between two specified components. This API uses 
 | -------- | -------- |
 | image.[PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | Result of the snapshot.|
 
-**Error codes**
+**Error codes** 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md), [Snapshot Error Codes](errorcode-snapshot.md), and [API Call Error Codes](errorcode-internal.md).
 
@@ -548,7 +758,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 100001 | Invalid ID detected. |
 | 160003 | Unsupported color space or dynamic range mode in snapshot options.<br>Applicable versions: 23+ |
 
-**Example**
+**Example** 
 
 ```ts
 import { image } from '@kit.ImageKit';
@@ -623,5 +833,3 @@ struct SnapshotExample {
 ```
 
 ![en-us_image_getWithRange](figures/image-getWithRange.gif)
-
-<!--no_check-->

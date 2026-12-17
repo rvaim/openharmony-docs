@@ -1,11 +1,12 @@
-# Using startAbilityByType to Start a Financial Application
+# Launching Finance Apps (startAbilityByType)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
 <!--Owner: @liusu23-->
 <!--Designer: @xukeke-->
-<!--Tester: @lusq-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @hid12719688-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=ece90ed9dc06c38e9bc9bbe4ab084809da89e1fb translatedAt=2026-12-09T08:13:57.257Z pushedAt=2026-12-11T01:43:31.345Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of financial applications.
 
@@ -19,7 +20,7 @@ If the **type** field in **startAbilityByType** is set to **finance**, **wantPar
 | bankCardNo      | string                                               | No | Bank card number.|
 
 ## Developing a Caller Application
-1. Import the module.
+1. Import the module. 
     ```ts
     import { common } from '@kit.AbilityKit';
     ```
@@ -83,7 +84,7 @@ If the **type** field in **startAbilityByType** is set to **finance**, **wantPar
         | CreditCardRepayment      | The application supports credit card repayment.   |
    2. Set **scheme**, **host**, **port**, and **path** or **pathStartWith** to match the URIs in Want to distinguish different features.
 
-    ```json
+    ```json5
     {
       "abilities": [
           {

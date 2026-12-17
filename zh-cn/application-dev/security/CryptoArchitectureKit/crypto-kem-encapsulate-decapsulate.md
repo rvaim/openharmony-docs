@@ -29,7 +29,7 @@ ML-KEM（Module-Lattice-Based Key-Encapsulation Mechanism）是一种基于格�
 
 3. 调用[Kem.encapsulate()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#encapsulate)，基于传入的公钥（KeyPair.pubKey）进行密钥封装，返回封装结果（[KemEncapResult](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#kemencapresult)）。
 
-   [KemEncapResult](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#kemencapresult)包含sharedSecret（共享密钥）和wrappedKey（封装密钥）。封装方保留sharedSecret，将wrappedKey发送给解封装方。ikme参数传入null时，由算法库内部随机生成临时密钥。
+   [KemEncapResult](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#kemencapresult)包含sharedSecret（共享密钥）和wrappedKey（封装密钥）。封装方保留sharedSecret，将wrappedKey发送给解封装方。ikme参数传入null时，由算法库内部随机生成随机数种子。
 
 **解封装**
 

@@ -176,6 +176,21 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | count           | number | 否   | 否   | 短信条数。单条短信容量固定为140字节，可容纳的字符数因编码方式而异：UCS-2编码下为70个字符（如中文），GSM-7编码下为160个字符（如英文）；内容超出单条容量时拆分为多个分段，每个分段计为一条。        |
 | content         | string | 否   | 否   | 短信内容。单条短信长度无限制。    |
 
+## NetworkInterfaceState
+
+网络接口状态。该类型目前在[networkManager.getNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagergetnetworkinterfacestate)接口中作为返回值使用，在[EnterpriseAdminExtensionAbility.onNetworkInterfaceStateChange](./js-apis-EnterpriseAdminExtensionAbility.md#onnetworkinterfacestatechange)接口中作为回调入参使用。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 值   | 说明                           |
+| ---- | ---- | ------------------------------ |
+| UP   | 0    | 网络接口已启动且处于活动状态。 |
+| DOWN | 1    | 网络接口已关闭且处于非活动状态。 |
+
 ## SlotType
 
 通知类型的枚举。

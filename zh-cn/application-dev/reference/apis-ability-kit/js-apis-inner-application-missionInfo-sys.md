@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-表示任务的详细信息，包含任务ID、运行状态、创建或更新时间等，适用于系统任务管理场景中查询和管理任务状态。可以通过[getMissionInfo](js-apis-app-ability-missionManager-sys.md#missionmanagergetmissioninfo)获取。
+表示任务的详细信息，包含任务ID、运行状态、创建或更新时间等，适用于系统任务管理场景中查询和管理任务状态。可以通过[getMissionInfo()](js-apis-app-ability-missionManager-sys.md#missionmanagergetmissioninfo)获取。
 
 > **说明：**
 > 

@@ -4838,6 +4838,61 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 }
 ```
 
+### getLivePhoto4dCapability
+
+getLivePhoto4dCapability(bundleName: string): Promise\<LivePhoto4dCapability>
+
+获取指定应用对视频部分超过4s的动态照片的适配情况。
+
+**起始版本：** 26.1.0
+
+​**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.READ_IMAGEVIDEO
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名  | 类型    | 必填 | 说明                       |
+| ------- | ------- | ---- | -------------------------- |
+| bundleName | string | 是   | 指定的应用包名。|
+
+**返回值：**
+
+| 类型                                    | 说明              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;[LivePhoto4dCapability](#livephoto4dcapability)&gt; | Promise对象，返回指定应用对视频部分超过4s的动态照片的适配情况，可通过`isGlobalActive`与`supportedLivePhoto4d`字段读取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The bundleName is invalid, such as null, undefined and empty.|
+| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: <br>1. Database corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out. |
+
+**示例：**
+
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  try {
+    let bundleName = "com.test.example";
+    let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
+    console.info(`getLivePhoto4dCapability isGlobalActive: ${capability.isGlobalActive}, supportedLivePhoto4d: ${capability.supportedLivePhoto4d}`);
+  } catch (error) {
+    console.error(`failed to getLivePhoto4dCapability error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
 ### setPreferredCompatibleMode
 
 setPreferredCompatibleMode(bundleName: string, compatibleMode: PreferredCompatibleMode): Promise\<void>
@@ -6940,6 +6995,70 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
     let photoAsset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
     await photoAsset.createTemporaryCompatibleDuplicate();
+  } catch (err) {
+    console.error(`createTemporaryCompatibleDuplicatePromiseDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### createTemporaryCompatibleDuplicate
+
+createTemporaryCompatibleDuplicate(compatibleConfig: TemporaryCompatibleConfig): Promise&lt;void&gt;
+
+当三方应用不支持HEIF/HEIC图片编码格式、高像素图片、以及视频部分超过4s的动态照片时，通过该接口进行转码产生一份应用支持的兼容副本。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.WRITE_IMAGEVIDEO
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名        | 类型      | 必填   | 说明                                 |
+| ---------- | ------- | ---- | ---------------------------------- |
+| compatibleConfig | [TemporaryCompatibleConfig](#temporarycompatibleconfig) | 是    | 创建兼容副本时的配置信息。 |
+
+**返回值：**
+
+| 类型                                    | 说明              |
+| --------------------------------------- | ----------------- |
+|Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151    | Scene parameters validate failed, possible causes:<br>1. The original file does not exist locally in PhotoAsset.<br>2. The original file format is not within the supported range.<br>3. The original file is a temporary file or is being edited.<br>4. This operation is not supported for assets in shared albums. |
+| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes:<br>1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**示例：**
+
+```ts
+import { dataSharePredicates } from '@kit.ArkData';
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  try {
+    console.info('createTemporaryCompatibleDuplicatePromiseDemo');
+    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+    let fetchOptions: photoAccessHelper.FetchOptions = {
+      fetchColumns: [],
+      predicates: predicates
+    };
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
+    let config: photoAccessHelper.TemporaryCompatibleConfig  = {
+      supportedLivePhoto4d: true,
+      assetCompatible: true
+    };
+    await photoAsset.createTemporaryCompatibleDuplicate(config);
   } catch (err) {
     console.error(`createTemporaryCompatibleDuplicatePromiseDemo failed with error: ${err.code}, ${err.message}`);
   }
@@ -11438,6 +11557,8 @@ dismiss(): void
 
 删除合影相册。
 
+从API版本26.1.0开始，支持删除人和宠物合影相册、宠物和宠物合影相册。
+
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -14887,6 +15008,40 @@ async function example(context: Context) {
 | resultUri | string | 是 | 否 | 操作结果对应的资产URI。操作失败时为空字符串。 |
 | isSuccess | boolean | 是 | 否 | 操作是否成功。true表示成功，false表示失败，失败时resultUri为空字符串。 |
 
+## LivePhoto4dCapability
+
+应用对视频部分超过4s的动态照片的适配情况。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| isGlobalActive | boolean | 否 | 否 | 视频部分超过4s的动态照片的兼容副本生成方式。true表示按应用维度生成兼容副本，false表示按场景维度生成兼容副本。<br>- true：同一个应用的不同场景复用相同的兼容副本。当某个场景触发转码时，只要该应用已生成过兼容副本，就可以直接使用，不再重新生成。<br>- false：同一个应用的不同场景需要不同的兼容副本。当某个场景触发转码时，先判断已有的兼容副本是否完全匹配该场景，完全匹配则直接使用，不完全匹配则重新生成。 |
+| supportedLivePhoto4d | boolean | 否 | 否 | 标记应用是否支持视频部分超过4s的动态照片。true表示支持，不需要截断；false表示不支持，需要转码截断。 |
+
+## TemporaryCompatibleConfig
+
+生成转码兼容文件时的配置。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| assetCompatible | boolean | 否 | 否 |  生成兼容副本时HEIF是否需要转码。true表示需要转码，false表示无需转码。 |
+| supportedLivePhoto4d | boolean | 否 | 否 | 生成兼容副本时视频部分超过4s的动态照片是否需要转码。true表示需要转码，即应用不支持该能力；false表示无需转码，即应用支持该能力。 |
+
 ## Progress
 
 复制操作的进度信息。
@@ -15181,6 +15336,7 @@ try {
 | SIMILARITY\_CLEANING\_TOOL\_TYPE        | 12 | 图库相似清理场景类型。    |
 | EDIT\_RECOMMENDATION\_TOOL\_TYPE        | 13 | 图库主动推荐场景类型。    |
 | AI\_SEARCH\_TOOL\_TYPE        | 14 | 图库智慧搜索场景类型。    |
+| PET\_ORIENTATION\_TOOL\_TYPE        | 15 | 宠物脸部朝向检测类型。用于检测资产中宠物脸部的朝向，检测结果可用于获取宠物脸部正面朝向的图片资产。<br>**起始版本：** 26.1.0    |
 
 ## AnalysisConfig<sup>24+</sup>
 

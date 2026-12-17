@@ -2,10 +2,10 @@
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @oh_wangxk-->
-<!--Designer: @logn; @wulong158-->
-<!--Tester: @qinliwen0417-->
+<!--Designer: @wulong158-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=6cdd905d6b7ce4c352f929e5cee241a6049b1f5a translatedAt=2026-09-01T03:16:23.611Z pushedAt=2026-09-01T09:09:27.553Z -->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:18:54.264Z pushedAt=2026-12-07T03:42:35.650Z nl=1 -->
 
 The **Display** module provides APIs for managing displays, such as obtaining information about the default display, obtaining information about all displays, and listening for the addition and removal of displays.
 
@@ -95,7 +95,7 @@ Subscribes to privacy mode changes of this display. When there is a privacy wind
 | Name  | Type                                      | Mandatory| Description                                                   |
 | -------- |------------------------------------------| ---- | ------------------------------------------------------- |
 | type     | string                                   | Yes  | Event type. The value is fixed at **'privateModeChange'**, indicating that the privacy mode of the display is changed.|
-| callback | Callback&lt;boolean&gt; | Yes | Callback invoked when the screen privacy mode changes. The value **true** indicates that the screen changes from the non-privacy mode to privacy mode, and **false** indicates that the screen changes from the privacy mode to non-privacy mode. |
+| callback | Callback&lt;boolean&gt; | Yes | Callback invoked when the display privacy mode changes. The value **true** indicates that the display changes from the non-privacy mode to privacy mode, and **false** indicates that the display changes from the privacy mode to non-privacy mode. |
 
 **Error codes**
 
@@ -137,7 +137,7 @@ Unsubscribes from privacy mode changes of this display.
 | Name  | Type                                      | Mandatory| Description                                                   |
 | -------- |------------------------------------------| ---- | ------------------------------------------------------- |
 | type     | string                                   | Yes  | Event type. The value is fixed at **'privateModeChange'**, indicating that the privacy mode of the display is changed.|
-| callback | Callback&lt;boolean&gt; | No | Callback to unregister for the privacy mode change event. This parameter indicates whether the screen privacy mode changes. The value **true** indicates that the screen changes from the non-privacy mode to privacy mode, and **false** indicates that the screen changes from the privacy mode to non-privacy mode. If this parameter is not specified, all callbacks registered for the screen privacy mode change event are unregistered. |
+| callback | Callback&lt;boolean&gt; | No | Callback to unregister for the privacy mode change event. This parameter indicates whether the display privacy mode changes. The value **true** indicates that the display changes from the non-privacy mode to privacy mode, and **false** indicates that the display changes from the privacy mode to non-privacy mode. If this parameter is not specified, all callbacks registered for the display privacy mode change event are unregistered. |
 
 **Error codes**
 
@@ -168,7 +168,7 @@ Sets the display mode of the foldable device.
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior differences**: This API can be properly called on foldable phones. If it is called on other devices, it has no effect or error code 1400003 is returned.
+**Device behavior differences**: This API can be properly called on devices that support multiple display modes (the return value of [getAllDisplayPhysicalResolution](js-apis-display.md#displaygetalldisplayphysicalresolution12) contains all display modes supported by the device), but does not take effect or returns error code 1400003 on other devices.
 
 **Parameters**
 
@@ -209,7 +209,7 @@ Sets the display mode of the foldable device, with the reason for the change spe
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior differences**: This API can be properly called on foldable phones. If it is called on other devices, it has no effect or error code 1400003 is returned.
+**Device behavior differences**: This API can be properly called on devices that support multiple display modes (the return value of [getAllDisplayPhysicalResolution](js-apis-display.md#displaygetalldisplayphysicalresolution12) contains all display modes supported by the device), but does not take effect or returns error code 1400003 on other devices.
 
 **Parameters**
 

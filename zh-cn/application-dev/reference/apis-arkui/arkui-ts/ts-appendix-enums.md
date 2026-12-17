@@ -15,6 +15,8 @@
 
 ## AccessibilityHoverType<sup>12+</sup>
 
+无障碍悬浮事件的类型。
+
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。

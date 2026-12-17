@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=43b33a08f3ef9ff76bf9e40abd1b0727b6c6f270 translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9a5a11a998d0e34509fb6df0929684b9775cda3d translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
@@ -14,7 +14,7 @@
 ## Constraints
 
 - Before using the APIs of the **Environment** module, ensure that the device has SystemCapability.FileManagement.File.Environment.FolderObtain.
-- The APIs provided by the **Environment** module can be used to obtain the application sandbox paths of the user directories. To operate the related directory and its subdirectories, user authorization is required via a dialog box. For details, see [Requesting User Authorization](../security/AccessToken/request-user-authorization.md).
+- This API only returns the path of a public directory in the application sandbox. To access that directory or any of its subdirectories, ask the user to grant permission through a dialog. For details, see [Requesting User Authorization](../security/AccessToken/request-user-authorization.md).
 
 ## Available APIs
 

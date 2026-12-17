@@ -5,7 +5,7 @@
 <!--Designer: @Pawn_loading-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=6b8adedee020e63ac5386b46cae4ee92eb54d542 translatedAt=2026-10-31T07:14:37.034Z pushedAt=2026-11-02T07:19:09.189Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fc7ef5a6e4cca626f49878984a6ac781ea6ddf5b translatedAt=2026-12-11T08:03:43.794Z pushedAt=2026-12-11T08:12:18.507Z nl=1 -->
 
 ## Introduction
 
@@ -18,11 +18,11 @@ Privacy computation supports two types of protocols:
 
 A complete privacy computation consists of three steps:
 
-1. The initiator calls [genPrivacyTarget](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget) to generate a privacy target (an encrypted representation of the target element).
-2. The responder calls [privacySearch](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch) to perform a privacy search on the data set based on the privacy target and return the result ciphertext.
-3. The initiator calls [getSearchResult](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult) to decrypt the result ciphertext and obtain whether the target is matched and the associated value of the matching item.
+1. The initiator calls [genPrivacyTarget()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget) to generate a privacy target (an encrypted representation of the target element).
+2. The responder calls [privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch) to perform a privacy search on the dataset based on the privacy target and return the result ciphertext.
+3. The initiator calls [getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult) to decrypt the result ciphertext and obtain whether the target is matched and the associated value of the matching item.
 
-For the specific protocol development steps, see [Using the PSI Protocol for Private Set Intersection](privacy-computation-psi.md) and [Using the PIR Protocol for Private Information Retrieval](privacy-computation-pir.md).
+This capability is recommended for real-time scenarios. Avoid a long interval between generating the privacy target and decrypting the result ciphertext. For the specific protocol development steps, see [Using the PSI Protocol for Private Set Intersection](privacy-computation-psi.md) and [Using the PIR Protocol for Private Information Retrieval](privacy-computation-pir.md).
 
 ## Basic Concepts
 
@@ -49,6 +49,4 @@ Before developing privacy computing features, you need to understand the followi
 Before using the privacy computing capabilities, ensure that the following environment requirements are met:
  
 - Device: a device running OpenHarmony API version 26.0.1 or later.
-- System capability: the device must support `SystemCapability.Security.Asset`. You can use [canIUse](../../reference/common/js-apis-syscap.md#caniuse) to check whether this SysCap is available.
-
-<!--no_check-->
+- System capability: the device must support `SystemCapability.Security.Asset`. You can use [canIUse()](../../reference/common/js-apis-syscap.md#caniuse) to check whether this SysCap is available.

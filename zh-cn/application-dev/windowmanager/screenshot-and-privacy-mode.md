@@ -47,7 +47,7 @@
 
 ## 窗口截图
 
-窗口截图主要提供单窗口截图、多窗口截图。通过对应监听能力可以在窗口截图时，接收到截图监听回调。
+窗口截图主要提供单窗口截图、多窗口截图。通过[on('screenshot')](../reference/apis-arkui/arkts-apis-window-Window.md#onscreenshot9)接口能力可以在窗口截图时，接收到截图监听回调。
 
 ### 单窗口截图
 可通过调用[snapshot()](../reference/apis-arkui/arkts-apis-window-Window.md#snapshot9-1)/[snapshotSync()](../reference/apis-arkui/arkts-apis-window-Window.md#snapshotsync20)接口对当前窗口进行截图。  
@@ -169,7 +169,7 @@
   
       try {
         const pixelMap = await this.currentWindow!.snapshot();
-        await this.updatePreview(pixelMap, 'window.snapshot');
+        this.updatePreview(pixelMap, 'window.snapshot');
       } catch (err) {
         this.statusText = `window.snapshot failed: ${JSON.stringify(err)}`;
         this.appendLog(this.statusText);
@@ -201,7 +201,7 @@
   
       try {
         const pixelMap = await this.currentWindow!.snapshotIgnorePrivacy();
-        await this.updatePreview(pixelMap, 'window.snapshotIgnorePrivacy');
+        this.updatePreview(pixelMap, 'window.snapshotIgnorePrivacy');
       } catch (err) {
         this.statusText = `window.snapshotIgnorePrivacy failed: ${JSON.stringify(err)}`;
         this.appendLog(this.statusText);
@@ -333,7 +333,7 @@
           return;
         }
   
-        await this.updatePreview(pixelMap, 'window.getMainWindowSnapshot');
+        this.updatePreview(pixelMap, 'window.getMainWindowSnapshot');
       } catch (err) {
         this.appendLog(`getMainWindowSnapshot failed: ${JSON.stringify(err)}`);
       }
@@ -449,7 +449,7 @@ struct Index {
         return;
       }
 
-      await this.updatePreview(pixelMap, 'window.getMainWindowSnapshot');
+      this.updatePreview(pixelMap, 'window.getMainWindowSnapshot');
     } catch (err) {
       this.appendLog(`getMainWindowSnapshot failed: ${JSON.stringify(err)}`);
     }
@@ -459,7 +459,7 @@ struct Index {
     try {
       const result = await screenshot.pick();
       this.pickRectText = `left=${result.pickRect.left}, top=${result.pickRect.top}, width=${result.pickRect.width}, height=${result.pickRect.height}`;
-      await this.updatePreview(result.pixelMap, 'screenshot.pick');
+      this.updatePreview(result.pixelMap, 'screenshot.pick');
     } catch (err) {
       this.statusText = `screenshot.pick failed: ${JSON.stringify(err)}`;
       hilog.error(DOMAIN, 'screenshotSample', this.statusText);
@@ -481,7 +481,7 @@ struct Index {
       }
 
       const pixelMap = await screenshot.capture({ displayId });
-      await this.updatePreview(pixelMap, `screenshot.capture(displayId=${displayId})`);
+      this.updatePreview(pixelMap, `screenshot.capture(displayId=${displayId})`);
     } catch (err) {
       this.statusText = `screenshot.capture failed: ${JSON.stringify(err)}`;
       hilog.error(DOMAIN, 'screenshotSample', this.statusText);
