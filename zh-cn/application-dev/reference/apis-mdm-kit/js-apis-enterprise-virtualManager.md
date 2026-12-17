@@ -192,7 +192,7 @@ try {
 
 addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-添加虚拟设备内的应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。例如，企业可将必要的应用添加至运行禁止名单，禁止其运行，保障企业设备管理的安全。
+将应用添加至指定用户的应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。例如，企业可将必要的应用添加至运行禁止名单，禁止其运行，保障企业设备管理的安全。
 
 > **说明：**
 >
@@ -250,10 +250,6 @@ try {
 removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 将应用从指定用户下的应用运行禁止名单中移除。移除后，该应用将允许在指定用户下运行。可移除的应用运行禁止名单由[addDisallowedRunningApps](#virtualmanageradddisallowedrunningapps)配置。
-
-> **说明：**
->
-> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **起始版本：** 26.1.0
 
@@ -346,14 +342,6 @@ let accountId: number = 100;
 try {
   let result: Array<string> = virtualManager.getDisallowedRunningApps(accountId, common.QueryPolicy.SELF);
   console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(result)}`);
-} catch (err) {
-  console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
-}
-
-let accountId = 100;
-try {
-  let apps: Array<string> = virtualManager.getDisallowedRunningApps(accountId);
-  console.info(`Succeeded in getting the running blocklist. Applications: ${JSON.stringify(apps)}`);
 } catch (err) {
   console.error(`Failed to get the running blocklist. Code: ${err.code}, message: ${err.message}`);
 }
