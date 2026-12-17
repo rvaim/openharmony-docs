@@ -35,7 +35,7 @@
 | [InputMethod_CommandValueType](#inputmethod_commandvaluetype) | InputMethod_CommandValueType | 表示输入法扩展功能的私有数据类型。该类型定义了InputMethod_PrivateCommand中value的数据类型，用于支持输入法应用与客户端之间的私有参数传递。 |
 | [InputMethod_ErrorCode](#inputmethod_errorcode) | InputMethod_ErrorCode | 输入法错误码。该类型定义了输入法框架中可能出现的错误码，涵盖了参数检查失败、包管理异常、输入法应用异常、输入框客户端异常等各种错误场景。开发者应根据具体的错误码判断错误类型并采取相应的错误处理措施。详细错误处理说明请参见[输入法框架错误码](errorcode-inputmethod-framework.md)。 |
 | [InputMethod_RequestKeyboardReason](#inputmethod_requestkeyboardreason) | InputMethod_RequestKeyboardReason | 表示请求键盘输入的原因。用于区分不同的键盘触发场景，以便输入法进行针对性适配。 |
-| [InputMethod_InputCapabilityType](#inputmethod_inputcapabilitytype) | InputMethod_InputCapabilityType | 系统输入能力类型。用于OH_InputMethod_InputMethodProxy_RequestSystemInputCapability指定请求的系统输入能力类型。 |
+| [OH_InputMethod_InputCapabilityType](#oh_inputmethod_inputcapabilitytype) | OH_InputMethod_InputCapabilityType | 系统输入能力类型。用于OH_InputMethod_InputMethodProxy_RequestSystemInputCapability指定请求的系统输入能力类型。 |
 
 ## 枚举类型说明
 
@@ -248,7 +248,7 @@ enum InputMethod_ErrorCode
 | IME_ERR_UNDEFINED = 1 | 未定义错误。可能是系统内部异常导致，建议检查系统日志并联系技术支持。该错误码表示输入法框架发生了无法归类到其他具体错误码的内部异常。 |
 | OH_INPUTMETHOD_ERR_PERMISSION_DENIED = 201 | 权限校验失败。<br>**起始版本：** 26.1.0 |
 | IME_ERR_PARAMCHECK = 401 | 参数检查失败。可能是参数类型、范围或格式不正确，请检查输入参数是否符合接口要求。该错误码在传入参数不符合接口规格（如参数类型错误、字符串长度超出限制等）时返回。 |
-| OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED = 801 | 当前设备不支持此接口。<br>**起始版本：** 26.1.0 |
+| OH_INPUTMETHOD_ERR_UNSUPPORTED = 801 | 当前设备不支持此接口。<br>**起始版本：** 26.1.0 |
 | IME_ERR_PACKAGEMANAGER = 12800001 | 包管理异常。可能是输入法应用未正确安装或包信息异常，请检查输入法应用状态并重新安装。该错误码在系统包管理服务无法正确获取输入法应用信息时返回。 |
 | IME_ERR_IMENGINE = 12800002 | 输入法应用异常。可能是输入法应用崩溃或未运行，建议重启输入法应用或切换到其他输入法。该错误码在输入法引擎无法正常工作时返回。 |
 | IME_ERR_IMCLIENT = 12800003 | 输入框客户端异常。可能是输入框与输入法服务连接异常，请检查应用是否正确绑定输入法服务。该错误码在编辑框客户端与输入法服务之间的通信异常时返回。 |
@@ -257,9 +257,9 @@ enum InputMethod_ErrorCode
 | IME_ERR_SETTINGS = 12800007 | 输入法设置器异常。可能是输入法设置参数无效或权限不足，请检查设置参数和权限配置。该错误码在输入法设置服务无法正常处理配置变更时返回。 |
 | IME_ERR_IMMS = 12800008 | 输入法管理服务异常。可能是输入法管理服务未启动或异常终止，建议检查系统服务状态或重启输入法管理服务。该错误码在输入法管理服务（IMMS）无法正常工作时返回。 |
 | IME_ERR_DETACHED = 12800009 | 输入框未绑定。可能是输入框与输入法服务未建立连接，请调用绑定接口重新建立连接。该错误码在编辑框未通过OH_InputMethodController_Attach绑定输入法服务时调用需要绑定关系的接口时返回。 |
-| OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求翻译输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。 |
+| OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。 |
 | OH_INPUTMETHOD_ERR_EDITABLE = 12800016 | 输入框处于非编辑态。输入框可能仍保持绑定，不能将此错误等同于已解绑。 |
-| OH_INPUTMETHOD_ERR_INPUT_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求翻译输入能力时，当前输入法未配置翻译子类型。 |
+| OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，当前输入法未配置对应子类型。 |
 | IME_ERR_WINDOW_NOT_EXIST = 12800030 | 指定窗口不存在。可能是传入的windowId对应的窗口已销毁、尚未创建或不属于当前用户，请确认窗口ID的有效性。<br>**起始版本：** 26.1.0 |
 | IME_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031 | 指定窗口不支持此操作。典型场景：同一应用进程存在多个窗口，无法唯一确定目标编辑对象。<br>**起始版本：** 26.1.0 |
 | IME_ERR_NULL_POINTER = 12802000 | 空指针异常。可能是传入的参数为空指针，请检查输入参数是否正确初始化。部分C API接口收到NULL指针参数时返回此错误码。开发者应在调用接口前确保所有指针参数均为非NULL。 |
@@ -290,22 +290,22 @@ enum InputMethod_RequestKeyboardReason
 | IME_REQUEST_REASON_TOUCH = 2 | 表示键盘请求是由触摸操作触发的。用户通过手指触摸输入框区域触发键盘弹出，输入法应用可针对触摸交互场景优化键盘行为（如提供更大的按键间距、适配触摸操作的键盘布局）。适用于移动设备的手指触摸交互场景。 |
 | IME_REQUEST_REASON_OTHER = 20 | 表示键盘请求是由其他原因触发的，包括但不限于：程序主动调用ShowKeyboard/ShowTextInput接口、焦点自动切换、配置变更触发等非直接用户交互场景。输入法应用可针对此类场景做特殊适配（如不弹出过渡动画、使用紧凑键盘布局）。 |
 
-### InputMethod_InputCapabilityType
+### OH_InputMethod_InputCapabilityType
 
 ```c
-enum InputMethod_InputCapabilityType
+enum OH_InputMethod_InputCapabilityType
 ```
 
 **描述**
 
 系统输入能力类型枚举，定义了可请求的系统输入能力类型。用于[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)指定请求的系统输入能力类型。
 
-用途：标识请求的系统输入能力类型（翻译输入能力），用于应用请求输入法切换到对应的输入模式。
+用途：标识请求的系统输入能力类型，用于应用请求输入法切换到对应的输入模式。
 
-取值建议：当需要请求输入法切换到翻译模式时使用IME_INPUT_CAPABILITY_TYPE_TRANSLATION。
+取值建议：当需要请求输入法切换到对应的输入模式时使用OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION。
 
 **起始版本：** 26.1.0
 
 | 枚举项 | 描述 |
 | -- | -- |
-| IME_INPUT_CAPABILITY_TYPE_TRANSLATION = 0 | 翻译输入能力。用于请求输入法切换到翻译模式。当前输入法须为系统配置的默认输入法，否则请求将被拒绝并返回[OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME](#inputmethod_errorcode)错误码。 |
+| OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION = 0 | 系统输入能力。用于请求输入法切换到对应的输入模式。当前输入法须为系统配置的默认输入法，否则请求将被拒绝并返回[OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME](#inputmethod_errorcode)错误码。 |
