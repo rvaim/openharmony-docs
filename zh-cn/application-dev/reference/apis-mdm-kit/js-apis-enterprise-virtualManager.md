@@ -195,9 +195,17 @@ try {
 
 ## virtualManager.addAllowedInstallApps
 
-addAllowedInstallApps(packageNames: Array\<string>, accountId: number): void
+addAllowedInstallApps(packageNames: Array\<string\>, accountId: number): void
 
-将应用添加至指定用户下的安装允许名单。设置安装允许名单后，仅名单中的应用可被安装。例如，企业可仅将已批准的企业应用添加至安装允许名单，以确保企业设备上仅安装经授权的应用。
+将应用添加至指定用户的应用安装允许名单。添加后，名单立即生效，只有名单中的应用可以被安装。例如，企业可将已批准的企业应用添加至安装允许名单，以确保企业设备仅安装经授权的应用。
+
+可通过[getAllowedInstallApps()](#virtualmanagergetallowedinstallapps)查询当前安装允许名单，通过[removeAllowedInstallApps()](#virtualmanagerremoveallowedinstallapps)将应用从允许名单中移除。
+
+> **说明：**
+>
+> 单个用户下的名单总数不能超过200，该数量限制不区分MDM应用，即所有MDM应用为同一用户添加的名单总和的最大限制为200个。
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **起始版本：** 26.1.0
 
@@ -211,8 +219,8 @@ addAllowedInstallApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 待添加至安装允许名单的应用包名数组。 |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br>可通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口获取。 |
+| packageNames | Array\<string\> | 是 | 待添加至允许名单的应用包名数组。<br>取值范围：单次数组长度最大为200。 |
+| accountId | number | 是 | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码：**
 
@@ -246,9 +254,11 @@ try {
 
 ## virtualManager.removeAllowedInstallApps
 
-removeAllowedInstallApps(packageNames: Array\<string>, accountId: number): void
+removeAllowedInstallApps(packageNames: Array\<string\>, accountId: number): void
 
-将指定应用从指定用户下的安装允许名单中移除。
+将应用从指定用户的应用安装允许名单中移除。移除后，名单立即生效，应用将不再位于允许名单中。例如，当企业不再允许某些应用在指定用户下安装时，可将其从允许名单中移除。
+
+可通过[getAllowedInstallApps()](#virtualmanagergetallowedinstallapps)查询当前安装允许名单，通过[addAllowedInstallApps()](#virtualmanageraddallowedinstallapps)将应用添加至允许名单。
 
 **起始版本：** 26.1.0
 
@@ -262,8 +272,8 @@ removeAllowedInstallApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 待从安装允许名单中移除的应用包名数组。 |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br>可通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口获取。 |
+| packageNames | Array\<string\> | 是 | 待从允许名单中移除的应用包名数组。<br>取值范围：单次数组长度最大为200。 |
+| accountId | number | 是 | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码：**
 
@@ -296,9 +306,11 @@ try {
 
 ## virtualManager.getAllowedInstallApps
 
-getAllowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string>
+getAllowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string\>
 
-获取指定用户下的应用安装允许名单。
+获取指定用户的应用安装允许名单。例如，企业设备管理员可在下发安装允许策略前查询当前已设置的允许名单，以便确认策略状态或调整管控范围。
+
+通过[addAllowedInstallApps()](#virtualmanageraddallowedinstallapps)可将应用添加至安装允许名单，通过[removeAllowedInstallApps()](#virtualmanagerremoveallowedinstallapps)可将应用从允许名单中移除。
 
 **起始版本：** 26.1.0
 
@@ -312,14 +324,14 @@ getAllowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Arra
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br>可通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口获取。 |
-| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。未指定时默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，查询当前设备上所有设备管理应用设置的应用安装允许名单。 |
+| accountId | number | 是 | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的应用安装允许名单。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| Array\<string> | 指定用户下的应用安装允许名单。 |
+| Array\<string\> | 返回安装允许名单中的应用包名。 |
 
 **错误码：**
 
@@ -336,22 +348,30 @@ getAllowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Arra
 **示例：**
 
 ```ts
-import { virtualManager } from '@kit.MDMKit';
+import { virtualManager, common } from '@kit.MDMKit';
 
 let accountId: number = 100;
 try {
-  let apps: Array<string> = virtualManager.getAllowedInstallApps(accountId);
-  console.info(`Succeeded in getting the installation allowlist. Applications: ${JSON.stringify(apps)}`);
+  let apps: Array<string> = virtualManager.getAllowedInstallApps(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting allowed install apps, result: ${JSON.stringify(apps)}`);
 } catch (err) {
-  console.error(`Failed to get the installation allowlist. Code: ${err.code}, message: ${err.message}`);
+  console.error(`Failed to get allowed install apps. Code is ${err.code}, message is ${err.message}`);
 }
 ```
 
 ## virtualManager.addDisallowedInstallApps
 
-addDisallowedInstallApps(packageNames: Array\<string>, accountId: number): void
+addDisallowedInstallApps(packageNames: Array\<string\>, accountId: number): void
 
-将应用添加至指定用户下的安装禁止名单。添加后，名单中的应用不允许安装。例如，企业可将非企业应用或未授权应用添加至安装禁止名单，防止其在企业设备上安装。
+将应用添加至指定用户的应用安装禁止名单。添加后，名单立即生效，名单中的应用无法被安装。例如，企业可将非企业应用或未授权应用添加至安装禁止名单，防止其在企业设备上安装。
+
+可通过[getDisallowedInstallApps()](#virtualmanagergetdisallowedinstallapps)查询当前安装禁止名单，通过[removeDisallowedInstallApps()](#virtualmanagerremovedisallowedinstallapps)将应用从禁止名单中移除。
+
+> **说明：**
+>
+> 单个用户下的名单总数不能超过200，该数量限制不区分MDM应用，即所有MDM应用为同一用户添加的名单总和的最大限制为200个。
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
 
 **起始版本：** 26.1.0
 
@@ -365,8 +385,8 @@ addDisallowedInstallApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 待添加至安装禁止名单的应用包名数组。 |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br>可通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口获取。 |
+| packageNames | Array\<string\> | 是 | 待添加至禁止名单的应用包名数组。<br>取值范围：单次数组长度最大为200。 |
+| accountId | number | 是 | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码：**
 
@@ -400,9 +420,11 @@ try {
 
 ## virtualManager.removeDisallowedInstallApps
 
-removeDisallowedInstallApps(packageNames: Array\<string>, accountId: number): void
+removeDisallowedInstallApps(packageNames: Array\<string\>, accountId: number): void
 
-将应用从指定用户下的安装禁止名单中移除。移除后，应用可正常安装。
+将应用从指定用户的应用安装禁止名单中移除。移除后，名单立即生效，应用可正常安装。例如，当企业不再需要禁止某些应用安装时，可将其从禁止名单中移除。
+
+可通过[getDisallowedInstallApps()](#virtualmanagergetdisallowedinstallapps)查询当前安装禁止名单，通过[addDisallowedInstallApps()](#virtualmanageradddisallowedinstallapps)将应用添加至禁止名单。
 
 **起始版本：** 26.1.0
 
@@ -416,8 +438,8 @@ removeDisallowedInstallApps(packageNames: Array\<string>, accountId: number): vo
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 待从安装禁止名单中移除的应用包名数组。 |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br>可通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口获取。 |
+| packageNames | Array\<string\> | 是 | 待从禁止名单中移除的应用包名数组。<br>取值范围：单次数组长度最大为200。 |
+| accountId | number | 是 | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码：**
 
@@ -450,9 +472,11 @@ try {
 
 ## virtualManager.getDisallowedInstallApps
 
-getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string>
+getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string\>
 
-获取指定用户下的应用安装禁止名单。
+获取指定用户的应用安装禁止名单。例如，企业设备管理员可在下发安装禁止策略前查询当前已设置的禁止名单，以便确认策略状态或调整管控范围。
+
+通过[addDisallowedInstallApps()](#virtualmanageradddisallowedinstallapps)可将应用添加至安装禁止名单，通过[removeDisallowedInstallApps()](#virtualmanagerremovedisallowedinstallapps)可将应用从禁止名单中移除。
 
 **起始版本：** 26.1.0
 
@@ -466,14 +490,14 @@ getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br>可通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口获取。 |
-| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。未指定时默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，查询当前设备上所有设备管理应用设置的应用安装禁止名单。 |
+| accountId | number | 是 | 用户ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的应用安装禁止名单。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| Array\<string> | 指定用户下的应用安装禁止名单。 |
+| Array\<string\> | 返回安装禁止名单中的应用包名。 |
 
 **错误码：**
 
@@ -490,13 +514,13 @@ getDisallowedInstallApps(accountId: number, queryPolicy?: common.QueryPolicy): A
 **示例：**
 
 ```ts
-import { virtualManager } from '@kit.MDMKit';
+import { virtualManager, common } from '@kit.MDMKit';
 
 let accountId: number = 100;
 try {
-  let apps: Array<string> = virtualManager.getDisallowedInstallApps(accountId);
-  console.info(`Succeeded in getting the installation blocklist. Applications: ${JSON.stringify(apps)}`);
+  let apps: Array<string> = virtualManager.getDisallowedInstallApps(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting disallowed install apps, result: ${JSON.stringify(apps)}`);
 } catch (err) {
-  console.error(`Failed to get the installation blocklist. Code: ${err.code}, message: ${err.message}`);
+  console.error(`Failed to get disallowed install apps. Code is ${err.code}, message is ${err.message}`);
 }
 ```
