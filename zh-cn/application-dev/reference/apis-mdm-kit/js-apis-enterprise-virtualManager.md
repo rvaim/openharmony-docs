@@ -267,7 +267,7 @@ removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): vo
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。最大配置数量为200个。 |
+| packageNames | Array\<string> | 是 | 待从应用运行禁止名单中移除的应用包名数组。 |
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
