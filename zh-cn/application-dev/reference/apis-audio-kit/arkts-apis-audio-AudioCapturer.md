@@ -799,9 +799,15 @@ if (info.deviceDescriptors.length > 0) {
   console.info(`Info role: ${info.deviceDescriptors[0].deviceRole}`);
   console.info(`Info name: ${info.deviceDescriptors[0].name}`);
   console.info(`Info address: ${info.deviceDescriptors[0].address}`);
-  console.info(`Info samplerates: ${info.deviceDescriptors[0].sampleRates[0]}`);
-  console.info(`Info channelcounts: ${info.deviceDescriptors[0].channelCounts[0]}`);
-  console.info(`Info channelmask: ${info.deviceDescriptors[0].channelMasks[0]}`);
+  if (info.deviceDescriptors[0].sampleRates?.length) {
+    console.info(`Info samplerates: ${info.deviceDescriptors[0].sampleRates[0]}`);
+  }
+  if (info.deviceDescriptors[0].channelCounts?.length) {
+    console.info(`Info channelcounts: ${info.deviceDescriptors[0].channelCounts[0]}`);
+  }
+  if (info.deviceDescriptors[0].channelMasks?.length) {
+    console.info(`Info channelmask: ${info.deviceDescriptors[0].channelMasks[0]}`);
+  }
   if (info.deviceDescriptors[0].encodingTypes?.length) {
     console.info(`Device encodingTypes: ${info.deviceDescriptors[0].encodingTypes[0]}`);
   }

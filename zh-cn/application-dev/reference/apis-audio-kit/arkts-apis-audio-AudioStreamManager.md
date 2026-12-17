@@ -143,10 +143,8 @@ audioStreamManager.getCurrentAudioCapturerInfoArray((err: BusinessError, audioCa
     return;
   }
   console.info(`Succeeded in obtaining current audio capturer info array, count: ${audioCapturerChangeInfoArray.length}.`);
-  if (audioCapturerChangeInfoArray != null) {
-    for (let i = 0; i < audioCapturerChangeInfoArray.length; i++) {
-      console.info(`streamId for ${i} is: ${audioCapturerChangeInfoArray[i].streamId}`);
-    }
+  for (let i = 0; i < audioCapturerChangeInfoArray.length; i++) {
+    console.info(`streamId for ${i} is: ${audioCapturerChangeInfoArray[i].streamId}`);
   }
 });
 ```
