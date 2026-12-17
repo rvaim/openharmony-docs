@@ -190,7 +190,7 @@ int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_
 
 **描述**
 
-声明USB接口，申请USB接口的独占使用权。声明接口后，接口使用完毕时必须调用[OH_Usb_ReleaseInterface](#oh_usb_releaseinterface)释放接口，否则会导致接口资源无法释放。
+声明USB接口，申请USB接口的独占使用权。**注意**：声明接口后，接口使用完毕时必须调用[OH_Usb_ReleaseInterface](#oh_usb_releaseinterface)释放接口，否则会导致接口资源无法释放。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB
 
@@ -439,7 +439,7 @@ int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMa
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode) 调用接口成功。<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode) 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode) 连接USB DDK服务失败，请先调用[OH_Usb_Init](#oh_usb_init)完成初始化。<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode) 入参devMmap为空指针或*devMmap为空指针，请检查参数有效性。<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode) 内存映射失败或devMmap的内存分配失败，请检查内存大小和有效性。 |
+| int32_t | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode) 调用接口成功。<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode) 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode) 连接USB DDK服务失败，请先调用[OH_Usb_Init](#oh_usb_init)完成初始化。<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode) 入参devMmap为空指针，请检查参数有效性。<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode) 内存映射失败或devMmap的内存分配失败，请检查内存大小和有效性。 |
 
 ### OH_Usb_DestroyDeviceMemMap()
 
@@ -616,7 +616,7 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
 | 参数项 | 描述 |
 | -- | -- |
 | const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | 用于传输数据的管道，其中端点的方向须为OUT（写）。 |
-| uint8_t *buffer | 数据缓冲区，即设备内存映射缓冲区，须通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建。 |
+| uint8_t *buffer | 数据缓冲区，即设备内存缓冲区，须通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建。 |
 | uint32_t bufferSize | 缓冲区大小，单位：Byte，须与创建缓冲区时指定的size一致。 |
 | uint32_t offset | 缓冲区中数据的起始位置，单位：Byte。offset与writeLength之和不大于bufferSize。 |
 | uint32_t writeLength | 待使用的缓冲区长度，表示从offset位置开始写入的数据长度，单位：Byte。 |
@@ -648,7 +648,7 @@ UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe *pipe, uint8_t *buffer
 | 参数项 | 描述 |
 | -- | -- |
 | const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | 用于传输数据的管道，其中端点的方向须为IN（读）。 |
-| uint8_t *buffer | 数据缓冲区，即设备内存映射缓冲区，须通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建。 |
+| uint8_t *buffer | 数据缓冲区，即设备内存缓冲区，须通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建。 |
 | uint32_t bufferSize | 缓冲区大小，单位：Byte，须与创建缓冲区时指定的size一致。 |
 | uint32_t offset | 缓冲区中数据的起始位置，单位：Byte。offset与readLength之和不大于bufferSize。 |
 | uint32_t readLength | 待使用的缓冲区长度，表示从offset位置开始读取的数据长度，单位：Byte。 |

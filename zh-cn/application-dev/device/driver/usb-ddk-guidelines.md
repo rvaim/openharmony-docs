@@ -115,19 +115,10 @@ libusb_ndk.z.so
    // 初始化USB DDK
    int32_t ret = OH_Usb_Init();
    OH_LOG_INFO(LOG_APP, "OH_Usb_Init ret=:%{public}d\n", ret);
-   if (ret != USB_DDK_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_Usb_Init failed, ret=%{public}d", ret);
-       return false;
-   }
    // ...
-   // g_devHandle为设备ID（全局变量），通过OH_Usb_GetDevices获取
    struct UsbDeviceDescriptor devDesc;
    // 获取设备描述符
    ret = OH_Usb_GetDeviceDescriptor(g_devHandle, &devDesc);
-   if (ret != USB_DDK_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_Usb_GetDeviceDescriptor failed, ret=%{public}d", ret);
-       return false;
-   }
    ```
 
 2. 获取配置描述符及声明接口。
@@ -159,10 +150,6 @@ libusb_ndk.z.so
    g_interface = interface;
    // 占用接口，同时也会卸载内核键盘驱动
    ret = OH_Usb_ClaimInterface(g_devHandle, g_interface, &g_interfaceHandle);
-   if (ret != USB_DDK_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_Usb_ClaimInterface failed, ret=%{public}d", ret);
-       return false;
-   }
    ```
 
 3. 获取当前激活接口的备用设置及激活备用设置（可选）。
@@ -199,14 +186,10 @@ libusb_ndk.z.so
     struct UsbControlRequestSetup strDescSetup;
     strDescSetup.bmRequestType = 0x80;
     strDescSetup.bRequest = 0x06;
-    strDescSetup.wValue = (0x03 << BIT_EIGHT) | (iProduct); // desc Index，iProduct为设备描述符中的产品字符串索引（全局变量）
+    strDescSetup.wValue = (0x03 << BIT_EIGHT) | (iProduct); // desc Index
     strDescSetup.wIndex = 0x409;                    // language Id
     strDescSetup.wLength = len;
     auto ret = OH_Usb_SendControlReadRequest(g_interfaceHandle, &strDescSetup, UINT32_MAX, strDesc, &len);
-    if (ret != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_SendControlReadRequest failed, ret=%{public}d", ret);
-        return false;
-    }
     ```
 
 
@@ -218,16 +201,12 @@ libusb_ndk.z.so
     struct UsbControlRequestSetup strDescSetup;
     strDescSetup.bmRequestType = 0x21;
     strDescSetup.bRequest = 0x09;
-    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // 高字节0x03为Report Type，低字节0x02为Report ID
+    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // desc Index
     strDescSetup.wIndex = 0x0;
     strDescSetup.wLength = 0x02;
     uint8_t data[128] = {0x02, 0x02};
     uint32_t dataLen = 2;
     int32_t ret = OH_Usb_SendControlWriteRequest(g_interfaceHandle, &strDescSetup, timeout, data, dataLen);
-    if (ret != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_SendControlWriteRequest failed, ret=%{public}d", ret);
-        return false;
-    }
     ```
 
 5. 创建内存映射缓冲区及发送请求（可选）。
@@ -237,12 +216,8 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step5_1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    // 创建用于存放数据的缓冲区，bufferLen为期望的缓冲区大小（全局变量）
+    // 创建用于存放数据的缓冲区
     int32_t ret = OH_Usb_CreateDeviceMemMap(g_devHandle, bufferLen, &devMmap);
-    if (ret != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_CreateDeviceMemMap failed, ret=%{public}d", ret);
-        return false;
-    }
     ```
 
 
@@ -256,10 +231,6 @@ libusb_ndk.z.so
     // 读取手写板数据
     // 通过USB中断传输方式，读取键值
     ret = OH_Usb_SendPipeRequest(&pipe, devMmap);
-    if (ret != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_SendPipeRequest failed, ret=%{public}d", ret);
-        return false;
-    }
     ```
 
 6. 创建设备内存缓冲区（可选）。
@@ -271,12 +242,8 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step8](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    // 使用OH_Usb_CreateDeviceMemBuffer创建设备内存缓冲区，bufferSize为缓冲区大小（全局变量）
+    // 使用OH_Usb_CreateDeviceMemBuffer创建设备内存缓冲区
     UsbDdkErrCode ret = OH_Usb_CreateDeviceMemBuffer(g_devHandle, bufferSize, &g_devMemBuffer);
-    if (ret != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_CreateDeviceMemBuffer failed, ret=%{public}d", ret);
-        return false;
-    }
     ```
 
 7. 向USB设备的OUT端点写入数据（可选）。
@@ -289,15 +256,10 @@ libusb_ndk.z.so
     // 使用OH_Usb_WritePipe向OUT端点写入数据
     struct UsbRequestPipe pipe;
     pipe.interfaceHandle = g_interfaceHandle;
-    pipe.endpoint = g_dataEpOut; // OUT端点地址（全局变量）
-    pipe.timeout = PIPE_TIMEOUT_MS; // 管道超时时间（单位：毫秒）
+    pipe.endpoint = g_dataEpOut;
+    pipe.timeout = PIPE_TIMEOUT_MS;
     uint32_t transferredLength = 0;
-    // writeBuffer为设备内存缓冲区（全局变量），writeData为待写入的数据
-    UsbDdkErrCode errCode = OH_Usb_WritePipe(&pipe, writeBuffer, bufferSize, 0, sizeof(writeData), &transferredLength);
-    if (errCode != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_WritePipe failed, errCode=%{public}d", errCode);
-        return false;
-    }
+    errCode = OH_Usb_WritePipe(&pipe, writeBuffer, bufferSize, 0, sizeof(writeData), &transferredLength);
     ```
 
 8. 从USB设备读取数据（可选）。
@@ -313,11 +275,7 @@ libusb_ndk.z.so
     pipe.timeout = 4; // 中断传输超时时间，保持和手写板bInterval保持一致
     // 使用OH_Usb_ReadPipe读取手写板数据
     uint32_t transferredLength = 0;
-    UsbDdkErrCode ret = OH_Usb_ReadPipe(&pipe, g_devMemBuffer, bufferSize, 0, bufferSize, &transferredLength);
-    if (ret != USB_DDK_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "OH_Usb_ReadPipe failed, ret=%{public}d", ret);
-        return false;
-    }
+    ret = OH_Usb_ReadPipe(&pipe, g_devMemBuffer, bufferSize, 0, bufferSize, &transferredLength);
     ```
 
 9. 销毁设备内存缓冲区。
@@ -366,9 +324,9 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step7](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    constexpr size_t MAX_USB_DEVICE_NUM = 128;
+    constexpr size_t maxUsbDeviceNum = 128;
     struct Usb_DeviceArray deviceArray;
-    deviceArray.deviceIds = new uint64_t[MAX_USB_DEVICE_NUM];
+    deviceArray.deviceIds = new uint64_t[maxUsbDeviceNum];
     // 获取设备列表
     int32_t ret = OH_Usb_GetDevices(&deviceArray);
     if (ret != USB_DDK_SUCCESS) {
