@@ -2318,11 +2318,11 @@ onContextMenuShow(callback: Callback\<OnContextMenuShowEvent, boolean\>)
               console.info(TAG + "x coord = " + event.param.x());
               console.info(TAG + "link url = " + event.param.getLinkUrl());
               this.linkUrl = event.param.getLinkUrl();
+              this.showMenu = true;
+              this.offsetX = 0;
+              this.offsetY = Math.max(this.uiContext.px2vp(event?.param.y() ?? 0), 0);
+              console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
             }
-            console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
-            this.showMenu = true;
-            this.offsetX = 0;
-            this.offsetY = Math.max(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0, 0);
             return true;
           })
           .bindPopup(this.showMenu,
@@ -2526,7 +2526,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
             }
             this.showMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .onContextMenuUpdate((menuItemId, options) => {
@@ -2569,7 +2569,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
 
             this.showNewMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .bindPopup(this.showNewMenu,
