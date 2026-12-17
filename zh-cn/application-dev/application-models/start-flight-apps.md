@@ -3,7 +3,7 @@
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
 <!--Owner: @liusu23-->
-<!--Designer: @xukeke-->
+<!--Designer: @xiaoyisiayi-->
 <!--Tester: @lusq-->
 <!--Adviser: @HelloCrease-->
 
