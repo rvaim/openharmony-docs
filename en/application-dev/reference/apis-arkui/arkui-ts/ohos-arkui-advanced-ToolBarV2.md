@@ -46,8 +46,8 @@ Creates a toolbar.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-| Name                  | Type                                                              | Mandatory| Decorator              | Description                                                          |
-| -------------------- | ---------------------------------------------------------------- | -- |---------------------|--------------------------------------------------------------|
+| Name                  | Type                                                              | Mandatory | Decorator              | Description                                                          |
+| -------------------- | ---------------------------------------------------------------- | -- | ---------------------- | -------------------------------------------------------------- |
 | toolBarList          | [ToolBarV2Item](#toolbarv2item)\[]                               | Yes  | @Param<br/>@Require | List of toolbar child items. A maximum of 5 items are displayed; any excess items are collapsed into the "More" item.<br />**Atomic service API:** Since API version 18, this API supports use in atomic services.|
 | activatedIndex    | number                                                           | No  | @Param              | Index of the activated child item.<br />Default value: **-1**, indicating that no toolbar child item is in the activated state.<br />Value range: [-1, 4].<br />**Atomic service API:** Since API version 18, this API supports use in atomic services.|
 | dividerModifier | [DividerModifier](ts-universal-attributes-attribute-modifier.md#custom-modifier) | No  | @Param              | Attribute of the divider at the top of the toolbar. It can be used to set the divider height, color, and so on. After it is set, a divider of the specified style is displayed at the top of the toolbar.<br />Takes no effect by default.<br />**Atomic service API:** Since API version 18, this API supports use in atomic services.|

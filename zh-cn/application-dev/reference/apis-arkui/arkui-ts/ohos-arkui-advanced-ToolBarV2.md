@@ -46,7 +46,7 @@ ToolBarV2({toolBarList: ToolBarV2Item\[], activatedIndex?: number, dividerModifi
 **设备行为差异：** 该接口在Wearable设备上使用时，应用程序运行异常，异常信息中提示接口未定义，在其他设备中可正常调用。
 
 | 名称                   | 类型                                                               | 必填 | 装饰器类型               | 说明                                                           |
-| -------------------- | ---------------------------------------------------------------- | -- |---------------------|--------------------------------------------------------------|
+| -------------------- | ---------------------------------------------------------------- | -- | ------------------------ | -------------------------------------------------------------- |
 | toolBarList          | [ToolBarV2Item](#toolbarv2item)\[]                               | 是  | @Param<br/>@Require | 工具栏子项列表，最多显示5个子项，超过则收纳至"更多"子项中。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | activatedIndex    | number                                                           | 否  | @Param              | 被激活的子项索引。<br />仅用于[ToolBarV2Item](#toolbarv2item)组成的普通工具栏，对子项为[AdvancedToolBarV2Item](#advancedtoolbarv2item)的高级工具栏无效。<br />默认值：-1，即无工具栏子项为激活态。<br />取值范围：[-1, 4]。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | dividerModifier | [DividerModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否  | @Param              | 工具栏头部分割线属性，可设置分割线高度、颜色等。设置后在工具栏顶部显示指定样式的分割线。<br />默认不生效。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
