@@ -125,7 +125,7 @@ getLocalDiskInfos(): Promise&lt;Array&lt;LocalDiskInfo&gt;&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permission verification failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported.|
 | 13600001 | IPC error. |
 
@@ -175,12 +175,11 @@ getDiskPowerCycleCount(sysPath: string): Promise&lt;number&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permission verification failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported.|
 | 13600001 | IPC error. |
-| 13900042 | Unknown error. The sysPath is invalid or the disk does not exist. |
-| 13600002 | The file system is not supported. |
-| 13600008 | The object does not exist. |
+| 13600002 | Not supported filesystem. |
+| 13600008 | No such object. |
 
 **示例：**
 
@@ -229,12 +228,11 @@ getDiskPowerOnHours(sysPath: string): Promise&lt;number&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permission verification failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported.|
 | 13600001 | IPC error. |
-| 13900042 | Unknown error. The sysPath is invalid or the disk does not exist. |
-| 13600002 | The file system is not supported. |
-| 13600008 | The object does not exist. |
+| 13600002 | Not supported filesystem. |
+| 13600008 | No such object. |
 
 **示例：**
 
