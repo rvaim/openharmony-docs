@@ -61,7 +61,8 @@ The following table lists the common APIs and structs related to system fonts. F
    OH_Drawing_FontConfigInfoErrorCode fontConfigInfoErrorCode;  // Used to receive the error code.
    OH_Drawing_FontConfigInfo* fontConfigInfo = OH_Drawing_GetSystemFontConfigInfo(&fontConfigInfoErrorCode);
    if(fontConfigInfoErrorCode != SUCCESS_FONT_CONFIG_INFO) {
-       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "PrintSysFontMetrics", "Failed to obtain the system font configuration information. The error code is %{public}d", fontConfigInfoErrorCode);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "PrintSysFontMetrics",
+           "Failed to obtain the system font configuration information. The error code is %{public}d", fontConfigInfoErrorCode);
    }
    ```
 
