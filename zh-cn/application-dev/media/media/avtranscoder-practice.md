@@ -166,6 +166,7 @@ status: active
    <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
    
    ``` TypeScript
+   import { fileIo } from '@kit.CoreFileKit';
    async function doSome(context: common.Context) {
      console.info(`doSome in`);
      try {
