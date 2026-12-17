@@ -802,7 +802,7 @@ if (info.deviceDescriptors.length > 0) {
   console.info(`Info samplerates: ${info.deviceDescriptors[0].sampleRates[0]}`);
   console.info(`Info channelcounts: ${info.deviceDescriptors[0].channelCounts[0]}`);
   console.info(`Info channelmask: ${info.deviceDescriptors[0].channelMasks[0]}`);
-  if (info.deviceDescriptors[0].encodingTypes) {
+  if (info.deviceDescriptors[0].encodingTypes?.length) {
     console.info(`Device encodingTypes: ${info.deviceDescriptors[0].encodingTypes[0]}`);
   }
 } else {
