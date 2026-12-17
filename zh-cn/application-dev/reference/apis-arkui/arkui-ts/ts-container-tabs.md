@@ -1479,6 +1479,59 @@ Scrollable模式下的TabBar的布局样式对象。
 | margin | [Dimension](ts-types.md#dimension10)          | 否 | 是    | Scrollable模式下的TabBar的左右边距（不支持百分比设置）。<br/>默认值：0.0<br/>单位：vp<br/>取值范围：[0, +∞)。设置为小于0的值时，按默认值显示。|
 | nonScrollableLayoutStyle      | [LayoutStyle](#layoutstyle10枚举说明) | 否 | 是   | Scrollable模式下不滚动时的页签排布方式，仅水平模式下有效。<br/>默认值：LayoutStyle.ALWAYS_CENTER           |
 
+## MiniBarStyle对象说明
+
+MiniBarStyle用于配置悬浮页签栏的迷你栏，通过`FloatingTabBarStyle`的`miniBar`属性设置。
+
+**原子化服务API：** 从从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| miniBarBuilder | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 迷你栏的自定义内容区。未设置时不显示迷你栏内容。 |
+| miniBarWidth | [MiniBarWidth](#minibarwidth对象说明) | 否 | 迷你栏展开时在不同断点下的宽度。不支持百分比，最大宽度不超过328vp。 |
+| miniBarStyle | [MiniBarMode](#minibarmode枚举说明) | 否 | 迷你栏的折叠或展开样式。<br>默认值：`MiniBarMode.COLLAPSE`。<br>当Tabs宽度小于600vp时生效；当Tabs宽度大于600vp时，迷你栏默认展开。 |
+| barLayoutMode | [MiniBarLayoutMode](#minibarlayoutmode枚举说明) | 否 | 迷你栏相对于页签栏的布局模式。<br>默认值：`MiniBarLayoutMode.VERTICAL`（上下布局）。 |
+| onBarStyleChange | (miniBarStyle: [MiniBarMode](#minibarmode枚举说明), tabBarStyle: [MiniBarMode](#minibarmode枚举说明), miniBarWidth: number, tabBarWidth: number, mode: [MiniBarChangeMode](#minibarchangemode枚举说明)) => void | 否 | 迷你栏或页签栏样式变化时触发。<br>`miniBarStyle`：变化后的迷你栏样式；`tabBarStyle`：与迷你栏样式互补的页签栏样式；`miniBarWidth`：变化后迷你栏的宽度，单位为vp；`tabBarWidth`：变化后页签栏的宽度，单位为vp；`mode`：触发样式变化的方式。 |
+| onMiniBarAnimationStart | (barStyle: [MiniBarMode](#minibarmode枚举说明), miniBarWidth: number) => void | 否 | 迷你栏折叠/展开动画开始时触发。<br>`barStyle`：迷你栏动画目标样式；`miniBarWidth`：动画开始时迷你栏的宽度，单位为vp。 |
+| onMiniBarAnimationEnd | Callback\<[MiniBarMode](#minibarmode枚举说明)> | 否 | 迷你栏折叠/展开动画结束时触发。<br>`barStyle`：动画结束时的迷你栏样式。 |
+| onTabBarAnimationStart | (barStyle: [MiniBarMode](#minibarmode枚举说明), tabBarWidth: number) => void | 否 | 页签栏折叠/展开动画过程中触发，每帧回调一次。<br>`barStyle`：页签栏动画目标样式；`tabBarWidth`：当前帧页签栏的宽度，单位为vp。 |
+ 
+## MiniBarWidth对象说明
+ 
+MiniBarWidth用于配置迷你栏展开时在不同断点下的宽度。各属性均不支持百分比。
+ 
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| smallWidth | [Length](ts-types.md#length) | 否 | 是 | 小尺寸设备下迷你栏的宽度。 |
+| mediumWidth | [Length](ts-types.md#length) | 否 | 是 | 中尺寸设备下迷你栏的宽度。 |
+| largeWidth | [Length](ts-types.md#length) | 否 | 是 | 大尺寸设备下迷你栏的宽度。 |
+ 
+## MiniBarMode枚举说明
+ 
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| COLLAPSE | 0 | 折叠样式。 |
+| EXPAND | 1 | 展开样式。 |
+ 
+## MiniBarLayoutMode枚举说明
+ 
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| HORIZONTAL | 0 | 迷你栏位于页签栏左侧（左右布局）。 |
+| VERTICAL | 1 | 迷你栏位于页签栏上方（上下布局）。 |
+ 
+## MiniBarChangeMode枚举说明
+ 
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| NORMAL | 0 | 系统触发，例如断点切换。 |
+| USER_CLICK | 1 | 用户点击触发。 |
+| APP_TRIGGER | 2 | 应用触发，例如调用[changeMiniBarStyle](#changeminibarstyle)接口。 |
+
 ## FloatingTabBarWidth
 
 不同Tabs宽度下TabBar的宽度。
@@ -2572,6 +2625,32 @@ getBarDisplayMode(): TabBarDisplayMode
 | 类型 | 说明 |
 | ---- | ----- |
 | [TabBarDisplayMode](#tabbardisplaymode) | 当前Tabs组件的显示模式。 |
+
+### changeMiniBarStyle
+ 
+changeMiniBarStyle(style: MiniBarMode): void
+ 
+切换迷你栏的折叠/展开样式，并伴随折叠/展开动效。该接口由应用主动调用时，[onBarStyleChange](#onbarstylechange)回调中的`mode`为`MiniBarChangeMode.APP_TRIGGER`。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+ 
+**参数：**
+ 
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| style | [MiniBarMode](#minibarmode枚举说明) | 是 | 迷你栏的目标样式。 |
+ 
+**返回值：**
+ 
+| 类型 | 说明 |
+| -------- | -------- |
+| void | 无返回值。 |
 
 ## 示例
 
@@ -5145,3 +5224,71 @@ struct TabsTopFloatingStyleExample {
 ```
 
 ![tabsTopFloatingStyle](figures/tabsTopBar.PNG)
+
+### 示例31（设置TabBar迷你栏样式）
+
+本示例展示了如何通过[barFloatingStyle](#barfloatingstyle)接口设置TabBar的迷你栏样式，包括迷你栏的自定义内容、宽度、折叠/展开样式及布局模式，并注册迷你栏和页签栏的样式变化及动画回调，同时通过[changeMiniBarStyle](#changeminibarstyle)接口切换迷你栏的折叠/展开样式。
+
+从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增miniBar属性，[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
+
+```ts
+import { ComponentContent } from '@kit.ArkUI';
+ 
+@Entry
+@Component
+struct TabsMiniBarExample {
+  private tabsController: TabsController = new TabsController();
+ 
+  @Builder
+  miniBarBuilder() {
+    Row({ space: 8 }) {
+      Image($r('app.media.startIcon')).width(24).height(24)
+      Text('MiniBar')
+    }
+  }
+ 
+  build() {
+    Column({ space: 12 }) {
+      Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
+        TabContent() {
+          Text('Tab 1')
+        }.tabBar('Tab 1')
+ 
+        TabContent() {
+          Text('Tab 2')
+        }.tabBar('Tab 2')
+      }
+      .width('100%')
+      .height(400)
+      .barFloatingStyle({
+        miniBar: {
+          miniBarBuilder: new ComponentContent(this.getUIContext(), wrapBuilder(this.miniBarBuilder)),
+          miniBarWidth: { smallWidth: 96, mediumWidth: 120, largeWidth: 144 },
+          miniBarStyle: MiniBarMode.COLLAPSE,
+          barLayoutMode: MiniBarLayoutMode.HORIZONTAL,
+          onBarStyleChange: (miniBarStyle: MiniBarMode, tabBarStyle: MiniBarMode,
+            miniBarWidth: number, tabBarWidth: number, mode: MiniBarChangeMode) => {
+            console.info(`style changed: ${miniBarStyle}, mode: ${mode}`);
+          },
+          onMiniBarAnimationStart: (barStyle: MiniBarMode, width: number) => {
+            console.info(`MiniBar animation start: ${barStyle}, width: ${width}`);
+          },
+          onMiniBarAnimationEnd: (barStyle: MiniBarMode) => {
+            console.info(`MiniBar animation end: ${barStyle}`);
+          },
+          onTabBarAnimationStart: (barStyle: MiniBarMode, width: number) => {
+            console.info(`TabBar animation: ${barStyle}, width: ${width}`);
+          }
+        }
+      })
+ 
+      Button('切换迷你栏样式')
+        .onClick(() => {
+          this.tabsController.changeMiniBarStyle(MiniBarMode.EXPAND);
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
