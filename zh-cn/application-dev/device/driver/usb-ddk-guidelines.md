@@ -6,9 +6,9 @@
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
 
-## 简介
+## USB DDK简介
 
-UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开发套件，支持开发者基于用户态，在应用层开发USB设备驱动。提供了一系列主机侧访问设备的接口，包括主机侧打开和关闭接口、管道同步异步读写通信、控制传输、中断传输等。
+UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开发套件，支持开发者基于用户态，在应用层开发USB设备驱动。提供了一系列主机侧访问设备的接口，包括主机侧打开和关闭接口、管道同步读写通信、控制传输、中断传输等。
 
 凡是采用USB总线，通过USB协议传输数据的设备都可以使用UsbDdk开发设备驱动。特别是内核标准驱动不支持的扩展外设，可以通过UsbDdk开发的扩展外设驱动应用实现其独特的设备能力。
 
@@ -26,7 +26,7 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 
 ### 实现原理
 
-非标外设应用通过扩展外设管理服务获取USB设备的ID，通过RPC将ID和要操作的动作下发给USB驱动应用。USB驱动应用通过调用UsbDdk接口，可获取设备描述符与配置描述符，以及发送控制传输和中断传输等请求，DDK接口使用HDI服务将指令下发至内核驱动，内核驱动使用指令与设备通信。
+非标外设应用通过扩展外设管理服务获取USB设备的ID，通过RPC将ID和要操作的动作下发给USB驱动应用。USB驱动应用通过调用UsbDdk接口，可获取设备描述符与配置描述符，以及发送控制传输和中断传输等请求，DDK接口通过HDI（Hardware Device Interface，硬件设备接口）服务将指令下发至内核驱动，内核驱动使用指令与设备通信。
 
 **图1** UsbDdk调用原理
 
@@ -50,12 +50,12 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 
 | 名称 | 描述 |
 | -------- | -------- |
-| int32_t OH_Usb_Init(void) | 初始化DDK。 |
-| void OH_Usb_Release(void) | 释放DDK。 |
-| int32_t OH_Usb_ReleaseResource(void) | 释放USB DDK。在不再使用USB DDK功能时使用以正确释放资源，需在调用OH_Usb_Init()完成初始化后使用。该接口返回一个整数值，可用于判断执行结果。 |
+| int32_t OH_Usb_Init(void) | 初始化USB DDK。 |
+| void OH_Usb_Release(void) | 释放USB DDK。 |
+| int32_t OH_Usb_ReleaseResource(void) | 释放USB DDK。在不再使用USB DDK功能时调用此接口释放资源，需在调用OH_Usb_Init()完成初始化后使用。该接口返回一个整数值，可用于判断执行结果。 |
 | int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc) | 获取设备描述符。 |
-| int32_t OH_Usb_GetConfigDescriptor(uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor **const config) | 获取配置描述符。请在描述符使用完后使用OH_Usb_FreeConfigDescriptor()释放描述符，否则会造成内存泄漏。 |
-| void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor *const config) | 释放配置描述符，请在描述符使用完后释放描述符，否则会造成内存泄漏。 |
+| int32_t OH_Usb_GetConfigDescriptor(uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor **const config) | 获取配置描述符。**注意**：请在描述符使用完后调用OH_Usb_FreeConfigDescriptor()释放，否则会造成内存泄漏。 |
+| void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor *const config) | 释放配置描述符。**注意**：使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。 |
 | int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_t *interfaceHandle) | 声明接口。 |
 | int32_t OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingIndex) | 激活接口的备用设置。 |
 | int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t \*settingIndex) | 获取接口当前激活的备用设置。 |
@@ -64,21 +64,33 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 | int32_t OH_Usb_ReleaseInterface(uint64_t interfaceHandle) | 释放接口。 |
 | int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMap *devMmap) | 发送管道请求，该接口为同步接口。中断传输和批量传输都使用该接口发送请求。 |
 | int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_Ashmem *ashmem) | 基于共享内存发送管道请求，该接口为同步接口。中断传输和批量传输都使用该接口发送请求。 |
-| int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap) | 创建缓冲区。请在缓冲区使用完后，调用OH_Usb_DestroyDeviceMemMap()销毁缓冲区，否则会造成资源泄漏。 |
-| void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap) | 销毁缓冲区。请在缓冲区使用完后及时销毁缓冲区，否则会造成资源泄漏。 |
-| int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices) | 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构之后，释放成员内存，否则造成资源泄漏。获取到的USB设备ID，已通过驱动配置信息中的vid进行筛选过滤。 |
+| int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap \*\*devMmap) | 创建缓冲区。**注意**：请在缓冲区使用完后，调用OH_Usb_DestroyDeviceMemMap()销毁缓冲区，否则会造成资源泄漏。 |
+| void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap) | 销毁缓冲区。**注意**：使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。 |
+| int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices) | 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。获取到的USB设备ID，已通过驱动配置信息中的vid进行筛选过滤。 |
 | int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequestSetup *setupPacket, uint8_t *data, uint32_t timeout) | 执行USB控制传输，该接口为同步接口。 |
-| int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub) | 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。 |
+| int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub) | 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。 |
 | UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t \*\*buffer) | 创建设备内存缓冲区。为避免资源泄漏，请在缓冲区使用完成后调用OH_Usb_DestroyDeviceMemBuffer()销毁缓冲区。 |
 | UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t \*\*buffer) | 销毁设备内存缓冲区。为防止资源泄漏，请在使用完成后及时销毁缓冲区。 |
-| UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t \*transferredLength) | 发送管道写请求。该接口以同步方式工作，适用于中断传输和批量传输。 |
-| UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t readLength, uint32_t \*transferredLength) | 发送管道读请求。该接口以同步方式工作，适用于中断传输和批量传输。 |
+| UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t \*transferredLength) | 发送管道写请求。该接口为同步接口，适用于中断传输和批量传输。 |
+| UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t readLength, uint32_t \*transferredLength) | 发送管道读请求。该接口为同步接口，适用于中断传输和批量传输。 |
+
+**版本变更说明：**
+
+- 自API 18起新增OH_Usb_ReleaseResource，与OH_Usb_Release作用相同，均用于释放USB DDK，可任选其一调用。区别在于OH_Usb_ReleaseResource有整型返回值，可用于判断执行结果。
+- 自API 26.1.0起新增设备内存缓冲区相关接口（OH_Usb_CreateDeviceMemBuffer、OH_Usb_DestroyDeviceMemBuffer、OH_Usb_WritePipe、OH_Usb_ReadPipe）。与OH_Usb_CreateDeviceMemMap配合OH_Usb_SendPipeRequest的传输方式相比，该组接口直接使用缓冲区指针，并通过bufferSize、offset、writeLength/readLength等参数指定传输位置和长度，无需通过结构体字段设置。
 
 详细的接口说明请参考[UsbDdk](../../reference/apis-driverdevelopment-kit/capi-usbddk.md)。
 
 ### 开发步骤
 
-以下步骤描述了如何使用 **UsbDdk**开发USB驱动：
+以下步骤描述了如何使用 **UsbDdk**开发USB驱动，整体开发流程如下表所示：
+
+| 阶段 | 涉及步骤 | 说明 |
+| -------- | -------- | -------- |
+| 初始化 | 步骤1 - 3 | 初始化USB DDK，获取设备/配置描述符，声明接口，激活备用设置（可选）。 |
+| 数据传输 | 步骤4 - 8 | 控制读写请求（可选），创建内存映射缓冲区或设备内存缓冲区，进行管道读写。 |
+| 资源释放 | 步骤9、10 | 销毁缓冲区，释放接口及USB DDK。 |
+| 设备查询 | 步骤11 | 获取匹配vid的USB设备ID列表（独立步骤，可选）。 |
 
 **添加动态链接库**
 
@@ -95,7 +107,7 @@ libusb_ndk.z.so
 
 1. 获取设备描述符。
 
-   使用 **usb_ddk_api.h** 的 **OH_Usb_Init** 接口初始化DDK，并使用 **OH_Usb_GetDeviceDescriptor**获取到设备描述符。
+   使用 **usb_ddk_api.h** 的 **OH_Usb_Init** 接口初始化USB DDK，并使用 **OH_Usb_GetDeviceDescriptor**获取到设备描述符。
 
    <!-- @[driver_usb_step1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) --> 
    
@@ -103,15 +115,24 @@ libusb_ndk.z.so
    // 初始化USB DDK
    int32_t ret = OH_Usb_Init();
    OH_LOG_INFO(LOG_APP, "OH_Usb_Init ret=:%{public}d\n", ret);
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_Init failed, ret=%{public}d", ret);
+       return false;
+   }
    // ...
+   // g_devHandle为设备ID（全局变量），通过OH_Usb_GetDevices获取
    struct UsbDeviceDescriptor devDesc;
    // 获取设备描述符
    ret = OH_Usb_GetDeviceDescriptor(g_devHandle, &devDesc);
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_GetDeviceDescriptor failed, ret=%{public}d", ret);
+       return false;
+   }
    ```
 
 2. 获取配置描述符及声明接口。
     
-   使用 **usb_ddk_api.h** 的 **OH_Usb_GetConfigDescriptor** 接口获取配置描述符 **config**，并使用 **OH_Usb_ClaimInterface** 声明"认领"接口。
+   使用 **usb_ddk_api.h** 的 **OH_Usb_GetConfigDescriptor** 接口获取配置描述符 **config**，并使用 **OH_Usb_ClaimInterface** 声明“认领”接口。
 
    <!-- @[driver_usb_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
    
@@ -138,6 +159,10 @@ libusb_ndk.z.so
    g_interface = interface;
    // 占用接口，同时也会卸载内核键盘驱动
    ret = OH_Usb_ClaimInterface(g_devHandle, g_interface, &g_interfaceHandle);
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_ClaimInterface failed, ret=%{public}d", ret);
+       return false;
+   }
    ```
 
 3. 获取当前激活接口的备用设置及激活备用设置（可选）。
@@ -174,10 +199,14 @@ libusb_ndk.z.so
     struct UsbControlRequestSetup strDescSetup;
     strDescSetup.bmRequestType = 0x80;
     strDescSetup.bRequest = 0x06;
-    strDescSetup.wValue = (0x03 << BIT_EIGHT) | (iProduct); // desc Index
+    strDescSetup.wValue = (0x03 << BIT_EIGHT) | (iProduct); // desc Index，iProduct为设备描述符中的产品字符串索引（全局变量）
     strDescSetup.wIndex = 0x409;                    // language Id
     strDescSetup.wLength = len;
     auto ret = OH_Usb_SendControlReadRequest(g_interfaceHandle, &strDescSetup, UINT32_MAX, strDesc, &len);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_SendControlReadRequest failed, ret=%{public}d", ret);
+        return false;
+    }
     ```
 
 
@@ -189,12 +218,16 @@ libusb_ndk.z.so
     struct UsbControlRequestSetup strDescSetup;
     strDescSetup.bmRequestType = 0x21;
     strDescSetup.bRequest = 0x09;
-    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // desc Index
+    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // 高字节0x03为Report Type，低字节0x02为Report ID
     strDescSetup.wIndex = 0x0;
     strDescSetup.wLength = 0x02;
     uint8_t data[128] = {0x02, 0x02};
     uint32_t dataLen = 2;
     int32_t ret = OH_Usb_SendControlWriteRequest(g_interfaceHandle, &strDescSetup, timeout, data, dataLen);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_SendControlWriteRequest failed, ret=%{public}d", ret);
+        return false;
+    }
     ```
 
 5. 创建内存映射缓冲区及发送请求（可选）。
@@ -204,8 +237,12 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step5_1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    // 创建用于存放数据的缓冲区
+    // 创建用于存放数据的缓冲区，bufferLen为期望的缓冲区大小（全局变量）
     int32_t ret = OH_Usb_CreateDeviceMemMap(g_devHandle, bufferLen, &devMmap);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_CreateDeviceMemMap failed, ret=%{public}d", ret);
+        return false;
+    }
     ```
 
 
@@ -219,9 +256,13 @@ libusb_ndk.z.so
     // 读取手写板数据
     // 通过USB中断传输方式，读取键值
     ret = OH_Usb_SendPipeRequest(&pipe, devMmap);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_SendPipeRequest failed, ret=%{public}d", ret);
+        return false;
+    }
     ```
 
-6. 创建设备内存缓冲区及通过偏移量发送管道请求（可选）。
+6. 创建设备内存缓冲区（可选）。
 
     除了使用**OH_Usb_SendPipeRequest**进行管道传输外，开发者还可以通过**OH_Usb_CreateDeviceMemBuffer**创建设备内存缓冲区，再使用**OH_Usb_WritePipe**和**OH_Usb_ReadPipe**进行管道数据传输。该方式在读写时通过offset参数指定数据在缓冲区中的起始位置，适用于需要高效批量数据传输的场景，例如手写板等设备。
 
@@ -230,13 +271,17 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step8](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    // 使用OH_Usb_CreateDeviceMemBuffer创建设备内存缓冲区
+    // 使用OH_Usb_CreateDeviceMemBuffer创建设备内存缓冲区，bufferSize为缓冲区大小（全局变量）
     UsbDdkErrCode ret = OH_Usb_CreateDeviceMemBuffer(g_devHandle, bufferSize, &g_devMemBuffer);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_CreateDeviceMemBuffer failed, ret=%{public}d", ret);
+        return false;
+    }
     ```
 
 7. 向USB设备的OUT端点写入数据（可选）。
 
-    使用**usb_ddk_api.h**的**OH_Usb_WritePipe**向设备的指定端点写入数据。该接口以同步方式工作，适用于中断传输和批量传输。调用时需通过**UsbRequestPipe**结构体指定接口句柄、端点地址和超时时间。buffer参数为通过**OH_Usb_CreateDeviceMemBuffer**创建的缓冲区，offset参数指定数据在缓冲区中的起始位置，writeLength参数指定待写入的数据长度。
+    使用**usb_ddk_api.h**的**OH_Usb_WritePipe**向设备的指定端点写入数据。该接口为同步接口，适用于中断传输和批量传输。调用时需通过**UsbRequestPipe**结构体指定接口句柄、端点地址和超时时间。buffer参数为通过**OH_Usb_CreateDeviceMemBuffer**创建的缓冲区，offset参数指定数据在缓冲区中的起始位置，writeLength参数指定待写入的数据长度。
 
     <!-- @[driver_usb_step9](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
@@ -244,15 +289,20 @@ libusb_ndk.z.so
     // 使用OH_Usb_WritePipe向OUT端点写入数据
     struct UsbRequestPipe pipe;
     pipe.interfaceHandle = g_interfaceHandle;
-    pipe.endpoint = g_dataEpOut;
-    pipe.timeout = PIPE_TIMEOUT_MS;
+    pipe.endpoint = g_dataEpOut; // OUT端点地址（全局变量）
+    pipe.timeout = PIPE_TIMEOUT_MS; // 管道超时时间（单位：毫秒）
     uint32_t transferredLength = 0;
-    errCode = OH_Usb_WritePipe(&pipe, writeBuffer, bufferSize, 0, sizeof(writeData), &transferredLength);
+    // writeBuffer为设备内存缓冲区（全局变量），writeData为待写入的数据
+    UsbDdkErrCode errCode = OH_Usb_WritePipe(&pipe, writeBuffer, bufferSize, 0, sizeof(writeData), &transferredLength);
+    if (errCode != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_WritePipe failed, errCode=%{public}d", errCode);
+        return false;
+    }
     ```
 
 8. 从USB设备读取数据（可选）。
 
-    使用**usb_ddk_api.h**的**OH_Usb_ReadPipe**从设备的指定端点读取数据。该接口以同步方式工作，适用于中断传输和批量传输。与**OH_Usb_WritePipe**类似，需通过**UsbRequestPipe**结构体指定管道参数。buffer参数为设备内存缓冲区，offset参数指定数据写入缓冲区的起始位置，readLength参数指定期望读取的数据长度。读取完成后，通过transferredLength输出参数获取实际传输的数据长度。
+    使用**usb_ddk_api.h**的**OH_Usb_ReadPipe**从设备的指定端点读取数据。该接口为同步接口，适用于中断传输和批量传输。与**OH_Usb_WritePipe**类似，需通过**UsbRequestPipe**结构体指定管道参数。buffer参数为设备内存缓冲区，offset参数指定数据写入缓冲区的起始位置，readLength参数指定期望读取的数据长度。读取完成后，通过transferredLength输出参数获取实际传输的数据长度。
 
     <!-- @[driver_usb_step10](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
@@ -263,12 +313,16 @@ libusb_ndk.z.so
     pipe.timeout = 4; // 中断传输超时时间，保持和手写板bInterval保持一致
     // 使用OH_Usb_ReadPipe读取手写板数据
     uint32_t transferredLength = 0;
-    ret = OH_Usb_ReadPipe(&pipe, g_devMemBuffer, bufferSize, 0, bufferSize, &transferredLength);
+    UsbDdkErrCode ret = OH_Usb_ReadPipe(&pipe, g_devMemBuffer, bufferSize, 0, bufferSize, &transferredLength);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_ReadPipe failed, ret=%{public}d", ret);
+        return false;
+    }
     ```
 
 9. 销毁设备内存缓冲区。
 
-    在设备内存缓冲区使用完成后，使用**usb_ddk_api.h**的**OH_Usb_DestroyDeviceMemBuffer**接口及时销毁缓冲区，防止资源泄漏。
+    在设备内存缓冲区使用完成后，使用**usb_ddk_api.h**的**OH_Usb_DestroyDeviceMemBuffer**接口及时销毁缓冲区，防止资源泄漏，并通过**OH_Usb_ReleaseInterface**释放已声明的接口，调用**OH_Usb_Release**释放USB DDK。
 
     <!-- @[driver_usb_step11](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
@@ -289,7 +343,7 @@ libusb_ndk.z.so
 
 10. 释放资源。
 
-    在所有请求处理完毕，程序退出前，使用**usb_ddk_api.h**的**OH_Usb_DestroyDeviceMemMap**接口销毁缓冲区。使用**OH_Usb_ReleaseInterface**释放接口。使用**OH_Usb_Release**释放UsbDdk。
+    在所有请求处理完毕，程序退出前，使用**usb_ddk_api.h**的**OH_Usb_DestroyDeviceMemMap**接口销毁缓冲区。使用**OH_Usb_ReleaseInterface**释放接口。使用**OH_Usb_Release**释放USB DDK。
 
     <!-- @[driver_usb_step6](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
@@ -312,9 +366,9 @@ libusb_ndk.z.so
     <!-- @[driver_usb_step7](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
     
     ``` C++
-    constexpr size_t maxUsbDeviceNum = 128;
+    constexpr size_t MAX_USB_DEVICE_NUM = 128;
     struct Usb_DeviceArray deviceArray;
-    deviceArray.deviceIds = new uint64_t[maxUsbDeviceNum];
+    deviceArray.deviceIds = new uint64_t[MAX_USB_DEVICE_NUM];
     // 获取设备列表
     int32_t ret = OH_Usb_GetDevices(&deviceArray);
     if (ret != USB_DDK_SUCCESS) {
