@@ -178,7 +178,7 @@ struct BasicUsage {
 
 ### 配置子项与分组
 
-工具栏项使用[AdvancedToolBarV2Item](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)，与在ToolBarV2中的使用方式一致。子项支持配置内容、图标、放置区域、显示优先级、分组、标题、自定义内容等，各字段的完整说明请参考[AdvancedToolBarV2Item API参考](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)。子项的状态（启用、禁用、激活）通过[ToolBarV2ItemState](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#toolbarv2itemstate)控制，激活态可用于标识当前选中的操作项。
+工具栏项使用[AdvancedToolBarV2Item](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)，与在ToolBarV2中的使用方式一致。子项支持配置内容、图标、放置区域、显示优先级、分组、标题、自定义内容等，各字段的完整说明请参考[AdvancedToolBarV2Item的属性](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#属性-4)。子项的状态（启用、禁用、激活）通过[ToolBarV2ItemState](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#toolbarv2itemstate)控制，激活态可用于标识当前选中的操作项。
 
 > **说明：**
 >
