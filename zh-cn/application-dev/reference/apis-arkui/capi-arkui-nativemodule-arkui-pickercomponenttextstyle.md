@@ -30,6 +30,6 @@ typedef struct {...} ArkUI_PickerComponentTextStyle
 | uint32_t color | 字体颜色，采用0xARGB格式。例如0xFF182431。 |
 | float fontSize | 字号，单位为fp。 |
 | [ArkUI_FontWeight](capi-text-h.md#arkui_fontweight) fontWeight | 字体粗细。取值为ArkUI_FontWeight的枚举值。 |
-| float minFontSize | 最小字号，单位为fp。与maxFontSize配合使用以启用字号缩放。当minFontSize与maxFontSize同时设置时，fontSize不生效。 |
+| float minFontSize | 最小字号，单位为fp。与maxFontSize配合使用以启用自适应字号。自适应字号生效时，fontSize不生效。minFontSize小于或等于0或maxFontSize小于minFontSize时，自适应字号不生效，按照fontSize属性的值显示。 |
 | float maxFontSize | 最大字号，单位为fp。 |
 | [ArkUI_TextOverflow](capi-text-common-h.md#arkui_textoverflow) overflow | 文本溢出处理方式。设置为ARKUI_TEXT_OVERFLOW_MARQUEE时不生效。 |
