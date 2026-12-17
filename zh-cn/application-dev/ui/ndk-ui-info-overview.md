@@ -32,7 +32,7 @@ UI信息采集和交互注入提供如下场景开发指导，建议先了解数
 
 ## 开发流程
 
-获取目标UI实例的上下文句柄[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)后，监听业务关注的事件，收到目标事件后再按需发起采集。例如，要获取列表滚动后可见的节点，可以先[订阅滚动事件](ndk-ui-content-change-event.md#推荐使用方案)，等回调报告[滚动结束事件](ndk-ui-content-change-event.md#事件类型)（`SCROLL_END`）后再[采集可见控件树](ndk-ui-info-collect-tree.md#创建并配置控件树采集请求)。如果只需读取当前界面信息，也可以直接发起采集。
+获取目标UI实例的上下文句柄[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)后，监听业务关注的事件，收到目标事件后再按需发起采集。例如，要获取列表滚动后可见的节点，可以先[订阅滚动事件](ndk-ui-content-change-event.md#推荐使用方案)，等回调报告[滚动结束事件](ndk-ui-content-change-event.md#事件类型)（`SCROLL_END`）后再[采集可见控件树](ndk-ui-info-collect-tree.md#创建并配置控件树采集请求)。如果只需读取当前界面信息，也可以直接发起采集。采集后，如需操作界面，可以向目标节点[注入控件命令](ndk-ui-command-injection.md)，也可以向目标UI实例[注入交互命令](ndk-ui-event-injection.md)。不再需要接收事件时，应注销相应的监听。
 
 ![推荐先监听页面变化或全局手势，收到目标事件后采集UI信息，再按需注入命令](figures/ndk-ui-info-overview-flow.png)
 
