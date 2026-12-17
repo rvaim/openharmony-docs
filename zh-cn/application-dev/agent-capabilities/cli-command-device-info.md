@@ -133,7 +133,7 @@ get命令支持以下11个字段，分为字符串型和整数型两类。
       "type": "result",
       "status": "success",
       "data": {
-        "sdkApiVersion": 18
+        "sdkApiVersion": 26
       }
     }
     ```
