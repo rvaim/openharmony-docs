@@ -954,7 +954,7 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID非法时返回错误码12800030。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID不合法时返回错误码401；窗口ID合法但窗口不存在时返回错误码12800030；窗口ID合法且存在但所在应用进程存在多个窗口时返回错误码12800031。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **返回值：**
@@ -1014,7 +1014,7 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID非法时返回错误码12800030。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID不合法时返回错误码401；窗口ID合法但窗口不存在时返回错误码12800030；窗口ID合法且存在但所在应用进程存在多个窗口时返回错误码12800031。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **错误码：**
