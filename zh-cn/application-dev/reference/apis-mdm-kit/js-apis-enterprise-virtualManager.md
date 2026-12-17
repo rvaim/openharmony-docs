@@ -249,7 +249,7 @@ try {
 
 removeDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-将应用从指定用户下的应用运行禁止名单中移除。移除后，该应用将允许在指定用户下运行。可移除的应用运行禁止名单由[addDisallowedRunningApps](virtualManager.adddisallowedrunningapps)配置。
+将应用从指定用户下的应用运行禁止名单中移除。移除后，该应用将允许在指定用户下运行。可移除的应用运行禁止名单由[addDisallowedRunningApps](#virtualmanageradddisallowedrunningapps)配置。
 
 > **说明：**
 >
@@ -302,7 +302,7 @@ try {
 
 getDisallowedRunningApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string>
 
-获取指定用户下的应用运行禁止名单。应用运行禁止名单由[addDisallowedRunningApps](virtualManager.adddisallowedrunningapps)配置。
+获取指定用户下的应用运行禁止名单。应用运行禁止名单由[addDisallowedRunningApps](#virtualmanageradddisallowedrunningapps)配置。
 
 **起始版本：** 26.1.0
 
