@@ -49,7 +49,7 @@ target_link_libraries(entry PUBLIC libohavsession.so)
    OH_AVSession_Activate(avsession);
    ```
  
-   `AVSession_Type`包含如下四种类型：
+   `AVSession_Type`包含如下五种类型：
  
    - SESSION_TYPE_AUDIO
    - SESSION_TYPE_VIDEO
