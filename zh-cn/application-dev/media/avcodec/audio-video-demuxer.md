@@ -47,16 +47,18 @@ status: active
 
 ### 在CMake脚本中链接动态库
 
+<!-- @[Demuxer::TargetLinkLibraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/CMakeLists.txt) -->
+
 ``` cmake
-target_link_libraries(sample PUBLIC libnative_media_codecbase.so)
-target_link_libraries(sample PUBLIC libnative_media_avdemuxer.so)
-target_link_libraries(sample PUBLIC libnative_media_avsource.so)
-target_link_libraries(sample PUBLIC libnative_media_core.so)
+target_link_libraries(player PUBLIC libnative_media_codecbase.so)
+target_link_libraries(player PUBLIC libnative_media_avdemuxer.so)
+target_link_libraries(player PUBLIC libnative_media_avsource.so)
+target_link_libraries(player PUBLIC libnative_media_core.so)
 ```
 
 > **说明：**
 >
-> 上述'sample'字样仅为示例，此处由开发者根据实际工程目录自定义。
+> 上述`player`字样仅为示例，此处由开发者根据实际工程目录自定义。
 >
 
 示例代码引用了示例工程中自定义的工具宏与数据结构（如CHECK_AND_RETURN_RET_LOG、AVCODEC_SAMPLE_ERR_\*、AVCODEC_SAMPLE_LOG\*、SampleInfo等），不属于SDK的接口，完整定义请参见示例工程，移植时需自行实现或替换。
@@ -90,7 +92,7 @@ target_link_libraries(sample PUBLIC libnative_media_core.so)
    <!-- @[Demuxer::CreateSourceWithURI](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
    
    ``` C++
-   // 为uri资源文件创建source资源实例（可选）。使用网络URI前需先在module.json5中申请Internet权限。
+   // 为URI资源文件创建source资源实例（可选）。使用网络URI前需先在module.json5中申请Internet权限。
    source_ = OH_AVSource_CreateWithURI(const_cast<char *>(info.source.inputUri.c_str()));
    CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
        "Create demuxer source failed, uri: %{public}s", info.source.inputUri.c_str());
@@ -99,7 +101,7 @@ target_link_libraries(sample PUBLIC libnative_media_core.so)
    <!-- @[Demuxer::CreateSourceWithDataSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
    
    ``` C++
-   // 为自定义数据源创建source资源实例（可选）。使用该方式前，需要先实现AVSourceReadAt接口函数实现。
+   // 为自定义数据源创建source资源实例（可选）。使用该方式前，需要先实现AVSourceReadAt接口函数。
    g_filePath = info.source.inputFilePath;
    struct stat fileStatus {};
    CHECK_AND_RETURN_RET_LOG(stat(g_filePath.c_str(), &fileStatus) == 0, AVCODEC_SAMPLE_ERR_ERROR,
@@ -113,8 +115,8 @@ target_link_libraries(sample PUBLIC libnative_media_core.so)
    <!-- @[Demuxer::CreateSourceWithFD](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
    
    ``` C++
-   // fd由应用侧打开后传入。offset（文件起始偏移）、fileSize（文件大小）需与待解封装文件匹配：
-   // fd指向单个资源文件时，offset为0、fileSize为资源文件大小；
+   // fd由应用侧打开后传入。offset（文件起始偏移）、fileSize（文件大小）需与待解封装文件匹配。
+   // fd指向单个资源文件时，offset为0、fileSize为资源文件大小。
    // fd指向多个连续拼接的资源文件时（如多个mp3二进制拼接），offset、fileSize按实际偏移和大小设置。
    source_ = OH_AVSource_CreateWithFD(info.source.inputFd, info.source.inputFileOffset,
        info.source.inputFileSize);

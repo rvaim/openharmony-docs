@@ -92,6 +92,7 @@
 | [JSVM_MessageErrorLevel](#jsvm_messageerrorlevel) | JSVM_MessageErrorLevel | message的报错级别。 |
 | [JSVM_DefineClassOptionsId](#jsvm_defineclassoptionsid) | JSVM_DefineClassOptionsId | 定义Class的选项ID。 |
 | [JSVM_DebugOption](#jsvm_debugoption) | JSVM_DebugOption | 调试选项。 |
+| [JSVM_RawHeapSnapshotFormat](#jsvm_rawheapsnapshotformat) | JSVM_RawHeapSnapshotFormat | 原始堆快照输出格式，JSVM默认输出rawheap v4格式。 |
 
 ### 函数
 
@@ -595,6 +596,23 @@ enum JSVM_DebugOption
 | 枚举项 | 描述 |
 | -- | -- |
 | JSVM_SCOPE_CHECK | scope校验功能。 |
+
+### JSVM_RawHeapSnapshotFormat
+
+```c
+enum JSVM_RawHeapSnapshotFormat
+```
+
+**描述**
+
+原始堆快照输出格式。JSVM默认输出rawheap v4格式。
+
+**起始版本：** 26.0.1
+
+| 枚举项 | 描述 |
+| -- | -- |
+| JSVM_RAW_HEAP_V3 = 3 | 历史rawheap v3格式，适用于依赖rawheap v3格式的解析端。 |
+| JSVM_RAW_HEAP_V4 = 4 | 优化后的rawheap v4格式，默认使用该格式，需配合支持rawheap v4格式的解析端使用。 |
 
 
 ## 函数说明

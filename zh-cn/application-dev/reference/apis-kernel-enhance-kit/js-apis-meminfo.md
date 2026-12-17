@@ -7,19 +7,21 @@
 <!--Tester: @lianxuanself-->
 <!--Adviser: @fang-jinxu-->
 
-提供内存硬件信息查询能力，包括内存总容量、内存频率等。适用于需要获取设备内存硬件规格的场景，例如设备信息展示。
+本模块提供内存硬件信息查询能力，包括内存总容量和内存频率。适用于设备信息展示等需要获取设备内存硬件规格的场景。
+
+**起始版本**：26.1.0
 
 ## 导入模块
 
-```ts
+```js
 import { meminfo } from '@kit.KernelEnhanceKit';
 ```
 
 ## meminfo.getMemoryCapacity
 
-getMemoryCapacity(): int
+getMemoryCapacity(): number
 
-获取系统内存总容量。
+同步获取设备内存总容量，单位为MB；如果无法获取到内存总容量信息，则返回0。适用于设备信息展示等需要获取设备内存硬件规格的场景。
 
 **起始版本**：26.1.0
 
@@ -29,24 +31,24 @@ getMemoryCapacity(): int
 
 **返回值**：
 
-| 类型 | 说明                                   |
-| ---- | -------------------------------------- |
-| int  | 内存总容量，单位为MB。如果不存在，则返回0。 |
+| 类型   | 说明                                         |
+| ------ | -------------------------------------------- |
+| number | 内存总容量，单位为MB。如果无法获取到内存总容量信息，则返回0。 |
 
 **示例**：
 
-```ts
+```js
 import { meminfo } from '@kit.KernelEnhanceKit';
 
-let memoryCapacity: int = meminfo.getMemoryCapacity();
+let memoryCapacity: number = meminfo.getMemoryCapacity();
 console.info(`memoryCapacity = ${memoryCapacity} MB`);
 ```
 
 ## meminfo.getMemoryFrequency
 
-getMemoryFrequency(): int
+getMemoryFrequency(): number
 
-获取内存频率。
+同步获取设备内存频率，单位为MHz；如果无法获取到内存频率信息，则返回0。适用于设备信息展示等需要获取设备内存硬件规格的场景。
 
 **起始版本**：26.1.0
 
@@ -56,15 +58,15 @@ getMemoryFrequency(): int
 
 **返回值**：
 
-| 类型 | 说明                                 |
-| ---- | ------------------------------------ |
-| int  | 内存频率，单位为MHz。如果不存在，则返回0。 |
+| 类型   | 说明                                         |
+| ------ | -------------------------------------------- |
+| number | 内存频率，单位为MHz。如果无法获取到内存频率信息，则返回0。 |
 
 **示例**：
 
-```ts
+```js
 import { meminfo } from '@kit.KernelEnhanceKit';
 
-let memoryFrequency: int = meminfo.getMemoryFrequency();
+let memoryFrequency: number = meminfo.getMemoryFrequency();
 console.info(`memoryFrequency = ${memoryFrequency} MHz`);
 ```
