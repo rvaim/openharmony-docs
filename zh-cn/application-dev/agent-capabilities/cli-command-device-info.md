@@ -4,7 +4,7 @@
 <!--Subsystem: Startup-->
 <!--Owner: @chenjinxiang3-->
 <!--Designer: @chenjinxiang3-->
-<!--Tester: @liuhaonan2-->
+<!--Tester: @dong-dongzhen-->
 <!--Adviser: @fang-jinxu-->
 
 ## 简介
@@ -68,22 +68,22 @@ get命令支持以下11个字段，分为字符串型和整数型两类。
 
 | 字段名 | 说明 | 对应接口 |
 | -------- | -------- | -------- |
-| osFullName | OS全名。 | GetOSFullName |
-| osReleaseType | OS发布类型。 | GetOsReleaseType |
-| displayVersion | 显示版本号。 | GetDisplayVersion |
-| distributionOSName | 发行版OS名称。 | GetDistributionOSName |
-| distributionOSVersion | 发行版OS版本。 | GetDistributionOSVersion |
-| distributionOSApiName | 发行版OS API名称。 | GetDistributionOSApiName |
-| distributionOSReleaseType | 发行版OS发布类型。 | GetDistributionOSReleaseType |
+| osFullName | 系统版本，版本格式OpenHarmony-x.x.x.x，其中x表示数字占位符。 | osFullName |
+| osReleaseType | 系统的发布类型。 | osReleaseType |
+| displayVersion | 产品版本。 | displayVersion |
+| distributionOSName | 发行版系统名称，由发行方定义。 | distributionOSName |
+| distributionOSVersion | 发行版系统版本号，由发行方定义。 | distributionOSVersion |
+| distributionOSApiName | 发行版系统API版本名称，由发行方定义。 | distributionOSApiName |
+| distributionOSReleaseType | 发行版系统类型，由发行方定义。 | distributionOSReleaseType |
 
 **整数型字段（4个）**
 
 | 字段名 | 说明 | 对应接口 |
 | -------- | -------- | -------- |
-| sdkApiVersion | SDK API版本号。 | GetSdkApiVersion |
-| sdkMinorApiVersion | SDK次版本号。 | GetSdkMinorApiVersion |
-| sdkPatchApiVersion | SDK补丁版本号。 | GetSdkPatchApiVersion |
-| distributionOSApiVersion | 发行版OS API版本号。 | GetDistributionOSApiVersion |
+| sdkApiVersion | 系统软件API版本。 | sdkApiVersion |
+| sdkMinorApiVersion | 从API版本26.0.0起，为配合语义化版本号，新增次版本号的定义，即中间字段的值，值为整型数。 | sdkMinorApiVersion |
+| sdkPatchApiVersion | 从API版本26.0.0起，为配合语义化版本号，新增修订版本号的定义，即第三个字段的值，值为整型数。 | sdkPatchApiVersion |
+| distributionOSApiVersion | 发行版系统API版本，由发行方定义。 | distributionOSApiVersion |
 
 ### 错误码
 
