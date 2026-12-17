@@ -85,7 +85,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 <!-- @[screenCapture_buffer_strategy_HDRCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// enable值设为true，表示图像以HDR格式输出。enable值设为false，表示图像以SDR格式输出。默认为SDR格式输出。开发者可根据实际需求选择合适取值。
+// enable值设为true，表示图像以HDR格式输出。enable值设为false，表示图像以SDR格式输出。默认为SDR格式输出。可根据实际需求选择合适取值。
 bool enable = true;
 OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
 OH_AVScreenCapture_StrategyForHDRCapture(strategy, enable);
@@ -99,13 +99,13 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 >
 > - 开启HDR输出后，获取到的视频像素格式为RGBA1010102，可使用[OH_AVCapability_GetVideoSupportedPixelFormats](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideosupportedpixelformats)查询设备是否支持该格式。
 
-在录屏取码流模式（dataType配置为OH_ORIGINAL_STREAM）下开启HDR输出时，还需在视频编码器的format中配置HDR相关参数，包括视频色域（BT.2020）、传递函数（HLG）、矩阵系数（BT2020_NCL）和编码档次（Main_10）。其中，Buffer模式与Surface模式的配置存在差异：Buffer模式下编码器输入像素格式需设置为RGBA1010102；Surface模式下像素格式由Surface决定，无需额外设置。
+在录屏取码流模式（[OH_DataType](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_datatype)配置为OH_ORIGINAL_STREAM）下开启HDR输出时，还需在视频编码器的format中配置HDR相关参数，包括视频色域（BT2020）、传递函数（HLG）、矩阵系数（BT2020_NCL）和编码档次（Main_10）。其中，Buffer模式与Surface模式的配置存在差异：Buffer模式下编码器输入像素格式需设置为RGBA1010102；Surface模式下像素格式由Surface决定，无需额外设置。
 
 <!-- @[screenCapture_buffer_strategy_HDRCaptureEncodeFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// HDR输出时，编码参数需配置为BT.2020色域、HLG传递函数、Main_10编码档次。
-// 视频YUV值域标志：Buffer模式源数据为full range，取值为1；Surface模式数据range由surface决定，取值为0（limited range）。
+// HDR输出时，编码参数需配置为BT2020色域、HLG传递函数、Main_10编码档次。
+// 视频YUV值域标志：Buffer模式取值为1；Surface模式取值为0。
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, isSurface ? 0 : 1);
 // 视频色域，设置为BT2020。
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT2020);
@@ -117,7 +117,7 @@ OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
     OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL);
 // 编码档次，设置为Main_10。
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN_10);
-// Buffer模式下，编码器输入像素格式需设置为RGBA1010102，由编码器内部转换为10bit；Surface模式下，像素格式由surface决定，无需设置。
+// Buffer模式下，编码器输入像素格式需设置为RGBA1010102，由编码器内部转换为10bit；Surface模式下，像素格式由Surface决定，无需设置。
 if (!isSurface) {
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_RGBA1010102);
 }
