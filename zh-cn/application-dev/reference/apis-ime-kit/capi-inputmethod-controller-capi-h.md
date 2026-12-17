@@ -245,7 +245,7 @@ InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint
 前置条件：当前须存在获焦、与输入法应用绑定且处于编辑状态的编辑框；不支持指定非获焦目标。
 
 约束限制：
-- 仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_UNSUPPORTED。
+- 仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。
 - 允许空文本。发送空文本请求前仍会检查权限和目标状态。
 - 支持向密码框插入文本，但本接口不提供读取目标内容（含密码）的能力。
 
