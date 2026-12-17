@@ -90,7 +90,7 @@ let faceAuthManager = new faceAuth.FaceAuthManager();
 
 setSurfaceId(surfaceId: string): void
 
-用于在录入人脸时设置人脸预览界面的SurfaceId。该接口需要配合[addCredential](../apis-basic-services-kit/js-apis-osAccount-sys.md#addcredential8)使用，通过[getXComponentSurfaceId](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取XComponent组件的SurfaceId来显示人脸预览画面。
+用于在录入人脸时设置人脸预览界面的SurfaceId。该接口需要配合[addCredential()](../apis-basic-services-kit/js-apis-osAccount-sys.md#addcredential8)使用，通过[getXComponentSurfaceId()](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取XComponent组件的SurfaceId来显示人脸预览画面。
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.FaceAuth
 
@@ -102,7 +102,7 @@ setSurfaceId(surfaceId: string): void
 
 | 参数名         | 类型                               | 必填 | 说明                       |
 | -------------- | ---------------------------------- | ---- | -------------------------- |
-| surfaceId       | string     | 是   | [XComponent](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)持有Surface的ID。用于在人脸录入过程中显示人脸预览画面。<br>**说明**：需在XComponent完成初始化后，通过[getXComponentSurfaceId](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取有效的surfaceId，若传入无效的surfaceId可能导致预览画面无法正常显示或接口调用失败。 |
+| surfaceId       | string     | 是   | [XComponent](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)持有Surface的ID。用于在人脸录入过程中显示人脸预览画面。<br>**说明**：需在XComponent完成初始化后，通过[getXComponentSurfaceId()](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取有效的surfaceId，若传入无效的surfaceId可能导致预览画面无法正常显示或接口调用失败。 |
 
 **错误码：**
 

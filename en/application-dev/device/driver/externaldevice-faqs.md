@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=f61924fd67015af5ac5e677ec225b646ee29dd10 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 ## Failed to Find the Header File During Compilation or Running

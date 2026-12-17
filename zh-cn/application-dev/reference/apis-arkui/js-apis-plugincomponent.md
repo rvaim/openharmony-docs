@@ -10,30 +10,7 @@
 
 插件组件的通信流程如下图所示。
 
-```mermaid
-sequenceDiagram
-    participant 使用方 as 组件使用方
-    participant 提供方 as 组件提供方
-
-    rect rgb(235, 245, 255)
-        Note over 使用方, 提供方: push通信流程（提供方主动推送）
-        提供方->>使用方: push(PushParameters)
-        Note right of 提供方: 携带 name、data、extraData
-        使用方->>使用方: on('push') 回调触发
-        Note left of 使用方: 接收 template、data、extraData
-    end
-
-    rect rgb(255, 245, 235)
-        Note over 使用方, 提供方: request通信流程（使用方主动请求）
-        使用方->>提供方: request(RequestParameters)
-        Note left of 使用方: 携带 name、data
-        提供方->>提供方: on('request') 回调触发
-        Note right of 提供方: 返回 RequestEventResult（template、data、extraData）
-        提供方-->>使用方: 返回请求结果
-        使用方->>使用方: request 回调触发
-        Note left of 使用方: 接收 componentTemplate、data、extraData
-    end
-```
+![插件组件通信流程](figures/plugincomponent-communication-flow.png)
 
 > **说明：**
 >
@@ -221,7 +198,7 @@ push(param: PushParameters , callback: AsyncCallback&lt;void&gt;): void
 
 组件提供方向组件使用方主动发送组件和数据。适用于提供方数据更新后需主动通知使用方刷新显示的场景。
 
-配合方法：使用方需先调用 [on('push', callback)](#plugincomponentmanageron) 注册push事件监听，才能接收到通过本接口推送的组件和数据。若使用方未注册监听，推送的数据将无法被接收。
+配合方法：使用方需先调用 [pluginComponentManager.on](#plugincomponentmanageron) 注册push事件监听，才能接收到通过本接口推送的组件和数据。若使用方未注册监听，推送的数据将无法被接收。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -270,7 +247,7 @@ request(param: RequestParameters, callback: AsyncCallback&lt;RequestCallbackPara
 
 组件使用方向组件提供方主动请求组件。适用于使用方需按需获取提供方组件及数据的场景。
 
-配合方法：提供方需先调用 [on('request', callback)](#plugincomponentmanageron) 注册request事件监听，才能接收到使用方通过本接口发起的请求并返回数据。若提供方未注册监听，请求将无法得到响应。
+配合方法：提供方需先调用 [pluginComponentManager.on](#plugincomponentmanageron) 注册request事件监听，才能接收到使用方通过本接口发起的请求并返回数据。若提供方未注册监听，请求将无法得到响应。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

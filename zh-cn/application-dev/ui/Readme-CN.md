@@ -132,7 +132,7 @@
     - [页面路由(Router)(不推荐)](arkts-routing.md)
     - [Router切换Navigation](arkts-router-to-navigation.md)
     - [组件导航和页面路由常见问题](arkts-navigation-faq.md)
-  - 选项卡 (Tabs)<!--arkts-navigation-tabs-->
+  - 选项卡 (Tabs)<!--arkts-use-tabs-->
     - [Tabs概述](arkts-navigation-tabs-overview.md)
     - [设置Tabs布局方式](arkts-navigation-tabs-layout.md)
     - [设置Tabs增强侧边导航栏](arkts-navigation-tabs-sidebar.md)<!--RP16-->
@@ -214,8 +214,8 @@
       - [组件适配沉浸光感](arkts-immersive-light-sense-component-adaptation.md)
       - [沉浸式系统材质视效](arkts-immersive-light-sense-common-capability.md)
     - [沉浸光感功耗优化](arkts-immersive-light-sense-constraints.md)
-    - [沉浸光感常见问题](arkts-immersive-light-sense-faq.md)
     - [沉浸光感典型场景](arkts-immersive-light-sample.md)
+    - [沉浸光感常见问题](arkts-immersive-light-sense-faq.md)
   - 几何图形绘制<!--arkts-draw-graphics-->
     - [几何图形绘制概述](arkts-shape-overview.md)
     - [绘制几何图形 (Shape)](arkts-geometric-shape-drawing.md)

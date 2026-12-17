@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=1e357e1a9db0c5699e6a05a0f31a4e4d2907a0a5 translatedAt=2026-09-03T11:58:42.807Z pushedAt=2026-09-05T10:47:30.825Z -->
 
 Can be used as an input parameter of [registerMissionListener](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerregistermissionlistener) to represent the object of the parameters required for registering a listener.

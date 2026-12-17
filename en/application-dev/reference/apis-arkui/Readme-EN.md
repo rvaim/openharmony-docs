@@ -5,7 +5,7 @@
 <!--Designer: @tsj_20201-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4cc9228003d70a46aaa1dfc8fdc45481130f70c9 translatedAt=2026-11-24T03:17:48.510Z pushedAt=2026-11-24T03:21:25.086Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f5de8934c2038be1a4aa7ad4d6c831a306fa46fd translatedAt=2026-12-15T08:33:16.791Z pushedAt=2026-12-17T07:01:20.161Z nl=1 -->
 
 - ArkTS API<!--arkui-arkts-->
   - UI<!--ui-->
@@ -167,6 +167,7 @@
       - [Key Event](arkui-ts/ts-universal-events-key.md)
       - [Crown Event](arkui-ts/ts-universal-events-crown.md)
       - [Focus Axis Event](arkui-ts/ts-universal-events-focus-axis.md)
+      - [Touchpad Raw Event](arkui-ts/ts-universal-events-touchpad.md)
     - Interaction Response Events<!--interaction-events-->
       - [Click Event](arkui-ts/ts-universal-events-click.md)
       - [Drag Event](arkui-ts/ts-universal-events-drag-drop.md)
@@ -341,13 +342,25 @@
   - Navigation and Switching<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (System API)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
+    <!--Del-->
+    - [NavDestination (System API)](arkui-ts/ts-basic-components-navdestination-sys.md)
+    <!--DelEnd-->
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
     - [ToolBarItem](arkui-ts/ts-basic-components-toolbaritem.md)
+    <!--Del-->
+    - [Tabs (System API)](arkui-ts/ts-container-tabs-sys.md)
+    <!--DelEnd-->
   - Buttons and Selections<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (System API)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [Checkbox](arkui-ts/ts-basic-components-checkbox.md)
     - [CheckboxGroup](arkui-ts/ts-basic-components-checkboxgroup.md)
@@ -385,8 +398,10 @@
     - [Text Component Common APIs](arkui-ts/ts-text-common.md)
     <!--Del-->
     - [Text Component Common APIs (System API)](arkui-ts/ts-text-common-sys.md)
+    - [Text (System API)](arkui-ts/ts-basic-components-text-sys.md)
     - [TextInput (System API)](arkui-ts/ts-basic-components-textinput-sys.md)
     - [TextArea (System API)](arkui-ts/ts-basic-components-textarea-sys.md)
+    - [SymbolGlyph (System API)](arkui-ts/ts-basic-components-symbolGlyph-sys.md)
     - [Styled String (System API)](arkui-ts/ts-universal-styled-string-sys.md)
     - [RichEditor (System API)](arkui-ts/ts-basic-components-richeditor-sys.md)
     <!--DelEnd-->
@@ -562,6 +577,12 @@
     - [ChipV2](arkui-ts/ohos-arkui-advanced-ChipV2.md)
     - [ChipGroup](arkui-ts/ohos-arkui-advanced-ChipGroup.md)
     - [ChipGroupV2](arkui-ts/ohos-arkui-advanced-ChipGroupV2.md)
+    <!--Del-->
+    - [Chip (System API)](arkui-ts/ohos-arkui-advanced-Chip-sys.md)
+    - [ChipV2 (System API)](arkui-ts/ohos-arkui-advanced-ChipV2-sys.md)
+    - [ChipGroup (System API)](arkui-ts/ohos-arkui-advanced-ChipGroup-sys.md)
+    - [ChipGroupV2 (System API)](arkui-ts/ohos-arkui-advanced-ChipGroupV2-sys.md)
+    <!--DelEnd-->
     - [ComposeListItem](arkui-ts/ohos-arkui-advanced-ComposeListItem.md)
     - [ComposeListItemV2](arkui-ts/ohos-arkui-advanced-ComposeListItemV2.md)
     - [ComposeTitleBar](arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)
@@ -584,6 +605,10 @@
     - [ProgressButtonV2](arkui-ts/ohos-arkui-advanced-ProgressButtonV2.md)
     - [SegmentButton](arkui-ts/ohos-arkui-advanced-SegmentButton.md)
     - [SegmentButtonV2](arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)
+    <!--Del-->
+    - [SegmentButton (System API)](arkui-ts/ohos-arkui-advanced-SegmentButton-sys.md)
+    - [SegmentButtonV2 (System API)](arkui-ts/ohos-arkui-advanced-SegmentButtonV2-sys.md)
+    <!--DelEnd-->
     - [SelectTitleBar](arkui-ts/ohos-arkui-advanced-SelectTitleBar.md)
     - [SelectionMenu](arkui-ts/ohos-arkui-advanced-SelectionMenu.md)
     - [SplitLayout](arkui-ts/ohos-arkui-advanced-SplitLayout.md)
@@ -593,7 +618,7 @@
     - [SwipeRefresherV2](arkui-ts/ohos-arkui-advanced-SwipeRefresherV2.md)
     - [TabTitleBar](arkui-ts/ohos-arkui-advanced-TabTitleBar.md)
     - [ToolBar](arkui-ts/ohos-arkui-advanced-ToolBar.md)
-  
+    - [ToolBarContainer](arkui-ts/ohos-arkui-advanced-ToolBarContainer.md)
     - [ToolBarV2](arkui-ts/ohos-arkui-advanced-ToolBarV2.md)
     - [TreeView](arkui-ts/ohos-arkui-advanced-TreeView.md)
     - [TreeViewV2](arkui-ts/ohos-arkui-advanced-TreeViewV2.md)
@@ -651,6 +676,7 @@
     - [Pixel Units](arkui-ts/ts-pixel-units.md)
     - [Enums](arkui-ts/ts-appendix-enums.md)
     - [Common Event Callbacks](arkui-ts/ts-uicommonevent.md)
+    - [Global Color Picking](arkui-ts/ts-colorpickercontroller.md)
     <!--Del-->
     - [Enums (System API)](arkui-ts/ts-appendix-enums-sys.md)
     <!--DelEnd-->
@@ -942,6 +968,8 @@
     - [WindowManager_WindowSnapshotConfig](capi-windowmanager-windowmanager-windowsnapshotconfig.md)
     - [OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)
     - [OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)
+    - [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)
+    - [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)
     - [NativeDisplayManager_Rect](capi-nativedisplaymanager-rect.md)
     - [NativeDisplayManager_WaterfallDisplayAreaRects](capi-nativedisplaymanager-waterfalldisplayarearects.md)
     - [NativeDisplayManager_CutoutInfo](capi-nativedisplaymanager-cutoutinfo.md)
@@ -1005,6 +1033,9 @@
     - [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md)
     - [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md)
     - [OH_ArkUI_NativeModule_LineSpacingOptions](capi-arkui-nativemodule-oh-arkui-nativemodule-linespacingoptions.md)
+    - [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)
+    - [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)
+    - [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)
 - Error Codes<!--arkui-arkts-errcode-->
   - UI<!--arkui-ui-arkts-errcode-->
     - [API Call Error Codes](errorcode-internal.md)
@@ -1042,5 +1073,3 @@
     - [Window Error Codes](errorcode-window.md)
   - UI Compilation<!--arkui-compile-arkts-errcode-->
     - [Compilation Error Codes](errorcode-arkui-compile.md)
-
-<!--no_check-->

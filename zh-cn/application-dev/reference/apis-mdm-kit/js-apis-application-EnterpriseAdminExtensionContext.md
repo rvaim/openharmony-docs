@@ -42,7 +42,7 @@ startAbilityByAdmin(admin: Want, want: Want): Promise\<void>
 > 
 > 被启动的组件需要对外可见，即module.json5中的exported字段需要为true。
 > 
-> 不支持[隐式Want启动](../../application-models/ability-terminology.md#隐式want启动)。
+> 不支持[隐式Want启动](../../application-models/ability-terminology.md#implicit-want-launch隐式want启动)。
 > 
 > 如果被启动的UIAbility有权限保护，需要额外申请对应的权限。
 

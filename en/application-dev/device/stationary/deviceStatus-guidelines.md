@@ -5,7 +5,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=0f46c10bd9be0cdd7e56ba1ed1418107dc8f1ac0 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 The **DeviceStatus** module provides device status awareness capabilities. It can be used to obtain device status information, such as the steady standing state (stand mode) and device drop detection status.

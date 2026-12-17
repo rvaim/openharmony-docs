@@ -44,10 +44,10 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 C接口侧（`OH_JSVM_CompileWasmModule` 等）的版本化行为与错误码，请参见[使用JSVM-API接口进行WebAssembly模块相关开发](use-jsvm-about-wasm.md)。
 ### OH_JSVM_PumpMessageLoop & OH_JSVM_PerformMicrotaskCheckpoint
 
-启动任务队列，执行任务。
+启动任务队列，执行微任务。
 
 cpp部分代码：
-<!-- @[oh_jsvm_pump_message_loop_and_perform_microtask_checkpoint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/pumpmessageloop/src/main/cpp/hello.cpp) -->
+<!-- @[oh_jsvm_pump_message_loop_and_perform_microtask_checkpoint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/pumpmessageloop/src/main/cpp/hello.cpp) --> 
 
 ``` C++
 #include <chrono>
@@ -57,7 +57,7 @@ cpp部分代码：
 // 待执行的js代码
 static const char *STR_TASK = R"JS(
     // wasm 字节码 (以add 模块为例)
-    // 以下 wasmBuffer 对应的 wasm 字节码文本格式如下所示，只包含了一个函数 add
+    // 以下 wasmBytes 对应的 wasm 字节码文本格式如下所示，只包含了一个函数 add
     // (module
     //   (func $add (param $lhs i32) (param $rhs i32) (result i32)
     //     local.get $lhs
@@ -163,7 +163,7 @@ JSVM API TEST: Called Finally
 ```
 未申请JIT权限时（API版本26.0.0之前）Promise被reject，then回调不执行，仅打印 `Called Finally`。示例未处理该rejection，实际工程需自行添加 `.catch()` 分支捕获失败原因。
 ### OH_JSVM_SetMicrotaskPolicy
-修改微任务执行策略，通过该接口，用户可以将策略设置为 JSVM_MicrotaskPolicy::JSVM_MICROTASK_EXPLICIT 或 JSVM_MicrotaskPolicy::JSVM_MICROTASK_AUTO。默认模式下，微任务的执行策略为 JSVM_MicrotaskPolicy::JSVM_MICROTASK_AUTO。
+设置微任务执行策略，通过该接口，用户可以将策略设置为JSVM_MicrotaskPolicy::JSVM_MICROTASK_EXPLICIT或JSVM_MicrotaskPolicy::JSVM_MICROTASK_AUTO。默认模式下，微任务的执行策略为JSVM_MicrotaskPolicy::JSVM_MICROTASK_AUTO。
 
 微任务策略：
 - JSVM_MicrotaskPolicy::JSVM_MICROTASK_EXPLICIT ： 微任务在用户调用 OH_JSVM_PerformMicrotaskCheckpoint 后执行

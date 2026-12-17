@@ -238,10 +238,10 @@
 
 **功能验证步骤**
 
-1. **设备列表查询**：调用 `getAttachedMechDevices` 接口查询当前已连接的机械体设备列表，验证设备是否正确识别。
-2. **目标拍摄跟踪**：调用 `setCameraTrackingEnabled` 启用摄像头目标跟踪功能，使用 `getCameraTrackingEnabled` 验证状态，测试设备是否能跟随目标自动旋转。
+1. **设备列表查询**：调用 `getAttachedMechDevices()` 接口查询当前已连接的机械体设备列表，验证设备是否正确识别。
+2. **目标拍摄跟踪**：调用 `setCameraTrackingEnabled()` 启用摄像头目标跟踪功能，使用 `getCameraTrackingEnabled()` 验证状态，测试设备是否能跟随目标自动旋转。
 
 **验证结果说明**
 
-- 如果 `getAttachedMechDevices` 返回设备列表，表示设备识别成功。
-- 如果 `getCameraTrackingEnabled` 返回真，目标拍摄跟踪启用成功。应用打开相机后，画面中出现人脸时，设备会跟随人脸转动。
+- 如果 `getAttachedMechDevices()` 返回设备列表，表示设备识别成功。
+- 如果 `getCameraTrackingEnabled()` 返回真，目标拍摄跟踪启用成功。应用打开相机后，画面中出现人脸时，设备会跟随人脸转动。

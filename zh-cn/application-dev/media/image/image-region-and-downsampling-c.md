@@ -49,7 +49,7 @@ status: active
        OH_DecodingOptions *ops = nullptr;
        OH_DecodingOptions_Create(&ops);
        
-       // 设置裁剪区域参数，使用SetCropRegion实现区域解码。
+       // 设置裁剪区域参数，使用OH_DecodingOptions_SetCropRegion实现区域解码。
        Image_Region region = {
            .x = 0,
            .y = 0,

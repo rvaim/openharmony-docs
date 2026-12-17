@@ -730,7 +730,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.GET_ABILITY_INFO
 
-允许应用根据URI或者FileType查询Ability信息。
+允许应用根据URI（统一资源标识符）或者FileType（文件类型）查询系统中匹配的Ability组件信息，获取对应组件的名称、所属包名、权限配置等元数据。
 
 <!--RP42--><!--RP42End-->
 
@@ -1470,6 +1470,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：24
 
+<!--Del-->
 ## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
 
 允许应用访问多屏贯穿显示的能力。
@@ -1485,6 +1486,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：Car
 
 **起始版本**：26.0.1
+<!--DelEnd-->
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
@@ -1516,7 +1518,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.ALLOW_USE_BM
 
-允许应用在开发者模式下调用BM工具。
+允许应用通过Bundle Manager工具执行应用安装、卸载、更新等基础调试操作，以及清理缓存数据、执行快速修复等功能。
 
 <!--RP94--><!--RP94End-->
 

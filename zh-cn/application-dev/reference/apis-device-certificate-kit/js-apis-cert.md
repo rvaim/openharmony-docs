@@ -14928,7 +14928,7 @@ async function createX509Cert(inStream: string): Promise<cert.X509Cert> {
   return x509Cert;
 }
 
-async function testCmsVerifyTest() {
+async function testGetCerts() {
   try {
     let plainText: Uint8Array = new Uint8Array([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07]);
     let x509CertEntry: cert.X509Cert = await createX509Cert(ECC_256_PUB_ENTRY_CERT);
@@ -14956,9 +14956,10 @@ async function testCmsVerifyTest() {
     let signerCerts: cert.X509Cert[] = await verify.getCerts(cert.CmsCertType.SIGNER_CERTS);
     console.info('getCerts result: success, signerCerts.length = ' + signerCerts.length);
     await verify.getContentData();
+    console.info('getContentData result: success.');
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error(`verifySignedData failed: errCode: ${e.code}, errMsg: ${e.message}`);
+    console.error(`testGetCerts failed: errCode: ${e.code}, errMsg: ${e.message}`);
   }
 }
 ```

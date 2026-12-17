@@ -163,6 +163,8 @@
 
 表示音频采样格式的枚举。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称                                |  值    | 说明                       |
@@ -197,6 +199,8 @@
 
 表示音频声道的枚举。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
 | 名称      |  值       | 说明   |
@@ -218,6 +222,8 @@
 ## AudioSamplingRate<sup>8+</sup>
 
 表示音频采样率的枚举（具体设备支持的采样率规格会存在差异）。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -269,6 +275,8 @@
 ## AudioChannelLayout<sup>11+</sup>
 
 表示音频文件声道布局类型的枚举。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Core
 
@@ -533,6 +541,8 @@
 ## SourceType<sup>8+</sup>
 
 表示录制音频流类型的枚举。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 | 名称                                         |  值     | 说明                   |
 | :------------------------------------------- | :----- | :--------------------- |

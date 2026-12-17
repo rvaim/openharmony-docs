@@ -4,7 +4,7 @@
 <!--Owner: @autojuan-->
 <!--Designer: @autojuan-->
 <!--Tester: @wonlee-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=c9a7d4aabee1ba4182fc49c05abcb17eda432a63 translatedAt=2026-11-26T12:24:04.951Z pushedAt=2026-11-27T09:24:32.949Z nl=1 -->
 
 A component for launching atomic services in full screen. When the provider grants the invoker the authorization to run the atomic service in embedded mode, the invoker runs the atomic service in full-screen embedded mode; otherwise, the invoker launches the atomic service in jump-out mode.

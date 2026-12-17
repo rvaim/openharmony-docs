@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ec1718958bfb9b6933e3d4bdbd3691ff63eb5941 translatedAt=2026-11-16T02:13:06.791Z pushedAt=2026-11-20T07:27:56.630Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2de5eccf9b13feccad49fe242e824465d76a2e12 translatedAt=2026-12-15T12:56:50.295Z pushedAt=2026-12-16T07:52:36.525Z nl=1 -->
 
 A relational database (RDB) is a database that manages data based on the relational model. Based on the SQLite component, the relational database provides a complete mechanism for managing local databases and a series of APIs for adding, deleting, modifying, and querying data. It can also directly execute SQL statements entered by users to meet complex scenario requirements. Worker threads are not supported.
 
@@ -40,7 +40,7 @@ Defines the configuration of an RDB store.
 | ---- | ---- | ---- | ---- | ---- |
 | isSearchable<sup>11+</sup> | boolean | No| Yes| Whether the RDB store is searchable. The value **true** means the RDB store is searchable; the value **false** means the opposite. The default value is **false**.<br>**System API**: This is a system API.<br>This parameter is supported since API version 11.|
 | haMode<sup>12+</sup> | [HAMode](#hamode12) | No| Yes| High availability (HA) mode.<br>The value **SINGLE** means data can be written only to a single RDB store. The value **MAIN_REPLICA** means data can be written to the main and replica RDB stores to ensure HA. However, this mode is not supported in encryption and attach scenarios. The default value is **SINGLE**. The value **MAIN_REPLICA** may affect the database write performance.<br>**System API**: This is a system API.<br>This parameter is supported since API version 12.|
-| autoCleanDeviceDirtyData | boolean | No | Yes | Whether the local device automatically cleans up the data synchronized from the remote device after the remote device deletes it. The value **true** indicates automatic cleanup, and **false** indicates manual cleanup. The default value is **true**. If this parameter is set to **false**, you need to actively call [cleanDeviceDirtyData](#cleandevicedirtydata) to clean up dirty data.<br/>The distributed data table configuration does not take effect in the [multi-device collaborative table mode](../../database/data-sync-of-rdb-store.md#data-sync-storage-mechanism).<br/>**System API:** This API is a system API.<br/>**Since:** 26.0.0<br/>**Model constraint:** This API is only used in the Stage model.<br/> |
+| autoCleanDeviceDirtyData | boolean | No | Yes | Whether the local device automatically cleans up the data synchronized from the remote device after the remote device deletes it. The value **true** indicates automatic cleanup, and **false** indicates manual cleanup. The default value is **true**. If this parameter is set to **false**, you need to actively call [cleanDeviceDirtyData](#cleandevicedirtydata) to clean up dirty data.<br/>The distributed data table configuration does not take effect in the [multi-device collaborative table mode](../../database/data-sync-of-rdb-store.md#data-sync-storage-mechanism).<br/>**System API:** This API is a system API.<br/>**Since:** 26.0.0<br/>**Model restriction:** This API is only used in the Stage model.<br/> |
 | dumpStackOnFileDeletion | boolean | No | Yes | Whether to enable call stack printing when a database file is deleted, which is used to locate the issue of a database file being deleted unexpectedly.<br>true indicates that after the database is opened, call stack information is printed when the database files (db, wal, shm) are deleted directly through the file API; false indicates that the feature is not enabled and the existing call stack printing switch set for the files remains unchanged. The default value is false.<br>It takes effect only on the db, wal, and shm files of the primary database and replica database, excluding auxiliary database files such as journal and binlog.<br>This parameter depends on the file deletion call stack printing capability of the device file system. It does not take effect when the file system does not support it, and it does not affect opening the database.<br>**System API:** This API is a system API.<br/>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the Stage model.|
 
 ## HAMode<sup>12+</sup>
@@ -821,6 +821,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | **ID**| **Error Message**          |
 |-----------|-------------|
+| 202       | Permission verification failed. A non-system application calls a system API. |
 | 401       | Parameter error. Possible causes: 1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr. 3. The predicates must be an RdbPredicates. 4. The columns must be a string array. |
 | 801       | Capability not supported. Possible causes:<br>1. The hardware does not support the capability; 2. The chip does not support the capability;<br>3. A dependent service feature is not supported. |
 | 14800000  | Inner error.                      |
@@ -889,6 +890,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | **ID**| **Error Message**     |
 |-----------|------|
+| 202       | Permission verification failed. A non-system application calls a system API. |
 | 401       | Parameter error. Possible causes: 1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr. 3. The predicates must be an RdbPredicates. |
 | 801       | Capability not supported. Possible causes:<br>1. The hardware does not support the capability; 2. The chip does not support the capability;<br>3. A dependent service feature is not supported. |
 | 14800000  | Inner error.          |
@@ -959,6 +961,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | **ID**| **Error Message**      |
 |-----------|--------------|
+| 202       | Permission verification failed. A non-system application calls a system API. |
 | 401       | Parameter error. Possible causes: 1. Need 1 - 3  parameter(s)! 2. The RdbStore must be not nullptr. 3. The predicates must be an RdbPredicates. 4. The columns must be a string array. |
 | 801       | Capability not supported. Possible causes:<br>1. The hardware does not support the capability; 2. The chip does not support the capability;<br>3. A dependent service feature is not supported. |
 | 14800000  | Inner error.            |
@@ -1419,7 +1422,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 14800015  | The database does not respond. |
 | 14800021  | SQLite: Generic error. |
 | 14800024  | SQLite: The database file is locked. |
-| 14800043  | The database does not support this scenario. Possible causes: 1. The database type is not support;2. The table type is not supported; 3. This is a read-only database.|
+| 14800043  | The database does not support this scenario. Possible causes: 1. The database type is not supported;2. The table type is not supported; 3. This is a read-only database.|
 
 **Example**
 
