@@ -45,7 +45,6 @@ vibrancyMode(mode: VibrancyMode \| undefined)
 
 > **注意：**
 > 请在高算力或中算力设备上运行本示例。
-
 > **说明：**
 > 本示例未配置可自动反色的系统材质，因此AUTO跟随当前设置vibrancyMode的组件所处的深浅色模式：深色模式时提亮，浅色模式时压暗。若自身或祖先组件的系统材质能够自动反色，AUTO优先跟随材质取色结果，具体规则参见[VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)。
 
@@ -103,7 +102,7 @@ struct TextVibrancyExample {
         .fontColor('#333333')
         .vibrancyMode(VibrancyMode.AUTO)
 
-      Text(`当前模式： ${this.modeLabel}（点击切换）`)
+      Text(`当前模式：${this.modeLabel}（点击切换）`)
         .fontSize(20)
         .fontColor('#333333')
         .vibrancyMode(this.currentMode)
