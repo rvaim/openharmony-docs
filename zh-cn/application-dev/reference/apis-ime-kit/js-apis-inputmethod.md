@@ -1357,9 +1357,9 @@ onTerminated(): void
 
 > **说明：**
 >
-> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 当应用取消注册时，会触发当前已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用取消注册时，会触发当前已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 

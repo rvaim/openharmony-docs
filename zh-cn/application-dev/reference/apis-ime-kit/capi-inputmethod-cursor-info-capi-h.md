@@ -148,7 +148,7 @@ InputMethod_ErrorCode OH_CursorInfo_GetRect(InputMethod_CursorInfo *cursorInfo, 
 
 获取光标信息内容，读取光标的位置和尺寸。
 
-前置条件：cursorInfo必须是通过[OH_CursorInfo_Create()](#oh_cursorinfo_create)创建的有效实例。left、top、width、height必须指向有效的double变量。
+前置条件：cursorInfo必须是通过[OH_CursorInfo_Create()](#oh_cursorinfo_create)创建的有效实例，或由TextConfig返回的有效借用视图。left、top、width、height必须指向有效的double变量。
 
 **起始版本：** 12
 

@@ -238,7 +238,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(InputMethod_InputMe
 
 使用后效果：调用成功后，输入法应用将接收到新的光标信息，并据此调整候选词窗口的定位；调用失败后，返回对应的错误码。
 
-前置条件：必须先调用[OH_InputMethodController_Attach()](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例。cursorInfo需先通过[OH_CursorInfo_Create()](capi-inputmethod-cursor-info-capi-h.md#oh_cursorinfo_create)创建并设置相关属性。
+前置条件：必须先调用[OH_InputMethodController_Attach()](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例。cursorInfo需先通过[OH_CursorInfo_Create()](capi-inputmethod-cursor-info-capi-h.md#oh_cursorinfo_create)创建并设置相关属性，或为TextConfig返回的仍有效的借用视图。
 
 生命周期管理：inputMethodProxy由Attach创建输出，不可手动销毁，Detach后失效。cursorInfo的生命周期由调用者管理，使用完毕后需调用[OH_CursorInfo_Destroy()](capi-inputmethod-cursor-info-capi-h.md#oh_cursorinfo_destroy)销毁。
 
