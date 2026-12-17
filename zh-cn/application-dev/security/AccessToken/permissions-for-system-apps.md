@@ -7212,6 +7212,20 @@
 
 **起始版本**：20
 
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+允许picker读取和修改“安全星盾微动效”的数据库。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.READ_DIAGNOSTIC_LOGS
 
 允许应用读取诊断日志。

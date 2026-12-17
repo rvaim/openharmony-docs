@@ -7214,6 +7214,20 @@ Allows a system application to call the upgrade methods to download, update, and
 
 **Valid since**: 20
 
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+Allows Picker to read and modify the database of the "security shield micro-animation".
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.ACCESS_ANCO_APP_DATA
 
 Allows an application to access the directory containing compatible applications.
