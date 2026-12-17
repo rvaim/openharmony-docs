@@ -5864,6 +5864,20 @@ Allows a system ability to send the projection cable plug-in and plug-out events
 
 **Since**: 12
 
+## ohos.permission.CAMERA_CONTROL
+
+Allows a system application or SA to mute the camera persistently.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 12
+
 ## ohos.permission.ALLOW_SHOW_NON_SECURE_WINDOWS
 
 Allows a modal UIExtension to unhide non-secure windows.
@@ -7189,6 +7203,20 @@ Allows an application to simulate user operations.
 ## ohos.permission.CLOUD_ROM_UPDATE
 
 Allows a system application to call the upgrade methods to download, update, and uninstall the cloud ROM features.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 20
+
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+Allows Picker to read and write the database for playing security shield animation.
 
 **Permission level**: system_basic
 
@@ -10280,6 +10308,20 @@ Allows a system application to control the access of WI-FI P2P group clients.
 
 **Valid since**: 26.1.0
 
+## ohos.permission.MOUNT_SANDBOX_SETTINGS
+ 
+Allows an application to mount a specified file directory to the Settings application sandbox directory.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
 ## ohos.permission.ACCESS_DATA_PROXY_SERVICE
 
 Allows an application to access and manage data update proxy service components.
@@ -10309,3 +10351,45 @@ Allows a system application to use AI to proactively protect sensitive informati
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
  
 **Valid since**: 26.1.0
+
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+Allows an application to obtain system version information.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+Allows an application to push OTA update status and progress to update the HMI interface.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+Allows an application to control the upgrade and installation of the application-layer device.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0

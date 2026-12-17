@@ -129,9 +129,8 @@ class MyNodeController extends NodeController {
 
   operationFrameNodeWithFrameNode(frameNode: FrameNode | undefined | null) {
     if (frameNode) {
-      hilog.info(0x0000, `${TEST_TAG} get ArkTSNode success.`, 'success')
-      hilog.info(0x0000, `${TEST_TAG} check rootNode whether is modifiable ${frameNode.isModifiable()}`,
-        'isModifiable');
+      hilog.info(0x0000, TEST_TAG, 'get ArkTSNode success.')
+      hilog.info(0x0000, TEST_TAG, `check rootNode whether is modifiable ${frameNode.isModifiable()}`);
     }
     if (this.uiContext) {
       let frameNode1 = new FrameNode(this.uiContext);
@@ -144,34 +143,30 @@ class MyNodeController extends NodeController {
         .position({ x: 120, y: 60 })
       try {
         frameNode?.appendChild(frameNode1);
-        hilog.info(0x0000, `${TEST_TAG} appendChild success`, 'success');
+        hilog.info(0x0000, TEST_TAG, 'appendChild success');
       } catch (err) {
-        hilog.error(0x0000, `${TEST_TAG} appendChild fail :${(err as BusinessError).code}:
-        ${(err as BusinessError).message}`, 'appendChild error');
+        hilog.error(0x0000, TEST_TAG, `appendChild fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
       }
       try {
         frameNode?.insertChildAfter(frameNode2, null);
-        hilog.info(0x0000, `${TEST_TAG} insertChildAfter success `, 'success');
+        hilog.info(0x0000, TEST_TAG, 'insertChildAfter success');
       } catch (err) {
-        hilog.error(0x0000, `${TEST_TAG} insertChildAfter fail :${(err as BusinessError).code}:
-        ${(err as BusinessError).message}`, 'insertChildAfter error');
+        hilog.error(0x0000, TEST_TAG, `insertChildAfter fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
       }
       setTimeout(() => {
         try {
           frameNode?.removeChild(frameNode?.getChild(0))
-          hilog.info(0x0000, `${TEST_TAG} removeChild success`, 'success');
+          hilog.info(0x0000, TEST_TAG, 'removeChild success');
         } catch (err) {
-          hilog.error(0x0000, `${TEST_TAG} removeChild fail :${(err as BusinessError).code} :
-          ${(err as BusinessError).message}`, 'removeChild error');
+          hilog.error(0x0000, TEST_TAG, `removeChild fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
         }
       }, 2000)
       setTimeout(() => {
         try {
           frameNode?.clearChildren();
-          hilog.info(0x0000, `${TEST_TAG} clearChildren success `, 'success');
+          hilog.info(0x0000, TEST_TAG, 'clearChildren success');
         } catch (err) {
-          hilog.error(0x0000, `${TEST_TAG} clearChildren fail: ${(err as BusinessError).code}:
-          ${(err as BusinessError).message}`, 'clearChildren error');
+          hilog.error(0x0000, TEST_TAG, `clearChildren fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
         }
       }, 4000)
     }
@@ -195,7 +190,7 @@ class MyNodeController extends NodeController {
     try {
       if (parent && child) {
         parent.appendChild(child);
-        hilog.info(0x0000, `${TEST_TAG} appendChild success`, 'success');
+        hilog.info(0x0000, TEST_TAG, 'appendChild success');
       }
     } catch (err) {
       console.error(`${TEST_TAG} appendChild fail : ${(err as BusinessError).code} : ${(err as BusinessError).message}`);
@@ -468,7 +463,7 @@ function buttonBuilder(params: Params) {
     .borderWidth(2)
     .backgroundColor(Color.Orange)
     .onClick((event: ClickEvent) => {
-      hilog.info(0x0000, `Button ${JSON.stringify(event)}`, 'isClicked');
+      hilog.info(0x0000, 'testTag', `Button ${JSON.stringify(event)}`);
     })
 }
 
@@ -537,8 +532,8 @@ struct Index {
         Button('modify ArkTS-FrameNode')
           .onClick(() => {
             // 获取到的是当前页面中的开发者创建的FrameNode对象，该节点可修改。即节点大小与位置。
-            hilog.info(0x0000, `Check the whether the node can be modified ${this.myNodeController?.frameNode
-            ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.frameNode?.isModifiable()}`);
             this.myNodeController.modifyNode(this.myNodeController?.frameNode, { width: 150, height: 100 }, {
               x: 100,
               y: 0
@@ -547,9 +542,8 @@ struct Index {
         Button('modify FrameNode get by BuilderNode')
           .onClick(() => {
             // 获取到的是当前页面中的BuilderNode的根节点，该节点不可修改。即节点大小与位置未发生改变。
-            hilog.info(0x0000, `Check the whether the node can be modified
-            ${this.myNodeController?.buttonNode?.getFrameNode()
-            ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.buttonNode?.getFrameNode()?.isModifiable()}`);
             this.myNodeController.modifyNode(this.myNodeController?.buttonNode?.getFrameNode(), {
               width: 100,
               height: 100
@@ -558,9 +552,8 @@ struct Index {
         Button('modify proxyFrameNode get by search')
           .onClick(() => {
             // rootNode调用getParent()获取到的是当前页面中的NodeContainer节点，该节点不可修改。即节点大小与位置未发生改变。
-            hilog.info(0x0000,
-              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()
-              ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()?.isModifiable()}`);
             this.myNodeController.modifyNode(this.myNodeController?.rootNode?.getParent(), {
               width: 500,
               height: 500
@@ -584,26 +577,23 @@ struct Index {
           .onClick(() => {
             // 获取到的是当前页面中的开发者创建的FrameNode对象，该节点可增加点击事件。
             // 增加的点击事件参与事件竞争，即点击事件会在该节点被消费且不再向父组件冒泡。
-            hilog.info(0x0000,
-              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()
-              ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()?.isModifiable()}`);
             this.myNodeController.addClickEvent(this.myNodeController?.frameNode);
           })
         Button('add click event to FrameNode get by BuilderNode')
           .onClick(() => {
             // 获取到的是当前页面中的BuilderNode的根节点，该类节点可增加点击事件。
             // 点击的时候优先回调通过系统组件接口设置的click事件回调，然后回调通过commonEvent增加的click监听。
-            hilog.info(0x0000, `Check the whether the node can be modified
-            ${this.myNodeController?.buttonNode?.getFrameNode()
-            ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.buttonNode?.getFrameNode()?.isModifiable()}`);
             this.myNodeController.addClickEvent(this.myNodeController?.buttonNode?.getFrameNode());
           })
         Button('add click event to proxyFrameNode get by search')
           .onClick(() => {
             // rootNode调用getParent()获取到的是当前页面中的NodeContainer节点，该类节点可增加点击事件。
-            hilog.info(0x0000,
-              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()
-              ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()?.isModifiable()}`);
             this.myNodeController.addClickEvent(this.myNodeController?.rootNode?.getParent());
           })
       }
@@ -619,7 +609,7 @@ struct Index {
         .width('100%')
         .height(100)
         .onClick((event: ClickEvent) => {
-          hilog.info(0x0000, `NodeContainer ${JSON.stringify(event)}`, 'isClicked');
+          hilog.info(0x0000, 'testTag', `NodeContainer ${JSON.stringify(event)}`);
         })
     }
     .padding({
@@ -856,40 +846,40 @@ class MyNodeController extends NodeController {
 
   getPositionToWindow() {
     let positionToWindow = this.rootNode?.getPositionToWindow(); // 获取FrameNode相对于窗口的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToWindow)}`, 'positionToWindow');
+    hilog.info(0x0000, TEST_TAG, `positionToWindow: ${JSON.stringify(positionToWindow)}`);
   }
 
   getPositionToParent() {
     let positionToParent = this.rootNode?.getPositionToParent(); // 获取FrameNode相对于父组件的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToParent)}`, 'positionToParent');
+    hilog.info(0x0000, TEST_TAG, `positionToParent: ${JSON.stringify(positionToParent)}`);
   }
 
   getPositionToScreen() {
     let positionToScreen = this.rootNode?.getPositionToScreen(); // 获取FrameNode相对于屏幕的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToScreen)}`, 'positionToScreen');
+    hilog.info(0x0000, TEST_TAG, `positionToScreen: ${JSON.stringify(positionToScreen)}`);
   }
 
   getGlobalPositionOnDisplay() {
     let positionOnGlobalDisplay = this.rootNode?.getGlobalPositionOnDisplay(); // 获取FrameNode相对于全局屏幕的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionOnGlobalDisplay)}`, 'positionOnGlobalDisplay');
+    hilog.info(0x0000, TEST_TAG, `positionOnGlobalDisplay: ${JSON.stringify(positionOnGlobalDisplay)}`);
   }
 
   getPositionToWindowWithTransform() {
     let positionToWindowWithTransform =
       this.rootNode?.getPositionToWindowWithTransform(); // 获取FrameNode相对于窗口带有绘制属性的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToWindowWithTransform)}`, 'positionToWindowWithTransform');
+    hilog.info(0x0000, TEST_TAG, `positionToWindowWithTransform: ${JSON.stringify(positionToWindowWithTransform)}`);
   }
 
   getPositionToParentWithTransform() {
     let positionToParentWithTransform =
       this.rootNode?.getPositionToParentWithTransform(); // 获取FrameNode相对于父组件带有绘制属性的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToParentWithTransform)}`, 'positionToParentWithTransform');
+    hilog.info(0x0000, TEST_TAG, `positionToParentWithTransform: ${JSON.stringify(positionToParentWithTransform)}`);
   }
 
   getPositionToScreenWithTransform() {
     let positionToScreenWithTransform =
       this.rootNode?.getPositionToScreenWithTransform(); // 获取FrameNode相对于屏幕带有绘制属性的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToScreenWithTransform)}`, 'positionToScreenWithTransform');
+    hilog.info(0x0000, TEST_TAG, `positionToScreenWithTransform: ${JSON.stringify(positionToScreenWithTransform)}`);
   }
 }
 
@@ -1034,62 +1024,62 @@ class MyNodeController extends NodeController {
 
   getUserConfigBorderWidth(frameNode: FrameNode) {
     let userConfigBorderWidth = frameNode?.getUserConfigBorderWidth(); // 获取用户设置的边框宽度
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigBorderWidth)}`, 'userConfigBorderWidth');
+    hilog.info(0x0000, TEST_TAG, `userConfigBorderWidth: ${JSON.stringify(userConfigBorderWidth)}`);
   }
 
   getUserConfigPadding(frameNode: FrameNode) {
     let userConfigPadding = frameNode?.getUserConfigPadding(); // 获取用户设置的内边距
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigPadding)}`, 'userConfigPadding');
+    hilog.info(0x0000, TEST_TAG, `userConfigPadding: ${JSON.stringify(userConfigPadding)}`);
   }
 
   getUserConfigMargin(frameNode: FrameNode) {
     let userConfigMargin = frameNode?.getUserConfigMargin(); // 获取用户设置的外边距
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigMargin)}`, 'userConfigMargin');
+    hilog.info(0x0000, TEST_TAG, `userConfigMargin: ${JSON.stringify(userConfigMargin)}`);
   }
 
   getUserConfigSize(frameNode: FrameNode) {
     let userConfigSize = frameNode?.getUserConfigSize(); // 获取用户设置的宽高
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigSize)}`, 'userConfigSize');
+    hilog.info(0x0000, TEST_TAG, `userConfigSize: ${JSON.stringify(userConfigSize)}`);
   }
 
   getId(frameNode: FrameNode) {
     let id = frameNode?.getId(); // 获取用户设置的节点ID
-    hilog.info(0x0000, `${TEST_TAG} ${id}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `id: ${id}`);
   }
 
   getUniqueId(frameNode: FrameNode) {
     let uniqueId = frameNode?.getUniqueId(); // 获取系统分配的唯一标识的节点UniqueID
-    hilog.info(0x0000, `${TEST_TAG} ${uniqueId}`, 'uniqueId');
+    hilog.info(0x0000, TEST_TAG, `uniqueId: ${uniqueId}`);
   }
 
   getNodeType(frameNode: FrameNode) {
     let nodeType = frameNode?.getNodeType(); // 获取节点的类型
-    hilog.info(0x0000, `${TEST_TAG} ${nodeType}`, 'nodeType');
+    hilog.info(0x0000, TEST_TAG, `nodeType: ${nodeType}`);
   }
 
   getOpacity(frameNode: FrameNode) {
     let opacity = frameNode?.getOpacity(); // 获取节点的不透明度
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(opacity)}`, 'opacity');
+    hilog.info(0x0000, TEST_TAG, `opacity: ${JSON.stringify(opacity)}`);
   }
 
   isVisible(frameNode: FrameNode) {
     let visible = frameNode?.isVisible(); // 获取节点是否可见
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(visible)}`, 'visible');
+    hilog.info(0x0000, TEST_TAG, `visible: ${JSON.stringify(visible)}`);
   }
 
   isClipToFrame(frameNode: FrameNode) {
     let clipToFrame = frameNode?.isClipToFrame(); // 获取节点是否是剪裁到组件区域
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(clipToFrame)}`, 'clipToFrame');
+    hilog.info(0x0000, TEST_TAG, `clipToFrame: ${JSON.stringify(clipToFrame)}`);
   }
 
   isAttached(frameNode: FrameNode) {
     let attached = frameNode?.isAttached(); // 获取节点是否被挂载到主节点树上
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(attached)}`, 'attached');
+    hilog.info(0x0000, TEST_TAG, `attached: ${JSON.stringify(attached)}`);
   }
 
   getInspectorInfo(frameNode: FrameNode) {
     let inspectorInfo = frameNode?.getInspectorInfo(); // 获取节点的结构信息
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(inspectorInfo)}`, 'inspectorInfo');
+    hilog.info(0x0000, TEST_TAG, `inspectorInfo: ${JSON.stringify(inspectorInfo)}`);
   }
 }
 
@@ -1353,13 +1343,12 @@ class MyNodeController extends NodeController {
   // 打印节点的唯一ID
   printUniqueId(): void {
     if (this.rootNode !== null && this.builderNode !== null) {
-      hilog.info(0x0000, `${TEST_TAG} rootNode's uniqueId: ${this.rootNode.getUniqueId()}`, 'isClicked');
+      hilog.info(0x0000, TEST_TAG, `rootNode's uniqueId: ${this.rootNode.getUniqueId()}`);
       const frameNode = this.builderNode.getFrameNode();
       if (frameNode) {
-        hilog.info(0x0000, `${TEST_TAG} the uniqueId of builderNode's framenode: ${frameNode.getUniqueId()}`,
-          'isClicked');
+        hilog.info(0x0000, TEST_TAG, `the uniqueId of builderNode's framenode: ${frameNode.getUniqueId()}`);
       } else {
-        hilog.info(0x0000, `${TEST_TAG} builderNode's framenode is undefined`, 'isClicked');
+        hilog.info(0x0000, TEST_TAG, `builderNode's framenode is undefined`);
       }
     }
   }
@@ -1367,7 +1356,7 @@ class MyNodeController extends NodeController {
   // 销毁所有自定义节点
   disposeFrameNode(): void {
     if (this.rootNode !== null && this.builderNode !== null) {
-      hilog.info(0x0000, `${TEST_TAG} disposeFrameNode`, 'isClicked');
+      hilog.info(0x0000, TEST_TAG, 'disposeFrameNode');
       this.rootNode.removeChild(this.builderNode.getFrameNode());
       this.builderNode.dispose();
 
@@ -1517,7 +1506,7 @@ class MyNodeAdapter extends NodeAdapter {
   // 刷新数据
   refreshData(): void {
     let items = this.getAllAvailableItems()
-    hilog.info(0x0000, `${TEST_TAG} get All items: ${items.length}`, 'isClicked');
+    hilog.info(0x0000, TEST_TAG, `get All items: ${items.length}`);
     this.totalNodeCount -= 1;
     this.reloadAllItems();
   }
@@ -1553,7 +1542,7 @@ class MyNodeAdapter extends NodeAdapter {
     }
     this.insertItem(from, count); // 通知列表插入对应节点
     this.totalNodeCount += count;
-    hilog.info(0x0000, `TEST_TAG after insert count ${this.totalNodeCount}`, 'insertData');
+    hilog.info(0x0000, TEST_TAG, `after insert count: ${this.totalNodeCount}`);
   }
 
   // 从指定位置删除数据
@@ -1561,7 +1550,7 @@ class MyNodeAdapter extends NodeAdapter {
     let arr = this.data.splice(from, count);
     this.removeItem(from, count);
     this.totalNodeCount -= arr.length;
-    hilog.info(0x0000, `TEST_TAG after remove count: ${this.totalNodeCount}`, 'removeData');
+    hilog.info(0x0000, TEST_TAG, `after remove count: ${this.totalNodeCount}`);
   }
 
   moveData(from: number, to: number): void {
@@ -1571,28 +1560,28 @@ class MyNodeAdapter extends NodeAdapter {
   }
 
   onAttachToNode(target: FrameNode): void {
-    hilog.info(0x0000, `TEST_TAG onAttachToNode id: ${target.getUniqueId()}`, 'onAttachToNode');
+    hilog.info(0x0000, TEST_TAG, `onAttachToNode id: ${target.getUniqueId()}`);
     this.hostNode = target;
   }
 
   // 适配器从宿主节点解绑时触发
   onDetachFromNode(): void {
-    hilog.info(0x0000, 'TEST_TAG onDetachFromNode', 'onDetachFromNode');
+    hilog.info(0x0000, TEST_TAG, 'onDetachFromNode');
   }
 
   // 获取指定索引的子节点ID
   onGetChildId(index: number): number {
-    hilog.info(0x0000, `TEST_TAG onGetChildId: ${index}`, 'onGetChildId');
+    hilog.info(0x0000, TEST_TAG, `onGetChildId: ${index}`);
     return index;
   }
 
   onCreateChild(index: number): FrameNode {
-    hilog.info(0x0000, `${TEST_TAG} onCreateChild: ${index}`, 'onCreateChild');
+    hilog.info(0x0000, TEST_TAG, `onCreateChild: ${index}`);
     // 缓存池有可用节点时，优先复用
     if (this.cachePool.length > 0) {
       let cacheNode = this.cachePool.pop();
       if (cacheNode !== undefined) {
-        hilog.info(0x0000, `TEST_TAG onCreateChild reused id: ${cacheNode.getUniqueId()}`, 'getUniqueId');
+        hilog.info(0x0000, TEST_TAG, `onCreateChild reused id: ${cacheNode.getUniqueId()}`);
         let text = cacheNode?.getFirstChild();
         let textNode = text as typeNode.Text;
         textNode?.initialize(this.data[index]).fontSize(20);
@@ -1600,7 +1589,7 @@ class MyNodeAdapter extends NodeAdapter {
       }
     }
     // 无缓存时创建新节点
-    hilog.info(0x0000, 'TEST_TAG onCreateChild createNew', 'createNew');
+    hilog.info(0x0000, TEST_TAG, 'onCreateChild createNew');
     let itemNode = typeNode.createNode(this.uiContext, 'ListItem');
     let textNode = typeNode.createNode(this.uiContext, 'Text');
     textNode.initialize(this.data[index]).fontSize(20);
@@ -1609,10 +1598,10 @@ class MyNodeAdapter extends NodeAdapter {
   }
 
   onDisposeChild(id: number, node: FrameNode): void {
-    hilog.info(0x0000, `TEST_TAG onDisposeChild: ${id}`, 'onDisposeChild');
+    hilog.info(0x0000, TEST_TAG, `onDisposeChild: ${id}`);
     if (this.cachePool.length < 10) {
       if (!this.cachePool.includes(node)) {
-        hilog.info(0x0000, `TEST_TAG caching node id: ${node.getUniqueId()}`, 'getUniqueId');
+        hilog.info(0x0000, TEST_TAG, `caching node id: ${node.getUniqueId()}`);
         this.cachePool.push(node);
       }
     } else {
@@ -1732,7 +1721,7 @@ class BasicDataSource implements IDataSource {
   // 该方法为框架侧调用，为LazyForEach组件向其数据源处添加listener监听
   registerDataChangeListener(listener: DataChangeListener): void {
     if (this.listeners.indexOf(listener) < 0) {
-      hilog.info(0x0000, 'add listener', 'registerDataChangeListener');
+      hilog.info(0x0000, TEST_TAG, 'add listener');
       this.listeners.push(listener);
     }
   }
@@ -1741,7 +1730,7 @@ class BasicDataSource implements IDataSource {
   unregisterDataChangeListener(listener: DataChangeListener): void {
     const pos = this.listeners.indexOf(listener);
     if (pos >= 0) {
-      hilog.info(0x0000, 'remove listener', 'unregisterDataChangeListener');
+      hilog.info(0x0000, TEST_TAG, 'remove listener');
       this.listeners.splice(pos, 1);
     }
   }
@@ -1833,7 +1822,7 @@ function buildData(params: Params) {
           Text(item)
             .fontSize(20)
             .onAppear(() => {
-              hilog.info(0x0000, `TEST_TAG node appear: ${item}`, 'item');
+              hilog.info(0x0000, TEST_TAG, `node appear: ${item}`);
             })
             .backgroundColor(Color.Pink)
             .margin({
@@ -1876,44 +1865,42 @@ class MyNodeController extends NodeController {
   }
 
   getFirstChildIndexWithoutExpand() {
-    hilog.info(0x0000,
-      `${TEST_TAG} getFirstChildIndexWithoutExpand: ${this.rootNode!.getFirstChildIndexWithoutExpand()}`,
-      'getFirstChildIndexWithoutExpand');
+    hilog.info(0x0000, TEST_TAG,
+      `getFirstChildIndexWithoutExpand: ${this.rootNode!.getFirstChildIndexWithoutExpand()}`);
   }
 
   getLastChildIndexWithoutExpand() {
-    hilog.info(0x0000,
-      `${TEST_TAG} getLastChildIndexWithoutExpand: ${this.rootNode!.getLastChildIndexWithoutExpand()}`,
-      'getLastChildIndexWithoutExpand');
+    hilog.info(0x0000, TEST_TAG,
+      `getLastChildIndexWithoutExpand: ${this.rootNode!.getLastChildIndexWithoutExpand()}`);
   }
 
   getChildWithNotExpand() {
     const childNode = this.rootNode!.getChild(3, ExpandMode.NOT_EXPAND);
-    hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND): ${childNode!.getId()}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `getChild(3, ExpandMode.NOT_EXPAND): ${childNode!.getId()}`);
     if (childNode!.getId() === 'N9') {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND) result: success.`, 'success');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.NOT_EXPAND) result: success.');
     } else {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND)  result: fail.`, 'fail');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.NOT_EXPAND) result: fail.');
     }
   }
 
   getChildWithExpand() {
     const childNode = this.rootNode!.getChild(3, ExpandMode.EXPAND);
-    hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.EXPAND): ${childNode!.getId()}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `getChild(3, ExpandMode.EXPAND): ${childNode!.getId()}`);
     if (childNode!.getId() === 'N3') {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.EXPAND)  result: success.`, 'success');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.EXPAND) result: success.');
     } else {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.EXPAND)  result: fail.`, 'fail');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.EXPAND) result: fail.');
     }
   }
 
   getChildWithLazyExpand() {
     const childNode = this.rootNode!.getChild(3, ExpandMode.LAZY_EXPAND);
-    hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND): ${childNode!.getId()}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `getChild(3, ExpandMode.LAZY_EXPAND): ${childNode!.getId()}`);
     if (childNode!.getId() === 'N3') {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND) result: success.`, 'success');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.LAZY_EXPAND) result: success.');
     } else {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND)  result: fail.`, 'fail');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.LAZY_EXPAND) result: fail.');
     }
   }
 }

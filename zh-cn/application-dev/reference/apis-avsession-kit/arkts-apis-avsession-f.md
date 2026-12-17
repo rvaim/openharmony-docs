@@ -70,9 +70,10 @@ struct Index {
             let currentAVSession: avSession.AVSession;
             let tag = "createNewSession";
             let context: Context = this.getUIContext().getHostContext() as Context;
-            let sessionId: string;  // 供后续函数入参使用。
+            let sessionId: string;
+            let sessionType: avSession.AVSessionType = 'audio';
 
-            avSession.createAVSession(context, tag, "audio").then(async (data: avSession.AVSession) => {
+            avSession.createAVSession(context, tag, sessionType).then(async (data: avSession.AVSession) => {
             currentAVSession = data;
             sessionId = currentAVSession.sessionId;
             console.info(`Succeeded in creating AV session, sessionId: ${sessionId}`);
@@ -133,9 +134,10 @@ struct Index {
           let currentAVSession: avSession.AVSession;
           let tag = "createNewSession";
           let context: Context = this.getUIContext().getHostContext() as Context;
-          let sessionId: string;  // 供后续函数入参使用。
+          let sessionId: string;
+          let sessionType: avSession.AVSessionType = 'audio';
 
-          avSession.createAVSession(context, tag, "audio", async (err:BusinessError, data: avSession.AVSession) => {
+          avSession.createAVSession(context, tag, sessionType, async (err: BusinessError, data: avSession.AVSession) => {
               if (err) {
                 console.error(`Failed to create AV session, error code: ${err.code}, error message: ${err.message}`);
                 return;
@@ -201,7 +203,7 @@ struct Index {
           .onClick(()=>{
             let currentAVSession: avSession.AVSession;
             let context: Context = this.getUIContext().getHostContext() as Context;
-            let sessionId: string;  // 供后续函数入参使用。
+            let sessionId: string;
             let sessionTag: string;
 
             avSession.getAVSession(context).then(async (data: avSession.AVSession) => {
@@ -324,7 +326,7 @@ struct Index {
             avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
               console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
               if (descriptors.length > 0 ) {
-                avSession.createController(descriptors[0]?.sessionId).then((avcontroller: avSession.AVSessionController) => {
+                avSession.createController(descriptors[0]?.sessionId).then((avSessionController: avSession.AVSessionController) => {
                   console.info('Succeeded in creating controller.');
                 });
               }

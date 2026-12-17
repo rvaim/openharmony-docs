@@ -2807,7 +2807,7 @@ No tool with the specified name exists.
 
 **错误信息**
 
-Maximum number of concurrent tools has been reached.
+The maximum number of concurrent tool processes has been reached.
 
 **错误描述**
 

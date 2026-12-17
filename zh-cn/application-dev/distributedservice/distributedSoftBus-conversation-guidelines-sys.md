@@ -37,7 +37,7 @@
 ### 搭建环境
 
 1. 在开发PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，版本要求在26.0.0及以上。
-2. 将full-SDK更新到API版本 26.0.1或以上，具体操作参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)。
+2. 将full-SDK更新到API版本 26.0.1或以上。
 3. 用USB线缆将两台调试设备（设备A和设备B）连接到开发PC。
 4. 确保两台设备已开启网络连接，并登录相同账号。
 
@@ -115,6 +115,13 @@
    ``` TypeScript
    // 注册监听器
     registerListener(): void {
+      // 本应用的Bundle名和Ability名
+      let bundleName: string = 'com.example.demo';
+      let abilityName: string = 'EntryAbility';
+      // 会话监听回调，收到数据时的处理逻辑可参考步骤3
+      let messageCallback: conversation.DataCallback = (deviceId: string, msg: ArrayBuffer): void => {
+        // 处理接收到的消息
+      };
       try {
         conversation.registerConversationListener(bundleName, abilityName, messageCallback);
       } catch (err) {
@@ -128,6 +135,9 @@
    ``` TypeScript
    // 注销监听器
     unregisterListener(): void {
+      // 本应用的Bundle名和Ability名
+      let bundleName: string = 'com.example.demo';
+      let abilityName: string = 'EntryAbility';
       try {
         conversation.unregisterConversationListener(bundleName, abilityName);
       } catch (err) {
@@ -194,6 +204,13 @@
    ``` TypeScript
     // 发送消息
     sendMessage(): void {
+      // 目标设备上已注册监听的应用Bundle名和Ability名
+      let bundleName: string = 'com.example.demo';
+      let abilityName: string = 'EntryAbility';
+      // 目标设备的networkId或UDID，可通过getTrustedDevices()获取
+      let deviceId: string = 'device_network_id_or_udid';
+      // 待发送的消息内容
+      let messageToSend: string = 'hello';
       try {
         let arrayBuffer = new ArrayBuffer(messageToSend.length);
         let bufferView = new Uint8Array(arrayBuffer);

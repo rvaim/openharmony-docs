@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=7c1403967945a998df43a8f8433485b83597ae0d translatedAt=2026-11-09T11:52:32.961Z pushedAt=2026-11-10T06:49:20.814Z nl=1 -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-16T08:42:16.757Z pushedAt=2026-12-17T06:02:47.885Z nl=1 -->
 
 ## Overview
 
@@ -29,12 +29,9 @@ Declares the APIs of **NativeDrag**, supporting obtaining drag events, setting a
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) | ArkUI_NodeEvent | Defines a component event. This is a general struct. |
-| [ArkUI_Context](capi-arkui-nativemodule-arkui-context.md) | ArkUI_Context | Defines an ArkUI native UI context instance object, used to represent the UIContext of the page where the component is located. Its pointer type is [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md). You can obtain the corresponding context through [OH_ArkUI_GetContextByNode](capi-native-node-h.md#oh_arkui_getcontextbynode) and use it as the context input parameter of the APIs for drag operations, animations, and UI task scheduling. |
-| [ArkUI_Context*](capi-arkui-nativemodule-arkui-context8h.md) | ArkUI_ContextHandle | Defines a pointer to the ArkUI context instance object on the native side, used to represent the UIContext of the page where the component is located. You can obtain this pointer through [OH_ArkUI_GetContextByNode](capi-native-node-h.md#oh_arkui_getcontextbynode) or [OH_ArkUI_GetContextFromNapiValue](capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue) and use it as the context input parameter of APIs for UI task scheduling, animations, and focus control. |
 | [ArkUI_DragEvent](capi-arkui-nativemodule-arkui-dragevent.md) | ArkUI_DragEvent | Defines a drag event, used to represent the event information during the drag process of an ArkUI component. You can obtain the drag status and event data through the drag event APIs in the following header file. For details about the drag event binding process, see [Binding Drag Events](../../ui/ndk-drag-event.md). |
 | [ArkUI_DragPreviewOption](capi-arkui-nativemodule-arkui-dragpreviewoption.md) | ArkUI_DragPreviewOption | Defines custom drag preview options (such as shadow and corner radius effects), used to customize the preview display effect in drag scenarios and help applications provide a drag interaction experience that better meets service requirements. |
-| [ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md) | ArkUI_DragAction | Defines a drag action handle, used to proactively initiate a drag operation, that is, you proactively call APIs to start dragging, as opposed to passively responding to drag events. This handle supports creating, configuring, executing, and destroying drag actions, and can set drag data and proactively start dragging. The usage process of ArkUI_DragAction is as follows: 1. Create an object through [OH_ArkUI_CreateDragActionWithNode](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithnode) or [OH_ArkUI_CreateDragActionWithContext](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithcontext). 2. Call APIs such as **OH_ArkUI_DragAction_SetData** to configure drag parameters. 3. Call [OH_ArkUI_StartDrag](capi-drag-and-drop-h.md#oh_arkui_startdrag) to start dragging. 4. When the object is no longer needed, call [OH_ArkUI_DragAction_Dispose](capi-drag-and-drop-h.md#oh_arkui_dragaction_dispose) to destroy it and release resources. For details about the creation, configuration, and execution mechanism, see [Binding Drag Events](../../ui/ndk-drag-event.md). |
+| [ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md) | ArkUI_DragAction | Defines a drag action handle, used to proactively initiate a drag operation, that is, you proactively call APIs to start dragging, as opposed to passively responding to drag events. This handle supports creating, configuring, executing, and destroying drag actions, and can set drag data and proactively start dragging. The usage process of **ArkUI_DragAction** is as follows: 1. Create an object through [OH_ArkUI_CreateDragActionWithNode](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithnode) or [OH_ArkUI_CreateDragActionWithContext](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithcontext). 2. Call APIs such as **OH_ArkUI_DragAction_SetData** to configure drag parameters. 3. Call [OH_ArkUI_StartDrag](capi-drag-and-drop-h.md#oh_arkui_startdrag) to start dragging. 4. When the object is no longer needed, call [OH_ArkUI_DragAction_Dispose](capi-drag-and-drop-h.md#oh_arkui_dragaction_dispose) to destroy it and release resources. For details about the creation, configuration, and execution mechanism, see [Binding Drag Events](../../ui/ndk-drag-event.md). |
 | [ArkUI_DragAndDropInfo](capi-arkui-nativemodule-arkui-draganddropinfo.md) | ArkUI_DragAndDropInfo | Defines drag and drop information returned through a drag status listener after the drag is proactively initiated. You can obtain the drag start or end status from this struct, as well as the drag event data when the drag ends, and perform subsequent processing based on the status. For details about how to register the drag callback, see [drag_and_drop.h](capi-drag-and-drop-h.md). |
 
 ### Enums
@@ -43,7 +40,7 @@ Declares the APIs of **NativeDrag**, supporting obtaining drag events, setting a
 | -- | -- | -- |
 | [ArkUI_DragResult](#arkui_dragresult) | ArkUI_DragResult | Enumerates drag results, which are set by the data receiver and transferred by the system to the drag source so that the drag source is aware of the data processing result of the receiver.|
 | [ArkUI_DropOperation](#arkui_dropoperation) | ArkUI_DropOperation | Enumerates data processing modes used when data is dropped, which affects the display of the badge. When copying behavior is set, the badge shows a plus sign; when cutting behavior is set, the badge does not show a plus sign. |
-| [ArkUI_PreDragStatus](#arkui_predragstatus) | ArkUI_PreDragStatus | Enumerates interaction states prior to a drop and drop operation.|
+| [ArkUI_PreDragStatus](#arkui_predragstatus) | ArkUI_PreDragStatus | Enumerates interaction states prior to a drag and drop operation.|
 | [ArkUI_DragPreviewScaleMode](#arkui_dragpreviewscalemode) | ArkUI_DragPreviewScaleMode | Enumerates drag preview scale modes.|
 | [ArkUI_DragStatus](#arkui_dragstatus) | ArkUI_DragStatus | Enumerates drag operation states.|
 
@@ -52,7 +49,7 @@ Declares the APIs of **NativeDrag**, supporting obtaining drag events, setting a
 | Name| Description|
 | -- | -- |
 | [ArkUI_DragEvent* OH_ArkUI_NodeEvent_GetDragEvent(ArkUI_NodeEvent* nodeEvent)](#oh_arkui_nodeevent_getdragevent) | Obtains a **DragEvent** object from the specified **NodeEvent** object.|
-| [ArkUI_PreDragStatus OH_ArkUI_NodeEvent_GetPreDragStatus(ArkUI_NodeEvent* nodeEvent)](#oh_arkui_nodeevent_getpredragstatus) | Obtains the state prior to a drop and drop operation.|
+| [ArkUI_PreDragStatus OH_ArkUI_NodeEvent_GetPreDragStatus(ArkUI_NodeEvent* nodeEvent)](#oh_arkui_nodeevent_getpredragstatus) | Obtains the state prior to a drag and drop operation.|
 | [int32_t OH_ArkUI_DragEvent_DisableDefaultDropAnimation(ArkUI_DragEvent* event, bool disable)](#oh_arkui_dragevent_disabledefaultdropanimation) | Sets whether to disable the default drop animation, which is enabled by default. Use this API to apply a custom drop animation.|
 | [int32_t OH_ArkUI_DragEvent_SetSuggestedDropOperation(ArkUI_DragEvent* event, ArkUI_DropOperation dropOperation)](#oh_arkui_dragevent_setsuggesteddropoperation) | Sets the data processing mode, which affects how the badge is displayed during dragging. This is suitable for scenarios where you need to suggest data processing behavior to the system when data is dropped. For example, when copyable text or image content is dragged, it is recommended to set the copying behavior (**ARKUI_DROP_OPERATION_COPY**); when dragging content needs to be removed from the source location, it is recommended to set the cutting behavior (**ARKUI_DROP_OPERATION_MOVE**). This API has the same functionality as [OH_ArkUI_NotifySuggestedDropOperation](#oh_arkui_notifysuggesteddropoperation), with the following difference: this API sets the data processing mode directly in a synchronous drag event callback, which is suitable for scenarios where delayed processing of the drag end event is not required; **OH_ArkUI_NotifySuggestedDropOperation** sends the data processing mode notification in the asynchronous **RequestDragEndPending** flow, which is suitable for scenarios where [OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending) has been called to delay processing of the drag end event. |
 | [int32_t OH_ArkUI_DragEvent_SetDragResult(ArkUI_DragEvent* event, ArkUI_DragResult result)](#oh_arkui_dragevent_setdragresult) | Sets the result for a drag event. As the data receiver, this API sets the processing result of the drag event in the drop callback so that the drag initiator can perceive the data receiving and processing status. This API has the same functionality as [OH_ArkUI_NotifyDragResult](#oh_arkui_notifydragresult), with the following difference: this API sets the drag result directly in a synchronous drag event callback, which is suitable for scenarios where delayed processing of the drag end event is not required; **OH_ArkUI_NotifyDragResult** sends the result notification in the asynchronous **RequestDragEndPending** flow, which is suitable for scenarios where [OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending) has been called to delay processing of the drag end event. |
@@ -96,16 +93,16 @@ Declares the APIs of **NativeDrag**, supporting obtaining drag events, setting a
 | [int32_t OH_ArkUI_DragPreviewOption_SetDefaultAnimationBeforeLiftingEnabled(ArkUI_DragPreviewOption* option, bool enabled)](#oh_arkui_dragpreviewoption_setdefaultanimationbeforeliftingenabled) | Sets whether to enable the default animation on a click or touch. This is suitable for scenarios where a press visual feedback is needed before the drag preview lifts. |
 | [int32_t OH_ArkUI_SetNodeDragPreviewOption(ArkUI_NodeHandle node, ArkUI_DragPreviewOption* option)](#oh_arkui_setnodedragpreviewoption) | Sets an **ArkUI_DragPreviewOption** object for the specified component.|
 | [ArkUI_DragAction* OH_ArkUI_CreateDragActionWithNode(ArkUI_NodeHandle node)](#oh_arkui_createdragactionwithnode) | Creates a drag action object. The object needs to be associated with a UI instance, which can be specified by passing in a component node of the current UI instance.|
-| [ArkUI_DragAction* OH_ArkUI_CreateDragActionWithContext(ArkUI_ContextHandle uiContext)](#oh_arkui_createdragactionwithcontext) | Creates a drag action object for the specified UI instance.|
+| [ArkUI_DragAction* OH_ArkUI_CreateDragActionWithContext(ArkUI_ContextHandle uiContext)](#oh_arkui_createdragactionwithcontext) | Creates a drag action object. The object needs to be associated with a UI instance, which can be associated by passing in a UI instance pointer.|
 | [void OH_ArkUI_DragAction_Dispose(ArkUI_DragAction* dragAction)](#oh_arkui_dragaction_dispose) | Disposes of an **ArkUI_DragAction** object.|
-| [int32_t OH_ArkUI_DragAction_SetPointerId(ArkUI_DragAction* dragAction, int32_t pointer)](#oh_arkui_dragaction_setpointerid) | Sets the pointer ID. If only one finger is used on the screen, the finger ID is 0. Generally, you can set this parameter to **0**.|
+| [int32_t OH_ArkUI_DragAction_SetPointerId(ArkUI_DragAction* dragAction, int32_t pointer)](#oh_arkui_dragaction_setpointerid) | Sets the pointer ID. If only one finger is used on the screen, the pointer ID is 0. Generally, you can set this parameter to **0**.|
 | [int32_t OH_ArkUI_DragAction_SetPixelMaps(ArkUI_DragAction* dragAction, OH_PixelmapNative* pixelmapArray[], int32_t size)](#oh_arkui_dragaction_setpixelmaps) | Sets the drag previews for a drag action. Only pixel map objects are supported.|
 | [int32_t OH_ArkUI_DragAction_SetTouchPointX(ArkUI_DragAction* dragAction, float x)](#oh_arkui_dragaction_settouchpointx) | Sets the touch point relative to the upper left corner of the first drag preview (pixel map).|
 | [int32_t OH_ArkUI_DragAction_SetTouchPointY(ArkUI_DragAction* dragAction, float y)](#oh_arkui_dragaction_settouchpointy) | Sets the touch point relative to the upper left corner of the first drag preview (pixel map).|
 | [int32_t OH_ArkUI_DragAction_SetData(ArkUI_DragAction* dragAction, OH_UdmfData* data)](#oh_arkui_dragaction_setdata) | Sets the drag data.|
 | [ArkUI_ErrorCode OH_ArkUI_DragAction_SetDataLoadParams(ArkUI_DragAction* dragAction,OH_UdmfDataLoadParams* dataLoadParams)](#oh_arkui_dragaction_setdataloadparams) | Provides data loading parameters to the system instead of directly providing a complete data object. When the user drops data on the target application, the system will use **dataLoadParams** to request data. This can significantly improve the efficiency of dragging large volumes of data and the efficiency of processing the dropped data in the target application. This API must always be used in preference to [OH_ArkUI_DragAction_SetData](#oh_arkui_dragaction_setdata). For details about how to create and prepare data loading parameters, see [OH_UdmfDataLoadParams_Create](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create) in **udmf.h**. If this API conflicts with [OH_ArkUI_DragAction_SetData](#oh_arkui_dragaction_setdata), the system always uses the last called API. |
 | [int32_t OH_ArkUI_DragAction_SetDragPreviewOption(ArkUI_DragAction* dragAction, ArkUI_DragPreviewOption* option)](#oh_arkui_dragaction_setdragpreviewoption) | Sets an **ArkUI_DragPreviewOption** object for the specified drag action object.|
-| [int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction, void* userData,void(\*listener)(ArkUI_DragAndDropInfo* dragAndDropInfo, void* userData))](#oh_arkui_dragaction_registerstatuslistener) | Registers a drag status listener. This listener can be used to check whether the data is successfully received and processed.|
+| [int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction, void* userData,void(\*listener)(ArkUI_DragAndDropInfo* dragAndDropInfo, void* userData))](#oh_arkui_dragaction_registerstatuslistener) | Registers a drag status listener. This listener can be used to perceive the state where the drag has been initiated or the user has released to end the drag, and to obtain whether the data receiver has successfully received and processed the data.|
 | [ArkUI_ErrorCode OH_ArkUI_DragEvent_GetDisplayId(ArkUI_DragEvent* event, int32_t* displayId)](#oh_arkui_dragevent_getdisplayid) | Obtains the ID of the display where this drag event occurs. This API is suitable for multi-display device scenarios where you need to determine which display the drag operation occurs on, such as performing differentiated processing based on the display ID during cross-display dragging. This API is not supported when **eventType** is set to **NODE_ON_DRAG_END**. |
 | [void OH_ArkUI_DragAction_UnregisterStatusListener(ArkUI_DragAction* dragAction)](#oh_arkui_dragaction_unregisterstatuslistener) | Unregisters a drag status listener.|
 | [ArkUI_DragStatus OH_ArkUI_DragAndDropInfo_GetDragStatus(ArkUI_DragAndDropInfo* dragAndDropInfo)](#oh_arkui_draganddropinfo_getdragstatus) | Obtains the state of drag initiated by [ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md). **ARKUI_DRAG_STATUS_UNKNOWN** is returned if the obtaining fails. |
@@ -170,7 +167,7 @@ enum ArkUI_PreDragStatus
 **Description**
 
 
-Enumerates interaction states prior to a drop and drop operation.
+Enumerates interaction states prior to a drag and drop operation.
 
 **Since**: 12
 
@@ -260,7 +257,7 @@ ArkUI_PreDragStatus OH_ArkUI_NodeEvent_GetPreDragStatus(ArkUI_NodeEvent* nodeEve
 **Description**
 
 
-Obtains the state prior to a drop and drop operation.
+Obtains the state prior to a drag and drop operation.
 
 **Since**: 12
 
@@ -1467,7 +1464,7 @@ int32_t OH_ArkUI_DragAction_SetPointerId(ArkUI_DragAction* dragAction, int32_t p
 **Description**
 
 
-Sets the pointer ID. If only one finger is used on the screen, the finger ID is 0. Generally, you can set this parameter to **0**.
+Sets the pointer ID. If only one finger is used on the screen, the pointer ID is 0. Generally, you can set this parameter to **0**.
 
 **Since**: 12
 

@@ -158,7 +158,7 @@ try {
 
 身份认证组件管理器。用于将自定义身份认证控件注册到UserAuthWidgetMgr中进行统一管理和调度。自定义身份认证控件可接收来自用户认证框架的命令并执行相应操作。
 
-### on<sup>10+</sup>
+### on('command')<sup>10+</sup>
 
 on(type: 'command', callback: IAuthWidgetCallback): void
 
@@ -206,7 +206,7 @@ try {
 }
 ```
 
-### off<sup>10+</sup>
+### off('command')<sup>10+</sup>
 
 off(type: 'command', callback?: IAuthWidgetCallback): void
 
@@ -221,7 +221,7 @@ off(type: 'command', callback?: IAuthWidgetCallback): void
 | 参数名   | 类型                                          | 必填 | 说明                                                         |
 | -------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
 | type     | 'command'                                     | 是   | 订阅事件类型。值为'command'，表明取消订阅用户认证框架向身份认证控件发送命令的事件。 |
-| callback | [IAuthWidgetCallback](#iauthwidgetcallback10) | 否   | 回调函数。指定取消注册的回调函数，需与on方法注册时传入的回调一致；若不传入此参数，则取消所有已注册的回调。使用前需确保已通过[on](#on10)方法注册过相应回调。 |
+| callback | [IAuthWidgetCallback](#iauthwidgetcallback10) | 否   | 回调函数。指定取消注册的回调函数，需与on方法注册时传入的回调一致；若不传入此参数，则取消所有已注册的回调。使用前需确保已通过[on('command')](#oncommand10)方法注册过相应回调。 |
 
 **错误码：**
 
@@ -647,7 +647,7 @@ type ResultCallback = (challenge: Uint8Array, result: UserAuthResult) => void
 
 registerRemoteAuthCallback(callback: IRemoteAuthCallback): void
 
-注册远程认证回调。该接口用于在远程认证场景下注册回调接口，注册后系统可通过回调获取远程认证所需的页面参数，并在认证完成后接收认证结果。不允许重复注册，在不使用时应调用[unregisterRemoteAuthCallback](#userauthunregisterremoteauthcallback)取消注册，避免回调无法释放。
+注册远程认证回调。该接口用于在远程认证场景下注册回调接口，注册后系统可通过回调获取远程认证所需的页面参数，并在认证完成后接收认证结果。不允许重复注册，在不使用时应调用[unregisterRemoteAuthCallback()](#userauthunregisterremoteauthcallback)取消注册，避免回调无法释放。
 
 **起始版本：** 26.0.0
 

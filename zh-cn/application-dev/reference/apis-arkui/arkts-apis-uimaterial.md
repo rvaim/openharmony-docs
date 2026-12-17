@@ -30,10 +30,10 @@ import { uiMaterial } from '@kit.ArkUI';
 
 沉浸式材质根据设备是否支持沉浸式材质和设备算力有分档表现：
 
-- 判断支持的设备：可通过[uiMaterial.isImmersiveMaterialSupported](#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。在不支持沉浸式材质的设备上可设置沉浸式材质但无效果。
-- 获取算力等级：在支持沉浸式材质的设备上，可通过[uiMaterial.getGlobalMaterialLevel](#uimaterialgetglobalmateriallevel)获取设备的材质等级。
-- 高算力和中算力设备：通过材质层滤镜属性[materialFilter](arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)和阴影[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)属性实现材质效果。当[systemMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性生效后，已设置的背景色属性[backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)会被恢复为透明色，已设置的边框宽度[borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)属性会被恢复为无边框效果。
-- 低算力设备：通过背景色[backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](arkui-ts/ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)、阴影[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)属性实现材质效果。
+- 判断支持的设备：可通过[uiMaterial.isImmersiveMaterialSupported()](#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。在不支持沉浸式材质的设备上可设置沉浸式材质但无效果。
+- 获取材质等级：在支持沉浸式材质的设备上，可通过[uiMaterial.getGlobalMaterialLevel()](#uimaterialgetglobalmateriallevel)获取设备的材质等级，材质等级与设备算力的对应关系及各等级的分档表现参考[MaterialLevel](#materiallevel)的描述。
+- 材质等级为EXQUISITE和GENTLE的设备：通过材质层滤镜属性[materialFilter](arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)和阴影[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)属性实现材质效果。当[systemMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性生效后，已设置的背景色属性[backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)会被恢复为透明色，已设置的边框宽度[borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)属性会被恢复为无边框效果。
+- 材质等级为SMOOTH的设备：通过背景色[backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](arkui-ts/ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)、阴影[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)属性实现材质效果。
 - 系统设置的影响：同一材质的效果，会受到系统设置应用中沉浸光感配置项的影响，不同强弱程度的沉浸光感配置下，材质的参数和效果存在差异。
 
 ### constructor
@@ -185,7 +185,7 @@ getMaterialInfo(): MaterialInfo
 
 ## MaterialLevel
 
-材质等级枚举，表示设备的算力等级。可通过[uiMaterial.getGlobalMaterialLevel](#uimaterialgetglobalmateriallevel)获取当前设备的材质等级。
+材质等级枚举，表示沉浸式材质在当前设备上的渲染效果级别。材质等级由设备算力决定，高算力、中算力、低算力设备对应的材质等级分别为EXQUISITE、GENTLE、SMOOTH。该等级由设备定义，不可修改，可通过[uiMaterial.getGlobalMaterialLevel()](#uimaterialgetglobalmateriallevel)获取。
 
 **起始版本：** 26.0.0
 
@@ -197,15 +197,15 @@ getMaterialInfo(): MaterialInfo
 
 | 名称     | 值 | 说明              |
 | ------ | --- | --------------- |
-| EXQUISITE | 0 | 高算力设备的材质等级。 |
-| GENTLE | 1 | 中算力设备的材质等级。 |
-| SMOOTH | 2 | 低算力设备的材质等级。 |
+| EXQUISITE | 0 | 完整的沉浸式材质渲染效果，包含所有视觉特性，适合高算力设备。 |
+| GENTLE | 1 | 适度的沉浸式材质渲染效果，在视觉效果与性能之间取得平衡，适合中算力设备。 |
+| SMOOTH | 2 | 轻量的沉浸式材质渲染效果，仅保留核心视觉特性，适合低算力设备。 |
 
 ## uiMaterial.getGlobalMaterialLevel
 
 getGlobalMaterialLevel(): MaterialLevel
 
-获取全局材质等级，与设备算力相关。在需要根据设备算力等级选择不同材质效果实现方式时，可调用此方法获取材质等级。该配置项由设备定义，不可修改。
+获取全局材质等级。材质等级由设备算力决定，表示沉浸式材质在当前设备上的渲染效果级别，材质效果的分档表现参考[ImmersiveMaterial](#immersivematerial)的描述。在需要根据材质等级选择不同材质效果实现方式时，可调用此方法。该等级由设备定义，不可修改。
 
 **起始版本：** 26.0.0
 
@@ -219,7 +219,7 @@ getGlobalMaterialLevel(): MaterialLevel
 
 | 类型   | 说明                     |
 | ------ | ------------------------ |
-| [MaterialLevel](#materiallevel) | 返回设备的材质等级，表示设备算力档次，不同等级对应沉浸式材质在当前设备上的不同渲染效果级别。 |
+| [MaterialLevel](#materiallevel) | 返回当前设备的材质等级，表示沉浸式材质在当前设备上的渲染效果级别。 |
 
 ## uiMaterial.isImmersiveMaterialSupported
 
@@ -473,7 +473,7 @@ ULTRA_THICK样式：
 
 ### 示例2（获取材质配置信息并使用空材质关闭沉浸式系统材质）
 
-本示例介绍如何通过[uiMaterial.getMaterialInfo](#uimaterialgetmaterialinfo)获取当前应用的材质配置信息，并根据配置状态使用[empty](#empty)关闭特定组件的沉浸式系统材质效果。
+本示例介绍如何通过[uiMaterial.getMaterialInfo()](#uimaterialgetmaterialinfo)获取当前应用的材质配置信息，并根据配置状态使用[empty](#empty)关闭特定组件的沉浸式系统材质效果。
 
 从API版本26.0.0开始，新增uiMaterial.getMaterialInfo方法和empty方法。
 
@@ -691,7 +691,7 @@ struct NavigationTitleMaterialDemo {
 
 ### 示例5（查询材质等级与是否支持沉浸式材质）
 
-本示例介绍如何通过[uiMaterial.getGlobalMaterialLevel](#uimaterialgetglobalmateriallevel)获取设备的材质等级，并通过[uiMaterial.isImmersiveMaterialSupported](#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质，据此决定是否为组件设置沉浸式材质。通过此种适配方式，应用可以在支持和不支持沉浸式材质的不同设备上复用同一套代码，在不支持沉浸式材质的设备上自动降级为普通样式，无需为不同设备编写不同代码。
+本示例介绍如何通过[uiMaterial.getGlobalMaterialLevel()](#uimaterialgetglobalmateriallevel)获取设备的材质等级，并通过[uiMaterial.isImmersiveMaterialSupported()](#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质，据此决定是否为组件设置沉浸式材质。通过此种适配方式，应用可以在支持和不支持沉浸式材质的不同设备上复用同一套代码，在不支持沉浸式材质的设备上自动降级为普通样式，无需为不同设备编写不同代码。
 
 从API版本26.0.0开始，新增getGlobalMaterialLevel和isImmersiveMaterialSupported方法。
 
@@ -710,7 +710,7 @@ function systemMaterialStyle() {
 @Entry
 @Component
 struct NavigationTitleMaterialDemo {
-  private materialLevel: uiMaterial.MaterialLevel = uiMaterial.getGlobalMaterialLevel(); // 材质档位由设备决定，应用运行后不会改变
+  private materialLevel: uiMaterial.MaterialLevel = uiMaterial.getGlobalMaterialLevel(); // 材质等级由设备决定，应用运行后不会改变
   private isSupported: boolean = uiMaterial.isImmersiveMaterialSupported(); // 是否支持沉浸式材质由设备决定，应用运行后不会改变
   @State titleHeight: number = 100;
 
