@@ -790,13 +790,11 @@ getCurrentAudioCapturerChangeInfo(): AudioCapturerChangeInfo
 
 ```ts
 let info: audio.AudioCapturerChangeInfo = audioCapturer.getCurrentAudioCapturerChangeInfo();
-if (info.deviceDescriptors.length === 0) {
-  console.error('getCurrentAudioCapturerChangeInfo: no device descriptors');
-} else {
-  console.info(`Info streamId: ${info.streamId}`);
-  console.info(`Info source: ${info.capturerInfo.source}`);
-  console.info(`Info capturerFlags: ${info.capturerInfo.capturerFlags}`);
-  console.info(`Info muted: ${info.muted}`);
+console.info(`Info streamId: ${info.streamId}`);
+console.info(`Info source: ${info.capturerInfo.source}`);
+console.info(`Info capturerFlags: ${info.capturerInfo.capturerFlags}`);
+console.info(`Info muted: ${info.muted}`);
+if (info.deviceDescriptors.length > 0) {
   console.info(`Info type: ${info.deviceDescriptors[0].deviceType}`);
   console.info(`Info role: ${info.deviceDescriptors[0].deviceRole}`);
   console.info(`Info name: ${info.deviceDescriptors[0].name}`);
@@ -807,6 +805,8 @@ if (info.deviceDescriptors.length === 0) {
   if (info.deviceDescriptors[0].encodingTypes) {
     console.info(`Device encodingTypes: ${info.deviceDescriptors[0].encodingTypes[0]}`);
   }
+} else {
+  console.error('getCurrentAudioCapturerChangeInfo: no device descriptors');
 }
 ```
 
