@@ -274,7 +274,8 @@ export class ControllerManager {
    * @returns 页面媒体实体。
    */
   public async queryCompilation(): Promise<avMusicTemplate.PageMediaEntity | undefined> {
-    let compilationId: string = 'compilationId';
+    // compilationId取自queryCompilationByKeyword返回的Compilation.id
+    let compilationId: string = 'compilation_1001';
     let pageIndex: number = 0;
     try {
       let pageMediaEntity: avMusicTemplate.PageMediaEntity | undefined =
