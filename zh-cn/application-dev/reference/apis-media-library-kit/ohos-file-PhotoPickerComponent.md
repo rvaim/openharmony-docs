@@ -19,7 +19,7 @@ PhotoPickerComponent是图片选择器组件，应用可以在布局中嵌入图
 
 ## 导入模块
 
-```tsitemGap 
+```ts
 // 在API version 23之前的版本中，需要使用 "import { api1, api2, ... } from '@ohos.file.PhotoPickerComponent'"的导入方式。
 import {
   PhotoPickerComponent, PickerController, PickerOptions,
