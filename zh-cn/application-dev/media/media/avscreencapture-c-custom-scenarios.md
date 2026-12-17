@@ -105,8 +105,6 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ``` C++
 // HDR输出时，编码参数需配置为BT2020色域、HLG传递函数、Main_10编码档次。
-// 视频YUV值域标志：Buffer模式取值为1；Surface模式取值为0。
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, isSurface ? 0 : 1);
 // 视频色域，设置为BT2020。
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT2020);
 // 视频传递函数，设置为HLG。
