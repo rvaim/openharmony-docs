@@ -1159,3 +1159,27 @@ NODE_TEXT_EDITOR_INPUT_FILTER = 22048
 | 类型 | 说明 |
 | -- | -- |
 | .string | 当前设置的输入过滤正则表达式字符串。 |
+
+## NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS
+
+```c
+NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049
+```
+
+设置TextEditor组件获取焦点时是否弹出软键盘，支持属性设置、属性重置和属性获取接口。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .value[0].i32 | 是否弹出键盘。默认值1。<br>0表示获取焦点时不弹出键盘，1表示获取焦点时弹出键盘。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .value[0].i32 | 是否弹出键盘。1表示弹出键盘，0表示不弹出键盘。 |
