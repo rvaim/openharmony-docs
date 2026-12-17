@@ -1516,7 +1516,7 @@ struct MemoEditor {
       stateEffect: false
     }),
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Font' }); }
+    action: () => { promptAction.showToast({ message: 'Edit' }); }
   })
   @Local private bottomItem2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Insert Image' }),
