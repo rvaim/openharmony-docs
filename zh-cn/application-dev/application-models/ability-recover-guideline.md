@@ -48,7 +48,7 @@ Navigation/router等多页面应用的页面栈恢复配置与深栈补推，详
 | ------------------------------------------------------------ | ---------------------------------------------------- |
 | setRestoreEnabled(enabled: boolean): void | 设置[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)是否启用备份恢复。|
 
-[setRestoreEnabled()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)接口需要在应用初始化阶段调用（[onForeground()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onforeground)前），例如在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)的[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)中调用。
+[setRestoreEnabled()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)接口需要在应用初始化阶段调用（[onForeground()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onforeground)前）。例如，在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)的[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)中调用。
 
 
 ## 开发步骤
