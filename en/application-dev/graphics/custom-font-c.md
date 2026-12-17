@@ -80,12 +80,12 @@ The following table lists the APIs for registering and using custom fonts. For d
 
    The return results of **OH_Drawing_RegisterFont** are as follows:
 
-   **0**: The registration is successful. **1**: The file does not exist. **2**: Failed to open the file. **3**: Failed to read the file. **4**: Failed to find the file. **5**: Failed to obtain the file size. **9**: The file is damaged.
+   **0**: The registration is successful. **1**: The file does not exist. **2**: Failed to open the file. **3**: Failed to read the file. **4**: Failed to find the file. **5**: Failed to obtain the file size. **8**: fontCollection is NULL. **9**: The file is damaged.
 
    <!-- @[custom_font_c_custom_font_text_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    
    ``` C++
-   int errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
+   uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
    // 0 indicates successful registration, and a non-zero value indicates registration failure. On failure, print the error code, release the font set object, and then return.
    if (errorCode != 0) {
        DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}d", errorCode);
@@ -98,8 +98,10 @@ The following table lists the APIs for registering and using custom fonts. For d
    <!-- @[custom_font_c_custom_font_text_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
    
    ``` C++
+   // Call OH_Drawing_CreateTextStyle() to create a text style object.
+   OH_Drawing_TextStyle* textStyle = OH_Drawing_CreateTextStyle();
    // If the custom font has been successfully registered, enter the font family name of the custom font.
-   const char* myFontFamilies[] = {"myFamilyName"}; 
+   const char* myFontFamilies[] = {"myFamilyName"};
    // Add the available custom font.
    OH_Drawing_SetTextStyleFontFamilies(textStyle, 1, myFontFamilies);
    ```

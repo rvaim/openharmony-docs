@@ -113,7 +113,7 @@ Starting from API version 18, text shaping results can be obtained. API version 
    
    ``` C++
    size_t runsLength = OH_Drawing_GetDrawingArraySize(runs);
-   for (int i = 0; i < runsLength; i++) {
+   for (size_t i = 0; i < runsLength; i++) {
        OH_Drawing_Run *run = OH_Drawing_GetRunByIndex(runs, i);
        // Obtain all glyph data.
        OH_Drawing_Array *glyphs = OH_Drawing_GetRunGlyphs(run, 0, 0);
@@ -129,7 +129,7 @@ Starting from API version 18, text shaping results can be obtained. API version 
        // Create a glyph buffer and draw glyphs independently using the drawing API.
        int x = 0;
        int y = 0;
-       for (int index = 0; index < glyphsLength; index++) {
+       for (size_t index = 0; index < glyphsLength; index++) {
            buffer->glyphs[index] = OH_Drawing_GetRunGlyphsByIndex(glyphs, index);
            // Set the glyph position.
            buffer->pos[index * TWO_INT] = x;

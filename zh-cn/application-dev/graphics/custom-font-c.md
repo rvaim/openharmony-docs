@@ -79,12 +79,12 @@
 
    OH_Drawing_RegisterFont接口返回结果的几种情况及含义如下所示：
 
-   0表示注册成功，1表示文件不存在，2表示打开文件失败，3表示读取文件失败，4表示寻找文件失败，5表示获取大小失败，9表示文件损坏。
+   0表示注册成功，1表示文件不存在，2表示打开文件失败，3表示读取文件失败，4表示寻找文件失败，5表示获取大小失败，8表示fontCollection为NULL，9表示文件损坏。
 
    <!-- @[custom_font_c_custom_font_text_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    
    ``` C++
-   int errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
+   uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
    // 0表示注册成功，非0表示注册失败，失败时打印错误码并释放字体集对象后返回
    if (errorCode != 0) {
        DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}d", errorCode);
@@ -97,8 +97,10 @@
    <!-- @[custom_font_c_custom_font_text_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
    
    ``` C++
+   // 使用OH_Drawing_CreateTextStyle()接口创建文本样式对象
+   OH_Drawing_TextStyle* textStyle = OH_Drawing_CreateTextStyle();
    // 如果已经注册成功自定义字体，填入自定义字体的字体家族名
-   const char* myFontFamilies[] = {"myFamilyName"}; 
+   const char* myFontFamilies[] = {"myFamilyName"};
    // 加入可使用的自定义字体
    OH_Drawing_SetTextStyleFontFamilies(textStyle, 1, myFontFamilies);
    ```

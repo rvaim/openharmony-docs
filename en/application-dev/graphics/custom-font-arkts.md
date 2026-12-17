@@ -26,7 +26,7 @@ The following table lists the commonly used APIs for custom font registration an
 | Name | Description | 
 | -------- | -------- |
 | loadFontSync(name: string, path: string \| Resource): void | Synchronous interface. Registers the custom font using the file corresponding to the path, with `name` as the alias.<br/>**Note:**<br/>Ensure that the custom font has been registered before it is used. Unless performance is strictly required, use the synchronous interface. | 
-| loadFont(name: string, path: string \| Resource): Promise&lt;void&gt; | Registers the corresponding font using the specified alias and file path, with a Promise for asynchronous callback. This API is supported since API version 14. | 
+| loadFont(name: string, path: string \| Resource): Promise&lt;void&gt; | Registers the corresponding font using the specified alias and file path, with a Promise for asynchronous callback. This API is supported since API version 18. | 
 | unloadFontSync(name: string): void | Synchronous interface. Unregisters the font with the specified alias. This API is supported since API version 20. |
 | unloadFont(name: string): Promise\<void\> | Unregisters the corresponding font using the specified alias, with a Promise for asynchronous callback. This API is supported since API version 20. |
 

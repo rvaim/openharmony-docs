@@ -27,7 +27,7 @@ The system provides a switch, which can display undefined glyphs as tofu blocks 
 - In C/C++, you can use the **OH_Drawing_SetTextUndefinedGlyphDisplay** API to enable the display of undefined glyphs as tofu blocks.
 
   ```c
-  #include "drawing/drawing_text_global.h"
+  #include <native_drawing/drawing_text_global.h>
 
   OH_Drawing_SetTextUndefinedGlyphDisplay(TEXT_NO_GLYPH_USE_TOFU);
   ```

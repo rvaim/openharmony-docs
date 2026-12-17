@@ -112,7 +112,7 @@
    
    ``` C++
    size_t runsLength = OH_Drawing_GetDrawingArraySize(runs);
-   for (int i = 0; i < runsLength; i++) {
+   for (size_t i = 0; i < runsLength; i++) {
        OH_Drawing_Run *run = OH_Drawing_GetRunByIndex(runs, i);
        // 获取所有字形数据
        OH_Drawing_Array *glyphs = OH_Drawing_GetRunGlyphs(run, 0, 0);
@@ -128,7 +128,7 @@
        // 创建字形buffer，通过drawing接口进行字形独立绘制
        int x = 0;
        int y = 0;
-       for (int index = 0; index < glyphsLength; index++) {
+       for (size_t index = 0; index < glyphsLength; index++) {
            buffer->glyphs[index] = OH_Drawing_GetRunGlyphsByIndex(glyphs, index);
            // 设置字形位置
            buffer->pos[index * TWO_INT] = x;
