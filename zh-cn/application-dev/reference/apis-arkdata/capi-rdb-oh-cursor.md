@@ -275,7 +275,7 @@ int (*getText)(OH_Cursor *cursor, int32_t columnIndex, char *value, int length)
 
 函数指针，以字符串形式获取当前行中指定列的值。
 
-若指定列的值不是字符串类型，将隐式转换为其文本形式，不会返回错误：整型值转换为十进制文本（如18转换为"18"），浮点型值转换为其文本表示，NULL和BLOB返回空字符串。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。
+若指定列的值不是字符串类型，将隐式转换为其文本形式（类型转换本身不报错）：整型值转换为十进制文本（如18转换为"18"），浮点型值转换为其文本表示，NULL和BLOB返回空字符串。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。当length小于待写入数据的实际长度（含字符串结尾符）时，返回RDB_ERR。
 
 **起始版本：** 10
 
@@ -309,7 +309,7 @@ int (*getInt64)(OH_Cursor *cursor, int32_t columnIndex, int64_t *value)
 
 函数指针，以int64_t形式获取当前行中指定列的值。
 
-若指定列的值不是整型，将隐式转换，不会返回错误：文本值按前导数字解析（如"18"转换为18，无法解析时返回0），浮点值截断取整，NULL和BLOB返回0。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。
+若指定列的值不是整型，将隐式转换（类型转换本身不报错）：文本值按C标准库strtoll的解析规则转换（如"18"转换为18），无法解析时返回0，浮点值截断取整，NULL和BLOB返回0。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。
 
 **起始版本：** 10
 
@@ -342,7 +342,7 @@ int (*getReal)(OH_Cursor *cursor, int32_t columnIndex, double *value)
 
 函数指针，以double形式获取当前行中指定列的值。
 
-若指定列的值不是浮点类型，将隐式转换，不会返回错误：整型值转换为浮点数（如18转换为18.0），文本值按前导数字解析（如"2.5"转换为2.5，无法解析时返回0.0），NULL和BLOB返回0.0。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。
+若指定列的值不是浮点类型，将隐式转换（类型转换本身不报错）：整型值转换为浮点数（如18转换为18.0），文本值按C标准库strtod的解析规则转换（如"2.5"转换为2.5），无法解析时返回0.0，NULL和BLOB返回0.0。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。
 
 **起始版本：** 10
 
@@ -375,7 +375,7 @@ int (*getBlob)(OH_Cursor *cursor, int32_t columnIndex, unsigned char *value, int
 
 函数指针，以字节数组的形式获取当前行中指定列的值。
 
-若指定列的值不是BLOB类型，将隐式转换，不会返回错误：字符串值转换为其字节序列，整型、浮点型和NULL返回空字节数组。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。
+若指定列的值不是BLOB类型，将隐式转换（类型转换本身不报错）：字符串值转换为其字节序列，整型、浮点型和NULL返回空字节数组。若指定列的类型为TYPE_ASSET、TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT（asset、asset数组、向量、超长整数），则不进行隐式转换，返回RDB_E_INVALID_OBJECT_TYPE。当length小于待写入数据的实际长度时，返回RDB_ERR。
 
 **起始版本：** 10
 
