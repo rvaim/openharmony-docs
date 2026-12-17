@@ -257,9 +257,9 @@ enum InputMethod_ErrorCode
 | IME_ERR_SETTINGS = 12800007 | 输入法设置器异常。可能是输入法设置参数无效或权限不足，请检查设置参数和权限配置。该错误码在输入法设置服务无法正常处理配置变更时返回。 |
 | IME_ERR_IMMS = 12800008 | 输入法管理服务异常。可能是输入法管理服务未启动或异常终止，建议检查系统服务状态或重启输入法管理服务。该错误码在输入法管理服务（IMMS）无法正常工作时返回。 |
 | IME_ERR_DETACHED = 12800009 | 输入框未绑定。可能是输入框与输入法服务未建立连接，请调用绑定接口重新建立连接。该错误码在编辑框未通过OH_InputMethodController_Attach绑定输入法服务时调用需要绑定关系的接口时返回。 |
-| OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。 |
-| OH_INPUTMETHOD_ERR_EDITABLE = 12800016 | 输入框处于非编辑态。输入框可能仍保持绑定，不能将此错误等同于已解绑。 |
-| OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，当前输入法未配置对应子类型。 |
+| OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。<br>**起始版本：** 26.1.0 |
+| OH_INPUTMETHOD_ERR_EDITABLE = 12800016 | 输入框处于非编辑态。输入框可能仍保持绑定，不能将此错误等同于已解绑。<br>**起始版本：** 26.1.0 |
+| OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，当前输入法未配置对应子类型。<br>**起始版本：** 26.1.0 |
 | OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST = 12800030 | 指定窗口不存在。可能是传入的windowId对应的窗口已销毁、尚未创建或不属于当前用户，请确认窗口ID的有效性。<br>**起始版本：** 26.1.0 |
 | OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031 | 指定窗口不支持此操作。典型场景：同一应用进程存在多个窗口，无法唯一确定目标编辑对象。<br>**起始版本：** 26.1.0 |
 | IME_ERR_NULL_POINTER = 12802000 | 空指针异常。可能是传入的参数为空指针，请检查输入参数是否正确初始化。部分C API接口收到NULL指针参数时返回此错误码。开发者应在调用接口前确保所有指针参数均为非NULL。 |
