@@ -91,7 +91,7 @@ status: active
      console.info(`${this.tag}: setAVPlayerCallback AVPlayer volumeChange, vol is ${vol}`);
    });
    this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-     console.info(`${this.tag}: setAVPlayerCallback AVPlayer bufferingUpdate, vol is ${infoType}, value is ${value}`);
+     console.info(`${this.tag}: setAVPlayerCallback AVPlayer bufferingUpdate, infoType is ${infoType}, value is ${value}`);
    });
    this.avPlayer.on('audioInterrupt', (info: audio.InterruptEvent) => {
      console.info(`${this.tag}: setAVPlayerCallback AVPlayer audioInterrupt, info is ${info}`);
@@ -126,7 +126,7 @@ status: active
        case 'prepared': // prepare调用成功后上报该状态机。
          console.info(`${this.tag}: setAVPlayerCallback AVPlayer state prepared called.`);
          this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-           console.info(`${this.tag}: bufferingUpdate called, infoType value: ${infoType}, value:${value}}`);
+           console.info(`${this.tag}: bufferingUpdate called, infoType value: ${infoType}, value:${value}`);
          })
          this.durationTime = this.avPlayer.duration;
          this.currentTime = this.avPlayer.currentTime;
@@ -228,7 +228,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->    
    
    ``` TypeScript
-   // 更换URL。
    let url = '';
    if (this.avPlayer == null) {
        return;
@@ -338,7 +337,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->
    
    ``` TypeScript
-   // 更换URL。
    let url = '';
    if (this.avPlayer == null) {
        return;
