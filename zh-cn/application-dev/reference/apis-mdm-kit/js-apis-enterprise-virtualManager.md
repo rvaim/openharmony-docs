@@ -192,7 +192,7 @@ try {
 
 addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
-添加虚拟设备内的应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。在需要管控虚拟环境下的某些应用运行的场景，可使用此接口配置应用运行禁止名单。
+添加虚拟设备内的应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户下运行。例如，企业可将必要的应用添加至运行禁止名单，禁止其运行，保障企业设备管理的安全。
 
 > **说明：**
 >
@@ -214,7 +214,7 @@ addDisallowedRunningApps(packageNames: Array\<string>, accountId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。单次配置最大数量为200个，且单用户总量不可超过200个。 |
+| packageNames | Array\<string> | 是 | 应用包名数组，指定具体应用。 |
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
