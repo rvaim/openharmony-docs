@@ -3186,4 +3186,4 @@ Unregisters the callback for listening to the sensitive input event of the speci
 | Name | Type | Mandatory | Description |
 | -------- | -------- | -------- | -------- |
 | nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | Yes | Node identity. |
-| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | No | Callback to unregister. If no value is not passed, all callbacks for listening to the sensitive input event of the node are unregistered. |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | No | Callback to unregister. If no value is passed, all callbacks for listening to the sensitive input event of the node are unregistered. |

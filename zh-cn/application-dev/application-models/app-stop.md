@@ -28,7 +28,7 @@ status: active
 
 不同退出场景下，UIAbility的生命周期执行情况如下表所示：
 
-| 退出类型    | 具体触发场景       | 是否触发[onDestroy](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#ondestroy)  |
+| 退出类型    | 具体触发场景       | 是否触发[onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#ondestroy)  |
 | ------------| ---------------- | ----------------------- |
 | 用户主动退出（正常退出）  | 用户侧滑返回或按返回键退出；用户在多任务管理界面中上滑清理单个卡片，或点击"一键清理"按钮。 |   是   |
 | 应用主动退出（正常退出） | 开发者显式调用terminateSelf()终止当前UIAbility实例，常见场景包括：应用检测到致命错误，主动退出以避免数据损坏；完成应用内一键清理缓存等核心任务后，主动结束生命周期。 |  是 |

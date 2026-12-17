@@ -43,7 +43,7 @@ let NONCE = 'hahahahahaha';
 let TAG_SIZE = 16;
 let FILED_LENGTH = 4;
 let importedAes192PlainKey = 'The aes192 key to import';
-let callerAes256Kek = 'The is kek to encrypt aes192 key';
+let callerAes256Kek = 'aes256 kek encrypting aes192 key';
 let callerKeyAlias = 'test_caller_key_ecdh_aes192';
 let callerKekAliasAes256 = 'test_caller_kek_ecdh_aes256';
 let callerAgreeKeyAliasAes256 = 'test_caller_agree_key_ecdh_aes256';
@@ -588,7 +588,7 @@ async function buildWrappedDataAndImportWrappedKey(plainKey: string) {
 async function ImportWrappedKey() {
   /**
    * 1. 设备A将待导入密钥转换成HUKS密钥材料格式To_Import_Key（仅针对非对称密钥，若待导入密钥是对称密钥则可省略此步骤），
-   *   本示例使用importedAes256PlainKey（对称密钥）作为模拟
+   *   本示例使用importedAes192PlainKey（对称密钥）作为模拟
    */
   /**
    * 2. 设备B生成一个加密导入用途的、用于协商的非对称密钥对Wrapping_Key（公钥Wrapping_Pk，私钥Wrapping_Sk），

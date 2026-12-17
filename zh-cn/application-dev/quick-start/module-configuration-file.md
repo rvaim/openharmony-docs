@@ -1412,7 +1412,7 @@ skillProfiles标签示例：
 
 ## launchServices标签
 
-标识当前模块的启动服务配置信息。每个启动服务对应模块内的一个可执行程序，通过配置其属性，可实现模块加载时自启动、常驻保活及提供IPC服务等能力。单模块最多支持配置64个启动服务。仅当模块的type字段取值为entry、feature或shared时，才允许配置该标签。
+标识当前模块的启动服务配置信息。每个启动服务对应模块内的一个可执行程序，通过配置其属性，可实现服务自动启动、常驻保活及提供IPC服务等能力。单应用最多支持配置64个启动服务。仅当模块的type字段取值为entry、feature或shared时，才允许配置该标签。启动服务的详细介绍，请参考[基于LaunchService的启动服务概述](../application-models/launch-service-overview.md)。
 
 从API版本26.1.0开始，支持该标签。
 
@@ -1421,9 +1421,9 @@ skillProfiles标签示例：
 | 属性名称 | 含义 | 数据类型 | 是否可缺省 |
 | -------- | -------- | -------- | -------- |
 | name | 标识启动服务的名称。命名规则如下：<br/>-&nbsp;由字母、数字、下划线（_）和点号（.）组成，且必须以字母开头。<br/>-&nbsp;最大长度255字节。 | 字符串 | 否 |
-| binaryPath | 标识启动服务对应的可执行文件的相对路径。取值为长度不超过255字节的字符串，且路径中不允许包含表示上级目录的".."路径段。 | 字符串 | 否 |
-| runAtLoad | 标识模块加载时是否自动启动该服务。<br/>-&nbsp;true：模块加载时启动该服务。<br/>-&nbsp;false：模块加载时不启动该服务。 | 布尔值 | 是，缺省值为false。 |
-| keepAlive | 标识服务启动后是否保持常驻存活。<br/>-&nbsp;true：服务启动后保持存活。<br/>-&nbsp;false：服务启动后不保持存活。 | 布尔值 | 是，缺省值为false。 |
+| binaryPath | 标识启动服务对应的可执行文件的相对路径，基于模块的`libs/{abi}`目录，其中`{abi}`为设备CPU架构类型。例如二进制文件位于`libs/arm64-v8a/mydaemon/testdaemon`，则此处填写`mydaemon/testdaemon`。取值为长度不超过255字节的字符串，且路径中不允许包含表示上级目录的".."路径段。 | 字符串 | 否 |
+| runAtLoad | 标识服务是否自动启动。<br/>-&nbsp;true：服务状态为ENABLED时，设备启动后自动启动该服务；服务状态由非ENABLED切换为ENABLED时，也会自动启动该服务。<br/>-&nbsp;false：服务不自动启动。 | 布尔值 | 是，缺省值为false。 |
+| keepAlive | 标识服务启动后是否保持常驻存活。<br/>-&nbsp;true：服务启动后保持常驻存活，进程退出后系统自动重新拉起；此时调用stop接口无法彻底停止该服务，需注销服务。<br/>-&nbsp;false：服务启动后不保持存活。 | 布尔值 | 是，缺省值为false。 |
 | provideIpcService | 标识启动服务是否提供IPC服务。<br/>-&nbsp;true：提供IPC服务。<br/>-&nbsp;false：不提供IPC服务。 | 布尔值 | 是，缺省值为false。 |
 | type | 标识启动服务的类型。当前仅支持取值为daemon。 | 字符串 | 是，缺省值为daemon。 |
 

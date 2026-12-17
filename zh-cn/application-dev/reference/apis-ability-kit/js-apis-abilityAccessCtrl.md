@@ -75,7 +75,7 @@ atManager.getSelfPermissionStatus(permissionName);
 
 场景2：引导用户通过设置页授权。
 
-场景说明：当用户已拒绝授权，或当前权限仅允许通过设置页授权时，可先查询当前权限状态，再调用[openPermissionOnSetting](#openpermissiononsetting22)或[requestPermissionOnSetting](#requestpermissiononsetting12)引导用户继续完成授权。
+场景说明：当用户已拒绝授权，或当前权限仅允许通过设置页授权时，可先查询当前权限状态，再调用[openPermissionOnSetting()](#openpermissiononsetting22)或[requestPermissionOnSetting()](#requestpermissiononsetting12)引导用户继续完成授权。
 
 典型使用流程如下：
 
@@ -99,7 +99,7 @@ await atManager.requestPermissionOnSetting(context, [permissionName]);
 
 场景3：监听自身权限状态变化。
 
-场景说明：应用需要根据授权变化实时调整界面或业务逻辑时，可使用[on](#on18)订阅自身权限状态变化；不再需要监听时，使用[off](#off18)取消订阅。
+场景说明：应用需要根据授权变化实时调整界面或业务逻辑时，可使用[on()](#on18)订阅自身权限状态变化；不再需要监听时，使用[off()](#off18)取消订阅。
 
 典型使用流程如下：
 
@@ -154,7 +154,7 @@ let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager()
 
 ## AtManager
 
-程序访问控制管理类，提供权限校验、运行时权限弹窗申请、设置页授权引导、全局开关请求和权限状态监听等能力。通过[createAtManager](#abilityaccessctrlcreateatmanager)获取实例。
+程序访问控制管理类，提供权限校验、运行时权限弹窗申请、设置页授权引导、全局开关请求和权限状态监听等能力。通过[createAtManager()](#abilityaccessctrlcreateatmanager)获取实例。
 
 ### checkAccessToken<sup>9+</sup>
 
@@ -172,7 +172,7 @@ checkAccessToken(tokenID: number, permissionName: Permissions): Promise&lt;Grant
 
 | 参数名   | 类型                 | 必填 | 说明                                       |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
+| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要校验的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。 |
 
 **返回值：**
@@ -218,7 +218,7 @@ checkAccessTokenSync(tokenID: number, permissionName: Permissions): GrantStatus
 
 校验应用是否已被授予指定权限，同步返回该权限的授权状态。开发者可据此决定直接执行后续业务流程，或继续发起权限申请，或引导用户前往设置页修改授权状态。
 
-与[checkAccessToken](#checkaccesstoken9)相比，本接口同步返回授权状态，适用于无需异步处理的权限校验场景。
+与[checkAccessToken()](#checkaccesstoken9)相比，本接口同步返回授权状态，适用于无需异步处理的权限校验场景。
 
 适用于应用访问相机、麦克风、位置等受保护资源前进行前置权限判断的场景。
 
@@ -230,7 +230,7 @@ checkAccessTokenSync(tokenID: number, permissionName: Permissions): GrantStatus
 
 | 参数名   | 类型                 | 必填 | 说明                                       |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
+| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要校验的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。 |
 
 **返回值：**
@@ -270,7 +270,7 @@ console.info(`Result: ${data}`);
 
 on(type: 'selfPermissionStateChange', permissionList: Array&lt;Permissions&gt;, callback: Callback&lt;PermissionStateChangeInfo&gt;): void
 
-订阅本应用的指定权限列表的权限授权状态变化事件，使用callback异步回调。可在需要根据权限状态实时更新UI或业务逻辑、监听用户授权行为等场景中使用。不再需要监听时，调用[off](#off18)取消订阅。
+订阅本应用的指定权限列表的权限授权状态变化事件，使用callback异步回调。可在需要根据权限状态实时更新UI或业务逻辑、监听用户授权行为等场景中使用。不再需要监听时，调用[off()](#off18)取消订阅。
 - 多次调用本订阅接口时，如果订阅的权限列表相同，callback不同，允许订阅成功。
 - 多次调用本订阅接口时，如果订阅的权限列表间有相同的子集，callback相同时，订阅失败。
 
@@ -278,7 +278,7 @@ on(type: 'selfPermissionStateChange', permissionList: Array&lt;Permissions&gt;, 
 - 用户主动撤销：系统会终止对应应用进程。
 - 系统主动回收：应用进程不会终止。典型场景如安全控件的单次授权，在授权周期结束后由系统自动回收。
 
-该接口通常与[off](#off18)配套使用，当不再需要监听时应调用off取消订阅。
+该接口通常与[off()](#off18)配套使用，当不再需要监听时应调用off()取消订阅。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -336,7 +336,7 @@ off(type: 'selfPermissionStateChange', permissionList: Array&lt;Permissions&gt;,
 
 当不传入callback参数时，将批量删除与permissionList相关联的所有回调函数。
 
-该接口通常与[on](#on18)配套使用，用于取消通过on创建的监听关系。
+该接口通常与[on()](#on18)配套使用，用于取消通过on()创建的监听关系。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -347,7 +347,7 @@ off(type: 'selfPermissionStateChange', permissionList: Array&lt;Permissions&gt;,
 | 参数名             | 类型                   | 必填 | 说明                                                          |
 | ------------------ | --------------------- | ---- | ------------------------------------------------------------ |
 | type               | string         | 是   | 取消订阅事件类型，固定为'selfPermissionStateChange'，权限状态变更事件。  |
-| permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt;   | 是   | 取消订阅的权限名列表，为空时表示取消订阅所有的权限状态变化，必须与[on](#on18)订阅时的权限列表匹配（不区分顺序）。 |
+| permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt;   | 是   | 取消订阅的权限名列表，为空时表示取消订阅所有的权限状态变化，必须与[on()](#on18)订阅时的权限列表匹配（不区分顺序）。 |
 | callback | Callback&lt;[PermissionStateChangeInfo](#permissionstatechangeinfo18)&gt; | 否 | 回调函数。取消订阅指定权限名状态变更事件的回调。不传入此参数时，将批量删除与permissionList相关联的所有回调函数。|
 
 **错误码：**
@@ -387,7 +387,7 @@ requestPermissionsFromUser(context: Context, permissionList: Array&lt;Permission
 
 适用于应用首次访问受保护资源前主动向用户申请[user_grant](../../security/AccessToken/app-permission-mgmt-overview.md#user_grant用户授权)权限的场景。
 
-如果用户拒绝授权，将无法通过此接口再次拉起授权弹窗。开发者可引导用户前往系统设置界面手动授权，或调用[requestPermissionOnSetting](#requestpermissiononsetting12)拉起权限设置弹窗，引导用户完成授权。
+如果用户拒绝授权，将无法通过此接口再次拉起授权弹窗。开发者可引导用户前往系统设置界面手动授权，或调用[requestPermissionOnSetting()](#requestpermissiononsetting12)拉起权限设置弹窗，引导用户完成授权。
 
 <!--RP3-->
 ![requestPermissionsFromUser](figures/requestPermissionsFromUser.png)
@@ -455,7 +455,7 @@ requestPermissionsFromUser(context: Context, permissionList: Array&lt;Permission
 
 适用于应用首次访问受保护资源前主动向用户申请[user_grant](../../security/AccessToken/app-permission-mgmt-overview.md#user_grant用户授权)权限的场景。
 
-如果用户拒绝授权，将无法通过此接口再次拉起授权弹窗。开发者可引导用户前往系统设置界面手动授权，或调用[requestPermissionOnSetting](#requestpermissiononsetting12)拉起权限设置弹窗，引导用户完成授权。
+如果用户拒绝授权，将无法通过此接口再次拉起授权弹窗。开发者可引导用户前往系统设置界面手动授权，或调用[requestPermissionOnSetting()](#requestpermissiononsetting12)拉起权限设置弹窗，引导用户完成授权。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -522,7 +522,7 @@ requestPermissionOnSetting(context: Context, permissionList: Array&lt;Permission
 
 适用于用户在首次弹窗中已拒绝过该权限授予，需要通过设置页面继续申请权限的场景。
 
-在调用此接口前，应用需要先调用[requestPermissionsFromUser](#requestpermissionsfromuser9)。如果用户已在首次弹窗中授权，则调用当前接口不会拉起授权弹窗。
+在调用此接口前，应用需要先调用[requestPermissionsFromUser()](#requestpermissionsfromuser9)。如果用户已在首次弹窗中授权，则调用当前接口不会拉起授权弹窗。
 
 <!--RP4-->
 ![requestPermissionOnSetting](figures/requestPermissionOnSetting.png)
@@ -652,7 +652,7 @@ atManager.requestGlobalSwitch(context, abilityAccessCtrl.SwitchType.CAMERA).then
 
 getSelfPermissionStatus(permissionName: Permissions): PermissionStatus
 
-查询当前应用的权限状态，同步返回结果。调用成功后，返回当前权限的状态。与[checkAccessToken](#checkaccesstoken9)不同，本接口无需传入应用身份标识，仅用于查询当前应用自身权限状态。
+查询当前应用的权限状态，同步返回结果。调用成功后，返回当前权限的状态。与[checkAccessToken()](#checkaccesstoken9)不同，本接口无需传入应用身份标识，仅用于查询当前应用自身权限状态。
 
 适用于在判断是否需要请求权限前、权限申请后确认授权结果、或监听到权限状态变化后重新查询等场景。
 
@@ -817,7 +817,7 @@ verifyAccessTokenSync(tokenID: number, permissionName: Permissions): GrantStatus
 
 适用于应用访问相机、麦克风、位置等受保护资源前进行前置权限判断的场景。
 
-建议使用[checkAccessTokenSync](#checkaccesstokensync10)替代。
+建议使用[checkAccessTokenSync()](#checkaccesstokensync10)替代。
 
 **系统能力：** SystemCapability.Security.AccessToken
 
@@ -825,7 +825,7 @@ verifyAccessTokenSync(tokenID: number, permissionName: Permissions): GrantStatus
 
 | 参数名   | 类型                 | 必填 | 说明                                       |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
+| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要校验的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。 |
 
 **返回值：**
@@ -877,7 +877,7 @@ verifyAccessToken(tokenID: number, permissionName: Permissions): Promise&lt;Gran
 
 > **说明：**
 >
-> 建议使用[checkAccessToken](#checkaccesstoken9)替代。
+> 建议使用[checkAccessToken()](#checkaccesstoken9)替代。
 
 **系统能力：** SystemCapability.Security.AccessToken
 
@@ -885,7 +885,7 @@ verifyAccessToken(tokenID: number, permissionName: Permissions): Promise&lt;Gran
 
 | 参数名   | 类型                 | 必填 | 说明                                       |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
+| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要校验的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。 |
 
 **返回值：**
@@ -924,7 +924,7 @@ verifyAccessToken(tokenID: number, permissionName: string): Promise&lt;GrantStat
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[checkAccessToken](#checkaccesstoken9)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[checkAccessToken()](#checkaccesstoken9)替代。
 
 **系统能力：** SystemCapability.Security.AccessToken
 
@@ -932,7 +932,7 @@ verifyAccessToken(tokenID: number, permissionName: string): Promise&lt;GrantStat
 
 | 参数名   | 类型                 | 必填 | 说明                                       |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
+| tokenID   |  number   | 是   | 要校验的目标应用的身份标识。可通过[bundleManager.getBundleInfoSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfosync14)获取；若校验本应用，也可通过[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。该参数必须为大于0的整数，传入0时返回错误码12100001。 |
 | permissionName | string | 是   | 需要校验的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。 |
 
 **返回值：**
@@ -1016,7 +1016,7 @@ atManager.verifyAccessToken(tokenID, permissionName).then((data: abilityAccessCt
 | 名称           | 类型                       | 只读 | 可选 | 说明                |
 | -------------- | ------------------------- | ---- | ---- | ------------------ |
 | change         | [PermissionStateChangeType](#permissionstatechangetype18) | 否   | 否   | 权限授权状态变化类型。        |
-| tokenID        | number                    | 否   | 否   | 被订阅的应用身份标识，可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。本应用的tokenID可通过[bundleManager.getBundleInfoForSelfSync](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。|
+| tokenID        | number                    | 否   | 否   | 被订阅的应用身份标识，可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。本应用的tokenID可通过[bundleManager.getBundleInfoForSelfSync()](js-apis-bundleManager.md#bundlemanagergetbundleinfoforselfsync10)获取。|
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md)                    | 否   | 否   | 当前授权状态发生变化的权限名，合法的权限名取值可在[应用权限列表](../../security/AccessToken/app-permissions.md)中查询。 |
 
 ## PermissionRequestResult<sup>10+</sup>
@@ -1063,9 +1063,9 @@ type Context = _Context
 | ------------------ | ----- | ----------- |
 | DENIED  | -1    | 表示用户未授权。 |
 | GRANTED | 0     | 表示已授权。 |
-| NOT_DETERMINED | 1     | 表示未操作。应用声明[用户授权权限](../../security/AccessToken/permissions-for-all-user.md)但暂未调用[requestPermissionsFromUser](#requestpermissionsfromuser9)接口请求授权，或用户在设置中将权限状态修改为每次询问时，查询权限状态返回此值。 |
+| NOT_DETERMINED | 1     | 表示未操作。应用声明[用户授权权限](../../security/AccessToken/permissions-for-all-user.md)但暂未调用[requestPermissionsFromUser()](#requestpermissionsfromuser9)接口请求授权，或用户在设置中将权限状态修改为每次询问时，查询权限状态返回此值。 |
 | INVALID | 2     | 表示无效。应用未[声明权限](../../security/AccessToken/declare-permissions.md)或当前无法处理。例如：当模糊位置权限的状态为NOT_DETERMINED时，查询精确位置权限状态，返回此值。 |
-| RESTRICTED | 3     | 表示受限。<!--RP2-->应用被禁止通过[requestPermissionsFromUser](#requestpermissionsfromuser9)接口请求用户授权。<!--RP2End--> |
+| RESTRICTED | 3     | 表示受限。<!--RP2-->应用被禁止通过[requestPermissionsFromUser()](#requestpermissionsfromuser9)接口请求用户授权。<!--RP2End--> |
 
 ## SelectedResult<sup>22+</sup>
 

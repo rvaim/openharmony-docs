@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:36:17.532Z pushedAt=2026-11-05T03:24:36.669Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0bd31f970e01071c145da3999973e5a7342949bd translatedAt=2026-12-15T01:16:17.691Z pushedAt=2026-12-15T08:19:19.665Z nl=1 -->
 
 Smart gesture click action handling. Inherits from [TargetedGestureProposal](arkts-apis-uicontext-targetedgestureproposal.md). When dynamically customizing smart gesture behavior through the [registerMonitor](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor) API, setting the selectedProposal of the return value [Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md) to an object of this type triggers a click operation on the target component. When the target node has not been selected yet, this handling prioritizes establishing the selected state and does not immediately trigger the click.
 
@@ -45,8 +45,7 @@ import {
   BaseGestureHandlingProposal,
   ClickActionProposal,
   GestureHandlingResolution,
-  TargetedGestureProposal,
-  GestureShortcut,
+  TargetedGestureProposal
 } from '@kit.ArkUI';
 
 @Entry

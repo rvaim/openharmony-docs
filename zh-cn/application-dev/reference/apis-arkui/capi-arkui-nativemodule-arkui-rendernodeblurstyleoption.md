@@ -12,7 +12,7 @@ typedef struct ArkUI_RenderBlurStyleOption ArkUI_RenderBlurStyleOption
 
 ## 概述
 
-定义模糊样式结构体。
+定义模糊样式配置项。
 
 **起始版本：** 26.0.0
 

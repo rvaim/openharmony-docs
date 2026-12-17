@@ -4712,7 +4712,7 @@ struct Index {
 
   private deleteChipBuilder(builderId?: string) {
     if (builderId == null || builderId == "") {
-      console.info(TAG, "delete chipBuilder error");
+      console.error(TAG, "delete chipBuilder error");
       return
     }
     let deleteRange: number[] = this.getTargetBuilderSpanRange(builderId);

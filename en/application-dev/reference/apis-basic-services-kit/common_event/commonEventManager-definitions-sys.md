@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-03T10:52:49.669Z pushedAt=2026-12-08T11:51:47.517Z nl=1 -->
+<!-- md-trans-meta sourceCommit=269bb2fa971edb1dd43346704f90cc28d24e7650 translatedAt=2026-12-15T03:59:03.179Z pushedAt=2026-12-16T06:19:27.251Z nl=1 -->
 
 This topic provides a list of common events defined by the system.
 
@@ -550,7 +550,7 @@ This is a protected common event and can be sent only by the system.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
-**Required permissions**: ohos.permission.RECEIVE_SMS (for system applications only)
+**Required permissions:** none
 
 **Value:** usual.event.SCREEN_SHARE
 

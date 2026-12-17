@@ -862,6 +862,7 @@ setXComponentSurfaceConfig(config: SurfaceConfig): void
 >
 > 本示例画图逻辑具体实现（和nativeRender相关的函数实现）可以参考[自定义渲染（XComponent）开发示例](../../../ui/napi-xcomponent-guidelines.md#开发示例)。
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -994,6 +995,7 @@ struct XComponentExample {
 >
 > 本示例画图逻辑具体实现（和nativeRender相关的函数实现）可以参考[自定义渲染（XComponent）开发示例](../../../ui/napi-xcomponent-guidelines.md#开发示例)。
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import nativeRender from 'libnativerender.so';
@@ -1154,6 +1156,7 @@ struct Index {
 >
 > 本示例画图逻辑具体实现（和nativeRender相关的函数实现）可以参考[自定义渲染（XComponent）开发示例](../../../ui/napi-xcomponent-guidelines.md#开发示例)。
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import nativeRender from 'libnativerender.so'; // 开发者自己实现的so，详见上述说明。

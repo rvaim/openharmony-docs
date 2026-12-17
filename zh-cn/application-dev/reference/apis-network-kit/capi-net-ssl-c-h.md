@@ -35,7 +35,7 @@
 | [int32_t OH_Netstack_IsCleartextPermittedByHostName(const char *hostname, bool *isCleartextPermitted)](#oh_netstack_iscleartextpermittedbyhostname) | 按域名明文HTTP是否允许。 |
 | [int32_t OH_Netstack_IsCleartextCfgByComponent(const char *component, bool *componentCfg)](#oh_netstack_iscleartextcfgbycomponent) | 检查组件是否已配置开启明文HTTP拦截功能。 |
 | [uint32_t OH_NetStack_CreateAndVerifySortedCertChain(const struct NetStack_CertBlob *cert, size_t certCount, const struct NetStack_CertBlob *caCert, const char *hostname, struct NetStack_CertBlob **outSortedChain, size_t *outSortedCount)](#oh_netstack_createandverifysortedcertchain) | 创建并校验证书链，返回排序后的证书链。 |
-| [void OH_NetStack_FreeCertChain(struct NetStack_CertBlob *certChain, size_t certCount)](#oh_netstack_freecertchain) | 释放由[OH_NetStack_CreateAndVerifySortedCertChain](#oh_netstack_createandverifysortedcertchain)分配的证书链内存。 |
+| [void OH_NetStack_FreeCertChain(struct NetStack_CertBlob *certChain, size_t certCount)](#oh_netstack_freecertchain) | 释放由[OH_NetStack_CreateAndVerifySortedCertChain()](#oh_netstack_createandverifysortedcertchain)分配的证书链内存。 |
 
 
 ## 函数说明
@@ -257,7 +257,7 @@ uint32_t OH_NetStack_CreateAndVerifySortedCertChain(
 | size_t certCount | 待校验证书数组cert的实际大小。 |
 | [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *caCert | 用户指定的CA证书，传入NULL则使用系统预置证书进行校验。 |
 | const char *hostname | 需要验证的主机名，传入NULL则跳过主机名验证。 |
-| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) **outSortedChain | 输出参数，排序后的证书链（从叶子节点到根节点）。调用者需要使用[OH_NetStack_FreeCertChain](#oh_netstack_freecertchain)释放，否则会导致内存泄漏。 |
+| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) **outSortedChain | 输出参数，排序后的证书链（从叶子节点到根节点）。调用者需要使用[OH_NetStack_FreeCertChain()](#oh_netstack_freecertchain)释放，否则会导致内存泄漏。 |
 | size_t *outSortedCount | 输出参数，排序后证书链outSortedChain的实际大小。 |
 
 **返回：**
@@ -274,7 +274,7 @@ void OH_NetStack_FreeCertChain(struct NetStack_CertBlob *certChain, size_t certC
 
 **描述**
 
-释放由[OH_NetStack_CreateAndVerifySortedCertChain](#oh_netstack_createandverifysortedcertchain)分配的证书链内存。
+释放由[OH_NetStack_CreateAndVerifySortedCertChain()](#oh_netstack_createandverifysortedcertchain)分配的证书链内存。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -287,5 +287,5 @@ void OH_NetStack_FreeCertChain(struct NetStack_CertBlob *certChain, size_t certC
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *certChain | 由[OH_NetStack_CreateAndVerifySortedCertChain](#oh_netstack_createandverifysortedcertchain)返回的证书链。 |
+| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *certChain | 由[OH_NetStack_CreateAndVerifySortedCertChain()](#oh_netstack_createandverifysortedcertchain)返回的证书链。 |
 | size_t certCount | 证书链certChain的实际大小。 |

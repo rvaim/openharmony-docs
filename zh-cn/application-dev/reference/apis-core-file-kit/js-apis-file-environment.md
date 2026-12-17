@@ -25,7 +25,6 @@ getUserDownloadDir(): string
 获取当前用户下载目录的沙箱路径，用于访问对应目录中的文件。
 
 **需要权限**：
-
 - API版本12+：NA
 - API版本11：ohos.permission.READ_WRITE_DOWNLOAD_DIRECTORY
 
@@ -73,7 +72,6 @@ getUserDesktopDir(): string
 获取当前用户桌面目录的沙箱路径，用于访问对应目录中的文件。
 
 **需要权限**：
-
 - API版本12+：NA
 - API版本11：ohos.permission.READ_WRITE_DESKTOP_DIRECTORY
 
@@ -121,7 +119,6 @@ getUserDocumentDir(): string
 获取当前用户文档目录的沙箱路径，用于访问对应目录中的文件。
 
 **需要权限**：
-
 - API版本12+：NA
 - API版本11：ohos.permission.READ_WRITE_DOCUMENTS_DIRECTORY
 

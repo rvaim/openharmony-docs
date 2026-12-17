@@ -26,9 +26,9 @@ import ability from '@ohos.ability.ability';
 
 ## 使用说明
 
-Stage模型下：可以通过[startAbilityForResult](js-apis-inner-application-uiAbilityContext.md#startabilityforresult)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult](js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult)返回AbilityResult对象。
+Stage模型下：可以通过[startAbilityForResult()](js-apis-inner-application-uiAbilityContext.md#startabilityforresult)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult()](js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult)返回AbilityResult对象。
 
-FA模型下：可以通过[startAbilityForResult](js-apis-ability-featureAbility.md#featureabilitystartabilityforresult7)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult](js-apis-ability-featureAbility.md#featureabilityterminateselfwithresult7)返回AbilityResult对象。
+FA模型下：可以通过[startAbilityForResult()](js-apis-ability-featureAbility.md#featureabilitystartabilityforresult7)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult()](js-apis-ability-featureAbility.md#featureabilityterminateselfwithresult7)返回AbilityResult对象。
 
 ## 属性
 

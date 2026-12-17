@@ -2,7 +2,7 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @rongShao-Z; @guozejun-->
+<!--Owner: @shengu_lancer; @guozejun-->
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -93,6 +93,7 @@ MyDataSource实现了[LazyForEach](ts-rendering-control-lazyforeach.md)数据源
 
 从API版本26.0.0开始，新增LazyDynamicLayout组件。
 
+<!--code_no_check-->
 ```ts
 import { LazyDynamicLayout, LazyDynamicLayoutAttribute } from '@kit.ArkUI';
 import { MyDataSource } from './MyDataSource';
@@ -187,6 +188,7 @@ struct CustomListLayoutTest {
 }
 ```
 
+<!--code_no_check-->
 ```ts
 // LazyListLayout.ets
 // 导入布局相关的接口和类

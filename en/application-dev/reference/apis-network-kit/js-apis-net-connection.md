@@ -6,8 +6,9 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=64dca88c92f1d29353896c273269b7124ae55940 translatedAt=2026-12-15T11:56:54.229Z pushedAt=2026-12-16T07:52:36.376Z nl=1 -->
 
-The network connection management module provides basic network management capabilities. You can obtain the default active network, the list of all active networks, and network capability information. 
+The network connection management module provides basic network management capabilities. You can obtain the default active network, the list of all active networks, and network capability information.
 
 > **NOTE**
 >
@@ -25,7 +26,7 @@ import { connection } from '@kit.NetworkKit';
 
 createNetConnection(netSpecifier?: NetSpecifier, timeout?: number): NetConnection
 
-Creates a **NetConnection** object, which can be used to listen for the network status. [netSpecifier](#netspecifier) specifies the network to be listened for, and **timeout** indicates the timeout duration (ms). **netSpecifier** is a mandatory parameter for **timeout**. If neither of them is present, the default network is used.
+Creates a **NetConnection** object, which can be used to listen for network status. [netSpecifier](#netspecifier) indicates the network characteristics of the network to listen for; **timeout** is the timeout duration (in ms); **netSpecifier** is a prerequisite for **timeout**.  If neither is specified, the default network is monitored.
 
 >**NOTE**
 >
@@ -40,7 +41,7 @@ Creates a **NetConnection** object, which can be used to listen for the network 
 | Name      | Type                         | Mandatory| Description                                                        |
 | ------------ | ----------------------------- | ---- | ------------------------------------------------------------ |
 | netSpecifier | [NetSpecifier](#netspecifier) | No  | Specification of the network to be listened for. If this parameter is not specified, the default network is listened for.                  |
-| timeout      | number                        | No  | Timeout interval for obtaining the network specified by **netSpecifier**. The input value must be an uint32_t integer. This parameter is valid only when **netSpecifier** is present. The default value is **0**.<br>**Note**: If the network to be listened for does not exist, the system attempts to activate the network. If the timeout interval is exceeded and the network status listener is registered, the **netUnavailable** event is triggered.|
+| timeout      | number                        | No   | Timeout for getting the network specified by netSpecifier, in milliseconds (ms). The value must be an integer within the uint32_t range. It takes effect only when **netSpecifier** exists. The default value is **0**.<br>**Note:** When the network being listened for does not exist, an attempt is made to activate it. If the set timeout is exceeded and a network state listener is registered, the netUnavailable event is triggered.|
 
 **Return value**
 
@@ -53,10 +54,10 @@ Creates a **NetConnection** object, which can be used to listen for the network 
 ```ts
 import { connection } from '@kit.NetworkKit';
 
-// Example 1: Only the default network is concerned. You do not need to specify the netSpecifier parameter. If the timeout parameter is not passed, the timeout interval is not used. In this case, the value of timeout is 0.
+// Example 1: Only the default network is listened for, so there is no need to specify the netSpecifier parameter. The timeout parameter is not passed, indicating that no timeout is used, in which case timeout is 0.
 let netConnection = connection.createNetConnection();
 
-// Example 2: Only the cellular network is concerned. You need to specify the network type to cellular.
+// Example 2: Only the cellular network is listened for. You need to specify the network type to cellular.
 let timeout = 1000;
 let netConnectionCellular = connection.createNetConnection({
   netCapabilities: {
@@ -64,7 +65,7 @@ let netConnectionCellular = connection.createNetConnection({
   }
 }, timeout);
 
-// Example 3: Both the cellular and Wi-Fi networks are concerned. You need to specify the network type to cellular and Wi-Fi.
+// Example 3: Both the cellular and Wi-Fi networks are listened for. You need to specify the network type to cellular and Wi-Fi.
 let netConnectionCellularAndWifi = connection.createNetConnection({
   netCapabilities: {
     bearerTypes: [connection.NetBearType.BEARER_CELLULAR,
@@ -153,7 +154,7 @@ Obtains the network handle used by the system by default, including the network 
 
 | Type                             | Description                                 |
 | --------------------------------- | ------------------------------------- |
-| Promise\<[NetHandle](#nethandle)> | Promise used to return the network handle of the default network.|
+| Promise\<[NetHandle](#nethandle)> | Promise used to return the network handle of the default network. |
 
 **Error codes**
 
@@ -256,7 +257,9 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { http } from '@kit.NetworkKit';
 
-let exclusionStr = "192.168,baidu.com";
+// Split exclusionStr into an array by commas.
+let exclusionStr = "192.168,test.com";
+// Split exclusionStr into an array by commas and store the result in exclusionArray.
 let exclusionArray = exclusionStr.split(',');
 connection.setAppHttpProxy({
   host: "192.168.xx.xxx",
@@ -270,13 +273,13 @@ let options: http.HttpRequestOptions = {
 // Initiate an HTTP request.
 httpRequest.request("EXAMPLE_URL", options, (err: BusinessError, data: http.HttpResponse) => {
   if (!err) {
-   console.info(`Result: ${data.result}`);
-   console.info(`code: ${data.responseCode}`);
-   console.info(`type: ${JSON.stringify(data.resultType)}`);
-   console.info(`header: ${JSON.stringify(data.header)}`);
-   console.info(`cookies: ${data.cookies}`); // Cookies are supported since API version 8.
+   console.info('Succeeded to get result: ' + JSON.stringify(data.result));
+   console.info('Succeeded to get code: ' + JSON.stringify(data.responseCode));
+   console.info('Succeeded to get type: ' + JSON.stringify(data.resultType));
+   console.info('Succeeded to get header: ' + JSON.stringify(data.header));
+   console.info('Succeeded to get cookies: ' + JSON.stringify(data.cookies)); // Cookies are supported since API version 8.
   } else {
-   console.error(`error: ${JSON.stringify(err)}`);
+   console.error(`Failed to get request. Code:${err.code}, message:${err.message}`);
   }
 });
 ```
@@ -341,7 +344,7 @@ Obtains the default HTTP proxy configuration of the network. This API uses a pro
 
 | Type                            | Description                                     |
 | -------------------------------- | ----------------------------------------- |
-| Promise<[HttpProxy](#httpproxy10)> | Promise used to return the result.|
+| Promise<[HttpProxy](#httpproxy10)> | Promise object used to return the default proxy configuration information of the network. |
 
 **Error codes**
 
@@ -359,10 +362,174 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.getDefaultHttpProxy().then((data: connection.HttpProxy) => {
-  console.info(JSON.stringify(data));
+  console.info("Succeeded to get data: " + JSON.stringify(data));
 }).catch((error: BusinessError) => {
-  console.info(JSON.stringify(error));
+  console.error(`Failed to get request. Code:${error.code}, message:${error.message} `);
 });
+```
+
+## connection.onAppHttpProxy
+
+onAppHttpProxy(callback: Callback\<HttpProxy>): void
+
+Subscribes to the HTTP proxy change of the current application.
+
+> **NOTE**
+>
+> - After registration, the proxy configuration of the current application is returned immediately; an empty proxy is returned when no application proxy is configured.
+> - After [setAppHttpProxy](#connectionsetapphttpproxy11) is called, the callback is triggered when any of the address, port, or exclusion list of the application proxy changes.
+> - Multiple different callback functions can be registered at the same time.
+> - The callback provides only `host`, `port`, and `exclusionList`, and does not provide the proxy username and password.
+> - When the same callback function is registered repeatedly, only the first registration takes effect, and the immediate callback upon registration is not triggered repeatedly.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | Yes | Callback invoked to return the proxy information of the current application. |
+
+**Example**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const appProxyCallback = (proxy: connection.HttpProxy): void => {
+  // Update the application logic according to the current application proxy.
+};
+
+connection.onAppHttpProxy(appProxyCallback);
+```
+
+## connection.offAppHttpProxy
+
+offAppHttpProxy(callback?: Callback\<HttpProxy>): void
+
+Unsubscribes from the HTTP proxy change event of the current application.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | No | Callback for the HTTP proxy change event of the current application. You can pass the callback object in [onAppHttpProxy](#connectiononapphttpproxy) to unsubscribe from the corresponding subscription. If this parameter is not specified, or if `undefined` is explicitly passed, all application proxy callbacks registered by the current application are unsubscribed. |
+
+**Example**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const appProxyCallback = (proxy: connection.HttpProxy): void => {
+  // Handle the application proxy change.
+};
+
+connection.onAppHttpProxy(appProxyCallback);
+connection.offAppHttpProxy(appProxyCallback); // Cancel only this callback.
+// connection.offAppHttpProxy(); // Cancel all application proxy callbacks.
+```
+
+## connection.onDefaultHttpProxy
+
+onDefaultHttpProxy(callback: Callback\<HttpProxy>): void
+
+Subscribes to changes of the current default HTTP proxy (the application-level proxy takes precedence over the global proxy, and the selection rule is the same as that of [getDefaultHttpProxy](#connectiongetdefaulthttpproxy10)).
+
+> **NOTE**
+>
+> - The current valid proxy is returned through the callback immediately after registration. If no valid proxy is available, an empty proxy is returned. If the proxy cannot be queried temporarily during registration, no immediate callback is triggered this time.
+> - The callback is triggered when any of the address, port, or bypass list of the default proxy changes.
+> - Multiple different callback functions can be registered at the same time.
+> - The callback provides only `host`, `port`, and `exclusionList`, and does not provide the proxy username and password.
+> - When the same callback function is registered repeatedly, only the first registration takes effect, and the immediate callback upon registration is not triggered repeatedly.
+
+**Since:** 26.1.0
+
+**Required permission**: ohos.permission.GET_NETWORK_INFO
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | Yes | Callback invoked to return the current valid default proxy information. |
+
+**Error Codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed.The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const defaultProxyCallback = (proxy: connection.HttpProxy): void => {
+  // Update the application logic according to the current valid proxy.
+};
+
+connection.onDefaultHttpProxy(defaultProxyCallback);
+```
+
+## connection.offDefaultHttpProxy
+
+offDefaultHttpProxy(callback?: Callback\<HttpProxy>): void
+
+Unsubscribes from the default HTTP proxy change of the current application.
+
+> **NOTE**
+>
+> If unsubscription fails due to insufficient permissions, the original callback remains valid. Retry after obtaining the required permissions.
+
+**Since:** 26.1.0
+
+**Required permission**: ohos.permission.GET_NETWORK_INFO
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | No | Callback for the default proxy change event. You can pass the callback object specified in [onDefaultHttpProxy](#connectionondefaulthttpproxy) to cancel the corresponding subscription. If this parameter is not specified or is explicitly set to `undefined`, all default proxy callbacks registered by the current application are canceled. |
+
+**Error Codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed.The application does not have the permission required to call the API. |
+
+**Example**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const defaultProxyCallback = (proxy: connection.HttpProxy): void => {
+  // Handle the default proxy change.
+};
+
+connection.onDefaultHttpProxy(defaultProxyCallback);
+connection.offDefaultHttpProxy(defaultProxyCallback); // Cancel only this callback.
+// connection.offDefaultHttpProxy(); // Cancel all default proxy callbacks.
 ```
 
 ## connection.getAppNet<sup>9+</sup>
@@ -416,7 +583,7 @@ Obtains the network information bound to an application. This API uses a promise
 
 | Type                             | Description                                 |
 | --------------------------------- | ------------------------------------- |
-| Promise\<[NetHandle](#nethandle)> | Promise used to return the result.|
+| Promise\<[NetHandle](#nethandle)> | Promise object used to return the network information bound to the app. |
 
 **Error codes**
 
@@ -434,9 +601,9 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.getAppNet().then((data: connection.NetHandle) => {
-  console.info(JSON.stringify(data));
+  console.info("Succeeded to get data: " + JSON.stringify(data));
 }).catch((error: BusinessError) => {
-  console.info(JSON.stringify(error));
+  console.error(`Failed to get request. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -468,7 +635,9 @@ For details about the error codes, see [Network Connection Management Error Code
 ```ts
 import { connection } from '@kit.NetworkKit';
 
+// Get the network information bound to the app.
 let netHandle = connection.getAppNetSync();
+console.info('Succeeded to getAppNetSync:' + JSON.stringify(netHandle));
 ```
 
 ## connection.setAppNet<sup>9+</sup>
@@ -566,7 +735,7 @@ netCon.on('netLost', (netHandle: connection.NetHandle) => {
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
   if (error) {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
   }
 });
 
@@ -597,7 +766,7 @@ Binds an application to the network specified by **netHandle**, so that the appl
 connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   netHandle.netId = 0;
   connection.setAppNet(netHandle).then(() => {
-    console.info("setAppNet success");
+    console.info("Succeeded to setAppNet");
   }).catch((error: BusinessError) => {
     console.error(`Failed to setAppNet. Code:${error.code}, message:${error.message}`);
   })
@@ -644,7 +813,7 @@ let netCon = connection.createNetConnection({
 netCon.on('netAvailable', (netHandle: connection.NetHandle) => {
   console.info("Succeeded to get data: " + JSON.stringify(netHandle));
   connection.setAppNet(netHandle).then(() => {
-    console.info("setAppNet success, netid: " + JSON.stringify(netHandle.netId));
+    console.info("Succeeded to setAppNet, netid: " + JSON.stringify(netHandle.netId));
   }).catch((error: BusinessError) => {
     console.error(`Failed to setAppNet. Code:${error.code}, message:${error.message}`);
   })
@@ -656,7 +825,7 @@ netCon.on('netLost', (netHandle: connection.NetHandle) => {
   // When the network is lost, proactively unbind the specified network.
   netHandle.netId = 0;
   connection.setAppNet(netHandle).then(() => {
-    console.info("setAppNet success, netid: " + JSON.stringify(netHandle.netId));
+    console.info("Succeeded to setAppNet, netid: " + JSON.stringify(netHandle.netId));
   }).catch((error: BusinessError) => {
     console.error(`Failed to setAppNet. Code:${error.code}, message:${error.message}`);
   })
@@ -665,7 +834,7 @@ netCon.on('netLost', (netHandle: connection.NetHandle) => {
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
   if (error) {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
   }
 });
 
@@ -780,7 +949,9 @@ For details about the error codes, see [Network Connection Management Error Code
 ```ts
 import { connection } from '@kit.NetworkKit';
 
+// Get all network lists in the connection state.
 let netHandle = connection.getAllNetsSync();
+console.info("Succeeded to get netHandle: " + JSON.stringify(netHandle));
 ```
 
 ## connection.getConnectionProperties
@@ -925,16 +1096,12 @@ For details about the error codes, see [Network Connection Management Error Code
 import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let netHandle: connection.NetHandle;
-let connectionproperties: connection.ConnectionProperties;
-
 connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   if (netHandle.netId == 0) {
     // If no network is connected, the obtained netId of netHandle is 0, which is abnormal. You can add specific processing based on the service requirements.
     return;
   }
-  netHandle = connection.getDefaultNetSync();
-  connectionproperties = connection.getConnectionPropertiesSync(netHandle);
+  let connectionproperties = connection.getConnectionPropertiesSync(netHandle);
   console.info("Succeeded to get connectionproperties: " + JSON.stringify(connectionproperties));
 });
 ```
@@ -989,7 +1156,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
     console.info("Succeeded to get data: " + JSON.stringify(data));
   })
 }).catch((error: BusinessError) => {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -1044,7 +1211,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
       console.info("Succeeded to get data: " + JSON.stringify(data));
   })
 }).catch((error: BusinessError) => {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -1090,16 +1257,13 @@ For details about the error codes, see [Network Connection Management Error Code
 import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let netHandle: connection.NetHandle;
-let getNetCapabilitiesSync: connection.NetCapabilities;
-
 connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   if (netHandle.netId == 0) {
     // If no network is connected, the obtained netId of netHandle is 0, which is abnormal. You can add specific processing based on the service requirements.
     return;
   }
 
-  getNetCapabilitiesSync = connection.getNetCapabilitiesSync(netHandle);
+  let getNetCapabilitiesSync = connection.getNetCapabilitiesSync(netHandle);
   console.info("Succeeded to get net capabilities sync: " + JSON.stringify(getNetCapabilitiesSync));
 });
 ```
@@ -1138,8 +1302,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.isDefaultNetMetered((error: BusinessError, data: boolean) => {
-  console.error(JSON.stringify(error));
-  console.info('data: ' + data);
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
+  console.info("Succeeded to get data: " + JSON.stringify(data));
 });
 ```
 
@@ -1175,7 +1339,7 @@ For details about the error codes, see [Network Connection Management Error Code
 import { connection } from '@kit.NetworkKit';
 
 connection.isDefaultNetMetered().then((data: boolean) => {
-  console.info('data: ' + data);
+console.info("Succeeded to get data: " + JSON.stringify(data));
 });
 ```
 
@@ -1247,8 +1411,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.hasDefaultNet((error: BusinessError, data: boolean) => {
-  console.error(JSON.stringify(error));
-  console.info('data: ' + data);
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
+  console.info("Succeeded to get data: " + JSON.stringify(data));
 });
 ```
 
@@ -1284,7 +1448,7 @@ For details about the error codes, see [Network Connection Management Error Code
 import { connection } from '@kit.NetworkKit';
 
 connection.hasDefaultNet().then((data: boolean) => {
-  console.info('data: ' + data);
+  console.info("Succeeded to get data: " + JSON.stringify(data));
 });
 ```
 
@@ -1364,7 +1528,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   connection.reportNetConnected(netHandle, (error: BusinessError) => {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
   });
 });
 ```
@@ -1409,7 +1573,7 @@ import { connection } from '@kit.NetworkKit';
 
 connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   connection.reportNetConnected(netHandle).then(() => {
-    console.info(`report success`);
+    console.info(`Succeeded to report`);
   });
 });
 ```
@@ -1459,7 +1623,7 @@ connection.getDefaultNet((error: BusinessError, netHandle: connection.NetHandle)
       console.error(`Failed to get default net. Code:${error.code}, message:${error.message}`);
       return;
     }
-    console.info("report success");
+    console.info("Succeeded to report");
   });
 });
 ```
@@ -1504,7 +1668,7 @@ import { connection } from '@kit.NetworkKit';
 
 connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   connection.reportNetDisconnected(netHandle).then( () => {
-    console.info(`report success`);
+    console.info(`Succeeded to report`);
   });
 });
 ```
@@ -1605,7 +1769,7 @@ Performs the DNS resolution using the current default network based on the speci
 
 **Required permissions**: ohos.permission.INTERNET
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -1638,13 +1802,14 @@ For details about the error codes, see [Network Connection Management Error Code
 ```ts
 import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+
 let option: connection.QueryOptions = {
   family: connection.FamilyType.FAMILY_TYPE_IPV4
 };
 connection.getAddressesByNameWithOptions("www.example.com", option).then((data: connection.NetAddress[]) => {
   console.info(`Succeeded to get data: ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
-  console.error(`get ERROR msg: ${JSON.stringify(err)}`)
+  console.error(`Failed to get msg. Code:${err.code}, message:${err.message}`)
 });
 ```
 
@@ -1679,8 +1844,10 @@ Adds custom DNS rules for the specified host of the current application. This AP
 
 > **NOTE**
 >
-> You can call [removeCustomDnsRule](#connectionremovecustomdnsrule11) to delete a custom DNS rule or call [clearCustomDnsRules](#connectionclearcustomdnsrules11) to delete all custom DNS rules of the current application.<br>
-> After a custom DNS rule is added by calling this API, it takes effect persistently, and there is no need to add the same rule repeatedly. When it is no longer needed, you can delete it using the methods described above.
+> When no longer needed, call [removeCustomDnsRule](#connectionremovecustomdnsrule11) to delete a specific custom rule, or call [clearCustomDnsRules](#connectionclearcustomdnsrules11) to delete all custom DNS rules of the current application.<br>
+> After a custom DNS rule is added by calling this API, it remains in effect continuously, and there is no need to add the same rule repeatedly. When no longer needed, delete it as described above.
+>
+> **Network switching note:** When the device switches from a Wi-Fi network to a cellular data network, an application with custom DNS rules configured may fail to access the target system or service. In this case, turn on and then turn off airplane mode, or call [clearCustomDnsRules](#connectionclearcustomdnsrules11) to clear the custom DNS rules of the current application and retry.
 
 **Required permissions**: ohos.permission.INTERNET
 
@@ -1774,7 +1941,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 connection.addCustomDnsRule("xxxx", ["xx.xx.xx.xx","xx.xx.xx.xx"]).then(() => {
     console.info("success");
 }).catch((error: BusinessError) => {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 })
 ```
 
@@ -1879,7 +2046,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 connection.removeCustomDnsRule("xxxx").then(() => {
     console.info("success");
 }).catch((error: BusinessError) => {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 })
 ```
 
@@ -1972,7 +2139,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 connection.clearCustomDnsRules().then(() => {
     console.info("success");
 }).catch((error: BusinessError) => {
-    console.error(JSON.stringify(error));
+    console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 })
 ```
 
@@ -1980,16 +2147,17 @@ connection.clearCustomDnsRules().then(() => {
 
 setPacFileUrl(pacFileUrl: string): void
 
-Sets the URL of the Proxy Auto-Configuration Script (PAC) and enables the PAC proxy capability, for example, http://127.0.0.1:21998/PacProxyScript.pac. You can call [findProxyForUrl](#connectionfindproxyforurl20) to parse the URL and obtain the proxy information.
+Sets the URL address of the PAC script (Proxy Auto-Configuration Script) and enables the PAC proxy capability, for example, `http://127.0.0.1:21998/PacProxyScript.pac`. You can call [findProxyForUrl](#connectionfindproxyforurl20) to resolve the URL address to obtain the proxy information.
 
->**NOTE**
+> **NOTE** 
 >
-> 1. This API can parse scripts and enable the PAC proxy capability on **PC/2in1<sup>20+</sup>**, **Phone<sup>23+</sup>**, **Tablet<sup>23+</sup>** and **TV<sup>23+</sup>** devices. For wearable devices, only the script address is saved, and the PAC proxy capability is not enabled.<br>
-> 2. This API does not verify the URL authenticity. If the URL is incorrect when the PAC proxy is enabled, the proxy fails to be enabled and error code 2100002 is returned.
+> This API does not verify the authenticity of the URL. When the PAC proxy is enabled, if the URL is incorrect, the proxy fails to start and error code 2100002 is returned.
 
 **Required permissions**: ohos.permission.SET_PAC_URL
 
 **System capability**: SystemCapability.Communication.NetManager.Core
+
+**Device behavior differences**: This API currently supports resolving scripts and enabling the PAC proxy capability on PC/2in1<sup>20+</sup>, Phone<sup>23+</sup>, Tablet<sup>23+</sup>, and TV<sup>23+</sup> devices. On Wearable devices, only the script address is saved, and the PAC proxy capability is not enabled.<br>
 
 **Parameters**
 
@@ -2008,7 +2176,7 @@ For details about the error codes, see [Network Connection Management Error Code
 
 **Example**
 
-```typescript
+```ts
 import { connection } from '@kit.NetworkKit';
 
 let pacFileUrl = "http://example.com/proxy.pac";
@@ -2038,11 +2206,11 @@ For details about the error codes, see [Network Connection Management Error Code
 
 **Example**
 
-```typescript
+```ts
 import { connection } from '@kit.NetworkKit';
 
 let pacFileUrl = connection.getPacFileUrl();
-console.info(pacFileUrl);
+console.info("Succeeded to get pacFileUrl");
 ```
 
 ## connection.findProxyForUrl<sup>20+</sup>
@@ -2053,9 +2221,9 @@ Parses the specified URL proxy address based on the configured PAC script and re
 
 > **NOTE**
 >
-> 1. You can use [setPacFileUrl](#connectionsetpacfileurl20) or [setPacUrl](#connectionsetpacurl15) to set the PAC script.<br>
-> 2. If no PAC script is set before this interface is called, an empty string is returned.<br>
-> 3. The [setPacFileUrl](#connectionsetpacfileurl20) API supports parsing scripts and enabling the PAC proxy capability on PC/2in1<sup>20+</sup>, Phone<sup>23+</sup>, Tablet<sup>23+</sup> and TV<sup>23+</sup> devices. Therefore, this API can be used to obtain the PAC proxy information on the preceding devices. For wearable devices, this API does not take effect, and an empty string is returned.
+> 1. The PAC script can be set through [setPacFileUrl](#connectionsetpacfileurl20) or [setPacUrl](#connectionsetpacurl15).<br>
+> 2. If no PAC script is set before this API is called, an empty string is returned.<br>
+> 3. Because the [setPacFileUrl](#connectionsetpacfileurl20) API supports resolving scripts and enabling the PAC proxy capability on PC/2in1<sup>20+</sup>, Phone<sup>23+</sup>, Tablet<sup>23+</sup>, and TV<sup>23+</sup> devices, this API supports obtaining PAC proxy information on the preceding devices. On Wearable devices, calling this API does not take effect, and an empty string is returned.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -2074,7 +2242,7 @@ Parses the specified URL proxy address based on the configured PAC script and re
 
 **Example**
 
-```typescript
+```ts
 import { connection } from '@kit.NetworkKit';
 
 let proxyInfo = connection.findProxyForUrl("http://example.com");
@@ -2202,7 +2370,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   }
   let netExtAttribute: string = "xxx";
   connection.setNetExtAttribute(netHandle, netExtAttribute).then(() => {
-    console.info("setNetExtAttribute success");
+    console.info("Succeeded to setNetExtAttribute");
   }).catch((error: BusinessError) => {
     console.error("setNetExtAttribute failed, err: " + error.code);
   })
@@ -2298,7 +2466,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
     return;
   }
   connection.getNetExtAttribute(netHandle).then((netExtAttribute: string) => {
-    console.info("getNetExtAttribute: " + netExtAttribute);
+    console.info("Succeeded to getNetExtAttribute: " + netExtAttribute);
   }).catch((error: BusinessError) => {
     console.error("getNetExtAttribute failed, err: " + error.code);
   })
@@ -2348,7 +2516,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let netHandle = connection.getDefaultNetSync();
 if (netHandle.netId != 0) {
   let netExtAttribute: string = connection.getNetExtAttributeSync(netHandle);
-  console.info("getNetExtAttribute: " + netExtAttribute);
+  console.info("Succeeded to getNetExtAttribute: " + netExtAttribute);
 }
 ```
 
@@ -2392,13 +2560,13 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.getIpNeighTable().then((data: connection.NetIpMacInfo[]) => {
-  if (data.length !== 0) {
-    console.info(`ipAddress:${data[0].ipAddress}`);
-    console.info(`ifaceName:${data[0].iface}`);
-    console.info(`macAddress:${data[0].macAddress}`);
-  }
+  data.forEach((info: connection.NetIpMacInfo) => {
+    console.info(`Succeeded to get ipAddress: ${JSON.stringify(info.ipAddress)}`);
+    console.info(`Succeeded to get iface: ${JSON.stringify(info.iface)}`);
+    console.info(`Succeeded to get macAddress: ${JSON.stringify(info.macAddress)}`);
+  });
 }).catch((error: BusinessError) => {
-  console.error(`error fetching ip neigh table. Code:${error.code}, message:${error.message}`);
+  console.error(`Failed to get ip neigh table. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -2451,12 +2619,12 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: '192.168.1.100', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: '192.168.1.200', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 8888 };
 connection.getConnectOwnerUid(protocol, local, remote).then((uid) => {
-  console.info(`uid: ${uid}`);
+  console.info(`Succeeded to get uid: ${uid}`);
 }).catch((error: BusinessError) => {
-  console.error(`getConnectOwnerUid failed. errorCode: ${error.code} message:${error.message}`);
+  console.error(`Failed to get ConnectOwnerUid. errorCode: ${error.code} message:${error.message}`);
 });
 ```
 
@@ -2511,14 +2679,14 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: '192.168.1.100', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: '192.168.1.200', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 8888 };
 try {
   let uid = connection.getConnectOwnerUidSync(protocol, local, remote);
-  console.info(`uid: ${uid}`);
+  console.info(`Succeeded to get uid: ${uid}`);
 } catch (e) {
   let err = e as BusinessError;
-  console.error(`getConnectOwnerUid failed. errorCode: ${err.code} message:${err.message}`);
+  console.error(`Failed to get ConnectOwnerUid. errorCode: ${err.code} message:${err.message}`);
 }
 ```
 
@@ -2562,13 +2730,13 @@ For details about the error codes, see [Network Connection Management Error Code
 
 **Example**
 
-```typescript
+```ts
 import { connection } from '@kit.NetworkKit';
 
 let result = connection.getDnsAscii("www.example.com," connection.ConversionProcess.NO_CONFIGURATION);
-console.info(result);  // Expected result: www.xn--fsq092h.com
-let result = connection.getDnsAscii("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
-console.info(result);  // Expected result: www.example.com
+console.info("Succeeded to getDnsAscii: " + result);  // Expected result: www.xn--fsq092h.com
+result = connection.getDnsAscii("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
+console.info("Succeeded to getDnsAscii: " + result);  // Expected result: www.example.com
 ```
 
 ## connection.getDnsUnicode<sup>23+</sup>
@@ -2604,32 +2772,32 @@ For details about the error codes, see [Network Connection Management Error Code
 
 **Example**
 
-```typescript
+```ts
 import { connection } from '@kit.NetworkKit';
 
 let result = connection.getDnsUnicode("www.xn--fsq092h.com", connection.ConversionProcess.NO_CONFIGURATION);
-console.info(result);  // Expected result: www.example.com
-let result = connection.getDnsUnicode("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
-console.info(result);  // Expected result: www.example.com
+console.info("Succeeded to getDnsUnicode: " + result);  // Expected result: www.example.com
+result = connection.getDnsUnicode("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
+console.info("Succeeded to getDnsUnicode: " + result);  // Expected result: www.example.com
 ```
 
 ## connection.getSystemNetPortStates<sup>24+</sup>
 
 getSystemNetPortStates(): Promise\<NetPortStatesInfo>
 
-Obtains information about all TCP and UDP ports currently listened by the system, and the PID and UID of the processes that listen for the ports. Both IPv4 and IPv6 addresses are supported. 
+Obtains information about all TCP and UDP ports currently listened by the system, and the PID and UID of the processes that listen for the ports. Both IPv4 and IPv6 addresses are supported.  
 
 > **NOTE**
 >
 > This API is used to obtain information about the TCP and UDP ports currently listened by the system. The detailed fields are as follows:
 >
->  TCP port fields: local address, local port, remote address, remote port, TCP connection status, process PID, and process UID 
+>  TCP port fields: local address, local port, remote address, remote port, TCP connection status, process PID, and process UID  
 >
->  UDP port fields: local address, local port, process PID, and process UID 
+>  UDP port fields: local address, local port, process PID, and process UID  
 
 **Required permissions**: ohos.permission.GET_IP_MAC_INFO
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -2689,9 +2857,9 @@ Queries the network route tracing information. This API uses a promise to return
 
 **Since:** 26.0.0
 
-**Required permissions**: ohos.permission.INTERNET, ohos.permission.ACCESS_NET_TRACE_INFO, ohos.permission.LOCATION, and ohos.permission.APPROXIMATELY_LOCATION
+**Required Permissions:** ohos.permission.INTERNET and ohos.permission.ACCESS_NET_TRACE_INFO and ohos.permission.LOCATION and ohos.permission.APPROXIMATELY_LOCATION
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -2731,9 +2899,9 @@ let options: connection.TraceRouteOptions = {
 };
 
 connection.queryTraceRoute(dest, options).then((data: connection.TraceRouteInfo[]) => {
-    console.info(JSON.stringify(data));
+           console.info('Succeeded to getDefaultHttpProxy:' + JSON.stringify(data));
 }).catch((err: BusinessError) => {
-    console.error(JSON.stringify(err));
+    console.error(`Failed to get request. Code:${err.code}, message:${err.message}`);
 });
 ```
 
@@ -2761,7 +2929,7 @@ Queries network probe results. If an exception (for example, network disconnecti
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | destination | string | Yes| Target domain name or IP address, for example, www.example.com or 8.8.8.8.|
-| duration | number | Yes| Probe duration, in seconds. The value range is [1, 1000]. The probe interval is one second. If no exception (such as network disconnection) occurs, the probe result is returned when the probe duration expires. This field indicates the total probe duration. If the value is too large, application thread resources may be occupied for a long time.|
+| duration | number | Yes | Probe duration, in seconds (s), with a value range \[1, 1000\]. The probe interval is 1 second. If no exception occurs (for example, network disconnection), the probe result is returned after the probe duration expires. This field indicates the total probe duration. Setting it too long may occupy application thread resources for a long time. |
 
 **Return value**
 
@@ -2788,10 +2956,121 @@ let dest: string = "www.example.com";
 let duration: number = 10;
 
 connection.queryProbeResult(dest, duration).then((data: connection.ProbeResultInfo) => {
-    console.info(`LossRate: ${data.lossRate}, RTT: ${data.rtt}`);
+    console.info(`Succeeded to get LossRate: ${data.lossRate}, Succeeded to get RTT: ${data.rtt}`);
 }).catch((err: BusinessError) => {
-    console.error(JSON.stringify(err));
+    console.error(`Failed to get request. Code:${err.code}, message:${err.message}`);
 });
+```
+
+## connection.refreshGlobalHttpProxy
+
+refreshGlobalHttpProxy(): Promise\<HttpProxy\>
+
+Notifies the system to re-authenticate the global proxy.
+
+> **NOTE**
+>
+>If no global proxy is currently configured or the proxy configuration information is incorrect (for example, the username and password are not correctly configured), error code 2100003 is thrown. The current proxy configuration information can be queried through the [getDefaultHttpProxy](#connectiongetdefaulthttpproxy10) API.
+
+**Since**: 26.0.0
+
+**Required permissions**: ohos.permission.INTERNET
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Return value**
+
+| Type   | Description                     |
+| ------ | ----------------------- |
+| Promise\<[HttpProxy](#httpproxy10)\> | Promise object used to return the global proxy configuration information. The username and password fields are fixed to empty strings and do not return valid information.|
+
+**Error Code**
+
+For details about the error codes, see [Network Connection Management Error Codes](errorcode-net-connection.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                          |
+| ------- | --------------------------------- |
+| 201     | Permission denied.                |
+| 2100002 | Failed to connect to the service.|
+| 2100003 | System internal error.            |
+
+**Example**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+connection.refreshGlobalHttpProxy().then((data: connection.HttpProxy) => {
+  console.info(`Succeeded to refresh global http proxy: ${JSON.stringify(data)}`);
+}).catch((error: BusinessError) => {
+  console.error(`Failed to refresh global http proxy. Code:${error.code}, message:${error.message}`);
+});
+```
+
+## connection.renewDhcp
+
+renewDhcp(netHandle: NetHandle): void
+
+Renews the IP address of the specified network from the DHCP server.
+
+> **NOTE**
+>
+> - Currently, only Wi-Fi and Ethernet networks are supported. Calling this API for other network types returns error code 2100001.
+> - Error code 2100003 is returned when the network corresponding to the handle does not exist or has been disconnected.
+> - A successful return only indicates that the renewal request has been delivered, not that the IP address update is complete. The result of the IP address update must be obtained by listening for network state changes (such as [on('netAvailable')](#onnetavailable)) or by calling [getConnectionProperties()](#connectiongetconnectionproperties) again.
+> - During the IP address update, the terminal re-requests an address from the DHCP server. The server may assign a new IP address and cause existing connections on the network to be interrupted. Do not call this API while long-lived connection services are running.
+> - This API also triggers an IPv4 address update. When an IPv6 link has been established on the network, it also triggers an IPv6 address update.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| netHandle | [NetHandle](#nethandle) | Yes | Network handle. |
+
+**Error Codes**
+
+For details about the error codes, see [Network Connection Management Error Codes](errorcode-net-connection.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 2100001 | Invalid parameter value. |
+| 2100002 | Failed to connect to the service. |
+| 2100003 | System internal error. |
+
+**Example**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // Obtain all activated network handles
+  let netHandles: connection.NetHandle[] = connection.getAllNetsSync();
+  for (let netHandle of netHandles) {
+    // Query the network capability and filter out Wi-Fi or Ethernet networks
+    let capabilities = connection.getNetCapabilitiesSync(netHandle);
+    if (capabilities.bearerTypes.includes(connection.NetBearType.BEARER_WIFI) ||
+      capabilities.bearerTypes.includes(connection.NetBearType.BEARER_ETHERNET)) {
+      connection.renewDhcp(netHandle);
+      console.info('Succeeded to renewDhcp');
+      break;
+    }
+  }
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to renewDhcp. Code:${error.code}, message:${error.message}`);
+}
 ```
 
 ## NetConnection
@@ -2800,13 +3079,13 @@ Represents the network connection object type.
 
 > **NOTE**
 >
->(1) When the network transitions from unavailable to available, the **netAvailable**, **netCapabilitiesChange**, and **netConnectionPropertiesChange** events are triggered.
+> (1) When the device transitions from the no-network state to the network state, the [on('netAvailable')](#onnetavailable) event, the [on('netCapabilitiesChange')](#onnetcapabilitieschange) event, and the [on('netConnectionPropertiesChange')](#onnetconnectionpropertieschange) event are triggered;
 >
->(2) If the network transitions from available to unavailable after a **netAvailable** event is received, a **netLost** event is triggered.
+> (2) After the [on('netAvailable')](#onnetavailable) event is received, if the device transitions from the network state to the no-network state, the [on('netLost')](#onnetlost) event is triggered;
 >
->(3) If no **netAvailable** event is received, a **netUnavailable** event is directly triggered.
+> (3) If the [on('netAvailable')](#onnetavailable) event is not received, the [on('netUnavailable')](#onnetunavailable) event is received directly;
 >
->(4) When the network transitions from Wi-Fi to cellular, a **netLost** event is first triggered to indicate that the Wi-Fi network is lost and then a **netAvailable** event is triggered to indicate that the cellular network is available.
+> (4) When the device switches from a WiFi network to a cellular network, the [on('netLost')](#onnetlost) event (WiFi loss) is triggered first, followed by the [on('netAvailable')](#onnetavailable) event (cellular available).
 
 ### register
 
@@ -2814,9 +3093,9 @@ register(callback: AsyncCallback\<void>): void
 
 Registers a listener for network status changes. To listen for a specific type of events, call **on** to enable listening and then call **register** to register an event listener.
 
->**NOTE**
+>**Note:**
 >
->After using the **register** API, you need to call **unregister** to deregister the listener.
+> After using the register API, call [unregister](#unregister) in a timely manner to cancel the registration.
 
 **Required permission**: ohos.permission.GET_NETWORK_INFO
 
@@ -2851,7 +3130,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let netCon: connection.NetConnection = connection.createNetConnection();
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to register.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -2877,6 +3156,7 @@ For details about the error codes, see [Network Connection Management Error Code
 
 | ID| Error Message                         |
 | ------- | --------------------------------- |
+| 201     | Permission denied.   </br> Applicable versions: 8-11            |
 | 401     | Parameter error.                  |
 | 2100002 | Failed to connect to the service. |
 | 2100003 | System internal error.            |
@@ -2890,7 +3170,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let netCon: connection.NetConnection = connection.createNetConnection();
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to unregister.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -2898,7 +3178,7 @@ netCon.unregister((error: BusinessError) => {
 
 on(type: 'netAvailable', callback: Callback\<NetHandle>): void
 
-Registers a listener for **netAvailable** events. Before you call this API, make sure that you have called **register** to add a listener for network status changes. When the listener is no longer needed, call **unregister** to remove it.
+Subscribes to network available events. This API must be called before [register](#register) is called. If the network state change callback notification is not required, use [unregister](#unregister) to unsubscribe from the default network state change notification.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2927,12 +3207,12 @@ netCon.on('netAvailable', (data: connection.NetHandle) => {
 
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to register.Code:${error.code}, message:${error.message}`);
 });
 
 // Use the unregister API to unsubscribe from netAvailable events.
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to unregister.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -2940,7 +3220,7 @@ netCon.unregister((error: BusinessError) => {
 
 on(type: 'netBlockStatusChange', callback: Callback\<NetBlockStatusInfo>): void
 
-Registers a listener for **netBlockStatusChange** events. Before you call this API, make sure that you have called **register** to add a listener for network status changes. When the listener is no longer needed, call **unregister** to remove it.
+Subscribes to network block status events. This API must be called before [register](#register) is called. If the network state change callback notification is not required, use [unregister](#unregister) to unsubscribe from the default network state change notification.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -2967,12 +3247,12 @@ netCon.on('netBlockStatusChange', (data: connection.NetBlockStatusInfo) => {
 
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 
 // Use the unregister API to remove the listener for netBlockStatusChange events.
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -2980,7 +3260,7 @@ netCon.unregister((error: BusinessError) => {
 
 on(type: 'netCapabilitiesChange', callback: Callback\<NetCapabilityInfo\>): void
 
-Registers a listener for **netCapabilitiesChange** events. Before you call this API, make sure that you have called **register** to add a listener for network status changes. When the listener is no longer needed, call **unregister** to remove it.
+Subscribes to network capability change events. This API must be called before [register](#register) is called. When the network state change callback notification is not required, use [unregister](#unregister) to unsubscribe from the default network state change notification.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -3002,19 +3282,19 @@ import { BusinessError } from '@kit.BasicServicesKit';
 // Create a NetConnection object.
 let netCon: connection.NetConnection = connection.createNetConnection();
 
-// Use the on API to enable listening for netCapChange events.
+// Use the on API to enable listening for netCapabilitiesChange events.
 netCon.on('netCapabilitiesChange', (data: connection.NetCapabilityInfo) => {
   console.info("Succeeded to get data: " + JSON.stringify(data));
 });
 
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 
 // Unsubscribe from netCapabilitiesChange events.
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -3022,7 +3302,7 @@ netCon.unregister((error: BusinessError) => {
 
 on(type: 'netConnectionPropertiesChange', callback: Callback\<NetConnectionPropertyInfo\>): void
 
-Registers a listener for **netConnectionPropertiesChange** events. Before you call this API, make sure that you have called **register** to add a listener for network status changes. When the listener is no longer needed, call **unregister** to remove it.
+Subscribes to network connection information change events. This API must be called before [register](#register) is called. When the network state change callback notification is not required, use [unregister](#unregister) to unsubscribe from the default network state change notification.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3049,12 +3329,12 @@ netCon.on('netConnectionPropertiesChange', (data: connection.NetConnectionProper
 
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 
 // Use the unregister API to remove the listener for netConnectionPropertiesChange events.
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -3062,7 +3342,7 @@ netCon.unregister((error: BusinessError) => {
 
 on(type: 'netLost', callback: Callback\<NetHandle>): void
 
-Registers a listener for **netLost** events. Before you call this API, make sure that you have called **register** to add a listener for network status changes. When the listener is no longer needed, call **unregister** to remove it.
+Subscribes to network loss events. This API must be called before [register](#register) is called. When the network state change callback notification is not required, use [unregister](#unregister) to unsubscribe from the default network state change notification.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -3091,12 +3371,12 @@ netCon.on('netLost', (data: connection.NetHandle) => {
 
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 
 // Use the unregister API to remove the listener for netLost events.
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to get request.Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -3104,7 +3384,7 @@ netCon.unregister((error: BusinessError) => {
 
 on(type: 'netUnavailable', callback: Callback\<void>): void
 
-Registers a listener for **netUnavailable** events. Before you call this API, make sure that you have called **register** to add a listener for network status changes. When the listener is no longer needed, call **unregister** to remove it.
+Subscribes to network unavailable events. This API must be called before [register](#register) is called. When the network state change callback notification is not required, use [unregister](#unregister) to unsubscribe from the default network state change notification.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -3133,12 +3413,12 @@ netCon.on('netUnavailable', () => {
 
 // Register a listener for network status change events. This API must be called after the on API.
 netCon.register((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
 });
 
 // Use the unregister API to remove the listener for netUnavailable events.
 netCon.unregister((error: BusinessError) => {
-  console.error(JSON.stringify(error));
+  console.error(`Failed to unregister. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -3203,9 +3483,9 @@ interface Data {
   if (socketType == "TCPSocket") {
     tcp.bind({address:"192.168.xxx.xxx",
               port:8080,
-              family:1} as socket.NetAddress, (error: Error) => {
+              family:1} as socket.NetAddress, (error: BusinessError) => {
       if (error) {
-        console.error('bind fail');
+        console.error(`Failed to bind. Code:${error.code}, message:${error.message}`);
         return;
       }
       netHandle.bindSocket(tcp, (error: BusinessError, data: void) => {
@@ -3213,13 +3493,13 @@ interface Data {
           console.error(`Failed to bind socket. Code:${error.code}, message:${error.message}`);
           return;
         } else {
-          console.info(JSON.stringify(data));
+          console.info('Succeeded to getdefaultHttpProxy:' + JSON.stringify(data));
         }
       });
     });
   } else {
     let callback: (value: Data) => void = (value: Data) => {
-      console.info("on message, message:" + value.message + ", remoteInfo:" + value.remoteInfo);
+      console.info("Succeeded to get message, message:" + value.message + ", Succeeded to get remoteInfo:" + value.remoteInfo);
     };
     udp.bind({address:"192.168.xxx.xxx",
               port:8080,
@@ -3236,7 +3516,7 @@ interface Data {
           console.error(`Failed to bind socket. Code:${error.code}, message:${error.message}`);
           return;
         } else {
-          console.info(JSON.stringify(data));
+          console.info('Succeeded to get defaultHttpProxy: ' + JSON.stringify(data));
         }
       });
     });
@@ -3299,11 +3579,11 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
               port:8080,
               family:1} as socket.NetAddress, (error: Error) => {
       if (error) {
-        console.error('bind fail');
+        console.error('Failed to bind');
         return;
       }
       netHandle.bindSocket(tcp).then(() => {
-        console.info("bind socket success");
+        console.info("Succeeded to bind socket");
       }).catch((error: BusinessError) => {
         console.error(`Failed to bind socket. Code:${error.code}, message:${error.message}`);
       });
@@ -3323,7 +3603,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
         console.info("Succeeded to get data: " + JSON.stringify(data));
       });
       netHandle.bindSocket(udp).then(() => {
-        console.info("bind socket success");
+        console.info("Succeeded to bind socket");
       }).catch((error: BusinessError) => {
         console.error(`Failed to bind socket. Code:${error.code}, message:${error.message}`);
       });
@@ -3446,7 +3726,7 @@ Performs DNS resolution using the network specified by **NetHandle** based on th
 
 **Required permissions**: ohos.permission.INTERNET
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3492,7 +3772,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   netHandle.getAddressesByNameWithOptions(host, option).then((data: connection.NetAddress[]) => {
     console.info(`Succeeded to get data: ${JSON.stringify(data)}`);
   }).catch((err: BusinessError) => {
-    console.error(`get ERROR msg: ${JSON.stringify(err)}`)
+    console.error(`Failed to get addresses by name. Code:${err.code}, message:${err.message}`);
   });
 });
 ```
@@ -3612,7 +3892,7 @@ Defines the network capability.
 | NET_CAPABILITY_INTERNET  | 12   | The network is capable of Internet access but the network connectivity is not successfully verified by the network management module. This capability is configured by the network provider. Your application can determine the network connectivity by **NET_CAPABILITY_VALIDATED** and **NET_CAPABILITY_CHECKING_CONNECTIVITY**.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | NET_CAPABILITY_NOT_VPN | 15 | The network does not use a virtual private network (VPN).<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | NET_CAPABILITY_VALIDATED | 16   | The network management module successfully connects to the Huawei Cloud address through this network. This capability is configured by the network management module.<br>Note: If the network management module fails to connect to the Huawei Cloud address, this flag is not available in the network capability, but this does not mean a complete loss in Internet access. Note that for a newly connected network, this value may not reflect the actual verification result as network connectivity verification is in progress. Your application can use **NET_CAPABILITY_CHECKING_CONNECTIVITY**<sup>12+</sup> to check whether network connectivity verification is in progress.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| NET_CAPABILITY_PORTAL<sup>12+</sup> | 17   | The network is found to have a captive portal and user login authentication is required. This capability is set by the connection management module.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| NET_CAPABILITY_PORTAL<sup>12+</sup> | 17   | Indicates that the system detects a captive portal on this network, which requires user login authentication. This capability is set by the network management module.<br>**Atomic service API:** Since API version 12, this API can be used in atomic services. |
 | NET_CAPABILITY_CHECKING_CONNECTIVITY<sup>12+</sup> | 31   | The network management module is verifying the network connectivity. This flag remains valid until the network connectivity check is complete. During this period, the value of **NET_CAPABILITY_VALIDATED** may be incorrect. After the network connectivity check is complete, this flag is cleared and your application can determine the network connectivity by checking **NET_CAPABILITY_VALIDATED**.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 
 ## NetBearType
@@ -3645,7 +3925,7 @@ Enumerates the parameters of the ASCII/Unicode transcoding process.
 
 Enumerates TCP states.
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3663,7 +3943,7 @@ Enumerates TCP states.
 | TCP_LISTEN      | 10 | The server listens and waits for the client to connect.|
 | TCP_CLOSING     | 11 | Both ends send FIN and wait for ACK from each other.  |
   
-  ## PacketsType
+## PacketsType
 
 Defines the type of network probe data packets.
 
@@ -3698,7 +3978,7 @@ Defines the DNS query strategy configuration of the SOCKS5 proxy.
 
 **Since:** 26.0.0
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3713,7 +3993,7 @@ Defines the SOCKS5 proxy configuration.
 
 **Since:** 26.0.0
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3737,7 +4017,7 @@ Provides an instance that bears data network capabilities.
 | Name   | Type  | Read Only|Optional|Description                     |
 | ------ | ------ | --- |---|------------------------- |
 | netCapabilities         | [NetCapabilities](#netcapabilities) |  No| No | Network transmission capabilities and bearer types of the data network.                               |
-| bearerPrivateIdentifier | string                              |  No| Yes |  Network identifier. The identifier of the cellular network is **slot0** for SIM card 1 and **slot1** for SIM card 2. Since API version 12, you can pass the registered WLAN hotspot to the API to specify the WLAN network to be activated.|
+| bearerPrivateIdentifier | string                              |  No | Yes |   Network identifier.<br/>- Cellular network: the identifier is simId, which can be obtained through the [sim.getSimAccountInfo](../apis-telephony-kit/js-apis-sim.md#simgetsimaccountinfo10) API to get the simId of the corresponding card slot (for example, "simId1", where 1 indicates the index of the current SIM card);<br/>- Wi-Fi network: the identifier is fixed to wlan0, but starting from API version 12, an application can specify the WLAN network it wants to activate by passing the registered WLAN hotspot information;<br/>- Ethernet: the identifier is eth, and the specific network adapter identifier (for example, "eth0") can be viewed by running the ifconfig command in the hdc shell. |
 
 **Example**
 
@@ -3760,7 +4040,7 @@ wifiManager.addCandidateConfig(config,(error,networkId) => {
    bearerPrivateIdentifier: `${networkId}`
  });
  netConnectionWlan.register((error: BusinessError) => {
-   console.error(JSON.stringify(error));
+   console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
  });
 });
 ```
@@ -3815,14 +4095,14 @@ Obtains the network block status information.
 | Name   | Type  | Read Only|Optional|Description                     |
 | ------ | ------ | --- |---|------------------------- |
 | netHandle            | [NetHandle](#nethandle)               | No| No  |Network handle.  |
-| blocked              | boolean                               | No| No  | Whether the current network is blocked. The value **true** indicates that the network is congested, and the value **false** indicates the opposite.|
+| blocked              | boolean                               | No | No   | Indicates whether the current network is in the blocked state. true: indicates that the current network is in the blocked state; false: indicates that the current network is not in the blocked state. |
 
 ## ConnectionProperties
 
 Defines the network connection properties.
 >**NOTE**
 >
-> The values of **linkAddresses**, **routes**, and **dnses** may be empty. You need to protect the empty values. You are advised to check whether the objects exist before using the values. 
+> The values of **linkAddresses**, **routes**, and **dnses** may be empty. You need to protect the empty values. You are advised to check whether the objects exist before using the values.  
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3943,7 +4223,7 @@ Enumerates network protocol types.
 
 Describes the TCP port state information.
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3962,7 +4242,7 @@ Describes the TCP port state information.
 
 Describes the UDP port state information.
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -3978,7 +4258,7 @@ Describes the UDP port state information.
 
 Describes the information about the TCP and UDP ports that are currently listened for by the system.
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -4018,7 +4298,7 @@ Defines the route tracing information.
 | -------- | -------- | -------- | -------- | -------- |
 | jumpNo | number | No| No| Jump number.|
 | address | string | No| No| IP address to jump to.|
-| rtt | number[] | No| No| Round-trip time (RTT), in milliseconds. Five probe packets are sent for each jump. The array elements are the minimum, average, maximum, and standard deviation of the RTTs of these probe packets, respectively.|
+| rtt | number[] | No | No | Round-trip time (RTT), in milliseconds (ms). Five probe packets are sent for each hop, and the array elements are the minimum, average, maximum, and standard deviation of the RTTs of these probe packets, in sequence. |
   
 
 ## ProbeResultInfo
@@ -4034,4 +4314,4 @@ Defines the network probe result information.
 | Name| Type| Read Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | lossRate | number | No| No| Packet loss rate. The value range is \[0, 100\]. For example, 100 indicates 100% packet loss, and 50 indicates 50% packet loss.|
-| rtt | number[] | No| No| Round-trip time (RTT), in milliseconds. When multiple probe packets are sent to the target host, the number of probe packets is determined by the **duration** parameter in the [queryProbeResult](#connectionqueryproberesult) API. The array elements are the minimum, average, maximum, and standard deviation of the RTTs of these probe packets, respectively.|
+| rtt | number[] | No | No | Round-trip time (RTT), in milliseconds (ms). Multiple probe packets are sent to the destination host, and the number of probe packets is determined by the duration parameter in the [queryProbeResult](#connectionqueryproberesult) API. The array elements are the minimum, average, maximum, and standard deviation of the RTTs of these probe packets, in that order. |

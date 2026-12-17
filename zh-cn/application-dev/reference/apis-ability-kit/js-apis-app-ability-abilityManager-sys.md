@@ -403,7 +403,7 @@ abilityManager.getTopAbility().then((data) => {
 
 acquireShareData(missionId: number, callback: AsyncCallback\<Record\<string, Object>>): void
 
-系统弹框通过该接口发起原子化服务分享，触发目标UIAbility的[onShare](./js-apis-app-ability-uiAbility.md#onshare10)回调并返回分享数据。使用callback异步回调。
+系统弹框通过该接口发起原子化服务分享，触发目标UIAbility的[onShare()](./js-apis-app-ability-uiAbility.md#onshare10)回调并返回分享数据。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -451,7 +451,7 @@ try {
 
 acquireShareData(missionId: number): Promise\<Record\<string, Object>>
 
-系统弹框通过该接口发起原子化服务分享，触发目标UIAbility的[onShare](./js-apis-app-ability-uiAbility.md#onshare10)回调并返回分享数据。使用Promise异步回调。
+系统弹框通过该接口发起原子化服务分享，触发目标UIAbility的[onShare()](./js-apis-app-ability-uiAbility.md#onshare10)回调并返回分享数据。使用Promise异步回调。
 
 **系统接口**：此接口为系统接口。
 

@@ -5,9 +5,9 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:48:12.911Z pushedAt=2026-11-06T10:51:09.172Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8feb367168ddb883340cef01c4de602cbda23f79 translatedAt=2026-12-16T08:39:12.221Z pushedAt=2026-12-17T01:24:21.218Z nl=1 -->
 
-Smart gesture scroll action handling, with the default direction being forward scrolling, including rightward and downward. It inherits from [TargetedGestureProposal](arkts-apis-uicontext-targetedgestureproposal.md). When dynamically customizing smart gesture behavior through the [registerMonitor](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor) API, setting **selectedProposal** of the return value [Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md) to an object of this type triggers the scroll operation of the target component.
+Smart gesture scroll action handling, with the default direction being forward scrolling, including rightward and downward. It inherits from [TargetedGestureProposal](arkts-apis-uicontext-targetedgestureproposal.md). When smart gesture behavior is dynamically customized through the [registerMonitor()](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor) API, setting **selectedProposal** of the return value [Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md) to an object of this type triggers the scroll operation of the target component.
 
 **Since**: 26.0.0
 
@@ -44,7 +44,7 @@ Constructor for smart gesture scroll action handling.
 
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
-| distance | number | No | Yes | Smart gesture scroll distance.<br>Value range: [0, +∞). Values less than 0 are treated as 0.<br>Unit: vp. |
+| distance | number | No | Yes | Smart gesture scroll distance.<br>Value range: [0, +∞). Values less than 0 are treated as **0**.<br>Unit: vp.<br>Default value: **0**. |
 
 **Example**
 
@@ -54,8 +54,7 @@ This example implements custom smart gesture action handling as smart gesture sc
 import {
   BaseGestureHandlingProposal,
   GestureHandlingResolution,
-  ScrollActionProposal,
-  GestureShortcut,
+  ScrollActionProposal
 } from '@kit.ArkUI';
 
 @Entry
