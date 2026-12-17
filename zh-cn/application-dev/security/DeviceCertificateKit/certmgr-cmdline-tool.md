@@ -325,7 +325,7 @@ cat ca_cert.pem | certmgr uninstallUserCA
 
 ### CM_CMD_ERR_INTERNAL_ERROR
 
-内部错误，报错提示：`Install failed: Permission denied`
+内部错误，报错提示：`Install failed: Internal error`
 
 **可能原因**
 
