@@ -2924,7 +2924,7 @@ struct TextExample10 {
 
 ### Example 11: Implementing Keyboard-based Text Selection
 
-This example implements keyboard-based text selection by setting the [textSelectable](#textselectable12) attribute to **TextSelectMode.SELECTABLE_FOCUSABLE**, available since API version 12.
+This example implements keyboard-based text selection by setting the [textSelectable](#textselectable12) attribute to **TextSelectableMode.SELECTABLE_FOCUSABLE**, available since API version 12.
 
 ```ts
 // xxx.ets

@@ -50,7 +50,7 @@ The attributes in the following table are supported.
 
 ## Example
 
-The following is an example of the **\<textspan>** attributes, where text is drawn along the path specified by **path**, and the start point is offset by 20% of the **path** length. (The drawn **\<path>** curve is for reference only.)
+The following is an example of the **\<textPath>** attributes, where text is drawn along the path specified by **path**, and the start point is offset by 20% of the **path** length. (The drawn **\<path>** curve is for reference only.)
 
 ```html
 <!-- xxx.hml -->

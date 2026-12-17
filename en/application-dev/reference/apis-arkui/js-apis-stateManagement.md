@@ -1560,7 +1560,7 @@ struct ReusableChild {
 @ComponentV2({ 
   reusePool: 'shared', // Declare the shared global reuse pool.
   poolAccepts: [ReusableChild], // The global reuse pool accepts the child component type ReusableChild.
-  freezeWhenInactive: false // Disable the component freezing feature. This parameter must be provided when reusePools is declared. You can also enable the component freezing feature.
+  freezeWhenInactive: false // Disable the component freezing feature. This parameter must be provided when reusePool is declared. You can also enable the component freezing feature.
 })
 struct Index {
   @Local showChild: boolean = true;
@@ -2018,7 +2018,7 @@ function CustomButton(num1: MutableBinding<number>) {
   Row() {
     Button(`Custom Button: ${num1.value}`)
       .onClick(() => {
-        // MutableBinding supports mutability. You can change the value of num2.value
+        // MutableBinding supports mutability. You can change the value of num1.value
         num1.value += 1;
       })
   }
