@@ -73,9 +73,9 @@ startAbilityByType接口中type字段为flight，支持按航班号查询、按�
                             context.startAbilityByType("flight", wantParam, abilityStartCallback,
                                 (err) => {
                                     if (err) {
-                                    	console.error(`startAbilityByType fail, err: ${JSON.stringify(err)}`);
+                                        console.error(`startAbilityByType fail, err: ${JSON.stringify(err)}`);
                                     } else {
-                                    	console.info(`success`);
+                                        console.info(`success`);
                                     }
                                 });
                         });
