@@ -10323,3 +10323,45 @@ Allows a system application to use AI to proactively protect sensitive informati
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
  
 **Valid since**: 26.1.0
+
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+Allows an application to obtain system version information.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+Allows an application to push OTA update status and progress to update the HMI interface.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+Allows an application to control the upgrade and installation of the application-layer device.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
