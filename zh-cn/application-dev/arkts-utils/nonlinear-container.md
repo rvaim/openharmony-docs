@@ -205,7 +205,7 @@ PlainArray支持增、删、改、查操作。常用API如下：
 | 增加元素 | add(key: number,value: T) | 增加一个键值对。 |
 | 访问元素 | get(key: number) | 获取key对应的value值。 |
 | 访问元素 | getIndexOfKey(key: number) | 获取PlainArray中指定key的index。 |
-| 访问元素 | getIndexOfValue(value: T) | 获取PlainArray中指定value元素第一次出现的下标值。 |
+| 访问元素 | getIndexOfValue(value: T) | 获取PlainArray中指定value元素第一次出现的index。 |
 | 访问元素 | getKeyAt(index: number) | 获取指定index对应的key值。 |
 | 访问元素 | getValueAt(index: number) | 获取指定index对应的value值。 |
 | 访问元素 | forEach(callbackFn: (value: T, index?: number, PlainArray?: PlainArray\<T>) => void, thisArg?: Object) | 遍历访问整个PlainArray的元素。 |
