@@ -1904,7 +1904,7 @@ try {
   hiAppEvent.registerExternalLogManager(myLogManager);
   hilog.info(0x0000, 'hiAppEvent', '[App] ExternalLogManager 注册成功');
 } catch (e) {
-  hilog.info(0x0000, 'hiAppEvent', `[App] 注册失败: ${e.code}, ${e.message}`);
+  hilog.error(0x0000, 'hiAppEvent', `[App] 注册失败: ${e.code}, ${e.message}`);
 }
 ```
 
