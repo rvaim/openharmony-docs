@@ -118,13 +118,13 @@ OH_AudioStreamBuilder_Destroy(builder);
    <!-- @[Set_AudioCallbackFunction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->  
    
    ``` C++
-   void MyOnReadData_NewAPI(
+   void MyOnReadData(
        OH_AudioCapturer* capturer,
        void* userData,
        void* audioData,
        int32_t audioDataSize)
    {
-       // 从buffer中取出length长度的录音数据。
+       // 从audioData中取出audioDataSize字节的录音数据。
    }
    
    void MyOnInterruptEvent_NewAPI(
@@ -153,7 +153,7 @@ OH_AudioStreamBuilder_Destroy(builder);
        OH_AudioStreamBuilder_SetCapturerErrorCallback(builder, OnErrorCb, nullptr);
    
        // 配置音频输入流的回调。
-       OH_AudioCapturer_OnReadDataCallback OnReadDataCb = MyOnReadData_NewAPI;
+       OH_AudioCapturer_OnReadDataCallback OnReadDataCb = MyOnReadData;
        OH_AudioStreamBuilder_SetCapturerReadDataCallback(builder, OnReadDataCb, nullptr);
    ```
 
