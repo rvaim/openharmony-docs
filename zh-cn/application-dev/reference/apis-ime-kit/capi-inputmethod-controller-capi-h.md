@@ -66,7 +66,7 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
 2. OH_TextEditorProxy_SetXXXFunc → 注册回调函数
 3. [OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create) → 创建AttachOptions
 4. [OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach) → 绑定输入法（返回InputMethodProxy）
-5. [OH_InputMethodProxy_ShowKeyboard()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard) / NotifyCursorUpdate 等 → 使用输入法功能
+5. [OH_InputMethodProxy_ShowKeyboard()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard) / [OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate) 等 → 使用输入法功能
 6. [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach) → 解绑输入法
 7. [OH_TextEditorProxy_Destroy()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_destroy) / [OH_AttachOptions_Destroy()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_destroy) → 销毁创建的对象
 
@@ -85,7 +85,7 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
 | -- | -- |
 | [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *textEditorProxy | 输入指针，表示指向InputMethod_TextEditorProxy实例的指针。含义/功能：作为应用接收输入法回调通知的通道载体，绑定后输入法将通过此对象中注册的回调函数与应用交互。使用场景：在绑定输入法前，应用需先创建TextEditorProxy并注册必要的回调函数。使用后效果：若OH_InputMethodController_Attach()成功，输入法将通过此对象中的回调函数向应用发送通知；若失败，此对象不受影响可继续使用。<br>前置条件：必须通过OH_TextEditorProxy_Create()创建，并通过SetXXXFunc系列函数注册回调。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：调用者自行管理。若Attach成功，在下次OH_InputMethodController_Attach()或OH_InputMethodController_Detach()完成之前不可释放textEditorProxy，否则输入法回调时将访问已释放的内存导致未定义行为。<br>内存分配责任：由调用者通过OH_TextEditorProxy_Create()分配，通过OH_TextEditorProxy_Destroy()释放。 |
 | [InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md) *options | 输入指针，表示指向InputMethod_AttachOptions实例的指针。含义/功能：指定绑定输入法时的行为配置，包括是否在绑定时显示键盘以及请求键盘的原因。使用场景：在绑定前创建并配置好AttachOptions，用于控制绑定时的键盘显示行为。使用后效果：OH_InputMethodController_Attach()函数将读取options中的配置参数来决定绑定行为。<br>前置条件：必须通过OH_AttachOptions_Create()或OH_AttachOptions_CreateWithRequestKeyboardReason()创建。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：OH_InputMethodController_Attach()完成后options可立即销毁，因为绑定过程已读取完配置信息。建议在OH_InputMethodController_Attach()成功后调用OH_AttachOptions_Destroy()释放内存。<br>内存分配责任：由调用者通过Create函数分配，通过OH_AttachOptions_Destroy()释放。 |
-| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能：用于接收OH_InputMethodController_Attach()成功后返回的InputMethodProxy实例，该实例是应用主动向输入法发送请求和通知的交互通道。使用场景：OH_InputMethodController_Attach()成功后，调用者通过此指针获取InputMethodProxy，后续调用ShowKeyboard、HideKeyboard、NotifyCursorUpdate等函数时需传入此指针。使用后效果：若OH_InputMethodController_Attach()成功，*inputMethodProxy将被赋值为有效的InputMethodProxy指针；若失败，*inputMethodProxy的值不确定，不应使用。<br>双指针说明：此参数为双指针（Pointer to Pointer），OH_InputMethodController_Attach()函数内部将分配InputMethodProxy的内存并通过此双指针输出给调用者。调用者需提供有效的指针变量地址，不可为NULL。<br>NULL指针处理：inputMethodProxy本身不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>内存管理：InputMethodProxy的内存由OH_InputMethodController_Attach()函数内部分配，其生命周期由框架管理直到OH_InputMethodController_Detach()完成。调用者不可自行释放此内存。OH_InputMethodController_Detach()后inputMethodProxy指向的内存将被释放，该指针不可继续使用。<br>相关参数制约：此指针仅在OH_InputMethodController_Attach()返回IME_ERR_OK时有效；OH_InputMethodController_Detach()后此指针立即失效，不可继续使用，否则会导致未定义行为或崩溃。 |
+| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能：用于接收OH_InputMethodController_Attach()成功后返回的InputMethodProxy实例，该实例是应用主动向输入法发送请求和通知的交互通道。使用场景：OH_InputMethodController_Attach()成功后，调用者通过此指针获取InputMethodProxy，后续调用ShowKeyboard()、HideKeyboard()、NotifyCursorUpdate()等函数时需传入此指针。使用后效果：若OH_InputMethodController_Attach()成功，*inputMethodProxy将被赋值为有效的InputMethodProxy指针；若失败，*inputMethodProxy的值不确定，不应使用。<br>双指针说明：此参数为双指针（Pointer to Pointer），OH_InputMethodController_Attach()函数内部将分配InputMethodProxy的内存并通过此双指针输出给调用者。调用者需提供有效的指针变量地址，不可为NULL。<br>NULL指针处理：inputMethodProxy本身不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>内存管理：InputMethodProxy的内存由OH_InputMethodController_Attach()函数内部分配，其生命周期由框架管理直到OH_InputMethodController_Detach()完成。调用者不可自行释放此内存。OH_InputMethodController_Detach()后inputMethodProxy指向的内存将被释放，该指针不可继续使用。<br>相关参数制约：此指针仅在OH_InputMethodController_Attach()返回IME_ERR_OK时有效；OH_InputMethodController_Detach()后此指针立即失效，不可继续使用，否则会导致未定义行为或崩溃。 |
 
 **返回：**
 
@@ -118,7 +118,7 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
 3. OH_TextEditorProxy_SetXXXFunc → 注册回调函数
 4. [OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create) → 创建AttachOptions
 5. [OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext) → 绑定输入法（携带UI上下文）
-6. [OH_InputMethodProxy_ShowKeyboard()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard) / NotifyCursorUpdate 等 → 使用输入法功能
+6. [OH_InputMethodProxy_ShowKeyboard()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard) / [OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate) 等 → 使用输入法功能
 7. [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach) → 解绑输入法
 8. 销毁创建的对象
 
@@ -157,7 +157,7 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
 
 **描述：**
 
-将应用从输入法服务解除绑定，关闭交互通道。[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后，inputMethodProxy不再有效，不可继续使用任何通过inputMethodProxy调用的函数（如ShowKeyboard、HideKeyboard、NotifyCursorUpdate等），否则会导致未定义行为或崩溃。
+将应用从输入法服务解除绑定，关闭交互通道。[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后，inputMethodProxy不再有效，不可继续使用任何通过inputMethodProxy调用的函数（如ShowKeyboard()、HideKeyboard()、NotifyCursorUpdate()等），否则会导致未定义行为或崩溃。
 
 前置条件：
 - 必须先调用[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)或[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)成功绑定输入法，并获得有效的inputMethodProxy。

@@ -62,8 +62,8 @@ InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double wid
 生命周期管理：
 - 创建后可通过SetRect修改光标信息，通过GetRect读取光标信息。
 - CursorInfo实例可作为TextConfig的属性传递给输入法（在GetTextConfig回调中返回）。
-- CursorInfo实例也可作为NotifyCursorUpdate的参数主动通知输入法光标更新。
-- 在这两种场景中，CursorInfo的内存由调用者管理，输入法仅在回调执行期间或NotifyCursorUpdate调用期间读取数据，完成后不再持有引用。
+- CursorInfo实例也可作为[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)的参数主动通知输入法光标更新。
+- 在这两种场景中，CursorInfo的内存由调用者管理，输入法仅在回调执行期间或NotifyCursorUpdate()调用期间读取数据，完成后不再持有引用。
 - 不再需要时必须通过Destroy销毁。
 
 **起始版本：** 12
@@ -106,7 +106,7 @@ void OH_CursorInfo_Destroy(InputMethod_CursorInfo *cursorInfo)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向即将被销毁的InputMethod_CursorInfo实例的指针。<br>使用场景：在CursorInfo不再需要时调用，典型时机为NotifyCursorUpdate调用完成后或应用退出时。<br>使用后效果：cursorInfo指向的内存被释放，该指针不再有效。<br>NULL指针处理：若cursorInfo为NULL，Destroy函数不做任何操作（安全处理），不会导致崩溃。但建议调用者避免传入NULL。<br>内存释放责任：由调用者负责在适当时机调用Destroy释放内存。 |
+| [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向即将被销毁的InputMethod_CursorInfo实例的指针。<br>使用场景：在CursorInfo不再需要时调用，典型时机为[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)调用完成后或应用退出时。<br>使用后效果：cursorInfo指向的内存被释放，该指针不再有效。<br>NULL指针处理：若cursorInfo为NULL，Destroy函数不做任何操作（安全处理），不会导致崩溃。但建议调用者避免传入NULL。<br>内存释放责任：由调用者负责在适当时机调用Destroy释放内存。 |
 
 ### OH_CursorInfo_SetRect()
 

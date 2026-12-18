@@ -34,8 +34,8 @@ InputMethod_CursorInfo是光标信息的不透明类型（opaque type），用�
 
 与其他结构体的关系：
 - 与InputMethod_TextConfig的关系：CursorInfo是TextConfig的子属性。应用在[OH_TextEditorProxy_GetTextConfigFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_gettextconfigfunc)回调中返回TextConfig时，TextConfig内部包含CursorInfo，输入法通过[OH_TextConfig_GetCursorInfo()](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo)获取光标信息。因此应用需先创建CursorInfo并设置正确的光标坐标，然后在GetTextConfig回调中将CursorInfo放入TextConfig。
-- 与[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)的关系：CursorInfo作为NotifyCursorUpdate函数的参数直接传入，用于在光标位置变化时主动通知输入法。应用创建或更新CursorInfo后，通过NotifyCursorUpdate将最新光标信息发送给输入法。
-- 与InputMethod_InputMethodProxy的关系：NotifyCursorUpdate函数需要InputMethod_InputMethodProxy参数（由Attach返回）和InputMethod_CursorInfo参数配合使用，inputMethodProxy标识交互通道，cursorInfo携带光标信息。
+- 与[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)的关系：CursorInfo作为[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)函数的参数直接传入，用于在光标位置变化时主动通知输入法。应用创建或更新CursorInfo后，通过[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)将最新光标信息发送给输入法。
+- 与InputMethod_InputMethodProxy的关系：[OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate)函数需要InputMethod_InputMethodProxy参数（由Attach()返回）和InputMethod_CursorInfo参数配合使用，inputMethodProxy标识交互通道，cursorInfo携带光标信息。
 
 **起始版本：** 12
 
