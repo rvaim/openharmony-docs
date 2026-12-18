@@ -6,7 +6,7 @@
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
-本文按导航类、弹窗类、按钮与选择类、其余组件四大场景分类，系统介绍各组件如何通过应用级开关与组件级配置开启沉浸光感，涵盖沉浸光感的视觉效果、设置方法及适配要点，帮助开发者快速完成沉浸光感的组件适配。
+从API版本26.0.0开始，ArkUI新增沉浸光感。本文按导航类、弹窗类、按钮与选择类、其余组件四大场景分类，系统介绍各组件如何通过应用级开关与组件级配置开启沉浸光感，涵盖沉浸光感的视觉效果、设置方法及适配要点，帮助开发者快速完成沉浸光感的组件适配。
 
 ## 导航类组件
 
@@ -114,7 +114,7 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 
 ## 按钮与选择类组件
 
-从API版本26.0.0开始，支持为按钮与选择类组件设置沉浸光感。按钮与选择类组件包括Button、Select、Toggle、Slider、ChipGroup/ChipGroupV2和SegmentButton/SegmentButtonV2，是内嵌于内容流中的交互元素，用户通过它们进行选择和操作。沉浸光感为选择类组件提供了细腻的交互反馈与通透的视觉质感：沉浸式系统材质通常使用较薄的材质样式（ULTRA_THIN或THIN），在保持组件背景通透的同时，通过[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的交互形变（interactive）和光感交互反馈（lightEffect）为按压、触摸等操作提供灵动的视觉反馈，替代组件默认的按压态和悬浮态效果。
+按钮与选择类组件包括Button、Select、Toggle、Slider、ChipGroup/ChipGroupV2和SegmentButton/SegmentButtonV2，是内嵌于内容流中的交互元素，用户通过它们进行选择和操作。沉浸光感为选择类组件提供了细腻的交互反馈与通透的视觉质感：沉浸式系统材质通常使用较薄的材质样式（ULTRA_THIN或THIN），在保持组件背景通透的同时，通过[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的交互形变（interactive）和光感交互反馈（lightEffect）为按压、触摸等操作提供灵动的视觉反馈，替代组件默认的按压态和悬浮态效果。
 
 ### 按钮（Button）
 
@@ -202,4 +202,4 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 
 ## 其余组件
 
-从API版本26.0.0开始，支持其余组件设置沉浸光感。其余组件均支持通用属性[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)设置沉浸式系统材质，跟随通用属性的生效规则呈现效果，例如[布局容器](arkts-layout-development-overview.md)、[滚动容器](arkts-list-grid-development-overview.md)。生效区域为Navigation/NavDestination标题栏，或横向Tabs中barPosition为BarPosition.End的底部TabBar。开启后的常见问题请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md)。
+其余组件均支持通用属性[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)设置沉浸式系统材质，跟随通用属性的生效规则呈现效果，例如[布局容器](arkts-layout-development-overview.md)、[滚动容器](arkts-list-grid-development-overview.md)。生效区域为Navigation/NavDestination标题栏，或横向Tabs中barPosition为BarPosition.End的底部TabBar。开启后的常见问题请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md)。
