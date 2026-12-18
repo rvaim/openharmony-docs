@@ -72,7 +72,7 @@ libnative_vsync.so
     ```
 
 3. **从API20版本开始，支持使用[OH_NativeVSync_SetExpectedFrameRateRange()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_setexpectedframeraterange)设置期望帧率范围**。
-    <!-- @[set_expected_frame_rate_range](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) --> 
+    <!-- @[set_expected_frame_rate_range](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->  
     
     ``` C++
     OH_NativeVSync_ExpectedRateRange range;
