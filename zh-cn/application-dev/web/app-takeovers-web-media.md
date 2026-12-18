@@ -32,7 +32,7 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
 
 不开启该功能时，ArkWeb内核的播放架构如下所示：
 
-  ![arkweb media pipeline](figures/arkweb_media_pipeline.png)
+  ![arkweb-media-pipeline](figures/arkweb-media-pipeline.png)
 
   > **说明：**
   >
@@ -41,7 +41,7 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
 
 开启该功能后，ArkWeb内核的播放架构如下：
 
-  ![arkweb native media player](figures/arkweb_native_media_player.png)
+  ![arkweb-native-media-player](figures/arkweb-native-media-player.png)
 
   > **说明：**
   >
@@ -51,7 +51,7 @@ Web组件提供了应用接管网页中媒体播放的能力，用来支持应�
 
 ### ArkWeb内核与应用的交互
 
-  ![interactions between arkweb and native media player](figures/interactions_between_arkweb_and_native_media_player.png)
+  ![interactions-between-arkweb-and-native-media-player](figures/interactions-between-arkweb-and-native-media-player.png)
 
   > **说明：**
   >
