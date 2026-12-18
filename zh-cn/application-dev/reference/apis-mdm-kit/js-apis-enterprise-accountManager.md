@@ -667,7 +667,7 @@ connectAppServiceExtensionAbilityByOsAccount(want: Want, callback: ConnectCallba
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+**需要权限：** ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -774,11 +774,9 @@ disconnectAppServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
+**需要权限：** ohos.permission.ENTERPRISE_INTERACT_ACROSS_LOCAL_ACCOUNTS
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
-
-**设备行为差异：** 该接口在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -801,7 +799,6 @@ disconnectAppServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200016  | Service timeout.                                             |

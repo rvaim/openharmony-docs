@@ -358,7 +358,7 @@ getSize(): number
 
   | 类型   | 说明                                            |
   | ------ | ----------------------------------------------- |
-  | number | 获取的MessageSequence实例的数据大小。以字节为单位。用于调整数据读取范围，建议设置为实际写入数据的大小。 |
+  | number | 获取的MessageSequence实例的数据大小。以字节为单位。 |
 
 **示例：**
 
@@ -636,7 +636,7 @@ rewindRead(pos: number): void
 
   | 参数名 | 类型   | 必填 | 说明    |
   | ------ | ------ | ---- | ------- |
-  | pos    | number | 是   | 开始读取数据的目标位置，以字节为单位。用于重新定位MessageSequence的读指针，值应在[0, [getSize](#getsize9)]范围内。 |
+  | pos    | number | 是   | 开始读取数据的目标位置，以字节为单位。用于重新定位MessageSequence的读指针，值应在[0, [getSize()](#getsize9)]范围内。 |
 
 **错误码：**
 
@@ -820,7 +820,7 @@ writeShort(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明 |
   | ------ | ------ | ---  | ---  |
-  | val    | number | 是   | 要写入的短整数值。取值范围：[-2^15, 2^15-1]。适用于传输小范围整数数据(如端口号、标识ID等)。超出此范围会导致数据截断或写入失败。对于0-255范围建议使用writeByte，对于标准整数建议使用writeInt，对于大整数建议使用writeLong。 |
+  | val    | number | 是   | 要写入的短整数值。取值范围：[-2^15, 2^15-1]。适用于传输小范围整数数据(如端口号、标识ID等)。超出此范围会导致数据截断或写入失败。对于0-255范围建议使用[writeByte()](#writebyte9)，对于标准整数建议使用[writeInt()](#writeint9)，对于大整数建议使用[writeLong()](#writelong9)。 |
 
 **错误码：**
 
@@ -912,7 +912,7 @@ writeInt(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明             |
   | ------ | ------ | ---- | ---------------- |
-  | val    | number | 是   | 要写入的整数值。取值范围：[-2^31, 2^31-1]。适用于传输标准整数数据(如计数器、索引值、配置参数等)。超出此范围会导致数据截断或写入失败。对于小范围数值(0-255或-128-127)建议使用writeByte提高效率，对于小范围整数(-32768-32767)建议使用writeShort，对于大整数建议使用writeLong。 |
+  | val    | number | 是   | 要写入的整数值。取值范围：[-2^31, 2^31-1]。适用于传输标准整数数据(如计数器、索引值、配置参数等)。超出此范围会导致数据截断或写入失败。对于小范围数值(0-255或-128-127)建议使用[writeByte()](#writebyte9)提高效率，对于小范围整数(-32768-32767)建议使用[writeShort()](#writeshort9)，对于大整数建议使用[writeLong()](#writelong9)。 |
 
 **错误码：**
 
@@ -1003,7 +1003,7 @@ writeLong(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明             |
   | ------ | ------ | ---- | ---------------- |
-  | val    | number | 是   | 要写入的长整数值。取值范围：[-2^63, 2^63-1]。超出此范围会导致数据截断或写入失败。建议根据数值范围选择合适的类型(writeByte/writeShort/writeInt/writeLong)以提高传输效率。 |
+  | val    | number | 是   | 要写入的长整数值。取值范围：[-2^63, 2^63-1]。超出此范围会导致数据截断或写入失败。建议根据数值范围选择合适的类型[writeByte()](#writebyte9)/[writeShort()](#writeshort9)/[writeInt()](#writeint9)/[writeLong()](#writelong9)以提高传输效率。 |
 
 **错误码：**
 
@@ -3394,7 +3394,7 @@ try {
 
 writeFileDescriptor(fd: number): void
 
-写入文件描述符到MessageSequence。 调用此方法后，文件描述符会被封装并通过Binder机制跨进程传递。接收端可通过readFileDescriptor获取文件描述符并进行文件操作。
+写入文件描述符到MessageSequence。 调用此方法后，文件描述符会被封装并通过Binder机制跨进程传递。接收端可通过[readFileDescriptor()](#readfiledescriptor9)获取文件描述符并进行文件操作。
 
 - 文件描述符通过Binder的FD传递机制跨进程传输。
 - 接收端获得的是映射后的新文件描述符。
@@ -3402,7 +3402,7 @@ writeFileDescriptor(fd: number): void
 - 支持普通文件、管道、socket等多种描述符。
 - 文件描述符必须是有效的、已打开的描述符。
 - 写入后原描述符仍然有效，需要业务自行管理。
-- 建议使用dupFileDescriptor复制后再传递。
+- 建议使用[dupFileDescriptor()](#dupfiledescriptor9)复制后再传递。
 - 传递后接收端应及时使用，避免资源浪费。
 - 读取后建议及时关闭，防止资源泄漏。
 
@@ -3447,7 +3447,7 @@ try {
 
 readFileDescriptor(): number
 
-从MessageSequence中读取文件描述符。接收端读取到的是映射后的新文件描述符编号，与发送端写入的描述符编号不同，但指向同一个文件资源。读取后建议及时使用并关闭，防止资源泄漏。如需长期使用，可调用dupFileDescriptor复制描述符。
+从MessageSequence中读取文件描述符。接收端读取到的是映射后的新文件描述符编号，与发送端写入的描述符编号不同，但指向同一个文件资源。读取后建议及时使用并关闭，防止资源泄漏。如需长期使用，可调用[dupFileDescriptor()](#dupfiledescriptor9)复制描述符。
 
 - 必须与[writeFileDescriptor()](#writefiledescriptor9)配对使用。
 - 不要依赖源端的fd编号。
@@ -11558,7 +11558,7 @@ readDataFromAshmem(size: number, offset: number): ArrayBuffer
 
 > **说明：**
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11621,7 +11621,7 @@ readAshmem(size: number, offset: number): number[]
 >
 > 从API version 9 开始支持，API version 11 开始废弃，建议使用[readDataFromAshmem()](#readdatafromashmem11)替代。
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11679,7 +11679,7 @@ readFromAshmem(size: number, offset: number): number[]
 >
 > 从API version 8 开始支持，API version 9 开始废弃，建议使用[readDataFromAshmem()](#readdatafromashmem11)替代。
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 

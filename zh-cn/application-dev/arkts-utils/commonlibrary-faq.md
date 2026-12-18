@@ -72,7 +72,7 @@ xmlCleanupParser();
 例如以下场景：
 
 ```ts
-export class testClass {
+export class TestClass {
     // 初始值设置为0
     private timeoutId: number = 0;
     private intervalId: number = 0;
@@ -89,7 +89,7 @@ export class testClass {
 
 重写globalThis.clearTimeout函数，实现在调用clearTimeout函数时打印调用栈，快速定位定时器是在哪里被删除的。
 
-调用顺序为先调用clearTimeout.ts文件中的test()函数，再调用TimerTest.ets文件中testClass类的clearAnimation()函数。
+调用顺序为先调用clearTimeout.ts文件中的test()函数，再调用TimerTest.ets文件中TestClass类的clearAnimation()函数。
 
 示例代码：
 
@@ -119,7 +119,7 @@ export function test() {
 ```ts
 // 自定义ets文件TimerTest.ets
 
-export class testClass {
+export class TestClass {
     // 初始值设置为0
     private timeoutId: number = 0;
     private intervalId: number = 0;
@@ -134,7 +134,7 @@ export class testClass {
 
 ```ts
 import { test } from './clearTimeout';
-import { testClass } from './TimerTest';
+import { TestClass } from './TimerTest';
 
 @Entry
 @Component
@@ -149,7 +149,7 @@ struct Index {
             .fontWeight(FontWeight.Bold)
             .onClick(() => {
                 test();
-                let testCase = new testClass();
+                let testCase = new TestClass();
                 testCase.clearAnimation();
                 this.message = 'success';
             })

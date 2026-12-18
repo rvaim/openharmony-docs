@@ -170,7 +170,7 @@ enableLeakWatcher(isEnabled: boolean, configs: Array&lt;string&gt;, callback: Ca
 ```ts
 let config: Array<string> = ['XComponent'];
 // 监测ArkTS对象XComponent的内存泄漏
-// 传入空数组代表监测全部对象
+// 本示例仅监测XComponent对象；如需监测全部对象，可传入空数组[]
 jsLeakWatcher.enableLeakWatcher(true, config, (filePath: Array<string>) => {
     console.info('JsLeakWatcher leaklistFileName:' + filePath[0]);
     console.info('JsLeakWatcher heapDumpFileName:' + filePath[1]);

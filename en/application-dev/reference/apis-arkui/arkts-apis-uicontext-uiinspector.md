@@ -5,7 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=33898b66eb6c0bf66810bb0d90faa36b55a4ad07 translatedAt=2026-11-02T12:53:28.915Z pushedAt=2026-11-06T11:05:30.342Z nl=1 -->
+<!-- md-trans-meta sourceCommit=27399daffad9cc618af8a7ae1576a7b6ebf3b163 translatedAt=2026-12-16T08:39:04.601Z pushedAt=2026-12-17T01:58:20.435Z nl=1 -->
 
 Provides the capability to register callbacks for component layout and component draw-to-display completion notifications. "Draw-to-display" means that the drawing commands of the node are sent to the graphics service and have been successfully displayed. For example, you can obtain the precise component size after layout is complete, or perform operations such as screenshot capture or animation synchronization after draw-to-display is complete. This is suitable for scenarios where precise awareness of component layout and drawing timing is required.
 
@@ -104,7 +104,7 @@ Compared with [createComponentObserver](#createcomponentobserver), this API addi
 
 | Name | Type    | Mandatory  | Description     |
 | ---- | ------ | ---- | ------- |
-| id   | string \| number | Yes    | When string type is used, this parameter specifies the component ID, which is set through the universal attribute [id](./arkui-ts/ts-universal-attributes-component-id.md#id) or [key](./arkui-ts/ts-universal-attributes-component-id.md#key12). When using a component ID to create a listener handle, ensure that the component corresponding to the ID already exists; otherwise, the listener will not take effect. When the type is number, this parameter specifies the UniqueID, which is a unique identifier assigned by the system to a node and can be obtained through [getUniqueId](js-apis-arkui-frameNode.md#getuniqueid12). When using a UniqueID to create a listener handle, ensure that the node corresponding to the UniqueID already exists; otherwise, the listener will not take effect. The value range of the number type is an integer from 1 to 2147483647.|
+| id   | string \| number | Yes    | When string type is used, this parameter specifies the component ID, which is set through the universal attribute [id](./arkui-ts/ts-universal-attributes-component-id.md#id) or [key](./arkui-ts/ts-universal-attributes-component-id.md#key12). When using a component ID to create a listener handle, ensure that the component corresponding to the ID already exists; otherwise, the listener will not take effect. When the type is number, this parameter specifies the UniqueID, which is a unique identifier assigned by the system to a node and can be obtained through [getUniqueId()](js-apis-arkui-frameNode.md#getuniqueid12). When using a UniqueID to create a listener handle, ensure that the node corresponding to the UniqueID already exists; otherwise, the listener will not take effect. The value range of the number type is an integer from 1 to 2147483647.|
 
 **Return value** 
 

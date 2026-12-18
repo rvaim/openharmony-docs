@@ -58,7 +58,7 @@ target_link_libraries(childprocesssample libipc_capi.so libchild_process.so)
 
 **子进程实现**
 
-子进程创建Stub对象，并通过`NativeChildProcess_OnConnect`返回该对象，用于接收主进程发送的IPC请求。以下代码中的`OnRemoteRequest`仅展示回调函数的基本形式，具体的请求处理过程参见后文“Stub侧实现”。
+子进程创建Stub对象，并通过`NativeChildProcess_OnConnect()`函数返回该对象，用于接收主进程发送的IPC请求。以下代码中的`OnRemoteRequest()`仅展示回调函数的基本形式，具体的请求处理过程参见后文“Stub侧实现”。
 
 <!-- @[child_process_must_method](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessIpc/entry/src/main/cpp/ChildProcessSample.cpp) -->
 
@@ -122,7 +122,7 @@ void NativeChildProcess_MainProc()
 
 **主进程实现**
 
-主进程调用`OH_Ability_CreateNativeChildProcess()`启动子进程。子进程启动成功后，通过`OnNativeChildProcessStarted`回调获取与子进程Stub对象对应的`remoteProxy`，后续可基于该对象向子进程发送IPC请求。
+主进程调用`OH_Ability_CreateNativeChildProcess()`启动子进程。子进程启动成功后，通过`OnNativeChildProcessStarted()`回调获取与子进程Stub对象对应的`remoteProxy`对象，后续可基于该对象向子进程发送IPC请求。
 
 <!-- @[main_processIpc_launch_native_child](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessIpc/entry/src/main/cpp/MainProcessSample.cpp) -->
 
@@ -288,7 +288,7 @@ bool IpcProxy::WriteInterfaceToken(OHIPCParcel* data)
 
 **Stub侧实现**
 
-Stub端通过`OnRemoteRequest`接收Proxy端发送的请求。该回调先读取并校验接口描述符，再根据`code`调用对应的处理方法。处理方法从请求数据对象`data`中读取数据，并将处理结果写入回应数据对象`reply`，返回给Proxy端。
+Stub端通过`OnRemoteRequest()`接收Proxy端发送的请求。该回调先读取并校验接口描述符，再根据`code`调用对应的处理方法。处理方法从请求数据对象`data`中读取数据，并将处理结果写入回应数据对象`reply`，返回给Proxy端。
 
 <!-- @[stub_implement](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessIpc/entry/src/main/cpp/IpcStub.cpp) -->
 

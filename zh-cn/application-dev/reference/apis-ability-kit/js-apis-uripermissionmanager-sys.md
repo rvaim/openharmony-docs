@@ -59,7 +59,7 @@ grantUriPermission(uri: string, flag: wantConstant.Flags, targetBundleName: stri
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>适用版本：19+ |
 | 16000050 | Internal error. |
 | 16000058 | Invalid URI flag. |
@@ -137,7 +137,7 @@ grantUriPermission(uri: string, flag: wantConstant.Flags, targetBundleName: stri
   | ------- | -------------------------------- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
   | 202 | Permission verification failed. A non-system application calls a system API. |
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+  | 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
   | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>适用版本：19+ |
   | 16000050 | Internal error. |
   | 16000058 | Invalid URI flag. |
@@ -215,7 +215,7 @@ grantUriPermission(uri: string, flag: wantConstant.Flags, targetBundleName: stri
   | ------- | -------------------------------- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. |
   | 202 | Permission verification failed. A non-system application calls a system API. |
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+  | 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
   | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>适用版本：19+ |
   | 16000050 | Internal error. |
   | 16000058 | Invalid URI flag. |
@@ -303,7 +303,7 @@ revokeUriPermission(uri: string, targetBundleName: string, callback: AsyncCallba
   | ------- | -------------------------------- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：10 - 11 |
   | 202 | Permission verification failed. A non-system application calls a system API. |
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+  | 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
   | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>适用版本：19+ |
   | 16000050 | Internal error. |
   | 16000059 | Invalid URI type. |
@@ -365,7 +365,7 @@ revokeUriPermission(uri: string, targetBundleName: string): Promise&lt;number&gt
   | ------- | -------------------------------- |
   | 201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：10 - 11 |
   | 202 | Permission verification failed. A non-system application calls a system API. |
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+  | 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
   | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>适用版本：19+ |
   | 16000050 | Internal error. |
   | 16000059 | Invalid URI type. |
@@ -427,7 +427,7 @@ revokeUriPermission(uri: string, targetBundleName: string, appCloneIndex: number
   | 错误码ID | 错误信息 |
   | ------- | -------------------------------- |
   | 202 | Permission verification failed. A non-system application calls a system API. |
-  | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+  | 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
   | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>适用版本：19+ |
   | 16000050 | Internal error. |
   | 16000059 | Invalid URI type. |

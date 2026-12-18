@@ -6,11 +6,11 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e543ca261b0af7b91138762898e609a1232aeef3 translatedAt=2026-09-14T01:43:07.712Z pushedAt=2026-09-15T01:15:53.996Z -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T02:03:38.094Z pushedAt=2026-12-18T02:21:56.939Z nl=1 -->
 
 This module uses the NearLink technology to provide the device ranging function for apps. It is applicable to scenarios where the accurate distance between devices needs to be obtained, such as smart anti-loss, near-field object finding, and digital keys. This feature provides the following functions:
 
-- Supports NearLink [HADM](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging, enabling high-precision distance measurement.
+- The NearLink [High Accuracy Distance Measurement (HADM)](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging type is supported, which can implement high-accuracy distance measurement.
 - Supports the active ranging mode, in which the distance, angle, and signal strength of the target device can be obtained.
 - Supports the passive ranging mode, in which the device can be discovered and measured by other devices as a ranging beacon.
 - Supports subscription to ranging state change events, enabling listening for state changes such as ranging start and stop in real time.
@@ -59,10 +59,10 @@ try {
 
 getRangingCapability(): Promise&lt;RangingCapabilitySupported&gt;
 
-Queries the ranging capability supported by the local device. This API uses a promise to return the result.
+Queries the ranging capability type supported by the local device. This API uses a promise to return the result.
 
 - You are advised to call [isRangingSupported](#rangingisrangingsupported) to check whether the local device supports ranging first. The fusion connectivity ranging feature can be used only when range is supported.
-- If the query is successful, a promise is used to return whether the ranging type is supported. You can call [startRanging](#rangingstartranging) to start NearLink [High Accuracy Distance Measurement (HADM)](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging or call [startPassiveRanging](#rangingstartpassiveranging) to start passive ranging only when the value of [nearlinkHadm](#rangingcapabilitysupported) is **true**.
+- If the query is successful, a promise is used to return whether the ranging capability type is supported. You can call [startRanging](#rangingcapabilitysupported) to start NearLink [High Accuracy Distance Measurement (HADM)](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging or call [startPassiveRanging](#rangingstartranging) to start passive ranging only when the value of [nearlinkHadm](#rangingstartpassiveranging) is **true**.
 
 **Since**: 26.0.0
 
@@ -76,7 +76,7 @@ Queries the ranging capability supported by the local device. This API uses a pr
 
 | Type                                                         | Description                         |
 | ---------------------------------------------------------- | -------------------------- |
-| Promise&lt;[RangingCapabilitySupported](#rangingcapabilitysupported)&gt; | Promise used to return the ranging types supported by the local device. |
+| Promise&lt;[RangingCapabilitySupported](#rangingcapabilitysupported)&gt; | Promise used to return the ranging capability types supported by the local device. |
 
 **Error Code**
 
@@ -115,7 +115,7 @@ The execution flow of this API depends on the NearLink connection status between
 - If a NearLink connection has been established between the local device and the target device, calling this API will directly initiate ranging to the target device.
 - If no NearLink connection has been established between the local device and the target device, this API performs the following process:
   1. The fusion ranging service attempts to establish a connection with the target device first and performs pairing and encryption upon successful connection. During pairing, the user needs to proactively authorize the operation on the device. If the user rejects authorization or the authorization times out, the ranging will be stopped. The stop status will be notified through the callback registered using the [onRangingStateChange](#rangingonrangingstatechange) API. After the ranging is stopped, the app needs to proactively call [stopRanging](#rangingstopranging) to stop the ranging and release the ranging resources.
-  2. After the connection is established, the ranging service checks whether the target device supports the corresponding ranging service [UUID](../../connectivity/bluetooth/terminology.md#uuid). If supported, the ranging service automatically initiates ranging. If not, the fusion connectivity ranging service automatically disconnects from the peer device and notifies the ranging stop through a callback.
+  2. After the connection is established, the ranging service checks whether the target device supports the corresponding ranging service [UUID](../../connectivity/bluetooth/terminology.md#uuid). If supported, the ranging service automatically initiates ranging. If not, the fusion ranging service automatically disconnects from the target device and notifies the ranging stop through a callback.
 
 After ranging starts, you can listen for the ranging state changes in real time by calling [onRangingStateChange](#rangingonrangingstatechange). This API uses a callback to return the ranging result.
 
@@ -125,11 +125,11 @@ After ranging is successfully started, the result will be frequently reported th
 
 > **NOTE**
 >
-> - Before using this API, call [getRangingCapability](#ranginggetrangingcapability) to check whether the device supports the corresponding ranging type.
-> - When using the NearLink [HADM](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) to perform ranging, the local device cannot use the passive ranging mode after initiating active ranging. To use passive ranging, call [stopRanging](#rangingstopranging) to stop active ranging first.
-> - If [startRanging](#rangingstartranging) is repeatedly called for the same device, a message will be displayed indicating that the device has initiated ranging, and error code 34900051 will be returned. To initiate ranging for the same device again, call [stopRanging](#rangingstopranging) to stop the previous ranging first and then call this API again.
-> - If the ranging service of the corresponding type has been taken offline when ranging is started, error code 34900053 will be returned when this API is called.
-> - The input parameters of this API must be set as required. If the input parameters do not meet the requirements, the API will return the corresponding error code. For details, see the parameter definition.
+> - Before using the ranging API, call [getRangingCapability](#ranginggetrangingcapability) to confirm that the device supports the corresponding ranging capability type.
+> - When using NearLink [High Accuracy Distance Measurement (HADM)](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging, the local device cannot use the passive ranging mode after initiating active ranging. To use passive ranging, call [stopRanging](#rangingstopranging) to stop active ranging first.
+> - Repeatedly calling [startRanging](#rangingstartranging) for the same device prompts that the device has initiated ranging and returns error code 34900051. To initiate ranging for the same device again, call [stopRanging](#rangingstopranging) to stop the previous ranging first, and then call the API again.
+> - If the corresponding type of ranging service is offline when starting ranging, this API will throw the service not enabled error code 34900053.
+> - The input parameters must be filled in as required. If the requirements are not met, the API will return the corresponding error code. For details, see the parameter definitions.
 
 **Required permissions**: ohos.permission.ACCESS_NEARLINK
 
@@ -257,15 +257,15 @@ try {
 
 startPassiveRanging(capabilityType: RangingTypes): Promise&lt;number&gt;
 
-Starts the passive ranging mode. The local device broadcasts ranging data packets as a ranging beacon, allowing other active ranging devices that support the corresponding ranging type to discover the local device. Typical use scenarios: The local device is deployed as a location tag, anti-loss sticker, or fixed beacon. This is applicable when the local device needs to be measured by other devices.
+Starts the passive ranging mode. The local device broadcasts ranging data packets as a ranging beacon, allowing other active ranging devices that support the corresponding ranging capability type to discover the local device. Typical application scenarios include: the local device is deployed as a location tag, anti-loss sticker, or fixed beacon. This is applicable when the local device needs to be measured by other devices.
 
 > **NOTE**
 >
-> - Before using the ranging API, call [getRangingCapability](#ranginggetrangingcapability) to check whether the device supports the corresponding ranging type.
-> - When using the NearLink [HADM](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) to perform ranging, the local device cannot use the active ranging mode after initiating passive ranging. To use active ranging, call [stopPassiveRanging](#rangingstoppassiveranging) to stop passive ranging first.
-> - The [startPassiveRanging](#rangingstartpassiveranging) API can be called only once for the same ranging capability. After the call is successful, the returned handle corresponds to an independent broadcast session.
-> - To call [startPassiveRanging](#rangingstartpassiveranging) again for the same ranging capability, you need to call [stopPassiveRanging](#rangingstoppassiveranging) to stop the current passive ranging first. If you call [startPassiveRanging](#rangingstartpassiveranging) again without stopping the current passive ranging, the API will return error code 34900099.
-> - If the ranging service of the corresponding type has been taken offline when ranging is started, error code 34900053 will be returned when this API is called.
+> - Before using the ranging API, call [getRangingCapability](#ranginggetrangingcapability) to confirm that the device supports the corresponding ranging capability type.
+> - When using NearLink [High Accuracy Distance Measurement (HADM)](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging, the local device cannot use the active ranging mode after starting passive ranging. To use active ranging, call [stopPassiveRanging](#rangingstoppassiveranging) to stop passive ranging first.
+> - The same ranging capability type supports only a single call to [startPassiveRanging](#rangingstartpassiveranging). The handle returned after success corresponds to an independent broadcast session.
+> - To call [startPassiveRanging](#rangingstartpassiveranging) again for the same ranging capability, call [stopPassiveRanging](#rangingstoppassiveranging) to end the current passive ranging first. If the API is called again directly, it will return error code 34900099.
+> - If the corresponding type of ranging service is offline when starting ranging, this API will throw the service not enabled error code 34900053.
 
 **Since**: 26.0.0
 
@@ -324,7 +324,7 @@ try {
 
 stopPassiveRanging(handle: number, capabilityType: RangingTypes): void
 
-Stops the passive ranging mode. This API is used to stop the passive ranging broadcast based on the specified handle and ranging type, and release related resources.
+Stops the passive ranging mode. This API is used to stop the passive ranging broadcast based on the specified handle and ranging capability type, and release related resources.
 
 > **NOTE**
 > 
@@ -510,7 +510,7 @@ if (isRegistered) {
 
 ## RangingParams
 
-Defines the ranging parameters, which specify the target device and ranging type for active ranging.
+Defines the ranging parameters, which specify the target device and ranging capability type for active ranging.
 
 **Since**: 26.0.0
 
@@ -559,7 +559,7 @@ Describes the ranging result, which is returned through the callback of [startRa
 
 ## RangingCapabilitySupported
 
-Describes the ranging types supported by the device.
+Describes the ranging capability types supported by the device.
 
 **Since**: 26.0.0
 

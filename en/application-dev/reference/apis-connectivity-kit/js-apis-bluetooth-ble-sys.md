@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=2de232271299108c6e4cd1acc9f3421498b21ac7 translatedAt=2026-09-15T02:26:27.032Z pushedAt=2026-09-15T11:26:03.960Z -->
+<!-- md-trans-meta sourceCommit=d8ade8a1bf6997e046fa12b246312a0a6ac17ea5 translatedAt=2026-12-15T01:30:10.746Z pushedAt=2026-12-18T02:03:03.665Z nl=1 -->
 
 This module provides [Bluetooth Low Energy (BLE)](../../connectivity/bluetooth/terminology.md#ble) capabilities. The first batch of APIs include the characteristic value write method based on the [Generic Attribute Profile (GATT)](../../connectivity/bluetooth/terminology.md#gatt). This module is applicable to scenarios where GATT data needs to be written to a BLE device. It enables your app to obtain the response from the server after the characteristic value is written, improving the reliability and traceability of data transfer.
 
@@ -97,7 +97,7 @@ let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-80
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
   characteristicValue: bufferCCC, descriptors:descriptors};
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValueWithContext(characteristic, ble.GattWriteType.WRITE).then((rspContext: ble.GattRspContext) => {
         console.info('timestamp is: ' + rspContext.timestamp);
     });

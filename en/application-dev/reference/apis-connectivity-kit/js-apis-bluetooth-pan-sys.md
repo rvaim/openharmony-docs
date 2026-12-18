@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1275b89181ca8fc1862130ee865235369b412dd3 translatedAt=2026-09-15T02:50:39.070Z pushedAt=2026-09-16T08:29:36.754Z -->
+<!-- md-trans-meta sourceCommit=6c772da7ff9c268f1ccedac170d24b968a7b02e7 translatedAt=2026-12-15T01:44:54.691Z pushedAt=2026-12-18T02:13:55.185Z nl=1 -->
 
 The PAN module provides methods for accessing [Personal Area Networking (PAN)](../../connectivity/bluetooth/terminology.md#pan). It supports the two roles of [personal area network user (PANU)](../../connectivity/bluetooth/terminology.md#panu) and [network access point (NAP)](../../connectivity/bluetooth/terminology.md#nap). A PANU device can initiate a connection to an NAP device to achieve network sharing.
 
@@ -48,7 +48,7 @@ Sends a PAN service connection request to a specified device when the local devi
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | MAC address of the remote device. For example: "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | MAC address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -58,9 +58,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | -------- | ---------------------------- |
 |201 | Permission denied.                 |
 |202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Only can be called on phone, tablet, and 2in1 devices. Failed to call the API when the short-range chip is not inserted on 2in1 device.         |
 |2900003 | Bluetooth disabled.                 |
-|2900004 | Profile not supported.                |
+|2900004 | Remote Device profile not supported.               |
 |2900099 | Operation failed.                        |
 
 **Example**
@@ -68,7 +68,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let panProfile: pan.PanProfile = pan.createPanProfile();
-    panProfile.connect('XX:XX:XX:XX:XX:XX');
+    panProfile.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -93,7 +93,7 @@ Disconnects from the PAN service of the currently connected device and releases 
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -115,9 +115,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let panProfile: pan.PanProfile = pan.createPanProfile();
-    panProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    panProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+}
 ```
 
 
@@ -167,4 +168,5 @@ try {
     panProfile.setTethering(false);
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+}
 ```

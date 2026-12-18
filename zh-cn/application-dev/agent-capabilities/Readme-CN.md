@@ -20,4 +20,7 @@
     - [字体管理命令（ohos-fontManager）](cli-command-font-manager.md)
     - [窗口管理命令（ohos-window）](cli-command-window.md)
     - [输入法框架命令（ohos-imf）](cli-command-imf.md)
+    - [USB管理命令（ohos-usbManager）](cli-command-usb-manager.md)
+    - [设备信息查询命令（ohos-deviceInfo）](cli-command-device-info.md)
     - [WiFi管理工具（ohos-wifiManager）](cli-command-wifimanager.md)
+    - [通知管理命令（ohos-notificationManager）](cli-command-notification-manager.md)

@@ -537,7 +537,7 @@ getProcessRunningInformation(callback: AsyncCallback\<Array\<ProcessRunningInfo>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. |
 | 16000050 | Internal error. Possible causes: 1. Connect to system service failed. |
 
 **示例：**
