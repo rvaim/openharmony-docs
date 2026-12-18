@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-WebGL的全称为Web Graphics Library（网页图形库），主要用于交互式渲染2D图形。目前OpenHarmony中使用的WebGL是基于OpenGL裁剪的OpenGL ES，可以在HTML5的Canvas元素对象中使用，无需使用插件，支持跨平台。WebGL程序是由JavaScript代码组成的，其中使用的API可以利用用户设备提供的GPU硬件完成图形渲染和加速。更多信息请参考[WebGL™标准](https://registry.khronos.org/webgl/specs/latest/1.0/)。
+WebGL的全称为Web Graphics Library（网页图形库），是一种基于OpenGL ES的图形API，可利用GPU加速渲染2D和3D图形。本文以绘制2D正方形为例，介绍如何在OpenHarmony中使用WebGL。更多信息请参考[WebGL™标准](https://registry.khronos.org/webgl/specs/latest/1.0/)。
 
 > **说明：**
 >
@@ -74,7 +74,7 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
 | webgl.bindBuffer(target: GLenum, buffer: WebGLBuffer \| null): void | 将WebGL数据缓冲区与目标进行绑定。                      |
 | webgl.bufferData(target: GLenum, srcData: ArrayBufferView, usage: GLenum, srcOffset: GLuint, length?: GLuint): void | 创建并初始化WebGL的数据存储区。                        |
 | webgl.getAttribLocation(program: WebGLProgram, name: string): GLint | 从给定WebGL着色器程序中获取着色器中attribute变量的地址。 |
-| webgl.vertexAttribPointer(index GLuint, size: GLint, type: GLenum, normalized: GLboolean, stride: GLsizei, offset: GLintptr): void | 将缓冲区对象分配给变量。                               |
+| webgl.vertexAttribPointer(index: GLuint, size: GLint, type: GLenum, normalized: GLboolean, stride: GLsizei, offset: GLintptr): void | 将缓冲区对象分配给变量。                               |
 | webgl.enableVertexAttribArray(index: GLuint): void           | 连接变量与分配给它的缓冲区对象。                       |
 | webgl.clearColor(red: GLclampf, green: GLclampf, blue: GLclampf, alpha: GLclampf): void | 清空canvas指定的颜色。                         |
 | webgl.clear(mask: GLbitfield): void                          | 清空canvas。                                   |
@@ -84,56 +84,55 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
 
 ## 开发步骤
 
-如下以实现一个彩色正方形为例，来演示使用WebGL绘制2D图形的过程。
- 
-1. 使用WebGL进行3D渲染前，首先需要一个Canvas元素。以下示例创建了一个Canvas元素并设置一个onclick事件处理程序来初始化WebGL上下文。
- 
+下面以绘制彩色正方形为例，介绍如何使用WebGL绘制2D图形。
+
+1. 在页面的HML文件中创建画布和按钮。点击按钮时，调用drawSquare()绘制彩色正方形。
+
    ```hml
-    <div class="container">
-        <canvas ref="canvas1" style="width : 400px; height : 400px; background-color : lightyellow;"></canvas>
-        <button class="btn-button" onclick="BtnColorTriangle">BtnColorTriangle</button>
-    </div>
+   <div class="container" style="flex-direction: column;">
+     <canvas ref="canvas1" style="width: 400px; height: 400px; background-color: lightyellow;"></canvas>
+     <button class="btn-button" onclick="drawSquare">绘制正方形</button>
+   </div>
    ```
 
-2. 设置WebGL的上下文。
+2. 在页面的JS文件中定义按钮的点击事件处理函数。通过`this.$refs.canvas1`获取画布，调用`getContext("webgl")`获取WebGL上下文。如果获取成功，则初始化着色器程序和顶点缓冲区并绘制正方形。
 
-   - JavaScript 代码中的 main() 函数将会在文档加载完成之后被调用。它的任务是设置WebGL上下文并开始渲染内容。
-
-   - 当获取到canvas之后，会调用getContext函数并向它传递 "webgl" 参数，来尝试获取WebGLRenderingContext。如果浏览器不支持WebGL，getContext将会返回null，如果WebGL上下文成功初始化，变量'gl'会用来引用该上下文。
+   将步骤2至步骤8的JS代码依次写入同一个文件。示例使用gl-matrix进行矩阵运算，请先在项目目录下执行`npm install gl-matrix`安装依赖。
 
    ```js
-   function main() {
-     const canvas = document.querySelector("#glcanvas");
-     // 初始化WebGL上下文
-     const gl = canvas.getContext("webgl");
+   import { mat4 } from 'gl-matrix';
 
-     // 确认WebGL支持性
-     if (!gl) {
-       alert("你的浏览器、操作系统或硬件等可能不支持WebGL。");
-       return;
-     }
-     // 使用完全不透明的黑色清除所有图像
-     gl.clearColor(0.0, 0.0, 0.0, 1.0);
-     // 用上面指定的颜色清除缓冲区
-     gl.clear(gl.COLOR_BUFFER_BIT);
-   }
+   export default {
+     drawSquare() {
+       const canvas = this.$refs.canvas1;
+       const gl = canvas.getContext("webgl");
+       if (!gl) {
+         console.error("无法获取WebGL上下文。");
+         return;
+       }
+       const shaderProgram = initShaderProgram(gl, vsSource, fsSource);
+       if (!shaderProgram) {
+         return;
+       }
+       const programInfo = getProgramInfo(gl, shaderProgram);
+       const buffers = initBuffers(gl);
+       drawScene(gl, programInfo, buffers);
+     },
+   };
    ```
+
 3. 定义顶点着色器。
 
    顶点着色器需要对顶点坐标进行必要的转换，在每个顶点基础上进行其他调整或计算，然后通过将其保存在由GLSL提供的特殊变量中来返回变换后的顶点。
 
-   在矩阵计算之前需要先引入gl-matrix开源工具库，可以从[gl-matrix官网](https://glmatrix.net/)下载，也可以使用npm命令下载：
-   
-   `npm install gl-matrix`
-
    ```js
-   // 引入mat4
-   import { mat4 } from 'gl-matrix'
    const vsSource = `
        attribute vec4 aVertexPosition;
+       varying mediump vec2 vColor;
        uniform mat4 uModelViewMatrix;
        uniform mat4 uProjectionMatrix;
        void main() {
+         vColor = aVertexPosition.xy * 0.5 + 0.5;
          gl_Position = uProjectionMatrix * uModelViewMatrix * aVertexPosition;
        }
      `;
@@ -141,12 +140,15 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
 
 4. 定义片段着色器。
 
-   片段着色器在顶点着色器处理完图形的顶点后，会被要绘制的每个图形的每个像素点调用一次。
+   顶点着色器将正方形的顶点坐标映射到[0, 1]范围。片段着色器使用插值后的vColor计算颜色，使正方形的左上角、右上角、左下角和右下角分别呈现红色、白色、蓝色和绿色。
 
    ```js
    const fsSource = `
+       precision mediump float;
+       varying mediump vec2 vColor;
        void main() {
-         gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);
+         float blue = mix(1.0 - vColor.x, vColor.x, vColor.y);
+         gl_FragColor = vec4(vColor.y, vColor.x, blue, 1.0);
        }
     `;
    ```
@@ -154,23 +156,26 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
 
    定义顶点着色器与片段着色器之后，需要将它们传递给WebGL，并将其编译连接在一起。
 
-   如下代码通过调用 loadShader()，为着色器传递类型和来源。创建了两个着色器。然后创建一个附加着色器的程序，将它们连接在一起。如果编译或链接失败，代码将弹出alert。
+   如下代码通过调用 loadShader()，为着色器传递类型和来源。创建了两个着色器。然后创建一个附加着色器的程序，将它们连接在一起。如果编译或链接失败，将在控制台输出错误信息。
 
    ```js
    // 初始化着色器程序，让WebGL知道如何绘制数据
    function initShaderProgram(gl, vsSource, fsSource) {
      const vertexShader = loadShader(gl, gl.VERTEX_SHADER, vsSource);
      const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
+     if (!vertexShader || !fragmentShader) {
+       return null;
+     }
      // 创建着色器程序
      const shaderProgram = gl.createProgram();
      gl.attachShader(shaderProgram, vertexShader);
      gl.attachShader(shaderProgram, fragmentShader);
      gl.linkProgram(shaderProgram);
-     // 如果创建失败，将会弹出alert
+     // 如果链接失败，输出错误信息
      if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-       alert(
+       console.error(
          "无法初始化着色器程序: " +
-        gl.getProgramInfoLog(shaderProgram),
+         gl.getProgramInfoLog(shaderProgram),
        );
        return null;
      }
@@ -185,8 +190,8 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
      gl.compileShader(shader);
      // 查看是否编译成功
      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-       alert(
-      "编译着色器时出错：" + gl.getShaderInfoLog(shader),
+       console.error(
+         "编译着色器时出错：" + gl.getShaderInfoLog(shader),
        );
        gl.deleteShader(shader);
        return null;
@@ -203,16 +208,18 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
    - Uniform类似于JavaScript全局变量。它们在着色器的所有迭代中保持相同的值。由于属性的位置是特定于单个着色器程序的，因此将它们存储在一起以易于传递。
 
    ```js
-   const programInfo = {
-     program: shaderProgram,
-     attribLocations: {
-       vertexPosition: gl.getAttribLocation(shaderProgram, "aVertexPosition"),
-     },
-     uniformLocations: {
-       projectionMatrix: gl.getUniformLocation(shaderProgram, "uProjectionMatrix"),
-       modelViewMatrix: gl.getUniformLocation(shaderProgram, "uModelViewMatrix"),
-     },
-   };
+   function getProgramInfo(gl, shaderProgram) {
+     return {
+       program: shaderProgram,
+       attribLocations: {
+         vertexPosition: gl.getAttribLocation(shaderProgram, "aVertexPosition"),
+       },
+       uniformLocations: {
+         projectionMatrix: gl.getUniformLocation(shaderProgram, "uProjectionMatrix"),
+         modelViewMatrix: gl.getUniformLocation(shaderProgram, "uModelViewMatrix"),
+       },
+     };
+   }
    ```
 
 7. 创建缓冲器对象。
@@ -241,7 +248,6 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
      return positionBuffer;
    }
-   export { initBuffers };
    ```
 
 8. 渲染场景。
@@ -256,10 +262,10 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
      gl.clearDepth(1.0); // 清除所有内容。
      gl.depthFunc(gl.LEQUAL); 
      // 清除画布。
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
      // 创建透视矩阵用于模拟相机中的透视变形。
      const fieldOfView = (45 * Math.PI) / 180; 
-     const aspect = gl.canvas.clientWidth / gl.canvas.clientHeight;
+     const aspect = gl.drawingBufferWidth / gl.drawingBufferHeight;
      const zNear = 0.1;
      const zFar = 100.0;
      const projectionMatrix = mat4.create();
@@ -272,23 +278,7 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
        modelViewMatrix, // 要转换的矩阵
        [-0.0, 0.0, -6.0],
      ); 
-     {
-       const numComponents = 2; 
-       const type = gl.FLOAT; 
-       const normalize = false; 
-       const stride = 0; // 从一组值到下一组值需要多少字节
-       const offset = 0; 
-       gl.bindBuffer(gl.ARRAY_BUFFER, buffers.position);
-       gl.vertexAttribPointer(
-         programInfo.attribLocations.vertexPosition,
-         numComponents,
-         type,
-         normalize,
-         stride,
-         offset,
-       );
-       gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
-     }
+     setPositionAttribute(gl, buffers, programInfo);
      gl.useProgram(programInfo.program);
      gl.uniformMatrix4fv(
        programInfo.uniformLocations.projectionMatrix,
@@ -324,7 +314,6 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
      );
      gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
    }
-   export { drawScene };
    ```
 
 最终实现效果示意如下：
