@@ -44,6 +44,6 @@ typedef struct {...} OH_WifiLinkedInfo
 | [OH_WifiChannelWidth](capi-oh-wifi-h.md#oh_wifichannelwidth) channelWidth | 当前热点的信道带宽。详情参见 [OH_WifiChannelWidth](capi-oh-wifi-h.md#oh_wifichannelwidth)。|
 | [OH_WifiStandard](capi-oh-wifi-h.md#oh_wifistandard) wifiStandard | 当前连接热点的Wi-Fi标准。详情参见 [OH_WifiStandard](capi-oh-wifi-h.md#oh_wifistandard)。|
 | [OH_WifiCategory](capi-oh-wifi-h.md#oh_wificategory) supportedWifiCategory | 热点支持的最高Wi-Fi类别。详情参见 [OH_WifiCategory](capi-oh-wifi-h.md#oh_wificategory)。|
-| bool isHiLinkNetwork | 热点是否支持Hilink，true表示支持，false表示不支持。|
+| bool isHiLinkNetwork | 热点是否支持HiLink，true表示支持，false表示不支持。|
 | [OH_WifiLinkType](capi-oh-wifi-h.md#oh_wifilinktype) wifiLinkType | Wi-Fi链路类型。详情参见 [OH_WifiLinkType](capi-oh-wifi-h.md#oh_wifilinktype)。|
 

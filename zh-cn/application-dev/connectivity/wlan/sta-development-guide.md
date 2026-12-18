@@ -74,16 +74,16 @@ Wi-Fi STA模式（Station Mode，站点模式）是无线设备作为客户端�
         default:
           wifiState += 'UNKNOWN STATUS';
           break;
-     }
-     console.info(`Wi-Fi state changed: ${wifiState}`);
+      }
+      console.info(`Wi-Fi state changed: ${wifiState}`);
     };
 
   // 开启监听：注册后保持监听，不立即解绑
   function startMonitor(): void {
     try {
-     wifiManager.on("wifiStateChange", recvPowerNotifyFunc);
-     let isWifiActive = wifiManager.isWifiActive();
-     console.info(isWifiActive
+      wifiManager.on("wifiStateChange", recvPowerNotifyFunc);
+      let isWifiActive = wifiManager.isWifiActive();
+      console.info(isWifiActive
         ? "Wi-Fi is enabled. Starting monitor..."
         : "Wi-Fi not enabled. Monitor will report when state changes.");
     } catch (error) {
@@ -96,9 +96,9 @@ Wi-Fi STA模式（Station Mode，站点模式）是无线设备作为客户端�
     try {
       wifiManager.off("wifiStateChange", recvPowerNotifyFunc);
       console.info("Wi-Fi monitor off: listener removed.");
-   } catch (error) {
+    } catch (error) {
       console.error(`stopMonitor failed: ${(error as BusinessError).message}`);
-   }
+    }
   }
    ```
 
