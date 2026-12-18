@@ -350,7 +350,7 @@ Web组件检测到白屏时会触发回调。
 
 type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) => void
 
-当页面摄像头状态发生改变时触发此回调。
+当网页摄像头状态发生改变时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -364,7 +364,7 @@ type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) 
 
 type OnMicrophoneCaptureStateChangeCallback = (event: MicrophoneCaptureStateChangeInfo) => void
 
-当页面麦克风状态发生改变时触发此回调。
+当网页麦克风状态发生改变时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

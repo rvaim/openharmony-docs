@@ -522,8 +522,7 @@ mediaPlayGestureAccess(access: boolean)
   <body>
   <h1>视频播放</h1>
   <video id="testVideo" controls autoplay>
-      // 需要在video标签中配置autoplay属性，允许视频自动播放
-      // 在resources的rawfile目录放置任意一个mp4媒体文件，并将其命名为example.mp4
+      <!-- 需要在video标签中配置autoplay属性，允许视频自动播放；在resources的rawfile目录放置任意一个mp4媒体文件，并将其命名为example.mp4 -->
       <source src="example.mp4" type="video/mp4">
   </video>
   </body>
@@ -3457,7 +3456,7 @@ enableWebAVSession(enabled: boolean)
 
 > **说明：**
 >
-> - 当enabled为false时，Web音视频不接入播控中心。若应用退至后台后，网页音频继续播放，Web组件代理申请AUDIO_PLAYBACK类型长时任务。API版本26.0.0及以上，系统会在通知栏显示对应的[长时任务](../../task-management/continuous-task.md)通知；删除该通知会停止对应的长时任务。
+> - 当enabled为false时，Web音视频不接入播控中心。若应用退至后台后，网页音频继续播放，Web组件代理申请AUDIO_PLAYBACK类型长时任务。API version 26.0.0及以上，系统会在通知栏显示对应的[长时任务](../../task-management/continuous-task.md)通知；删除该通知会停止对应的长时任务。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4777,7 +4776,7 @@ keyboardAppearance(mode: WebKeyboardAppearanceMode)
 
 enableFullscreenVideoOverlay(enabled: boolean)
 
-设置 Web 组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
+设置 Web组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
 
 > **说明：**
 >
@@ -4796,7 +4795,7 @@ enableFullscreenVideoOverlay(enabled: boolean)
 
 | 参数名 | 类型 | 必填 | 说明                         |
 | ------ | -------- | ---- | -------------------------------- |
-| enabled | boolean  | 是   | 设置 Web 组件是否开启覆盖式全屏播放功能。<br>true 表示开启该功能。<br>false 表示不开启。<br>传入 undefined 或 null 时为 false。 |
+| enabled | boolean  | 是   | 设置 Web组件是否开启覆盖式全屏播放功能。<br>true 表示开启该功能。<br>false 表示不开启。<br>传入 undefined 或 null 时为 false。 |
 
 **示例：**
 
