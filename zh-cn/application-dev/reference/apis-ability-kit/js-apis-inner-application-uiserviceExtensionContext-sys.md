@@ -76,7 +76,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | The application does not have permission to call the interface. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -211,7 +211,7 @@ startAbilityByType(type: string, wantParam: Record&lt;string, Object&gt;, abilit
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000011 | The context does not exist. |
 | 16000050  | Internal error.                                                                                         |
 
@@ -314,7 +314,7 @@ connectServiceExtensionAbility(want: Want, options: ConnectOptions): number
 | 错误码ID | 错误信息  |
 | -------- | --- |
 | 201     | The application does not have permission to call the interface.   |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000001  | The specified ability does not exist.         |
 | 16000002   | Incorrect ability type.         |
 | 16000004   | Cannot start an invisible component.         |
@@ -421,7 +421,7 @@ disconnectServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | --------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000011  | The context does not exist.      |
 | 16000050 | Internal error.      |
 

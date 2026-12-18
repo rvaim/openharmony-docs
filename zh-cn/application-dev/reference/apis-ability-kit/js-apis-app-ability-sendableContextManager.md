@@ -81,7 +81,7 @@ convertFromContext(context: common.Context): SendableContext
 
 | 错误码ID | 错误信息 |
 | ------- | ------- |
-| 401     | If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
+| 401     | [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
 
 **示例：**
 
@@ -148,7 +148,7 @@ convertToContext(sendableContext: SendableContext): common.Context
 
 | 错误码ID | 错误信息 |
 | ------- | ------- |
-| 401     | If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
+| 401     | [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
 
 **示例：**
 
@@ -262,7 +262,7 @@ convertToApplicationContext(sendableContext: SendableContext): common.Applicatio
 
 | 错误码ID | 错误信息 |
 | ------- | ------- |
-| 401     | If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
+| 401     | [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
 
 **示例：**
 
@@ -378,7 +378,7 @@ convertToAbilityStageContext(sendableContext: SendableContext): common.AbilitySt
 
 | 错误码ID | 错误信息 |
 | ------- | ------- |
-| 401     | If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
+| 401     | [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
 
 **示例：**
 
@@ -492,7 +492,7 @@ convertToUIAbilityContext(sendableContext: SendableContext): common.UIAbilityCon
 
 | 错误码ID | 错误信息 |
 | ------- | ------- |
-| 401     | If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
+| 401     | [Sync] If the input parameter invalid. Possible causes: 1.Incorrect parameter types; 2.Parameter verification failed. |
 
 **示例：**
 
