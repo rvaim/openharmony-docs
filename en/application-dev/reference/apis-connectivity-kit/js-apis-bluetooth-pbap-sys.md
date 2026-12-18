@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=6c772da7ff9c268f1ccedac170d24b968a7b02e7 translatedAt=2026-12-15T01:45:21.801Z pushedAt=2026-12-18T02:16:14.012Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6c772da7ff9c268f1ccedac170d24b968a7b02e7 translatedAt=2026-12-15T01:45:21.801Z pushedAt=2026-12-18T03:40:40.432Z nl=1 -->
 
 The **pbap** module provides APIs for accessing the phone book of a device using the Bluetooth Phone Book Access Profile (PBAP).
 
@@ -751,7 +751,7 @@ try {
 
 ## SyncStateChangeParam
 
-Decribes the phone book synchronization status change information.
+Represents the phone book synchronization state change information.
 
 **Since:** 26.0.1
 
