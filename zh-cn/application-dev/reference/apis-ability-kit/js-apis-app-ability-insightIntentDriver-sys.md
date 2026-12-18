@@ -475,7 +475,7 @@ execute(param: ExecuteParam, callback: AsyncCallback\<insightIntent.ExecuteResul
 | -------- | -------- |
 | 201      | Permission denied. |
 | 202      | Not system application. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -566,7 +566,7 @@ execute(param: ExecuteParam): Promise\<insightIntent.ExecuteResult>
 | -------- | -------- |
 | 201      | Permission denied. |
 | 202      | Not system application. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |

@@ -47,7 +47,7 @@ saveEditedContentWithUri(uri: string): Promise\<AbilityResult\>
 
 |  错误码ID | 错误信息  |
 | ------------ | ------------ |
-| 401  | Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
+| 401  | [Async] Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
 | 29600001  | Internal error. |
 | 29600002  | Image input error. |
 | 29600003  | Image too big. |
@@ -133,7 +133,7 @@ saveEditedContentWithImage(pixelMap: image.PixelMap, option: image.PackingOption
 
 |  错误码ID | 错误信息  |
 | ------------ | ------------ |
-| 401  | Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
+| 401  | [Async] Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
 | 29600001  | Internal error. |
 | 29600002  | Image input error. |
 | 29600003  | Image too big. |
