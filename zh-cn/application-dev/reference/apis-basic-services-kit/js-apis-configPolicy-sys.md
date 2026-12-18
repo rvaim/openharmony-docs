@@ -2,8 +2,8 @@
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Customization-->
-<!--Owner: @liule_123-->
-<!--Designer: @sunshine_1984-->
+<!--Owner: @gcw_fourcpMG-->
+<!--Designer: @sunshine_liu-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @fang-jinxu-->
 
