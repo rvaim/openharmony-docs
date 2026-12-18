@@ -737,7 +737,7 @@ let connectCallback: accountManager.ConnectCallback = {
     remote.sendMessageRequest(requestCode, data, reply, option).then((result: rpc.RequestResult) => {
       // 需根据实际情况进行替换
       if (result.errCode != 0) {
-        console.info(`sendMessageRequest failed: ${result.errCode}`);
+        console.error(`sendMessageRequest failed: ${result.errCode}`);
       }
       // 从reply里读取结果
       let str = reply.readString();
@@ -815,7 +815,7 @@ let connectionId: number = 1;
 try {
   accountManager.disconnectAppServiceExtensionAbility(connectionId)
     .then(() => {
-      console.info(`Succeeded in disconnecting app service extension ability:`);
+      console.info(`Succeeded in disconnecting app service extension ability`);
     }).catch((err: BusinessError) => {
     console.error(`Failed to disconnect app service extension ability. Code: ${err.code}, message: ${err.message}`);
   });
