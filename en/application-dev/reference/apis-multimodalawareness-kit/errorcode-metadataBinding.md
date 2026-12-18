@@ -4,7 +4,7 @@
 <!--Owner: @codexu62-->
 <!--Designer: @yuxiaoyang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=b18a0b3700374eed52b0e75fa04ce96565bb7ef2 translatedAt=2026-09-14T01:41:18.621Z pushedAt=2026-09-14T10:03:33.566Z -->
 
 > **NOTE**

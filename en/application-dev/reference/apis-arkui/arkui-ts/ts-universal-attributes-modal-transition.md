@@ -5,7 +5,7 @@
 <!--Designer: @CCFFWW-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=39ca26def5c22dc659f3dc0b76ef62a29421e77a translatedAt=2026-09-02T11:56:33.585Z -->
+<!-- md-trans-meta sourceCommit=7ea2bbbb69926318048478b25de141f4b1373feb translatedAt=2026-12-11T06:49:35.222Z pushedAt=2026-12-11T08:51:57.197Z nl=1 -->
 
 Binds a full-screen modal page to the component through the bindContentCover attribute. When the modal page is displayed or hidden, transition effects can be displayed by setting transition parameters (ModalTransition or TransitionEffect).
 
@@ -31,12 +31,12 @@ Binds a full-screen modal page to the component, and controls the display and hi
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                       | Mandatory| Description                                                        |
 | ------- | ------------------------------------------- | ---- | ------------------------------------------------------------ |
 | isShow  | boolean                        | Yes   | Whether to display the full-screen modal page.<br>-true: displays the full-screen modal page.<br>-false: hides the full-screen modal page.<br>Since API version 10, this parameter supports [$$](../../../ui/state-management/arkts-two-way-sync.md) two-way binding variables.<br>Since API version 18, this parameter supports [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters) two-way binding variables.|
-| builder | [CustomBuilder](ts-types.md#custombuilder8) | Yes   | Configures the content of the full-screen modal page. The root node in the builder must be unique.<!--RP1--><!--RP1End-->                           |
+| builder | [CustomBuilder](ts-types.md#custombuilder8) | Yes   | Configuration of the full-screen modal page content.<!--RP1--><!--RP1End-->                           |
 | type | [ModalTransition](ts-universal-attributes-sheet-transition.md#modaltransition) | No   | System transition mode of the full-screen modal page.<br>Value principles: DEFAULT - switching up and down transition, NONE - no animation transition, ALPHA - opacity gradient transition.<br> Default value: ModalTransition.DEFAULT, that is, switching up and down transition.<br>**Note:**<br> When set simultaneously with transition, this attribute does not take effect, and only transition takes effect.                                 |
 
 **Return value**
@@ -59,12 +59,12 @@ Binds a full-screen modal page to the component, and controls the display and hi
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                       | Mandatory| Description                                                        |
 | ------- | ------------------------------------------- | ---- | ------------------------------------------------------------ |
 | isShow  | boolean                        | Yes   | Whether to display the full-screen modal page.<br>-true: Display the full-screen modal page.<br>-false: Hide the full-screen modal page.<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>Since API version 18, this parameter supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). |
-| builder | [CustomBuilder](ts-types.md#custombuilder8) | Yes  | Content of the modal.                                      |
+| builder | [CustomBuilder](ts-types.md#custombuilder8) | Yes   | Configuration of the full-screen modal page content. <!--RP1--><!--RP1End-->                                       |
 | options | [ContentCoverOptions](#contentcoveroptions) | No | Optional attributes for configuring the full-screen modal page. If this parameter is not passed, each optional attribute uses its default value. |
 
 **Return value**

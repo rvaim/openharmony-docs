@@ -170,9 +170,9 @@ XML模块提供XmlPullParser类用于解析XML文本，输入为包含XML数据�
    console.info(str); // 打印所有属性及其值
    ```
  
-   输出结果如下所示：
+   输出结果如下所示（note节点的属性及属性值）：
    ```txt
-   importance high logged true // note节点的属性及属性值
+   importance high logged true
    ```
 
 

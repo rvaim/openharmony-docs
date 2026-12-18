@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=98a1069e7cebe26db505e0281918e36485c64510 translatedAt=2026-11-03T04:00:26.355Z pushedAt=2026-11-13T01:06:00.180Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-11T07:03:47.543Z pushedAt=2026-12-11T08:51:57.213Z nl=1 -->
 
 A styled string is an object that associates text styles with text content. Styles specify text ranges through **start** and **length**, and multiple styles can be applied to the same range in a stacked manner. A styled string is an object used to create rich text. It supports setting various style types such as font style, decoration line, shadow, line height, and paragraph style, and also supports inserting images and custom drawing content. It can be bound to a **Text** component through [setStyledString](./ts-basic-components-text.md#setstyledstring12) in [TextController](./ts-basic-components-text.md#textcontroller11), or bound to a [RichEditor](./ts-basic-components-richeditor.md) component through [setStyledString](./ts-basic-components-richeditor.md#setstyledstring12) in [RichEditorStyledStringController](./ts-basic-components-richeditor.md#richeditorstyledstringcontroller12). It is suitable for scenarios that require flexible text style settings, such as rich text editing, chat message display, and document annotation. It supports dynamic modification of style content, style stacking, and conflict handling.
 
@@ -145,7 +145,7 @@ This API returns only styles explicitly set by the developer.
 | ------- | --------------------------------- | ---- | ------------------------------------------------------------ |
 | start | number | Yes  | Subscript that corresponds to the target range in the styled string.|
 | length | number | Yes  | Length of the target range in the styled string.|
-| styledKey | [StyledStringKey](#styledstringkey) | No | Enumeration value of the string style of the attribute character in the specified range.<br>**Note:** <br>If this parameter is not passed, the styles of all enumeration values of [StyledStringKey](#styledstringkey) set by the developer are obtained by default. |
+| styledKey | [StyledStringKey](#styledstringkey) | No | Enum value of the string style of the attribute character in the specified range.<br>**Note:** <br>If this parameter is not passed, the styles of all enumeration values of [StyledStringKey](#styledstringkey) set by the developer are obtained by default. |
 
 **Return value**
 
@@ -259,12 +259,13 @@ For details about the error codes, see [Universal Error Codes](../../errorcode-u
 
 Inherits from the [StyledString](#styledstring) class.
 
->  **An exception is thrown in the following cases:**
+> **NOTE**
 >
-> If the values of **start** and **length** are out of the acceptable range or if any mandatory parameter is passed as **undefined**, an exception is thrown.
+> An exception is thrown in the following cases:
 >
-> **styledKey** or **styledValue** is set to an invalid value or they do not match.
-> 
+> - If the values of **start** and **length** are out of the acceptable range or if any mandatory parameter is passed as **undefined**, an exception is thrown.
+>
+> - **styledKey** or **styledValue** is set to an invalid value or they do not match.
 
 ### replaceString
 
@@ -1163,7 +1164,7 @@ Called to draw a custom span.
 
 invalidate(): void
 
-Manually triggers a refresh of the **Text** component that uses this **CustomSpan**.
+Invalidates the **Text** component that uses this **CustomSpan**.
 
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
@@ -1381,7 +1382,7 @@ Describes the text background color style.
 
 | Name          | Type             | Read-Only  | Optional | Description    |
 | ------------ |---------------------| ---- | ---- | ------ |
-| textBackgroundStyle  |  [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11)  |  Yes  | No | Text background color of the styled string.<br>Default value:<br>{<br> color: Color.Transparent,<br>  radius: 0<br>} |
+| textBackgroundStyle  |  [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11-1)  |  Yes  | No | Text background style of the styled string.<br>Default value:<br>{<br> color: Color.Transparent,<br>  radius: 0,<br>  borderWidth: 0,<br>  borderColor: Same as the font color<br>} <br/>Since API version 26.1.0, the **borderWidth** and **borderColor** attributes are added. |
 
 ### constructor<sup>14+</sup>
 
@@ -1575,15 +1576,15 @@ struct StyledStringProcessDemo {
             .onClick(() => {
               let styles = this.mutableStyledString1.getStyles(0, this.mutableStyledString1.length);
               if (styles.length == 2) {
-                for (let i = 0; i < styles.length; i++) {
-                  console.info('StyledString style object start:' + styles[i].start);
-                  console.info('StyledString style object length:' + styles[i].length);
-                  console.info('StyledString style object key:' + styles[i].styledKey);
-                  if (styles[i].styledKey === 0) {
-                    let fontAttr = styles[i].styledValue as TextStyle;
+                styles.forEach((style: SpanStyle) => {
+                  console.info('StyledString style object start:' + style.start);
+                  console.info('StyledString style object length:' + style.length);
+                  console.info('StyledString style object key:' + style.styledKey);
+                  if (style.styledKey === 0) {
+                    let fontAttr = style.styledValue as TextStyle;
                     console.info('StyledString fontColor:' + fontAttr.fontColor);
                   }
-                }
+                })
               }
               if (styles[0] !== undefined) {
                 this.mutableStyledString2.setStyle(styles[0]);
@@ -1702,7 +1703,9 @@ struct StyledStringBindEventsDemo {
 
 ### Example 3: Setting the Text Style
 
-This example shows how to query and set styles for styled strings using the [getStyles](#getstyles) and [setStyle](#setstyle) APIs, available since API version 12.
+This example uses the [getStyles](#getstyles) and [setStyle](#setstyle) APIs to query and set styles for styled strings, and uses the **borderWidth** and **borderColor** attributes to set the text border.
+
+Since API version 12, the [getStyles](#getstyles) and [setStyle](#setstyle) APIs are added. Since API version 26.1.0, the [BackgroundColorStyle](#backgroundcolorstyle14) class adds the **borderWidth** and **borderColor** attributes.
 
 ```ts
 // xxx.ets
@@ -1729,7 +1732,7 @@ struct StyledStringSetTextStyleDemo {
     superscript: SuperscriptStyle.SUBSCRIPT
   });
   // Create a styled string object with multiple text styles: mutableStyledString1.
-  mutableStyledString1: MutableStyledString = new MutableStyledString('45-minute workout', [{
+  mutableStyledString1: MutableStyledString = new MutableStyledString('Exercise 45 minutes Text Border', [{
     start: 0,
     length: 2,
     styledKey: StyledStringKey.FONT,
@@ -1739,6 +1742,11 @@ struct StyledStringSetTextStyleDemo {
     length: 2,
     styledKey: StyledStringKey.FONT,
     styledValue: this.fontStyleAttr2
+  }, {
+    start: 7,
+    length: 11,
+    styledKey: StyledStringKey.BACKGROUND_COLOR,
+    styledValue: new BackgroundColorStyle({ color: '#33007DFF', radius: 5, borderWidth: 2, borderColor: Color.Blue })
   }
   ]);
   // Create a styled string object with multiple styles: mutableStyledString2.
@@ -1799,7 +1807,7 @@ struct StyledStringSetTextStyleDemo {
   build() {
     Column() {
       Column({ space: 10 }) {
-        // Display the attribute string configured with various font styles. The Text component also configures the conflicting parts to take effect from the attribute string configuration, while the non-conflicting ranges take effect from the Text component's attribute settings.
+        // Display the styled string configured with various font styles. The Text component also configures the conflicting parts to take effect from the styled string configuration, while the non-conflicting ranges take effect from the Text component's attribute settings.
         Text(undefined, this.options)
           .fontColor(this.fontColor1)
           .font({ size: 20, weight: 500, style: FontStyle.Normal })
@@ -1820,12 +1828,12 @@ struct StyledStringSetTextStyleDemo {
           .onClick(() => {
             let styles = this.mutableStyledString1.getStyles(0, this.mutableStyledString1.length);
             if (styles.length !== 0) {
-              for (let i = 0; i < styles.length; i++) {
-                console.info('mutableStyledString1 style object start:' + styles[i].start);
-                console.info('mutableStyledString1 style object length:' + styles[i].length);
-                console.info('mutableStyledString1 style object key:' + styles[i].styledKey);
-                if (styles[i].styledKey === 0) {
-                  let fontAttr = styles[i].styledValue as TextStyle;
+              styles.forEach((style: SpanStyle) => {
+                console.info('mutableStyledString1 style object start:' + style.start);
+                console.info('mutableStyledString1 style object length:' + style.length);
+                console.info('mutableStyledString1 style object key:' + style.styledKey);
+                if (style.styledKey === 0) {
+                  let fontAttr = style.styledValue as TextStyle;
                   console.info('mutableStyledString1 fontColor:' + fontAttr.fontColor);
                   console.info('mutableStyledString1 fontSize:' + fontAttr.fontSize);
                   console.info('mutableStyledString1 fontWeight:' + fontAttr.fontWeight);
@@ -1833,7 +1841,7 @@ struct StyledStringSetTextStyleDemo {
                   console.info('mutableStyledString1 fontFamily:' + fontAttr.fontFamily);
                   console.info('mutableStyledString1 superscript:' + fontAttr.superscript);
                 }
-              }
+              })
             }
           })
           .margin({ top: 10 })
@@ -1841,37 +1849,37 @@ struct StyledStringSetTextStyleDemo {
           .onClick(() => {
             let styles = this.mutableStyledString2.getStyles(0, this.mutableStyledString2.length);
             if (styles.length !== 0) {
-              for (let i = 0; i < styles.length; i++) {
-                console.info('mutableStyledString2 style object start:' + styles[i].start);
-                console.info('mutableStyledString2 style object length:' + styles[i].length);
-                console.info('mutableStyledString2 style object key:' + styles[i].styledKey);
-                if (styles[i].styledKey === 1) {
-                  let decoAttr = styles[i].styledValue as DecorationStyle;
+              styles.forEach((style: SpanStyle) => {
+                console.info('mutableStyledString2 style object start:' + style.start);
+                console.info('mutableStyledString2 style object length:' + style.length);
+                console.info('mutableStyledString2 style object key:' + style.styledKey);
+                if (style.styledKey === 1) {
+                  let decoAttr = style.styledValue as DecorationStyle;
                   console.info('mutableStyledString2 decoration type:' + decoAttr.type);
                   console.info('mutableStyledString2 decoration color:' + decoAttr.color);
                 }
-                if (styles[i].styledKey === 2) {
-                  let baselineAttr = styles[i].styledValue as BaselineOffsetStyle;
+                if (style.styledKey === 2) {
+                  let baselineAttr = style.styledValue as BaselineOffsetStyle;
                   console.info('mutableStyledString2 baselineOffset:' + baselineAttr.baselineOffset);
                 }
-                if (styles[i].styledKey === 3) {
-                  let letterAttr = styles[i].styledValue as LetterSpacingStyle;
+                if (style.styledKey === 3) {
+                  let letterAttr = style.styledValue as LetterSpacingStyle;
                   console.info('mutableStyledString2 letterSpacing:' + letterAttr.letterSpacing);
                 }
-                if (styles[i].styledKey === 4) {
-                  let textShadowAttr = styles[i].styledValue as TextShadowStyle;
+                if (style.styledKey === 4) {
+                  let textShadowAttr = style.styledValue as TextShadowStyle;
                   let shadowValues = textShadowAttr.textShadow;
                   if (shadowValues.length > 0) {
-                    for (let j = 0; j < shadowValues.length; j++) {
-                      console.info('mutableStyledString2 textShadow type:' + shadowValues[j].type);
-                      console.info('mutableStyledString2 textShadow radius:' + shadowValues[j].radius);
-                      console.info('mutableStyledString2 textShadow color:' + shadowValues[j].color);
-                      console.info('mutableStyledString2 textShadow offsetX:' + shadowValues[j].offsetX);
-                      console.info('mutableStyledString2 textShadow offsetY:' + shadowValues[j].offsetY);
-                    }
+                    shadowValues.forEach((shadow: ShadowOptions) => {
+                      console.info('mutableStyledString2 textShadow type:' + shadow.type);
+                      console.info('mutableStyledString2 textShadow radius:' + shadow.radius);
+                      console.info('mutableStyledString2 textShadow color:' + shadow.color);
+                      console.info('mutableStyledString2 textShadow offsetX:' + shadow.offsetX);
+                      console.info('mutableStyledString2 textShadow offsetY:' + shadow.offsetY);
+                    })
                   }
                 }
-              }
+              })
             }
           })
           .margin({ top: 10 })
@@ -1973,11 +1981,11 @@ struct StyledStringSetImageDemo {
         Button('Image: Get')
           .onClick(() => {
             let imageArray = this.mutableStr.getStyles(0, 1, StyledStringKey.IMAGE);
-            for (let i = 0; i < imageArray.length; ++i) {
-              console.info('mutableStr start ' + imageArray[i].start + ' length ' + imageArray[i].length + ' type ' +
-                imageArray[i].styledKey);
-              if (imageArray[i].styledKey === 300) {
-                let attachment = imageArray[i].styledValue as ImageAttachment;
+            imageArray.forEach((imageStyle: SpanStyle) => {
+              console.info('mutableStr start ' + imageStyle.start + ' length ' + imageStyle.length + ' type ' +
+                imageStyle.styledKey);
+              if (imageStyle.styledKey === 300) {
+                let attachment = imageStyle.styledValue as ImageAttachment;
                 this.imagePixelMap3 = attachment.value;
                 console.info('mutableStr value ' + JSON.stringify(attachment.value));
                 if (attachment.size !== undefined) {
@@ -1990,7 +1998,7 @@ struct StyledStringSetImageDemo {
                   console.info('mutableStr radius ' + JSON.stringify(radius));
                 }
               }
-            }
+            })
           })
         Image(this.imagePixelMap3).width(50).height(50)
         Button('Image: Append')
@@ -2151,29 +2159,6 @@ struct StyledStringSetLineheightParagraphstyleDemo {
           .borderWidth(1)
           .copyOption(CopyOptions.InApp)
           .draggable(true)
-
-        // Query the paragraph style.
-        Text()
-          .onClick(() => {
-            let styles = this.paragraphStyledString1.getStyles(0, this.paragraphStyledString1.length);
-            if (styles.length !== 0) {
-              for (let i = 0; i < styles.length; i++) {
-                console.info('paragraphStyledString1 style object start:' + styles[i].start);
-                console.info('paragraphStyledString1 style object length:' + styles[i].length);
-                console.info('paragraphStyledString1 style object key:' + styles[i].styledKey);
-                if (styles[i].styledKey === 200) {
-                  let paraAttr = styles[i].styledValue as ParagraphStyle;
-                  console.info('paragraphStyledString1 textAlign:' + paraAttr.textAlign);
-                  console.info('paragraphStyledString1 textIndent:' + paraAttr.textIndent);
-                  console.info('paragraphStyledString1 maxLines:' + paraAttr.maxLines);
-                  console.info('paragraphStyledString1 wordBreak:' + paraAttr.wordBreak);
-                  console.info('paragraphStyledString1 leadingMargin:' + paraAttr.leadingMargin);
-                  console.info('paragraphStyledString1 overflow:' + paraAttr.overflow);
-                }
-              }
-            }
-          })
-          .margin({ top: 10 })
       }
       .width('100%')
     }
@@ -2819,10 +2804,10 @@ struct StyledStringImageAttachmentInterfaceDemo {
   private async updateImageInfoStr() {
     this.message = 'Image info: \n';
     let imageArray = this.mutableStr.getStyles(0, this.mutableStr.length, StyledStringKey.IMAGE);
-    for (let i = 0; i < imageArray.length; ++i) {
+    imageArray.forEach((imageStyle: SpanStyle, i: number) => {
       this.message += (' Image ' + i + ':\n');
-      if (imageArray[i].styledKey === StyledStringKey.IMAGE) {
-        let attachment = imageArray[i].styledValue as ImageAttachment;
+      if (imageStyle.styledKey === StyledStringKey.IMAGE) {
+        let attachment = imageStyle.styledValue as ImageAttachment;
         if (attachment.size !== undefined) {
           let w: number = attachment.size.width as number;
           let h: number = attachment.size.height as number;
@@ -2834,7 +2819,7 @@ struct StyledStringImageAttachmentInterfaceDemo {
           this.message += ('    sizeInVp width = ' + w.toFixed(2) + ' \theight = ' + h.toFixed(2) + '\n\n');
         }
       }
-    }
+    })
   }
 
   private async getPixmapFromMedia(resource: Resource) {
@@ -2989,19 +2974,19 @@ struct leadingMarginSpanDemo {
             if (styles.length == 0) {
               return;
             }
-            for (let i = 0; i < styles.length; i++) {
-              console.info('getStyles style object start:' + styles[i].start);
-              console.info('getStyles style object length:' + styles[i].length);
-              console.info('getStyles style object key:' + styles[i].styledKey);
-              if (styles[i].styledKey === 200) {
-                let paraAttr = styles[i].styledValue as ParagraphStyle;
+            styles.forEach((style: SpanStyle) => {
+              console.info('getStyles style object start:' + style.start);
+              console.info('getStyles style object length:' + style.length);
+              console.info('getStyles style object key:' + style.styledKey);
+              if (style.styledKey === 200) {
+                let paraAttr = style.styledValue as ParagraphStyle;
                 console.info('getStyles leadingMarginSpan:' + paraAttr.leadingMarginSpan);
                 let leadingMarginSpanClass = paraAttr.leadingMarginSpan as MyLeadingMarginSpan;
                 if (leadingMarginSpanClass != null) {
                   console.info('getStyles leadingMarginSpan getText: ' + leadingMarginSpanClass.getText());
                 }
               }
-            }
+            })
           }).margin({ top: 10 })
       }
     }
@@ -3631,12 +3616,12 @@ struct StyledStringImageTagDemo {
           // Obtain the image text tag.
           let imageStyles = this.mutableStr.getStyles(0, this.mutableStr.length, StyledStringKey.IMAGE);
           let tags = '';
-          for (let i = 0; i < imageStyles.length; i++) {
-            let attachment = imageStyles[i].styledValue as ImageAttachment;
+          imageStyles.forEach((imageStyle: SpanStyle) => {
+            let attachment = imageStyle.styledValue as ImageAttachment;
             if (attachment.imageTag !== undefined) {
               tags += attachment.imageTag;
             }
-          }
+          })
           this.tagResult = this.plainText + tags;
         })
     }

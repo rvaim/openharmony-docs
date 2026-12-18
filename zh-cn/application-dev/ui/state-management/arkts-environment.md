@@ -8,7 +8,7 @@
 
 如果开发者需要获取应用程序运行设备的环境参数（如多语言、深浅色模式等）以进行不同的场景判断，可以使用Environment设备环境查询。
 
-Environment是ArkUI框架在应用程序启动时创建的单例对象，为[AppStorage](./arkts-appstorage.md)提供应用程序运行状态的属性。所有属性都是不可变的简单类型。
+Environment是ArkUI框架在应用程序启动时创建的单例对象，为[AppStorage](./arkts-appstorage.md)提供应用程序运行状态的属性。所有属性都是不可变的简单类型（string，number和boolean）。
 
 Environment提供了读取系统环境变量并将其值写入AppStorage的功能。开发者需要通过AppStorage获取环境变量的值。详细信息请参阅 [Environment 内置参数](#environment内置参数)。
 

@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3ddb6f7d5458e03f96ae5f64e626eb2fb03d26f6 translatedAt=2026-11-09T11:40:52.205Z pushedAt=2026-11-10T01:59:23.643Z nl=1 -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:33:53.153Z pushedAt=2026-12-16T02:33:38.320Z nl=1 -->
 
 ```c
 typedef struct ArkUI_Context ArkUI_Context
@@ -19,5 +19,5 @@ Defines a context object of the ArkUI native UI, which is used to represent the 
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)
 

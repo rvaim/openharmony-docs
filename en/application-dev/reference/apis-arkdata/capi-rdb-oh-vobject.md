@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7ef9b5061ca4cac695cf7b193861ba482e2c784a translatedAt=2026-09-04T03:03:41.006Z pushedAt=2026-09-09T09:11:03.676Z -->
+<!-- md-trans-meta sourceCommit=11e8b44c3c723edcb84a6d3f9752e72c01755a10 translatedAt=2026-12-15T12:39:28.376Z pushedAt=2026-12-16T07:52:36.460Z nl=1 -->
 
 ```c
-typedef struct {...} OH_VObject
+typedef struct OH_VObject {...} OH_VObject
 ```
 
 ## Overview
@@ -67,6 +67,10 @@ Converts a single parameter or array of type int64_t to a value of type **OH_VOb
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
 
+**See also**
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### putDouble()
 
 ```c
@@ -93,6 +97,10 @@ Converts a single parameter or an array of the double type into a value of the O
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
 
+**See also**
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### putText()
 
 ```c
@@ -117,6 +125,10 @@ Converts a string of type char * to a value of type **OH_VObject**.
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 ### putTexts()
 
@@ -144,6 +156,10 @@ Converts a string array of the char * type to a value of the OH_VObject type.
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
 
+**See also**
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### destroy()
 
 ```c
@@ -167,3 +183,7 @@ Destroys an **OH_VObject** object and reclaims the memory occupied.
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_VObject](capi-rdb-oh-vobject.md)

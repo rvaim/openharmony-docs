@@ -5,7 +5,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2682872f0f2f8e756a94a4840ecbd41e2087deeb translatedAt=2026-11-03T03:47:15.400Z pushedAt=2026-11-04T03:11:46.940Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T09:56:30.250Z pushedAt=2026-12-14T03:09:40.966Z nl=1 -->
 
 ## Overview
 
@@ -213,7 +213,7 @@ Sets the noise reduction mode of the audio accessory.
 | -- | -- |
 | [OH_AudioAccessoryManager](capi-ohaudio-oh-audioaccessorymanager.md) *manager | Pointer to the audio accessory manager instance obtained through OH_AudioManager_GetAccessoryManager. |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Pointer to the audio accessory instance obtained through OH_AudioAccessoryManager_CreateInput. |
-| [OH_AudioNoiseReductionMode](capi-native-audio-common-h.md#oh_audionoisereductionmode) mode | Noise reduction mode to set. It must be one of the modes registered through RegisterNoiseReductionCapability. |
+| [OH_AudioNoiseReductionMode](capi-native-audio-common-h.md#oh_audionoisereductionmode) mode | Noise reduction mode to set. It must be one of the modes registered using **OH_AudioAccessoryManager_RegisterNoiseReductionCapability**. |
 
 **Return**
 
@@ -233,9 +233,9 @@ Connects an audio accessory to the audio system.
 
 > **NOTE**
 >
-> - Before calling this function, obtain the audio accessory manager instance through OH_AudioManager_GetAccessoryManager and create the accessory instance through OH_AudioAccessoryManager_CreateInput.
-> - It is recommended that the audio accessory management program preferentially integrate with the smart life application to provide users with a consistent device discovery and connection experience.
-> - If it is used as a standalone audio accessory management application, the ACL permission ohos.permission.MANAGE_AUDIO_ACCESSORY is required.
+> - Before calling this function, obtain the audio accessory manager instance using **OH_AudioManager_GetAccessoryManager** and create an audio accessory instance using **OH_AudioAccessoryManager_CreateInput**.
+> - It is recommended that the audio accessory manager program be integrated into the AI Life app first to provide users with a consistent device discovery and connection experience.
+> - If it is connected as a standalone audio accessory management app, the ACL permission **ohos.permission.MANAGE_AUDIO_ACCESSORY** must be requested.
 
 **Required Permissions:** ohos.permission.MANAGE_AUDIO_ACCESSORY
 

@@ -246,6 +246,7 @@
       - [RunningMultiAppInfo (多开应用运行信息)(系统接口)](js-apis-inner-application-runningMultiAppInfo-sys.md)
       - [RunningMultiInstanceInfo (多实例应用运行信息)(系统接口)](js-apis-inner-application-runningMultiInstanceInfo-sys.md)
       - [ServiceExtensionContext (系统接口)](js-apis-inner-application-serviceExtensionContext-sys.md)
+      - [ToolInfo (CLI工具信息)(系统接口)](js-apis-inner-application-ToolInfo-sys.md)
       - [UIServiceExtensionContext (系统接口)](js-apis-inner-application-uiserviceExtensionContext-sys.md)
       - [UIServiceHostProxy (系统接口)](js-apis-inner-application-uiservicehostproxy-sys.md)
       - [UIAbilityContext (UIAbility上下文)(系统接口)](js-apis-inner-application-uiAbilityContext-sys.md)

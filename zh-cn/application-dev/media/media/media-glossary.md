@@ -19,7 +19,7 @@ status: active
 
 ### Audio Focus；音频焦点
 
-  系统音频管理的策略机制。当多个应用同时播放音频时，系统通过音频焦点控制播放优先级，避免音频冲突。AVPlayer通过AudioInterruptMode配置焦点处理策略。
+  系统音频管理的策略机制。当多个应用同时播放音频时，系统通过音频焦点控制播放优先级，避免音频冲突。AVPlayer通过audioInterruptMode配置焦点处理策略。
 
 ### AVImageGenerator；视频帧生成器
 

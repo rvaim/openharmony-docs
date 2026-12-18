@@ -34,11 +34,13 @@
 | [typedef bool (\*OH_AudioAccessoryInputStream_ReleaseCallback)(OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream)](#oh_audioaccessoryinputstream_releasecallback) | OH_AudioAccessoryInputStream_ReleaseCallback | 输入流释放事件回调函数。 |
 | [typedef bool (\*OH_AudioAccessoryInputStream_GetLatencyCallback)(OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream, int32_t *latency)](#oh_audioaccessoryinputstream_getlatencycallback) | OH_AudioAccessoryInputStream_GetLatencyCallback | 查询输入流当前时延的回调函数。 |
 | [typedef bool (\*OH_AudioAccessoryInputStream_GetFramePositionCallback)(OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream, int64_t *framePosition, int64_t *timestamp)](#oh_audioaccessoryinputstream_getframepositioncallback) | OH_AudioAccessoryInputStream_GetFramePositionCallback | 查询输入流当前采集位置的回调函数。 |
+| [typedef bool (\*OH_AudioAccessoryInputStream_SetMuteCallback)(OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream, bool mute)](#oh_audioaccessoryinputstream_setmutecallback) | OH_AudioAccessoryInputStream_SetMuteCallback | 设置音频配件输入流静音状态的回调函数，用于通知配件侧。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterStartCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_StartCallback callback)](#oh_audioaccessoryinputstreammanager_registerstartcallback) | - | 注册输入流启动事件回调函数。应用需要通过音频配件输入流采集音频时，需注册此回调。如果未注册，音频系统将拒绝创建输入流并清理相关资源。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterStopCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_StopCallback callback)](#oh_audioaccessoryinputstreammanager_registerstopcallback) | - | 注册输入流停止事件回调函数。应用需要通过音频配件输入流采集音频时，需注册此回调。如果未注册，音频系统将拒绝创建输入流并清理相关资源。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterReleaseCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_ReleaseCallback callback)](#oh_audioaccessoryinputstreammanager_registerreleasecallback) | - | 注册输入流释放事件回调函数。应用需要通过音频配件输入流采集音频时，需注册此回调。如果未注册，音频系统将拒绝创建输入流并清理相关资源。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterLatencyCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_GetLatencyCallback callback)](#oh_audioaccessoryinputstreammanager_registerlatencycallback) | - | 注册输入流时延查询回调函数。应用需要通过音频配件输入流采集音频时，需注册此回调。如果未注册，音频系统将拒绝创建输入流并清理相关资源。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterFramePositionCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_GetFramePositionCallback callback)](#oh_audioaccessoryinputstreammanager_registerframepositioncallback) | - | 注册输入流帧位置查询回调函数，用于查询输入流当前采集位置。应用需要通过音频配件输入流采集音频时，需注册此回调。如果未注册，音频系统将拒绝创建输入流并清理相关资源。 |
+| [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_SetMuteCallback callback)](#oh_audioaccessoryinputstreammanager_registersetmutecallback) | - | 注册输入流静音状态通知回调函数。此回调为可选，如果未注册，配件侧将无法收到静音状态通知，可能导致静音状态不同步。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_Write(OH_AudioAccessoryInputStream *stream, const uint8_t *data, uint32_t dataSize)](#oh_audioaccessoryinputstreammanager_write) | - | 向音频配件输入流写入音频数据。 |
 | [OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_GetWritableSize(OH_AudioAccessoryInputStream *stream, uint32_t *writableSize)](#oh_audioaccessoryinputstreammanager_getwritablesize) | - | 获取音频配件输入流缓冲区的可写大小。 |
 
@@ -56,7 +58,7 @@ typedef bool (*OH_AudioAccessory_OpenInputStreamCallback)(OH_AudioAccessory *acc
 
 触发时机：当应用请求从该音频配件采集音频时，音频系统调用此回调。系统传递正在打开的输入流信息，以便配件准备相应的音频数据传输通道。
 
-使用要求：在此回调中，需注册输入流的启动、停止、释放、时延查询和帧位置查询回调。只能在此回调执行期间注册这些输入流回调。
+使用要求：在此回调中，需注册输入流的启动、停止、释放、时延查询和帧位置查询回调。只能在此回调执行期间注册这些输入流回调。在此回调中还可调用[OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback](#oh_audioaccessoryinputstreammanager_registersetmutecallback)注册可选的静音通知回调；如果未注册，配件侧将无法收到静音状态通知，可能导致静音状态不同步（例如界面显示的静音状态与实际不一致）。
 
 **起始版本：** 26.0.0
 
@@ -216,6 +218,34 @@ typedef bool (*OH_AudioAccessoryInputStream_GetFramePositionCallback)(OH_AudioAc
 | -- | -- |
 | bool | true：获取采集位置成功。<br>false：获取采集位置失败。 |
 
+### OH_AudioAccessoryInputStream_SetMuteCallback()
+
+```c
+typedef bool (*OH_AudioAccessoryInputStream_SetMuteCallback)(OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream, bool mute)
+```
+
+**描述**
+
+设置音频配件输入流静音状态的回调函数，用于通知配件侧。
+
+触发时机：当系统请求对输入流静音或取消静音时触发此回调。配件收到此回调后应应用该静音状态。配件仍应按20ms的正常节奏调用[OH_AudioAccessoryInputStreamManager_Write](#oh_audioaccessoryinputstreammanager_write)写入静音（零填充）音频数据，而非停止写入数据。这样可以维持流的时序节奏，避免潜在的时序问题。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 名称 | 描述 |
+| -- | -- |
+| [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | 拥有该流的音频配件。 |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | 输入流引用。 |
+| bool mute | true表示将输入流静音；false表示取消静音。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| bool | 返回true，表示静音状态处理成功；返回false，表示处理失败。 |
+
 ### OH_AudioAccessoryInputStreamManager_RegisterStartCallback()
 
 ```c
@@ -365,6 +395,36 @@ OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterFramePositionC
 | 类型 | 说明 |
 | -- | -- |
 | [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数为空。<br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：未在OH_AudioAccessory_OpenInputStreamCallback执行期间调用，或输入流已经释放。 |
+
+### OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback()
+
+```c
+OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback(OH_AudioAccessoryInputStream *stream, OH_AudioAccessoryInputStream_SetMuteCallback callback)
+```
+
+**描述**
+
+注册输入流静音状态通知回调函数。此回调为可选，如果未注册，配件侧将无法收到静音状态通知，可能导致静音状态不同步。
+
+> **说明：**
+>
+> - 此函数必须在OH_AudioAccessory_OpenInputStreamCallback执行期间调用。
+> - 在其他任何时间调用此函数将返回AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 名称 | 描述 |
+| -- | -- |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | 输入流句柄指针。 |
+| OH_AudioAccessoryInputStream_SetMuteCallback callback | 静音状态通知回调函数指针。此回调为可选，不注册时配件侧将无法接收静音状态通知，一旦注册则不可为空。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数为空。<br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：在OH_AudioAccessory_OpenInputStreamCallback外部调用或流已释放。 |
 
 ### OH_AudioAccessoryInputStreamManager_Write()
 

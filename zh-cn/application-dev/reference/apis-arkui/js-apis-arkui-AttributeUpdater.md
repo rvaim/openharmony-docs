@@ -13,6 +13,20 @@
 > - 从API version 12开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
 >
 > - 本模块接口仅可在Stage模型下使用。
+>
+> - 当与属性方法同时设置，或在AttributeUpdater中实现applyNormalAttribute等方法时，AttributeUpdater会与状态管理更新机制同时生效，易出现混淆。因此，不建议在同一组件上同时使用属性方法（状态管理机制）和AttributeUpdater属性直通更新两种方式设置相同属性。
+>  
+> - 当与属性方法同时设置时，属性生效的原则为：后设置的生效。若先进行属性直通更新，后通过状态管理机制更新属性方法，则后更新的属性方法生效；若先通过状态管理机制更新属性方法，后进行属性直通更新，则属性直通更新生效。
+>  
+> - 一个AttributeUpdater对象只能同时关联一个组件，否则将出现设置的属性只在一个组件上生效的现象。
+>  
+> - 开发者需要自行保障AttributeUpdater中T和C的类型匹配。比如T为ImageAttribute，C要对应为ImageInterface，否则可能导致使用updateConstructorParams时功能异常。
+>  
+> - updateConstructorParams当前只支持Button、Image、Text、Span、SymbolSpan和ImageSpan组件。
+>  
+> - AttributeUpdater不支持深浅色切换等状态管理相关的操作。
+>
+> - 在[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的场景中调用[AttributeUpdater](#attributeupdatert-c--initializert)对象的接口时，建议使用[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask)接口明确UI上下文，参考[执行绑定UI实例的闭包](../../ui/arkts-global-interface.md#执行绑定ui实例的闭包)示例。
 
 
 ## 导入模块
@@ -20,25 +34,6 @@
 ```ts
 import { AttributeUpdater } from '@kit.ArkUI';
 ```
-
->  **使用说明：**
->  
->  1. 当与属性方法同时设置，或在AttributeUpdater中实现applyNormalAttribute等方法时，AttributeUpdater会与状态管理更新机制同时生效，易出现混淆。因此，不建议在同一组件上同时使用属性方法（状态管理机制）和AttributeUpdater属性直通更新两种方式设置相同属性。
->  
->  2. 当与属性方法同时设置时，属性生效的原则为：后设置的生效。
->  若先进行属性直通更新，后通过状态管理机制更新属性方法，则后更新的属性方法生效；
->  若先通过状态管理机制更新属性方法，后进行属性直通更新，则属性直通更新生效。
->  
->  3. 一个AttributeUpdater对象只能同时关联一个组件，否则将出现设置的属性只在一个组件上生效的现象。
->  
->  4. 开发者需要自行保障AttributeUpdater中T和C的类型匹配。比如T为ImageAttribute，C要对应为ImageInterface，否则可能导致
->  使用updateConstructorParams时功能异常。
->  
->  5. updateConstructorParams当前只支持Button、Image、Text、Span、SymbolSpan和ImageSpan组件。
->  
->  6. AttributeUpdater不支持深浅色切换等状态管理相关的操作。
->
->  7. 在[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的场景中调用[AttributeUpdater](#attributeupdatert-c--initializert)对象的接口时，建议使用[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask)接口明确UI上下文，参考[执行绑定UI实例的闭包](../../ui/arkts-global-interface.md#执行绑定ui实例的闭包)示例。
 
 ## Initializer\<T>
 type Initializer\<T> = () => T

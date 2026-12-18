@@ -1,11 +1,11 @@
 # ArkUI_DialogDismissEvent
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=86ce2b7ed3ca03b420a1e39316aea5781e8c605d translatedAt=2026-11-09T11:41:11.380Z pushedAt=2026-11-10T02:03:25.002Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:35:41.494Z pushedAt=2026-12-16T02:36:28.225Z nl=1 -->
 
 ```c
 typedef struct ArkUI_DialogDismissEvent ArkUI_DialogDismissEvent

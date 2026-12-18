@@ -27,7 +27,7 @@ import { common } from '@kit.AbilityKit';
 
 | 名称       | 类型   | 只读   | 可选   | 说明      |
 | -------- | ------ | ---- | ---- | ------- |
-| stageMode | boolean | 否    | 否    | 表示是否Stage模型。<br>true：[Stage模型](../../application-models/ability-terminology.md#stage模型)。<br>false：[FA模型](../../application-models/ability-terminology.md#fa模型)。 |
+| stageMode | boolean | 否    | 否    | 表示是否Stage模型。<br>true：[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)。<br>false：[FA模型](../../application-models/ability-terminology.md#feature-ability-model-fafa模型)。 |
 
 **示例：**
 

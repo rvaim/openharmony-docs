@@ -307,6 +307,8 @@ start(callback: AsyncCallback<void\>): void
 
 启动音频采集器，开始获取音频数据。使用callback异步回调。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -335,6 +337,8 @@ audioCapturer.start((err: BusinessError) => {
 start(): Promise<void\>
 
 启动音频采集器，开始获取音频数据。使用Promise异步回调。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -399,6 +403,8 @@ stop(callback: AsyncCallback<void\>): void
 
 停止音频采集器，停止输入音频流。使用callback异步回调。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -427,6 +433,8 @@ audioCapturer.stop((err: BusinessError) => {
 stop(): Promise<void\>
 
 停止音频采集器，停止输入音频流。使用Promise异步回调。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -457,6 +465,8 @@ release(callback: AsyncCallback<void\>): void
 
 释放音频采集器。使用callback异步回调。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -485,6 +495,8 @@ audioCapturer.release((err: BusinessError) => {
 release(): Promise<void\>
 
 释放音频采集器。使用Promise异步回调。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
@@ -794,15 +806,25 @@ console.info(`Info streamId: ${info.streamId}`);
 console.info(`Info source: ${info.capturerInfo.source}`);
 console.info(`Info capturerFlags: ${info.capturerInfo.capturerFlags}`);
 console.info(`Info muted: ${info.muted}`);
-console.info(`Info type: ${info.deviceDescriptors[0].deviceType}`);
-console.info(`Info role: ${info.deviceDescriptors[0].deviceRole}`);
-console.info(`Info name: ${info.deviceDescriptors[0].name}`);
-console.info(`Info address: ${info.deviceDescriptors[0].address}`);
-console.info(`Info samplerates: ${info.deviceDescriptors[0].sampleRates[0]}`);
-console.info(`Info channelcounts: ${info.deviceDescriptors[0].channelCounts[0]}`);
-console.info(`Info channelmask: ${info.deviceDescriptors[0].channelMasks[0]}`);
-if (info.deviceDescriptors[0].encodingTypes) {
-  console.info(`Device encodingTypes: ${info.deviceDescriptors[0].encodingTypes[0]}`);
+if (info.deviceDescriptors.length > 0) {
+  console.info(`Info type: ${info.deviceDescriptors[0].deviceType}`);
+  console.info(`Info role: ${info.deviceDescriptors[0].deviceRole}`);
+  console.info(`Info name: ${info.deviceDescriptors[0].name}`);
+  console.info(`Info address: ${info.deviceDescriptors[0].address}`);
+  if (info.deviceDescriptors[0].sampleRates?.length) {
+    console.info(`Info samplerates: ${info.deviceDescriptors[0].sampleRates[0]}`);
+  }
+  if (info.deviceDescriptors[0].channelCounts?.length) {
+    console.info(`Info channelcounts: ${info.deviceDescriptors[0].channelCounts[0]}`);
+  }
+  if (info.deviceDescriptors[0].channelMasks?.length) {
+    console.info(`Info channelmask: ${info.deviceDescriptors[0].channelMasks[0]}`);
+  }
+  if (info.deviceDescriptors[0].encodingTypes?.length) {
+    console.info(`Device encodingTypes: ${info.deviceDescriptors[0].encodingTypes[0]}`);
+  }
+} else {
+  console.error('getCurrentAudioCapturerChangeInfo: no device descriptors');
 }
 ```
 
@@ -1260,6 +1282,8 @@ on(type: 'readData', callback: Callback\<ArrayBuffer>): void
 
 为了消除麦克风硬件设计带来的上电杂音，通常会对录音启动后的前100ms数据进行静音。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 
 **参数：**
@@ -1321,6 +1345,8 @@ audioCapturer.start((err: BusinessError) => {
 off(type: 'readData', callback?: Callback\<ArrayBuffer>): void
 
 取消监听音频数据读取回调事件。使用callback异步回调。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
 

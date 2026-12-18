@@ -29,7 +29,7 @@
   
   ``` TypeScript
   import nativeNode from 'libentry.so';
-  import { NodeContent } from '@kit.ArkUI';
+  import { NodeContent, router } from '@kit.ArkUI';
   
   @Entry
   @Component
@@ -55,6 +55,16 @@
           this.showNative = !this.showNative
         })
           .id('btn')
+        Button('CrossLanguage')
+          .margin({ top: 15 })
+          .onClick(() => {
+            // 跳转前销毁已挂载的Native组件，避免与跨语言示例页面争用Native根节点。
+            if (this.showNative) {
+              this.showNative = false;
+            }
+            router.pushUrl({ url: 'pages/CrossLanguage' });
+          })
+          .id('crossLanguageBtn')
         Row() {
           // 将NodeContent和ContentSlot占位组件绑定
           ContentSlot(this.rootSlot)
@@ -161,7 +171,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
 | 
 |——ets
 |    |——pages
-|         |——entry.ets 应用启动页，加载承载Native的容器。
+|         |——index.ets 应用启动页，加载承载Native的容器。
 |
 ```
 
@@ -175,7 +185,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
     
     ``` TypeScript
     import nativeNode from 'libentry.so';
-    import { NodeContent } from '@kit.ArkUI';
+    import { NodeContent, router } from '@kit.ArkUI';
     
     @Entry
     @Component
@@ -201,6 +211,16 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
             this.showNative = !this.showNative
           })
             .id('btn')
+          Button('CrossLanguage')
+            .margin({ top: 15 })
+            .onClick(() => {
+              // 跳转前销毁已挂载的Native组件，避免与跨语言示例页面争用Native根节点。
+              if (this.showNative) {
+                this.showNative = false;
+              }
+              router.pushUrl({ url: 'pages/CrossLanguage' });
+            })
+            .id('crossLanguageBtn')
           Row() {
             // 将NodeContent和ContentSlot占位组件绑定
             ContentSlot(this.rootSlot)
@@ -221,6 +241,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
     ``` TypeScript
     // entry/src/main/cpp/types/libentry/Index.d.ts
     export const createNativeRoot: (content: Object) => void;
+    export const createCrossLanguageRoot: (content: Object) => void;
     export const destroyNativeRoot: () => void;
     ```
 
@@ -240,6 +261,9 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
         napi_property_descriptor desc[] = {
             {"createNativeRoot", nullptr,
              NativeModule::CreateNativeRoot, nullptr, nullptr,
+             nullptr, napi_default, nullptr},
+            {"createCrossLanguageRoot", nullptr,
+             NativeModule::CreateCrossLanguageRoot, nullptr, nullptr,
              nullptr, napi_default, nullptr},
             {"destroyNativeRoot", nullptr,
              NativeModule::DestroyNativeRoot, nullptr, nullptr,
@@ -279,7 +303,9 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
     namespace NativeModule {
     
     napi_value CreateNativeRoot(napi_env env, napi_callback_info info);
-    
+
+    napi_value CreateCrossLanguageRoot(napi_env env, napi_callback_info info);
+
     napi_value DestroyNativeRoot(napi_env env, napi_callback_info info);
     
     // 管理Native组件的生命周期和内存。
@@ -329,6 +355,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
     #include <arkui/native_node_napi.h>
     #include <js_native_api.h>
     #include "NativeEntry.h"
+    #include "CrossLanguageExample.h"
     #include "NormalTextListExample.h"
     
     namespace NativeModule {
@@ -352,7 +379,27 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
         NativeEntry::GetInstance()->SetRootNode(list);
         return nullptr;
     }
-    
+
+    napi_value CreateCrossLanguageRoot(napi_env env, napi_callback_info info)
+    {
+        size_t argc = 1;
+        napi_value args[1] = {nullptr};
+
+        napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
+        // 获取NodeContent
+        ArkUI_NodeContentHandle contentHandle;
+        OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
+        NativeEntry::GetInstance()->SetContentHandle(contentHandle);
+
+        // 创建跨语言属性设置示例
+        auto node = CreateCrossLanguageExample();
+
+        // 保持Native侧对象到管理类中，维护生命周期。
+        NativeEntry::GetInstance()->SetRootNode(node);
+        return nullptr;
+    }
+
     napi_value DestroyNativeRoot(napi_env env, napi_callback_info info)
     {
         // 从管理类中释放Native侧对象。
@@ -372,302 +419,303 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
 
 4. 由于NDK接口提供的是C接口，为了使用面向对象的方式简化编程和工程管理，这里建议使用C++进行二次封装，下面示例代码展示了示例界面中所需的列表，文本组件封装类。
 
-   1）获取ArkUI在NDK接口的入口模块[ArkUI_NativeNodeAPI_1](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md)，该结构体模块提供了一系列组件创建、树构建、属性设置和事件注册等函数指针。
-   
-    <!-- @[Cpp_NativeModule](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/NativeModule.h) -->  
-    
-    ``` C
-    // NativeModule.h
-    // 提供获取ArkUI在Native侧模块的封装接口
-    
-    #ifndef MYAPPLICATION_NATIVEMODULE_H
-    #define MYAPPLICATION_NATIVEMODULE_H
-    
-    #include <arkui/native_node.h>
-    #include <cassert>
-    
-    #include <arkui/native_interface.h>
-    
-    namespace NativeModule {
-    
-    class NativeModuleInstance {
-    public:
-        static NativeModuleInstance *GetInstance()
-        {
-            static NativeModuleInstance instance;
-            return &instance;
-        }
-        NativeModuleInstance()
-        {
-            OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativeNodeApi_);
-        }
-        // 暴露给其他模块使用。
-        ArkUI_NativeNodeAPI_1 *GetNativeNodeAPI() { return arkUINativeNodeApi_; }
-    
-    private:
-        ArkUI_NativeNodeAPI_1 *arkUINativeNodeApi_ = nullptr;
-    };
-    
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_NATIVEMODULE_H
-    ```
+   - 获取ArkUI在NDK接口的入口模块[ArkUI_NativeNodeAPI_1](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md)，该结构体模块提供了一系列组件创建、树构建、属性设置和事件注册等函数指针。
 
-   2）提供列表，文本组件的基类对象，用于封装通用属性和事件。
-   
-    <!-- @[Cpp_ArkUIBaseNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIBaseNode.h) -->  
-    
-    ``` C
-    // ArkUIBaseNode.h
-    // 提供组件树操作的基类。
-    #ifndef MYAPPLICATION_ARKUIBASENODE_H
-    #define MYAPPLICATION_ARKUIBASENODE_H
-    
-    #include <arkui/native_type.h>
-    #include <list>
-    #include <memory>
-    
-    #include "NativeModule.h"
-    
-    namespace NativeModule {
-    
-    class ArkUIBaseNode {
-    public:
-        explicit ArkUIBaseNode(ArkUI_NodeHandle handle)
-            : handle_(handle), nativeModule_(NativeModuleInstance::GetInstance()->GetNativeNodeAPI()) {}
-    
-        virtual ~ArkUIBaseNode()
-        {
-            // 封装析构函数，实现子节点移除功能。
-            if (!children_.empty()) {
-                for (const auto& child : children_) {
-                    nativeModule_->removeChild(handle_, child->GetHandle());
-                }
-                children_.clear();
-            }
-            // 封装析构函数，统一回收节点资源。
-            nativeModule_->disposeNode(handle_);
-        }
-    
-        void AddChild(const std::shared_ptr<ArkUIBaseNode> &child)
-        {
-            children_.emplace_back(child);
-            OnAddChild(child);
-        }
-    
-        void RemoveChild(const std::shared_ptr<ArkUIBaseNode> &child)
-        {
-            children_.remove(child);
-            OnRemoveChild(child);
-        }
-    
-        void InsertChild(const std::shared_ptr<ArkUIBaseNode> &child, int32_t index)
-        {
-            if (index >= children_.size()) {
-                AddChild(child);
-            } else {
-                auto iter = children_.begin();
-                std::advance(iter, index);
-                children_.insert(iter, child);
-                OnInsertChild(child, index);
-            }
-        }
-    
-        ArkUI_NodeHandle GetHandle() const { return handle_; }
-    
-    protected:
-        // 针对父容器子类需要重载下面的函数，实现组件挂载和卸载。
-        virtual void OnAddChild(const std::shared_ptr<ArkUIBaseNode> &child) {}
-        virtual void OnRemoveChild(const std::shared_ptr<ArkUIBaseNode> &child) {}
-        virtual void OnInsertChild(const std::shared_ptr<ArkUIBaseNode> &child, int32_t index) {}
-    
-        ArkUI_NodeHandle handle_;
-        ArkUI_NativeNodeAPI_1 *nativeModule_ = nullptr;
-    
-    private:
-        std::list<std::shared_ptr<ArkUIBaseNode>> children_;
-    };
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_ARKUIBASENODE_H
-    ```
-    <!-- @[Cpp_ArkUINode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUINode.h) -->  
-    
-    ``` C
-    // ArkUINode.h
-    // 提供通用属性和事件的封装。
-    #ifndef MYAPPLICATION_ARKUINODE_H
-    #define MYAPPLICATION_ARKUINODE_H
-    
-    #include "ArkUIBaseNode.h"
-    #include "NativeModule.h"
-    #include <arkui/native_node.h>
-    #include <arkui/native_type.h>
-    
-    namespace NativeModule {
-    
-    class ArkUINode : public ArkUIBaseNode {
-    public:
-        explicit ArkUINode(ArkUI_NodeHandle handle) : ArkUIBaseNode(handle) {}
-    
-        ~ArkUINode() override {}
-        
-        void SetWidth(float width)
-        {
-            ArkUI_NumberValue value[] = {{.f32 = width}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_WIDTH, &item);
-        }
-        void SetPercentWidth(float percent)
-        {
-            ArkUI_NumberValue value[] = {{.f32 = percent}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_WIDTH_PERCENT, &item);
-        }
-        void SetHeight(float height)
-        {
-            ArkUI_NumberValue value[] = {{.f32 = height}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_HEIGHT, &item);
-        }
-        void SetPercentHeight(float percent)
-        {
-            ArkUI_NumberValue value[] = {{.f32 = percent}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_HEIGHT_PERCENT, &item);
-        }
-        void SetBackgroundColor(uint32_t color)
-        {
-            ArkUI_NumberValue value[] = {{.u32 = color}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_BACKGROUND_COLOR, &item);
-        }
-    
-    protected:
-        // 组件树操作的实现类对接。
-        void OnAddChild(const std::shared_ptr<ArkUIBaseNode> &child) override
-        {
-            nativeModule_->addChild(handle_, child->GetHandle());
-        }
-        void OnRemoveChild(const std::shared_ptr<ArkUIBaseNode> &child) override
-        {
-            nativeModule_->removeChild(handle_, child->GetHandle());
-        }
-        void OnInsertChild(const std::shared_ptr<ArkUIBaseNode> &child, int32_t index) override
-        {
-            nativeModule_->insertChildAt(handle_, child->GetHandle(), index);
-        }
-    };
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_ARKUINODE_H
-    ```
+     <!-- @[Cpp_NativeModule](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/NativeModule.h) -->  
+     
+     ``` C
+     // NativeModule.h
+     // 提供获取ArkUI在Native侧模块的封装接口
+     
+     #ifndef MYAPPLICATION_NATIVEMODULE_H
+     #define MYAPPLICATION_NATIVEMODULE_H
+     
+     #include <arkui/native_node.h>
+     #include <cassert>
+     
+     #include <arkui/native_interface.h>
+     
+     namespace NativeModule {
+     
+     class NativeModuleInstance {
+     public:
+         static NativeModuleInstance *GetInstance()
+         {
+             static NativeModuleInstance instance;
+             return &instance;
+         }
+         NativeModuleInstance()
+         {
+             OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativeNodeApi_);
+         }
+         // 暴露给其他模块使用。
+         ArkUI_NativeNodeAPI_1 *GetNativeNodeAPI() { return arkUINativeNodeApi_; }
+     
+     private:
+         ArkUI_NativeNodeAPI_1 *arkUINativeNodeApi_ = nullptr;
+     };
+     
+     } // namespace NativeModule
+     
+     #endif // MYAPPLICATION_NATIVEMODULE_H
+     ```
 
-   3）实现列表组件。
+   - 提供列表，文本组件的基类对象，用于封装通用属性和事件。
    
-    <!-- @[Cpp_ArkUIListNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIListNode.h) -->  
-    
-    ``` C
-    // ArkUIListNode.h
-    // 提供列表组件的封装。
-    #ifndef MYAPPLICATION_ARKUILISTNODE_H
-    #define MYAPPLICATION_ARKUILISTNODE_H
-    
-    #include "ArkUINode.h"
-    
-    namespace NativeModule {
-    class ArkUIListNode : public ArkUINode {
-    public:
-        ArkUIListNode()
-            : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_LIST)) {}
-    
-        ~ArkUIListNode() override {}
-        
-        void SetScrollBarState(bool isShow)
-        {
-            ArkUI_ScrollBarDisplayMode displayMode =
-                isShow ? ARKUI_SCROLL_BAR_DISPLAY_MODE_ON : ARKUI_SCROLL_BAR_DISPLAY_MODE_OFF;
-            ArkUI_NumberValue value[] = {{.i32 = displayMode}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_SCROLL_BAR_DISPLAY_MODE, &item);
-        }
-    };
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_ARKUILISTNODE_H
-    ```
+     <!-- @[Cpp_ArkUIBaseNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIBaseNode.h) -->  
+     
+     ``` C
+     // ArkUIBaseNode.h
+     // 提供组件树操作的基类。
+     #ifndef MYAPPLICATION_ARKUIBASENODE_H
+     #define MYAPPLICATION_ARKUIBASENODE_H
+     
+     #include <arkui/native_type.h>
+     #include <list>
+     #include <memory>
+     
+     #include "NativeModule.h"
+     
+     namespace NativeModule {
+     
+     class ArkUIBaseNode {
+     public:
+         explicit ArkUIBaseNode(ArkUI_NodeHandle handle)
+             : handle_(handle), nativeModule_(NativeModuleInstance::GetInstance()->GetNativeNodeAPI()) {}
+     
+         virtual ~ArkUIBaseNode()
+         {
+             // 封装析构函数，实现子节点移除功能。
+             if (!children_.empty()) {
+                 for (const auto& child : children_) {
+                     nativeModule_->removeChild(handle_, child->GetHandle());
+                 }
+                 children_.clear();
+             }
+             // 封装析构函数，统一回收节点资源。
+             nativeModule_->disposeNode(handle_);
+         }
+     
+         void AddChild(const std::shared_ptr<ArkUIBaseNode> &child)
+         {
+             children_.emplace_back(child);
+             OnAddChild(child);
+         }
+     
+         void RemoveChild(const std::shared_ptr<ArkUIBaseNode> &child)
+         {
+             children_.remove(child);
+             OnRemoveChild(child);
+         }
+     
+         void InsertChild(const std::shared_ptr<ArkUIBaseNode> &child, int32_t index)
+         {
+             if (index >= children_.size()) {
+                 AddChild(child);
+             } else {
+                 auto iter = children_.begin();
+                 std::advance(iter, index);
+                 children_.insert(iter, child);
+                 OnInsertChild(child, index);
+             }
+         }
+     
+         ArkUI_NodeHandle GetHandle() const { return handle_; }
+     
+     protected:
+         // 针对父容器子类需要重载下面的函数，实现组件挂载和卸载。
+         virtual void OnAddChild(const std::shared_ptr<ArkUIBaseNode> &child) {}
+         virtual void OnRemoveChild(const std::shared_ptr<ArkUIBaseNode> &child) {}
+         virtual void OnInsertChild(const std::shared_ptr<ArkUIBaseNode> &child, int32_t index) {}
+     
+         ArkUI_NodeHandle handle_;
+         ArkUI_NativeNodeAPI_1 *nativeModule_ = nullptr;
+     
+     private:
+         std::list<std::shared_ptr<ArkUIBaseNode>> children_;
+     };
+     } // namespace NativeModule
+     
+     #endif // MYAPPLICATION_ARKUIBASENODE_H
+     ```
+     
+     <!-- @[Cpp_ArkUINode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUINode.h) -->  
+     
+     ``` C
+     // ArkUINode.h
+     // 提供通用属性和事件的封装。
+     #ifndef MYAPPLICATION_ARKUINODE_H
+     #define MYAPPLICATION_ARKUINODE_H
+     
+     #include "ArkUIBaseNode.h"
+     #include "NativeModule.h"
+     #include <arkui/native_node.h>
+     #include <arkui/native_type.h>
+     
+     namespace NativeModule {
+     
+     class ArkUINode : public ArkUIBaseNode {
+     public:
+         explicit ArkUINode(ArkUI_NodeHandle handle) : ArkUIBaseNode(handle) {}
+     
+         ~ArkUINode() override {}
+         
+         void SetWidth(float width)
+         {
+             ArkUI_NumberValue value[] = {{.f32 = width}};
+             ArkUI_AttributeItem item = {value, 1};
+             nativeModule_->setAttribute(handle_, NODE_WIDTH, &item);
+         }
+         void SetPercentWidth(float percent)
+         {
+             ArkUI_NumberValue value[] = {{.f32 = percent}};
+             ArkUI_AttributeItem item = {value, 1};
+             nativeModule_->setAttribute(handle_, NODE_WIDTH_PERCENT, &item);
+         }
+         void SetHeight(float height)
+         {
+             ArkUI_NumberValue value[] = {{.f32 = height}};
+             ArkUI_AttributeItem item = {value, 1};
+             nativeModule_->setAttribute(handle_, NODE_HEIGHT, &item);
+         }
+         void SetPercentHeight(float percent)
+         {
+             ArkUI_NumberValue value[] = {{.f32 = percent}};
+             ArkUI_AttributeItem item = {value, 1};
+             nativeModule_->setAttribute(handle_, NODE_HEIGHT_PERCENT, &item);
+         }
+         void SetBackgroundColor(uint32_t color)
+         {
+             ArkUI_NumberValue value[] = {{.u32 = color}};
+             ArkUI_AttributeItem item = {value, 1};
+             nativeModule_->setAttribute(handle_, NODE_BACKGROUND_COLOR, &item);
+         }
+     
+     protected:
+         // 组件树操作的实现类对接。
+         void OnAddChild(const std::shared_ptr<ArkUIBaseNode> &child) override
+         {
+             nativeModule_->addChild(handle_, child->GetHandle());
+         }
+         void OnRemoveChild(const std::shared_ptr<ArkUIBaseNode> &child) override
+         {
+             nativeModule_->removeChild(handle_, child->GetHandle());
+         }
+         void OnInsertChild(const std::shared_ptr<ArkUIBaseNode> &child, int32_t index) override
+         {
+             nativeModule_->insertChildAt(handle_, child->GetHandle(), index);
+         }
+     };
+     } // namespace NativeModule
+     
+     #endif // MYAPPLICATION_ARKUINODE_H
+     ```
 
-   4）实现列表项组件。
+   - 实现列表组件。
    
-    <!-- @[Cpp_ArkUIListItemNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIListItemNode.h) -->  
-    
-    ``` C
-    // ArkUIListItemNode.h
-    // 提供列表项的封装类。
-    #ifndef MYAPPLICATION_ARKUILISTITEMNODE_H
-    #define MYAPPLICATION_ARKUILISTITEMNODE_H
-    
-    #include "ArkUINode.h"
-    
-    namespace NativeModule {
-    class ArkUIListItemNode : public ArkUINode {
-    public:
-        ArkUIListItemNode()
-            : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_LIST_ITEM)) {}
-    };
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_ARKUILISTITEMNODE_H
-    ```
+      <!-- @[Cpp_ArkUIListNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIListNode.h) -->  
+      
+      ``` C
+      // ArkUIListNode.h
+      // 提供列表组件的封装。
+      #ifndef MYAPPLICATION_ARKUILISTNODE_H
+      #define MYAPPLICATION_ARKUILISTNODE_H
+      
+      #include "ArkUINode.h"
+      
+      namespace NativeModule {
+      class ArkUIListNode : public ArkUINode {
+      public:
+          ArkUIListNode()
+              : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_LIST)) {}
+      
+          ~ArkUIListNode() override {}
+          
+          void SetScrollBarState(bool isShow)
+          {
+              ArkUI_ScrollBarDisplayMode displayMode =
+                  isShow ? ARKUI_SCROLL_BAR_DISPLAY_MODE_ON : ARKUI_SCROLL_BAR_DISPLAY_MODE_OFF;
+              ArkUI_NumberValue value[] = {{.i32 = displayMode}};
+              ArkUI_AttributeItem item = {value, 1};
+              nativeModule_->setAttribute(handle_, NODE_SCROLL_BAR_DISPLAY_MODE, &item);
+          }
+      };
+      } // namespace NativeModule
+      
+      #endif // MYAPPLICATION_ARKUILISTNODE_H
+      ```
 
-   5）实现文本组件。
+   - 实现列表项组件。
    
-    <!-- @[Cpp_ArkUITextNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUITextNode.h) -->  
-    
-    ``` C
-    // ArkUITextNode.h
-    // 实现文本组件的封装类。
-    #ifndef MYAPPLICATION_ARKUITEXTNODE_H
-    #define MYAPPLICATION_ARKUITEXTNODE_H
-    
-    #include "ArkUINode.h"
-    
-    #include <string>
-    
-    namespace NativeModule {
-    class ArkUITextNode : public ArkUINode {
-    public:
-        ArkUITextNode()
-            : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_TEXT)) {}
-        
-        void SetFontSize(float fontSize)
-        {
-            ArkUI_NumberValue value[] = {{.f32 = fontSize}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_FONT_SIZE, &item);
-        }
-        void SetFontColor(uint32_t color)
-        {
-            ArkUI_NumberValue value[] = {{.u32 = color}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_FONT_COLOR, &item);
-        }
-        void SetTextContent(const std::string &content)
-        {
-            ArkUI_AttributeItem item = {nullptr, 0, content.c_str()};
-            nativeModule_->setAttribute(handle_, NODE_TEXT_CONTENT, &item);
-        }
-        void SetTextAlign(ArkUI_TextAlignment align)
-        {
-            ArkUI_NumberValue value[] = {{.i32 = align}};
-            ArkUI_AttributeItem item = {value, 1};
-            nativeModule_->setAttribute(handle_, NODE_TEXT_ALIGN, &item);
-        }
-    };
-    } // namespace NativeModule
-    
-    #endif // MYAPPLICATION_ARKUITEXTNODE_H
-    ```
+      <!-- @[Cpp_ArkUIListItemNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUIListItemNode.h) -->  
+      
+      ``` C
+      // ArkUIListItemNode.h
+      // 提供列表项的封装类。
+      #ifndef MYAPPLICATION_ARKUILISTITEMNODE_H
+      #define MYAPPLICATION_ARKUILISTITEMNODE_H
+      
+      #include "ArkUINode.h"
+      
+      namespace NativeModule {
+      class ArkUIListItemNode : public ArkUINode {
+      public:
+          ArkUIListItemNode()
+              : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_LIST_ITEM)) {}
+      };
+      } // namespace NativeModule
+      
+      #endif // MYAPPLICATION_ARKUILISTITEMNODE_H
+      ```
+
+   - 实现文本组件。
+   
+      <!-- @[Cpp_ArkUITextNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/ArkUITextNode.h) -->  
+      
+      ``` C
+      // ArkUITextNode.h
+      // 实现文本组件的封装类。
+      #ifndef MYAPPLICATION_ARKUITEXTNODE_H
+      #define MYAPPLICATION_ARKUITEXTNODE_H
+      
+      #include "ArkUINode.h"
+      
+      #include <string>
+      
+      namespace NativeModule {
+      class ArkUITextNode : public ArkUINode {
+      public:
+          ArkUITextNode()
+              : ArkUINode((NativeModuleInstance::GetInstance()->GetNativeNodeAPI())->createNode(ARKUI_NODE_TEXT)) {}
+          
+          void SetFontSize(float fontSize)
+          {
+              ArkUI_NumberValue value[] = {{.f32 = fontSize}};
+              ArkUI_AttributeItem item = {value, 1};
+              nativeModule_->setAttribute(handle_, NODE_FONT_SIZE, &item);
+          }
+          void SetFontColor(uint32_t color)
+          {
+              ArkUI_NumberValue value[] = {{.u32 = color}};
+              ArkUI_AttributeItem item = {value, 1};
+              nativeModule_->setAttribute(handle_, NODE_FONT_COLOR, &item);
+          }
+          void SetTextContent(const std::string &content)
+          {
+              ArkUI_AttributeItem item = {nullptr, 0, content.c_str()};
+              nativeModule_->setAttribute(handle_, NODE_TEXT_CONTENT, &item);
+          }
+          void SetTextAlign(ArkUI_TextAlignment align)
+          {
+              ArkUI_NumberValue value[] = {{.i32 = align}};
+              ArkUI_AttributeItem item = {value, 1};
+              nativeModule_->setAttribute(handle_, NODE_TEXT_ALIGN, &item);
+          }
+      };
+      } // namespace NativeModule
+      
+      #endif // MYAPPLICATION_ARKUITEXTNODE_H
+      ```
    
 5. 完善步骤3的CreateTextListExample函数，实现Native文本列表的创建和挂载显示。
 

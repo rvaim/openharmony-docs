@@ -183,7 +183,7 @@ Column() {
 
 **问题现象**
 
-- 通过[openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12)、[openCustomDialogWithController](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialogwithcontroller18)创建的自定义弹出框，传入systemMaterial属性后没有生效沉浸式系统材质效果。
+- 通过[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12)、[openCustomDialogWithController()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialogwithcontroller18)创建的自定义弹出框，传入systemMaterial属性后没有生效沉浸式系统材质效果。
 - CustomDialog设置[customStyle](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)为true时弹出框没有生效沉浸式系统材质效果。
 
 **可能原因**
@@ -194,11 +194,11 @@ Column() {
 
 不支持在自定义弹出框背板中适配沉浸式系统材质。
 
-若开发者有诉求，建议使用其他类似接口，如[openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)。
+若开发者有诉求，建议使用其他类似接口，如[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)。
 
 **代码示例**
 
-以下代码展示了使用[openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)接口创建自定义弹出框，并生效沉浸式系统材质效果。
+以下代码展示了使用[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)接口创建自定义弹出框，并生效沉浸式系统材质效果。
 
 <!-- @[open_custom_dialog_with_system_material_set_material](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/opencustomdialog/openCustomDialogWithSystemMaterial.ets) -->
 
@@ -215,6 +215,36 @@ Button('Click Me')
         systemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.ULTRA_THICK })
       })
   })
+```
+
+### materialColor传入不透明颜色后材质效果消失
+
+**问题现象**
+
+为沉浸式系统材质的[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数传入颜色后，组件的材质效果完全消失，仅显示纯色背景。
+
+**可能原因**
+
+[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数在高算力和中算力设备上，作用是为材质滤镜[materialFilter](../reference/apis-arkui/arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)再混合一层纯色效果，该颜色需要带有一定的透明度值，如果传入纯不透明颜色（如`Color.Red`或`'#FFFF0000'`），会遮挡材质滤镜效果；在低算力设备上，该参数作为背景色[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)属性值生效，不存在遮挡材质滤镜的问题。
+
+**解决措施**
+
+为[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)传入带有透明度的颜色值。
+
+**代码示例**
+
+```ts
+// 错误写法：纯不透明颜色遮挡了材质效果
+new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.THIN,
+  materialColor: Color.Red, // 不透明，材质滤镜效果被完全遮挡
+})
+
+// 推荐写法：使用带透明度的颜色
+new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.THIN,
+  materialColor: '#80FF0000', // 带有50%透明度的红色
+})
 ```
 
 ## 设置沉浸式系统材质后组件边框呈现出周围背景的颜色
@@ -272,40 +302,6 @@ Column() {
   style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
   materialColor: '#80FFFFFF', // 带有50%透明度的白色
 }))
-```
-
-## materialColor传入不透明颜色后材质效果消失
-
-**问题现象**
-
-为沉浸式系统材质的[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数传入颜色后，组件的材质效果完全消失，仅显示纯色背景。
-
-**可能原因**
-
-[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数的作用是为材质滤镜[materialFilter](../reference/apis-arkui/arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)再混合一层纯色效果。该颜色需要带有一定的透明度值，如果传入纯不透明颜色（如`Color.Red`或`'#FFFF0000'`），会遮挡材质滤镜效果。
-
-**解决措施**
-
-为[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)传入带有透明度的颜色值。
-
-> **说明：**
->
-> [materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数对所有档位的算力设备均生效。在高算力和中算力设备上，该参数为材质滤镜再混合一层纯色效果；在低算力设备上，该参数作为背景色[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)属性值。
-
-**代码示例**
-
-```ts
-// 错误写法：纯不透明颜色遮挡了材质效果
-new uiMaterial.ImmersiveMaterial({
-  style: uiMaterial.ImmersiveStyle.THIN,
-  materialColor: Color.Red, // 不透明，材质滤镜效果被完全遮挡
-})
-
-// 推荐写法：使用带透明度的颜色
-new uiMaterial.ImmersiveMaterial({
-  style: uiMaterial.ImmersiveStyle.THIN,
-  materialColor: '#80FF0000', // 带有50%透明度的红色
-})
 ```
 
 ## 低算力设备上沉浸光感效果与高算力设备差异较大
@@ -447,6 +443,35 @@ Column() {
 - 在ENABLE模式下，沉浸式系统材质样式的优先级高于组件本身设置的背景色、模糊、阴影和边框样式，且更多组件会默认开启沉浸式系统材质。
 - 如需在保留现有属性的同时使用沉浸式系统材质，通过[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性主动设置。
 
+## 将systemMaterial属性设置为undefined后沉浸光感效果未关闭
+
+**问题现象**
+
+将组件的[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为undefined，期望关闭组件的沉浸光感效果，但组件仍呈现沉浸光感效果。
+
+**可能原因**
+
+将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为undefined，表示恢复为组件默认的沉浸光感效果，并非关闭沉浸光感。对于默认开启沉浸光感的组件（如[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下的[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)），设置为undefined后组件恢复默认效果，沉浸光感效果仍然存在。
+
+**解决措施**
+
+关闭组件的沉浸光感效果时，应将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)，而不是undefined。
+
+**代码示例**
+
+```ts
+// 错误写法：undefined表示恢复为组件默认的沉浸光感效果，无法关闭沉浸光感
+Column() {
+  Text('沉浸光感')
+}
+.systemMaterial(undefined)
+
+// 推荐写法：使用uiMaterial.Material.empty关闭沉浸光感效果
+Column() {
+  Text('沉浸光感')
+}
+.systemMaterial(uiMaterial.Material.empty)
+```
 
 ## 材质渲染区域与组件可视区域不一致
 

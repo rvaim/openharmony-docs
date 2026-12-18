@@ -74,6 +74,17 @@ static&nbsp;connect\<T extends object\>( <br>
 | -------------------------------------- | ------------------------------------------------------------ |
 | T \| undefined | 创建或获取AppStorageV2数据成功时，返回数据；否则返回undefined。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140104 | The data is not stored in AppStorageV2, and the constructor used to obtain the default value is not a valid function. |
+| 140107 | The default value type or the connected data type does not match the key. |
+| 140116 | The key is invalid; for example, the type name cannot be resolved to a valid key. |
+
 **示例：**
 
 ```ts
@@ -114,6 +125,13 @@ static&nbsp;remove\<T\>(keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithAr
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs](#typeconstructorwithargst)\<T\> | 是   | 需要删除的key；如果指定的是type类型，删除的key为type的name。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140116 | The key is invalid: the actual type does not match the type or the string. |
 
 **示例：**
 
@@ -204,6 +222,18 @@ static globalConnect\<T extends object\>(type: ConnectOptions\<T\>): T | undefin
 |类型   |说明                 |
 |----------|-----------------------------------|
 |T \| undefined    |创建或获取数据成功时，返回数据；否则返回undefined。    |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **示例：**
 仅供开发者了解globalConnect用法，完整使用需开发者自行编写@Entry组件。
@@ -308,6 +338,18 @@ struct Page1 {
 |----------|-----------------------------------|
 |T \| undefined    |创建或获取数据成功时，返回数据；否则返回undefined。    |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
+
 **示例：**
 
 如下展示globalConnect持久化Map类型的示例代码：
@@ -357,6 +399,10 @@ static&nbsp;save\<T\>(keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs
 > 由于非[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md)的数据改变不会触发[PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md)的自动持久化，当非\@Trace的数据发生变化且需要持久化时，可调用该接口持久化对应key的数据。
 >
 > 手动持久化当前内存中不处于connect状态的key是无意义的。
+>
+> 持久化过程中发生错误（如序列化失败或配额超限）时，若已通过[notifyOnError](#notifyonerror)注册回调，则错误通过该回调上报。建议开发者注册回调以感知持久化失败；否则，持久化失败将根据错误类型以抛出异常或输出错误日志的方式提示开发者。
+>
+> 入参为**null**或**undefined**时不会抛出异常，仅上报警告，该接口不生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -367,6 +413,15 @@ static&nbsp;save\<T\>(keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs
 | 参数名   | 类型   | 必填 | 说明               |
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是   | 需要持久化的key；如果指定的是type类型，持久化的key为type的name。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **示例：**
 
@@ -402,7 +457,7 @@ static notifyOnError(callback: PersistenceErrorCallback | undefined): void
 
 | 参数名   | 类型   | 必填 | 说明               |
 | -------- | ------ | ---- | ---------------------- |
-| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | 是   | 持久化失败时的回调函数。回调参数包括：key（出错的键值）、reason（出错原因类型，取值为'quota'、'serialization'或'unknown'）、message（出错的详细信息）和oldValue（反序列化失败时返回的旧数据，可选）。 |
+| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | 是   | 持久化失败时的回调函数。回调参数包括：key（出错的键值）、reason（出错原因类型，取值为'quota'、'serialization'或'unknown'）、message（出错的详细信息）和oldValue（反序列化失败时返回的旧数据，可选）。若未调用该接口（或传入**undefined**取消注册回调），持久化失败将根据错误类型以抛出异常或输出错误日志的方式提示开发者。建议开发者注册回调以感知持久化失败。 |
 
 **示例：**
 
@@ -426,7 +481,7 @@ globalConnect参数类型。
 |type        | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst)   |否   |否   |指定的类型。         |
 |key         | string   |否   |是   |传入的key，不传则使用type的名字作为key。             |
 |defaultCreator   | [StorageDefaultCreator\<T\>](#storagedefaultcreatort)   |否   |是   |默认数据的构造器，建议传递，如果globalConnect是第一次连接key，不传会报错。 |
-|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |否   |是    |加密级别：EL1-EL5，对应数值：0-4，详见[加密级别](../../application-models/application-context-stage.md#获取和修改加密分区)。不传时默认为EL2，不同加密级别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4会直接运行crash。同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。 |
+|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |否   |是    |加密级别：EL1-EL5，对应数值：0-4，详见[加密级别](../../application-models/application-context-stage.md#获取和修改加密分区)。不传时默认为EL2，不同加密级别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4范围内，将抛出**BusinessError**异常（140106）。<br>同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。 |
 |ignoreReadOnlyProperties      | boolean   |否   |是    |是否忽略只读属性。当值为false时，反序列化含有只读属性的类（例如被[@Computed](../../ui/state-management/arkts-new-computed.md)装饰的getter函数）时会抛出错误。当值为true时，将忽略只读属性，不会抛出错误。默认值为false。<br>**起始版本：** 26.1.0 <br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## ConnectOptionsCollections\<T, S\><sup>23+</sup>

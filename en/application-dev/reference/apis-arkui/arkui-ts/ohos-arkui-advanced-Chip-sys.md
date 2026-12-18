@@ -1,4 +1,4 @@
-# Chip (system API)
+# Chip (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @song-song-song-->

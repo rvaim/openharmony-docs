@@ -1,11 +1,11 @@
 # @ohos.arkui.uiExtension (uiExtension)
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
-<!--Owner: @Pakoo007-->
-<!--Designer: @stupidb-->
-<!--Tester: @qinliwen0417-->
+<!--Owner: @JUGaaab-->
+<!--Designer: @CheryHome-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=a9b9c746e14ae47cbf54a0e13cc6985b36c20e20 translatedAt=2026-08-29T09:41:20.180Z pushedAt=2026-09-01T02:52:34.549Z -->
+<!-- md-trans-meta sourceCommit=2fbbd1677819189f36b49f11b41d7bf1a5e98baa translatedAt=2026-12-04T11:14:53.990Z pushedAt=2026-12-07T02:45:22.089Z nl=1 -->
 
 The **uiExtension** module provides APIs for the [EmbeddedUIExtensionAbility](../../application-models/embeddeduiextensionability.md) (or [UIExtensionAbility](../apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#uiextensionability)) to obtain the host application window information or the information about the corresponding [EmbeddedComponent](./arkui-ts/ts-container-embedded-component.md)<!--Del--> (or [UIExtensionComponent](../../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md))<!--DelEnd--> component.
 
@@ -364,6 +364,11 @@ export default class EntryAbility extends EmbeddedUIExtensionAbility {
 createSubWindowWithOptions(name: string, subWindowOptions: window.SubWindowOptions): Promise&lt;window.Window&gt;
 
 Creates a subwindow for this window proxy. This API uses a promise to return the result.
+<!--Del -->
+When the host of a component (**EmbeddedComponent** or **UIExtensionComponent**) is a system window, the created subwindow is called a system subwindow. This system subwindow supports only the [getWindowAvoidArea](arkts-apis-window-Window.md#getwindowavoidarea9), [on('avoidAreaChange)](arkts-apis-window-Window.md#onavoidareachange9), [off('avoidAreaChange)](arkts-apis-window-Window.md#offavoidareachange9), [on('windowSizeChange)](arkts-apis-window-Window.md#onwindowsizechange7), [off('windowSizeChange)](arkts-apis-window-Window.md#offwindowsizechange7), [on('windowRectChange)](arkts-apis-window-Window.md#onwindowrectchange12), and [off('windowRectChange)](arkts-apis-window-Window.md#offwindowrectchange12) APIs.
+- Before OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, but returns error code 1300002 on other devices.
+- Since OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, tablets, PCs/2-in-1 devices, and TVs, but returns error code 1300002 on other devices.
+<!--DelEnd -->
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -394,7 +399,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ------- | ------------------------------ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed.   |
 | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
-| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed. 2. Internal task error. 3. The subWindow has been created and cannot be created again. 4. It is not allowed to create non-secure window when secure extension exists. |
+| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed; 2. Internal task error; 3. The subWindow has been created and cannot be created again; 4. It is not allowed to create non-secure window when secure extension exists; 5. Subwindow level exceeds the maximum limit. |
 | 1300035 | Creating a subwindow is not allowed in the current context. Possible cause: 1. An AgentUIExtensionAbility cannot create a subwindow. |
 
 **Example**
@@ -449,6 +454,11 @@ export default class EntryAbility extends EmbeddedUIExtensionAbility {
 createSubWindowWithOptions(name: string, subWindowConfig: window.SubWindowOptions, followCreatorLifecycle: boolean): Promise&lt;window.Window&gt;
 
 Creates a subwindow under this **WindowProxy** instance. You can set **followCreatorLifecycle** to determine whether the subwindow follows the lifecycle of the component (**EmbeddedComponent** or **UIExtensionComponent**). This API uses a promise to return the result.
+<!--Del -->
+When the host of a component (**EmbeddedComponent** or **UIExtensionComponent**) is a system window, the created subwindow is called a system subwindow. This system subwindow supports only the [getWindowAvoidArea](arkts-apis-window-Window.md#getwindowavoidarea9), [on('avoidAreaChange)](arkts-apis-window-Window.md#onavoidareachange9), [off('avoidAreaChange)](arkts-apis-window-Window.md#offavoidareachange9), [on('windowSizeChange)](arkts-apis-window-Window.md#onwindowsizechange7), [off('windowSizeChange)](arkts-apis-window-Window.md#offwindowsizechange7), [on('windowRectChange)](arkts-apis-window-Window.md#onwindowrectchange12), and [off('windowRectChange)](arkts-apis-window-Window.md#offwindowrectchange12) APIs.
+- Before OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, but returns error code 1300002 on other devices.
+- Since OpenHarmony 7.1, when the host window is a system window, this API can be called properly on phones, tablets, PCs/2-in-1 devices, and TVs, but returns error code 1300002 on other devices.
+<!--DelEnd -->
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -477,7 +487,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | ------- | ------------------------------ |
 | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
-| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed. 2. Internal task error. 3. The subWindow has been created and cannot be created again. 4. It is not allowed to create non-secure window when secure extension exists. |
+| 1300002 | This window state is abnormal. Possible causes: 1. The window is not created or destroyed; 2. Internal task error; 3. The subWindow has been created and cannot be created again; 4. It is not allowed to create non-secure window when secure extension exists; 5. Subwindow level exceeds the maximum limit. |
 | 1300035 | Creating a subwindow is not allowed in the current context. Possible cause: 1. An AgentUIExtensionAbility cannot create a subwindow. |
 
 **Example**

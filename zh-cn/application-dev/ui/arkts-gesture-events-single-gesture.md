@@ -128,10 +128,6 @@ export struct Tap {
 ## 长按手势（LongPressGesture）
 
 
-```ts
-LongPressGesture(value?:{fingers?:number, repeat?:boolean, duration?:number})
-```
-
 长按手势用于触发长按手势事件，参数定义参考[LongPressGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-longpressgesture.md)。
 
 以在Text组件上绑定可以重复触发的长按手势为例：
@@ -192,7 +188,7 @@ export struct LongPress {
 PanGesture(value?: { fingers?: number; direction?: PanDirection; distance?: number } | PanGestureOptions)
 ```
 
-滑动手势用于触发滑动手势事件，滑动达到最小滑动距离（默认值为5vp）时滑动手势识别成功，参数定义参考[PanGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-pangesture.md)。
+滑动手势用于触发滑动手势事件，滑动达到最小滑动距离（手写笔默认值：8vp，其余输入源默认值：5vp）时滑动手势识别成功，参数定义参考[PanGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-pangesture.md)。
 
 以下以实现一个简单的音量控制为例，可以通过滑动手势的回调函数处理多种不同的输入情况下的音量值增减的逻辑。
 
@@ -447,7 +443,7 @@ export struct Rotation {
 SwipeGesture(value?: { fingers?: number; direction?: SwipeDirection; speed?: number })
 ```
 
-快滑手势用于触发快滑事件，当滑动速度大于100vp/s时可以识别成功，参数定义参考[SwipeGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-swipegesture.md)。
+快滑手势用于触发快滑事件，当滑动速度达到100vp/s时可以识别成功，参数定义参考[SwipeGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-swipegesture.md)。
 
 以在Column组件上绑定快滑手势实现组件的旋转为例：
 

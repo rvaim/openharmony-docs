@@ -209,7 +209,7 @@
      ``` C++
      void PublishWithInfo(const char *event, CommonEvent_PublishInfo *info)
      {
-         // 创建时带入公共事件属性对象
+         // 发布时带入公共事件属性对象
          int32_t ret = OH_CommonEvent_PublishWithInfo(event, info);
          OH_LOG_Print(LOG_APP, LOG_INFO, 1, "CES_TEST", "OH_CommonEvent_PublishWithInfo ret <%{public}d>.", ret);
      }

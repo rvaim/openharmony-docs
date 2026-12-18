@@ -458,7 +458,7 @@ async function example(context: Context) {
 
 static loadSingleFileMovingPhoto(singleFileMovingPhotoUri: string): MovingPhoto
 
-Loads a single-file moving photo and converts it into a [MovingPhoto](arkts-apis-photoAccessHelper-MovingPhoto.md) object. A single-file moving photo is a moving photo that encapsulates the image and video in the same file, making it easier to transfer, back up, and share. For details about the development guide, see [Using Single-File Moving Photos].
+Loads a single-file moving photo and converts it into a [MovingPhoto](arkts-apis-photoAccessHelper-MovingPhoto.md) object. A single-file moving photo is a moving photo that encapsulates the image and video in the same file, making it easier to transfer, back up, and share. For details about the development guide, see [Using Single-File Moving Photos](../../media/medialibrary/photoAccessHelper-singlefile-movingphoto.md).
 
 **Since:** 26.1.0
 

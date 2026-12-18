@@ -188,7 +188,7 @@ status: active
    }
    ```
 
-5. TS层注册和取消注册每帧回调。
+5. ArkTS层注册和取消注册每帧回调。
    <!-- @[display_sync_start_and_stop_per_frame_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/XComponentDisplaySync.ets) -->
    
    ``` TypeScript
