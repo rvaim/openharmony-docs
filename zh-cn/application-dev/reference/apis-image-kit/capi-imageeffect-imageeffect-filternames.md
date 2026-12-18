@@ -68,7 +68,7 @@ OH_EffectFilterInfo *OH_EffectFilterInfo_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) | 返回一个指向OH_EffectFilterInfo实例的指针，创建失败时返回空指针。 |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) * | 返回一个指向OH_EffectFilterInfo实例的指针，创建失败时返回空指针。 |
 
 ### OH_EffectFilterInfo_SetFilterName()
 

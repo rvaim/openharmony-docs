@@ -208,7 +208,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | ISO_SPEED_LATITUDE_YYY<sup>12+</sup>     | "ISOSpeedLatitudeyyy"  | 该标签指示摄像机或输入设备的ISO速度纬度yyy值，该值在ISO 12232中定义。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 非负整数字符串。<br />**修改示例：**`imageSource.modifyImageProperty(key,'3200');`<br />**读取结果示例：** "3200" |
 | ISO_SPEED_LATITUDE_ZZZ<sup>12+</sup>     | "ISOSpeedLatitudezzz"  | 该标签指示摄像机或输入设备的ISO速度纬度zzz值，该值在ISO 12232中定义。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 非负整数字符串。<br />**修改示例：**`imageSource.modifyImageProperty(key,'3200');`<br />**读取结果示例：** "3200" |
 | EXIF_VERSION<sup>12+</sup>               | "ExifVersion"               | 支持的Exif标准版本。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 非负整数字符串，小数点分隔。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2.3');`<br />**读取结果示例：** "Exif Version 2.3" |
-| DATE_TIME_ORIGINAL<sup>9+</sup>           | "DateTimeOriginal"          | 拍摄时间，例如2022:09:06 15:48:00。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YY:MM:DD HH:mm:ss”或“YY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
+| DATE_TIME_ORIGINAL<sup>9+</sup>           | "DateTimeOriginal"          | 拍摄时间，例如2022:09:06 15:48:00。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YYYY:MM:DD HH:mm:ss”或“YYYY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
 | DATE_TIME_DIGITIZED<sup>12+</sup>        | "DateTimeDigitized"         | 图像作为数字数据存储的日期和时间，格式为YYYY:MM:DD HH:mm:ss。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YY:MM:DD HH:mm:ss”或“YY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
 | OFFSET_TIME<sup>12+</sup>                | "OffsetTime"          | 在Exif中，OffsetTime字段表示与UTC（协调世界时）的时间偏移，用于确定照片拍摄的本地时间。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YY:MM:DD HH:mm:ss”或“YY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
 | OFFSET_TIME_ORIGINAL<sup>12+</sup>       | "OffsetTimeOriginal"  | 此标签记录原始图像创建时的UTC偏移量，对于时间敏感的应用至关重要。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 字符串。<br />**修改示例：**`imageSource.modifyImageProperty(key,'Offset Time Original');`<br />**读取结果示例：** "Offset Time Original" |
@@ -307,7 +307,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | FRONT_CAMERA<sup>12+</sup> | "HwMnoteFrontCamera" | 是否是前置相机自拍。<br />**读写能力：** 只读。<br> | _ |
 | ROLL_ANGLE<sup>11+</sup> | "HwMnoteRollAngle" | 滚动角度。<br />**读写能力：** 只读。<br> | _ |
 | PITCH_ANGLE<sup>11+</sup> | "HwMnotePitchAngle" | 俯仰角度。<br />**读写能力：** 只读。<br> | _ |
-| PHYSICAL_APERTURE<sup>10+</sup> | "HwMnotePhysicalAperture" | 物理孔径，光圈大小。单位：毫米（mm）。<br />**读写能力：** 只读。<br> | _ |
+| PHYSICAL_APERTURE<sup>10+</sup> | "HwMnotePhysicalAperture" | 物理光圈值，单位是fNumber。<br />**读写能力：** 只读。<br> | _ |
 | FOCUS_MODE<sup>11+</sup> | "HwMnoteFocusMode" | 对焦模式。<br />**读写能力：** 只读。<br> | _ |
 
 ## FragmentMapPropertyKey<sup>13+</sup>
@@ -332,7 +332,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | 名称              | 值                | 说明                   |
 | ----------------- | ----------------- | --------------------- |
 | GIF_DELAY_TIME    | 'GifDelayTime'    | GIF图片钳制后的帧延迟时长。钳制范围为[100, 65535]。<br>单位：毫秒（ms）。 |
-| GIF_DISPOSAL_TYPE | 'GifDisposalType' | GIF图片的每帧处置方式。<br>- 0表示未指定。<br>- 1表示不处置。<br>- 2表示还原为背景色。<br>- 3表示还原为前一帧。<br>该值为正整数。 |
+| GIF_DISPOSAL_TYPE | 'GifDisposalType' | GIF图片的每帧处置方式。<br>- 0表示未指定。<br>- 1表示不处置。<br>- 2表示还原为背景色。<br>- 3表示还原为前一帧。<br>该值为0、1、2或3。 |
 | GIF_HAS_GLOBAL_COLOR_MAP | 'GifHasGlobalColorMap' | GIF图像是否包含全局调色板。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | GIF_CANVAS_WIDTH | 'GifCanvasWidth' | GIF图像的画布宽度。<br>单位：像素（px）。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | GIF_CANVAS_HEIGHT | 'GifCanvasHeight' | GIF图像的画布高度。<br>单位：像素（px）。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
@@ -524,7 +524,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
-| DENSITY_UNIT | 'JfifDensityUnit' | 用于定义JfifXDensity（水平像素密度）和JfifYDensity（垂直像素密度）的物理度量单位。<br>- 0表示无单位（仅像素宽高比）。<br>- 1表示每英寸像素数（DPI）。<br>- 2表示每厘米像素数（DPC）。<br>该值为正整数。 |
+| DENSITY_UNIT | 'JfifDensityUnit' | 用于定义JfifXDensity（水平像素密度）和JfifYDensity（垂直像素密度）的物理度量单位。<br>- 0表示无单位（仅像素宽高比）。<br>- 1表示每英寸像素数（DPI）。<br>- 2表示每厘米像素数（DPC）。<br>该值为0、1或2。 |
 | X_DENSITY | 'JfifXDensity' | JFIF图像X方向密度。 |
 | Y_DENSITY | 'JfifYDensity' | JFIF图像Y方向密度。 |
 | VERSION | 'JfifVersion' | JFIF图像版本。 |

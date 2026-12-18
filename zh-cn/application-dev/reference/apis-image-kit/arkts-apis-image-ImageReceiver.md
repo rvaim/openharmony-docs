@@ -339,7 +339,7 @@ async function On(receiver : image.ImageReceiver) {
 
 off(type: 'imageArrival', callback?: AsyncCallback\<void>): void
 
-释放buffer时移除注册回调。使用callback异步回调。
+取消注册imageArrival事件的回调函数。使用callback异步回调。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -347,7 +347,7 @@ off(type: 'imageArrival', callback?: AsyncCallback\<void>): void
 
 | 参数名   | 类型                 | 必填 | 说明                                     |
 | -------- | -------------------- |----|----------------------------------------|
-| type     | string               | 是  | 注册事件的类型，固定为'imageArrival'，释放buffer时触发。 |
+| type     | string               | 是  | 注册事件的类型，固定为'imageArrival'。 |
 | callback | AsyncCallback\<void> | 否  | 移除的回调函数。         |
 
 **示例：**

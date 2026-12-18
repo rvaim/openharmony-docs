@@ -164,7 +164,7 @@ setProperties(records: Record\<string, string \| null>): Promise\<void>
 
 | 参数名  | 类型                           | 必填 | 说明                     |
 | ------- | ------------------------------ | ---- | ------------------------ |
-| records | Record\<string, string \| null> | 是   | 包含要修改的MakerNoteHuaweiMetadata对象属性键值对的数组。 |
+| records | Record\<string, string \| null> | 是   | 包含要修改的MakerNoteHuaweiMetadata对象属性键值对的集合。 |
 
 **返回值：**
 

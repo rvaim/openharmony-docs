@@ -17,7 +17,7 @@ status: active
 图片接收类ImageReceiver用于获取组件SurfaceId，接收最新的图片和读取下一张图片，以及释放ImageReceiver实例。
 
 > **说明：**
-> Receiver作为消费者，需要有对应的生产者提供数据才能实现完整功能。常见的生产者是相机的拍照流或预览流。ImageReceiver只作为图片的接收方、消费者，在ImageReceiver设置的size、format等属性实际上并不会生效，图片createImageReceiver时传入的参数不产生实际影响。图片属性需要在发送方、生产者进行设置，如在使用[createpreviewoutput](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput)创建相机预览流时配置[profile](../../reference/apis-camera-kit/arkts-apis-camera-i.md#profile)。
+> Receiver作为消费者，需要有对应的生产者提供数据才能实现完整功能。常见的生产者是相机的拍照流或预览流。ImageReceiver只作为图片的接收方、消费者，在ImageReceiver设置的size、format等属性实际上并不会生效，创建ImageReceiver时传入的参数不会产生实际影响。图片属性需要在发送方、生产者进行设置，如在使用[createpreviewoutput](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput)创建相机预览流时配置[profile](../../reference/apis-camera-kit/arkts-apis-camera-i.md#profile)。
 
 ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../camera/camera-dual-channel-preview.md)。
 
@@ -83,10 +83,11 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
              console.debug(`getComponent with width:${width} height:${height} stride:${stride}`);
              // stride与width一致。
              if (stride == width) {
-               let pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
+               const pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
                  size: { height: height, width: width },
                  srcPixelFormat: image.PixelMapFormat.NV21,
-               })
+               });
+               console.info(`createPixelMap success, size: ${pixelMap.getImageInfoSync().size.width}x${pixelMap.getImageInfoSync().size.height}`);
              } else {
                // stride与width不一致。
                const dstBufferSize = width * height * 1.5;
@@ -96,10 +97,11 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
                  const srcBuf = new Uint8Array(imgComponent.byteBuffer, j * stride, width);
                  dstArr.set(srcBuf, j * width);
                }
-               let pixelMap = await image.createPixelMap(dstArr.buffer, {
+               const pixelMap = await image.createPixelMap(dstArr.buffer, {
                  size: { height: height, width: width },
                  srcPixelFormat: image.PixelMapFormat.NV21,
-               })
+               });
+               console.info(`createPixelMap success, size: ${pixelMap.getImageInfoSync().size.width}x${pixelMap.getImageInfoSync().size.height}`);
              }
            } catch (error) {
              console.error('getComponent failed');

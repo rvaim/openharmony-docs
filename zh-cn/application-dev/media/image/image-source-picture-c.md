@@ -76,6 +76,8 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so)
    #define LOG_DOMAIN 0x3200
    #define LOG_TAG "IMAGE_SAMPLE"
    ```
+   
+   <!-- @[define_max_size](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadPicture.cpp) -->  
 
 3. 定义ImagePictureNative类。
 

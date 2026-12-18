@@ -908,7 +908,7 @@ getImageInfoSync(): image.ImageInfo
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
-**系统能力：** SystemCapability.Multimedia.Image.ImageSource
+**系统能力：** SystemCapability.Multimedia.Image.Core
 
 **返回值：**
 
@@ -2032,6 +2032,9 @@ import { sendableImage } from '@kit.ImageKit';
 async function CreateImageSource(context : Context) {
   const path: string = context.cacheDir + "/test.jpg";
   const sendableImageSourceObj: sendableImage.ImageSource = sendableImage.createImageSource(path);
+  if (sendableImageSourceObj != undefined) {
+    console.info('Succeeded in creating the ImageSource.');
+  }
 }
 ```
 

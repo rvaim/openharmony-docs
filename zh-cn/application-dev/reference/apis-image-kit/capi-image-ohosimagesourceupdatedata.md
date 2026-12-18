@@ -12,7 +12,7 @@ struct OhosImageSourceUpdateData {...}
 
 ## 概述
 
-定义图像源更新数据选项，由[OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata)获取。
+定义图像源更新数据选项，用于[OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata)接口更新增量图像源数据。
 
 **起始版本：** 10
 

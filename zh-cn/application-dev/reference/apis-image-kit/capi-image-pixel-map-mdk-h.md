@@ -243,7 +243,7 @@ NativePixelMap* OH_PixelMap_InitNativePixelMap(napi_env env, napi_value source)
 
 | 类型 | 说明 |
 | -- | -- |
-| [NativePixelMap](capi-image-nativepixelmap-.md)* | 操作成功则返回NativePixelMap的指针；如果操作失败，则返回错误码。 |
+| [NativePixelMap](capi-image-nativepixelmap-.md)* | 操作成功则返回NativePixelMap的指针；如果操作失败，则返回空指针。 |
 
 ### OH_PixelMap_GetBytesNumberPerRow()
 

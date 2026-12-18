@@ -337,7 +337,7 @@ enum Image_ErrorCode
 | IMAGE_UNSUPPORTED_CONVERSION = 7600203 | 不支持的转换。 |
 | IMAGE_INVALID_REGION = 7600204 | 无效区域。 |
 | IMAGE_UNSUPPORTED_MEMORY_FORMAT = 7600205 |  不支持的内存格式。<br>**起始版本：** 13 |
-| IMAGE_INVALID_PARAMETER = 7600206 |  无效参数。<br>**起始版本：** 19 |
+| IMAGE_INVALID_PARAMETER = 7600206 | 无效参数（具体接口参数校验失败，区别于通用参数错误IMAGE_BAD_PARAMETER=401）。<br>**起始版本：** 19 |
 | IMAGE_UNSUPPORTED_DATA_FORMAT = 7600207 |  不支持的数据格式。<br>**起始版本：** 22 |
 | OH_IMAGE_ERROR_DECOMPOSE_FAILED = 7600208 | 图像分解失败。<br>**起始版本：** 26.0.1 |
 | IMAGE_ALLOC_FAILED = 7600301 | 申请内存失败。 |
