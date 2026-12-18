@@ -1229,9 +1229,9 @@ static addMonitor(target: object, path: string | string[], monitorCallback: Moni
 以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|addMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|addMonitor failed because path must be string or Array of string.|
+|130002|addMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **示例：**
 下面的示例：
@@ -1302,9 +1302,9 @@ static clearMonitor(target: object, path: string | string[], monitorCallback?: M
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|clearMonitor failed because path must be string or Array of string.|
+|130002|clearMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **示例：**
 在下面的示例中：

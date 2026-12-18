@@ -2,10 +2,11 @@
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @amunra03-->
+<!--Owner: @yh1719-->
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=37e87e28b1f57566fffb557016c871f107cbe03a translatedAt=2026-12-15T01:20:37.652Z pushedAt=2026-12-18T01:55:23.650Z nl=1 -->
 
 > **NOTE**
 >
@@ -24,7 +25,7 @@ The SecureElement (SE) service is abnormal.
 **Possible Causes**
 
 1. The SE service is disconnected.
-2. If the application accesses an SIM card or SIM2 card, check whether the corresponding card is inserted into the card slot.
+2. If the application accesses a SIM card or SIM2 card, check whether the corresponding card is inserted into the card slot.
 
 **Solution**
 
@@ -64,11 +65,11 @@ The access rule cannot be obtained.
 
 **Possible Causes**
 
-1. There is no access rule for the application on the SE.
+The secure element does not contain the access control rule that the application depends on.
 
 **Solution**
 
-1. Write correct access rules to the SE.
+1. Write the correct access control rule to the secure element.
 2. Close the SE service and set up a connection with the SE service again.
 
 ## 3300104 SE Chip I/O Exception

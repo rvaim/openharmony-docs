@@ -1,10 +1,11 @@
 # native_avcodec_videodecoder.h
 <!--Kit: AVCodec Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @zhanghongran-->
+<!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=da7b5d0fa59449898ce6ca12d86f4a4ed00d62be translatedAt=2026-12-17T11:48:59.303Z pushedAt=2026-12-18T03:30:34.559Z nl=1 -->
 
 ## Overview
 
@@ -73,7 +74,7 @@ The following provides an overview of whether the API can be called in different
 | [OH_AVErrCode OH_VideoDecoder_SetSurface(OH_AVCodec *codec, OHNativeWindow *window)](#oh_videodecoder_setsurface) | Sets an output surface for a video decoder.<br> In the initialization phase, this function must be called prior to **OH_VideoDecoder_Prepare**. In the executing state, it can be called directly.|
 | [OH_AVErrCode OH_VideoDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format)](#oh_videodecoder_configure) | Configures a video decoder. It is typically necessary to provide the information about the video to decode, which can be extracted from [OH_AVSource](capi-avsource-oh-avsource.md). This function must be called prior to **OH_VideoDecoder_Prepare**.|
 | [OH_AVErrCode OH_VideoDecoder_Prepare(OH_AVCodec *codec)](#oh_videodecoder_prepare) | Prepares internal resources for a video decoder. This function must be called after **OH_VideoDecoder_Configure**.|
-| [OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec)](#oh_videodecoder_start) | Starts a video decoder. This function should be called after a successful call of [OH_VideoDecoder_Prepare](#oh_videodecoder_prepare). After being started, the decoder starts to report the registered event.|
+| [OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec)](#oh_videodecoder_start) | Starts a video decoder. This function should be called after a successful call of [OH_VideoDecoder_Prepare()](#oh_videodecoder_prepare). After being started, the decoder starts to report the registered events.|
 | [OH_AVErrCode OH_VideoDecoder_Stop(OH_AVCodec *codec)](#oh_videodecoder_stop) | Stops a video decoder and releases the input and output buffers. After the video decoder is stopped, you can call **OH_VideoDecoder_Start** to enter the running state again.<br> If you have passed codec-specific data in the previous **Start** for the decoder, you must pass it again.|
 | [OH_AVErrCode OH_VideoDecoder_Flush(OH_AVCodec *codec)](#oh_videodecoder_flush) | Clears the input and output data and parameters, for example, H.264 PPS/SPS, cached in a video decoder.<br> This function invalidates the indexes of all buffers previously reported through the asynchronous callback. Therefore, before calling this function, ensure that the buffers with the specified indexes are no longer required.|
 | [OH_AVErrCode OH_VideoDecoder_Reset(OH_AVCodec *codec)](#oh_videodecoder_reset) | Resets a video decoder. The decoder returns to the initial state. To continue decoding, you must call **OH_VideoDecoder_Configure** to configure the decoder again.|
@@ -86,12 +87,14 @@ The following provides an overview of whether the API can be called in different
 | [OH_AVErrCode OH_VideoDecoder_RenderOutputBuffer(OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_renderoutputbuffer) | Returns the output buffer corresponding to the specified index to the decoder and instructs the decoder to render the decoded data on the output surface.<br> If no output surface is configured, calling this function only frees the output buffer.|
 | [OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec *codec, uint32_t index, int64_t renderTimestampNs)](#oh_videodecoder_renderoutputbufferattime) | Returns the output buffer corresponding to the specified index to the decoder and instructs the decoder to complete rendering on the output surface within the specified time.|
 | [OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_freeoutputbuffer) | Frees an output buffer of a video decoder. You need to call this function to release the output buffer in a timely manner. Otherwise, the decoding process is blocked.|
-| [OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid)](#oh_videodecoder_isvalid) | Checks whether the decoder service is valid when a decoder instance exists.|
+| [OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid)](#oh_videodecoder_isvalid) | Checks whether the current codec instance is valid. |
 | [OH_AVErrCode OH_VideoDecoder_SetDecryptionConfig(OH_AVCodec *codec, MediaKeySession *mediaKeySession, bool secureVideoPath)](#oh_videodecoder_setdecryptionconfig) | Sets the decryption configuration. This function can be called prior to **OH_VideoDecoder_Prepare**.|
-| [OH_AVErrCode OH_VideoDecoder_QueryInputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs)](#oh_videodecoder_queryinputbuffer) | Obtains the index of the next available input buffer.<br> After calling this function, you must call [OH_VideoDecoder_GetInputBuffer](#oh_videodecoder_getinputbuffer) to obtain the buffer instance and call [OH_VideoDecoder_PushInputBuffer](#oh_videodecoder_pushinputbuffer) to pass the buffer instance to the decoder.<br> Note that the preceding operations are supported only in synchronous mode.|
+| [OH_AVErrCode OH_VideoDecoder_QueryInputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs)](#oh_videodecoder_queryinputbuffer) | Obtains the index of the next available input buffer.<br> After calling this function, you must call [OH_VideoDecoder_GetInputBuffer()](#oh_videodecoder_getinputbuffer) to obtain the buffer instance and call [OH_VideoDecoder_PushInputBuffer()](#oh_videodecoder_pushinputbuffer) to pass the buffer instance to the decoder.<br> Note that the preceding operations are supported only in synchronous mode.|
 | [OH_AVBuffer *OH_VideoDecoder_GetInputBuffer(struct OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_getinputbuffer) | Obtains the instance of the available input buffer.<br> Note that this function works only in synchronous mode.|
-| [OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs)](#oh_videodecoder_queryoutputbuffer) | Obtains the index of the next available output buffer.<br> You can perform the following operations to display or release the decoded frame of the buffer instance obtained through [OH_VideoDecoder_GetOutputBuffer](#oh_videodecoder_getoutputbuffer):<br> 1. Return the processed output buffer to the decoder by calling [OH_VideoDecoder_FreeOutputBuffer](#oh_videodecoder_freeoutputbuffer).<br> 2. Render the output surface by calling [OH_VideoDecoder_RenderOutputBuffer](#oh_videodecoder_renderoutputbuffer).<br> 3. Render the output surface within the specified time by calling [OH_VideoDecoder_RenderOutputBufferAtTime](#oh_videodecoder_renderoutputbufferattime).<br> Note that the preceding operations are supported only in synchronous mode.|
+| [OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs)](#oh_videodecoder_queryoutputbuffer) | Obtains the index of the next available output buffer.<br> You can perform the following operations to display or release the decoded frame of the buffer instance obtained through [OH_VideoDecoder_GetOutputBuffer()](#oh_videodecoder_getoutputbuffer):<br> 1. Return the processed output buffer to the decoder by calling [OH_VideoDecoder_FreeOutputBuffer()](#oh_videodecoder_freeoutputbuffer).<br> 2. Render the output surface by calling [OH_VideoDecoder_RenderOutputBuffer()](#oh_videodecoder_renderoutputbuffer).<br> 3. Render the output surface within the specified time by calling [OH_VideoDecoder_RenderOutputBufferAtTime()](#oh_videodecoder_renderoutputbufferattime).<br> Note that the preceding operations are supported only in synchronous mode.|
 | [OH_AVBuffer *OH_VideoDecoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_getoutputbuffer) | Obtains the instance of the available output buffer. Note that this function works only in synchronous mode.|
+| [typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData)](#oh_avcodeconreclaim) | Triggered when an **OH_AVCodec** instance is reclaimed by the system due to system resource limits (such as insufficient hardware decoding resources or excessive memory usage). After this callback is invoked, only [OH_VideoDecoder_Destroy()](#oh_videodecoder_destroy) can be called normally, and all other APIs return **AV_ERR_RECLAIM**. After receiving the callback, the user needs to release the service object in a timely manner. To continue decoding, create a new decoding instance. |
+| [OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData)](#oh_videodecoder_registerreclaimcallback) | Registers the resource reclaim callback of the video decoder instance to notify the application when the instance is reclaimed by the system. The registration must be completed before [OH_VideoDecoder_Prepare()](#oh_videodecoder_prepare). After successful registration, duplicate registration is not allowed, but re-registration is allowed after [OH_VideoDecoder_Reset()](#oh_videodecoder_reset) succeeds. Only instances that have registered the reclamation callback are included in the reclamation candidate scope, and the application is notified through the callback after the instance is reclaimed. |
 
 ## Function Description
 
@@ -203,7 +206,7 @@ Sets an asynchronous callback so that your application can respond to events gen
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance, or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_RegisterCallback()
 
@@ -231,7 +234,7 @@ Registers an asynchronous callback so that your application can respond to event
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is a not a decoder instance, or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_SetSurface()
 
@@ -258,7 +261,7 @@ Sets an output surface for a video decoder.<br> In the initialization phase, thi
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The function is called in the buffer mode. It can be called only in the surface mode.<br>         **AV_ERR_INVALID_VAL**: 1. The value of **codec** is nullptr or does not point to a decoder instance. 2. The value of **window** is nullptr.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_OPERATE_NOT_PERMIT: This API can be called only in Surface mode. If it is called in Buffer mode, this error code is returned.<br>         AV_ERR_INVALID_VAL: 1. The input codec pointer is a not a decoder instance or a null pointer; 2. window is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_Configure()
 
@@ -280,7 +283,7 @@ Parameter verification rules are as follows:
 | [OH_MD_KEY_ROTATION](capi-native-avcodec-base-h.md#variables)| AV_ERR_OK       | AV_ERR_INVALID_VAL       | AV_ERR_OK      |
 
 
->**NOTE**
+>**NOTE** 
 >You are advised to set the parameters based on the maximum resolution supported by the instance. Otherwise, an exception may occur when streams with the resolution higher than the maximum resolution are to be decoded. This setting directly affects the memory usage of the application.
 
 **System capability**: SystemCapability.Multimedia.Media.VideoDecoder
@@ -298,7 +301,7 @@ Parameter verification rules are as follows:
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: 1. The value of **codec** is nullptr or does not point to a decoder instance. 2. The format is not supported.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.<br>         **AV_ERR_INVALID_STATE**: The function is not called prior to **OH_VideoDecoder_Prepare**.<br>         **AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION**: CSC is not supported.<br>   **AV_ERR_UNSUPPORT**: The pixel format is not supported.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: 1. The input codec pointer is a not a decoder instance or a null pointer; 2. The input format parameter is not supported.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_INVALID_STATE: This API must be called before OH_VideoDecoder_Prepare. If it is called in other states, this error code is returned.<br>         AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION: The color space conversion function is not supported.<br>   AV_ERR_UNSUPPORT: Unsupported pixel format.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_Prepare()
 
@@ -324,7 +327,7 @@ Prepares internal resources for a video decoder. This function must be called af
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: 1. The operation is not allowed. 2. CSC is configured, but the decoder is in buffer mode.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is a not a decoder instance or a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: 1. The operation is not allowed; 2. The color space conversion function is configured, but the decoder is in Buffer mode.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_Start()
 
@@ -334,7 +337,7 @@ OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec)
 
 **Description**
 
-Starts a video decoder. This function should be called after a successful call of [OH_VideoDecoder_Prepare](#oh_videodecoder_prepare). After being started, the decoder starts to report the registered event.
+Starts a video decoder. This function should be called after a successful call of [OH_VideoDecoder_Prepare](#oh_videodecoder_prepare). After being started, the decoder starts to report the registered events.
 
 **System capability**: SystemCapability.Multimedia.Media.VideoDecoder
 
@@ -350,7 +353,7 @@ Starts a video decoder. This function should be called after a successful call o
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: 1. The operation is not allowed. 2. CSC is configured, but **OH_VideoDecoder_Prepare** is not called.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: 1. Operation not allowed; 2. The video color space conversion function has been configured, but the OH_VideoDecoder_Prepare API has not been called.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_Stop()
 
@@ -376,7 +379,7 @@ Stops a video decoder and releases the input and output buffers. After the video
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance, or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_Flush()
 
@@ -402,7 +405,7 @@ Clears the input and output data and parameters, for example, H.264 PPS/SPS, cac
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance, or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_Reset()
 
@@ -428,7 +431,7 @@ Resets a video decoder. The decoder returns to the initial state. To continue de
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance, or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_GetOutputDescription()
 
@@ -481,7 +484,7 @@ Sets dynamic parameters for a video decoder.<br> This function can be called onl
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: 1. The value of **codec** is nullptr or does not point to a decoder instance. 2. The format is not supported.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: 1. The input codec pointer is a not a decoder instance or a null pointer; 2. The input format parameter is not supported.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_PushInputData()
 
@@ -513,7 +516,7 @@ Pushes the input buffer filled with data to a video decoder.<br> The input callb
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**:<br>1. The input **codec** is nullptr or does not point to a decoder instance.<br>2. Invalid **index**. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL:<br>1. The input codec pointer is a not a decoder instance or a null pointer;<br>2. The index is illegal. This error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_RenderOutputData()
 
@@ -544,7 +547,7 @@ Returns the processed output buffer to a video decoder and instructs the decoder
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**:<br>1. The input **codec** is nullptr or does not point to a decoder instance.<br>2. Invalid **index**. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL:<br>1. The input codec pointer is not a decoder instance or is a null pointer;<br>2. The index is invalid. This error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_FreeOutputData()
 
@@ -575,7 +578,7 @@ Frees an output buffer of a video decoder.
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**:<br>1. The input **codec** is nullptr or does not point to a decoder instance.<br>2. Invalid **index**. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL:<br>1. The input codec pointer is a not a decoder instance or a null pointer;<br>2. The index is illegal. This error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_PushInputBuffer()
 
@@ -602,7 +605,7 @@ Notifies a video decoder that the buffer corresponding to the index has been fil
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**:<br>1. The input **codec** is nullptr or does not point to a decoder instance.<br>2. Invalid **index**. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.<br>         **AV_ERR_DRM_DECRYPT_FAILED**: The DRM-protected video buffer fails to be decrypted. You are advised to view logs.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL:<br>1. The input codec pointer is not a decoder instance or is a null pointer;<br>2. The index is illegal, and this error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed. <br>         AV_ERR_DRM_DECRYPT_FAILED: The DRM-protected video buffer fails to be decrypted; check the logs.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_RenderOutputBuffer()
 
@@ -629,7 +632,7 @@ Returns the output buffer corresponding to the specified index to the decoder an
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**:<br>1. The input **codec** is nullptr or does not point to a decoder instance.<br>2. Invalid **index**. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL:<br>1. The input codec pointer is not a decoder instance or is a null pointer;<br>2. The index is illegal. This error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_RenderOutputBufferAtTime()
 
@@ -657,7 +660,7 @@ Returns the output buffer corresponding to the index to a video decoder. The buf
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**:<br>1. The input **codec** is nullptr or does not point to a decoder instance.<br>2. Invalid **index**. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL:<br>1. The input codec pointer is not a decoder instance, or is a null pointer;<br>2. The index is illegal. This error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_FreeOutputBuffer()
 
@@ -684,7 +687,7 @@ Frees an output buffer of a video decoder. You need to call this function to rel
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: 1. The value of **codec** is nullptr or does not point to a decoder instance. 2. The index is invalid or the same index is used consecutively. This error does not affect the subsequent decoding process.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: The operation is not allowed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: 1. The input codec pointer is a not a decoder instance or a null pointer; 2. The index is illegal or the same index is passed consecutively. This error does not affect the subsequent decoding process.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Operation not allowed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_IsValid()
 
@@ -694,7 +697,7 @@ OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid)
 
 **Description**
 
-Checks whether the decoder service is valid when a decoder instance exists.
+Checks whether the current codec instance is valid.
 
 **System capability**: SystemCapability.Multimedia.Media.VideoDecoder
 
@@ -705,7 +708,7 @@ Checks whether the decoder service is valid when a decoder instance exists.
 | Name| Description|
 | -- | -- |
 | [OH_AVCodec](capi-codecbase-oh-avcodec.md) *codec | Pointer to a video decoder instance.|
-| bool *isValid | Pointer of the Boolean type. The value indicates the validity of the decoder service only when the function returns **AV_ERR_OK**. The value **true** means that the decoder service is valid, and **false** means the opposite. It is recommended that you initialize **isValid** to **false**.|
+| bool *isValid | [out] Pointer to a boolean value. Only when the API returns **AV_ERR_OK** does the value indicate the validity of the decoder instance (**true** indicates valid, and **false** indicates invalid). It is recommended that you initialize **isValid** to **false**. |
 
 **Returns**
 
@@ -739,7 +742,7 @@ Sets the decryption configuration. This function can be called prior to **OH_Vid
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: 1. The operation is not allowed. 2. The decoding service process is abnormal. 3. The media key session service is in an error state.<br>         **AV_ERR_INVALID_VAL**: 1. The value of **codec** is nullptr or does not point to a decoder instance. 2. The value of **mediaKeySession** is nullptr or invalid.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_OPERATE_NOT_PERMIT: 1. Operation not allowed; 2. The decode service process is abnormal; 3. The media key session service is in an error state.<br>         AV_ERR_INVALID_VAL: 1. The input codec pointer is a not a decoder instance or a null pointer; 2. mediaKeySession is nullptr or invalid.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_QueryInputBuffer()
 
@@ -767,7 +770,7 @@ Obtains the index of the next available input buffer.<br> After calling this fun
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: This function is called in asynchronous mode.<br>         **AV_ERR_TRY_AGAIN_LATER**: The query fails. Try again after a short interval.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Not supported in asynchronous mode.<br>         AV_ERR_TRY_AGAIN_LATER: Query failed, it is recommended to wait for a short interval and then retry.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_GetInputBuffer()
 
@@ -822,7 +825,7 @@ Obtains the index of the next available output buffer.<br> You can perform the f
 
 | Type| Description|
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_NO_MEMORY**: The decoder instance has been destroyed.<br>         **AV_ERR_INVALID_VAL**: The value of **codec** is nullptr or does not point to a decoder instance.<br>         **AV_ERR_UNKNOWN**: An unknown error occurs.<br>         **AV_ERR_INVALID_STATE**: This API cannot be called in the current decoder state.<br>         **AV_ERR_OPERATE_NOT_PERMIT**: This function is called in asynchronous mode.<br>         **AV_ERR_STREAM_CHANGED**: The stream format has changed. You can call [OH_VideoDecoder_GetOutputDescription](#oh_videodecoder_getoutputdescription) to obtain the new stream information.<br>         **AV_ERR_TRY_AGAIN_LATER**: The query fails. Try again after a short interval.|
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | AV_ERR_OK: Operation successful.<br>         AV_ERR_NO_MEMORY: The input decoder instance has been destroyed.<br>         AV_ERR_INVALID_VAL: The input codec pointer is not a decoder instance or is a null pointer.<br>         AV_ERR_UNKNOWN: Unknown error.<br>         AV_ERR_INVALID_STATE: The current decoder state does not support calling this API.<br>         AV_ERR_OPERATE_NOT_PERMIT: Not supported in asynchronous mode.<br>         AV_ERR_STREAM_CHANGED: The stream format has changed. The new stream information can be obtained by calling [OH_VideoDecoder_GetOutputDescription()](#oh_videodecoder_getoutputdescription).<br>         AV_ERR_TRY_AGAIN_LATER: Query failed. It is recommended to wait for a short interval and then retry.<br>         AV_ERR_RECLAIM: The instance has been reclaimed by the system. Applicable versions: 26.1.0+. |
 
 ### OH_VideoDecoder_GetOutputBuffer()
 
@@ -850,3 +853,49 @@ Obtains the instance of the available output buffer. Note that this function wor
 | Type| Description|
 | -- | -- |
 | [OH_AVBuffer](capi-core-oh-avbuffer.md) * | Pointer to the OH_AVBuffer instance created. If the operation fails, NULL is returned.|
+
+### OH_AVCodecOnReclaim()
+
+```c
+typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData)
+```
+
+**Description**
+
+Triggered when the **OH_AVCodec** instance is reclaimed by the system due to system resource limits (such as insufficient hardware decoding resources or excessive memory usage). After this callback is invoked, only [OH_VideoDecoder_Destroy()](#oh_videodecoder_destroy) can be called normally, and all other APIs return **AV_ERR_RECLAIM**. After receiving the callback, the service object needs to be released in a timely manner. To continue decoding, re-create a decoder instance.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AVCodec](capi-codecbase-oh-avcodec.md) *codec | [in] Pointer to the **OH_AVCodec** codec instance. The value cannot be null, and the codec is guaranteed to be valid during function execution. |
+| void *userData | [in] Pointer to the user data used to execute the callback. The value can be null. |
+
+### OH_VideoDecoder_RegisterReclaimCallback()
+
+```c
+OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData)
+```
+
+**Description**
+
+Registers the resource reclaim callback of the video decoder instance to notify the application when the instance is reclaimed by the system. The registration must be completed before [OH_VideoDecoder_Prepare()](#oh_videodecoder_prepare). After successful registration, duplicate registration is not allowed, but re-registration is allowed after [OH_VideoDecoder_Reset()](#oh_videodecoder_reset) is executed successfully. Only instances that have registered the reclamation callback are included in the reclamation candidate scope, and the application is notified through the callback after the instance is reclaimed.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| OH_AVCodec *codec | [in] Pointer to the OH_AVCodec instance. It cannot be null. codec must be valid during execution. |
+| OH_AVCodecOnReclaim onReclaim | [in] Callback function. For details, see [OH_AVCodecOnReclaim()](#oh_avcodeconreclaim). This value cannot be null. |
+| void *userData | [in] Data used by the user when executing the callback. This value can be null. |
+
+**Returns:**
+
+| Type | Description |
+| -- | -- |
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | Returns **AV_ERR_OK** if the API is executed successfully; otherwise, returns an error code. For details, see [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode).<br>The possible return values and their causes are as follows:<br>AV_ERR_RECLAIM: The instance has been reclaimed by the system.<br>AV_ERR_INVALID_STATE: This API is called in an invalid state.<br>AV_ERR_INVALID_VAL: Error causes: 1. The input codec pointer is not a decoder instance or is null. 2. The callback value is null.<br>AV_ERR_OPERATE_NOT_PERMIT: Duplicate registration. |
+

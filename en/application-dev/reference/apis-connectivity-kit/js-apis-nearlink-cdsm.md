@@ -5,6 +5,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=18d7d1fd16fa9f09d2f0b451128c71ce8c227513 translatedAt=2026-12-15T02:05:36.579Z pushedAt=2026-12-18T02:23:12.868Z nl=1 -->
 
 
 This module provides the coordinated devices set management (CDSM) capability for NearLink, including querying and subscribing to the coordinated devices set information of NearLink.
@@ -26,21 +27,25 @@ createCdsmClient(address: string): CdsmClient
 
 Creates a CDSM client instance.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | address | string | Yes| Address of a member device in the paired and connected coordinated devices set. The address format is **11:22:33:AA:BB:FF**. The address must contain six segments, each segment is a string of two hexadecimal characters, and the segments are separated by colons (:).|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -52,14 +57,14 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100050 | Coordinated Devices Set Management not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { cdsm } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -105,9 +110,11 @@ Queries information about the coordinated devices set of a remote device.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -119,11 +126,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { cdsm } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -152,15 +159,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[CdsmInfo](#cdsminfo)&gt; | Yes| Callback used to return the CDSM information.|
 
-**Example**
+**Example** 
 ```typescript
 import { cdsm } from '@kit.ConnectivityKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
@@ -184,21 +193,23 @@ try {
 
 offCdsmInfoChange(callback?: Callback&lt;CdsmInfo&gt;): void
 
-Unsubscribes from the CDSM information change event.Unsubscribes from the CDSM information change event. This API uses an asynchronous callback to return the result.
+Unsubscribes from the remote device cooperative device set information change event.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[CdsmInfo](#cdsminfo)&gt; | No| Callback used to return the CDSM information.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks used to listen for CDSM information change events are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { cdsm } from '@kit.ConnectivityKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
@@ -227,6 +238,8 @@ Represents the CDSM information.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -241,6 +254,8 @@ Represents the information about member devices in the coordinated devices set.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -257,6 +272,8 @@ Enumerates the connection states of member devices in a coordinated device set.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 

@@ -382,7 +382,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | Name| Description|
 | -- | -- |
 | .string | Focus scope identifier.|
-| .value[0].i32 | Whether the scope is a focus group. The default value is **0**. The value can be **1** or **0**. The value **1** indicates that the component is set as a focus group, and the value **0** indicates that the opposite.|
+| .value[0].i32 | Whether the scope is a focus group. The default value is **0**. The value can be **1** or **0**. The value **1** indicates that the component is set as a focus group, and the value **0** indicates the opposite.|
 | .value[1].i32 | Whether arrow keys can move focus from inside the focus group to outside. This setting only takes effect when **isGroup** is **true**. The default value is **1**. The value can be **1** or **0**. The value **1** indicates that arrow keys can move focus from inside the focus group to outside, and the value **0** indicates the opposite.|
 
 **Returns**
@@ -390,7 +390,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | Type| Description|
 | -- | -- |
 | .string | Focus scope identifier.|
-| .value[0].i32 | Whether the scope is a focus group. The default value is **0**. The value can be **1** or **0**. The value **1** indicates that the component is set as a focus group, and the value **0** indicates that the opposite.|
+| .value[0].i32 | Whether the scope is a focus group. The default value is **0**. The value can be **1** or **0**. The value **1** indicates that the component is set as a focus group, and the value **0** indicates the opposite.|
 | .value[1].i32 | Whether arrow keys can move focus from inside the focus group to outside. This setting only takes effect when **isGroup** is **true**. The default value is **1**. The value can be **1** or **0**. The value **1** indicates that arrow keys can move focus from inside the focus group to outside, and the value **0** indicates the opposite.|
 
 ## NODE_FOCUS_SCOPE_PRIORITY

@@ -50,4 +50,4 @@ A grid system consists of three attributes: margins, gutters, and columns.
 
    **md**: 8 columns for 600 &le; horizontal vp &lt; 840
 
-   **lg**: 12-column for 840 &le; horizontal vp
+   **lg**: 12 columns for 840 &le; horizontal vp

@@ -1571,9 +1571,9 @@ getLocationName(phoneNumber: string, locale: string): string
   import { i18n } from '@kit.LocalizationKit';
 
   // 完整电话号码的归属地获取
-  let phonenumberFormat: i18n.PhoneNumberFormat = new i18n.PhoneNumberFormat('CN');
-  let locationName: string = phonenumberFormat.getLocationName('158****2345', 'zh-CN'); // locationName = '广东省湛江市'
-  let locName: string = phonenumberFormat.getLocationName('0039312****789', 'zh-CN'); // locName = '意大利'
+  let formatter: i18n.PhoneNumberFormat = new i18n.PhoneNumberFormat('CN');
+  let locationName: string = formatter.getLocationName('158****2345', 'zh-CN'); // locationName = '广东省湛江市'
+  let locName: string = formatter.getLocationName('0039312****789', 'zh-CN'); // locName = '意大利'
 
   // 拨号中的电话号码归属地获取
   let option: i18n.PhoneNumberFormatOptions = { type: 'TYPING' };
