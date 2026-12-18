@@ -264,5 +264,5 @@ console.info('power sub mode: ' + subMode);
 
 | 名称                    | 值   | 说明                   |
 | ----------------------- | ---- | ---------------------- |
-表示禁用对电源键长按事件进行过滤的策略，默认值。
+| DISABLE_LONG_PRESS_FILTERING | 0  | 表示禁用对电源键长按事件进行过滤的策略，默认值。 |
 | LONG_PRESS_FILTERING_ONCE | 1  | 表示仅过滤当前电源键长按事件，下一次不过滤。 |
