@@ -81,7 +81,8 @@ vibrancyMode(mode: VibrancyMode \| undefined)
 本示例在绿、黄、红三色渐变背景上展示多行文本输入框的提亮、压暗和自动模式效果。单击用于显示当前模式的输入框，可按AUTO、BRIGHTEN、DARKEN、DISABLED的顺序循环切换模式，界面同步显示当前模式名称。
 
 > **说明：**
-> - 请在高算力或中算力设备上运行本示例。调用[uiMaterial.getGlobalMaterialLevel()](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)获取当前设备的[材质等级](../arkts-apis-uimaterial.md#materiallevel)：返回EXQUISITE表示高算力，返回GENTLE表示中算力，返回SMOOTH表示低算力。低算力设备上提亮压暗效果不生效。本示例未配置可自动反色的系统材质，因此AUTO跟随当前设置vibrancyMode的组件所处的深浅色模式：深色模式时提亮，浅色模式时压暗。若自身或祖先组件的系统材质能够自动反色，AUTO优先跟随材质取色结果，具体规则参见[VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)。
+>
+> - 请在高算力或中算力设备上运行本示例。调用[uiMaterial.getGlobalMaterialLevel()](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)获取当前设备的材质等级[MaterialLevel](../arkts-apis-uimaterial.md#materiallevel)：返回EXQUISITE表示高算力，返回GENTLE表示中算力，返回SMOOTH表示低算力。低算力设备上提亮压暗效果不生效。本示例未配置可自动反色的系统材质，因此AUTO跟随当前设置vibrancyMode的组件所处的深浅色模式：深色模式时提亮，浅色模式时压暗。若自身或祖先组件的系统材质能够自动反色，AUTO优先跟随材质取色结果，具体规则参见[VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)。
 
 ```ts
 // xxx.ets
