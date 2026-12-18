@@ -42,10 +42,10 @@ AVPlayer是音视频播放组件，提供完整的播放控制和高级功能（
 | [OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t offset, int64_t size)](#oh_avplayer_setfdsource) | - | 设置播放器的媒体文件描述符来源。 |
 | [OH_AVErrCode OH_AVPlayer_SetDataSource(OH_AVPlayer \*player, OH_AVDataSourceExt\* datasrc, void* userData)](#oh_avplayer_setdatasource) | - | 设置播放器的媒体源，该媒体源的数据由应用程序提供。 |
 | [OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer *player)](#oh_avplayer_prepare) | - | 准备播放环境，异步缓存媒体数据。<br> 此函数必须在SetSource之后调用。 |
-| [OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player)](#oh_avplayer_play) | - | 开始播放。<br> 此函数必须在[OH_AVPlayer_Prepare()](#oh_avplayer_prepare)之后调用。<br> 如果播放器状态为\<Prepared>，调用此函数开始播放。 |
+| [OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player)](#oh_avplayer_play) | - | 开始播放。<br> 此函数必须在[OH_AVPlayer_Prepare](#oh_avplayer_prepare)之后调用。<br> 如果播放器状态为\<Prepared>，调用此函数开始播放。 |
 | [OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer *player)](#oh_avplayer_pause) | - | 暂停播放。播放器处于prepared、playing、paused或completed状态时调用。 |
 | [OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer *player)](#oh_avplayer_stop) | - | 停止播放。播放器处于prepared、playing、paused或completed状态时调用。 |
-| [OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player)](#oh_avplayer_reset) | - | 将播放器恢复到初始状态。<br> 函数调用完成后，调用SetSource添加播放源。调用[OH_AVPlayer_Prepare()](#oh_avplayer_prepare)后，再调用[OH_AVPlayer_Play()](#oh_avplayer_play)重新开始播放。 |
+| [OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player)](#oh_avplayer_reset) | - | 将播放器恢复到初始状态。<br> 函数调用完成后，调用SetSource添加播放源。调用[OH_AVPlayer_Prepare](#oh_avplayer_prepare)后，再调用[OH_AVPlayer_Play](#oh_avplayer_play)重新开始播放。 |
 | [OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player)](#oh_avplayer_release) | - | 异步释放播放器资源。<br> 异步释放可以提升性能，但不能确保播放画面的SurfaceBuffer已释放。调用者需要确保播放画面窗口的生命周期安全。 |
 | [OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer *player)](#oh_avplayer_releasesync) | - | 同步释放播放器资源。<br> 同步过程保证了播放画面的SurfaceBuffer释放，但该过程耗时较长，建议调用者自行设计异步机制。 |
 | [OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float rightVolume)](#oh_avplayer_setvolume) | - | 设置播放器的音量。<br> 可以在播放或暂停的过程中使用。0表示无声音，1表示原始音量。默认音量为1，若未调用本接口设置音量则使用该默认值。 |
@@ -69,7 +69,7 @@ AVPlayer是音视频播放组件，提供完整的播放控制和高级功能（
 | [bool OH_AVPlayer_IsPlaying(OH_AVPlayer *player)](#oh_avplayer_isplaying) | - | 判断播放器是否在播放。此接口可在AVPlayer处于任何状态下调用，但返回结果的有效性依赖于当前状态。 |
 | [bool OH_AVPlayer_IsLooping(OH_AVPlayer *player)](#oh_avplayer_islooping) | - | 判断是否循环播放。此接口可在AVPlayer处于任何状态下调用。 |
 | [OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer *player, bool loop)](#oh_avplayer_setlooping) | - | 设置循环播放。默认不循环播放，若未调用本接口设置循环播放则使用该默认值。此接口可在AVPlayer处于prepared、playing、paused或completed状态时调用。适用于背景音乐循环播放、学习材料反复播放、短视频循环播放等场景。|
-| [OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback)](#oh_avplayer_setplayercallback) | - | 设置播放器回调函数。<br> 由于通过此方法设置的信息监听回调函数[OH_AVPlayerOnInfo()](capi-avplayer-base-h.md#oh_avplayeroninfo)和错误监听回调函数[OH_AVPlayerOnError()](capi-avplayer-base-h.md#oh_avplayeronerror)可以传递的信息有限，也不便于应用区分多个播放器实例。<br> 从API版本12开始，应使用[OH_AVPlayer_SetOnInfoCallback()](#oh_avplayer_setoninfocallback)、[OH_AVPlayer_SetOnErrorCallback()](#oh_avplayer_setonerrorcallback)接口分别设置信息监听回调函数[OH_AVPlayerOnInfoCallback()](capi-avplayer-base-h.md#oh_avplayeroninfocallback)和错误监听回调函数[OH_AVPlayerOnErrorCallback()](capi-avplayer-base-h.md#oh_avplayeronerrorcallback)。<br>从API版本12开始废弃。 |
+| [OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback)](#oh_avplayer_setplayercallback) | - | 设置播放器回调函数。<br> 由于通过此方法设置的信息监听回调函数[OH_AVPlayerOnInfo](capi-avplayer-base-h.md#oh_avplayeroninfo)和错误监听回调函数[OH_AVPlayerOnError](capi-avplayer-base-h.md#oh_avplayeronerror)可以传递的信息有限，也不便于应用区分多个播放器实例。<br> 从API版本12开始，应使用[OH_AVPlayer_SetOnInfoCallback](#oh_avplayer_setoninfocallback)、[OH_AVPlayer_SetOnErrorCallback](#oh_avplayer_setonerrorcallback)接口分别设置信息监听回调函数[OH_AVPlayerOnInfoCallback](capi-avplayer-base-h.md#oh_avplayeroninfocallback)和错误监听回调函数[OH_AVPlayerOnErrorCallback](capi-avplayer-base-h.md#oh_avplayeronerrorcallback)。<br>从API版本12开始废弃。 |
 | [OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer *player, int32_t index)](#oh_avplayer_selecttrack) | - | 选择音频或字幕轨道。<br> 默认播放第一个带数据的音轨，不播放字幕轨道。<br> 设置生效后，原音轨将失效。选择字幕轨道时，播放器应处于prepared、playing、paused或completed状态；选择音轨时，播放器应处于prepared状态。|
 | [OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer *player, int32_t index)](#oh_avplayer_deselecttrack) | - | 取消选择当前音频或字幕轨道。<br> 取消选择音轨时，播放器应处于prepared状态；取消选择字幕轨道时，播放器应处于prepared、playing、paused或completed状态。此接口仅可在AVPlayer处于prepared、playing、paused或completed状态时调用。适用于关闭字幕显示、取消多余音轨等场景。 |
 | [OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer *player, int32_t trackType, int32_t *index)](#oh_avplayer_getcurrenttrack) | - | 获取当前有效的轨道索引。调用该接口时，播放器应处于prepared、playing、paused或completed状态。 |
@@ -89,8 +89,8 @@ AVPlayer是音视频播放组件，提供完整的播放控制和高级功能（
 | [OH_AVErrCode OH_AVPlayer_SelectTrackWithMode(OH_AVPlayer *player, int32_t index, AVPlayerTrackSwitchMode mode)](#oh_avplayer_selecttrackwithmode) | - | 在播放包含多个音视频轨道的资源时，使用指定的切换模式选择轨道。<br> 选择字幕轨道时，播放器应处于prepared、playing、paused或completed状态；选择音轨时，播放器应处于prepared状态。 |
 | [OH_AVErrCode OH_AVPlayer_SetAmplitudeUpdateCallback(OH_AVPlayer *player, OH_AVPlayerOnAmplitudeUpdateCallback callback, void *userData)](#oh_avplayer_setamplitudeupdatecallback) | - | 订阅最大音频电平值的更新事件，该值在播放音频资源时周期性上报。适用于需要音频可视化或音频强度检测的场景，如音频波形显示、音频强度可视化、音频能量检测等。 |
 | [OH_AVErrCode OH_AVPlayer_SetSeiReceivedCallback(OH_AVPlayer *player, const int32_t *payloadTypes, uint32_t typeNum, OH_AVPlayerOnSeiMessageReceivedCallback callback, void *userData)](#oh_avplayer_setseireceivedcallback) | - | 订阅接收到补充增强信息（SEI）消息的事件。仅适用于HTTP-FLV直播流，当视频流中存在SEI消息时触发。必须在调用prepare之前发起订阅。 |
-| [uint32_t OH_AVSeiMessage_GetSeiCount(OH_AVSeiMessageArray *message)](#oh_avseimessage_getseicount) | - | 获取SEI消息数组中的消息项数量。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback()](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取，可在回调中调用本接口获取消息数量。 |
-| [OH_AVFormat *OH_AVSeiMessage_GetSei(OH_AVSeiMessageArray *message, uint32_t index)](#oh_avseimessage_getsei) | - | 通过索引获取SEI（Supplemental Enhancement Information）消息数组中某一项的SEI。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback()](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取。需要注意返回值OH_AVFormat指针对象的生命周期需要用户手动释放。 |
+| [uint32_t OH_AVSeiMessage_GetSeiCount(OH_AVSeiMessageArray *message)](#oh_avseimessage_getseicount) | - | 获取SEI消息数组中的消息项数量。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取，可在回调中调用本接口获取消息数量。 |
+| [OH_AVFormat *OH_AVSeiMessage_GetSei(OH_AVSeiMessageArray *message, uint32_t index)](#oh_avseimessage_getsei) | - | 通过索引获取SEI（Supplemental Enhancement Information）消息数组中某一项的SEI。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取。需要注意返回值OH_AVFormat指针对象的生命周期需要用户手动释放。 |
 | [OH_AVErrCode OH_AVPlayer_SetTargetVideoWindowSize(OH_AVPlayer *player, int32_t width, int32_t height)](#oh_avplayer_settargetvideowindowsize) | - | 为超分辨率设置视频窗口大小。此接口可在AVPlayer处于idle、prepared、playing、paused、completed或stopped状态时调用。输入参数值必须在320x320至1920x1080范围内。单位为像素（px）。适用于超分辨率视频显示的场景，如低分辨率视频画质提升、视频增强显示等。 |
 | [OH_AVErrCode OH_AVPlayer_SetVideoSuperResolutionEnable(OH_AVPlayer *player, bool enabled)](#oh_avplayer_setvideosuperresolutionenable) | - | 动态启用或禁用超分辨率。此接口可在AVPlayer处于idle、prepared、playing、paused、completed或stopped状态时调用。必须在调用prepare之前在[OH_AVPlaybackStrategy](capi-avplayer-oh-avplaybackstrategy.md)中启用超分辨率功能。适用于需要动态控制视频画质增强的场景，如根据设备性能动态调整、根据网络状态切换画质等。 |
 | [OH_AVPlaybackStrategy *OH_AVPlaybackStrategy_Create(void)](#oh_avplaybackstrategy_create) | - | 创建一个播放策略实例。 |
@@ -278,7 +278,7 @@ OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player)
 
 **描述**
 
-开始播放。<br> 此函数必须在[OH_AVPlayer_Prepare()](#oh_avplayer_prepare)之后调用。<br> 如果播放器状态为\<Prepared>，调用此函数开始播放。适用于用户点击播放按钮、自动播放视频、音频播报等场景。
+开始播放。<br> 此函数必须在[OH_AVPlayer_Prepare](#oh_avplayer_prepare)之后调用。<br> 如果播放器状态为\<Prepared>，调用此函数开始播放。适用于用户点击播放按钮、自动播放视频、音频播报等场景。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -356,7 +356,7 @@ OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player)
 
 **描述**
 
-将播放器恢复到初始状态。<br> 函数调用完成后，调用SetSource添加播放源。调用[OH_AVPlayer_Prepare()](#oh_avplayer_prepare)后，再调用[OH_AVPlayer_Play()](#oh_avplayer_play)重新开始播放。适用于切换播放源、重新播放、播放错误恢复等场景。
+将播放器恢复到初始状态。<br> 函数调用完成后，调用SetSource添加播放源。调用[OH_AVPlayer_Prepare](#oh_avplayer_prepare)后，再调用[OH_AVPlayer_Play](#oh_avplayer_play)重新开始播放。适用于切换播放源、重新播放、播放错误恢复等场景。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -383,7 +383,7 @@ OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player)
 
 异步释放播放器资源。<br> 异步释放可以提升性能，但不能确保播放画面的SurfaceBuffer已释放。调用者需要确保播放画面窗口的生命周期安全。适用于退出播放页面、销毁播放器实例等需要快速释放资源的场景。
 
-差异说明：本方法适合需要快速释放且能自行管理窗口生命周期的场景。[OH_AVPlayer_ReleaseSync()](#oh_avplayer_releasesync)也用于释放播放器资源，但采用同步方式，会阻塞等待SurfaceBuffer释放完成，适合需要确保资源完全释放的场景，耗时较长。
+差异说明：本方法适合需要快速释放且能自行管理窗口生命周期的场景。[OH_AVPlayer_ReleaseSync](#oh_avplayer_releasesync)也用于释放播放器资源，但采用同步方式，会阻塞等待SurfaceBuffer释放完成，适合需要确保资源完全释放的场景，耗时较长。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -437,7 +437,7 @@ OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float 
 
 设置播放器的音量。<br> 可以在播放或暂停的过程中使用。0表示无声音，1表示原始音量。默认音量为1，若未调用本接口设置音量则使用该默认值。
 
-差异说明：本方法使用相对音量[0, 1]，适合通用的音量调节场景。[OH_AVPlayer_SetLoudnessGain()](#oh_avplayer_setloudnessgain)也用于控制声音强度，但使用响度增益（单位dB）进行绝对值控制，适合需要统一不同音频源响度的专业场景，且有特定的使用条件限制。
+差异说明：本方法使用相对音量[0, 1]，适合通用的音量调节场景。[OH_AVPlayer_SetLoudnessGain](#oh_avplayer_setloudnessgain)也用于控制声音强度，但使用响度增益（单位dB）进行绝对值控制，适合需要统一不同音频源响度的专业场景，且有特定的使用条件限制。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -522,7 +522,7 @@ OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer *player, int32_t *currentTim
 
 获取当前播放时间（通过参数返回），精确到毫秒。此接口仅可在AVPlayer处于prepared、playing、paused或completed状态时调用。适用于进度条显示、播放时间统计、断点续播记录等场景。
 
-差异说明：本方法通过输出参数返回位置，同时返回错误码便于判断调用是否成功。[OH_AVPlayer_GetPlaybackPosition()](#oh_avplayer_getplaybackposition)也用于获取播放位置，但直接返回int32_t类型的位置值，调用更简洁但不提供错误状态。根据是否需要错误处理选择对应接口。
+差异说明：本方法通过输出参数返回位置，同时返回错误码便于判断调用是否成功。[OH_AVPlayer_GetPlaybackPosition](#oh_avplayer_getplaybackposition)也用于获取播放位置，但直接返回int32_t类型的位置值，调用更简洁但不提供错误状态。根据是否需要错误处理选择对应接口。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -605,7 +605,7 @@ OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed s
 
 根据指定的[AVPlaybackSpeed](capi-avplayer-base-h.md#avplaybackspeed)，设置播放器的播放速率。支持的状态包括prepared、playing、paused、completed。默认播放速率为1.0倍速（正常速度），若未调用本接口设置速率则使用该默认值。
 
-差异说明：本方法使用固定枚举档位，适合标准播放场景。[OH_AVPlayer_SetPlaybackRate()](#oh_avplayer_setplaybackrate)也用于设置播放速率，但使用float类型支持更灵活的速率范围，适合需要精确控制速率值的场景。适用于倍速播放、慢动作回放、快进预览等场景。
+差异说明：本方法使用固定枚举档位，适合标准播放场景。[OH_AVPlayer_SetPlaybackRate](#oh_avplayer_setplaybackrate)也用于设置播放速率，但使用float类型支持更灵活的速率范围，适合需要精确控制速率值的场景。适用于倍速播放、慢动作回放、快进预览等场景。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -634,7 +634,7 @@ OH_AVErrCode OH_AVPlayer_SetPlaybackRate(OH_AVPlayer *player, float rate)
 
 在有效范围内，设置播放器的播放速率。<br> 支持的状态包括prepared、playing、paused、completed。默认播放速率为1.0倍速（正常速度），若未调用本接口设置速率则使用该默认值。
 
-差异说明：本方法使用float类型支持更灵活的速率范围，适合需要精确控制速率值的场景。[OH_AVPlayer_SetPlaybackSpeed()](#oh_avplayer_setplaybackspeed)也用于设置播放速率，但使用固定枚举档位。
+差异说明：本方法使用float类型支持更灵活的速率范围，适合需要精确控制速率值的场景。[OH_AVPlayer_SetPlaybackSpeed](#oh_avplayer_setplaybackspeed)也用于设置播放速率，但使用固定枚举档位。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -663,7 +663,7 @@ OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed *
 
 获取当前播放器的播放速率。此接口仅可在AVPlayer处于prepared、playing、paused或completed状态时调用。
 
-差异说明：本方法返回AVPlaybackSpeed枚举值，适合配合SetPlaybackSpeed使用。[OH_AVPlayer_GetPlaybackRate()](#oh_avplayer_getplaybackrate)也用于获取播放速率，但返回float类型值，适合需要精确速率信息的场景。
+差异说明：本方法返回AVPlaybackSpeed枚举值，适合配合SetPlaybackSpeed使用。[OH_AVPlayer_GetPlaybackRate](#oh_avplayer_getplaybackrate)也用于获取播放速率，但返回float类型值，适合需要精确速率信息的场景。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -692,7 +692,7 @@ OH_AVErrCode OH_AVPlayer_GetPlaybackRate(OH_AVPlayer *player, float *rate)
 
 获取当前播放器播放速率。此接口仅可在AVPlayer处于prepared、playing、paused或completed状态时调用。
 
-差异说明：本方法返回float类型值，适合需要精确速率信息的场景。[OH_AVPlayer_GetPlaybackSpeed()](#oh_avplayer_getplaybackspeed)也用于获取播放速率，但返回AVPlaybackSpeed枚举值。
+差异说明：本方法返回float类型值，适合需要精确速率信息的场景。[OH_AVPlayer_GetPlaybackSpeed](#oh_avplayer_getplaybackspeed)也用于获取播放速率，但返回AVPlaybackSpeed枚举值。
 
 **起始版本：** 23
 
@@ -1012,7 +1012,7 @@ OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback
 
 **描述**
 
-设置播放器回调函数。<br> 由于通过此方法设置的信息监听回调函数[OH_AVPlayerOnInfo()](capi-avplayer-base-h.md#oh_avplayeroninfo)和错误监听回调函数[OH_AVPlayerOnError()](capi-avplayer-base-h.md#oh_avplayeronerror)可以传递的信息有限，也不便于应用区分多个播放器实例。<br> 从API版本12开始，应使用[OH_AVPlayer_SetOnInfoCallback()](#oh_avplayer_setoninfocallback)、[OH_AVPlayer_SetOnErrorCallback()](#oh_avplayer_setonerrorcallback)接口分别设置信息监听回调函数[OH_AVPlayerOnInfoCallback()](capi-avplayer-base-h.md#oh_avplayeroninfocallback)和错误监听回调函数[OH_AVPlayerOnErrorCallback()](capi-avplayer-base-h.md#oh_avplayeronerrorcallback)。
+设置播放器回调函数。<br> 由于通过此方法设置的信息监听回调函数[OH_AVPlayerOnInfo](capi-avplayer-base-h.md#oh_avplayeroninfo)和错误监听回调函数[OH_AVPlayerOnError](capi-avplayer-base-h.md#oh_avplayeronerror)可以传递的信息有限，也不便于应用区分多个播放器实例。<br> 从API版本12开始，应使用[OH_AVPlayer_SetOnInfoCallback](#oh_avplayer_setoninfocallback)、[OH_AVPlayer_SetOnErrorCallback](#oh_avplayer_setonerrorcallback)接口分别设置信息监听回调函数[OH_AVPlayerOnInfoCallback](capi-avplayer-base-h.md#oh_avplayeroninfocallback)和错误监听回调函数[OH_AVPlayerOnErrorCallback](capi-avplayer-base-h.md#oh_avplayeronerrorcallback)。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -1020,7 +1020,7 @@ OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback
 
 **废弃版本：** 12
 
-**替代接口：** [OH_AVPlayer_SetOnInfoCallback()](#oh_avplayer_setoninfocallback),[OH_AVPlayer_SetOnErrorCallback()](#oh_avplayer_setonerrorcallback)
+**替代接口：** [OH_AVPlayer_SetOnInfoCallback](#oh_avplayer_setoninfocallback),[OH_AVPlayer_SetOnErrorCallback](#oh_avplayer_setonerrorcallback)
 
 **参数：**
 
@@ -1045,7 +1045,7 @@ OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer *player, int32_t index)
 
 选择音频或字幕轨道。<br> 默认播放第一个带数据的音轨，不播放字幕轨道。<br> 设置生效后，原音轨将失效。选择字幕轨道时，播放器应处于prepared、playing、paused或completed状态；选择音轨时，播放器应处于prepared状态。
 
-差异说明：本方法使用默认切换模式，适用于多语言视频切换、字幕显示控制、多音轨选择等场景。[OH_AVPlayer_SelectTrackWithMode()](#oh_avplayer_selecttrackwithmode)也用于选择轨道，但可以指定切换模式。如需控制切换行为（如平滑切换），应使用SelectTrackWithMode。
+差异说明：本方法使用默认切换模式，适用于多语言视频切换、字幕显示控制、多音轨选择等场景。[OH_AVPlayer_SelectTrackWithMode](#oh_avplayer_selecttrackwithmode)也用于选择轨道，但可以指定切换模式。如需控制切换行为（如平滑切换），应使用SelectTrackWithMode。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
 
@@ -1220,7 +1220,7 @@ OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer *player, OH_AVPlayerOnInf
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) *player | 指向OH_AVPlayer实例的指针。 |
-| [OH_AVPlayerOnInfoCallback()](capi-avplayer-base-h.md#oh_avplayeroninfocallback) callback | 执行回调监听函数的指针，空指针表示取消设置播放器消息回调监听。 |
+| [OH_AVPlayerOnInfoCallback](capi-avplayer-base-h.md#oh_avplayeroninfocallback) callback | 执行回调监听函数的指针，空指针表示取消设置播放器消息回调监听。 |
 | void *userData | 用户自定义数据指针，在回调函数中原样返回，用于在回调中识别不同的播放器实例或传递上下文信息。可传入nullptr表示不需要传递用户数据。 |
 
 **返回：**
@@ -1248,7 +1248,7 @@ OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer *player, OH_AVPlayerOnEr
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) *player | 指向OH_AVPlayer实例的指针。 |
-| [OH_AVPlayerOnErrorCallback()](capi-avplayer-base-h.md#oh_avplayeronerrorcallback) callback | 执行回调监听函数的指针，空指针表示取消设置播放器错误回调监听。 |
+| [OH_AVPlayerOnErrorCallback](capi-avplayer-base-h.md#oh_avplayeronerrorcallback) callback | 执行回调监听函数的指针，空指针表示取消设置播放器错误回调监听。 |
 | void *userData | 用户自定义数据指针，在回调函数中原样返回，用于在回调中识别不同的播放器实例或传递上下文信息。可传入nullptr表示不需要传递用户数据。 |
 
 **返回：**
@@ -1473,7 +1473,7 @@ OH_AVErrCode OH_AVPlayer_SelectTrackWithMode(OH_AVPlayer *player, int32_t index,
 
 在播放包含多个音视频轨道的资源时，使用指定的切换模式选择轨道。<br> 选择字幕轨道时，播放器应处于prepared、playing、paused或completed状态；选择音轨时，播放器应处于prepared状态。
 
-差异说明：本方法可以指定切换模式（如平滑切换），适合需要控制切换行为的高级场景。[OH_AVPlayer_SelectTrack()](#oh_avplayer_selecttrack)也用于选择轨道，但使用默认切换模式。
+差异说明：本方法可以指定切换模式（如平滑切换），适合需要控制切换行为的高级场景。[OH_AVPlayer_SelectTrack](#oh_avplayer_selecttrack)也用于选择轨道，但使用默认切换模式。
 
 **起始版本：** 23
 
@@ -1508,7 +1508,7 @@ OH_AVErrCode OH_AVPlayer_SetAmplitudeUpdateCallback(OH_AVPlayer *player, OH_AVPl
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) *player | 指向OH_AVPlayer实例的指针。 |
-| [OH_AVPlayerOnAmplitudeUpdateCallback()](capi-avplayer-base-h.md#oh_avplayeronamplitudeupdatecallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
+| [OH_AVPlayerOnAmplitudeUpdateCallback](capi-avplayer-base-h.md#oh_avplayeronamplitudeupdatecallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
 | void *userData | 指向用户特定数据的指针。 |
 
 **返回：**
@@ -1536,7 +1536,7 @@ OH_AVErrCode OH_AVPlayer_SetSeiReceivedCallback(OH_AVPlayer *player, const int32
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) *player | 指向OH_AVPlayer实例的指针，需在prepare之前调用。 |
 | const int32_t *payloadTypes | SEI消息负载类型数组，用于指定要订阅的SEI消息类型。数组元素为SEI消息类型值（如5、6等），具体类型定义请参考相关视频编码标准（如H.264/H.265）。数组大小由typeNum参数指定。 |
 | uint32_t typeNum | 负载类型数组的大小。 |
-| [OH_AVPlayerOnSeiMessageReceivedCallback()](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
+| [OH_AVPlayerOnSeiMessageReceivedCallback](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
 | void *userData | 指向用户特定数据的指针。 |
 
 **返回：**
@@ -1553,7 +1553,7 @@ uint32_t OH_AVSeiMessage_GetSeiCount(OH_AVSeiMessageArray *message)
 
 **描述**
 
-获取SEI消息数组中的消息项数量。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback()](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取，可在回调中调用本接口获取消息数量。
+获取SEI消息数组中的消息项数量。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取，可在回调中调用本接口获取消息数量。
 
 **起始版本：** 23
 
@@ -1577,7 +1577,7 @@ OH_AVFormat *OH_AVSeiMessage_GetSei(OH_AVSeiMessageArray *message, uint32_t inde
 
 **描述**
 
-通过索引获取SEI（Supplemental Enhancement Information）消息数组中某一项的SEI。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback()](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取。需要注意返回值OH_AVFormat指针对象的生命周期需要用户手动释放。
+通过索引获取SEI（Supplemental Enhancement Information）消息数组中某一项的SEI。SEI消息数组通过SEI消息回调函数[OH_AVPlayerOnSeiMessageReceivedCallback](capi-avplayer-base-h.md#oh_avplayeronseimessagereceivedcallback)获取。需要注意返回值OH_AVFormat指针对象的生命周期需要用户手动释放。
 
 **起始版本：** 23
 
@@ -2151,7 +2151,7 @@ OH_AVErrCode OH_AVPlayer_SetPCMOutputCallback(OH_AVPlayer *player, OH_AVPlayerPC
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) *player | 指向OH_AVPlayer实例的指针，需在idle或initialized状态时调用。 |
-| [OH_AVPlayerPCMOutputCallback()](capi-avplayer-base-h.md#oh_avplayerpcmoutputcallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
+| [OH_AVPlayerPCMOutputCallback](capi-avplayer-base-h.md#oh_avplayerpcmoutputcallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
 | void *userData | 指向用户指定数据的指针。 |
 
 **返回：**
@@ -2226,7 +2226,7 @@ OH_AVErrCode OH_AVPlayer_SetPCMProcessorCallback(OH_AVPlayer *player, OH_AVPlaye
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVPlayer](capi-avplayer-oh-avplayer.md) *player | 指向OH_AVPlayer实例的指针。 |
-| [OH_AVPlayerPCMProcessorCallback()](capi-avplayer-base-h.md#oh_avplayerpcmprocessorcallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
+| [OH_AVPlayerPCMProcessorCallback](capi-avplayer-base-h.md#oh_avplayerpcmprocessorcallback) callback | 回调函数指针，nullptr表示取消注册回调。 |
 | void *userData | 指向用户指定数据的指针。 |
 
 **返回：**
