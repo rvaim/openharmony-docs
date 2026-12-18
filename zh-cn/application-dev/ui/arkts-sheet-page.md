@@ -148,9 +148,9 @@ struct SheetDemo {
 ``` TypeScript
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const TAG = '[Sample_SupportingAgingFriendly]';
+const TAG = '[Sample_OnWillDismiss]';
 const DOMAIN = 0xF811;
-const BUNDLE = 'SupportingAgingFriendly_';
+const BUNDLE = 'OnWillDismiss_';
 
 @Entry
 @Component
@@ -227,9 +227,9 @@ struct OnWillDismiss_Dismiss {
 下述示例显示半模态页面只在下滑的时候关闭。
 
 ```ts
-onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-  if (DismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    DismissSheetAction.dismiss();// 注册dismiss行为
+onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
+  if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
+    dismissSheetAction.dismiss();// 注册dismiss行为
   }
 }),
 ```
@@ -241,13 +241,13 @@ onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
 具体代码如下，在半模态下滑的时候无需回弹。
 
 ```ts
-onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-  if (DismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    DismissSheetAction.dismiss();// 注册dismiss行为
+onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
+  if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
+    dismissSheetAction.dismiss();// 注册dismiss行为
   }
 }),
 
-onWillSpringBackWhenDismiss: ((SpringBackAction: SpringBackAction) => {
+onWillSpringBackWhenDismiss: ((springBackAction: SpringBackAction) => {
 // 没有注册springBack，下拉半模态页面无回弹行为
 }),
 ```
