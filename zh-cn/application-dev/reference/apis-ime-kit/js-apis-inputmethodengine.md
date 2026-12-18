@@ -758,7 +758,8 @@ on(type: 'privateCommand', callback: Callback<Record<string, CommandDataType>>):
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -793,7 +794,8 @@ off(type: 'privateCommand', callback?: Callback<Record<string, CommandDataType>>
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
