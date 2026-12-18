@@ -235,34 +235,6 @@ onCreate(): void {
 }
 ```
 
-## 深浅色模式的使用建议与注意事项
-
-- 建议方法
-
-  当应用跟随系统深色或浅色模式时，建议采用AbilityStage的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate)或Ability的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)方式，主动监听系统深浅色模式变化。一旦颜色模式发生变化，应通过绑定状态变量等方法，执行特定的业务逻辑。
-
-- 不推荐方法
-
-  开发者在使用资源时，未采用监听系统深浅色模式变化的方式，而是在属性设置中，通过函数返回值实现深浅色切换。例如以下写法：
-
-  ```ts
-  getResource() : string {
-    // 获取系统颜色模式
-    if (colorMode == "dark") {
-      return "#FF000000"
-    } else {
-      return "#FFFFFFFF"
-    }
-  }
-  // ... other code ...
-  build() {
-    // ... other code ...
-    Button.backgroundColor(this.getResource())
-    // ... other code ...
-  }
-  ```
-  这种方式依赖于切换流程中重新执行属性设置代码，随着系统的发展和性能优化，并不能确保所有属性代码均被重新执行。因为在大部分热更新场景中，重新执行全部页面构建和属性设置代码显然是冗余的。
-
 ## 优化深浅色模式切换开销
   
 默认情况下，深浅色模式的切换需要执行全量重绘，包括重新设置所有组件的属性，性能开销会随着应用UI的复杂度线性增加。
@@ -516,3 +488,31 @@ onCreate(): void {
 3. 反色能力逃生通道。
 
    从API version 21开始，基于开发者当前实现，开发者可以通过主动设置[allowForceDark](../reference/apis-arkui/arkui-ts/ts-allow-force-dark.md#allowforcedark)属性，禁用指定组件的自动反色能力，维持深浅色切换时的原有逻辑，即使用主题或资源值切换。
+
+## 深浅色模式的使用建议与注意事项
+
+- 建议方法
+
+  当应用跟随系统深色或浅色模式时，建议采用AbilityStage的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate)或Ability的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)方式，主动监听系统深浅色模式变化。一旦颜色模式发生变化，应通过绑定状态变量等方法，执行特定的业务逻辑。
+
+- 不推荐方法
+
+  开发者在使用资源时，未采用监听系统深浅色模式变化的方式，而是在属性设置中，通过函数返回值实现深浅色切换。例如以下写法：
+
+  ```ts
+  getResource() : string {
+    // 获取系统颜色模式
+    if (colorMode == "dark") {
+      return "#FF000000"
+    } else {
+      return "#FFFFFFFF"
+    }
+  }
+  // ... other code ...
+  build() {
+    // ... other code ...
+    Button.backgroundColor(this.getResource())
+    // ... other code ...
+  }
+  ```
+  这种方式依赖于切换流程中重新执行属性设置代码，随着系统的发展和性能优化，并不能确保所有属性代码均被重新执行。因为在大部分热更新场景中，重新执行全部页面构建和属性设置代码显然是冗余的。
