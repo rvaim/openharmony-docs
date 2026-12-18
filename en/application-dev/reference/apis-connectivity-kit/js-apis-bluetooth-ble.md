@@ -6,6 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=05599e982dab71ea424b59473912597c9f6ca1d1 translatedAt=2026-12-15T01:35:30.547Z pushedAt=2026-12-18T02:05:25.309Z nl=1 -->
 
 The **ble** module provides [Bluetooth Low Energy (BLE)](../../connectivity/bluetooth/terminology.md#ble) capabilities, including BLE scan, BLE advertising, and [Generic Attribute Profile (GATT)](../../connectivity/bluetooth/terminology.md#gatt)-based connection and data transmission. It is applicable to low-power short-range wireless communication scenarios such as wearables, health monitoring, and Internet of Things (IoT) device interconnection. This module can reduce device power consumption and prolong battery life.
 
@@ -118,7 +119,7 @@ Creates a [GattClientDevice](#gattclientdevice) instance, which represents the c
 
 | Name     | Type    | Mandatory  | Description                                  |
 | -------- | ------ | ---- | ------------------------------------ |
-| deviceId | string | Yes   | Address of the peer device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Peer device address, &nbsp;for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -139,7 +140,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -168,7 +169,7 @@ Creates a [GattClientDevice](#gattclientdevice) instance, which represents the c
 
 | Name     | Type    | Mandatory  | Description                                  |
 | -------- | ------ | ---- | ------------------------------------ |
-| deviceId | string | Yes   | MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | MAC address of the peer device, for example, **11:22:33:44:55:66**. |
 | setting  | [GattSetting](#gattsetting) | Yes   | GATT connection settings.|
 
 **Return value**
@@ -194,7 +195,7 @@ try {
         autoConnect: true,
         transport: connection.BluetoothTransport.TRANSPORT_LE
     };
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX', setting);
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66', setting);
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -208,9 +209,7 @@ getConnectedBLEDevices(): Array&lt;string&gt;
 Obtains the BLE devices that have been connected to the local device via GATT.
 - It is recommended that this API be used on the server. If this API is used on the client, the returned device address is empty.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -254,9 +253,7 @@ Obtains the BLE devices that have been connected to the local device via GATT ac
 - If the local device is specified as the server, the addresses of all clients that are connected to the local device are returned.
 - If the local device is specified as both the client and server, the addresses of all clients and servers that are connected to the local device are returned.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 21 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -344,12 +341,12 @@ function onReceiveEvent(data: Array<ble.ScanResult>) {
 try {
     ble.on("BLEDeviceFind", onReceiveEvent);
     let addressInfo : common.BluetoothAddress = {
-        address:"XX:XX:XX:XX:XX:XX",
+        address:"11:22:33:44:55:66",
         addressType:common.BluetoothAddressType.REAL,
         rawAddressType:common.BluetoothRawAddressType.PUBLIC
     }
     let scanFilter: ble.ScanFilter = {
-        deviceId:"XX:XX:XX:XX:XX:XX",
+        deviceId:"11:22:33:44:55:66",
         address:addressInfo, // When address is used, deviceId does not need to be set repeatedly.
         name:"test",
         serviceUuid:"00001888-0000-1000-8000-00805f9b34fb"
@@ -1508,9 +1505,7 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): vo
 
 Subscribes to BLE scan result reporting events. This API uses an asynchronous callback to return the result.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1916,8 +1911,9 @@ connect(deviceId: string, autoConnect?: boolean): void
 The caller acts as a GATT client and initiates a connection to a remote BLE device. The **autoConnect** parameter specifies whether to directly connect to the remote device or automatically reconnect to the remote device when it is available.
 
 - To enable automatic reconnection when the remote device is available (that is, **[autoConnect](#gattsetting)** is set to **true**), ensure that the client calls **[createGattClientDevice](#blecreategattclientdevice-1)** to initiate a connection and sets **[autoConnect](#gattsetting)** to **true**.
-- The server can use [on('BLEConnectionStateChange')](#onbleconnectionstatechange) to subscribe to connection state change events.
+- The server can use [on('connectionStateChange')](#onconnectionstatechange) to subscribe to connection state change events.
 - The server can call [disconnect](#disconnect) to disconnect.
+- When this API is called to perform a direct connection ([autoConnect](#gattsetting) is false), if the connection is not established successfully, a timeout failure is returned after waiting for up to 30 seconds.
 
 **Since:** 26.0.0
 
@@ -1933,7 +1929,7 @@ The caller acts as a GATT client and initiates a connection to a remote BLE devi
 
 | Name        | Type    | Mandatory  | Description                                      |
 | ----------- | ------ | ---- | ---------------------------------------- |
-| deviceId  | string | Yes   | MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId  | string | Yes    | MAC address of the peer device, for example, **11:22:33:44:55:66**. |
 | autoConnect | boolean | No| Whether to directly connect to the remote device or automatically connect to the remote device when it is available. The value **true** indicates that the remote device is automatically connected when it is available, and the value **false** indicates that the remote device is directly connected. false|
 
 **Error codes**
@@ -1953,7 +1949,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+    let deviceId: string = '11:22:33:44:55:66';
     let autoConnect: boolean = true;
     gattServer.connect(deviceId, autoConnect);
 } catch (err) {
@@ -1968,7 +1964,7 @@ disconnect(deviceId: string): void
 
 The caller acts as a GATT client to disconnect from a remote device or stop an ongoing connection.
 
-You can use [on('BLEConnectionStateChange')](#onbleconnectionstatechange) to subscribe to connection state change events.
+You can use [on('connectionStateChange')](#onconnectionstatechange) to subscribe to connection state change events.
 
 **Since:** 26.0.0
 
@@ -1984,7 +1980,7 @@ You can use [on('BLEConnectionStateChange')](#onbleconnectionstatechange) to sub
 
 | Name        | Type    | Mandatory  | Description                                      |
 | ----------- | ------ | ---- | ---------------------------------------- |
-| deviceId  | string | Yes   | MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId  | string | Yes    | MAC address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -2003,7 +1999,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+    let deviceId: string = '11:22:33:44:55:66';
     gattServer.disconnect(deviceId);
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
@@ -2034,7 +2030,7 @@ Sends a characteristic change notification or indication from the server to the 
 
 | Name                 | Type                                      | Mandatory  | Description                                     |
 | -------------------- | ---------------------------------------- | ---- | --------------------------------------- |
-| deviceId             | string                                   | Yes   | Client address, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId             | string                                   | Yes    | Device address of the client that receives notifications. For example, **11:22:33:44:55:66**. |
 | notifyCharacteristic | [NotifyCharacteristic](#notifycharacteristic) | Yes   | Characteristic object.                              |
 | callback | AsyncCallback&lt;void&gt;  | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
 
@@ -2064,7 +2060,7 @@ let notifyCharacter: ble.NotifyCharacteristic = {
 };
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    gattServer.notifyCharacteristicChanged('XX:XX:XX:XX:XX:XX', notifyCharacter, (err: BusinessError) => {
+    gattServer.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacter, (err: BusinessError) => {
         if (err) {
             console.error('notifyCharacteristicChanged callback failed');
         } else {
@@ -2100,7 +2096,7 @@ Sends a characteristic change notification or indication from the server to the 
 
 | Name                 | Type                                      | Mandatory  | Description                                     |
 | -------------------- | ---------------------------------------- | ---- | --------------------------------------- |
-| deviceId             | string                                   | Yes   | Client address, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId             | string                                   | Yes    | Device address of the client that receives notifications. For example, **11:22:33:44:55:66**. |
 | notifyCharacteristic | [NotifyCharacteristic](#notifycharacteristic) | Yes   | Characteristic object.                              |
 
 **Return value**
@@ -2135,7 +2131,7 @@ let notifyCharacter: ble.NotifyCharacteristic = {
 };
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    gattServer.notifyCharacteristicChanged('XX:XX:XX:XX:XX:XX', notifyCharacter).then(() => {
+    gattServer.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacter).then(() => {
         console.info('notifyCharacteristicChanged promise successful');
     });
 } catch (err) {
@@ -2193,7 +2189,7 @@ let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
 cccValue[0] = 1;
 let serverResponse: ble.ServerResponse = {
-    deviceId: 'XX:XX:XX:XX:XX:XX',
+    deviceId: '11:22:33:44:55:66',
     transId: 0,
     status: 0,
     offset: 0,
@@ -2214,9 +2210,7 @@ on(type: 'characteristicRead', callback: Callback&lt;CharacteristicReadRequest&g
 
 Subscribes to characteristic read request events of the client. After receiving the event, the server needs to call [sendResponse](#sendresponse) to send a response to the client. This API uses an asynchronous callback to return the result.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2317,9 +2311,7 @@ on(type: 'characteristicWrite', callback: Callback&lt;CharacteristicWriteRequest
 
 Subscribes to characteristic write request events of the client. After receiving such an event, the server determines whether to call [sendResponse](#sendresponse) to send a response to the client based on the **needRsp** in [CharacteristicWriteRequest](#characteristicwriterequest).
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2423,9 +2415,7 @@ on(type: 'descriptorRead', callback: Callback&lt;DescriptorReadRequest&gt;): voi
 
 Subscribes to descriptor read request events of the client. After receiving the event, the server needs to call [sendResponse](#sendresponse) to send a response to the client.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2526,9 +2516,7 @@ on(type: 'descriptorWrite', callback: Callback&lt;DescriptorWriteRequest&gt;): v
 
 Subscribes to descriptor write request events of the client. After receiving such an event, the server determines whether to call [sendResponse](#sendresponse) to send a response to the client based on the **needRsp** in [DescriptorWriteRequest](#descriptorwriterequest).
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2632,9 +2620,7 @@ on(type: 'connectionStateChange', callback: Callback&lt;BLEConnectionChangeState
 
 Subscribes to GATT profile connection state change events on the server. This API uses an asynchronous callback to return the result.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2822,7 +2808,7 @@ Obtains the current connection status with the client device.
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string | Yes   | Address of the peer Bluetooth device whose connection status is to be queried. Example: XX:XX:XX:XX:XX:XX|
+| deviceId     | string | Yes    | Peer Bluetooth device address whose connection status is to be queried. For example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -2847,7 +2833,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 let gattServer: ble.GattServer = ble.createGattServer();
-let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+let deviceId: string = '11:22:33:44:55:66';
 try {
     let result: ble.ProfileConnectionState = gattServer.getConnectedState(deviceId);
 } catch (err) {
@@ -2874,7 +2860,7 @@ Obtains the physical channel type of the link between the server and a specified
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string | Yes   | Bluetooth device address on the client whose physical channel type needs to be read. Example: XX:XX:XX:XX:XX:XX|
+| deviceId     | string | Yes    | Bluetooth device address of the client whose physical channel type is to be read. For example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -2898,7 +2884,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
-let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+let deviceId: string = '11:22:33:44:55:66';
 try {
     gattServer.readPhy(deviceId).then((phyValue:ble.PhyValue) => {
         console.info(`txPhy: ${phyValue.txPhy}, rxPhy: ${phyValue.rxPhy}`);
@@ -2928,7 +2914,7 @@ Sets the physical channel type of the link between the server and a specified de
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string | Yes   | Bluetooth device address on the client whose physical channel type needs to be set. Example: XX:XX:XX:XX:XX:XX|
+| deviceId     | string | Yes    | Client Bluetooth device address for which the physical channel type needs to be set. For example, **11:22:33:44:55:66**. |
 | phyValue     | [PhyValue](#phyvalue23) | Yes   | Physical channel type of the link.|
 
 **Return value**
@@ -2953,7 +2939,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
-let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+let deviceId: string = '11:22:33:44:55:66';
 try {
     let phyValue:ble.PhyValue = {
         txPhy: ble.BlePhy.BLE_PHY_1M,
@@ -3063,6 +3049,7 @@ Initiates a GATT connection to the server.
 
 - The address of the peer device has been specified by the **deviceId** in [createGattClientDevice](#blecreategattclientdevice).
 - The client can use [on('BLEConnectionStateChange')](#onbleconnectionstatechange) to subscribe to connection state change events and check whether the connection is successful.
+- When this API is called to perform a direct connection, if the connection is not established successfully, a timeout failure is returned after waiting for up to 30 seconds. The direct connection scenarios include:<br>1. Call this API after creating an instance through the [createGattClientDevice](#blecreategattclientdevice) method.<br>2. Starting from API version 26.0.0, when creating an instance through the [createGattClientDevice](#blecreategattclientdevice-1) method, set autoConnect in the [GattSetting](#gattsetting) parameter to false, and then call this API.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -3089,7 +3076,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3130,7 +3117,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.disconnect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3169,7 +3156,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.close();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3229,6 +3216,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 }
 // callback
 try {
+    gattClient.on('BLEConnectionStateChange', ConnectStateChanged);
     gattClient.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3364,6 +3352,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 }
 
 try {
+    device.on('BLEConnectionStateChange', ConnectStateChanged);
     device.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3422,9 +3411,77 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
     }
 }
 try {
+    device.on('BLEConnectionStateChange', ConnectStateChanged);
     device.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+
+### refreshServices
+
+refreshServices(): Promise&lt;void&gt;
+
+Refreshes the service information of the connected server device on the client. This API uses a promise to return the result.
+
+- After this API is called, the service information of the server device cached on the client is cleared, and service discovery is performed again asynchronously. After the refresh request is delivered successfully, rediscovery is performed asynchronously. The refreshed service list can be obtained through the [getServices](#getservices) method.
+- The [connect](#connect) method must be called first, and this API can be used only after successful connection of the GATT profile. It is recommended that this API be called after the service information has been obtained through the [getServices](#getservices) method.
+- Calling this API triggers service discovery again, which is a time-consuming operation. It is recommended to call this API in scenarios such as attempting recovery after a service discovery failure. For example, a service discovery failure caused by an abnormal device MTU, or a scenario where the client is unaware when the server adds or deletes a service.
+
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions:** ohos.permission.ACCESS_BLUETOOTH
+
+**System capability:** SystemCapability.Communication.Bluetooth.Core
+
+**Return value**
+
+| Type                                       | Description                          |
+| ---------------------------------------- | --------------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+
+| ID | Error Message |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|801 | Capability not supported.          |
+|2900099 | Operation failed.                        |
+|2901003 | The connection is not established.                        |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+// Subscribe to the connection state: refresh the service information after successful GATT connection, and obtain the refreshed service list.
+let connectStateChanged = (state: ble.BLEConnectionChangeState) => {
+    if (state.state === constant.ProfileConnectionState.STATE_CONNECTED) {
+        device.refreshServices().then(() => {
+            console.info('Succeeded in refreshing services.');
+            device.getServices().then((services: Array<ble.GattService>) => {
+                console.info(`Succeeded in getting services, services is ${JSON.stringify(services)}`);
+            }).catch((err: BusinessError) => {
+                console.error(`Failed to get services. Code is ${err.code}, message is ${err.message}`);
+            });
+        }).catch((err: BusinessError) => {
+            console.error(`Failed to refresh services. Code is ${err.code}, message is ${err.message}`);
+        });
+    }
+};
+device.on('BLEConnectionStateChange', connectStateChanged);
+try {
+    device.connect();
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to connect. Code is ${err.code}, message is ${err.message}`);
 }
 ```
 
@@ -3502,7 +3559,7 @@ characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
 characteristicValue: bufferCCC, descriptors:descriptors};
 
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic, readCcc);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3577,7 +3634,7 @@ characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
 characteristicValue: bufferCCC, descriptors:descriptors};
 
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3649,7 +3706,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor, readDesc);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3717,7 +3774,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3795,7 +3852,7 @@ function writeCharacteristicValueCallBack(code: BusinessError) {
     console.info('bluetooth writeCharacteristicValue success');
 }
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic, ble.GattWriteType.WRITE, writeCharacteristicValueCallBack);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3872,7 +3929,7 @@ let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-80
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
   characteristicValue: bufferCCC, descriptors:descriptors};
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic, ble.GattWriteType.WRITE);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3938,7 +3995,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor, (err: BusinessError) => {
         if (err) {
             console.error('writeDescriptorValue callback failed');
@@ -4015,7 +4072,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor).then(() => {
         console.info('writeDescriptorValue promise success');
     });
@@ -4065,7 +4122,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // callback
 try {
-    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
     gattClient.connect();
     let rssi = gattClient.getRssiValue((err: BusinessError, data: number)=> {
         console.info('rssi err ' + JSON.stringify(err));
@@ -4117,7 +4174,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // promise
 try {
-    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
     gattClient.getRssiValue().then((data: number) => {
         console.info('rssi' + JSON.stringify(data));
     })
@@ -4168,7 +4225,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setBLEMtuSize(128);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4226,7 +4283,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setBLEMtu(128).then(outMtuSize => {
         console.info('Actual MTU: ' + outMtuSize);
     });
@@ -4296,7 +4353,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setCharacteristicChangeNotification(characteristic, false, (err: BusinessError) => {
         if (err) {
             console.error('notifyCharacteristicChanged callback failed');
@@ -4376,7 +4433,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-  let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+  let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeNotification(characteristic, false);
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4445,7 +4502,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-  let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+  let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeIndication(characteristic, false, (err: BusinessError) => {
     if (err) {
       console.error('notifyCharacteristicChanged callback failed');
@@ -4525,7 +4582,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-  let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+  let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeIndication(characteristic, false);
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4576,7 +4633,7 @@ function CharacteristicChange(characteristicChangeReq: ble.BLECharacteristic) {
     let value: Uint8Array = new Uint8Array(characteristicChangeReq.characteristicValue);
 }
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLECharacteristicChange', CharacteristicChange);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4620,7 +4677,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLECharacteristicChange');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4668,7 +4725,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
     let connectState: ble.ProfileConnectionState = state.state;
 }
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLEConnectionStateChange', ConnectStateChanged);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4712,7 +4769,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEConnectionStateChange');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4756,7 +4813,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     gattClient.on('BLEMtuChange', (mtu: number) => {
       console.info('BLEMtuChange, mtu: ' + mtu);
     });
@@ -4802,7 +4859,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEMtuChange');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4848,7 +4905,7 @@ function ServiceChangedEvent() : void {
     console.info("service has changed.");
 }
 
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 // Call the connect API to connect to the server device first.
 try {
     gattClient.on('serviceChange', ServiceChangedEvent);
@@ -4895,7 +4952,7 @@ function ServiceChangedEvent() : void {
     console.info("service has changed.");
 }
 
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 // Call the connect API to connect to the server device first.
 try {
     gattClient.off('serviceChange', ServiceChangedEvent);
@@ -4939,7 +4996,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     let result: ble.ProfileConnectionState = gattClient.getConnectedState();
 } catch (err) {
@@ -4990,7 +5047,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.updateConnectionParam(ble.ConnectionParam.LOW_POWER);
 } catch (err) {
@@ -5033,7 +5090,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```js
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.readPhy().then((phyValue:ble.PhyValue) => {
         console.info(`txPhy: ${phyValue.txPhy}, rxPhy: ${phyValue.rxPhy}`);
@@ -5086,7 +5143,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```js
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     let phyValue: ble.PhyValue = {
         txPhy: ble.BlePhy.BLE_PHY_1M,
@@ -5131,7 +5188,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 function BlePhyCallback(data:ble.PhyValue) {
     console.info(`txPhy: ${data.txPhy}, rxPhy: ${data.rxPhy}`);
 }
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.onBlePhyUpdate(BlePhyCallback);
 } catch (err) {
@@ -5172,7 +5229,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 function BlePhyCallback(data:ble.PhyValue) {
     console.info(`txPhy: ${data.txPhy}, rxPhy: ${data.rxPhy}`);
 }
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.offBlePhyUpdate(BlePhyCallback);
 } catch (err) {
@@ -5271,7 +5328,7 @@ function onReceiveEvent(scanReport: ble.ScanReport) {
 try {
     bleScanner.on("BLEDeviceFind", onReceiveEvent);
     let scanFilter: ble.ScanFilter = {
-            deviceId:"XX:XX:XX:XX:XX:XX",
+            deviceId:"11:22:33:44:55:66",
             name:"test",
             serviceUuid:"00001888-0000-1000-8000-00805f9b34fb"
         };
@@ -5342,9 +5399,7 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;ScanReport&gt;): void
 
 Subscribes to BLE scan result reporting events. This API uses an asynchronous callback to return the result.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API versions 15 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -5522,7 +5577,7 @@ Defines the structure of characteristic read request sent from the client.
 
 | Name                | Type  | Read-Only| Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No| No   | Bluetooth device address of the client. Example: XX:XX:XX:XX:XX:XX|
+| deviceId           | string | No | No    | Address of the client peer Bluetooth device, for example, **11:22:33:44:55:66**. |
 | transId            | number | No| No   | Transaction identifier of the characteristic read request. It must be the same as the **transId** in the response returned by the server.      |
 | offset             | number | No| No   | Read offset of the client. For example, **k** indicates that the read starts from the kth byte.<br>It must be the same as the **offset** in the response returned by the server.|
 | characteristicUuid | string | No| No   | Characteristic UUID, for example, 00002a11-0000-1000-8000-00805f9b34fb.|
@@ -5541,7 +5596,7 @@ Defines the structure of characteristic write request sent from the client.
 
 | Name                | Type  | Read-Only| Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No| No   | Bluetooth device address of the client. Example: XX:XX:XX:XX:XX:XX|
+| deviceId           | string | No | No    | Address of the client peer Bluetooth device, for example, **11:22:33:44:55:66**. |
 | transId            | number | No| No   | Transaction identifier of the characteristic write request. It must be the same as the **transId** in the response returned by the server.      |
 | offset             | number | No| No   | Write offset of the client. For example, **k** indicates that the write starts from the kth byte.<br>It must be the same as the **offset** in the response returned by the server.|
 | isPrepared             | boolean | No| No   | Whether to respond immediately after receiving a write request from the client.<br>The value **true** means to respond at a later time, and the value **false** means to respond immediately.|
@@ -5563,7 +5618,7 @@ Defines the structure of descriptor read request sent from the client.
 
 | Name                | Type  | Read-Only| Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No| No   | Bluetooth device address of the client. Example: XX:XX:XX:XX:XX:XX|
+| deviceId           | string | No | No    | Address of the client peer Bluetooth device, for example, **11:22:33:44:55:66**. |
 | transId            | number | No| No   | Transaction identifier of the characteristic read request. It must be the same as the **transId** in the response returned by the server.      |
 | offset             | number | No| No   | Read offset of the client. For example, **k** indicates that the read starts from the kth byte.<br>It must be the same as the **offset** in the response returned by the server.|
 | descriptorUuid     | string | No| No   | Descriptor UUID, for example, 00002902-0000-1000-8000-00805f9b34fb.|
@@ -5583,7 +5638,7 @@ Defines the structure of descriptor write request sent from the client.
 
 | Name                | Type       | Read-Only| Optional  | Description                                      |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
-| deviceId           | string      | No| No   | Bluetooth device address of the client. Example: XX:XX:XX:XX:XX:XX|
+| deviceId           | string      | No | No    | Address of the client peer Bluetooth device, for example, **11:22:33:44:55:66**. |
 | transId            | number      | No| No   | Transaction identifier of the characteristic write request. It must be the same as the **transId** in the response returned by the server.      |
 | offset             | number      | No| No   | Write offset of the client. For example, **k** indicates that the write starts from the kth byte.<br>It must be the same as the **offset** in the response returned by the server.|
 | isPrepared         | boolean     | No| No   | Whether to respond immediately after receiving a write request from the client.<br>The value **true** means to respond at a later time, and the value **false** means to respond immediately.                            |
@@ -5606,7 +5661,7 @@ Defines the structure of server response to a read/write request from the client
 
 | Name      | Type       | Read-Only| Optional  | Description                                    |
 | -------- | ----------- | ---- |  ---- | -------------------------------------- |
-| deviceId | string      | No| No   | Bluetooth device address of the client. Example: XX:XX:XX:XX:XX:XX      |
+| deviceId | string      | No | No    | Address of the client peer Bluetooth device, for example, **11:22:33:44:55:66**.       |
 | transId  | number      | No| No   | Transaction identifier of the read/write request. It must be the same as the **transId** in the response returned by the server.       |
 | status   | number      | No| No   | Response state. Set this parameter to **0**, which indicates a normal response.                  |
 | offset   | number      | No| No   | Read/write offset. It must be the same as the **offset** in the read/write request sent from the client.|
@@ -5623,7 +5678,7 @@ Defines the connection status of the GATT profile.
 
 | Name    | Type                                         | Read-Only| Optional| Description                                         |
 | -------- | ------------------------------------------------- | ---- | ---- | --------------------------------------------- |
-| deviceId | string                                            | No| No  | Peer Bluetooth device address. Example: XX:XX:XX:XX:XX:XX<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| deviceId | string                                            | No | No   | Peer Bluetooth device address. Example: "11:22:33:44:55:66".<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
 | state    | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | No| No  | Connection status of the GATT profile.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | reason<sup>20+</sup>    | [GattDisconnectReason](#gattdisconnectreason20) | No| Yes  | Reason why the GATT connection is disconnected. This parameter is available only when the connection status is [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate). Otherwise, the default value **undefined** is used.<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
 | reasonMessage    | string | No| Yes  | Reason why the GATT connection is disconnected. This parameter is available only when the connection status is [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate). Otherwise, the default value **undefined** is used. For example, if the local end proactively disconnects the connection, **0X16_LOCAL_HOST** is returned. **Since:** 26.0.0<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
@@ -5640,7 +5695,7 @@ Defines the scan result to be reported upon scanning advertising packets that me
 <!--Table: auto; auto; 10%; 10%; 60%-->
 | Name      | Type       | Read-Only| Optional  | Description                                |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
-| deviceId | string      | No| No   | Bluetooth device address. Example: XX:XX:XX:XX:XX:XX<br>For information security purposes, if the [actual MAC address](./js-apis-bluetooth-common.md#bluetoothaddresstype) is not configured in [ScanFilter](#scanfilter) when the application starts scanning, the device address obtained here is the [virtual MAC address](./js-apis-bluetooth-common.md#bluetoothaddresstype).<br>- The virtual address remains unchanged after a device is paired successfully.<br>- If Bluetooth is disabled and then enabled again, the virtual address will change immediately.<br>- If the pairing is canceled, the Bluetooth subsystem will determine when to change the address based on the actual usage of the address. If the address is being used by another application, the address will not change immediately.<br>- To persistently save the addresses, call [access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16).<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| deviceId | string      | No | No    | Bluetooth device address obtained by scanning. For example, **11:22:33:44:55:66**.<br>For information security considerations, if the application does not configure the [actual MAC address](./js-apis-bluetooth-common.md#bluetoothaddresstype) in [ScanFilter](#scanfilter) when enabling the scan, the device address obtained here is a [virtual MAC address](./js-apis-bluetooth-common.md#bluetoothaddresstype).<br>- After successful pairing with the device address, the address does not change.<br>- If the device restarts Bluetooth, the virtual address obtained again changes immediately.<br>- If pairing is canceled, the Bluetooth subsystem decides the subsequent change timing based on the actual usage of the address; if another application is using the address, it does not change immediately.<br>- To persistently save the address, use the [access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16) method. <br>**Atomic service API**: Since API version 12, this API can be used in atomic services.|
 | address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | No| Yes| Bluetooth device address information, including the address and address type. If this parameter is not set, the value is **undefined**.|
 | rssi     | number      | No| No   | Signal strength, in dBm.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | data     | ArrayBuffer | No| No   | Raw unresolved broadcast packets sent by the discovered device.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
@@ -5788,7 +5843,7 @@ Defines the scan filters for BLE advertising packet data. Only advertising packe
 <!--Table: 19%; 13%; 8%; 8%; 52%-->
 | Name                                    | Type   | Read-Only| Optional | Description                                                        |
 | ------------------------------------------ | -------- | ---- | ---- | ------------------------------------------------------------ |
-| deviceId                                 | string      | No| Yes   | BLE device address. Example: XX:XX:XX:XX:XX:XX If both this parameter and **address** are set, the value of **address** is used and this parameter does not take effect.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| deviceId                                 | string      | No | Yes    | Broadcast Packet filtered by the BLE device address. For example, **11:22:33:44:55:66**. If the address parameter is also set, the address parameter takes precedence and deviceId does not take effect.<br>**Atomic Service API**: Since API version 12, this API is supported in atomic services.  |
 | address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | No| Yes| BLE device address and address type.<br>Compared with **deviceId**, this parameter can be used to specify both the BLE device address and address type to filter BLE advertising packets.<br>If both this parameter and **deviceId** are specified, only this parameter takes effect.|
 | name                                     | string      | No| Yes   | BLE device name.<br>**Atomic service API**: This API can be used in atomic services since API version 12.   |
 | serviceUuid                              | string      | No| Yes   | Service UUID. This parameter is usually carried in the broadcast packets of a peripheral device, indicating the service UUID supported by the peripheral device. for example, 00001888-0000-1000-8000-00805f9b34fb.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|

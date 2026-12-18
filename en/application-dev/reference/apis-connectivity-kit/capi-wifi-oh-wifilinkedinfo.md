@@ -6,7 +6,7 @@
 <!--Designer: @qq_43802146--> 
 <!--Tester: @furryfurry123--> 
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8f1c4b5bf09fe9c480702fce5e0972d8873c6b23 translatedAt=2026-09-09T09:01:43.618Z pushedAt=2026-09-09T11:24:47.152Z -->
+<!-- md-trans-meta sourceCommit=36ffecfc7e1960fbf1ea2eeca2e637c7f2a2b2ee translatedAt=2026-12-15T01:16:20.815Z pushedAt=2026-12-18T01:52:54.977Z nl=2 -->
 
 ```c
 typedef struct {...} OH_WifiLinkedInfo
@@ -29,6 +29,7 @@ Describes the Wi-Fi connection information. This struct describes the hotspot in
 | Name | Description |
 | -- | -- |
 | char ssid[WIFI_MAX_SSID_LEN] | Service set identifier (SSID), which is used to obtain the public name of the Wi-Fi hotspot to which the current device is connected (that is, the name of the wireless network). The encoding format is UTF-8.<br>**WIFI_MAX_SSID_LEN** is set to **33**, indicating the length.|
+| char bssid[WIFI_MAC_LEN] | BSSID (Basic Service Set Identifier), that is, the MAC address of the Wi-Fi access point (router/AP). If the application has applied for the **ohos.permission.GET_WIFI_PEERS_MAC** permission, the **bssid** in the returned result is the real BSSID address; otherwise, it is a random device address.<br>Length **WIFI_MAC_LEN** = 18.|
 | int32_t rssi | Received signal strength indicator (RSSI), in dBm.|
 | int32_t band | Wi-Fi band information of the hotspot. **1** indicates 2.4 GHz, and **2** indicates 5 GHz.|
 | int32_t linkSpeed | Uplink speed of the Wi-Fi access point, in Mbit/s.|

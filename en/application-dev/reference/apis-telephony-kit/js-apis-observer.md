@@ -5,7 +5,7 @@
 <!--Designer: @wnazgul-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=28c751e3c051ae3710d8f965399ae98fa2c6ca64 translatedAt=2026-11-03T03:58:10.353Z pushedAt=2026-11-04T01:13:29.126Z nl=1 -->
+<!-- md-trans-meta sourceCommit=42fe1b17affbf2a619743de059f63f1cebf0ccd9 translatedAt=2026-12-15T01:43:35.038Z pushedAt=2026-12-18T01:42:30.878Z nl=1 -->
 
 This module provides subscription management. The events that can be subscribed to or unsubscribed from include network status changes, signal status changes, call status changes, cellular data link connection status, uplink and downlink data flow status of cellular data services, and SIM status changes.
 
@@ -1530,14 +1530,14 @@ SIM card type and status.
 
 ## CallStateInfo<sup>11+</sup>
 
-Describes the call status information.
+Defines the operator call state and number.
 
 **System capability:** SystemCapability.Telephony.StateRegistry
 
 |     Name             |                  Type                    | Read-Only | Optional | Description     |
 | ------------------- | -------------------------------------- | ---- | ---- | -------- |
-| state               | [CallState](js-apis-call.md#callstate) | No   | No   | Call status. |
-| number              | string                                 | No   | No   | Phone number. This parameter is controlled by system permissions and available only to system apps. Third-party apps cannot obtain it. |
+| state               | [CallState](js-apis-call.md#callstate) | No   | No   | Operator call state. |
+| number              | string                                 | No   | No   | Operator call phone number. This parameter is only accessible to system apps. Third-party apps cannot obtain this parameter. |
 
 
 ## CCallStateInfo<sup>23+</sup>
@@ -1548,7 +1548,7 @@ Call status information.
 
 |     Name            |                 Type                    | Read-Only | Optional | Description     |
 | ------------------- | -------------------------------------- | ---- | ---- | -------- |
-| state               | [CCallState](js-apis-call.md#ccallstate23) | No   | No   | Call status. |
+| state               | [CCallState](js-apis-call.md#ccallstate23) | No   | No   | Enumerates call types. |
 | teleNumber              | string                                 | No   | No   | Phone number. |
 
 
