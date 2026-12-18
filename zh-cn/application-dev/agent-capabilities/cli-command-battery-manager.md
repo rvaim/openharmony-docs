@@ -1,11 +1,15 @@
-# 电池信息查询命令（ohos-batteryManager）
+# 电池管理命令（ohos-batteryManager）
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: PowerManager-->
+<!--Owner: @zhang-yinglie; @volcano_wang-->
+<!--Designer: @wangyantian0-->
+<!--Tester: @alien0208-->
+<!--Adviser: @fang-jinxu-->
 
 ## 简介
 
-ohos-batteryManager是OpenHarmony提供的电池信息查询CLI（Command Line Interface，命令行界面）工具，用于查询电池容量百分比、电池总电量和剩余电量。该工具通过BatteryService（SA 3302，进程：powermgr）查询电池状态，提供只读查询能力，不支持写操作。所有命令均为纯同步调用。该工具执行结果输出为JSON格式，并提供详细的错误码、错误原因和解决建议。ohos-batteryManager的安装路径为`/system/bin/cli_tool/executable/ohos-batteryManager`。
+ohos-batteryManager是OpenHarmony提供的电池管理CLI（Command Line Interface，命令行界面）工具，用于查询电池容量百分比、电池总电量和剩余电量。该工具通过BatteryService（SA 3302，进程：powermgr）查询电池状态，提供只读查询能力，不支持写操作。所有命令均为纯同步调用。该工具执行结果输出为JSON格式，并提供详细的错误码、错误原因和解决建议。ohos-batteryManager的安装路径为`/system/bin/cli_tool/executable/ohos-batteryManager`。
 
 ## 环境要求
 

@@ -1,11 +1,15 @@
-# 亮度管理命令（ohos-displayManager）
+# 显示状态管理命令（ohos-displayManager）
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: PowerManager-->
+<!--Owner: @zhang-yinglie; @volcano_wang-->
+<!--Designer: @wangyantian0-->
+<!--Tester: @alien0208-->
+<!--Adviser: @fang-jinxu-->
 
 ## 简介
 
-ohos-displayManager是OpenHarmony提供的显示设备亮度管理CLI（Command Line Interface，命令行界面）工具，用于设置显示设备亮度。该工具封装DisplayPowerMgrClient内部接口，提供亮度调节能力，支持连续调节模式。该工具要求系统应用身份运行，不涉及`ohos.permission`权限声明。该工具执行结果输出为JSON格式，并提供详细的错误码、错误原因和解决建议。ohos-displayManager的安装路径为`/system/bin/cli_tool/executable/ohos-displayManager`。
+ohos-displayManager是OpenHarmony提供的显示状态管理CLI（Command Line Interface，命令行界面）工具，用于设置显示设备亮度。该工具封装DisplayPowerMgrClient内部接口，提供亮度调节能力，支持连续调节模式。该工具要求系统应用身份运行，不涉及`ohos.permission`权限声明。该工具执行结果输出为JSON格式，并提供详细的错误码、错误原因和解决建议。ohos-displayManager的安装路径为`/system/bin/cli_tool/executable/ohos-displayManager`。
 
 ## 环境要求
 

@@ -2,6 +2,10 @@
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: PowerManager-->
+<!--Owner: @zhang-yinglie; @volcano_wang-->
+<!--Designer: @wangyantian0-->
+<!--Tester: @alien0208-->
+<!--Adviser: @fang-jinxu-->
 
 ## 简介
 
