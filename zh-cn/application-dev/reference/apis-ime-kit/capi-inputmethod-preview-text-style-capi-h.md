@@ -10,7 +10,7 @@
 
 提供预上屏样式对象的创建、销毁以及属性的访问接口。对象为不透明类型，应用不能直接读写成员。
 
-**引用文件：** <inputmethod/inputmethod_preview_text_style_capi.h>
+**引用文件：** \<inputmethod/inputmethod_preview_text_style_capi.h>
 
 **库：** libohinputmethod.so
 
