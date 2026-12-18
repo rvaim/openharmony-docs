@@ -4985,10 +4985,11 @@ applyDefaultImmersiveStrategy(...types: ImmersiveStrategy[]): void
 
 **示例：**
 
-<!--code_no_check-->
 ```ts
 // EntryAbility.ets
-import { UIContext } from '@kit.ArkUI';
+import { UIAbility } from '@kit.AbilityKit';
+import { UIContext, window } from '@kit.ArkUI';
+import { ImmersiveStrategy } from '../types/ImmersiveStrategy';
 
 export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage) {
