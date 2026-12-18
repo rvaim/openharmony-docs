@@ -159,7 +159,7 @@ SaveButton(options: SaveButtonOptions)
 | -------- | -------- | -------- |
 | SUCCESS | 0 | 保存控件点击后权限授权成功。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | TEMPORARY_AUTHORIZATION_FAILED | 1 | 保存控件点击后权限授权失败。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| CANCELED_BY_USER<sup>21+</sup>  | 2 | 保存控件点击后，弹窗中用户取消授权。仅在调用[userCancelEvent](#usercancelevent21)并设置参数为true时，回调结果中才会返回该值。 <br/>**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。 |
+| CANCELED_BY_USER<sup>21+</sup>  | 2 | 保存控件点击后，弹窗中用户取消授权。仅在调用[userCancelEvent()](#usercancelevent21)并设置参数为true时，回调结果中才会返回该值。 <br/>**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。 |
 
 ## SaveButtonCallback<sup>18+</sup>
 
@@ -178,7 +178,7 @@ type SaveButtonCallback = (event: ClickEvent, result: SaveButtonOnClickResult, e
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
 | event | [ClickEvent](ts-universal-events-click.md#clickevent) | 是 | 点击事件对象，包含点击的位置、时间戳、输入设备等信息。 |
-| result | [SaveButtonOnClickResult](#savebuttononclickresult)| 是 | 授权结果。返回SUCCESS表示当前保存动作已获得临时授权，可继续访问媒体库接口；返回TEMPORARY_AUTHORIZATION_FAILED时，不应继续执行后续保存动作。返回CANCELED_BY_USER时，表示用户在授权弹窗中主动取消授权，该结果仅在调用[userCancelEvent](#usercancelevent21)并设置参数为true时才会返回；若未设置userCancelEvent(true)，用户取消授权时将返回TEMPORARY_AUTHORIZATION_FAILED。|
+| result | [SaveButtonOnClickResult](#savebuttononclickresult)| 是 | 授权结果。返回SUCCESS表示当前保存动作已获得临时授权，可继续访问媒体库接口；返回TEMPORARY_AUTHORIZATION_FAILED时，不应继续执行后续保存动作。返回CANCELED_BY_USER时，表示用户在授权弹窗中主动取消授权，该结果仅在调用[userCancelEvent()](#usercancelevent21)并设置参数为true时才会返回；若未设置userCancelEvent(true)，用户取消授权时将返回TEMPORARY_AUTHORIZATION_FAILED。|
 | error | [BusinessError&lt;void&gt;](../../apis-basic-services-kit/js-apis-base.md#businesserror) | 否 | 点击按钮时的错误码和错误信息。不传入该参数时为undefined。授权结果需通过result参数判断。<br/>错误码1表示系统内部错误，可能原因和处理建议如下：<br/>1. IPC（Inter-Process Communication，进程间通信）通信失败。请检查系统状态后重试。<br/>2. 安全控件弹窗失败。请检查保存控件是否被遮挡或是否满足安全控件样式约束，修正后重试。<br/>错误码2表示属性设置错误，具体包括以下情况：<br/>1. 字体或图标设置过小。<br/>2. 字体或图标与背景颜色相近。<br/>3. 字体或图标颜色过于透明。<br/>4. padding为负值。<br/>5. 按钮被其他组件或窗口遮挡。<br/>6. 文本超出控件背景范围。<br/>7. 按钮超出窗口或屏幕。<br/>8. 按钮整体尺寸过大。<br/>9. 按钮文本被截断，显示不全。<br/>10. 其他属性设置不当影响安全控件显示。 |
 
 
@@ -234,7 +234,7 @@ iconSize(size: Dimension | SizeOptions)
 
 > **说明：**
 >
-> 在API版本10时，开发者可通过安全控件通用属性[iconSize](ts-securitycomponent-attributes.md#iconsize)设置图标尺寸，此时size类型仅支持Dimension。<br/>
+> 在API版本10时，开发者可通过安全控件通用属性[iconSize()](ts-securitycomponent-attributes.md#iconsize)设置图标尺寸，此时size类型仅支持Dimension。<br/>
 > 从API版本20开始，开发者可以通过本接口设置图标尺寸，size类型增加支持SizeOptions。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -312,9 +312,9 @@ userCancelEvent(enabled: boolean)
 symbolIconColor(color: Array&lt;ResourceColor&gt;)
 
 设置保存控件Symbol图标颜色。
-- 调用本方法前，需先调用[setIcon](#seticon20)设置Symbol格式的图标资源（如$r('sys.symbol.xxx')），本方法才会生效。
+- 调用本方法前，需先调用[setIcon()](#seticon20)设置Symbol格式的图标资源（如$r('sys.symbol.xxx')），本方法才会生效。
 - 若未设置Symbol图标，该方法设置的颜色不会生效。
-- 建议与[symbolRenderingStrategy](#symbolrenderingstrategy)配合使用，以实现不同的渲染效果。
+- 建议与[symbolRenderingStrategy()](#symbolrenderingstrategy)配合使用，以实现不同的渲染效果。
 
 **起始版本：** 26.0.0
 
@@ -330,14 +330,14 @@ symbolIconColor(color: Array&lt;ResourceColor&gt;)
 
 | 参数名 | 类型 | 必填 | 说明  |
 | ------ | ---- | ---- | ----- |
-| color  | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | 是   | 设置保存控件Symbol图标颜色。适用于Symbol图标需要与业务视觉风格保持一致的场景。<br/>默认值：随[symbolrenderingstrategy](#symbolrenderingstrategy)不同而变化。<br/>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则该设置不生效。 |
+| color  | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | 是   | 设置保存控件Symbol图标颜色。适用于Symbol图标需要与业务视觉风格保持一致的场景。<br/>默认值：随[symbolrenderingstrategy()](#symbolrenderingstrategy)不同而变化。<br/>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则该设置不生效。 |
 
 ### symbolFontWeight
 
 symbolFontWeight(fontWeight: number | FontWeight | string | Resource)
 
 设置保存控件Symbol图标粗细。
-- 调用本方法前，需先调用[setIcon](#seticon20)设置Symbol格式的图标资源（如$r('sys.symbol.xxx')），本方法才会生效。
+- 调用本方法前，需先调用[setIcon()](#seticon20)设置Symbol格式的图标资源（如$r('sys.symbol.xxx')），本方法才会生效。
 - 若未设置Symbol图标，该方法设置的粗细不会生效。
 
 **起始版本：** 26.0.0
@@ -361,9 +361,9 @@ symbolFontWeight(fontWeight: number | FontWeight | string | Resource)
 symbolRenderingStrategy(strategy: SymbolRenderingStrategy)
 
 设置保存控件Symbol图标渲染策略。
-- 调用本方法前，需先调用[setIcon](#seticon20)设置Symbol格式的图标资源（如$r('sys.symbol.xxx')），本方法才会生效。
+- 调用本方法前，需先调用[setIcon()](#seticon20)设置Symbol格式的图标资源（如$r('sys.symbol.xxx')），本方法才会生效。
 - 若未设置Symbol图标，该方法设置的渲染策略不会生效。
-- 与[symbolIconColor](#symboliconcolor)配合使用时，渲染策略会影响颜色数组的作用方式。
+- 与[symbolIconColor()](#symboliconcolor)配合使用时，渲染策略会影响颜色数组的作用方式。
 
 **起始版本：** 26.0.0
 
@@ -393,7 +393,7 @@ symbolRenderingStrategy(strategy: SymbolRenderingStrategy)
 
 onClick(event: SaveButtonCallback)
 
-点击保存控件触发该回调。用户首次点击保存控件时会展示授权弹窗，点击允许后授权成功，应用会获取访问媒体库接口的临时授权（授权持续时间见[SaveButton](#savebutton-1)构造函数说明）；点击拒绝或关闭弹窗则授权失败。
+点击保存控件触发该回调。用户首次点击保存控件时会展示授权弹窗，点击允许后授权成功，应用会获取访问媒体库接口的临时授权（授权持续时间见[SaveButton()](#savebutton-1)构造函数说明）；点击拒绝或关闭弹窗则授权失败。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

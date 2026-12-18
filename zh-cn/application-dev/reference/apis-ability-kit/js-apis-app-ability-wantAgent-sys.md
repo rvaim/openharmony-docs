@@ -45,7 +45,7 @@ getWant(agent: WantAgent, callback: AsyncCallback\<Want\>): void
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
 | 202        | Permission verification failed. A non-system application calls a system API. |
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000015   | Service timeout.|
 | 16000151   | Invalid wantAgent object.|
@@ -152,7 +152,7 @@ getWant(agent: WantAgent): Promise\<Want\>
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
 | 202        | Permission verification failed. A non-system application calls a system API. |
-| 401        | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401        | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16000007   | Service busy. There are concurrent tasks. Try again later. |
 | 16000015   | Service timeout.|
 | 16000151   | Invalid wantAgent object.|
@@ -247,7 +247,7 @@ setWantAgentMultithreading(isMultithreadingSupported: boolean) : void
 | 错误码ID    | 错误信息            |
 |-----------|--------------------|
 | 202       | Permission verification failed. A non-system application calls a system API. |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401       | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
 **示例**：
 

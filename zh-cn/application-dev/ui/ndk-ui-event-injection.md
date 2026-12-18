@@ -25,11 +25,10 @@
 
 [OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)([ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md) uiContext, const [OH_ArkUI_NativeModule_UIJsonWrapper](../reference/apis-arkui/capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) \*command, [OH_ArkUI_NativeModule_UIEventInjectionCallback](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectioncallback) callback, void \*userData) 向指定的UI实例注入交互命令。
 
-注入的交互命令执行完成后，会触发回调。回调可以为NULL，表示不关注执行结果。
 
-## 交互命令说明
+## 交互命令格式
 
-命令通过JSON字符串描述，如果输入的JSON不合法、缺少必填字段或数值超出有效范围，接口同步返回[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)，命令不会执行，也不会触发回调。顶层结构如下。
+交互命令通过JSON字符串描述，如果输入的JSON不合法、缺少必填字段或数值超出有效范围，接口同步返回[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)，命令不会执行，也不会触发回调。JSON字符串通过[OH_ArkUI_NativeModule_UIJsonWrapper](../reference/apis-arkui/capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象承载，对象的创建、读取、销毁及使用约束等其他指导，请参考[UI信息数据格式说明](ndk-ui-info-data-structure.md)。顶层结构如下。
 
 ```json
 {
@@ -46,23 +45,21 @@
 
 type取值及对应说明如下。
 
-| 命令 | mode取值 | action_info关键字段 | 说明 |
+| type取值 | mode取值 | action_info关键字段 | 说明 |
 | --- | --- | --- | --- |
 | click | auto（默认）、simulating、target | coordinates.x1、coordinates.y1（必填） | 点击指定坐标。 |
-| scroll | auto（默认）、simulating、target | coordinates.x1、coordinates.y1（必填），coordinates.x2、coordinates.y2（可选，滚动终点）；direction（可选，取值forward、backward、left、right、up、down，默认forward）；distance（可选，非负物理像素值，默认为窗口高度的1/3） | 从起点向终点滚动。 |
+| scroll | auto（默认）、simulating、target | coordinates.x1、coordinates.y1（必填）<br>coordinates.x2、coordinates.y2（可选，滚动终点）<br>direction（可选，取值forward、backward、left、right、up、down，默认forward）<br>distance（可选，非负物理像素值，默认为窗口高度的1/3） | 从起点向终点滚动。 |
 | content_switch | target（必填） | coordinates.pos.x、coordinates.pos.y（必填）；direction（可选，forward或backward，默认forward）；count（可选，正整数，默认1） | 在指定位置切换内容，例如翻页。 |
-| backpress | 不涉及 | 不涉及 | 执行返回操作。 |
-| key | 不涉及 | code（必填，虚拟键码） | 注入按键事件。 |
-
-click和scroll的mode可选（默认为auto），content_switch的mode必填且只能为target，backpress和key不使用mode。
+| backpress | 不生效 | 不生效 | 执行返回操作，mode必填且只能为target。 |
+| key | 不生效 | code（必填，取值由[ArkUI_KeyCode](../reference/apis-arkui/capi-native-key-event-h.md#arkui_keycode)定义） | 注入按键事件，不使用mode，key传入mode时不影响执行。 |
 
 mode取值及含义如下。
 
-| 执行模式 | 说明 |
-| --- | --- |
-| auto（默认） | 系统决定执行方式：优先定位坐标处命中的组件并直接执行，未命中时降级为模拟触摸事件。 |
-| simulating | 不定位组件，直接派发完整的触摸事件序列（按下、移动、抬起）。 |
-| target | 直接触发坐标处命中的组件手势，未命中组件时回调收到[TARGET_NOT_FOUND](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)。 |
+| 执行模式 | 说明 | 使用场景 |
+| --- | --- | --- |
+| auto（默认） | 系统决定执行方式：优先定位坐标处命中的组件并直接执行，未命中时降级为模拟触摸事件。 | 注入点击或滚动操作，优先触发组件手势的场景。 |
+| simulating | 不定位组件，直接派发完整的触摸事件序列（按下、移动、抬起）。 | 需要模拟原始触摸过程，且不要求命中具体组件的场景。 |
+| target | 直接触发坐标处命中的组件手势，未命中组件时回调收到[TARGET_NOT_FOUND](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)。 | 需要确认坐标处是否存在可响应手势的组件的场景。 |
 
 各命令的JSON示例依次如下。
 
@@ -132,7 +129,7 @@ void InjectClickCommand(ArkUI_ContextHandle uiContext, double x, double y)
     // 构造命令JSON并创建命令对象。
     std::ostringstream oss;
     oss << R"({"schemaVersion":1,"cmd":{"type":"click","mode":"auto",)"
-        << R"("action_info":{"coordinates":{"x1":)" << x << R"(,"y1":)" << y << R"(}}})";
+        << R"("action_info":{"coordinates":{"x1":)" << x << R"(,"y1":)" << y << R"(}}}))";
     std::string json = oss.str();
     OH_ArkUI_NativeModule_UIJsonWrapper* command = nullptr;
     ArkUI_ErrorCode ret = OH_ArkUI_NativeModule_UIJsonWrapperCreate(
@@ -157,4 +154,11 @@ void InjectClickCommand(ArkUI_ContextHandle uiContext, double x, double y)
 - 同步返回值：[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)、[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)、[ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)
 - 回调结果码：[SUCCESS](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)、[TARGET_NOT_FOUND](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)、[COMMAND_NOT_SUPPORTED](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)、[INTERRUPTED_BY_USER](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)
 
-接口返回前会完成JSON的校验和复制，返回后可以立即销毁命令对象；命令被接受后，回调需保持可调用。接口不支持取消，命令被接受后无法撤销，高频调用时请自行控制频率。
+接口返回前会完成JSON的校验和复制，返回后可以立即销毁命令对象；命令被接受后，非NULL的callback需保持可调用，userData指向的数据需保持有效直到回调返回。接口不支持取消，命令被接受后无法撤销，高频调用时请自行控制频率。
+
+## 常见问题
+
+### 注入交互命令后界面未及时变化或响应
+
+[OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjectrelaxedinteraction)接口返回[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)只表示命令已入队。回调表示命令处理完成，不等待组件的延迟效果、动画或渲染完成；请通过业务状态或组件回调确认最终效果。
+

@@ -279,7 +279,7 @@
 
 ### 交互信息字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)为true后，可以采集交互信息，交互信息字段及对应含义如下。
+从API版本26.1.0开始，设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)为true后，可以采集交互信息，交互信息字段及对应含义如下。
 
 - 基础交互信息字段
 
@@ -311,7 +311,7 @@
 
 ### 无障碍信息字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)为true后，可以采集无障碍信息，无障碍信息字段及对应含义如下。
+从API版本26.1.0开始，设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)为true后，可以采集无障碍信息，无障碍信息字段及对应含义如下。
 
 | 字段                  | 值类型 | 说明                 |
 | ---------------------- | -------- | ---------------------- |
@@ -319,7 +319,7 @@
 
 ### 高级视觉字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)为true后，可以采集高级视觉信息，高级视觉字段及对应含义如下。
+从API版本26.1.0开始，设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)为true后，可以采集高级视觉信息，高级视觉字段及对应含义如下。
 
 > **说明：**
 >
@@ -551,7 +551,7 @@
 
 ### 高级功能字段
 
-设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties)为true后，可以采集高级功能信息，高级功能字段及对应含义如下。
+从API版本26.1.0开始，设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties)为true后，可以采集高级功能信息，高级功能字段及对应含义如下。
 
 - 公共配置
 

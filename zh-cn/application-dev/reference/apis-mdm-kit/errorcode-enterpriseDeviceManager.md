@@ -1498,6 +1498,100 @@ Failed to set the state because dynamic USB control is not enabled.
 
 先通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
 
+## 9201060 字体文件不存在
+
+**错误信息**
+
+Font file does not exist.
+
+**错误描述**
+
+传入的字体文件路径不存在。
+
+**可能原因**
+
+字体文件路径输入错误。
+
+**处理步骤**
+
+检查并确保传入的字体文件路径准确，确认文件实际存在。
+
+## 9201061 字体文件不支持安装
+
+**错误信息**
+
+Font not supported.
+
+**错误描述**
+
+传入的文件不是字体文件，导致安装失败。
+
+**可能原因**
+
+1. 传入的文件，不是.ttf、.ttc、.otf字体文件类型。
+2. 文件内容不符合字体文件格式规范。
+3. 字体文件大小超过1G。
+
+**处理步骤**
+
+1. 检查并确保传入的文件格式为.ttf、.ttc、.otf。
+2. 确认文件内容符合字体文件格式规范，可尝试用其他字体查看工具打开验证。
+3. 确认字体文件大小不超过1G。
+
+## 9201062 字体已安装
+
+**错误信息**
+
+Font already installed.
+
+**错误描述**
+
+传入的字体文件已经安装。
+
+**可能原因**
+
+传入的字体已经安装过，字体名称重复。
+
+**处理步骤**
+
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口查询用户安装的字体列表，卸载已有同名字体，重新安装。
+
+## 9201063 安装字体数量超上限
+
+**错误信息**
+
+Number of installed fonts exceeds the limit.
+
+**错误描述**
+
+已安装的字体文件数量超过最大数量。
+
+**可能原因**
+
+安装的字体文件个数超过最大数量限制。
+
+**处理步骤**
+
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口查询用户安装的字体列表，卸载不需要的字体文件，再重试。
+
+## 9201064 卸载的字体不存在
+
+**错误信息**
+
+Font to uninstall does not exist.
+
+**错误描述**
+
+要卸载的字体不存在。
+
+**可能原因**
+
+要卸载的字体并未安装或者传入的字体名称不正确。
+
+**处理步骤**
+
+可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口查询用户安装的字体列表，检查传入的字体名称是否正确，更正后重试。
+
 ## 9201065 DNS缓存不存在
 
 **错误信息**
@@ -1626,6 +1720,24 @@ The target ability is invisible.
 **处理步骤**
 
 检查目标AppServiceExtensionAbility的配置，确保其在module.json5中visible属性设置为true。
+
+## 9201072 无效路径
+
+**错误信息**
+
+Invalid path.
+
+**错误描述**
+
+传入的路径无效。
+
+**可能原因**
+
+传入的路径不符合规范。
+
+**处理步骤**
+
+请检查传入的路径是否符合规范，更正后重试。
 
 ## 9201073 无权限访问目标ability
 

@@ -11,11 +11,11 @@
   - Account Management<!--account-management-arkts-->
     - [@ohos.account.appAccount (Application Account Management)](js-apis-appAccount.md)
     - [@ohos.account.distributedAccount (Distributed Account Management)](js-apis-distributed-account.md)
-    - [@ohos.account.osAccount (System Account Management)](js-apis-osAccount.md)
+    - [@ohos.account.osAccount (OS Account Management)](js-apis-osAccount.md)
     - [@ohos.account.osAccount.authorization (OS Account Authorization Manager)](js-apis-osAccount-authorization.md)
     <!--Del-->
     - [@ohos.account.distributedAccount (Distributed Account Management) (System API)](js-apis-distributed-account-sys.md)
-    - [@ohos.account.osAccount (System Account Management) (System API)](js-apis-osAccount-sys.md)
+    - [@ohos.account.osAccount (OS Account Management) (System API)](js-apis-osAccount-sys.md)
     <!--DelEnd-->
     - [OS Account Constraints](appendix-osAccount-constraints.md)
     - [OS Account Privilege List](appendix-osAccount-authorization-privileges.md)
@@ -51,7 +51,7 @@
     - [@ohos.print (Print)](js-apis-print.md)
     - [@ohos.scan (Scan)](js-apis-scan.md)
     - [@ohos.request (Upload and Download)](js-apis-request.md)
-    - [@ohos.request.cacheDownload (Cache Download)](js-apis-request-cacheDownload.md)
+    - [@ohos.request.cacheDownload (Download and Cache)](js-apis-request-cacheDownload.md)
     - [@ohos.zlib (Zip Module)](js-apis-zlib.md)
     - [@ohos.selectionInput.SelectionExtensionAbility (SelectionExtensionAbility)](js-apis-selectionInput-selectionExtensionAbility.md)
     - [@ohos.selectionInput.SelectionExtensionContext (Word Selection Extension Context)](js-apis-selectionInput-selectionExtensionContext.md)

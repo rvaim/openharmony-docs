@@ -12,7 +12,7 @@ status: active
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=f92d5a4fab1366fe913ccd9c81db56ab439390df translatedAt=2026-12-09T07:44:28.342Z pushedAt=2026-12-10T09:28:03.553Z nl=1 -->
 
 In cross-device collaboration scenarios, system applications often need to start [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) or [ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md) components on other devices to implement multi-device interaction. Cross-device startup involves multiple constraints such as device trust relationships, security level matching, and permission verification. Failure to meet the rules will cause the startup to fail. This document sorts out the complete rules for system applications to start components across devices, covering collaboration interface selection, startup conditions, and permission requirements. It is intended for system application developers to reference when implementing cross-device component startup and multi-device collaboration.

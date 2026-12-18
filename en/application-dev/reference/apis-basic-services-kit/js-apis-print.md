@@ -2,10 +2,11 @@
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Print-->
-<!--Owner: @guoshengbang-->
+<!--Owner: @Zouhaifeng1-->
 <!--Designer: @baozewei-->
 <!--Tester: @baozewei-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=7a4b623514f59bdb6398f11c6a432fceb823f49e translatedAt=2026-12-15T03:11:46.182Z pushedAt=2026-12-17T02:55:02.539Z nl=1 -->
 
 This module provides APIs for printing-related operations, including file printing, print job event monitoring, printer discovery and management, and print job status update. It is applicable to scenarios where printing capabilities need to be integrated into an app.
 
@@ -51,8 +52,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -112,8 +112,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -173,8 +172,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -234,8 +232,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -295,8 +292,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -356,8 +352,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -417,8 +412,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -478,8 +472,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -598,8 +591,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 class MyPrintDocumentAdapter implements print.PrintDocumentAdapter {
     onStartLayoutWrite(jobId: string, oldAttrs: print.PrintAttributes, newAttrs: print.PrintAttributes, fd: number,
@@ -655,8 +647,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 // Pass in the URIs of the files.
@@ -711,8 +702,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 // Pass in the URIs of the files.
@@ -757,8 +747,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -826,8 +815,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileUri } from '@kit.CoreFileKit';
 
 @Entry
@@ -895,8 +883,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -967,8 +954,6 @@ Defines the print attributes.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | copyNumber | number | No| Yes| Number of printed file copies. The value must be a positive integer. If no value is passed, **0** is used by default.|
@@ -984,8 +969,6 @@ Defines the print range.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | startPage | number | No| Yes| Start page. The value is a positive integer. The default value is **1**.|
@@ -998,8 +981,6 @@ Defines the print range.
 Defines the size of the printed page.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -1160,6 +1141,7 @@ Enumerates the print job substates.
 | PRINT_JOB_BLOCK_FILE_UPLOADING_ERROR<sup>18+</sup> | 30 | The file fails to be uploaded.|
 | PRINT_JOB_BLOCK_DRIVER_MISSING<sup>20+</sup> | 34 | The print driver is missing.|
 | PRINT_JOB_BLOCK_INTERRUPT<sup>20+</sup> | 35 | The print job is interrupted.|
+| PRINT_JOB_BLOCK_EDM_POLICY_RESTRICTED | 44 | The print job is subject to the EDM policy.<br>**Model restriction:** This API can be used only in the stage model.<br>**Since:** 26.0.1<br> |
 | PRINT_JOB_BLOCK_PRINTER_UNAVAILABLE<sup>20+</sup> | 98 | The printer is unavailable.|
 | PRINT_JOB_BLOCK_UNKNOWN | 99 | There is an unknown error with the printer.|
 
@@ -1185,6 +1167,7 @@ Enumerates the print error codes.
 | E_PRINT_SMB_LOGIN_LOCKOUT<sup>24+</sup> | 13100012 | The SMB-based shared printer account is locked due to multiple failed login attempts. Try again after the account is unlocked, or contact the administrator.<br>**Model restriction**: This API can be used only in the stage model.<br>|
 | E_PRINT_SMB_CONNECTION_FAILURE<sup>24+</sup> | 13100013 | The SMB-based shared printer fails to be connected (due to a network error, unreachable host, or blocked port).<br>**Model restriction**: This API can be used only in the stage model.<br>|
 | E_PRINT_SMB_INVALID_CREDENTIALS<sup>24+</sup> | 13100014 | The SMB-based shared printer account or password is incorrect.<br>**Model restriction**: This API can be used only in the stage model.<br>|
+| E_PRINT_EDM_POLICY_RESTRICTED | 13100015 | The print operation is subject to the EDM policy.<br>**Model restriction:** This API can be used only in the stage model.<br>**Since:** 26.0.1<br> |
 
 ## ApplicationEvent<sup>14+</sup>
 
@@ -1218,7 +1201,7 @@ Adds a printer to the printer discovery list. This API uses a promise to return 
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1232,8 +1215,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerInformation : print.PrinterInformation = {
     printerId : 'testPrinterId', // printer ID can be obtained from the on('printerChange') callback.
@@ -1271,7 +1253,7 @@ Updates the printer capabilities to the printer discovery list. This API uses a 
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1285,8 +1267,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let testPageSize : print.PrintPageSize = {
     id : 'ISO_A4',
@@ -1342,7 +1323,7 @@ Removes a printer from the printer discovery list. This API uses a promise to re
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value.  |
 
 **Error codes**
 
@@ -1356,8 +1337,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // printer ID can be obtained from the on('printerChange') callback.
 let printerId : string = 'testPrinterId';
@@ -1402,8 +1382,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // printer ID can be obtained from the on('printerChange') callback.
 let printerId : string = 'testPrinterId';
@@ -1419,8 +1398,6 @@ print.getPrinterInformationById(printerId).then((printerInformation : print.Prin
 Defines the printer information.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -1442,8 +1419,6 @@ Defines the printer information.
 Defines the printer capabilities.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -1501,14 +1476,12 @@ Defines the printer preferences.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | defaultDuplexMode | [PrintDuplexMode](#printduplexmode11) | No| Yes| Default duplex mode.|
 | defaultPrintQuality | [PrintQuality](#printquality14) | No| Yes| Default print quality.|
 | defaultMediaType | string | No| Yes| Default paper type.|
-| defaultPageSizeId | string | No| Yes| ID of the default paper size. The value can be a standard paper size defined by the International Organization for Standardization (ISO), for example, ISO_A4, or a non-standard paper size defined in the system, for example, Custom.178 × 254 mm.|
+| defaultPageSizeId | string | No | Yes | ID of the default paper size. The value can be a standard paper size defined by the International Organization for Standardization (ISO), for example, **ISO_A4**, or a non-standard paper size defined in the system, for example, **Custom.178 × 254 mm**. |
 | defaultOrientation | [PrintOrientationMode](#printorientationmode14) | No| Yes| Default print orientation.|
 | borderless | boolean | No| Yes| Whether to print without margins. The value **true** means to print without margins, and **false** means the opposite. The default value is **false**.|
 | defaultColorMode<sup>24+</sup> | [PrintColorMode](#printcolormode11) | No| Yes| Default color mode. The default value is black and white.<br>**Model restriction**: This API can be used only in the stage model.<br>|
@@ -1549,7 +1522,7 @@ getAddedPrinters(): Promise&lt;Array&lt;string&gt;&gt;
 
 Obtains the list of printers added to the system. This API uses a promise to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1570,8 +1543,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.getAddedPrinters().then((printers: string[]) => {
     console.info('getAddedPrinters success ' + JSON.stringify(printers));
@@ -1681,7 +1653,7 @@ startDiscoverPrinter(extensionList: Array&lt;string&gt;, callback: AsyncCallback
 
 Discovers printers by specifying the extension list. The discovered printers have the specified print extension abilities. If an empty extension list is specified, all extension abilities are loaded. This API uses an asynchronous callback to return the result. When printer discovery is no longer needed, call [stopDiscoverPrinter](#printstopdiscoverprinter20) to stop the discovery and release system resources. Otherwise, the system will continuously discover printers, consuming system resources.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1703,8 +1675,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // Load all print extension abilities.
 let extensionList: string[] = [];
@@ -1725,7 +1696,7 @@ startDiscoverPrinter(extensionList: Array&lt;string&gt;): Promise&lt;void&gt;
 
 Discovers printers by specifying the extension list. The discovered printers have the specified print extension abilities. If an empty extension list is specified, all extension abilities are loaded. This API uses a promise to return the result. When printer discovery is no longer needed, call [stopDiscoverPrinter](#printstopdiscoverprinter20) to stop the discovery and release system resources. Otherwise, the system will continuously discover printers, consuming system resources.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1739,7 +1710,7 @@ Discovers printers by specifying the extension list. The discovered printers hav
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1752,8 +1723,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // Load all print extension abilities.
 let extensionList: string[] = [];
@@ -1772,7 +1742,7 @@ stopDiscoverPrinter(callback: AsyncCallback&lt;void&gt;): void
 
 Stops discovering printers. This API uses an asynchronous callback to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1793,8 +1763,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.stopDiscoverPrinter((error: BusinessError) => {
     if (error) {
@@ -1811,7 +1780,7 @@ stopDiscoverPrinter(): Promise&lt;void&gt;
 
 Stops discovering printers. This API uses a promise to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1819,7 +1788,7 @@ Stops discovering printers. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1832,8 +1801,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.stopDiscoverPrinter().then(() => {
     console.info('stop Discovery success');
@@ -1848,7 +1816,7 @@ connectPrinter(printerId: string, callback: AsyncCallback&lt;void&gt;): void
 
 Connects to a printer by printer ID. This API uses an asynchronous callback to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1870,8 +1838,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // printer ID can be obtained from the on('printerChange') callback.
 let printerId: string = 'printerId_32';
@@ -1890,7 +1857,7 @@ connectPrinter(printerId: string): Promise&lt;void&gt;
 
 Connects to a printer by printer ID. This API uses a promise to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -1904,7 +1871,7 @@ Connects to a printer by printer ID. This API uses a promise to return the resul
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1917,8 +1884,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // printer ID can be obtained from the on('printerChange') callback.
 let printerId: string = 'printerId_32';
@@ -1951,7 +1917,7 @@ Prints a file or binary data. This API uses a promise to return the result. This
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1964,8 +1930,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 import { fileIo } from '@kit.CoreFileKit';
 
 let tempPath = '/data/storage/el2/base/haps/entry/files/note.jpg';
@@ -2058,8 +2023,6 @@ Defines the page margins for printing.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | top | number | No| Yes| Top margin of the page, in millimeters. The default value is **0**.  |
@@ -2073,8 +2036,6 @@ Defines the print range.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | startPage | number | No| Yes| Start page. The value is a positive integer. The default value is **1**.|
@@ -2087,8 +2048,6 @@ Defines the print preview attributes.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | previewRange | [PrinterRange](#printerrange24) | No| No| Preview page range.|
@@ -2099,8 +2058,6 @@ Defines the print preview attributes.
 Defines the resolution for printing.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -2113,8 +2070,6 @@ Defines the resolution for printing.
 Defines the printer capabilities.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -2131,8 +2086,6 @@ Defines the printer information.
 
 **System capability**: SystemCapability.Print.PrintFramework
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | printerId | string | No| No| Printer ID.|
@@ -2148,8 +2101,6 @@ Defines the printer information.
 Defines a print job.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -2176,7 +2127,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 
 Updates the print job state. This API uses an asynchronous callback to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.ENTERPRISE_MANAGE_PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.ENTERPRISE_MANAGE_PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -2187,7 +2138,7 @@ Updates the print job state. This API uses an asynchronous callback to return th
 | jobId | string | Yes| ID of the print job.|
 | state | [PrintJobState](#printjobstate14) | Yes| Print job state.|
 | subState | [PrintJobSubState](#printjobsubstate14) | Yes| Substate of the print job.|
-| callback | AsyncCallback&lt;void&gt; | Yes| Callback to be invoked when the print job state is updated.|
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the print task state is updated successfully, **err** is **undefined**. Otherwise, **err** is an error object. |
 
 **Error codes**
 
@@ -2195,14 +2146,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                                   |
 | -------- | ------------------------------------------- |
-| 201 | The application does not have permission to call this function. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the job ID from the onStartPrintJob callback of the PrintExtensionAbility.
 let jobId : string = 'jobId';
@@ -2223,7 +2173,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 
 Updates the print job state. This API uses a promise to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.ENTERPRISE_MANAGE_PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.ENTERPRISE_MANAGE_PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -2239,7 +2189,7 @@ Updates the print job state. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2247,14 +2197,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                                   |
 | -------- | ------------------------------------------- |
-| 201 | the application does not have permission to call this function. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the job ID from the onStartPrintJob callback of the PrintExtensionAbility.
 let jobId : string = 'jobId';
@@ -2273,7 +2222,7 @@ updatePrinterInformation(printerInformation: PrinterInformation): Promise&lt;voi
 
 Updates the information of a printer in the system. This API uses a promise to return the result. Currently, only the **alias** and **options** fields of [PrinterInformation](#printerinformation14) can be updated.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.ENTERPRISE_MANAGE_PRINT
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.ENTERPRISE_MANAGE_PRINT
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -2287,7 +2236,7 @@ Updates the information of a printer in the system. This API uses a promise to r
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. **resolve** indicates that the operation is successful, and **reject** indicates that the operation fails.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2301,8 +2250,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let testPageSize : print.PrintPageSize = {
     id : 'ISO_A4',
@@ -2346,8 +2294,6 @@ Defines the PPD file information of the printer driver.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | manufacturer | string | No| No| Printer vendor name in the current PPD file.|
@@ -2362,8 +2308,6 @@ Defines the shared device information.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Attributes**
-
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | ip | string | No| No| IP address of the shared device.|
@@ -2376,7 +2320,7 @@ addPrinter(printerName: string, uri: string, ppdName?: string, options?: string)
 
 Adds a printer to the system. This API uses a promise to return the result. This API is intended for scenarios where printers or scanners need to be managed, such as the management of the printer drivers, printing management software, third-party printing management software, and cloud printing.
 
-**Required permissions**: ohos.permission.MANAGE_PRINT_JOB or ohos.permission.PRINTER_DRIVER
+**Required permissions**: <!--Del-->ohos.permission.MANAGE_PRINT_JOB or <!--DelEnd-->ohos.permission.PRINTER_DRIVER
 
 **System capability**: SystemCapability.Print.PrintFramework
 
@@ -2388,8 +2332,8 @@ Adds a printer to the system. This API uses a promise to return the result. This
 | -------- | -------- | -------- | -------- |
 | printerName | string | Yes| Printer name.|
 | uri | string | Yes| Printer URI.|
-| ppdName | string | No| PPD driver file name of the printer in the file system. The name is generated after the driver is installed on the device, which is in the format of **package name_module name_file name**. For details about the name, contact the driver vendor. This parameter is passed when a specific PPD driver file needs to be specified. If this parameter is not passed, the system automatically matches a PPD driver file.|
-| options | string | No| JSON object string, which indicates the printer option parameter. This is a reserved field, which is not used currently.|
+| ppdName | string | No | Name of the printer PPD driver file in the file system. It is generated after the device manufacturer installs the driver, and the naming format is *package name_module name_file name*. Obtain the specific name from the driver manufacturer. If this parameter is not passed, empty, or set to **everywhere**, the **IPP Everywhere** automatic driver mode is used (the connection address must support IPP, for example, ipp:// or ipps://). If another value is passed, it must be the name of a PPD driver installed in the system. |
+| options | string | No | JSON object string that indicates the printer option parameters. This is a reserved field that is not enabled yet. Pass an empty string. |
 
 **Return value**
 
@@ -2409,8 +2353,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerName : string = 'printerName';
 let uri : string = 'uri';

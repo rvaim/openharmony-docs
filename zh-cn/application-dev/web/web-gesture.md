@@ -142,7 +142,7 @@ struct Index {
 }
 ```
 
-### 为什么Web组件加载后网页无法交互？
+### Web组件加载后网页无法交互的原因
 
 网页可能基于其他平台的User-Agent进行判断。为解决此问题，可以使用[setCustomUserAgent](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setcustomuseragent10)在Web组件中设置自定义User-Agent，例如：
 

@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=030245a0c30ceae973c7f3b19dff971eff9452f7 translatedAt=2026-09-14T01:41:47.440Z pushedAt=2026-09-14T07:11:32.766Z -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T01:18:38.699Z pushedAt=2026-12-18T01:53:53.931Z nl=1 -->
 
 > **NOTE**
 >
@@ -181,7 +181,7 @@ Different error messages are reported based on the actual error cause. The detai
 ### Operation Failed
 **Error Message**
 
-Operation failed.
+Internal system error. For example, Internal object is invalid.
 
 **Description**
 

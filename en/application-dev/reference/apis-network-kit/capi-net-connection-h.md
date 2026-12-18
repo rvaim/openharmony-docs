@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T01:15:32.465Z pushedAt=2026-09-24T06:00:14.097Z -->
+<!-- md-trans-meta sourceCommit=bae5a9c8a7ac7645b6676ca5ca9dfb336c9a8a48 translatedAt=2026-12-15T11:46:00.358Z pushedAt=2026-12-16T07:52:36.350Z nl=1 -->
 
 ## Overview
 
@@ -642,10 +642,10 @@ Registers a callback for network status changes.
 
 | Name| Description|
 | -- | -- |
-| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) *netSpecifier | Network specifier. |
-| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *callback | Registered callback function set. |
+| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) *specifier | Network feature set. |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | Registered callback set. |
 | uint32_t timeout | Timeout duration, in milliseconds. The value **0** indicates infinite waiting.|
-| uint32_t *callbackId | Callback IDs.|
+| uint32_t *callbackId | [out] Callback IDs.|
 
 **Returns**
 
@@ -720,7 +720,7 @@ NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)
 
 **Description**
 
-Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/PacProxyScript.pac**. You can obtain the proxy information by parsing the URL.
+Sets the URL of the current PAC (Proxy Auto-Configuration) script, for example, `http://127.0.0.1:21998/PacProxyScript.pac`. The proxy information can be obtained by parsing the script address.
 
 **Required permissions**: ohos.permission.SET_PAC_URL
 
@@ -807,7 +807,7 @@ Queries network trace route information.
 
 > **NOTE**
 >
-> To call this API, the app needs to apply for the precise location permission. <!--RP1-->According to [Applying for Location Permissions (ArkTS)](../../device/location/location-permission-guidelines.md)<!--RP1End-->, the caller needs to apply for both ohos.permission.APPROXIMATELY_LOCATION and ohos.permission.LOCATION.
+> To call this API, the application needs to apply for the precise location permission. According to [Applying for Location Permissions](../../device/location/location-permission-guidelines.md), the caller needs to apply for both **ohos.permission.APPROXIMATELY_LOCATION** and **ohos.permission.LOCATION**.
 
 **Required permissions**: ohos.permission.INTERNET, ohos.permission.LOCATION, and ohos.permission.ACCESS_NET_TRACE_INFO
 

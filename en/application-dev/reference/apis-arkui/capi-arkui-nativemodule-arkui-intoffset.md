@@ -1,12 +1,11 @@
 # ArkUI_IntOffset
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @fenglinbailu-->
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-08-19T08:23:42.739Z pushedAt=2026-08-20T02:10:10.762Z -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:35:59.548Z pushedAt=2026-12-16T02:40:21.365Z nl=1 -->
 
 ```c
 typedef struct {...} ArkUI_IntOffset
@@ -20,7 +19,7 @@ Defines the offset of the current component relative to its parent component.
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)
 
 ## Summary
 
@@ -30,3 +29,5 @@ Defines the offset of the current component relative to its parent component.
 | -- | -- |
 | int32_t x | Horizontal offset, in px. A positive value means the component moves right, and a negative value means it moves left. |
 | int32_t y | Vertical offset, in px. A positive value means the component moves down, and a negative value means it moves up. |
+
+

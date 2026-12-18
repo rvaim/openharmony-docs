@@ -25,7 +25,7 @@ HUKS提供了接口供应用查询密钥别名集。
 
 ``` TypeScript
 /*
- * 以下查询密钥别名集Promise操作使用为例
+ * 以下以查询密钥别名集Promise操作为例
  */
 import { huks } from '@kit.UniversalKeystoreKit';
 

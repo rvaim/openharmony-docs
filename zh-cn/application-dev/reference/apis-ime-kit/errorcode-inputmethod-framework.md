@@ -596,7 +596,7 @@ the specified window does not exist.
 
 **错误信息**
 
-the specified window does not support this operation. Possible cause: multiple windows exist in the same application process.
+the specified window does not support this operation. Possible cause: Multiple windows exist in the same application process.
 
 **错误描述**
 

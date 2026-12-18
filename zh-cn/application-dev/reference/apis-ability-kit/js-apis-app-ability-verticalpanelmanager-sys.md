@@ -3,7 +3,7 @@
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @liusu23-->
-<!--Designer: @xukeke-->
+<!--Designer: @xiaoyisiayi-->
 <!--Tester: @hid12719688-->
 <!--Adviser: @HelloCrease-->
 
@@ -227,7 +227,7 @@ type OnResultFn = (parameter: AbilityResult) => void
 
 | 参数名 | 类型 | 必填  | 说明 |
 | -------- | -------- | -------- | -------- |
-| parameter | [AbilityResult](js-apis-inner-ability-abilityResult.md) | 是 | UIExtensionAbility调用[terminateSelfWithResult](js-apis-inner-application-uiExtensionContext.md#terminateselfwithresult12)时返回的参数。 |
+| parameter | [AbilityResult](js-apis-inner-ability-abilityResult.md) | 是 | UIExtensionAbility调用[terminateSelfWithResult()](js-apis-inner-application-uiExtensionContext.md#terminateselfwithresult12)时返回的参数。 |
 
 **示例：**
 

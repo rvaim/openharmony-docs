@@ -40,7 +40,7 @@
 
 |                                  接口名                                             | 描述                                                         |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| hasVoiceCapability(): boolean;                                                      | 判断是否具有语音功能，默认true。<br/>-true：是<br/>-false：否                                        |
+| hasVoiceCapability(): boolean;                                                      | 判断是否具有语音功能。<br/>-true：是<br/>-false：否                                        |
 |<!--DelRow--> dialCall(phoneNumber: string, callback: AsyncCallback&lt;void&gt;): void;                 | 拨号。该接口为系统接口。                                      |
 | makeCall(phoneNumber: string, callback: AsyncCallback&lt;void&gt;): void;                 | 跳转到拨号界面，并显示待拨出的号码。                                  |
 

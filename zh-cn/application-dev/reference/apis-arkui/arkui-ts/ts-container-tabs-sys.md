@@ -29,6 +29,8 @@ enableSidebarImmersiveMaterial(value: Optional\<boolean\>)
 > - 设置为true时，侧边页签栏应用超厚（[ULTRA_THICK](../arkts-apis-uimaterial.md#immersivestyle)）沉浸式材质，与使用沉浸式系统材质的系统组件（如Dialog、DatePicker）视觉风格一致；设置为false或不设置时，侧边页签栏使用原有背景渲染。
 > 
 > - barStyle为TabBarStyle.SIDEBAR_ADAPTABLE时，页签栏形态随容器宽度变化在侧边栏与底部页签栏之间切换，材质随形态自动应用与重置。
+>
+> - 当该属性与[barBackgroundBlurStyle()](ts-container-tabs.md#barbackgroundblurstyle18)同时设置时，页签栏以侧边栏形态展示时优先生效沉浸式材质，以底部页签栏形态展示时生效模糊效果。
 
 **起始版本：** 26.1.0
 

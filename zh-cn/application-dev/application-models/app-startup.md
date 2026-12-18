@@ -26,7 +26,7 @@ AppStartup提供了一种简单高效的应用启动方式，可以支持任务�
 
 ## 运行机制
 
-启动框架支持以自动模式或手动模式执行启动任务，默认采用自动模式。在构造[AbilityStage](ability-terminology.md#abilitystage)过程中开始加载开发者配置的启动任务，以自动模式执行启动任务。
+启动框架支持以自动模式或手动模式执行启动任务，默认采用自动模式。在构造[AbilityStage](ability-terminology.md#abilitystage组件管理器)过程中开始加载开发者配置的启动任务，以自动模式执行启动任务。
 
 **图2** 启动框架自动模式执行时机
 

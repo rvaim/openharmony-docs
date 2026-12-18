@@ -5,7 +5,7 @@
 <!--Owner: @wangrui7-->
 <!--Designer: @yangyang2-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=f44fb7f8070e1cb97778b3fca79dffbcf4e0c7e9 translatedAt=2026-08-07T09:45:20.823Z pushedAt=2026-08-07T11:30:43.562Z -->
 
 > **NOTE**

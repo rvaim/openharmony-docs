@@ -197,7 +197,7 @@
            // 解析secret。
            let secret: Uint8Array = res[i].get(asset.Tag.SECRET) as Uint8Array;
            // 将Uint8Array转换为string类型。
-           let secretStr: string = arrayToString(secret);
+           let secretStr: string = arrayToString(secret); // 密文变量不在示例代码中使用，实际情况中请根据业务需求使用。
          }
          // step4. 关键资产明文查询成功后，需要调用asset.postQuery进行查询的后置处理。
          postQueryAsset(challenge);

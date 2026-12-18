@@ -430,7 +430,7 @@ NODE_IMAGE_MATCH_TEXT_DIRECTION = 4015
 NODE_IMAGE_COPY_OPTION = 4016
 ```
 
-设置图片的拷贝方式。支持属性设置，属性重置和属性获取接口。<br>
+设置图片是否可复制。当该属性设置为非ARKUI_COPY_OPTIONS_NONE时，支持使用长按、鼠标右击、快捷组合键'CTRL+C'等方式进行复制。SVG图片不支持复制。当组件的参数类型为[AnimatedDrawableDescriptor()](js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。支持属性设置，属性重置和属性获取接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 21
@@ -440,13 +440,13 @@ NODE_IMAGE_COPY_OPTION = 4016
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].i32 | 支持图片拷贝的方式[ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions)，默认值为ARKUI_COPY_OPTIONS_NONE。 |
+| .value[0].i32 | 图片是否可复制，取值为[ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions)枚举，默认值为ARKUI_COPY_OPTIONS_NONE。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].i32 | 支持图片拷贝的方式[ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions)。 |
+| .value[0].i32 | 图片是否可复制，对应含义请参考[ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions)枚举。 |
 
 ## NODE_IMAGE_ENABLE_ANALYZER
 
