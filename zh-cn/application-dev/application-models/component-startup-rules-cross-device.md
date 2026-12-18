@@ -27,7 +27,7 @@ status: active
 | 分类 | 接口 | 适用场景 |
 | --- | --- | --- |
 | 多轮交互 | [abilityConnectionManager](../reference/apis-distributedservice-kit/js-apis-distributed-abilityConnectionManager.md) | 支持跨设备启动UIAbility组件；推荐优先使用该接口，协同连接速度更快且传输性能更优，具体请参考[跨设备连接UIAbility开发指南](../distributedservice/abilityconnectmanager-guidelines.md)。 |
-| 多轮交互 | [connectServiceExtensionAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability) | 支持跨设备启动ExtensionAbility组件。 |
+| 多轮交互 | [connectServiceExtensionAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability) | 支持跨设备启动ServiceExtensionAbility组件。 |
 | 多轮交互 | [startAbilityByCall](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilitybycall) | 支持跨设备启动同一应用（相同APPID）间的UIAbility组件。 |
 | 单次交互 | [startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) | 支持跨设备启动UIAbility组件的单次交互，仅返回启动结果。 |
 | 单次交互 | [startAbilityForResult](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilityforresult)<br>[terminateSelfWithResult](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult) | 支持跨设备启动UIAbility组件的单次交互，且支持由目标方组件调用terminateSelfWithResult销毁时返回详细结果。 |
