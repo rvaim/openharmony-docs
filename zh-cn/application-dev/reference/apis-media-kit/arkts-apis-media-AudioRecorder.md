@@ -25,7 +25,7 @@ prepare(config: AudioRecorderConfig): void
 录制准备，根据传入的配置参数初始化录制资源（包括编码器、采样率、声道数等），完成录制前的准备工作。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.prepare](arkts-apis-media-AVRecorder.md#prepare9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.prepare()](arkts-apis-media-AVRecorder.md#prepare9)替代。
 
 **需要权限：** ohos.permission.MICROPHONE
 
@@ -70,7 +70,7 @@ start(): void
 开始录制。需在'prepare'事件成功触发后，才能调用start方法。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.start](arkts-apis-media-AVRecorder.md#start9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.start()](arkts-apis-media-AVRecorder.md#start9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 
@@ -90,7 +90,7 @@ pause():void
 暂停录制。需在'start'事件成功触发后，才能调用pause方法。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.pause](arkts-apis-media-AVRecorder.md#pause9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.pause()](arkts-apis-media-AVRecorder.md#pause9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 
@@ -110,7 +110,7 @@ resume():void
 恢复录制。需在'pause'事件成功触发后，才能调用resume方法。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.resume](arkts-apis-media-AVRecorder.md#resume9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.resume()](arkts-apis-media-AVRecorder.md#resume9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 
@@ -130,7 +130,7 @@ stop(): void
 停止录制，并保存已录制的音频数据到文件。需在'start'事件成功触发后，才能调用stop方法。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.stop](arkts-apis-media-AVRecorder.md#stop9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.stop()](arkts-apis-media-AVRecorder.md#stop9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 
@@ -150,7 +150,7 @@ release(): void
 释放录制资源。释放资源后，不能再调用其它录制方法。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.release](arkts-apis-media-AVRecorder.md#release9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.release()](arkts-apis-media-AVRecorder.md#release9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 
@@ -173,7 +173,7 @@ reset(): void
 进行重置录制之前，需要先调用stop()停止录制。重置录制之后，需要调用prepare()设置录制参数项，才能再次进行录制。
 
 > **说明：**
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.reset](arkts-apis-media-AVRecorder.md#reset9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[AVRecorder.reset()](arkts-apis-media-AVRecorder.md#reset9)替代。
 
 **系统能力：** SystemCapability.Multimedia.Media.AudioRecorder
 
