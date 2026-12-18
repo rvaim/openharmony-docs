@@ -75,6 +75,10 @@ libnative_vsync.so
     <!-- @[set_expected_frame_rate_range](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->  
     
     ``` C++
+    constexpr int32_t MIN_FRAME_RATE = 60;  // 最低帧率60fps
+    constexpr int32_t MAX_FRAME_RATE = 120;  // 最高帧率120fps
+    constexpr int32_t EXPECTED_FRAME_RATE = 90;  // 期望帧率90fps
+    // ...
     OH_NativeVSync_ExpectedRateRange range;
     range.min = MIN_FRAME_RATE;
     range.max = MAX_FRAME_RATE;
