@@ -186,7 +186,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 下面展示了使用AudioCapturer录制音频的完整示例代码。
 
-<!-- @[all_audioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) -->
+<!-- @[all_audioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) --> 
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
@@ -234,36 +234,6 @@ let writeDataCallback: audio.AudioRendererWriteDataCallback;
 let pendingRecordingWrite: Promise<void> = Promise.resolve();
 
 // ...
-
-// 创建AI对话录音流，使用独立的配置对象，不修改原录音参数。
-async function createAiConversationCapturer(context: common.UIAbilityContext,
-  updateCallback: (msg: string, isError: boolean) => void,
-  stateCallback: (msg: string) => void): Promise<void> {
-  let hasPermission = await requestMicrophonePermission(context);
-  if (!hasPermission) {
-    updateCallback('麦克风权限未授权,无法录音', true);
-    return;
-  }
-  initRecordingResources(context);
-  let aiConversationCapturerOptions: audio.AudioCapturerOptions = {
-    streamInfo: audioStreamInfo,
-    capturerInfo: {
-      source: audio.SourceType.SOURCE_TYPE_AI_CONVERSATION,
-      capturerFlags: 0
-    }
-  };
-  audio.createAudioCapturer(aiConversationCapturerOptions, (err, capturer) => {
-    if (err) {
-      let error = err as BusinessError;
-      updateCallback(`创建AI对话录音流失败: ${error.code} ${error.message}`, true);
-      return;
-    }
-    audioCapturer = capturer;
-    audioCapturer.on('readData', onReadData);
-    listenAudioCapturerState(stateCallback);
-    updateCallback('创建AI对话录音流成功', false);
-  });
-}
 
 async function initRecordingResources(context: common.UIAbilityContext): Promise<void> {
   let writtenBytes: number = 0;
