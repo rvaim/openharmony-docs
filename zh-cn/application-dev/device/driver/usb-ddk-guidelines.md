@@ -8,13 +8,13 @@
 
 ## USB DDK简介
 
-UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开发套件，支持开发者基于用户态，在应用层开发USB设备驱动。提供了一系列主机侧访问设备的接口，包括主机侧打开和关闭接口、管道同步读写通信、控制传输、中断传输等。
+USB DDK（USB Driver Development Kit）是为开发者提供的USB驱动程序开发套件，支持开发者基于用户态，在应用层开发USB设备驱动。提供了一系列主机侧访问设备的接口，包括主机侧打开和关闭接口、管道同步读写通信、控制传输、中断传输等。
 
-凡是采用USB总线，通过USB协议传输数据的设备都可以使用UsbDdk开发设备驱动。特别是内核标准驱动不支持的扩展外设，可以通过UsbDdk开发的扩展外设驱动应用实现其独特的设备能力。
+凡是采用USB总线，通过USB协议传输数据的设备都可以使用USB DDK开发设备驱动。特别是内核标准驱动不支持的扩展外设，可以通过USB DDK开发的扩展外设驱动应用实现其独特的设备能力。
 
 ### 基本概念
 
-在进行UsbDdk开发前，开发者应了解以下基本概念：
+在进行USB DDK开发前，开发者应了解以下基本概念：
 
 - **USB**
 
@@ -26,19 +26,19 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 
 ### 实现原理
 
-非标外设应用通过扩展外设管理服务获取USB设备的ID，通过RPC将ID和要操作的动作下发给USB驱动应用。USB驱动应用通过调用UsbDdk接口，可获取设备描述符与配置描述符，以及发送控制传输和中断传输等请求，DDK接口通过HDI（Hardware Device Interface，硬件设备接口）服务将指令下发至内核驱动，内核驱动使用指令与设备通信。
+非标外设应用通过扩展外设管理服务获取USB设备的ID，通过RPC将ID和要操作的动作下发给USB驱动应用。USB驱动应用通过调用USB DDK接口，可获取设备描述符与配置描述符，以及发送控制传输和中断传输等请求，DDK接口通过HDI（Hardware Device Interface，硬件设备接口）服务将指令下发至内核驱动，内核驱动使用指令与设备通信。
 
-**图1** UsbDdk调用原理
+**图1** USB DDK调用原理
 
 ![USB_DDK原理图](figures/ddk-schematic-diagram.png)
 
 ## 约束与限制
 
-- UsbDdk开放API支持USB接口非标外设扩展驱动开发场景。
+- USB DDK开放API支持USB接口非标外设扩展驱动开发场景。
 
-- UsbDdk开放API仅允许在DriverExtensionAbility生命周期内使用。
+- USB DDK开放API仅允许在DriverExtensionAbility生命周期内使用。
 
-- 使用UsbDdk开放API需要在module.json5中声明匹配的ACL权限，例如ohos.permission.ACCESS_DDK_USB。
+- 使用USB DDK开放API需要在module.json5中声明匹配的ACL权限，例如ohos.permission.ACCESS_DDK_USB。
 
 ## 环境搭建
 
@@ -69,8 +69,8 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 | int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices) | 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。获取到的USB设备ID，已通过驱动配置信息中的vid进行筛选过滤。 |
 | int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequestSetup *setupPacket, uint8_t *data, uint32_t timeout) | 执行USB控制传输，该接口为同步接口。 |
 | int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub) | 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。 |
-| UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t \*\*buffer) | 创建设备内存缓冲区。为避免资源泄漏，请在缓冲区使用完成后调用OH_Usb_DestroyDeviceMemBuffer()销毁缓冲区。 |
-| UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t \*\*buffer) | 销毁设备内存缓冲区。为防止资源泄漏，请在使用完成后及时销毁缓冲区。 |
+| UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t \*\*buffer) | 创建设备内存缓冲区。**注意**：为避免资源泄漏，请在缓冲区使用完成后调用OH_Usb_DestroyDeviceMemBuffer()销毁缓冲区。 |
+| UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t \*\*buffer) | 销毁通过OH_Usb_CreateDeviceMemBuffer()创建的设备内存缓冲区。**注意**：为防止资源泄漏，请在使用完成后及时销毁。 |
 | UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t \*transferredLength) | 发送管道写请求。该接口为同步接口，适用于中断传输和批量传输。 |
 | UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t readLength, uint32_t \*transferredLength) | 发送管道读请求。该接口为同步接口，适用于中断传输和批量传输。 |
 
@@ -83,7 +83,7 @@ UsbDdk（USB Driver Development Kit）是为开发者提供的USB驱动程序开
 
 ### 开发步骤
 
-以下步骤描述了如何使用 **UsbDdk**开发USB驱动，整体开发流程如下表所示：
+以下步骤描述了如何使用 **USB DDK**开发USB驱动，整体开发流程如下表所示：
 
 | 阶段 | 涉及步骤 | 说明 |
 | -------- | -------- | -------- |
@@ -201,7 +201,7 @@ libusb_ndk.z.so
     struct UsbControlRequestSetup strDescSetup;
     strDescSetup.bmRequestType = 0x21;
     strDescSetup.bRequest = 0x09;
-    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // desc Index
+    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // Report Type和Report ID
     strDescSetup.wIndex = 0x0;
     strDescSetup.wLength = 0x02;
     uint8_t data[128] = {0x02, 0x02};
