@@ -4391,7 +4391,7 @@ try {
 
 removeNotification(hashcode: string): void
 
-清除单条通知。[SlotType.LIVE_VIEW](./js-apis-enterprise-common.md#slottype)（系统实况窗）类型的通知、企业设备管理服务发布的通知不会被清除。
+清除单条通知。[NotificationType.LIVE_VIEW](./js-apis-enterprise-common.md#notificationtype)（系统实况窗）类型的通知、企业设备管理服务发布的通知不会被清除。
 
 **起始版本：** 26.1.0
 

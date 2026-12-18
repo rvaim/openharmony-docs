@@ -191,7 +191,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | UP   | 0    | 网络接口已启动且处于活动状态。 |
 | DOWN | 1    | 网络接口已关闭且处于非活动状态。 |
 
-## SlotType
+## NotificationType
 
 通知类型的枚举。
 
@@ -222,7 +222,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | bundleName       | string                                | 否   | 否   | 通知归属应用的包名。                                         |
 | appIndex         | number                                | 否   | 否   | 应用分身索引。取值应大于等于0。                            |
 | appName          | string                                | 否   | 否   | 应用名称。                                                   |
-| slotType         | [SlotType](#slottype)                 | 否   | 否   | 通知类型。                                                   |
+| notificationType | [NotificationType](#notificationtype) | 否   | 否   | 通知类型。                                                   |
 
 ## QueryPolicy
 
