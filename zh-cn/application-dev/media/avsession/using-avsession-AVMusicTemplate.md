@@ -329,7 +329,7 @@ status: active
    }
    ```
 
-## 相关主题推荐
+## 相关资源
 
 - [AVSession Kit简介](avsession-overview.md)
 - [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

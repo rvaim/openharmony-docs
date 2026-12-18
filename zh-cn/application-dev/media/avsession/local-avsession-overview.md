@@ -104,7 +104,7 @@ async function createController() {
 
 更多关于AVSessionManager的方法，请参考API文档：[模块描述](../../reference/apis-avsession-kit/arkts-apis-avsession.md)。
 
-## 相关主题推荐
+## 相关资源
 
 - [AVSession Kit简介](avsession-overview.md)
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)

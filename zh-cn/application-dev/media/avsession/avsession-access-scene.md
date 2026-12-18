@@ -937,7 +937,7 @@ struct Index {
 
 <!--RP2--><!--RP2End-->
 
-## 相关主题推荐
+## 相关资源
 
 - [后台播放](avsession-background-scene.md)
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)
