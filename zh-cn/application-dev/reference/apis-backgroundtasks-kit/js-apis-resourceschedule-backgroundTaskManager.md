@@ -2078,7 +2078,7 @@ export default class EntryAbility extends UIAbility {
 
 checkSpecialScenarioAuth(context: Context): Promise&lt;UserAuthResult&gt;
 
-查询用户是否授权能在后台长时间运行。使用Promise异步回调。
+查询用户是否授权能在后台长时间运行。使用Promise异步回调。仅适用于特殊场景类型[MODE_SPECIAL_SCENARIO_PROCESSING](#backgroundtaskmode21)的长时任务。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
