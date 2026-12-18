@@ -20,7 +20,7 @@ status: active
 
 ## 解码支持的图片格式
 
-当前支持的图片文件格式包括JPEG、PNG、GIF、WebP、BMP、SVG、ICO、DNG、HEIC、TIFF<sup>23+</sup>、HEIFS<sup>23+</sup>、WBMP<sup>23+</sup>。
+当前支持的图片文件格式包括JPEG、PNG、GIF、WebP、BMP、SVG、ICO、DNG、HEIC<sup>12+</sup>、TIFF<sup>23+</sup>、HEIFS<sup>23+</sup>、WBMP<sup>23+</sup>。
 
 从API版本26.0.0开始，增加支持AVIF、AVIS格式。
 
