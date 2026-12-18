@@ -490,7 +490,7 @@ addDLPLinkFile(linkFileName: string): Promise&lt;void&gt;
 
 在FUSE文件系统（Filesystem in Userspace）添加link文件。FUSE是一种用户空间文件系统框架，允许在用户空间实现自定义文件系统逻辑。link文件是FUSE中映射到DLP密文的虚拟文件，对该文件的读写操作会同步到实际DLP文件。使用Promise异步回调。
 
-在调用[addDLPLinkFile()](#addDLPLinkFile)后需要调用[deleteDLPLinkFile()](#deletedlplinkfile)移除DLP link文件。
+在调用[addDLPLinkFile()](#adddlplinkfile)后需要调用[deleteDLPLinkFile()](#deletedlplinkfile)移除DLP link文件。
 
 DLP应用需要通过标准文件接口访问加密文件内容时，先添加link文件将DLP文件映射为虚拟明文文件，应用可像操作普通文件一样读写该link文件。
 
