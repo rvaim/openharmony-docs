@@ -727,7 +727,7 @@ let wantTemp: Want = {
 
 try {
   let res: Array<Want> = applicationManager.getAutoStartApps(wantTemp);
-  console.info(`Succeeded in adding auto start apps: ${JSON.stringify(res)}`);
+  console.info(`Succeeded in getting auto start apps: ${JSON.stringify(res)}`);
 } catch (err) {
   console.error(`Failed to auto start apps. Code: ${err.code}, message: ${err.message}`);
 }
@@ -795,7 +795,7 @@ import { Want } from '@kit.AbilityKit';
 try {
   // 参数需根据实际情况进行替换
   let res: Array<Want> = applicationManager.getAutoStartApps(null);
-  console.info(`Succeeded in adding auto start apps: ${JSON.stringify(res)}`);
+  console.info(`Succeeded in getting auto start apps: ${JSON.stringify(res)}`);
 } catch(err) {
   console.error(`Failed to auto start apps. Code: ${err.code}, message: ${err.message}`);
 }
