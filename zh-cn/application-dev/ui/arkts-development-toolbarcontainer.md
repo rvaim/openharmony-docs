@@ -1144,7 +1144,7 @@ Scroll(this.scroller) {
 
 > **说明：**
 >
-> - [hideOffsetThreshold](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarscrollcontroller)默认56vp，滚动超过该阈值才触发隐藏/显示。
+> - [ToolBarScrollController](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarContainer.md#toolbarscrollcontroller)的hideOffsetThreshold默认56vp，滚动超过该阈值才触发隐藏/显示。
 > - SCROLL_UP_WITHMINI和SCROLL_DOWN_WITHMINI模式下，最小化悬浮球也会跟随隐藏。
 > - 如只需命令式显隐，不需要跟随滚动，可直接使用ToolBarHideController的hide()和show()方法。
 
