@@ -1137,7 +1137,7 @@ imageSmoothingEnabled为true时，用于设置图像平滑度，此属性为只�
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---------- | -------------- | ---------------------------------------- |
-| imageSmoothingQuality | [ImageSmoothingQuality](#imagesmoothingquality) | 否 | 否 | 图像平滑度。<br/>默认值："low" |
+| imageSmoothingQuality | [ImageSmoothingQuality](#imagesmoothingquality-1) | 否 | 否 | 图像平滑度。<br/>默认值："low" |
 
 **示例：**
 

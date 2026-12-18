@@ -1,10 +1,11 @@
 # checkbox.h
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-16T08:40:04.803Z pushedAt=2026-12-17T02:28:23.372Z nl=1 -->
 
 ## Overview
 
@@ -48,3 +49,5 @@ Enumerates the shapes of the **Checkbox** component.
 | -- | -- |
 | ArkUI_CHECKBOX_SHAPE_CIRCLE = 0 | Circle.|
 | ArkUI_CHECKBOX_SHAPE_ROUNDED_SQUARE = 1 | Rounded square.|
+
+

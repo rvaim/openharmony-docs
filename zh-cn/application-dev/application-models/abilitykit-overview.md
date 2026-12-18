@@ -35,6 +35,8 @@ Ability Kit（程序框架服务）提供了应用程序开发和运行的应用
 - 提供多包机制、共享包、应用信息配置等能力，详见[应用程序包概述](../quick-start/application-package-overview.md)。
 - 提供应用快捷方式能力，详见[快捷方式](../quick-start/typical-scenario-configuration.md)。
 - 提供程序访问控制能力，详见[访问控制概述](../security/AccessToken/access-token-overview.md)。
+- 提供模块化对象能力，详见[模块化对象模型概述 (C/C++)](./modular-object-extension-overview.md)。
+- 提供开机自启动服务能力，详见[基于LaunchService的启动服务概述](./launch-service-overview.md)。
 <!--RP1-->
 <!--RP1End-->
 

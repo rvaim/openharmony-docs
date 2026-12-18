@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b624ad84978226f7613c417ef899bd55e420e452 translatedAt=2026-10-29T12:21:45.502Z pushedAt=2026-10-30T07:26:21.060Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8b681e99164dad8c628cf747150cb98724f64f25 translatedAt=2026-12-15T01:18:16.366Z pushedAt=2026-12-18T01:53:28.907Z nl=1 -->
 
 > **NOTE**
 >
@@ -20,7 +20,7 @@ Service stopped.
 
 **Description**
 
-The Bluetooth service is stopped, and the APIs related to the Bluetooth service cannot be called.
+The Bluetooth service is stopped, and the APIs related to the Bluetooth service cannot be called. 
 
 **Possible Causes**
 
@@ -200,7 +200,7 @@ A new call of an asynchronous API is permitted only after the callback or promis
 
 **Error Message**
 
-The user does not respond.
+The user did not respond.
 
 **Description**
 
@@ -218,7 +218,7 @@ Perform the preprocessing operation again.
 
 **Error Message**
 
-User refuse the action.
+The user refused the action.
 
 **Description**
 
@@ -288,6 +288,43 @@ When **connection.getBleMacByBrMac** is called to query the BLE address based on
 
 1. Confirm that the actual BR address of the paired peer device is input.
 2. Confirm that the peer device is a dual-mode device that supports BLE.<!--DelEnd-->
+
+## 2900018 Pairing Initiated by Another Application
+
+**Error Message**
+
+The pairing is initiated by another application and cannot be cancelled.
+
+**Description**
+
+The current application attempts to cancel a device that is not paired by this application.
+
+**Possible Causes**
+
+The pairing is initiated by another application, and the current application does not have the permission to cancel it.
+
+**Solution**
+
+Only the pairing initiated by this application can be cancelled. To cancel the pairing initiated by another application, execute the cancellation operation from the application that initiated the pairing.
+
+## 2900019 Device Not in Pairing State
+
+**Error Message**
+
+The device is not in the pairing state.
+
+**Description**
+
+The peer device is not currently in the pairing state.
+
+**Possible Causes**
+
+1. The pairing process is complete or has been canceled.
+2. The peer device has not initiated or accepted pairing.
+
+**Solution**
+
+After confirming that the peer device is in the pairing process, call the cancel pairing API again.
 
 ## 2900099
 
