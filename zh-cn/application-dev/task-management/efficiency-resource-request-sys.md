@@ -23,14 +23,12 @@
   {
       "install_list": [
           {
-              "bundleName": "com.ohos.devicetest", // 替换为应用实际包名
-              "app_signature": ["8E93863FC32EE238060BF69A9B37E2608FFFB21F93C862DD511CBAC9F30024B5"], // 替换为应用实际签名
+              "bundleName": "com.ohos.devicetest",
+              "app_signature": ["8E93863FC32EE238060BF69A9B37E2608FFFB21F93C862DD511CBAC9F30024B5"],
               "resourcesApply": [
-                  0 // 以实际申请的能效资源类型为准
+                  0
               ]
-              // 其他如associatedWakeUp等设置
           }
-          // 其余应用包名
       ]
   }
   ```
