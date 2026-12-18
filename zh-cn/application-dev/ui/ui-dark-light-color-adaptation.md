@@ -15,7 +15,7 @@
 [应用主动设置深浅色模式](#应用主动设置深浅色模式)
 
 ## 应用跟随系统的深浅色模式
-
+<!--RP2-->
 1. 颜色适配。
 
    - 自定义资源实现
@@ -62,7 +62,8 @@
      Text('使用系统定义配色')
        .fontColor($r('sys.color.ohos_id_color_text_primary'))
      ```
-
+<!--RP2End-->
+<!--RP3-->
 2. 图片资源适配。
 
     采用资源限定词目录的方式。参照颜色适配的方法，需要将深色模式下对应的同名图片放到dark/media目录下，再通过[$r](../reference/apis-arkui/js-apis-arkui-resource.md#r)的方式加载图片资源的key值，系统做深浅色模式切换时，会自动加载对应资源文件中的value值。
@@ -74,7 +75,7 @@
       .width(50)
       .fillColor($r('sys.color.ohos_id_color_text_primary'))
     ```
-
+<!--RP3End-->
 3. Web组件适配。
 
     Web组件支持对前端页面进行深色模式配置，可参考[Web组件深色模式](../web/web-set-dark-mode.md)进行相关配置。
@@ -182,6 +183,8 @@
     通过[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)可以设置三种[颜色模式](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明)，分别为：跟随系统深浅色模式、固定使用浅色模式和固定使用深色模式。
 
     在WithTheme作用范围内，组件的样式资源值将依据指定模式，读取对应的深浅色模式系统和应用资源值。这表明，在WithTheme作用范围内，组件的配色将根据指定的深浅模式进行调整。详情请参阅[设置应用页面局部深浅色](./theme-skinning.md#设置应用页面局部深浅色)。
+
+<!--RP4--><!--RP4End-->
 
 ## 应用主动设置深浅色模式
 
