@@ -137,6 +137,15 @@ bool EGLCore::PrepareNativeBuffer() {
 // 使用完成后调用如下函数进行销毁
 OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 ```
+
+**eglPresentationTimeANDROID**
+
+eglPresentationTimeANDROID用于设置帧的期望上屏时间。该接口在OpenHarmony下的实现与Android原生实现存在差异，调用时机需要特别注意。
+
+Android原生实现中，该接口设置的期望上屏时间保存在EGL surface上，随下一次eglSwapBuffers提交的缓冲区一起上屏，因此在该帧绘制完成之后、eglSwapBuffers调用之前设置即可。
+
+OpenHarmony中，该接口通过[OH_NativeWindow_NativeWindowHandleOpt](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#oh_nativewindow_nativewindowhandleopt)设置本地窗口的缓冲区操作[SET_UI_TIMESTAMP](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#nativewindowoperation)。设置的时间戳先记录在本地窗口上，并在该帧缓冲区经[OH_NativeWindow_NativeWindowRequestBuffer](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#oh_nativewindow_nativewindowrequestbuffer)申请出来时固化到该缓冲区上，随后随[OH_NativeWindow_NativeWindowFlushBuffer](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#oh_nativewindow_nativewindowflushbuffer)提交缓冲区一起上屏。因此本接口必须在本帧缓冲区被申请之前调用，即需要在该帧第一次调用eglQuerySurface、glClear以及任意glDraw开头的绘制接口之前调用本接口，否则设置的时间戳只会作用于下一帧的缓冲区。
+
 ## 支持的接口说明
 
 OpenHarmony目前支持EGL部分接口，支持的接口会随着版本演进，持续更新。
