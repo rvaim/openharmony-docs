@@ -171,7 +171,7 @@ int DependenceCExec()
 
 > **说明：**
 >
-> `ffrt_submit_h_f`和`ffrt_submit_f`接口可以接收裸函数指针任务作为参数，如果任务存在前后处理可以参见[ffrt_alloc_auto_managed_function_storage_base](ffrt-api-guideline-c.md#ffrt_alloc_auto_managed_function_storage_base)函数查看如何构造任务结构体。
+> `ffrt_submit_h_f()`和`ffrt_submit_f()`接口可以接收裸函数指针任务作为参数，如果任务存在前后处理可以参见[ffrt_alloc_auto_managed_function_storage_base()](../reference/apis-ffrt-kit/capi-task-h.md#ffrt_alloc_auto_managed_function_storage_base)函数查看如何构造任务结构体。
 
 ## 示例：斐波那契数列
 
@@ -257,7 +257,7 @@ Fibonacci(5) is 5
 
 > **说明：**
 >
-> `ffrt_submit_f`接口可以接收裸函数指针任务作为参数，如果任务存在前后处理可以参见[ffrt_alloc_auto_managed_function_storage_base](ffrt-api-guideline-c.md#ffrt_alloc_auto_managed_function_storage_base)函数查看如何构造任务结构体。
+> `ffrt_submit_f()`接口可以接收裸函数指针任务作为参数，如果任务存在前后处理可以参见[ffrt_alloc_auto_managed_function_storage_base()](../reference/apis-ffrt-kit/capi-task-h.md#ffrt_alloc_auto_managed_function_storage_base)函数查看如何构造任务结构体。
 
 各个任务在FFRT内部形成了一棵调用树：
 
@@ -280,6 +280,6 @@ Fibonacci(5) is 5
 
 ## 约束限制
 
-- 使用`ffrt_submit_base`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过8个。
-- 使用`ffrt_submit_h_base`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过7个。
+- 使用`ffrt_submit_base()`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过8个。
+- 使用`ffrt_submit_h_base()`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过7个。
 - 当参数同时作为输入依赖和输出依赖时，统计依赖数量时只统计一次，如输入依赖是`{&x}`，输出依赖也是`{&x}`，实际依赖的数量是1。

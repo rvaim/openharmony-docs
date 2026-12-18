@@ -138,7 +138,7 @@ int ConcurrentQueueCExec()
 
 > **说明：**
 >
-> `ffrt_queue_submit_h_f`接口可以接收裸函数指针任务作为参数，如果任务存在前后处理可以参见[ffrt_alloc_auto_managed_function_storage_base](ffrt-api-guideline-c.md#ffrt_alloc_auto_managed_function_storage_base)函数查看如何构造任务结构体。
+> `ffrt_queue_submit_h_f()`接口可以接收裸函数指针任务作为参数，如果任务存在前后处理可以参见[ffrt_alloc_auto_managed_function_storage_base()](../reference/apis-ffrt-kit/capi-task-h.md#ffrt_alloc_auto_managed_function_storage_base)函数查看如何构造任务结构体。
 
 ## 接口说明
 
@@ -159,6 +159,6 @@ int ConcurrentQueueCExec()
 
 ## 约束限制
 
-1. `ffrt_queue_attr_t`必须先调用`ffrt_queue_attr_init`初始化后再设置/获取属性，不再使用后需要显式调用`ffrt_queue_attr_destroy`释放资源。
-2. `ffrt_queue_t`必须在进程退出前显式调用`ffrt_queue_destroy`释放资源。
+1. `ffrt_queue_attr_t`必须先调用`ffrt_queue_attr_init()`初始化后再设置/获取属性，不再使用后需要显式调用`ffrt_queue_attr_destroy()`释放资源。
+2. `ffrt_queue_t`必须在进程退出前显式调用`ffrt_queue_destroy()`释放资源。
 3. 并发队列最大并发度建议控制在合理范围内，配置过大超过Worker线程数没有意义，配置过小可能导致系统资源利用率不足。

@@ -32,8 +32,8 @@ FFRT提供开发者队列级和任务级超时维测机制，用来监控用户�
 
 | C++接口                                                                                                                                   | C接口                                                                                | 描述                   |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------- |
-| [queue_attr::timeout](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-timeout)   | [ffrt_queue_attr_set_timeout](ffrt-api-guideline-c.md#ffrt_queue_attr_t)   | 设置队列超时时间。     |
-| [queue_attr::callback](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-callback) | [ffrt_queue_attr_set_callback](ffrt-api-guideline-c.md#ffrt_queue_attr_t) | 设置队列超时回调函数。 |
+| [queue_attr::timeout](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-timeout)   | [ffrt_queue_attr_set_timeout()](../reference/apis-ffrt-kit/capi-queue-h.md#ffrt_queue_attr_set_timeout)   | 设置队列超时时间。     |
+| [queue_attr::callback](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-callback) | [ffrt_queue_attr_set_callback()](../reference/apis-ffrt-kit/capi-queue-h.md#ffrt_queue_attr_set_callback) | 设置队列超时回调函数。 |
 
 ### 长耗时任务监测
 
@@ -488,8 +488,8 @@ FFRT任务中使用标准库的递归互斥锁可能发生死锁，需要更换�
 
 ### 输入输出依赖数量的限制
 
-- 使用`ffrt_submit_base`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过8个。
-- 使用`ffrt_submit_h_base`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过7个。
+- 使用`ffrt_submit_base()`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过8个。
+- 使用`ffrt_submit_h_base()`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过7个。
 - 参数既作为输入依赖又作为输出依赖的时候，统计依赖数量时只统计一次，如输入依赖是`{&x}`，输出依赖也是`{&x}`，实际依赖的数量是1。
 
 ### 进程或者线程退出时的限制
