@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-网络防火墙模块为应用程序提供防火墙拦截记录的查询能力。防火墙策略配置与管控能力由公开接口提供，参见[js-apis-net-netfirewall.md](js-apis-net-netfirewall.md)
+网络防火墙模块为应用程序提供防火墙拦截记录的查询能力。防火墙策略配置与管控能力由公开接口提供，参见[@ohos.net.netFirewall (网络防火墙](js-apis-net-netfirewall.md)
 
 > **说明：**
 >
