@@ -114,7 +114,7 @@
                pivotY: 0.5
              };
              toWindow?.scale(scaleObj); // 设置缩放参数
-             toWindow?.opacity(1); // 设置不透明度参数
+             toWindow?.opacity(1); // 设置透明度参数
              console.info('animation end');
            });
            console.info('complete transition end');
