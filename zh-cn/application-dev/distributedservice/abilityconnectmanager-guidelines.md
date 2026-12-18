@@ -208,7 +208,7 @@ createSession(): void {
       hilog.error(0x0000, 'testTag', 'connect failed');
     })
   } catch (error) {
-    hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', `${error}`);
+    hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', JSON.stringify(error));
   }
 }
 ```
@@ -253,7 +253,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
   try {
     sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', this.context, peerInfo, options);
   } catch (error) {
-    console.error(TAG + 'createSession failed: ' + error);
+    console.error(TAG + 'createSession failed: ' + JSON.stringify(error));
   }
   return sessionId;
 }
