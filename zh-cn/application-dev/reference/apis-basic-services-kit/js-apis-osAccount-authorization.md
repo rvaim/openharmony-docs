@@ -250,6 +250,7 @@ try {
 | -------------------------------- | --------------------------------------------- | -------------------- |
 | PRIVILEGE_OPERATE_RAW_NET_PACKETS | 'ohos.privilege.operate_raw_net_packets' | 操作原始网络包的特权。 |
 | PRIVILEGE_MONITOR_RAW_USB_PACKETS | 'ohos.privilege.monitor_raw_usb_packets' | 监听USB数据包的特权。 |
+| PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS<sup>26.1.0+</sup> | 'ohos.privilege.monitor_raw_bluetooth_packets' | 监控原始蓝牙报文的特权。 |
 
 ## AuthorizationResultCode
 
