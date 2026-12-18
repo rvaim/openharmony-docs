@@ -34,7 +34,7 @@ voiceButton(options: Optional\<VoiceButtonOptions\>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ----- | ----- | ---- | ---- |
-| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)<[VoiceButtonOptions](ts-text-common-sys.md#voicebuttonoptions23)> | 是  | 语音输入按钮选项，用于配置输入框的语音输入按钮功能。需要启用时，显式将enabled设置为true；需要禁用时，显式将enabled设置为false。传入undefined时不更新当前配置；传入选项对象但未设置enabled时，按false处理。 |
+| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)<[VoiceButtonOptions](ts-text-common-sys.md#voicebuttonoptions23)> | 是  | 语音输入按钮选项，用于配置输入框的语音输入按钮功能。需要启用时，显式将enabled设置为true；需要禁用时，显式将enabled设置为false。传入undefined时，语音输入按钮保持原有的启用或禁用状态；传入选项对象但未设置enabled时，按false处理。 |
 
 **示例：**
 
