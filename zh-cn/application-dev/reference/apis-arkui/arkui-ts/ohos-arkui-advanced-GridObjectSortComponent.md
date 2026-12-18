@@ -1,7 +1,7 @@
 # GridObjectSortComponent
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @rongShao-Z-->
+<!--Owner: @shengu_lancer-->
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
