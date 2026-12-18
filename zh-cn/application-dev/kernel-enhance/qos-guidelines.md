@@ -16,7 +16,7 @@
 
 ### QoS
 
-QoS (quality-of-service)，即服务质量。
+QoS (Quality-of-Service)
 
 ### QoS等级定义
 目前，OpenHarmony系统一共划分了如下6个QoS等级，从上到下与用户交互的关联程度依次递增，适用于多种不同的应用场景及负载特征情况。
@@ -131,7 +131,7 @@ QoS_Level level
 
 **描述**
 
-设置当前任务的QoS等级。开发者可以根据当前任务的重要程度，为其标记不同等级的QoS，从而获得不同的调度优先级。参考[QoS实践指导](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-thread-priority-setting)。
+设置当前任务的QoS等级。开发者可以根据当前任务的重要程度，为其标记不同等级的QoS，从而获得不同的调度优先级。参考[高负载场景线程优先级设置](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-thread-priority-setting)。
 
 **样例**
 ```c++
@@ -168,7 +168,7 @@ int OH_QoS_ResetThreadQoS();
 
 **描述**
 
-取消当前任务设置的QoS等级。参考[QoS实践指导](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-thread-priority-setting)。
+取消当前任务设置的QoS等级。参考[高负载场景线程优先级设置](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-thread-priority-setting)。
 
 **样例**
 ```c++
@@ -207,7 +207,7 @@ QoS_Level *level
 
 **描述**
 
-获取当前任务之前最近一次设置的QoS等级；如果之前未设置任何QoS等级，则返回-1。参考[QoS实践指导](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-thread-priority-setting)。
+获取当前任务之前最近一次设置的QoS等级；如果之前未设置任何QoS等级，则返回-1。参考[高负载场景线程优先级设置](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-thread-priority-setting)。
 
 **样例**
 ```c++
