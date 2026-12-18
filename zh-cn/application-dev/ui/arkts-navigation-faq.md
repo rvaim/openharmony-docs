@@ -303,7 +303,7 @@ struct NavDestinationSystemTransition {
 **解决措施**
 
 1. 必须满足接口的使用条件，详见[使用Navigation实现页面级沉浸式效果](./arkts-navigation-page-level-config.md#设置页面级状态栏样式)。
-2. 建议不要混用Navigation页面级属性接口和window对应全局接口，因为会存在相互覆盖影响的问题。
+2. 建议不要混用Navigation页面级属性接口和window对应全局接口，会存在相互覆盖影响。
 
 ## 设置enableStatusBar()与enableNavigationIndicator()后系统栏显隐未变化
 
@@ -317,15 +317,14 @@ struct NavDestinationSystemTransition {
 2. 在应用非主页面中使用该接口，比如全模态、半模态中。
 3. 在应用非主窗场景中使用该接口，比如子窗中。
 4. 应用处于非全屏窗口状态，比如悬浮小窗状态。
-5. 在UEC提供方中使用该接口。
-6. 对应的Navigation没有占满整个主页面大小，比如设置了'90%'的宽度值。
-7. NavDestination没有占满整个页面大小，比如Navigation设置了Auto模式，但是转到横屏后进入了分栏状态。
+5. 对应的Navigation没有占满整个主页面大小，比如设置了'90%'的宽度值。
+6. NavDestination没有占满整个页面大小，比如Navigation设置了Auto模式，但是转到横屏后进入了分栏状态。
 
 **解决措施**
 
 1. 必须满足生效条件，详见[设置页面级状态栏与导航条显隐](./arkts-navigation-page-level-config.md#设置页面级状态栏与导航条显隐)。
 2. 建议不要把Navigation设置为Auto模式，因为Auto模式时容易因为窗口断点的原因进入分栏状态，从而导致页面级属性无法生效。
-3. 建议不要混用Navigation页面级属性接口和window对应全局接口，因为会存在相互覆盖影响的问题。
+3. 建议不要混用Navigation页面级属性接口和window对应全局接口，会存在相互覆盖影响。
 
 ## preferredOrientation()不生效
 
