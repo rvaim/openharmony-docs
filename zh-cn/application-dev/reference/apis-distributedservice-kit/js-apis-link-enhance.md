@@ -191,7 +191,7 @@ try {
 
 stop():&nbsp;void
 
-使用完服务时，调用`stop`停止服务，停止后可以调用`start`重新开启服务。
+使用完服务时，调用`stop()`停止服务，停止后可以调用`start()`重新开启服务。
 
 **需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
 
