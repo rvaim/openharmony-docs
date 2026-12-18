@@ -80,7 +80,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ### 设置HDR格式输出
 
-从API version 26.1.0开始，支持使用[OH_AVScreenCapture_StrategyForHDRCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforhdrcapture)设置录屏是否以HDR格式输出图像。
+从API版本26.1.0开始，支持使用[OH_AVScreenCapture_StrategyForHDRCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforhdrcapture)设置录屏是否以HDR格式输出图像。
 
 <!-- @[screenCapture_buffer_strategy_HDRCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
