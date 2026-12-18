@@ -55,7 +55,7 @@
     ``` TypeScript
     import { selectionManager, SelectionExtensionContext } from '@kit.BasicServicesKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
-
+    
     export class SelectionModel {
       private selectionInfo: selectionManager.SelectionInfo | undefined;
       private selectionContent: string | undefined;
@@ -63,7 +63,7 @@
       private context: SelectionExtensionContext | undefined;
       private listener: (selectionInfo: selectionManager.SelectionInfo) => void;
       private static instance: SelectionModel | undefined = undefined;
-
+      
       private constructor() {
         this.selectionInfo = undefined;
         this.selectionContent = undefined;
@@ -73,46 +73,46 @@
           hilog.info(0x0000, 'SelectionModel', `Received selection selectionInfo: ${selectionInfo}`);
         }
       }
-
+      
       public static getInstance(): SelectionModel {
         if (SelectionModel.instance == null) {
           SelectionModel.instance = new SelectionModel();
         }
         return SelectionModel.instance;
       }
-
+      
       public getSelectionInfo(): selectionManager.SelectionInfo | undefined {
         return this.selectionInfo;
       }
-
+      
       public setSelectionInfo(selectionInfo: selectionManager.SelectionInfo) {
         this.selectionInfo = selectionInfo;
       }
-
+      
       public getSelectionContent(): string | undefined {
         return this.selectionContent;
       }
-
+      
       public setSelectionContent(selectionContent: string) {
         this.selectionContent = selectionContent;
       }
-
+      
       public getSelectionPanel(): selectionManager.Panel | undefined {
         return this.selectionPanel;
       }
-
+      
       public setSelectionPanel(selectionPanel: selectionManager.Panel | undefined) {
         this.selectionPanel = selectionPanel;
       }
-
+      
       public getContext(): SelectionExtensionContext | undefined {
         return this.context;
       }
-
+      
       public setContext(context: SelectionExtensionContext) {
         this.context = context;
       }
-
+      
       public registerListener(listener: (selectionInfo: selectionManager.SelectionInfo) => void) {
         this.listener = listener;
       }
@@ -169,12 +169,12 @@
     import { Want } from '@kit.AbilityKit';
     import { rpc } from '@kit.IPCKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
-
+    
     class SelectionAbilityStub extends rpc.RemoteObject {
       constructor(des: string) {
         super(des);
       }
-
+      
       onRemoteMessageRequest(
         code: number,
         data: rpc.MessageSequence,
@@ -184,10 +184,10 @@
         return true;
       }
     }
-
+    
     class SelectionExtAbility extends SelectionExtensionAbility {
       private panel_: selectionManager.Panel | undefined = undefined;
-
+      
       onConnect(want: Want): rpc.RemoteObject {
         try {
           SelectionModel.getInstance().setContext(this.context);
@@ -202,7 +202,7 @@
         }
         return new SelectionAbilityStub('remote');
       }
-
+      
       onDisconnect(): void {
         if (this.panel_) {
           try {
@@ -212,7 +212,7 @@
           }
         }
       }
-
+      
       async createSelectionPanel() {
         let panelInfo: PanelInfo = {
           panelType: PanelType.MENU_PANEL,
@@ -241,7 +241,7 @@
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to createPanel, error: ${JSON.stringify(error)}`);
         }
       }
-
+      
       async onSelected(info: selectionManager.SelectionInfo) {
         SelectionModel.getInstance().setSelectionInfo(info);
         try {
@@ -262,7 +262,7 @@
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to move, error: ${JSON.stringify(error)}`);
           return;
         }
-
+        
         try {
           await this.panel_.show()    // 显示弹窗
           hilog.info(0x0000, 'SelectionExtensionAbility', 'Show succeed.');
@@ -284,7 +284,7 @@
     import { selectionManager, PanelInfo, BusinessError, PanelType, SelectionExtensionContext } from '@kit.BasicServicesKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
     import { Want } from '@kit.AbilityKit';
-
+    
     @Entry
     @Component
     struct MenuPanel {
