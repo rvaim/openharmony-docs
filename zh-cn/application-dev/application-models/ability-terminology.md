@@ -9,7 +9,7 @@
 
 ## A
 
-### AbilityStage
+### AbilityStage；组件管理器
 
 [AbilityStage](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md)是一个[Module](../quick-start/application-package-overview.md#应用的多module设计机制)级别的组件管理器。
 
