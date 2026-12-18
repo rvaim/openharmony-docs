@@ -1623,7 +1623,7 @@ screen.stopExpand(expandScreenIds).then(() => {
 | surfaceId | string   | 否   | 否   | 指定虚拟屏幕的surfaceId。        |
 | supportsFocus<sup>22+</sup> | boolean | 否 | 是  | 指定虚拟屏幕是否可获得焦点。true表示可获焦，false表示不可获焦，默认值为true。 |
 | userId<sup>24+</sup> | number | 否 | 是  | 指定虚拟屏幕的用户ID，该参数为整数。默认值为-1。<br>**设备行为差异：** 该参数仅在Car设备中生效，其他设备不生效也不报错。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| isSecurity | boolean | 否 | 是  | 指定虚拟屏幕是否为安全虚拟屏幕，true表示安全虚拟屏幕，false表示非安全虚拟屏幕。默认值为true。安全虚拟屏幕不渲染隐私窗口（禁止截屏、录制的窗口）的内容，可防止敏感信息通过虚拟屏幕泄露；非安全虚拟屏幕正常渲染隐私窗口的内容，仅适用于输出消费端完全可信的场景。<br>**设备行为差异：** 该参数仅在Car设备中生效，其他设备不生效也不报错。<br>**系统能力：** SystemCapability.WindowManager.WindowManager.Core <br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| isSecurity | boolean | 否 | 是  | 指定虚拟屏幕是否为安全虚拟屏幕，true表示安全虚拟屏幕，false表示非安全虚拟屏幕。默认值为true。安全虚拟屏幕不渲染隐私窗口（禁止截屏、录制的窗口）的内容，可防止敏感信息通过虚拟屏幕泄露；非安全虚拟屏幕正常渲染隐私窗口的内容，仅适用于输出消费端完全可信的场景。<br>**设备行为差异：** 该参数仅在并发多用户场景下使用。<br>**系统能力：** SystemCapability.WindowManager.WindowManager.Core <br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## Screen
 
