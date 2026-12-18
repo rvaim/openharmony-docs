@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块对应操作系统内置VPN功能。公开接口主要提供LinkAddress、RouteInfo、AbilityContext等类型定义：VPN连接管理接口（createVpnConnection、VpnConnection等）为系统接口，参见[js-apis-net-vpn-sys.md](js-apis-net-vpn-sys.md)。
+本模块对应操作系统内置VPN功能。公开接口主要提供LinkAddress、RouteInfo、AbilityContext等类型定义：VPN连接管理接口（createVpnConnection、VpnConnection等）为系统接口，参见[@ohos.net.vpn (VPN 管理)（系统接口）](js-apis-net-vpn-sys.md)。
 
 > **说明：**
 > 
