@@ -1327,7 +1327,7 @@ ffrt_queue_t ffrt_get_current_queue();
 
 描述
 
-- 此接口已于API 18版本后废弃，不建议继续使用。
+- 此接口从API version 18开始废弃，不建议继续使用。
 - 获取ArkTS Worker线程队列，用于FFRT线程与ArkTS Worker线程通信。
 
 **样例**
@@ -1680,7 +1680,7 @@ int ffrt_rwlock_destroy(ffrt_rwlock_t* rwlock);
 - 该接口支持在FFRT任务内部调用，也支持在FFRT任务外部调用。
 - 该接口能够避免pthread传统的`pthread_rwlock_t`在ffrt使用场景下睡眠不释放线程的问题，在使用得当的条件下将会有更好的性能。
 - C API中的`ffrt_rwlock_t`需要用户调用`ffrt_rwlock_init`和`ffrt_rwlock_destroy`显式创建和销毁，否则其行为是未定义的。
-- C API中的`ffrt_rwlockattr_t`需要用户调用`ffrt_rwlock_init`时此参数传参必须为空指针。
+- C API中，当前`ffrt_rwlock_init`的`attr`参数仅支持默认模式，调用时必须传空指针。
 - C API中的`ffrt_rwlock_t`对象的置空和销毁由用户完成，对同一个`ffrt_rwlock_t`仅能调用一次`ffrt_rwlock_destroy`，重复对同一个`ffrt_rwlock_t`调用`ffrt_rwlock_destroy`，其行为是未定义的。
 - 在`ffrt_rwlock_destroy`之后再对`ffrt_rwlock_t`进行访问，其行为是未定义的。
 
@@ -2038,7 +2038,7 @@ FFRT_C_API int ffrt_cond_timedwait(ffrt_cond_t* cond, ffrt_mutex_t* mutex, const
 描述
 
 - 该方法用于在条件变量上等待，直到指定的超时时间到达。
-- 与`ffrt_cond_wait`不同，`ffrt_cond_timedwait`方法允许任务在条件变量上等待一段时间，如果在指定时间内没有收到通知，任务将被唤醒该函数返回。
+- 与`ffrt_cond_wait`不同，`ffrt_cond_timedwait`方法允许任务在条件变量上等待一段时间，如果在指定时间内没有收到通知，任务将被唤醒，该函数返回。
 
 **样例**
 
@@ -2592,7 +2592,7 @@ FFRT_C_API int ffrt_loop_timer_stop(ffrt_loop_t loop, ffrt_timer_t handle);
         ffrt_timer_t timeHandle = ffrt_loop_timer_start(loop, timeout1, data, cb, false);
 
         // 向loop注册一个fd监听
-        int ret = ffrt_loop_epoll_ctl(loop, EPOLL_CTL_ADD, testFd, EPOLLIN, (void*)(&testData), testCallBack);
+        ret = ffrt_loop_epoll_ctl(loop, EPOLL_CTL_ADD, testFd, EPOLLIN, (void*)(&testData), testCallBack);
         if (ret == 0) {
             printf("ffrt_loop_epoll_ctl执行成功。\n");
         }

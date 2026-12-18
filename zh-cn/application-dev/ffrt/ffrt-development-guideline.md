@@ -611,7 +611,7 @@ FFRT C API已集成在NDK中，在DevEco Studio中可以直接使用对应的接
 
 ### 使用FFRT C++ API
 
-FFRT的部署依赖FFRT动态库`libffrt.so`和一组头文件，其中动态库仅导出C接口，C++接口调用C接口，并基于头文件的方式将API中的C++元素编译到用户的动态库中，从而保证了ABI兼容性。
+FFRT的部署依赖FFRT动态库`libffrt.so`（应用开发链接时使用的库名为`libffrt.z.so`）和一组头文件，其中动态库仅导出C接口，C++接口调用C接口，并基于头文件的方式将API中的C++元素编译到用户的动态库中，从而保证了ABI兼容性。
 
 ![image](figures/ffrt_figure7.png)
 

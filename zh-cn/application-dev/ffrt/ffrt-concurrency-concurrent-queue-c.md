@@ -109,7 +109,6 @@ int ConcurrentQueueCExec()
 {
     ffrt_queue_t bank = CreateBankSystem("Bank", BANK_CONCURRENCY);
     if (!bank) {
-        printf("create bank system failed\n");
         OH_LOG_ERROR(LOG_APP, "create bank system failed");
         return -1;
     }
