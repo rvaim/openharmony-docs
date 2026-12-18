@@ -390,14 +390,14 @@
     @Component
     struct MainPanel {
       @State message: string = 'MainPanel';
-
+    
       aboutToAppear(): void {
         let content: string | undefined = SelectionModel.getInstance().getSelectionContent();
         if (content !== undefined) {
           this.message = content;
         }
       }
-
+    
       build() {
         RelativeContainer() {
           Text(this.message)
