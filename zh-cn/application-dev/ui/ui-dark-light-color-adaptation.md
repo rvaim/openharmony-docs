@@ -1,7 +1,7 @@
 # 应用深浅色适配
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @fangzhiyuan1-->
+<!--Owner: @Hu_ZeQi-->
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
