@@ -89,10 +89,10 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
 1. 使用WebGL进行2D渲染前，首先需要一个Canvas元素。以下示例创建了一个Canvas元素并设置一个onclick事件处理程序来初始化WebGL上下文。
  
    ```hml
-    <div class="container">
-        <canvas ref="canvas1" style="width : 400px; height : 400px; background-color : lightyellow;"></canvas>
-        <button class="btn-button" onclick="main">初始化WebGL</button>
-    </div>
+   <div class="container">
+       <canvas ref="canvas1" style="width : 400px; height : 400px; background-color : lightyellow;"></canvas>
+       <button class="btn-button" value="初始化WebGL" onclick="main"></button>
+   </div>
    ```
 
 2. 设置WebGL的上下文。
@@ -137,7 +137,7 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
        void main() {
          gl_Position = uProjectionMatrix * uModelViewMatrix * aVertexPosition;
        }
-     `;
+   `;
    ```
 
 4. 定义片段着色器。
@@ -149,7 +149,7 @@ WebGL的全称为Web Graphics Library（网页图形库），主要用于交互�
        void main() {
          gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);
        }
-    `;
+   `;
    ```
 5. 将着色器传递给WebGL。
 
