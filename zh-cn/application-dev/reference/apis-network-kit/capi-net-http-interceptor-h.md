@@ -261,7 +261,7 @@ int32_t OH_Http_GetResponseConnectionExtraInfo(
 - 该接口仅支持在响应阶段（OH_STAGE_RESPONSE）拦截器回调中调用，且`response`必须为回调传入的响应指针。`response`由Network Kit持有，仅在回调函数内部有效，回调返回后失效，调用方不得释放。
 - 调用前无需初始化`info`，调用成功时会填充各字段；调用失败时`info`保持不变。
 - 该接口只能在拦截器处理函数回调所在线程内同步调用，在回调内另起新线程或异步调用该接口会导致入参`response`指针为空，返回401错误码。
-- 对于明文HTTP连接，`info`中的`tlsVersion`字段为[OH_NETSTACK_TLS_VERSION_DEFAULT](capi-net-http-interceptor-type-h.md#oh_netstack_tlsversion)，`cipherSuite`字段为空字符串。
+- 对于明文HTTP连接，`info`中的`tlsVersion`字段为[OH_HTTP_TLS_VERSION_DEFAULT](capi-net-http-interceptor-type-h.md#oh_http_tlsversion)，`cipherSuite`字段为空字符串。
 
 **系统能力：** SystemCapability.Communication.NetStack
 

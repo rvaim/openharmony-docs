@@ -511,7 +511,7 @@ getAllTxBytes(): Promise\<number>
 **返回值：**
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise\<number> | Promise对象，返回所有网卡实时上行流量（单位：字节）。 |
+| Promise\<number> | Promise对象，返回所有网卡从最近一次开机开始到现在的上行流量总和（单位：字节）。 |
 
 **错误码：**
 

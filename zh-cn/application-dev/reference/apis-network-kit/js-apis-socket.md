@@ -1008,7 +1008,7 @@ udp.off('error');
 
 | 名称   | 类型                                           | 只读 | 可选 |说明                    |
 | -------- | ---------------------------------------------- | ---- | --- | ---------------------- |
-| address<sup>11+</sup> | string | 否   | 否   | IP地址。                                           |
+| address | string | 否   | 否   | IP地址。                                           |
 | port    | number | 否   | 否   | 端口号 ，范围0~65535。如果不指定系统随机分配端口。           |
 | family  | number | 否   | 否  | 网络协议类型，可选类型：<br />- 1：IPv4。默认为1。<br />- 2：IPv6。地址为IPv6类型，该字段必须被显式指定为2。<br />- 3：Domain（从API version 18开始支持）。地址为Domain类型，该字段必须被显式指定为3。当前仅支持[TCPSocket.connect()](#connect)和[TLSSocket.connect()](#connect9)。|
 
@@ -2368,10 +2368,10 @@ tcp.connect(tcpconnectoptions, () => {
   console.info('connect success');
   tcp.getRemoteAddress((err: BusinessError, data: socket.NetAddress) => {
     if (err) {
-      console.error('getRemoteAddressfail');
+      console.error('getRemoteAddress fail');
       return;
     }
-    console.info('getRemoteAddresssuccess:' + JSON.stringify(data));
+    console.info('getRemoteAddress success:' + JSON.stringify(data));
   })
 });
 ```
@@ -2423,7 +2423,7 @@ tcp.connect(tcpconnectoptions).then(() => {
   tcp.getRemoteAddress().then(() => {
     console.info('getRemoteAddress success');
   }).catch((err: BusinessError) => {
-    console.error('getRemoteAddressfail');
+    console.error('getRemoteAddress fail');
   });
 }).catch((err: BusinessError) => {
   console.error('connect fail');
@@ -3062,7 +3062,7 @@ TCPSocket连接的其他属性。继承自[ExtraOptionsBase](#extraoptionsbase)�
 | OOBInline         | boolean | 否   | 是   | 是否为OOB内联。默认为false。true：是OOB内联；false：不是OOB内联。                                                                                                                |
 | TCPNoDelay        | boolean | 否   | 是   | TCPSocket连接是否无时延。默认为false。true：无时延；false：有时延。                                                                                                               |
 | socketLinger      | \{on:boolean, linger:number\}  | 否   | 是   | socket是否继续逗留。<br />- on：是否逗留（true：逗留；false：不逗留）。<br />- linger：逗留时长，单位毫秒（ms），取值范围为0~65535。<br />当入参on设置为true时，才需要设置。                                        |
-| tcpFastOpen<sup>24+</sup> | boolean                        | 否  | 是  | 是否在TCPSocket连接中启用TCP快速打开（TCP Fast OPen， TFO），该功能允许客户端在首次握手时携带数据，从而减少连接建立的延迟，提升高频率短连接场景下的性能表现。默认为false。true：支持快速打开属性；false：不支持快速打开属性。<br/>当前参数只支持客户端配置。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| tcpFastOpen<sup>24+</sup> | boolean                        | 否  | 是  | 是否在TCPSocket连接中启用TCP快速打开（TCP Fast Open， TFO），该功能允许客户端在首次握手时携带数据，从而减少连接建立的延迟，提升高频率短连接场景下的性能表现。默认为false。true：支持快速打开属性；false：不支持快速打开属性。<br/>当前参数只支持客户端配置。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## socket.constructTCPSocketServerInstance<sup>10+</sup>
 
@@ -3568,7 +3568,7 @@ tcpServer.listen(listenAddr).then(() => {
   tcpServer.getLocalAddress().then((localAddress: socket.NetAddress) => {
     console.info("SUCCESS! Address:" + JSON.stringify(localAddress));
   }).catch((err: BusinessError) => {
-    console.error("FerrorAILED! Error:" + JSON.stringify(err));
+    console.error("FAILED! Error:" + JSON.stringify(err));
   })
 }).catch((err: BusinessError) => {
   console.error('listen fail');
@@ -5034,7 +5034,7 @@ let address : socket.LocalAddress = {
   address: sandboxPath
 }
 client.bind(address).then(() => {
-  console.error('bind success');
+  console.info('bind success');
   client.getLocalAddress().then((localPath: string) => {
     console.info("SUCCESS " + JSON.stringify(localPath));
   }).catch((err: BusinessError) => {
@@ -6509,7 +6509,6 @@ constructTLSSocketInstance(tcpSocket: TCPSocket): TLSSocket
 | 2300002 | System internal error.  |
 | 2303601 | Invalid socket FD.     |
 | 2303602 | Socket is not connected.  |
-| 2303603 | SSL server hostname verification failed.<br/>适用版本：26.1.0+  |
 
 **示例：**
 

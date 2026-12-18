@@ -369,7 +369,7 @@ ws.connect(url, (err: BusinessError, value: boolean) => {
     if (!err) {
       console.info("connect success")
     } else {
-      console.error("connect fail. Code: ${err.code}, message: ${err.message}")
+      console.error(`connect fail. Code: ${err.code}, message: ${err.message}`)
     }
 });
 
