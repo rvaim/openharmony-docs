@@ -34,9 +34,11 @@
   ```
 > **说明：**
 >
-> bundleName参数需替换为应用实际包名
-> app_signature参数需替换为应用实际签名
-> resourcesApply参数需替换为实际申请的能效资源类型
+> bundleName参数需替换为应用实际包名。
+>
+> app_signature参数需替换为应用实际签名。
+>
+> resourcesApply参数需替换为实际申请的能效资源类型。
 
 ### 约束与限制
 
