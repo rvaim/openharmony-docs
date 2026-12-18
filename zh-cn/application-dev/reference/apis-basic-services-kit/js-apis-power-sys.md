@@ -505,7 +505,7 @@ setPowerKeyFilteringStrategy(strategy: PowerKeyFilteringStrategy): void
 
 | 参数名    | 类型     | 必填   | 说明    |
 | ------ | ------ | ---- | ----- |
-电源键过滤策略，在电源服务订阅电源键事件后生效，用于配置电源键事件的处理方式。各策略含义请参见[PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21)。
+| strategy | [PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21) | 是    | 电源键过滤策略，在电源服务订阅电源键事件后生效，用于配置电源键事件的处理方式。各策略含义请参见[PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21)。 |
 
 **错误码：**
 
