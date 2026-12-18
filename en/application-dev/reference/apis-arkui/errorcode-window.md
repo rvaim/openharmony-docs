@@ -978,7 +978,7 @@ This error code is reported when the operation is not supported in the current f
 
 4. Wait for the floating ball to stop completely before restarting it.
 
-## 1300026 Failure in Launch an Application Window via a Floating Ball
+## 1300026 Failure in Launching an Application Window via a Floating Ball
 
 **Error Message**
 

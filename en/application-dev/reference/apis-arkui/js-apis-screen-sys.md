@@ -492,7 +492,7 @@ Sets the screen to independent display mode. This API uses a promise to return t
 
 | Name   | Type  | Mandatory| Description         |
 | --------- | ------ | ---- | ------------- |
-| uniqueScreen  | Array&lt;number&gt; | Yes  | Arry of independent screen IDs. Each ID must be an integer greater than 0; otherwise, error code 401 is returned.|
+| uniqueScreen  | Array&lt;number&gt; | Yes  | Array of independent screen IDs. Each ID must be an integer greater than 0; otherwise, error code 401 is returned.|
 
 **Return value**
 
@@ -2219,7 +2219,7 @@ Defines the screen mode information.
 | id          | number   | No  | No  | Mode ID. The supported mode is determined by the device resolution and refresh rate. The value is an integer.| 
 | width       | number   | No  | No  | Width of the screen, in px. The value is an integer.                               |
 | height      | number   | No  | No  | Height of the screen, in px. The value is an integer.                               |
-| refreshRate | number   | No  | No  | Refresh rate of the screen, in hz. The value is an integer.                                    |
+| refreshRate | number   | No  | No  | Refresh rate of the screen, in Hz. The value is an integer.                                    |
 
 ## Rect<sup>19+</sup>
 
