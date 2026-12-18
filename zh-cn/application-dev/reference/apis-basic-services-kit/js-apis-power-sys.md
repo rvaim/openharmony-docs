@@ -225,7 +225,7 @@ setPowerMode(mode: DevicePowerMode, callback: AsyncCallback&lt;void&gt;): void
 | 401     | Parameter error. Possible causes: 1.Parameter verification failed. |
 | 201     | Permission verification failed. The application does not have the permission required to call the API. |
 | 202     | Permission verification failed. A non-system application calls a system API.  |
-| 203     | This function is prohibited by enterprise management policies. <br>**适用版本：** 26.1.0+ |
+| 203     | This function is prohibited by enterprise management policies. <br>适用版本：26.1.0+ |
 
 **示例：**
 
@@ -275,7 +275,7 @@ setPowerMode(mode: DevicePowerMode): Promise&lt;void&gt;
 | 401     | Parameter error. Possible causes: 1.Parameter verification failed. |
 | 201     | Permission verification failed. The application does not have the permission required to call the API. |
 | 202     | Permission verification failed. A non-system application calls a system API.  |
-| 203     | This function is prohibited by enterprise management policies. <br>**适用版本：** 26.1.0+ |
+| 203     | This function is prohibited by enterprise management policies. <br>适用版本：26.1.0+ |
 
 **示例：**
 
@@ -293,7 +293,7 @@ power.setPowerMode(power.DevicePowerMode.MODE_PERFORMANCE)
 
 setPowerMode(mode: DevicePowerMode, subMode?: DevicePowerSubMode): Promise&lt;void&gt;
 
-设置当前设备的电源模式及其子模式。使用 Promise 异步回调。
+设置当前设备的电源模式及其子模式，不同的电源模式会影响设备的性能与功耗策略。使用 Promise 异步回调。
 
 如仅需设置电源模式，请使用[power.setPowerMode](#powersetpowermode9)。
 
@@ -447,7 +447,7 @@ try {
 
 refreshActivity(reason: string): void
 
-刷新设备活动状态（如：重设屏幕超时灭屏时间等）。
+刷新设备活动状态（如：重设屏幕超时灭屏时间等）。适用于用户阅读、视频播放等需要保持屏幕常亮的应用场景。
 
 此接口仅在设备活动状态下生效。
 
@@ -491,7 +491,7 @@ try {
 
 setPowerKeyFilteringStrategy(strategy: PowerKeyFilteringStrategy): void
 
-设置电源键过滤策略，在电源服务订阅电源键事件后，用于配置电源键事件的处理方式。
+设置电源键过滤策略，在电源服务订阅电源键事件后，用于配置电源键事件的处理方式。适用于系统应用需要自定义电源键行为（如防误触过滤、长按快捷功能拦截等）的场景。
 
 电源键过滤策略见[power.PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21)接口。
 
@@ -505,7 +505,7 @@ setPowerKeyFilteringStrategy(strategy: PowerKeyFilteringStrategy): void
 
 | 参数名    | 类型     | 必填   | 说明    |
 | ------ | ------ | ---- | ----- |
-| strategy | [PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21) | 是    | 电源键过滤策略，用于配置电源键事件的处理方式。各策略含义请参见[PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21)。 |
+电源键过滤策略，在电源服务订阅电源键事件后生效，用于配置电源键事件的处理方式。各策略含义请参见[PowerKeyFilteringStrategy](js-apis-power.md#powerkeyfilteringstrategy21)。
 
 **错误码：**
 
@@ -531,7 +531,7 @@ try {
 
 registerShutdownCallback(callback: Callback&lt;boolean&gt;): void
 
-订阅电源关机或重启的回调提醒。使用callback异步回调。调用此方法订阅回调后，可在不再需要时调用[power.unregisterShutdownCallback](#powerunregistershutdowncallback23)取消订阅，释放系统资源。
+订阅电源关机或重启的回调提醒。使用callback异步回调。适用于应用需要在设备关机或重启前执行数据保存、资源清理等操作的场景。调用此方法订阅回调后，可在不再需要时调用[power.unregisterShutdownCallback](#powerunregistershutdowncallback23)取消订阅，释放系统资源。
 
 **系统接口：** 此接口为系统接口。
 
@@ -747,7 +747,7 @@ wakeup(detail: string, mode?: InvokeMode): void | Promise&lt;void&gt;
 
 | 参数名    | 类型     | 必填   | 说明    |
 | ------ | ------ | ---- | ----- |
-| detail | string | 是    | 唤醒原因。值必须为字符串。 |
+| detail | string | 是    | 唤醒原因。 |
 | mode | [InvokeMode](#invokemode) | 否    | 调用方式。不填该参数则默认为**InvokeMode.SYNC**。 |
 
 **返回值：**
@@ -1057,7 +1057,7 @@ let hibernateCallback: power.HibernateCallback = {
 
 registerHibernateCallback(callback: HibernateCallback): void
 
-订阅设备进入或退出休眠的回调提醒。使用callback异步回调。调用此方法订阅回调后，可在不再需要时调用[power.unregisterHibernateCallback](#powerunregisterhibernatecallback)取消订阅，释放系统资源。
+订阅设备进入或退出休眠的回调提醒。使用callback异步回调。适用于应用需要在设备休眠前保存运行状态、唤醒后恢复状态等场景。调用此方法订阅回调后，可在不再需要时调用[power.unregisterHibernateCallback](#powerunregisterhibernatecallback)取消订阅，释放系统资源。
 
 **起始版本：** 26.1.0
 
