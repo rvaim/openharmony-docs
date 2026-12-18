@@ -1458,6 +1458,55 @@ image.createPixelMap(colorBuffer, opts).then((pixelMap) => {
 });
 ```
 
+### releaseGpuContext
+
+releaseGpuContext(): void
+
+释放本线程使用的与GPU设备相关的内存。
+
+> **说明：**
+>
+> 仅在本线程短期内不再进行渲染时调用此接口，否则下次渲染将产生额外的资源重新分配开销。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**示例：**
+
+```ts
+// 创建图像像素数据的缓冲区，用于初始化PixelMap的像素。
+const colorBuffer = new ArrayBuffer(96);
+// 设置图像初始化选项
+let opts: image.InitializationOptions = {
+  editable: true,
+  pixelFormat: 3,
+  size: {
+    height: 4,
+    width: 6
+  }
+};
+// 创建PixelMap实例
+image.createPixelMap(colorBuffer, opts).then((pixelMap) => {
+  // 创建Filter实例
+  let headFilter = effectKit.createEffect(pixelMap);
+  if (headFilter != null) {
+    // 添加灰度效果并获取处理后的PixelMap
+    headFilter.grayscale().getEffectPixelMap(false).then(data => {
+      console.info('getPixelBytesNumber = ', data.getPixelBytesNumber());
+      // 本线程短期内不再进行渲染时，释放本线程使用的与GPU设备相关的内存
+      headFilter.releaseGpuContext();
+    });
+  }
+});
+```
+
 ### getPixelMap<sup>(deprecated)</sup>
 
 getPixelMap(): image.PixelMap
