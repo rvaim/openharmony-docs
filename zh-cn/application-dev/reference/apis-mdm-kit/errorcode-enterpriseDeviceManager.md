@@ -1863,3 +1863,42 @@ The network interface does not exist.
 
 1. 确认传入的网络接口名称正确，可以通过get接口查询。
 2. 确认设备存在对应的网络接口。
+
+## 9201086 主屏幕无法设置扩展策略
+
+**错误信息**
+
+Cannot set the extension policy on the main screen.
+
+**错误描述**
+
+设置扩展屏显示模式时，如果screenId为主屏ID或设备未连接扩展屏，会产生此错误码。
+
+**可能原因**
+
+1. 传入的screenId为主屏ID。
+2. 设备未连接扩展屏。
+
+**处理步骤**
+
+1. 检查screenId是否为有效的扩展屏ID，主屏ID不支持设置扩展策略。
+2. 确认设备已连接扩展屏后重试。
+
+## 9201087 屏幕不存在
+
+**错误信息**
+
+Screen does not exist.
+
+**错误描述**
+
+设置扩展屏显示模式时，如果传入的screenId对应的屏幕不存在，会产生此错误码。
+
+**可能原因**
+
+screenId对应的屏幕不存在或已断开连接。
+
+**处理步骤**
+
+1. 通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前有效的屏幕ID。
+2. 使用有效的扩展屏ID重试。
