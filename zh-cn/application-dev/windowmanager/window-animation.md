@@ -36,7 +36,7 @@
 
 1. 获取窗口属性转换控制器。
 
-   通过[getTransitionController()](../reference/apis-arkui/js-apis-window-sys.md#gettransitioncontroller9)接口获取控制器。后续的动画操作都由属性控制器来完成。
+   通过[getTransitionController()](../reference/apis-arkui/js-apis-window-sys.md#gettransitioncontroller9)接口获取控制器。后续的动画操作都由属性转换控制器来完成。
 
    <!-- @[window_animation_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/AnimationConfig.ts) --> 
    
@@ -114,7 +114,7 @@
                pivotY: 0.5
              };
              toWindow?.scale(scaleObj); // 设置缩放参数
-             toWindow?.opacity(1); // 设置透明度参数
+             toWindow?.opacity(1); // 设置不透明度参数
              console.info('animation end');
            });
            console.info('complete transition end');
