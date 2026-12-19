@@ -16,7 +16,7 @@ status: active
 
 ## 简介
 
-从API版本26.0.0开始，JSVM-API提供了**获取原始堆快照**和**监控堆内存阈值**两类堆内存管理能力，包含以下三个关键接口：
+从API版本26.0.0开始，JSVM-API提供了**获取原始堆快照**和**监控堆内存阈值**两类堆内存管理能力，包含以下四个关键接口：
 
 - `OH_JSVM_TakeRawHeapSnapshot`：获取当前JS虚拟机（VM）的原始堆快照（二进制格式，从API版本26.0.1开始默认输出优化后的rawheap v4格式）并输出到指定流，可用于堆内存分析、内存泄漏定位、调试等场景。
 - `OH_JSVM_TakeRawHeapSnapshotWithFormat`：从API版本26.0.1开始新增，支持按次显式选择输出`JSVM_RAW_HEAP_V3`或`JSVM_RAW_HEAP_V4`格式的原始堆快照。
