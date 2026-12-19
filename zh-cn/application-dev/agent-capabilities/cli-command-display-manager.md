@@ -90,4 +90,4 @@ ohos-displayManager set-brightness --value <value> [--continuous]
     ohos-displayManager set-brightness --value 255 --continuous
     ```
 
-显示亮度管理相关API的详细说明请参见[@ohos.display](../reference/apis-arkui/js-apis-display.md)。
+显示亮度管理相关API的详细说明请参见[@ohos.display](../reference/apis-basic-services-kit/js-apis-brightness-sys.md)。
