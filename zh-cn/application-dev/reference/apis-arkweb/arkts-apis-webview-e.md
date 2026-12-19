@@ -375,7 +375,7 @@ Web页面场景下，全局滚动条模式。
 | ERR_DURATION_OUT_OF_RANGE<sup>23+</sup>   | -6 | 在[BlanklessLoadingParam](./arkts-apis-webview-i.md#blanklessloadingparam23)设置的插帧持续时间超出范围。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | ERR_EXPIRATION_TIME_OUT_OF_RANGE<sup>23+</sup>   | -7 | 在[BlanklessLoadingParam](./arkts-apis-webview-i.md#blanklessloadingparam23)设置的历史帧失效时间超出范围。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
-## BlanklessFrameInterpolationState <sup>23+</sup>
+## BlanklessFrameInterpolationState<sup>23+</sup>
 
 白屏插帧状态。
 

@@ -8248,7 +8248,7 @@ struct WebComponent {
 
 webPageSnapshot(info: SnapshotInfo, callback: AsyncCallback\<SnapshotResult>): void
 
-获取网页全量绘制结果。
+使用callback异步回调，获取网页全量绘制结果。
 
 > **说明：**
 >

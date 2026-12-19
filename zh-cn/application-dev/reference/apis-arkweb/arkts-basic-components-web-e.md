@@ -286,7 +286,7 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 ## NativeEmbedStatus<sup>11+</sup>
 
-定义同层标签生命周期，当加载页面中有同层标签会触发CREATE，同层标签移动或者放大会触发UPDATE，退出页面会触发DESTROY。
+定义同层标签生命周期，当加载页面中有同层标签时会触发CREATE，同层标签移动或者放大会触发UPDATE，退出页面会触发DESTROY。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -342,7 +342,9 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 定义Web组件的渲染方式，默认为异步渲染模式。
 
-建议使用异步渲染模式，异步渲染模式有更好的性能和更低的功耗。
+>**说明：**
+>
+>建议使用异步渲染模式，异步渲染模式有更好的性能和更低的功耗。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

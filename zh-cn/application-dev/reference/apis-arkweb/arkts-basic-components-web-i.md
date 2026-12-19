@@ -143,7 +143,7 @@
 
 ## EmbedOptions<sup>16+</sup>
 
-Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
+用于配置Web同层渲染选项，包括支持固定大小和CSS显示属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -653,7 +653,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | 名称           | 类型                                | 只读 | 可选 | 说明              |
 | -------------  | ------------------------------------| ----- | ----- | ------------------ |
 | visibility     | boolean                             | 否     | 否 | 可见性。<br>true表示可见，false表示不可见。         |
-| embedId        | string                              | 否     | 否 | 同层渲染标签的唯一id。  |
+| embedId        | string                              | 否     | 否 | 同层标签的唯一id。  |
 
 ## RenderProcessNotRespondingData<sup>12+</sup>
 
@@ -904,7 +904,7 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 
 | 名称             | 类型      | 只读 | 可选   | 说明                                       |
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
-| url | string | 否 | 否 | 检测到白屏时，页面的url。    |
+| url | string | 否 | 否 | 检测到白屏时，页面的URL。    |
 | blankScreenReason | [DetectedBlankScreenReason](./arkts-basic-components-web-e.md#detectedblankscreenreason22) | 否 | 否 | 本次检测到白屏时，具体原因与检测的方法相关。    |
 | blankScreenDetails | [BlankScreenDetails](#blankscreendetails22) | 否 | 是 | 本次检测白屏的结果的细节。当使用检测有内容的节点检测策略，且检测到的有内容节点数量未超过阈值时，此参数包含当前命中了多少有内容节点等详细信息；未使用该策略或节点数量超过阈值时，此参数为空。 |
 
@@ -929,8 +929,8 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
 | enable | boolean | 否 | 否 | 是否启用白屏策略功能。true表示启用，false表示不启用。   |
 | detectionTiming | number[] | 否 | 是 | 用以设置需要在加载后多少秒的时机来检测是否白屏。<br>单位：秒。<br>注：<br>1.重复值会忽略。<br>2.需大于0，小于0的值会被忽略。<br>默认值：[1.0,3.0,5.0]。 |
-| detectionMethods | [BlankScreenDetectionMethod](./arkts-basic-components-web-e.md#blankscreendetectionmethod22)[] | 否 | 是 | 使用检测策略的方法，是一个数组。<br>注：<br>1.重复值会忽略。  <br/>默认值：[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]。  |
-| contentfulNodesCountThreshold | number | 否 | 是 | 在使用到检测有内容的节点检测策略时，才会生效。<br/>可以设置0-${检测策略最大节点}，如果小于等于阈值则会触发近似白屏。<br/>默认值：0。<br>注：检测策略最大节点依赖于所选择的检测策略。|
+| detectionMethods | [BlankScreenDetectionMethod](./arkts-basic-components-web-e.md#blankscreendetectionmethod22)[] | 否 | 是 | 使用检测策略的方法，是一个数组。<br>注：<br>1.重复值会忽略。  <br>默认值：[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]。  |
+| contentfulNodesCountThreshold | number | 否 | 是 | 在使用到检测有内容的节点检测策略时，才会生效。<br>可以设置0-${检测策略最大节点}，如果小于等于阈值则会触发近似白屏。<br>默认值：0。<br>注：检测策略最大节点依赖于所选择的检测策略。|
 
 ## MonitoredBlankScreenEventInfo
 
@@ -989,9 +989,9 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 
 | 名称             | 类型      | 只读 | 可选   | 说明                                       |
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
-| url | string | 否 | 否 | 本次首屏渲染统计所对应的url。    |
-| navigationStartTime | number | 否 | 否 | url所指页面开始导航的时刻。<br>单位：毫秒。 |
-| firstScreenPaintTime | number | 否 | 否 | url所指页面首屏绘制完成的时刻。<br>单位：毫秒。|
+| url | string | 否 | 否 | 本次首屏渲染统计所对应的URL。    |
+| navigationStartTime | number | 否 | 否 | URL所指页面开始导航的时刻。<br>单位：毫秒。 |
+| firstScreenPaintTime | number | 否 | 否 | URL所指页面首屏绘制完成的时刻。<br>单位：毫秒。|
 
 ## AISessionEvent
 

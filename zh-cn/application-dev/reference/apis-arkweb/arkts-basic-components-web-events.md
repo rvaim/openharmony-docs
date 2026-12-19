@@ -75,7 +75,7 @@ onAlert(callback: Callback\<OnAlertEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -160,7 +160,7 @@ onBeforeUnload(callback: Callback\<OnBeforeUnloadEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -242,7 +242,7 @@ onConfirm(callback: Callback\<OnConfirmEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -368,7 +368,7 @@ onPrompt(callback: Callback\<OnPromptEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4124,7 +4124,7 @@ export default class EntryAbility extends UIAbility {
         })
 
 
-        // API12新增同层标签进入离开BFCache状态：非http与https协议加载的网页，Web内核不支持进入BFCache;
+        // API12新增同层标签进入离开BFCache状态：非http与https协议加载的网页，Web内核不支持进入BFCache；
         // 因此如果要测试ENTER_BFCACHE/LEAVE_BFCACHE状态，需要将index.html放到Web服务器上，使用http或者https协议加载，如：
         // Web({ src: "http://xxxx/index.html", controller: this.controller })
         Web({ src: $rawfile("index.html"), controller: this.controller })
@@ -4169,7 +4169,7 @@ export default class EntryAbility extends UIAbility {
 
   加载的html文件
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4329,7 +4329,7 @@ onNativeEmbedGestureEvent(callback: (event: NativeEmbedTouchInfo) => void)
   ```
 加载的html文件
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4444,7 +4444,7 @@ onOverrideUrlLoading(callback: OnOverrideUrlLoadingCallback)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4965,7 +4965,7 @@ onNativeEmbedMouseEvent(callback: MouseInfoCallback)
   ```
 加载的html文件
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -5108,7 +5108,7 @@ onNativeEmbedObjectParamChange(callback: OnNativeEmbedObjectParamChangeCallback)
 
 加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -5377,7 +5377,7 @@ Web组件检测到白屏时触发此回调。
             contentfulNodesCountThreshold: 4,
             detectionMethods:[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]
           })
-          .onDetectedBlankScreen((event: BlankScreenDetectionEventInfo)=>{
+          .onDetectedBlankScreen((event: BlankScreenDetectionEventInfo) => {
             console.info(`Found blank screen on ${event.url}.`);
             console.info(`The blank screen reason is ${event.blankScreenReason}.`);
             console.info(`The blank screen detail is ${event.blankScreenDetails?.detectedContentfulNodesCount}.`);
@@ -5832,7 +5832,7 @@ onFirstScreenPaint(callback: OnFirstScreenPaintCallback)
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })
-          .onFirstScreenPaint((event: FirstScreenPaint)=>{
+          .onFirstScreenPaint((event: FirstScreenPaint) => {
             console.info(`Found first screen paint on ${event.url}.`);
             console.info(`The navigation start time is ${event.navigationStartTime}.`);
             console.info(`The first screen paint time is ${event.firstScreenPaintTime}.`);
