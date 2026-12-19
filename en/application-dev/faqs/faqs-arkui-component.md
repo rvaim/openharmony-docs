@@ -811,7 +811,7 @@ Add the **layoutWeight(1)** attribute for the **List** component so that it take
 
 **Reference**
 
-[High-Performance WaterFlow Development](../performance/waterflow_optimization.md)
+[High-Performance WaterFlow Development](../performance/waterflow-optimization.md)
 
 ## How do I open a new page from a custom dialog box without closing the dialog box? (API version 10)
 

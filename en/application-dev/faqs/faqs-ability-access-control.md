@@ -14,7 +14,7 @@ The apps developed using the SDK of API version 9 or later must have the **ohos.
 
 **References**
 
-[ohos.permission.LOCATION](../security/AccessToken/permissions-for-all.md#ohospermissionlocation)
+[ohos.permission.LOCATION](../security/AccessToken/permissions-for-all-user.md#ohospermissionlocation)
 
 
 ## What can I do to prevent the app from crashing when it is started again after the user denies the permission requested? (API version 9)

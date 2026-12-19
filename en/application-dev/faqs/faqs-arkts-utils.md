@@ -631,11 +631,7 @@ The four APIs are independent and can be called in any sequence.
 
 ## How do I use a sendable class in HAR?
 
-Use the TS HAR.
-
-**References**
-
-[Building TS Files](../quick-start/har-package.md#building-ts-files)
+For details, see [Rules for Using Sendable in HARs](../arkts-utils/sendable-constraints.md#rules-for-using-sendable-in-hars).
 
 ## When a UI component in the TS HAR is used, an error message is displayed during the build, indicating that the UI component does not meet UI component syntax. What should I do?
 

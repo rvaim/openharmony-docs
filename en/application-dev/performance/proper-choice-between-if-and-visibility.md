@@ -11,7 +11,7 @@ You can use the **if/else** statement for conditional rendering, one of the rend
 - During initial page construction, conditional statements are evaluated, components in the positive branch are built. If a positive branch is missing, no component is built.
 - When the application state changes, the conditional statements are re-evaluated. Components in the negative branch are deleted, and those in the positive branch are built. If a positive branch is missing, no component is built.
 
-For details about conditional rendering, see [if/else: Conditional Rendering](../quick-start/arkts-rendering-control-ifelse.md).
+For details about conditional rendering, see [if/else: Conditional Rendering](../ui/rendering-control/arkts-rendering-control-ifelse.md).
 
 ### Visibility
 
