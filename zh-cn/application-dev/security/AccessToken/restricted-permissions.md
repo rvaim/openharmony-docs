@@ -1836,22 +1836,6 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.1.0
 
-## ohos.permission.CONTROL_COMPONENT
-
-允许应用管理指定组件是否支持被模拟操控。
-
-获取该权限后，应用可将指定组件标记为禁止模拟操控，使其他应用（如智能体应用）无法通过模拟操控操作该组件。
-
-<!--RP119--><!--RP119End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：26.1.0
-
 ## ohos.permission.HOOK_INPUT_EVENT
 
 允许应用拦截输入事件。
