@@ -29,7 +29,7 @@ typedef struct Http_EventsHandler {...} Http_EventsHandler
 | [Http_OnProgressCallback](capi-net-http-type-h.md#http_onprogresscallback) onUploadProgress | 上传时调用的回调函数，参考[Http_OnProgressCallback](capi-net-http-type-h.md#http_onprogresscallback)。 |
 | [Http_OnProgressCallback](capi-net-http-type-h.md#http_onprogresscallback) onDownloadProgress | 下载时调用的回调函数，参考[Http_OnProgressCallback](capi-net-http-type-h.md#http_onprogresscallback)。 |
 | [Http_OnHeaderReceiveCallback](capi-net-http-type-h.md#http_onheaderreceivecallback) onHeadersReceive | 收到header时的回调函数，参考[Http_OnHeaderReceiveCallback](capi-net-http-type-h.md#http_onheaderreceivecallback)。 |
-| [Http_OnVoidCallback](capi-net-http-type-h.md#http_onvoidcallback) onDataEnd | 传输结束时的回调函数，参考[Http_OnVoidCallback](capi-net-http-type-h.md#http_onvoidcallback)，时请求发起后，最后触发的回调。 |
+| [Http_OnVoidCallback](capi-net-http-type-h.md#http_onvoidcallback) onDataEnd | 传输结束时的回调函数，参考[Http_OnVoidCallback](capi-net-http-type-h.md#http_onvoidcallback)，是请求发起后，最后触发的回调。 |
 | [Http_OnVoidCallback](capi-net-http-type-h.md#http_onvoidcallback) onCanceled | 请求被取消时的回调函数，参考[Http_OnVoidCallback](capi-net-http-type-h.md#http_onvoidcallback)。发起请求后，还未传输结束，调用[OH_Http_Destroy](capi-net-http-type-h.md#oh_http_destroy)会出现该回调。 |
 
 
