@@ -2631,7 +2631,7 @@ getBarDisplayMode(): TabBarDisplayMode
  
 changeMiniBarStyle(style: TabsMiniBarStyle): void
  
-切换迷你栏的折叠/展开样式，并伴随折叠/展开动效。该接口由应用主动调用时，[onBarStyleChange](#onbarstylechange)回调中的`mode`为`TabsMiniBarChangeMode.APP_TRIGGER`。
+切换迷你栏的折叠/展开样式，并伴随折叠/展开动效。该接口由应用主动调用时，[onBarStyleChange](#tabsminibar对象说明)回调中的`mode`为`TabsMiniBarChangeMode.APP_TRIGGER`。
 
 **起始版本：** 26.1.0
 
