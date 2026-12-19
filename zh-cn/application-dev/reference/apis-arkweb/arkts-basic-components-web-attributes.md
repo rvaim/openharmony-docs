@@ -981,9 +981,9 @@ blockNetwork(block: boolean)
 defaultFixedFontSize(size: number)
 
 
-设置网页的默认等宽字体大小。对于html前端使用monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
+设置网页的默认等宽字体大小。对于HTML前端使用monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
 
-当属性没有显式调用时，默认等宽字体大小为13。
+当属性没有显式调用时，默认等宽字体大小为13px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1020,9 +1020,9 @@ defaultFixedFontSize(size: number)
 defaultFontSize(size: number)
 
 
-设置网页的默认字体大小。对于html前端使用非monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
+设置网页的默认字体大小。对于HTML前端使用非monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
 
-当属性没有显式调用时，网页的默认字体大小为16。
+当属性没有显式调用时，网页的默认字体大小为16px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1059,9 +1059,9 @@ defaultFontSize(size: number)
 minFontSize(size: number)
 
 
-设置网页字体大小最小值。对于html前端元素，若元素字体大小低于该接口设置值，将采用接口设置值渲染字体大小。
+设置网页字体大小最小值。对于HTML前端元素，若元素字体大小低于该接口设置值，将采用接口设置值渲染字体大小。
 
-当属性没有显式调用时，默认网页字体大小最小值为8。
+当属性没有显式调用时，默认网页字体大小最小值为8px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1100,12 +1100,12 @@ minLogicalFontSize(size: number)
 
 设置网页逻辑字体大小最小值。
 
-对于html前端未指定font-size样式的元素：
+对于HTML前端未指定font-size样式的元素：
 1. 若元素字体大小低于该接口设置值，将采用接口设置值渲染字体大小。
 2. 若minLogicalFontSize和minFontSize同时设置时，对于未指定font-size样式元素，将采用两者中的较大值。
 
 
-当属性没有显式调用时，默认网页逻辑字体大小最小值为8。
+当属性没有显式调用时，默认网页逻辑字体大小最小值为8px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1142,7 +1142,7 @@ minLogicalFontSize(size: number)
 webFixedFont(family: string)
 
 
-设置网页的fixed font字体库，用于渲染html前端使用monospace字体的元素。
+设置网页的fixed font字体库，用于渲染HTML前端使用monospace字体的元素。
 
 当属性没有显式调用时，默认网页的fixed font字体库为monospace。
 
@@ -1376,7 +1376,7 @@ darkMode(mode: WebDarkMode)
 
 设置Web深色模式。当属性没有显式调用时，默认关闭。
 
-当深色模式开启时，Web将启用媒体查询prefers-color-scheme中网页所定义的深色样式，若网页未定义深色样式，则保持原状。如需开启强制深色模式，建议配合[forceDarkAccess](#forcedarkaccess9)使用。深色模式具体用法可参考[Web深色模式适配](../../web/web-set-dark-mode.md)。
+>**说明：**当深色模式开启时，Web将启用媒体查询prefers-color-scheme中网页所定义的深色样式，若网页未定义深色样式，则保持原状。如需开启强制深色模式，建议配合[forceDarkAccess](#forcedarkaccess9)使用。深色模式具体用法可参考[Web深色模式适配](../../web/web-set-dark-mode.md)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2010,7 +2010,7 @@ layoutMode(mode: WebLayoutMode)
 > - 当layoutMode设置为WebLayoutMode.FIT_CONTENT
 >    - [forceDisplayScrollBar](#forcedisplayscrollbar14)不支持常驻
 >    - [blankScreenDetectionConfig](#blankscreendetectionconfig22)不生效
-> - 如果Web组件宽或长度超过7680px，请在Web组件创建的时候指定`RenderMode.SYNC_RENDER`模式，否则会整个白屏。
+> - 如果Web组件宽度或长度超过7680px，请在Web组件创建的时候指定`RenderMode.SYNC_RENDER`模式，否则会整个白屏。
 > - Web组件创建后不支持动态切换layoutMode模式。
 > - Web组件宽高规格：指定`RenderMode.ASYNC_RENDER`模式时，分别不超过7680px。
 > - 频繁更改页面宽高会触发Web组件重新布局，影响体验。
@@ -2246,7 +2246,11 @@ bypassVsyncCondition(condition: WebBypassVsyncCondition)
       Column() {
         Button('scrollBy')
           .onClick(() => {
-            this.controller.scrollBy(0, 5);
+            try {
+              this.controller.scrollBy(0, 5);
+            } catch (error){
+              console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
+            }
           })
         Web({ src: 'www.example.com', controller: this.controller })
           .bypassVsyncCondition(this.condition)
@@ -2628,7 +2632,7 @@ textAutosizing(textAutosizing: boolean)
 
 | 参数名  | 类型   | 必填   | 说明                                     |
 | ---- | ------ | ---- | ---------------------------------------- |
-| textAutosizing | boolean | 是    | 文本自动调整大小。<br>true表示文本自动调整大小，false表示文本不自动调整大小。<br>传入undefined或null时为true。 |
+| textAutosizing | boolean | 是    | 文本字体大小自动调整。<br>true表示文本字体大小自动调整，false表示文本字体大小不自动调整。<br>传入undefined或null时为true。 |
 
   **示例：**
 
@@ -4433,7 +4437,7 @@ wideViewModeAccess(wideViewModeAccess: boolean)
 
 | 参数名              | 类型                                                         | 必填   | 说明          |
 | ------------------- | ----------------------------------------------------------    | ---- | ------------- |
-| wideViewModeAccess | boolean | 是    | 设置Web是否支持html中meta标签的viewport属性。<br/>true表示支持html中meta标签的viewport属性，false表示不支持html中meta标签的viewport属性。|
+| wideViewModeAccess | boolean | 是    | 设置Web是否支持html中meta标签的viewport属性。<br>true表示支持html中meta标签的viewport属性，false表示不支持html中meta标签的viewport属性。|
 
 ## selectionMenuOptions<sup>(deprecated)</sup>
 

@@ -158,7 +158,7 @@ type OnFirstMeaningfulPaintCallback = (firstMeaningfulPaint: [FirstMeaningfulPai
 
 type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContentfulPaint](./arkts-basic-components-web-i.md#largestcontentfulpaint12)) => void
 
-当网页绘制最大内容区域时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
+当网页绘制最大内容元素时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -274,7 +274,7 @@ onOverrideErrorPage的回调函数，网页加载失败时触发。
 
 type MouseInfoCallback = (event: NativeEmbedMouseInfo) => void
 
-当鼠标/触摸板单击到同层标签时触发此回调。
+当鼠标/触摸板单击或长按同层标签时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
