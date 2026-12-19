@@ -8855,7 +8855,7 @@ setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;
 
 设置当前窗口的可触摸区域，使用Promise异步回调。
 
-默认情况下，整个窗口区域都是可触摸的；可触摸区域外的触摸事件将被透传至下层。
+默认情况下，整个窗口区域都是可触摸的；可触摸区域外的触摸事件将被透传至下层。当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域不会被重置。
 
 **起始版本：** 26.0.0
 
@@ -8864,10 +8864,6 @@ setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;
 **系统能力：** SystemCapability.Window.SessionManager
 
 **需要权限：** ohos.permission.SET_WINDOW_TOUCH_AREAS
-
-**设备行为差异：**
-
-在PC/2in1设备、Tablet设备的[电脑模式](../../windowmanager/window-terminology.md#pc-mode电脑模式)下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域不会被重置；在其他设备和其他模式下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域会被重置，需调用此接口重新设置。
 
 **参数：**
 
