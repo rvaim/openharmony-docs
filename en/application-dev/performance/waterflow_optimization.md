@@ -46,7 +46,7 @@ Considering that **Image** components are loaded asynchronously by default, you 
 
 In the example, the fixed number of **FlowItem** components results in failure to achieve infinite scrolling.
 
-To implement infinite scrolling with the capabilities provided by the **WaterFlow** component, you can new data to the **LazyForEach** data source during **onReachEnd**, and set the footer to the loading-new-data style (by using the [\<LoadingProgress>](../reference/apis-arkui/arkui-ts/ts-basic-components-loadingprogress.md) component).
+To implement infinite scrolling with the capabilities provided by the **WaterFlow** component, you can add new data to the **LazyForEach** data source during **onReachEnd**, and set the footer to the loading-new-data style (by using the [\<LoadingProgress>](../reference/apis-arkui/arkui-ts/ts-basic-components-loadingprogress.md) component).
 
 ```ts
   build() {
@@ -158,7 +158,7 @@ During scrolling, **FlowItem** and its child component are frequently created an
         LazyForEach(this.datasource, (item: number) => {
           FlowItem() {
             // Use reusable custom components. 
-            ResuableFlowItem({ item: item })
+            ReusableFlowItem({ item: item })
           }
           .onAppear(() => {
             // Add data in advance when scrolling is about to end. 
@@ -183,7 +183,7 @@ During scrolling, **FlowItem** and its child component are frequently created an
   }
 @Reusable
 @Component
-struct ResuableFlowItem {
+struct ReusableFlowItem {
   @State item: number = 0
 
   // Invoked when a reusable custom component is re-added to the component tree from the reuse cache. The component state variable can be updated here to display the correct content.

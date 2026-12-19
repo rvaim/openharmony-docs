@@ -41,7 +41,7 @@ The apps developed using the SDK of API version 9 or later must have the **ohos.
 
 - **requestPermissions**: specifies all the permissions required by an application for running. The permissions take effect only after being configured (declared) in the **module.json5** file.
 
-- **extensionAbilitie.permissions**: specifies the permissions customized by the ExtensionAbility component. These permissions are required when an application needs to access the ExtensionAbility component. **extensionAbilitie.permissions** is used for permission verification only. 
+- **extensionAbilities.permissions**: specifies the permissions customized by the ExtensionAbility component. These permissions are required when an application needs to access the ExtensionAbility component. **extensionAbilities.permissions** is used for permission verification only. 
 
 **References**
 

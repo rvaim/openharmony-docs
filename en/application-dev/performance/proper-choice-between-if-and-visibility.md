@@ -6,7 +6,7 @@ Both conditional rendering and the visibility attribute to switch components bet
 
 ### Conditional Rendering
 
-You can use the **if/else** statement for conditional rendering, one of the rendering control capabilities provided by the ArkUI application development framework. With conditional rendering, the UI description of a specific branch is rendered based on the application state. The mechanism of condition rendering is as follows:
+You can use the **if/else** statement for conditional rendering, one of the rendering control capabilities provided by the ArkUI application development framework. With conditional rendering, the UI description of a specific branch is rendered based on the application state. The mechanism of conditional rendering is as follows:
 
 - During initial page construction, conditional statements are evaluated, components in the positive branch are built. If a positive branch is missing, no component is built.
 - When the application state changes, the conditional statements are re-evaluated. Components in the negative branch are deleted, and those in the positive branch are built. If a positive branch is missing, no component is built.
@@ -33,7 +33,7 @@ The table below compares the conditional rendering and visibility mechanisms.
 | ------------------------------------------------------ | -------- | -------- |
 | Will a component be created if it is invisible during initial page construction?          | No      | Yes      |
 | Will a component be destroyed and removed from the component tree if it changes from visible to invisible?| Yes      | No      |
-| Does a component takes up space in the layout when it is invisible?                                | No      | Configurable|
+| Does a component take up space in the layout when it is invisible?                                | No      | Configurable|
 
 ## Usage Scenarios
 

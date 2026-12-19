@@ -84,7 +84,7 @@ fs.copyFile(file.fd, 'dstPath', 0).then(() => {
 
 Perform the following steps:
 
-1. Use **fs.openSyn** to obtain the FD of the JSON file.
+1. Use **fs.openSync** to obtain the FD of the JSON file.
 
    ```
    import fs from '@ohos.file.fs';  

@@ -297,7 +297,7 @@ What should I do if I need to permanently hold a JS object created by **napi_cre
 
 **Solution**
 
-To hold an object persistently, use **napi_create_reference** to create a strong reference and then save the reference for use. To destroy a reference, use **napi_delete_reference**. To increment the reference count, use **napi_reference_ref**; to decrement the reference count, use **api_reference_unref**.
+To hold an object persistently, use **napi_create_reference** to create a strong reference and then save the reference for use. To destroy a reference, use **napi_delete_reference**. To increment the reference count, use **napi_reference_ref**; to decrement the reference count, use **napi_reference_unref**.
 
 ## Can messages from C++ be passed to an ArkTS callback or object wrapped in a native object and synced to the application? (API version 11)
 

@@ -523,7 +523,7 @@ Two methods are available for modification.
      sequenceable_pub_deps = []
 
      # Add external_deps during .so file compilation.
-     sequeceable_ext_deps = []
+     sequenceable_ext_deps = []
 
      # Add innerapi_tags during .so file compilation.
      innerapi_tags = ""

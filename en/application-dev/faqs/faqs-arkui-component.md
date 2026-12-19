@@ -164,7 +164,7 @@ The width and height of a component need to be obtained to calculate the size an
 
 - Method 1: Use the **onAreaChange** event of the component, which is triggered when the component is initialized or the component size changes.
 
-- Manner 2: Use the callback in the click or touch event, which provides the area information of the target element.
+- Method 2: Use the callback in the click or touch event, which provides the area information of the target element.
 
 **Reference**
 
@@ -392,7 +392,7 @@ Text is aligned horizontally in the **Text** component. To enable text to align 
 @Entry
 @Component
 struct Index15 {
-  private message: string = 'This document is intended for novices in developing applications. It introduces you to the application development process and main files in the project director, by walking you through the building of a simple application with the page redirection/return feature.';
+  private message: string = 'This document is intended for novices in developing applications. It introduces you to the application development process and main files in the project directory, by walking you through the building of a simple application with the page redirection/return feature.';
   build() {
     Flex({ direction: FlexDirection.Column, wrap: FlexWrap.Wrap }) {
       ForEach(this.message.split(''), (item, index) => {
@@ -779,7 +779,7 @@ struct SideBarContainerExample {
 
 **Solution**
 
-In the **Canvas** component, there are two types of content: 1. content rendered with universal attributes of components, such as the background color and boarder;
+In the **Canvas** component, there are two types of content: 1. content rendered with universal attributes of components, such as the background color and border;
 
 2. content drawn by the application through the **CanvasRenderingContext2D** API. The first type of content is updated through state variables. The second type of content is updated in the next frame once the API is called, thanks to the built-in dirty table feature of the API. You do not need to explicitly refresh this type of content.
 

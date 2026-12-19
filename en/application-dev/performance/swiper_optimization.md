@@ -34,11 +34,11 @@ The pre-loading mechanism of **Swiper** is designed to offer an uninterrupted sw
 
 - Set the number of elements to load ahead of time through the [cachedCount](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#attributes) attribute of **Swiper**.
 
-Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cacheCount** attribute set to **1** and **loop** attribute set to **false**.
+Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cachedCount** attribute set to **1** and **loop** attribute set to **false**.
  ![loop=false](figures/swiper_loop_false.png)
 
 \
- Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cacheCount** attribute set to **1** and **loop** attribute set to **true**.
+ Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cachedCount** attribute set to **1** and **loop** attribute set to **true**.
  ![loop=true](figures/swiper_loop_true.png)
 
 - [LazyForEach](../quick-start/arkts-rendering-control-lazyforeach.md) is used to dynamically load and destroy the child components in **Swiper**.

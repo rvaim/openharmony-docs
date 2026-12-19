@@ -113,7 +113,7 @@ The operation that follows **onUrlLoadIntercept** is subject to its return resul
 
 **Reference**
 
-[onUrlloadIntercept](../reference/apis-arkweb/arkts-basic-components-web-events.md#onurlloadinterceptdeprecated)
+[onUrlLoadIntercept](../reference/apis-arkweb/arkts-basic-components-web-events.md#onurlloadinterceptdeprecated)
 
 
 ## What should I do if the onKeyEvent event of the \<Web> component is not triggered as expected? (API version 9)
@@ -186,7 +186,7 @@ Use the **runJavaScript** API in **WebviewController** to asynchronously execute
 
 **Solution**
 
-Use the **JavaScriptProxy** API in ArkTs to register the object in ArkTS with the window object of HTML5, and then use the window object to call the method in HTML5. In the following example, the **testObj** object is registered with the HTML5 window object under the alias **testObjName** in ArkTS. Then in HTML5, **window.testObjName** can then be used to access the object.
+Use the **JavaScriptProxy** API in ArkTS to register the object in ArkTS with the window object of HTML5, and then use the window object to call the method in HTML5. In the following example, the **testObj** object is registered with the HTML5 window object under the alias **testObjName** in ArkTS. Then in HTML5, **window.testObjName** can then be used to access the object.
 
 For details about the example, see [Invoking Application Functions on the Frontend Page](../web/web-in-page-app-function-invoking.md#establishing-an-interaction-channel-between-the-application-side-and-the-html5-page).
 
@@ -296,9 +296,9 @@ You can call **onInterceptRequest()** to customize web page responses, file reso
 
 **Solution**
 
-1. For communication from the native side to the HTML5 side, use the **runJavaScript** API. For communication from the HTML5 side to the native side, use the **registerJavaScriptProy** API. Register the native method with the HTML5 side, and then from the HTML5 side call the frontend method to communicate with the native side.
-2. Both **runJavaScript** and **registerJavaScriptProy** are exposed in the C API on the NDK side.
-3. The **onInterceptrequest** API is used to intercept requests from the HTML5 side and return native data as a response to the HTML5 side. In this way, the implement communication between the native side and HTML5 side is implemented.
+1. For communication from the native side to the HTML5 side, use the **runJavaScript** API. For communication from the HTML5 side to the native side, use the **registerJavaScriptProxy** API. Register the native method with the HTML5 side, and then from the HTML5 side call the frontend method to communicate with the native side.
+2. Both **runJavaScript** and **registerJavaScriptProxy** are exposed in the C API on the NDK side.
+3. The **onInterceptRequest** API is used to intercept requests from the HTML5 side and return native data as a response to the HTML5 side. In this way, the communication between the native side and HTML5 side is implemented.
 
 **Reference**
 
