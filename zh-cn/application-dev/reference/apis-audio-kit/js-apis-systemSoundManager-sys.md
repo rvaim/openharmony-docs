@@ -109,8 +109,8 @@ import { systemSoundManager } from '@kit.AudioKit';
 
 | 名称                         | 值   | 说明         |
 | ----------------------------|-----|------------|
-| PRE_INSTALLED<sup> | 0   | 预安装铃声类型。 |
-| CUSTOMIZED<sup>    | 1   | 自定义铃声类型。 |
+| PRE_INSTALLED | 0   | 预安装铃声类型。 |
+| CUSTOMIZED    | 1   | 自定义铃声类型。 |
 
 ## ToneAttrs<sup>12+</sup>
 
@@ -1907,7 +1907,7 @@ let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let uri = 'file://data/test.wav'; // 需更改为目标铃声文件的uri。
 
 let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
-systemSoundManagerInstance.openAlarmTone(context, uri).then((value: number) => {
+systemSoundManagerInstance.openAlarmTone(context, uri).then((value) => {
   console.info('Succeeded in doing openAlarmTone.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to openAlarmTone. Code: ${err.code}, message: ${err.message}`);
@@ -2419,7 +2419,7 @@ let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let hapticsUri = '/data/storage/el2/base/haptics/synchronized/alarms/test.json'; // 需更改为目标系统铃音的振动的uri。
 
 let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
-systemSoundManagerInstance.openToneHaptics(context, hapticsUri).then((value: number) => {
+systemSoundManagerInstance.openToneHaptics(context, hapticsUri).then((value) => {
   console.info('Succeeded in doing openToneHaptics.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to openToneHaptics. Code: ${err.code}, message: ${err.message}`);
