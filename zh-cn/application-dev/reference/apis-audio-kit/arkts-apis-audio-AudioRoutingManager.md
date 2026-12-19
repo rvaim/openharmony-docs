@@ -8,7 +8,7 @@
 
 AudioRoutingManager是音频系统中的设备路由管理模块。本模块提供音频设备路由管理能力，包括音频设备列表获取、设备连接状态变化监听、优先级设备获取等。当开发者需要在媒体录制、媒体播放等场景下进行音频设备路由选择时，使用本模块接口完成相关操作。
 
-在使用AudioRoutingManager的接口之前，需先通过[getRoutingManager](arkts-apis-audio-AudioManager.md#getroutingmanager9)获取AudioRoutingManager实例。
+在使用AudioRoutingManager的接口之前，需先通过[getRoutingManager()](arkts-apis-audio-AudioManager.md#getroutingmanager9)获取AudioRoutingManager实例。
 
 > **说明：**
 >
@@ -157,7 +157,7 @@ on(type: 'micBlockStatusChanged', callback: Callback<DeviceBlockStatusInfo\>): v
 
 监听麦克风堵塞状态变化事件。使用callback异步回调。
 
-使用此功能前，请使用[isMicBlockDetectionSupported](#ismicblockdetectionsupported13)查询设备是否支持检测。应用在使用麦克风录音时，若麦克风堵塞状态发生变化，将触发该事件。目前此检测功能仅支持麦克风位于本地设备上。
+使用此功能前，请使用[isMicBlockDetectionSupported()](#ismicblockdetectionsupported13)查询设备是否支持检测。应用在使用麦克风录音时，若麦克风堵塞状态发生变化，将触发该事件。目前此检测功能仅支持麦克风位于本地设备上。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Device
 
@@ -1039,7 +1039,7 @@ declareDeviceTypesCompatibility(deviceTypes: DeviceTypeArray): void
 
 > **说明：**
 >
-> 对于API version 20及以上版本新增的设备类型，应用调用获取设备的相关接口时（例如[getAvailableDevices](arkts-apis-audio-AudioSessionManager.md#getavailabledevices21)），默认返回的设备类型为匿名类型。如需获取具体设备类型，需先调用该方法进行设备类型兼容声明。
+> 对于API version 20及以上版本新增的设备类型，应用调用获取设备的相关接口时（例如[getAvailableDevices()](arkts-apis-audio-AudioSessionManager.md#getavailabledevices21)），默认返回的设备类型为匿名类型。如需获取具体设备类型，需先调用该方法进行设备类型兼容声明。
 
 **起始版本：** 26.0.0
 

@@ -8,7 +8,7 @@
 
 AudioRecordingManager是音频系统中的录音策略管理模块。本模块提供录音策略管理能力，包括协同录音和录音控制能力。当需要配置录音策略或管理系统录音控制面板时，使用本模块接口完成相关操作。
 
-在使用AudioRecordingManager的接口之前，需先通过[getRecordingManager](arkts-apis-audio-AudioManager.md#getrecordingmanager)获取AudioRecordingManager实例。
+在使用AudioRecordingManager的接口之前，需先通过[getRecordingManager()](arkts-apis-audio-AudioManager.md#getrecordingmanager)获取AudioRecordingManager实例。
 
 > **说明：**
 >

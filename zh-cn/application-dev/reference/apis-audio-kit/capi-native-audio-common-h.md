@@ -30,6 +30,7 @@
 | [OH_AudioScene](#oh_audioscene) | OH_AudioScene | 定义音频场景。 |
 | [OH_AudioRingerMode](#oh_audioringermode) | OH_AudioRingerMode | 定义铃声模式。 |
 | [OH_AudioNoiseReductionMode](#oh_audionoisereductionmode) | OH_AudioNoiseReductionMode | 定义录音降噪模式。 |
+| [OH_Audio_NoiseReductionModeChangeReason](#oh_audio_noisereductionmodechangereason) | OH_Audio_NoiseReductionModeChangeReason | 定义录音流降噪模式的变更原因。 |
 
 ## 枚举类型说明
 
@@ -133,7 +134,7 @@ enum OH_Audio_NoiseReductionModeChangeReason
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0 | 用户通过系统录音控制面板手动切换降噪模式，导致降噪模式变化。 |
-| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1 | 应用调用OH_AudioCapturer_SetNoiseReductionMode接口设置降噪模式，导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1 | 应用调用[OH_AudioCapturer_SetNoiseReductionMode()](./capi-native-audiocapturer-h.md#oh_audiocapturer_setnoisereductionmode)接口设置降噪模式，导致降噪模式变化。 |
 | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2 | 音频输入设备变更导致降噪模式变化。 |
 | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3 | 并发录音流冲突导致降噪模式变化。 |
 

@@ -67,7 +67,7 @@ let audioRoutingManager = audioManager.getRoutingManager();
 
 ### 获取输出设备信息
 
-使用[getDevices](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getdevices9)方法，传入`audio.DeviceFlag.OUTPUT_DEVICES_FLAG`，可以获取当前输出设备的信息列表。
+使用[getDevices()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getdevices9)方法，传入`audio.DeviceFlag.OUTPUT_DEVICES_FLAG`，可以获取当前输出设备的信息列表。
 
 > **说明：**
 >
@@ -75,7 +75,7 @@ let audioRoutingManager = audioManager.getRoutingManager();
 >
 > - 查询结果是调用时的设备列表，列表中的设备不一定是应用当前实际播放的设备。如需持续维护设备列表，应结合`deviceChange`事件处理设备连接和断开。
 >
-> - 如需查询指定音频流用途对应的最高优先级输出设备，请使用[getPreferOutputDeviceForRendererInfo](#获取最高优先级输出设备信息)。
+> - 如需查询指定音频流用途对应的最高优先级输出设备，请参考[获取最高优先级输出设备信息](#获取最高优先级输出设备信息)。
 
 <!-- @[getDevices](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->
 
@@ -170,7 +170,7 @@ async function selectOutputDevice() {
 
 ### 获取最高优先级输出设备信息
 
-使用[getPreferOutputDeviceForRendererInfo](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getpreferoutputdeviceforrendererinfo10)方法，可以获取当前最高优先级的输出设备。
+使用[getPreferOutputDeviceForRendererInfo()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getpreferoutputdeviceforrendererinfo10)方法，可以获取当前最高优先级的输出设备。
 
 > **说明：**
 >
@@ -256,7 +256,7 @@ let audioSessionManager = audioManager.getSessionManager();
 
 ### 设置本机默认音频输出设备
 
-[setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20)可以用于设置本机默认输出设备。
+[setDefaultOutputDevice()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20)可以用于设置本机默认输出设备。
 > **说明：**
 > 
 > - 本接口仅支持`audio.DeviceType.EARPIECE`（听筒）、`audio.DeviceType.SPEAKER`（扬声器）和`audio.DeviceType.DEFAULT`（系统默认设备），用于设置默认本机内置发声设备，不能用于指定蓝牙耳机或有线耳机。
@@ -312,10 +312,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 ### 查询本机默认音频输出设备
 
-应用可以通过[getDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#getdefaultoutputdevice20)查询本机默认输出设备类型。
+应用可以通过[getDefaultOutputDevice()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#getdefaultoutputdevice20)查询本机默认输出设备类型。
 > **说明：**
 >
-> - 本接口返回通过[setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20)设置的默认输出设备类型，用于确认应用的配置。
+> - 本接口返回通过[setDefaultOutputDevice()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20)设置的默认输出设备类型，用于确认应用的配置。
 
 <!-- @[getDefaultOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->
 
@@ -393,7 +393,7 @@ let currentOutputDeviceChangedCallback = (currentOutputDeviceChangedEvent: audio
 <!--Del-->
 ### 获取活跃输出设备信息（仅对系统应用开放）
 
-从API版本26.0.0开始，使用[getActiveOutputDeviceDescriptors](../../reference/apis-audio-kit/js-apis-audio-sys.md#getactiveoutputdevicedescriptors)方法，可以获取当前音频设备场景下的活跃输出设备描述符。
+从API版本26.0.0开始，使用[getActiveOutputDeviceDescriptors()](../../reference/apis-audio-kit/js-apis-audio-sys.md#getactiveoutputdevicedescriptors)方法，可以获取当前音频设备场景下的活跃输出设备描述符。
 
 > **说明：**
 >
