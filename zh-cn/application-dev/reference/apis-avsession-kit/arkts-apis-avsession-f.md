@@ -224,8 +224,8 @@ getAllSessionDescriptors(): Promise\<Array\<Readonly\<AVSessionDescriptor>>>
 
 获取所有设置过媒体信息且注册过控制回调的会话的描述符信息。使用Promise异步回调。
 
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES(该权限仅系统应用可申请) 或 ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
-系统应用可以从ohos.permission.MANAGE_MEDIA_RESOURCES(该权限仅系统应用可申请)或ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC两个权限中选择一个进行申请，普通应用仅允许申请ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC受限权限。
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES（权限仅系统应用可申请) 或 ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
+系统应用可以从ohos.permission.MANAGE_MEDIA_RESOURCES（权限仅系统应用可申请) 或ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC两个权限中选择一个进行申请，普通应用仅允许申请ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC受限权限。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Manager
 
