@@ -1149,6 +1149,62 @@ try {
 }
 ```
 
+## window.getAllWindowInfo<sup>26.1.0+</sup>
+
+getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
+
+获取所有当前已创建窗口的信息。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**设备行为差异：** 该接口在车机设备中可正常调用，在其他设备中返回801错误码。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------------------- | ----------------------- |
+| Promise&lt;Array&lt;[WindowInfo](arkts-apis-window-i.md#windowinfo18)&gt;&gt; | Promise对象，返回窗口的相关信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | ------------------------------ |
+| 202     | Permission verification failed. A non-system application calls a system API. |
+| 801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 1300003 | This window manager service works abnormally. Possible cause: Internal task error. |
+
+**示例：**
+
+```ts
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let promise = window.getAllWindowInfo();
+  promise.then((data) => {
+    data.forEach((windowInfo) => {
+      console.info(`rect=${JSON.stringify(windowInfo.rect)}`);
+      console.info(`bundleName=${windowInfo.bundleName}`);
+      console.info(`abilityName=${windowInfo.abilityName}`);
+      console.info(`windowId=${windowInfo.windowId}`);
+      console.info(`windowStatusType=${windowInfo.windowStatusType}`);
+      console.info(`isFocused=${windowInfo.isFocused}`);
+      console.info(`globalDisplayRect=${JSON.stringify(windowInfo.globalDisplayRect)}`);
+      console.info(`displayId=${windowInfo.displayId}`);
+      console.info(`globalRect=${JSON.stringify(windowInfo.globalRect)}`);
+    });
+  }).catch((err: BusinessError) => {
+    console.error(`Failed. Cause code: ${err.code}, message: ${err.message}`);
+  });
+} catch (exception) {
+  console.error(`Panic. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
 ## window.getTopNavDestinationName<sup>20+</sup>
 
 getTopNavDestinationName(windowId: number): Promise&lt;string&gt;
