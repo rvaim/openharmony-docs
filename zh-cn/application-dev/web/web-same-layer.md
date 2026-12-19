@@ -23,19 +23,19 @@ status: active
 
 - 在应用侧，应用开发者可以通过Web组件的同层渲染事件上报接口，感知到H5同层标签的生命周期以及输入事件，进行同层渲染组件的相应业务逻辑处理。
 
-- 在应用侧，应用开发者可以使用ArkUI的NodeContainer等接口，构建H5同层标签对应的同层渲染组件。可支持同层渲染的ArkUI常用组件包括：[TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md), [XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md), [Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md), [Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md), [Web](../reference/apis-arkweb/arkts-basic-components-web.md)。具体规格可参见[同层渲染规格小节](#规格约束)。
+- 在应用侧，应用开发者可以使用ArkUI的NodeContainer等接口，构建H5同层标签对应的同层渲染组件。可支持同层渲染的ArkUI常用组件包括：[TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)、[Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[Web](../reference/apis-arkweb/arkts-basic-components-web.md)。具体规格可参见[同层渲染规格小节](#规格约束)。
 
 ### 三方UI框架
 Flutter提供了PlatformView与Texture抽象组件，这些组件可使用系统组件渲染，用于支持Flutter组件功能不足的部分。Weex2.0框架的Camera、Video和Canvas组件可以使用系统组件渲染，以增强功能和性能。
 
 - 在三方框架页面侧，由于Flutter、Weex等三方框架不在操作系统范围内，本文不列举可被同层渲染的三方框架UI组件的范围与使用方式。
 
-- 在应用侧，应用开发者可以使用ArkUI的NodeContainer等接口，构建三方框架同层标签对应的同层渲染组件。可支持同层渲染的ArkUI常用组件包括：[TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md), [XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md), [Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md), [Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md), [Web](../reference/apis-arkweb/arkts-basic-components-web.md)。具体规格可参见[同层渲染规格](#规格约束)。
+- 在应用侧，应用开发者可以使用ArkUI的NodeContainer等接口，构建三方框架同层标签对应的同层渲染组件。可支持同层渲染的ArkUI常用组件包括：[TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)、[Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[Web](../reference/apis-arkweb/arkts-basic-components-web.md)。具体规格可参见[同层渲染规格](#规格约束)。
 
 ## 整体架构
 ArkWeb同层渲染特性主要提供两种能力：同层标签生命周期和事件命中转发处理。 
 
-同层标签生命周期主要关联前端标签（&lt;embed&gt;/&lt;object&gt;），同时命中到同层标签的事件会被上报到开发者侧，由开发者分发到对应组件树。整体框架如下图所示：
+同层标签生命周期主要关联前端标签（&lt;embed&gt;/&lt;object&gt;），同时命中到同层标签的事件会被上报到开发者侧，由开发者分发到对应组件树。在渲染机制上，开启同层渲染后，ArkWeb内核会将同层标签区域以纹理方式导出并提供surfaceId，应用侧通过BuilderNode绑定该surfaceId（RENDER_TYPE_TEXTURE模式）渲染ArkUI组件，组件画面再与Web页面内容同层合成显示。整体框架如下图所示：
 
 **图1** 同层渲染整体架构 
 
@@ -46,17 +46,17 @@ ArkWeb同层渲染特性主要提供两种能力：同层标签生命周期和�
 
 以下规格对Web网页和三方框架场景均生效。
 
-**支持的组件范围:**
+**支持的组件范围：**
 
-- 基础组件：[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md), [Blank](../reference/apis-arkui/arkui-ts/ts-basic-components-blank.md), [Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md), [CalendarPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-calendarpicker.md), [Checkbox](../reference/apis-arkui/arkui-ts/ts-basic-components-checkbox.md), [CheckboxGroup](../reference/apis-arkui/arkui-ts/ts-basic-components-checkboxgroup.md), [ContainerSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-containerspan.md), [DataPanel](../reference/apis-arkui/arkui-ts/ts-basic-components-datapanel.md), [DatePicker](../reference/apis-arkui/arkui-ts/ts-basic-components-datepicker.md), [Divider](../reference/apis-arkui/arkui-ts/ts-basic-components-divider.md), [Gauge](../reference/apis-arkui/arkui-ts/ts-basic-components-gauge.md), [Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md), [Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md), [ImageAnimator](../reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md), [ImageSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-imagespan.md), [LoadingProgress](../reference/apis-arkui/arkui-ts/ts-basic-components-loadingprogress.md), [Marquee](../reference/apis-arkui/arkui-ts/ts-basic-components-marquee.md), [PatternLock](../reference/apis-arkui/arkui-ts/ts-basic-components-patternlock.md), [Progress](../reference/apis-arkui/arkui-ts/ts-basic-components-progress.md), [QRCode](../reference/apis-arkui/arkui-ts/ts-basic-components-qrcode.md), [Radio](../reference/apis-arkui/arkui-ts/ts-basic-components-radio.md), [Rating](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md), [Refresh](../reference/apis-arkui/arkui-ts/ts-container-refresh.md), [ScrollBar](../reference/apis-arkui/arkui-ts/ts-container-scroll.md), [Search](../reference/apis-arkui/arkui-ts/ts-basic-components-search.md), [Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md), [Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md), [Slider](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md), [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md), [TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md), [TextClock](../reference/apis-arkui/arkui-ts/ts-basic-components-textclock.md), [TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md), [TextPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-textpicker.md), [TextTimer](../reference/apis-arkui/arkui-ts/ts-basic-components-texttimer.md), [TimePicker](../reference/apis-arkui/arkui-ts/ts-basic-components-timepicker.md), [Toggle](../reference/apis-arkui/arkui-ts/ts-basic-components-toggle.md)
+- 基础组件：[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md)、[Blank](../reference/apis-arkui/arkui-ts/ts-basic-components-blank.md)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)、[CalendarPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-calendarpicker.md)、[Checkbox](../reference/apis-arkui/arkui-ts/ts-basic-components-checkbox.md)、[CheckboxGroup](../reference/apis-arkui/arkui-ts/ts-basic-components-checkboxgroup.md)、[ContainerSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-containerspan.md)、[DataPanel](../reference/apis-arkui/arkui-ts/ts-basic-components-datapanel.md)、[DatePicker](../reference/apis-arkui/arkui-ts/ts-basic-components-datepicker.md)、[Divider](../reference/apis-arkui/arkui-ts/ts-basic-components-divider.md)、[Gauge](../reference/apis-arkui/arkui-ts/ts-basic-components-gauge.md)、[Hyperlink](../reference/apis-arkui/arkui-ts/ts-container-hyperlink.md)、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)、[ImageAnimator](../reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md)、[ImageSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-imagespan.md)、[LoadingProgress](../reference/apis-arkui/arkui-ts/ts-basic-components-loadingprogress.md)、[Marquee](../reference/apis-arkui/arkui-ts/ts-basic-components-marquee.md)、[PatternLock](../reference/apis-arkui/arkui-ts/ts-basic-components-patternlock.md)、[Progress](../reference/apis-arkui/arkui-ts/ts-basic-components-progress.md)、[QRCode](../reference/apis-arkui/arkui-ts/ts-basic-components-qrcode.md)、[Radio](../reference/apis-arkui/arkui-ts/ts-basic-components-radio.md)、[Rating](../reference/apis-arkui/arkui-ts/ts-basic-components-rating.md)、[Refresh](../reference/apis-arkui/arkui-ts/ts-container-refresh.md)、[ScrollBar](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)、[Search](../reference/apis-arkui/arkui-ts/ts-basic-components-search.md)、[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)、[Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md)、[Slider](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md)、[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)、[TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md)、[TextClock](../reference/apis-arkui/arkui-ts/ts-basic-components-textclock.md)、[TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md)、[TextPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-textpicker.md)、[TextTimer](../reference/apis-arkui/arkui-ts/ts-basic-components-texttimer.md)、[TimePicker](../reference/apis-arkui/arkui-ts/ts-basic-components-timepicker.md)、[Toggle](../reference/apis-arkui/arkui-ts/ts-basic-components-toggle.md)
 
-- 容器类组件：[Badge](../reference/apis-arkui/arkui-ts/ts-container-badge.md), [Column](../reference/apis-arkui/arkui-ts/ts-container-column.md), [ColumnSplit](../reference/apis-arkui/arkui-ts/ts-container-columnsplit.md), [Counter](../reference/apis-arkui/arkui-ts/ts-container-counter.md), [Flex](../reference/apis-arkui/arkui-ts/ts-container-flex.md), [GridCol](../reference/apis-arkui/arkui-ts/ts-container-gridcol.md), [GridRow](../reference/apis-arkui/arkui-ts/ts-container-gridrow.md), [Grid](../reference/apis-arkui/arkui-ts/ts-container-grid.md), [GridItem](../reference/apis-arkui/arkui-ts/ts-container-griditem.md), [List](../reference/apis-arkui/arkui-ts/ts-container-list.md), [ListItem](../reference/apis-arkui/arkui-ts/ts-container-listitem.md), [ListItemGroup](../reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md), [RelativeContainer](../reference/apis-arkui/arkui-ts/ts-container-relativecontainer.md), [Row](../reference/apis-arkui/arkui-ts/ts-container-row.md), [RowSplit](../reference/apis-arkui/arkui-ts/ts-container-rowsplit.md), [Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md), [Stack](../reference/apis-arkui/arkui-ts/ts-container-stack.md), [Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md), [Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md), [TabContent](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md), [NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md), [SideBarContainer](../reference/apis-arkui/arkui-ts/ts-container-sidebarcontainer.md), [Stepper](../reference/apis-arkui/arkui-ts/ts-basic-components-stepper.md), [StepperItem](../reference/apis-arkui/arkui-ts/ts-basic-components-stepperitem.md), [WaterFlow](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md), [FlowItem](../reference/apis-arkui/arkui-ts/ts-container-flowitem.md)
+- 容器类组件：[Badge](../reference/apis-arkui/arkui-ts/ts-container-badge.md)、[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)、[ColumnSplit](../reference/apis-arkui/arkui-ts/ts-container-columnsplit.md)、[Counter](../reference/apis-arkui/arkui-ts/ts-container-counter.md)、[Flex](../reference/apis-arkui/arkui-ts/ts-container-flex.md)、[GridCol](../reference/apis-arkui/arkui-ts/ts-container-gridcol.md)、[GridRow](../reference/apis-arkui/arkui-ts/ts-container-gridrow.md)、[Grid](../reference/apis-arkui/arkui-ts/ts-container-grid.md)、[GridItem](../reference/apis-arkui/arkui-ts/ts-container-griditem.md)、[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)、[ListItem](../reference/apis-arkui/arkui-ts/ts-container-listitem.md)、[ListItemGroup](../reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md)、[RelativeContainer](../reference/apis-arkui/arkui-ts/ts-container-relativecontainer.md)、[Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)、[RowSplit](../reference/apis-arkui/arkui-ts/ts-container-rowsplit.md)、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)、[Stack](../reference/apis-arkui/arkui-ts/ts-container-stack.md)、[Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md)、[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)、[TabContent](../reference/apis-arkui/arkui-ts/ts-container-tabcontent.md)、[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)、[SideBarContainer](../reference/apis-arkui/arkui-ts/ts-container-sidebarcontainer.md)、[Stepper](../reference/apis-arkui/arkui-ts/ts-basic-components-stepper.md)、[StepperItem](../reference/apis-arkui/arkui-ts/ts-basic-components-stepperitem.md)、[WaterFlow](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)、[FlowItem](../reference/apis-arkui/arkui-ts/ts-container-flowitem.md)
 
-- 自绘制类组件：[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md), [Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md), [Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md), [Web](../reference/apis-arkweb/arkts-basic-components-web.md)
+- 自绘制类组件：[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)、[Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[Web](../reference/apis-arkweb/arkts-basic-components-web.md)
 
-- 命令式自定义绘制节点：[BuilderNode](../reference/apis-arkui/js-apis-arkui-builderNode.md), [ComponentContent](../reference/apis-arkui/js-apis-arkui-ComponentContent.md), [ContentSlot](../reference/apis-arkui/arkui-ts/ts-components-contentSlot.md), [FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md), [Graphics](../reference/apis-arkui/js-apis-arkui-graphics.md), [NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md), [RenderNode](../reference/apis-arkui/js-apis-arkui-renderNode.md), [XComponentNode](../reference/apis-arkui/js-apis-arkui-xcomponentNode.md), [AttributeUpdater](../reference/apis-arkui/js-apis-arkui-AttributeUpdater.md), [ArkUI_NativeModule](../reference/apis-arkui/capi-arkui-nativemodule.md)（支持同层渲染的组件范围同ArkTS）
+- 命令式自定义绘制节点：[BuilderNode](../reference/apis-arkui/js-apis-arkui-builderNode.md)、[ComponentContent](../reference/apis-arkui/js-apis-arkui-ComponentContent.md)、[ContentSlot](../reference/apis-arkui/arkui-ts/ts-components-contentSlot.md)、[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)、[Graphics](../reference/apis-arkui/js-apis-arkui-graphics.md)、[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)、[RenderNode](../reference/apis-arkui/js-apis-arkui-renderNode.md)、[XComponentNode](../reference/apis-arkui/js-apis-arkui-xcomponentNode.md)、[AttributeUpdater](../reference/apis-arkui/js-apis-arkui-AttributeUpdater.md)、[ArkUI_NativeModule](../reference/apis-arkui/capi-arkui-nativemodule.md)（支持同层渲染的组件范围同ArkTS）
 
-**支持的组件通用属性与事件:**
+**支持的组件通用属性与事件：**
 
 - 不支持的通用属性：[分布式迁移标识](../reference/apis-arkui/arkui-ts/ts-universal-attributes-restoreId.md)，[特效绘制合并](../reference/apis-arkui/arkui-ts/ts-universal-attributes-use-effect.md)。
 
@@ -65,12 +65,12 @@ ArkWeb同层渲染特性主要提供两种能力：同层标签生命周期和�
 ### Web网页的同层渲染标签
 此规格仅针对Web网页，不适用于三方框架场景。
 
-如果应用需要在Web组件加载的网页中使用同层渲染，需要按照以下规格将网页中的&lt;embed&gt;、&lt;object&gt;标签指定为同层渲染组件。
+如果应用需要在Web组件加载的网页中使用同层渲染，需要按照以下规格将网页中的&lt;embed&gt;、&lt;object&gt;标签指定为同层渲染标签。
 
 **支持的H5标签：**
-- 支持&lt;embed&gt;标签：在开启同层渲染后，仅支持type类型为native前缀的标签识别为同层组件，不支持自定义属性。
+- 支持&lt;embed&gt;标签：在开启同层渲染后，仅支持type类型为native前缀的标签识别为同层标签，不支持自定义属性。
 
-- 支持&lt;object&gt;标签：在开启同层渲染后，支持将非标准MIME type的object标签识别为同层组件，支持通过param/value的自定义属性解析。
+- 支持&lt;object&gt;标签：在开启同层渲染后，支持将非标准MIME type的object标签识别为同层标签，支持通过param/value的自定义属性解析。
 
 - 不支持W3C规范标准标签（如&lt;input&gt;、&lt;video&gt;）定义为同层标签。
 
@@ -78,11 +78,11 @@ ArkWeb同层渲染特性主要提供两种能力：同层标签生命周期和�
 
 - 标签类型只支持英文字符，不区分大小写。
 
-**同层标签支持的css属性：** 
+**同层标签支持的CSS属性：** 
 
-display，position，z-index，visibility，opacity, background-color，background-image，width，height，padding，padding-left，padding-top，padding-right，padding-bottom，margin，margin-left，margin-top，margin-right，margin-bottom，border-width，border-style，border-color，border-left-width，border-left-style，border-left-color，border-top-width，border-top-style，border-top-color，border-right-width，border-right-style，border-right-color，border-bottom-width，border-bottom-style，border-bottom-color，border-left，border-right，border-top，border-bottom，border，border-top-left-radius，border-top-right-radius，border-bottom-left-radius，border-bottom-right-radius，border-radius，transition，transform（支持translate/scale，scale对应参数只支持大于等于0的值。从API版本26.1.0开始，可通过[nativeEmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#nativeembedoptions16)将[EmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#embedoptions16)中的supportTransformRotateAndSkew设为true，支持transform中的rotate和skew属性）
+display，position，z-index，visibility，opacity，background-color，background-image，width，height，padding，padding-left，padding-top，padding-right，padding-bottom，margin，margin-left，margin-top，margin-right，margin-bottom，border-width，border-style，border-color，border-left-width，border-left-style，border-left-color，border-top-width，border-top-style，border-top-color，border-right-width，border-right-style，border-right-color，border-bottom-width，border-bottom-style，border-bottom-color，border-left，border-right，border-top，border-bottom，border，border-top-left-radius，border-top-right-radius，border-bottom-left-radius，border-bottom-right-radius，border-radius，transition，transform（支持translate/scale，scale对应参数只支持大于等于0的值。从API version 26.1.0开始，可通过[nativeEmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#nativeembedoptions16)将[EmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#embedoptions16)中的supportTransformRotateAndSkew设为true，支持transform中的rotate和skew属性）
 
- 除上面支持的css属性范围，其他的css属性均不保证符合预期。
+ 除上面支持的CSS属性范围，其他的CSS属性均不保证符合预期。
 
 **同层标签的生命周期管理：** 
 当同层标签生命周期变化时触发[onNativeEmbedLifecycleChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedlifecyclechange11)回调。
@@ -96,19 +96,19 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
 - 不支持同层标签所在的应用页面缩放和[initialScale](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#initialscale9)、[zoom](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#zoom)、[zoomIn](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#zoomin)、[zoomOut](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#zoomout)等缩放接口。
 
-- 暂不支持鼠标、键盘、触摸板事件上报。
+- 暂不支持键盘事件上报；鼠标、触摸板事件可通过[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)回调上报（详见“同层渲染鼠标事件”小节）。
 
-- 支持默认将鼠标和触摸板左键事件（MousePress/MouseRelease/MouseMOVE）转换为触摸事件（TouchDOWN/TouchUP/TouchMOVE）上报。
+- 支持默认将鼠标和触摸板左键事件（MousePress/MouseRelease/MouseMove）转换为触摸事件（TouchDown/TouchUp/TouchMove）上报。
 
 **同层标签的可见状态变化：**
-当同层标签可见状态变化时触发[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)回调。
+当同层标签可见状态变化时触发[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)回调，该接口从API version 12开始支持。
 
 - 支持同层标签相对于视口的可见状态上报。
 
 - 默认不支持由于同层标签CSS样式或尺寸变化导致的可见状态变化上报，具体规格参考[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)。
 
 **同层渲染&lt;object&gt;标签内嵌param元素状态变化：**
-当同层渲染&lt;object&gt;内嵌标签param元素变化时触发[onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedobjectparamchange21)回调。
+当同层渲染&lt;object&gt;内嵌标签param元素变化时触发[onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedobjectparamchange21)回调，该接口从API version 21开始支持。
 
 - 支持上报param元素的增加、修改、删除三种状态变化。
 
@@ -128,7 +128,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
 - Web组件：仅支持一层同层渲染嵌套，不支持多层同层渲染嵌套。输入事件只支持滑动、点击、长按，不支持拖拽、旋转、缩放。
 
-- 涉及界面交互的ArkUI组件（如TextInput等）：建议在页面布局中使用Stack包裹同层组件容器与BuilderNode，并使两者位置一致，NodeContainer要与&lt;embed&gt;/&lt;object&gt;标签对齐，以保障组件正常交互。如两者位置不一致，可能出现的问题有：TextInput/TextArea等附属的文本选择框位置错位（如下图）、LoadingProgress/Marquee等组件的动画启停与组件可见状态不匹配。
+- 涉及界面交互的ArkUI组件（如TextInput等）：建议在页面布局中使用Stack包裹同层组件容器（NodeContainer）与Web组件，并使NodeContainer要与&lt;embed&gt;/&lt;object&gt;标签对齐，以保障组件正常交互。如两者位置不一致，可能出现的问题有：TextInput/TextArea等附属的文本选择框位置错位（如下图）、LoadingProgress/Marquee等组件的动画启停与组件可见状态不匹配。
 
   **图2** 未使用Stack包裹，TextInput的位置错位
 
@@ -149,12 +149,12 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
    同层渲染支持&lt;embed&gt;/&lt;object&gt;两种标签。type类型可任意指定，两个字符串参数均不区分大小写，ArkWeb内核将会统一转换为小写。其中，tag字符串使用全字符串匹配，type使用字符串前缀匹配。
 
-   若开发者不使用该接口或该接口接收的为非法字符串（空字符串）时，ArkWeb内核将使用默认设置，即"embed" + "native/"前缀模式。若指定类型与W3C定义的&lt;embed&gt;或&lt;object&gt;标准类型重合，如registerNativeEmbedRule("object", "application/pdf")，ArkWeb将遵循W3C标准行为，不会将其识别为同层标签。 
+   若开发者不调用registerNativeEmbedRule接口，或该接口接收到非法字符串（空字符串）时，ArkWeb内核将使用默认设置，即"embed" + "native/"前缀模式。若指定类型与W3C定义的&lt;embed&gt;或&lt;object&gt;标准类型重合，如registerNativeEmbedRule("object", "application/pdf")，ArkWeb将遵循W3C标准行为，不会将其识别为同层标签。 
 
    - 采用&lt;embed&gt;标签。
 
      ```html
-     <!--HAP's src/main/resources/rawfile/text.html-->
+     <!-- HAP's src/main/resources/rawfile/text.html -->
      <!DOCTYPE html>
      <html>
      <head>
@@ -188,7 +188,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
      与registerNativeEmbedRule相对应的前端页面代码，类型可使用"test"及以"test"为前缀的字串。
 
       ```html
-      <!--HAP's src/main/resources/rawfile/test2.html-->
+      <!-- HAP's src/main/resources/rawfile/test2.html -->
       <!DOCTYPE html>
       <html>
       <head>
@@ -223,7 +223,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
 3. 创建自定义组件。
 
-   同层渲染功能开启后，展示在对应区域的系统组件。
+   同层渲染功能开启后，创建的系统组件将展示在对应区域。
 
    <!-- @[text_input_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) --> 
    
@@ -296,7 +296,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
            this.rootNode.build(
              wrapBuilder(textInputBuilder), {  textOne: 'myTextInput', width: this.width_, height: this.height_  });
            return this.rootNode.getFrameNode();
-         }else{
+         } else {
            return null;
          }
        }
@@ -364,7 +364,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
        this.widthMap.set(componentId, this.uiContext.px2vp(embed.info?.width));
        this.heightMap.set(componentId, this.uiContext.px2vp(embed.info?.height));
        this.positionMap.set(componentId, this.edges);
-       // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器,需要将push动作放在set之后。
+       // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器，需要将push动作放在set之后。
        this.componentIdArr.push(componentId);
      } else if (embed.status === NativeEmbedStatus.UPDATE) {
        let nodeController = this.nodeControllerMap.get(componentId);
@@ -430,12 +430,12 @@ display，position，z-index，visibility，opacity, background-color，backgrou
    })
    ```
 
-7. 同层渲染鼠标事件
+7. 同层渲染鼠标事件。
 
-   开启该功能后，在同层渲染的区域进行下述动作时，ArkWeb内核会触发[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)注册的回调函数：
+   开启该功能后，从API version 20开始，在同层渲染的区域进行下述动作时，ArkWeb内核会触发[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)注册的回调函数：
 
    - 使用鼠标左键、中键、右键进行点击或长按。
-   - 使用触摸板进行对应鼠标左键、中键、右键点击长按的操作。
+   - 使用触摸板进行对应鼠标左键、中键、右键点或长按的操作。
 
    开发者则需要调用[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)来监听同层渲染区域的鼠标事件。
 
@@ -534,7 +534,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
           this.rootNode.build(
             wrapBuilder(textInputBuilder), {  textOne: 'myTextInput', width: this.width_, height: this.height_  });
           return this.rootNode.getFrameNode();
-        }else{
+        } else {
           return null;
         }
       }
@@ -649,7 +649,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
                   this.widthMap.set(componentId, this.uiContext.px2vp(embed.info?.width));
                   this.heightMap.set(componentId, this.uiContext.px2vp(embed.info?.height));
                   this.positionMap.set(componentId, this.edges);
-                  // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器,需要将push动作放在set之后。
+                  // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器，需要将push动作放在set之后。
                   this.componentIdArr.push(componentId);
                 } else if (embed.status === NativeEmbedStatus.UPDATE) {
                   let nodeController = this.nodeControllerMap.get(componentId);
@@ -761,7 +761,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
     private rootNode: BuilderNode<[Params]> | undefined | null;
     private embedId_ : string = '';
     private surfaceId_ : string = '';
-    private renderType_ :NodeRenderType = NodeRenderType.RENDER_TYPE_DISPLAY;
+    private renderType_ : NodeRenderType = NodeRenderType.RENDER_TYPE_DISPLAY;
     private width_ : number = 0;
     private height_ : number = 0;
     private type_ : string = '';
@@ -913,16 +913,16 @@ display，position，z-index，visibility，opacity, background-color，backgrou
                   this.widthMap.set(componentId,  this.uiContext.px2vp(embed.info?.width));
                   this.heightMap.set(componentId,  this.uiContext.px2vp(embed.info?.height));
                   interface UpdateNodeParams {
-                       textOne: string;
-                       width: number;
-                       height: number;
-                     }
-                     const updateParams: UpdateNodeParams = {
-                       textOne: 'update',
-                       width: this.uiContext.px2vp(embed.info?.width),
-                       height: this.uiContext.px2vp(embed.info?.height)
-                     }
-                     nodeController?.updateNode(updateParams);
+                      textOne: string;
+                      width: number;
+                      height: number;
+                    }
+                    const updateParams: UpdateNodeParams = {
+                      textOne: 'update',
+                      width: this.uiContext.px2vp(embed.info?.width),
+                      height: this.uiContext.px2vp(embed.info?.height)
+                    }
+                    nodeController?.updateNode(updateParams);
                 } else if (embed.status === NativeEmbedStatus.DESTROY) {
                   let nodeController = this.nodeControllerMap.get(componentId);
                   nodeController?.setDestroy(true);
@@ -959,14 +959,14 @@ display，position，z-index，visibility，opacity, background-color，backgrou
                 this.componentIdArr.forEach((componentId: string) => {
                   let nodeController = this.nodeControllerMap.get(componentId);
                   // 将获取到的同层区域的事件发送到该区域embedId对应的nodeController上。
-                  if(nodeController?.getEmbedId() === mouse.embedId) {
+                  if (nodeController?.getEmbedId() === mouse.embedId) {
                     let ret = nodeController?.postInputEvent(mouse.mouseEvent);
-                    if(ret) {
+                    if (ret) {
                       console.info('onNativeEmbedMouseEvent success ' + componentId);
                     } else {
                       console.info('onNativeEmbedMouseEvent fail ' + componentId);
                     }
-                    if(mouse.result) {
+                    if (mouse.result) {
                       // 通知Web组件鼠标事件消费结果。
                       mouse.result.setMouseEventResult(ret);
                     }
@@ -1040,7 +1040,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
             break;
           case 'paused': // pause成功调用后触发该状态机上报。
             console.info('AVPlayer state paused called.');
-            avPlayer.play(); // 再次播放接口开始播放。
+            avPlayer.play(); // 再次调用播放接口开始播放。
             break;
           case 'completed': // 播放接口后触发该状态机上报。
             console.info('AVPlayer state completed called.');
@@ -1070,7 +1070,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
         // 使用时需要自行替换视频链接。
         avPlayer.url = 'xxx/demo.mp4';
       } catch (error) {
-        console.error('Failed to create or play video: ', error);
+        console.error(`Failed to create or play video. Code is ${(error as BusinessError).code}, message is ${(error as BusinessError).message}`);
       }
     }
   }
@@ -1079,7 +1079,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 - 前端页面示例。
 
   ```html
-  <!--HAP's src/main/resources/rawfile/test3.html-->
+  <!-- HAP's src/main/resources/rawfile/test3.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -1170,7 +1170,7 @@ class MyNodeController extends NodeController {
         this.rootNode.build(
           wrapBuilder(textInputBuilder2), {  textOne: 'myTextInput', width: this.width_, height: this.height_  });
         return this.rootNode.getFrameNode();
-      } else{
+      } else {
         return null;
       }
     }
@@ -1306,7 +1306,7 @@ struct Page{
                 this.widthMap.set(componentId, this.uiContext.px2vp(embed.info?.width));
                 this.heightMap.set(componentId, this.uiContext.px2vp(embed.info?.height));
                 this.positionMap.set(componentId, this.edges);
-                // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器,需要将push动作放在set之后。
+                // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器，需要将push动作放在set之后。
                 this.componentIdArr.push(componentId);
               } else if (embed.status === NativeEmbedStatus.UPDATE) {
                 let nodeController = this.nodeControllerMap.get(componentId);
@@ -1369,9 +1369,9 @@ struct Page{
   
 - 前端页面示例：
 
-  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在ets侧注册&lt;object&gt;标签及type类型。
+  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在应用侧注册&lt;object&gt;标签及type类型。
   ```html
-  <!--HAP's src/main/resources/rawfile/test4.html-->
+  <!-- HAP's src/main/resources/rawfile/test4.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -1461,10 +1461,10 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
       }
       if (!this.rootNode) {// rootNode 为undefined时。
         this.rootNode = new BuilderNode(uiContext, { surfaceId: this.surfaceId_, type: this.renderType_ });
-        if(this.rootNode) {
+        if (this.rootNode) {
           this.rootNode.build(wrapBuilder(imageBuilder), {  textOne: 'myImage', width: this.width_, height: this.height_  })
           return this.rootNode.getFrameNode();
-        }else{
+        } else {
           return null;
         }
       }
@@ -1492,7 +1492,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   }
   @Component
   struct ImageComponent {
-    @Prop params: Params
+    @Prop params: Params;
     private imageOne: Resource = $rawfile('demo.png');
     @State src: Resource = this.imageOne
     build() {
@@ -1529,7 +1529,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
                 .width(this.widthMap.get(componentId))
                 .height(this.heightMap.get(componentId))
             }, (embedId: string) => embedId)
-            // Web组件加载本地text.html页面。
+            // Web组件加载本地test.html页面。
             Web({src: $rawfile('test.html'), controller: this.browserTabController})
               // 配置同层渲染开关开启。
               .enableNativeEmbedMode(true)
@@ -1556,7 +1556,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
                   this.widthMap.set(componentId, this.uiContext.px2vp(embed.info?.width));
                   this.heightMap.set(componentId, this.uiContext.px2vp(embed.info?.height));
                   this.positionMap.set(componentId, this.edges);
-                  // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器,需要将push动作放在set之后。
+                  // 将Web传入的embed的id属性存入@State状态数组变量中，用于动态创建nodeContainer节点容器，需要将push动作放在set之后。
                   this.componentIdArr.push(componentId)
                 } else if (embed.status == NativeEmbedStatus.UPDATE) {
                   let nodeController = this.nodeControllerMap.get(componentId);
@@ -1598,9 +1598,9 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
 - 前端页面示例：
 
-  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在ets侧注册&lt;object&gt;标签及type类型。
+  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在应用侧注册&lt;object&gt;标签及type类型。
   ```html
-    <!--HAP's src/main/resources/rawfile/test.html-->
+    <!-- HAP's src/main/resources/rawfile/test.html -->
     <!DOCTYPE html>
     <html>
     <head>
@@ -1608,7 +1608,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
     </head>
     <body>
     <div>
-        <!-- 属性设置为object-fit:none，纹理不拉伸，左顶角对齐。-->
+        <!-- 属性设置为object-fit:none，纹理不拉伸，左顶角对齐。 -->
         <embed id="nativeVideo"
                type="native/camera"
                arkwebnativestyle="object-fit:none"/>
@@ -1626,7 +1626,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
 - transform rotate/skew变换导致
 
-  同层标签应用CSS transform中的rotate/skew变换后，画面会出现拉伸变形，从API版本26.1.0开始，可通过[nativeEmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#nativeembedoptions16)将[EmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#embedoptions16)中的supportTransformRotateAndSkew设为true解决。
+  同层标签应用CSS transform中的rotate/skew变换后，画面会出现拉伸变形，从API version 26.1.0开始，可通过[nativeEmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#nativeembedoptions16)将[EmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#embedoptions16)中的supportTransformRotateAndSkew设为true解决。
 
 - 自定义组件宽高未指定为同层渲染标签的宽高
 
@@ -1670,7 +1670,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
 - 同层渲染开关[enableNativeEmbedMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativeembedmode11)未开启
 
-  使用同层渲染技术需要显式开启同层渲染开关
+  使用同层渲染技术需要显式开启同层渲染开关。
   <!-- @[enable_native_embedmode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
   
   ``` TypeScript
@@ -1685,7 +1685,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   如果使用&lt;embed&gt;标签，需要显式书写embed，并且type类型以"native/"开头；如果使用&lt;object&gt;标签，需要注册&lt;object&gt;标签及type类型。
 
 ### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位的解决方法
-首先，需使用Stack包裹同层组件容器和BuilderNode。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
+首先，需使用Stack包裹同层组件容器（NodeContainer）和Web组件。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
 <!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
 
 ``` TypeScript
