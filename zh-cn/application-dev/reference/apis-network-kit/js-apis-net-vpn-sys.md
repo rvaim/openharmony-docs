@@ -716,7 +716,7 @@ addSysVpnConfig(config: SysVpnConfig): Promise\<void\>
 
 | 参数名 | 类型                          | 必填 | 说明                     |
 | ------ | ----------------------------- | ---- | ------------------------ |
-| config | [SysVpnConfig](#sysvpnconfig) | 是   | 系统VPN网络配置信息。    |
+| config | [SysVpnConfig](#sysvpnconfig12) | 是   | 系统VPN网络配置信息。    |
 
 **返回值：**
 
@@ -997,7 +997,7 @@ vpn.getConnectedVpnAppInfo().then((appInfo: Array<string>) => {
 | ------------------------------- | ----------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
 | vpnId                           | string                                                      | 否   | 是   | VPN唯一标识（uuid）。                                        |
 | vpnName                         | string                                                      | 否   | 是   | VPN名称。                                                    |
-| vpnType                         | [SysVpnType](#sysvpntype)                                  | 否   | 是   | VPN类型。                                                    |
+| vpnType                         | [SysVpnType](#sysvpntype12)                                  | 否   | 是   | VPN类型。                                                    |
 | userName                        | string                                                      | 否   | 是   | VPN用户名。                                                  |
 | password                        | string                                                      | 否   | 是   | VPN密码。                                                    |
 | saveLogin                       | boolean                                                     | 否   | 是   | 是否保存用户名和密码。true表示保存，false表示不保存。默认值为false。 |
@@ -1010,7 +1010,7 @@ vpn.getConnectedVpnAppInfo().then((appInfo: Array<string>) => {
 
 ## OpenVpnConfig<sup>12+</sup>
 
-OpenVPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
+OpenVPN网络配置。继承自[SysVpnConfig](#sysvpnconfig12)。
 
 **系统接口**：此接口为系统接口。
 
@@ -1030,7 +1030,7 @@ OpenVPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 
 ## IpsecVpnConfig<sup>12+</sup>
 
-IPsec VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
+IPsec VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig12)。
 
 **系统接口**：此接口为系统接口。
 
@@ -1055,7 +1055,7 @@ IPsec VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 
 ## L2tpVpnConfig<sup>12+</sup>
 
-L2TP VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
+L2TP VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig12)。
 
 **系统接口**：此接口为系统接口。
 
