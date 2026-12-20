@@ -985,7 +985,7 @@ vpn.getConnectedVpnAppInfo().then((appInfo: Array<string>) => {
 });
 ```
 
-## SysVpnConfig
+## SysVpnConfig<sup>12+</sup>
 
 系统VPN网络配置。继承自[VpnConfig](#vpnconfig)。
 
@@ -1004,11 +1004,11 @@ vpn.getConnectedVpnAppInfo().then((appInfo: Array<string>) => {
 | userId                          | number                                                      | 否   | 是   | 系统用户ID。                                                 |
 | forwardingRoutes                | string                                                      | 否   | 是   | VPN的转发路由。                                              |
 | remoteAddresses<sup>20+</sup>   | Array\<string\>                                             | 否   | 是   | 远端服务器地址列表。                                         |
-| localAddresses<sup>26.0.0+</sup> | Array\<[LinkAddress](js-apis-net-connection.md#linkaddress)\> | 否   | 是   | VPN接口的本地地址列表。                                      |
+| localAddresses | Array\<[LinkAddress](js-apis-net-connection.md#linkaddress)\> | 否   | 是   | VPN接口的本地地址列表。<br>**起始版本：** 26.0.0 |
 | pkcs12Password<sup>20+</sup>    | string                                                      | 否   | 是   | IPsec VPN的p12证书密码。                                     |
 | pkcs12FileData<sup>20+</sup>    | Uint8Array                                                  | 否   | 是   | IPsec VPN的p12证书数据。                                     |
 
-## OpenVpnConfig
+## OpenVpnConfig<sup>12+</sup>
 
 OpenVPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 
@@ -1028,7 +1028,7 @@ OpenVPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 | ovpnUserCertFilePath | string | 否 | 是 | OpenVPN用户证书文件路径。 |
 | ovpnPrivateKeyFilePath | string | 否 | 是 | OpenVPN私钥文件路径。    |
 
-## IpsecVpnConfig
+## IpsecVpnConfig<sup>12+</sup>
 
 IPsec VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 
@@ -1053,7 +1053,7 @@ IPsec VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 | ipsecPrivateServerCertFilePath   | string | 否   | 是   | 服务端私钥证书文件路径。      |
 | ipsecPublicServerCertFilePath    | string | 否   | 是   | 服务端公钥证书文件路径。      |
 
-## L2tpVpnConfig
+## L2tpVpnConfig<sup>12+</sup>
 
 L2TP VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 
@@ -1082,7 +1082,7 @@ L2TP VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig)。
 | xl2tpdConfig                     | string | 否   | 是   | xl2tpd配置。                  |
 | l2tpSharedKey                    | string | 否   | 是   | L2TP共享密钥。                |
 
-## SysVpnType
+## SysVpnType<sup>12+</sup>
 
 系统VPN网络类型。
 

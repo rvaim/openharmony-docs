@@ -332,6 +332,8 @@ enableEthernetInterface(): Promise\<void>
 
 启用以太网接口。使用Promise异步回调。
 
+**起始版本：** 26.0.0
+
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
@@ -374,6 +376,8 @@ disableEthernetInterface(): Promise\<void>
 
 禁用以太网接口。使用Promise异步回调。
 
+**起始版本：** 26.0.0
+
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
@@ -415,6 +419,8 @@ ethernet.disableEthernetInterface().then(() => {
 isEthernetEnabled(): boolean
 
 查询以太网全局开关是否开启。
+
+**起始版本：** 26.0.0
 
 **系统接口**：此接口为系统接口。
 
