@@ -36,7 +36,7 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 | 名称         | 类型   | 只读 | 可选 | 说明 |
 | ------------ | ------ | ---- | ---- | ---- |
 | modelName    | string | 否   | 否   | 模型名称，是模型的唯一标识。<br>最大长度为256字节且不能为空。 |
-| modelVersion | string | 否   | 是   | 模型版本。调用[downloadModel()](#modelmanagerdownloadmodel)或[checkModelUpdate()](#modelmanagercheckmodelupdate)时若不传入，则使用服务端最新版本或已安装版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
+| modelVersion | string | 否   | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
 | modelPath    | string | 否   | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
 | modelSize    | number | 否   | 是   | 模型大小。<br>取值范围为[0,2^63-1]。单位为字节。取值限定为整数。默认值：0。 |
 | extParam     | string | 否   | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
@@ -259,7 +259,7 @@ downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。仅modelName为必填字段；若不传modelVersion，则使用服务端最新版本或已安装版本。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -312,11 +312,6 @@ pauseDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 暂停指定模型的下载。使用Promise异步回调。
 
-> **说明：**
->
-> - 若模型不在DOWNLOADING状态，本接口为无操作，Promise正常解析。暂停成功后，模型状态变为DOWNLOAD_PAUSED，可调用[resumeDownload()](#modelmanagerresumedownload)恢复下载。
-> - 若未通过[onModelStatusChange()](#modelmanageronmodelstatuschange)注册回调，状态变化不会送达。
-
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -331,7 +326,7 @@ pauseDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。仅modelName为必填字段；若不传modelVersion，则使用服务端最新版本或已安装版本。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -377,13 +372,7 @@ try {
 
 resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
-从断点恢复指定模型的下载。使用Promise异步回调。
-
-> **说明：**
->
-> - 仅DOWNLOAD_PAUSED、DOWNLOAD_FAILED、COPY_FAILED、INSTALL_FAILED状态的模型可恢复，其他状态将返回错误码；若下载任务不存在，将返回错误码[37003002](errorcode-modelManager.md#37003002-下载任务不存在)。
-> - 已取消的任务不能恢复，如需重新下载请调用[downloadModel()](#modelmanagerdownloadmodel)。
-> - 若未通过[onModelStatusChange()](#modelmanageronmodelstatuschange)注册回调，状态变化及下载进度不会送达。
+恢复指定模型的下载。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -399,7 +388,7 @@ resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。仅modelName为必填字段；若不传modelVersion，则使用服务端最新版本或已安装版本。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -452,7 +441,6 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 > - 若存在已安装版本，调用该接口取消成功后模型状态变为READY。
 > - 若不存在已安装的版本，调用本接口取消成功后状态变为UNDOWNLOADED。
 > - 已取消的任务不能恢复，如需重新下载请调用[downloadModel()](#modelmanagerdownloadmodel)。
-> - 取消路径不保证状态变化事件送达，请通过[onModelStatusChange()](#modelmanageronmodelstatuschange)回调或[getInstallModelInfo()](#modelmanagergetinstallmodelinfo)查询获取最新状态。
 
 **起始版本：** 26.1.0
 
@@ -468,7 +456,7 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。仅modelName为必填字段；若不传modelVersion，则使用服务端最新版本或已安装版本。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -622,12 +610,7 @@ try {
 
 downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult): Promise&lt;void&gt;
 
-向服务回传指定模型的下载授权结果。本接口由处理下载授权的应用（如授权弹窗）在用户决策完成后调用；当模型下载处于等待用户授权状态（WAITING_AUTH）时，可调用本接口上报授权结果：AUTHORIZED表示用户同意下载授权，服务端启动下载任务；DENIED表示用户拒绝下载授权，服务端不启动下载任务。使用Promise异步回调。
-
-> **说明：**
->
-> - 若未通过[onModelStatusChange()](#modelmanageronmodelstatuschange)注册回调，状态变化及下载进度不会送达。
-> - 若当前无等待授权的下载任务，调用本接口时Promise正常解析。
+系统应用自身获得用户明确授权后启动下载。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -643,8 +626,8 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 
 | 参数名     | 类型                                      | 必填 | 说明 |
 | ---------- | ----------------------------------------- | ---- | ---- |
-| modelInfo  | [ModelInfo](#modelinfo)                   | 是   | 表示模型信息。仅modelName为必填字段；若不传modelVersion，则使用服务端最新版本或已安装版本。 |
-| authResult | [DownloadAuthResult](#downloadauthresult) | 是   | 表示授权结果。AUTHORIZED表示用户同意下载授权，服务端将启动下载任务；DENIED表示用户拒绝下载授权，服务端不启动下载任务。 |
+| modelInfo  | [ModelInfo](#modelinfo)                   | 是   | 表示模型信息。 |
+| authResult | [DownloadAuthResult](#downloadauthresult) | 是   | 表示授权结果。 |
 
 **返回值：**
 
@@ -687,13 +670,7 @@ try {
 
 reportModelUsage(modelName: string): Promise&lt;void&gt;
 
-上报指定模型的使用行为。适用于应用在每次使用模型后向系统上报该模型已被使用的场景；服务端校验模型名称合法后，持久化记录该模型最近使用时间戳，供模型管理策略（如长期未使用的模型的老化治理）消费。使用Promise异步回调。
-
-> **说明：**
->
-> - 本接口不触发状态变化事件，也不修改模型的部署状态。
-> - 重复调用为幂等操作，每次调用刷新最近使用时间戳。
-> - 模型必须存在于模型配置中且已安装在设备上。
+上报指定模型的使用行为。服务端校验模型名称合法后，持久化记录该模型最近使用时间戳。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
