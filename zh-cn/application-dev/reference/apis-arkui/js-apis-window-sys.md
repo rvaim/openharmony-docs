@@ -1163,8 +1163,6 @@ getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
 
 **系统能力：** SystemCapability.Window.SessionManager
 
-**设备行为差异：** 该接口在车机设备中可正常调用，在其他设备中返回801错误码。
-
 **返回值：**
 
 | 类型 | 说明 |
