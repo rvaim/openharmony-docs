@@ -155,7 +155,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### Listening for All PhotoAssets
 
-Register a listener for all PhotoAsset instance. When a PhotoAsset instance changes, the registered callback will be invoked.
+Register a listener for all PhotoAsset instances. When a PhotoAsset instance changes, the registered callback will be invoked.
 
 **Prerequisites**
 

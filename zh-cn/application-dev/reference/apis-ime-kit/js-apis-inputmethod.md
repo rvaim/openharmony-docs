@@ -954,7 +954,7 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID不合法时返回错误码401；窗口ID合法但窗口不存在时返回错误码12800030；窗口ID合法且存在但所在应用进程存在多个窗口时返回错误码12800031。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **返回值：**
@@ -969,14 +969,13 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息                             |
 | -------- | -------------------------------------- |
-| 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 801 | Capability not supported. |
-| 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
+| 201 | permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800016 | input method client is not editable. |
 | 12800030 | the specified window does not exist. |
-| 12800031 | the specified window does not support this operation. Possible cause: multiple windows exist in the same application process. |
+| 12800031 | the specified window does not support this operation. Possible cause: Multiple windows exist in the same application process. |
 
 **示例：**
 
@@ -1015,7 +1014,7 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID不合法时返回错误码401；窗口ID合法但窗口不存在时返回错误码12800030；窗口ID合法且存在但所在应用进程存在多个窗口时返回错误码12800031。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **错误码：**
@@ -1024,14 +1023,13 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 
 | 错误码ID | 错误信息                             |
 | -------- | -------------------------------------- |
-| 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 801 | Capability not supported. |
-| 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
+| 201 | permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800016 | input method client is not editable. |
 | 12800030 | the specified window does not exist. |
-| 12800031 | the specified window does not support this operation. Possible cause: multiple windows exist in the same application process. |
+| 12800031 | the specified window does not support this operation. Possible cause: Multiple windows exist in the same application process. |
 
 **示例：**
 
@@ -1357,9 +1355,9 @@ onTerminated(): void
 
 > **说明：**
 >
-> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 当应用取消注册时，会触发当前已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用取消注册时，会触发当前已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3972,7 +3970,7 @@ InputMethodSetting提供输入法配置与查询能力，面向前台应用提�
 - 输入法变化订阅：通过[on('imeChange')](#onimechange9)订阅输入法及子类型变化事件，当用户切换输入法时收到通知。
 - 输入法列表查询：通过[getInputMethods()](#getinputmethods9)查询已激活/未激活输入法列表，通过[getAllInputMethods()](js-apis-inputmethod.md#getallinputmethods11)查询所有已安装输入法列表，通过[listInputMethodSubtype()](#listinputmethodsubtype9)查询指定输入法的子类型列表。
 - 面板可见性查询：通过isPanelShown()查询输入法面板是否显示。
-- 输入法选择对话框：通过[showOptionalInputMethods()](#showoptionalinputmethodsdeprecated)显示输入法选择对话框（已废弃，建议使用InputMethodListDialog）。
+- 输入法选择对话框：通过[showOptionalInputMethods()](#showoptionalinputmethodsdeprecated)显示输入法选择对话框（已废弃，建议使用[InputMethodListDialog](js-apis-inputmethodlist.md#inputmethodlistdialog)）。
 
 需通过[getSetting()](#inputmethodgetsetting9)获取InputMethodSetting实例后使用。
 

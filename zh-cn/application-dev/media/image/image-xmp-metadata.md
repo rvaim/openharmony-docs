@@ -319,7 +319,7 @@ async setLanguageQualifier(xmpMetadata: image.XMPMetadata): Promise<void> {
 ``` TypeScript
 async enumerateNamespaceTags(xmpMetadata: image.XMPMetadata): Promise<void> {
   try {
-    // 遍历Dublin Core命名空间下的全部字段。
+    // 遍历Dublin Core命名空间下的全部标签。
     xmpMetadata.enumerateTags((path: string, tag: image.XMPTag): boolean => {
       console.info(`path: ${path}, name: ${tag.name}, value: ${tag.value}`);
       return true;  // 返回true继续遍历。

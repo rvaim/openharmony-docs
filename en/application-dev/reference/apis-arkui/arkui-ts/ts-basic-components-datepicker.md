@@ -73,7 +73,7 @@ Describes the parameters of the date picker.
 | The start date is later than the current system date, and the selected date is not set.   | The start date is set to the selected date. |
 | The end date is earlier than the current system date, and the selected date is not set.   | The end date is set to the selected date. |
 | The set date is in invalid format, for example, **'1999-13-32'**.  | The default value is used. |
-| The start date or end date is earlier than the earliest date in the valid date range.   | The start date or end date is set to the default state date.|
+| The start date or end date is earlier than the earliest date in the valid date range.   | The start date or end date is set to the default start date.|
 | The start date or end date is later than the latest date in the valid date range.   | The start date or end date is set to the default end date.|
 | Both the start date and end date are earlier than the earliest date in the valid date range.| The start date and end date are set to the earliest date in the valid date range.|
 | Both the start date and end date are later than the latest date in the valid date range.| The start date and end date are set to the latest date in the valid date range.|

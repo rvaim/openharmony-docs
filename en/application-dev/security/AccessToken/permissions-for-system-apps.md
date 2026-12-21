@@ -7214,6 +7214,20 @@ Allows a system application to call the upgrade methods to download, update, and
 
 **Valid since**: 20
 
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+Allows Picker to read and write the database for playing security shield animation.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.ACCESS_ANCO_APP_DATA
 
 Allows an application to access the directory containing compatible applications.
@@ -10294,6 +10308,20 @@ Allows a system application to control the access of WI-FI P2P group clients.
 
 **Valid since**: 26.1.0
 
+## ohos.permission.MOUNT_SANDBOX_SETTINGS
+ 
+Allows an application to mount a specified file directory to the Settings application sandbox directory.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
 ## ohos.permission.ACCESS_DATA_PROXY_SERVICE
 
 Allows an application to access and manage data update proxy service components.
@@ -10322,4 +10350,74 @@ Allows a system application to use AI to proactively protect sensitive informati
  
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
  
+**Valid since**: 26.1.0
+
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+Allows an application to obtain system version information.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+Allows an application to push OTA update status and progress to update the HMI interface.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+Allows an application to control the upgrade and installation of the application-layer device.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+Allows a system application to delete model files of the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+Allows a system application to use model files managed by the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
 **Valid since**: 26.1.0

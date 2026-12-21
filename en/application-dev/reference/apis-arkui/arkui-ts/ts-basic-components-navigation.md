@@ -839,7 +839,7 @@ Starting from API version 12, **NavPathStack** is inheritable. Objects of a deri
 > **NOTE**
 >
 > 1. When multiple navigation controller operations are triggered in succession, the intermediate states are bypassed, and only the final result of the operations is rendered.<br/>
-> Example: If a pop operation is performed on page 1 followed by a push on the same page, the system considers the states before and after the operations to be the same and does not perform any operations. To forcibly push a new page 1 instance, set the **launchMode** attribute in [NavigationOption](#navigationoptions12) to **LaunchMode.NEW_INSTANCE**.
+> Example: If a pop operation is performed on page 1 followed by a push on the same page, the system considers the states before and after the operations to be the same and does not perform any operations. To forcibly push a new page 1 instance, set the **launchMode** attribute in [NavigationOptions](#navigationoptions12) to **LaunchMode.NEW_INSTANCE**.
 >
 > 2. You are advised not to manage the navigation controllers by listening to page lifecycles.
 >

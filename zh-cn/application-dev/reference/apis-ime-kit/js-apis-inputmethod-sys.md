@@ -97,7 +97,7 @@ switchInputMethodWithSubtype();
 
 ## InputMethodSetting<sup>9+</sup>
 
-下列API均需使用[getSetting](./js-apis-inputmethod.md#inputmethodgetsetting9)获取到InputMethodSetting实例后，通过实例调用。
+下列API均需使用[getSetting()](./js-apis-inputmethod.md#inputmethodgetsetting9)获取到InputMethodSetting实例后，通过实例调用。
 
 ### on('imeShow')<sup>10+</sup>
 
@@ -794,7 +794,7 @@ inputMethod.getSetting().offImeChangeWithUserId();
 
 ## InputMethodController
 
-下列API示例中都需使用[getController](./js-apis-inputmethod.md#inputmethodgetcontroller9)获取到InputMethodController实例，再通过实例调用对应方法。
+下列API示例中都需使用[getController()](./js-apis-inputmethod.md#inputmethodgetcontroller9)获取到InputMethodController实例，再通过实例调用对应方法。
 
 ### showSoftKeyboard<sup>23+</sup>
 

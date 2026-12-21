@@ -186,7 +186,7 @@ Describes the options for showing the dialog box.
 | buttons  | [[Button](#button), [Button](#button)?, [Button](#button)?] | No    | Array of buttons in the dialog box. The structure is {text:'button', color: '\#666666'}, which supports 1 to 3 buttons. If more than 3 buttons are specified, the dialog box is not displayed. |
 | success  | (data: [ShowDialogSuccessResponse](#showdialogsuccessresponse)) => void | No   | Callback invoked upon success.                            |
 | cancel   | (data: string, code: string) => void     | No    | Callback invoked when the API call is canceled.                             |
-| complete | (data: string) => void                   | No   | Called invoked when the API call is complete.                            |
+| complete | (data: string) => void                   | No   | Callback invoked when the API call is complete.                            |
 
 ## ShowActionMenuOptions<sup>6+</sup>
 

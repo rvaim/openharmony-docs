@@ -372,7 +372,7 @@ The following configuration is provided as an example only. Configure each field
 4. Use the **DataShareHelper** APIs to access the services provided by the provider, for example, adding, deleting, modifying, and querying data.
 
    ```ts
-   // Construct two pieces of data. The first data is not configured with proxyDatas and cannot be accessed by other applications.
+   // Create two data items. The first requires no configuration and is for use only by the publishing app.
    let data : Array<dataShare.PublishedItem> = [
      {key:"city", subscriberId:"11", data:"xian"},
      {key:"datashareproxy://com.acts.ohos.data.datasharetest/weather", subscriberId:"11", data:JSON.stringify("Qing")}];
