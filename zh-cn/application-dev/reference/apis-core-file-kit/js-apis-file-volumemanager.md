@@ -151,7 +151,7 @@ getDiskPowerCycleCount(sysPath: string): Promise&lt;number&gt;
 
 **起始版本**：26.1.0
 
-**需要权限**：ohos.permission.ENTERPRISE_MANAGE_DISK
+**需要权限**：ohos.permission.ACCESS_DISK_PHY_INFO
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -204,7 +204,7 @@ getDiskPowerOnHours(sysPath: string): Promise&lt;number&gt;
 
 **起始版本**：26.1.0
 
-**需要权限**：ohos.permission.ENTERPRISE_MANAGE_DISK
+**需要权限**：ohos.permission.ACCESS_DISK_PHY_INFO
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
