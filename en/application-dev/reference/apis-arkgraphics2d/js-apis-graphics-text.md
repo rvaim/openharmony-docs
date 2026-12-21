@@ -1292,7 +1292,7 @@ struct Index {
           try {
             fc.loadFontSyncWithCheck(this.fontFamily, '/system/fonts/NotoSansCJK-Regular.ttc', 1);
           } catch (e) {
-            console.error(`Failed to do loadFontWithCheck, error: ${JSON.stringify(e)} message: ${e.message}`);
+            console.error(`Failed to do loadFontSyncWithCheck, error: ${JSON.stringify(e)} message: ${e.message}`);
           }
         })
     }
@@ -1430,7 +1430,7 @@ struct UnloadFontSyncTest {
         .fontFamily("custom")
       Button("load font")
         .onClick(() => {
-          this.fc.loadFontSync("custom", "file:///system/fonts/NotoSansCJK-Regular.ttc")
+          this.fc.loadFontSync("custom", "file:///system/fonts/NotoSansCJK-Regular.ttf")
           this.content = "Custom font"
         })
       Button("unload font")
