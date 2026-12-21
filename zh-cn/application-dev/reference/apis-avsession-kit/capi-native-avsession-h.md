@@ -40,6 +40,7 @@
 | [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnSetLoopMode)(OH_AVSession* session, AVSession_LoopMode curLoopMode, void* userData)](#oh_avsessioncallback_onsetloopmode) | OH_AVSessionCallback_OnSetLoopMode | 设置循环模式的回调。 |
 | [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnToggleFavorite)(OH_AVSession* session, const char* assetId, void* userData)](#oh_avsessioncallback_ontogglefavorite) | OH_AVSessionCallback_OnToggleFavorite | 收藏的回调。 |
 | [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OutputDeviceChange)(OH_AVSession* session, AVSession_ConnectionState state, AVSession_OutputDeviceInfo* outputDeviceInfo)](#oh_avsessioncallback_outputdevicechange) | OH_AVSessionCallback_OutputDeviceChange | 设备变化的回调。 |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_SessionOccupiedLost)(OH_AVSession* session, const char* moduleName)](#oh_avsessioncallback_sessionoccupiedlost) | OH_AVSessionCallback_SessionOccupiedLost | 设置监听当前媒体会话是否被抢占的回调。 |
 | [AVSession_ErrCode OH_AVSession_Create(AVSession_Type sessionType, const char* sessionTag, const char* bundleName, const char* abilityName, OH_AVSession** avsession)](#oh_avsession_create) | - | 创建会话对象。 |
 | [AVSession_ErrCode OH_AVSession_Destroy(OH_AVSession* avsession)](#oh_avsession_destroy) | - | 销毁会话对象。 |
 | [AVSession_ErrCode OH_AVSession_Activate(OH_AVSession* avsession)](#oh_avsession_activate) | - | 激活会话。 |
@@ -71,6 +72,9 @@
 | [AVSession_ErrCode OH_AVSession_StopCasting(OH_AVSession* avsession)](#oh_avsession_stopcasting) | - | 停止当前投播并断开设备连接。 |
 | [AVSession_ErrCode OH_AVSession_AcquireOutputDevice(OH_AVSession* avsession, AVSession_OutputDeviceInfo** outputDeviceInfo)](#oh_avsession_acquireoutputdevice) | - | 获取当前输出设备。 |
 | [AVSession_ErrCode OH_AVSession_ReleaseOutputDevice(OH_AVSession* avsession, AVSession_OutputDeviceInfo *outputDeviceInfo)](#oh_avsession_releaseoutputdevice) | - | 释放输出设备对象。 |
+| [AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession* avsession, OH_AVSessionCallback_SessionOccupiedLost callback)](#oh_avsession_registeroccupiedlost) | - | 设置监听当前的媒体会话是否被抢占。 |
+| [AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession* avsession, OH_AVSessionCallback_SessionOccupiedLost callback)](#oh_avsession_unregisteroccupiedlost) | - | 取消监听当前的媒体会话是否被抢占。 |
+| [AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)](#oh_avsession_occupy) | - | 抢占媒体会话对象。 |
 
 ## 函数说明
 
@@ -213,6 +217,25 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_OutputDeviceChange)(OH_A
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | OH_AVSession实例指针。 |
 | [AVSession_ConnectionState](capi-native-avsession-base-h.md#avsession_connectionstate) state | 输出设备的连接状态。 |
 | [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md)* outputDeviceInfo | 输出设备信息。请勿单独释放outputDeviceInfo指针。当不再需要时，应通过调用OH_AVSession_ReleaseOutputDevice来统一释放。 |
+
+### OH_AVSessionCallback_SessionOccupiedLost()
+
+```c
+typedef AVSessionCallback_Result (*OH_AVSessionCallback_SessionOccupiedLost)(OH_AVSession* session, const char* moduleName)
+```
+
+**描述**
+
+设置监听当前媒体会话是否被抢占的回调。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | 媒体会话对象。 |
+| const char* moduleName | 本次抢占该会话的模块名。 |
 
 ### OH_AVSession_Create()
 
@@ -997,5 +1020,81 @@ AVSession_ErrCode OH_AVSession_ReleaseOutputDevice(OH_AVSession* avsession, AVSe
 | 类型 | 说明 |
 | -- | -- |
 | [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>         AV_SESSION_ERR_INVALID_PARAMETER：<br>                                         1. 参数avsession为nullptr。<br>                                         2. 参数outputDeviceInfo为nullptr。 |
+
+### OH_AVSession_RegisterOccupiedLost()
+
+```c
+AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession* avsession, OH_AVSessionCallback_SessionOccupiedLost callback)
+```
+
+**描述**
+
+设置监听当前的媒体会话是否被抢占。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
+| [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 媒体会话被抢占的回调。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>         AV_SESSION_ERR_SERVICE_EXCEPTION：会话服务异常。<br>         AV_SESSION_ERR_INVALID_PARAMETER：<br>                                         1. 参数avsession为nullptr。<br>                                         2. 参数callback为nullptr。 |
+
+### OH_AVSession_UnregisterOccupiedLost()
+
+```c
+AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession* avsession, OH_AVSessionCallback_SessionOccupiedLost callback)
+```
+
+**描述**
+
+取消监听当前的媒体会话是否被抢占。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
+| [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 媒体会话被抢占的回调。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>         AV_SESSION_ERR_SERVICE_EXCEPTION：会话服务异常。<br>         AV_SESSION_ERR_INVALID_PARAMETER：<br>                                         1. 参数avsession为nullptr。<br>                                         2. 参数callback为nullptr。 |
+
+### OH_AVSession_Occupy()
+
+```c
+AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)
+```
+
+**描述**
+
+抢占媒体会话对象。当一个进程已有媒体会话时，该进程无法再创建新的媒体会话。<br>
+若此时需要为本进程已创建的媒体会话设置其他媒体信息，且无法通过进程内通信告知创建媒体会话的模块销毁媒体会话时，可以通过该接口获取媒体会话的所有权，进行媒体信息设置等操作。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
+|  char* moduleName | 抢占会话的模块名。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>                AV_SESSION_ERR_INVALID_PARAMETER：<br> 1. 参数avsession为nullptr。<br> 2. 参数moduleName为nullptr。  |
 
 
