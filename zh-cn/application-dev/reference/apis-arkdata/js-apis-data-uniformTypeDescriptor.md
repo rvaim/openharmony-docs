@@ -255,6 +255,7 @@ belongsTo(type: string): boolean
 **示例：**
 
 ```ts
+// index.ets
 import { uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -300,6 +301,7 @@ isLowerLevelType(type: string): boolean
 **示例：**
 
 ```ts
+// index.ets
 import { uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -344,6 +346,7 @@ isHigherLevelType(type: string): boolean
 **示例：**
 
 ```ts
+// index.ets
 import { uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
