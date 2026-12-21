@@ -1,15 +1,15 @@
 # @system.prompt (Prompt)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8e22c68cdd7ecb0668db21c4312cda839c2cdaa0 translatedAt=2026-09-01T03:33:59.925Z pushedAt=2026-09-02T06:59:46.002Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-18T11:47:17.423Z pushedAt=2026-12-21T08:32:33.746Z nl=1 -->
 
 The **Prompt** module provides APIs for creating and showing toasts, dialog boxes, and action menus.
 
-> **NOTE**
+> **NOTE** 
 >
 > - The APIs of this module are deprecated since API version 8. You are advised to use [@ohos.promptAction (Prompt)](js-apis-promptAction.md) instead.
 >
@@ -38,7 +38,7 @@ Shows the toast.
 | ------- | ------------------------------------- | ---- | --------------- |
 | options | [ShowToastOptions](#showtoastoptions) | Yes   | Options for showing the toast.|
 
-**Example**
+**Example** 
 
 ```ts
 import prompt from '@system.prompt';
