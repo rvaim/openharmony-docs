@@ -33,8 +33,6 @@ switchInputMethod(bundleName: string, subtypeId?: string): Promise&lt;void&gt;
 
 **系统接口：** 此接口为系统接口。
 
-**模型约束：** 此接口仅可在Stage模型下使用。
-
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
@@ -232,8 +230,6 @@ isPanelShown(panelInfo: PanelInfo): boolean
 
 **系统接口**：此接口为系统接口。
 
-**模型约束：** 此接口仅可在Stage模型下使用。
-
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
@@ -340,8 +336,6 @@ enableInputMethod(bundleName: string, extensionName: string, enabledState: Enabl
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **系统接口：** 此接口为系统接口。
-
-**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数：**
 
