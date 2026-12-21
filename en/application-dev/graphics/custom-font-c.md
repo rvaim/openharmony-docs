@@ -88,7 +88,7 @@ The following table lists the APIs for registering and using custom fonts. For d
    uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
    // 0 indicates successful registration, and a non-zero value indicates registration failure. On failure, print the error code, release the font set object, and then return.
    if (errorCode != 0) {
-       DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}d", errorCode);
+       DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}u", errorCode);
        OH_Drawing_DestroyFontCollection(fontCollection);
        return;
    }

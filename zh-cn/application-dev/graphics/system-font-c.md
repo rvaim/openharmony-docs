@@ -258,7 +258,7 @@
    const char* fontPath = "/system/fonts/HarmonyOS_Sans.ttf"; 
    // 返回0表示成功，1表示文件不存在，2表示打开文件失败，3表示读取文件失败，4表示寻找文件失败，5表示获取大小失败，8表示fontCollection为NULL，9表示文件损坏
    uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
-   DRAWING_LOGI("errorCode = %{public}d", errorCode);
+   DRAWING_LOGI("errorCode = %{public}u", errorCode);
    const char *myFontFamilies[] = {"HarmonyOS_Sans"}; // 确保已成功注册自定义字体，填入自定义字体的字体家族名
    OH_Drawing_SetTextStyleFontFamilies(textStyle, 1, myFontFamilies);
    ```

@@ -87,7 +87,7 @@
    uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
    // 0表示注册成功，非0表示注册失败，失败时打印错误码并释放字体集对象后返回
    if (errorCode != 0) {
-       DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}d", errorCode);
+       DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}u", errorCode);
        OH_Drawing_DestroyFontCollection(fontCollection);
        return;
    }

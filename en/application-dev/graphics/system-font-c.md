@@ -260,7 +260,7 @@ In some use cases, you may want to use only custom fonts to ensure font consiste
    const char* fontPath = "/system/fonts/HarmonyOS_Sans.ttf"; 
    // Returns **0** if the font is registered; returns **1** if the file does not exist; returns **2** if opening the file fails; returns **3** if reading the file fails; returns **4** if the file is not found; returns **5** if the file size is not obtained; returns **8** if fontCollection is NULL; returns **9** if the file is damaged.
    uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
-   DRAWING_LOGI("errorCode = %{public}d", errorCode);
+   DRAWING_LOGI("errorCode = %{public}u", errorCode);
    const char *myFontFamilies[] = {"HarmonyOS_Sans"}; // Ensure that the custom font has been successfully registered and enter the family name of the custom font.
    OH_Drawing_SetTextStyleFontFamilies(textStyle, 1, myFontFamilies);
    ```
