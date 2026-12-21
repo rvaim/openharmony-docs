@@ -1246,7 +1246,7 @@ try {
 | -------------- | --------------------------------------- | ---- | ---- | -------------------------------------------------------- |
 | status         | [UserRecognitionStatus](#userrecognitionstatus) | 否   | 否   | 识别状态。                        |
 | userId         | number                                  | 否   | 否   | 识别的系统用户ID，为非负整数。                              |
-| userInfo       | string                                  | 否   | 否   | 识别到的用户信息，具体内容与格式以系统实际返回为准。       |
+| userInfo       | string                                  | 否   | 否   | 识别用户的信息。                                           |
 | authTrustLevel | [AuthTrustLevel](#authtrustlevel8)      | 否   | 是   | 认证可信等级。仅在status为MATCH时有效。                    |
 
 ## UserRecognitionResultCallback
