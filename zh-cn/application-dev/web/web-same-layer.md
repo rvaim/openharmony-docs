@@ -913,16 +913,16 @@ display，position，z-index，visibility，opacity，background-color，backgro
                   this.widthMap.set(componentId,  this.uiContext.px2vp(embed.info?.width));
                   this.heightMap.set(componentId,  this.uiContext.px2vp(embed.info?.height));
                   interface UpdateNodeParams {
-                      textOne: string;
-                      width: number;
-                      height: number;
-                    }
-                    const updateParams: UpdateNodeParams = {
-                      textOne: 'update',
-                      width: this.uiContext.px2vp(embed.info?.width),
-                      height: this.uiContext.px2vp(embed.info?.height)
-                    }
-                    nodeController?.updateNode(updateParams);
+                    textOne: string;
+                    width: number;
+                    height: number;
+                  }
+                  const updateParams: UpdateNodeParams = {
+                    textOne: 'update',
+                    width: this.uiContext.px2vp(embed.info?.width),
+                    height: this.uiContext.px2vp(embed.info?.height)
+                  }
+                  nodeController?.updateNode(updateParams);
                 } else if (embed.status === NativeEmbedStatus.DESTROY) {
                   let nodeController = this.nodeControllerMap.get(componentId);
                   nodeController?.setDestroy(true);
