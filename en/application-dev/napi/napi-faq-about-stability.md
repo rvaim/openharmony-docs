@@ -47,7 +47,7 @@ If the application frequently crashes when the Node-API is used, and the crash s
 
    ![multi-thread-check](figures/multi-thread-check.png)   
 2. Check whether the input parameter of the Node-API is invalid.   
-- In this case, the .so file appears higher on the crash stack. The .so file calls a specific Node-API, for example, **napi_call_function**. Then, the Node-API calls **libark_jsruntime .so**, and the crash occurs in **libark_jsruntime**.  
+- In this case, the .so file appears higher on the crash stack. The .so file calls a specific Node-API, for example, **napi_call_function**. Then, the Node-API calls **libark_jsruntime.so**, and the crash occurs in **libark_jsruntime**.  
 
 The following shows an example stack structure.  
 ```sh
