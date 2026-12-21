@@ -435,7 +435,7 @@ display，position，z-index，visibility，opacity，background-color，backgro
    开启该功能后，从API version 20开始，在同层渲染的区域进行下述动作时，ArkWeb内核会触发[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)注册的回调函数：
 
    - 使用鼠标左键、中键、右键进行点击或长按。
-   - 使用触摸板进行对应鼠标左键、中键、右键点或长按的操作。
+   - 使用触摸板进行对应鼠标左键、中键、右键点击或长按的操作。
 
    开发者则需要调用[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)来监听同层渲染区域的鼠标事件。
 
