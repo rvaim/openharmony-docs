@@ -285,7 +285,7 @@ struct NavigationFullscreenPage {
 
 ## 开启默认占位页
 
-分栏模式下，如果用户未选择任何条目路由栈是空的，右侧内容区默认一片空白，在宽屏设备上尤其突兀。从API版本20开始，支持通过[splitPlaceholder()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#splitplaceholder20)为空白的右侧内容区设置默认占位页，用来承载引导文案、品牌插画或推荐内容，让用户一进入应用就看到完整的界面；占位页只作展示、不响应交互，因此不要在其中放按钮、输入框这类交互组件。
+从API版本20开始，支持通过[splitPlaceholder()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#splitplaceholder20)为空白的右侧内容区设置默认占位页。分栏模式下，如果用户未选择任何条目路由栈是空的，右侧内容区默认一片空白，在宽屏设备上尤其突兀。设置默认占位页可用来承载引导文案、品牌插画或推荐内容，让用户一进入应用就看到完整的界面；占位页只作展示、不响应交互，因此不要在其中放按钮、输入框这类交互组件。
 
 占位页由系统按路由栈状态自动显示与让位：有页面入栈时自动隐藏，pop()回到空栈时自动恢复，开发者不需要监听路由栈变化、也不需要手动增删这块内容。占位页通过[ComponentContent](../reference/apis-arkui/js-apis-arkui-ComponentContent.md)构建。
 

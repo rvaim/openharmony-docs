@@ -24,7 +24,7 @@ DistributedExtensionAbility（分布式扩展能力）模块提供了面向多�
 - **继承关系**：`DistributedExtensionContext` 继承自 `ExtensionContext`（扩展上下文）；开发者自定义子类继承自 `DistributedExtensionAbility`。
 - **组合关系**：`DistributedExtensionAbility` 持有 `context` 属性，类型为 `DistributedExtensionContext`，提供连接/断开远端 `ServiceExtensionAbility` 等协同能力。
 
-开发者通过继承 `DistributedExtensionAbility` 并实现 `onCreate`、`onCollaborate`、`onDestroy` 生命周期回调，即可获得多设备限定协同场景相应能力。
+开发者通过继承 `DistributedExtensionAbility` 并实现 `onCreate()`、`onCollaborate()`、`onDestroy()` 生命周期回调，即可获得多设备限定协同场景相应能力。
 
 > **说明：**
 >

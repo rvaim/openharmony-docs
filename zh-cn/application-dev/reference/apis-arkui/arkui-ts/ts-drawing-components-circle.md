@@ -78,7 +78,7 @@ Circle(value?: CircleOptions)
 
 stroke(value: ResourceColor | ColorMetrics)
 
-设置边框颜色，相较于图形绘制通用属性中的[stroke](ts-drawing-components-common.md#stroke)接口，本接口新增支持使用[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)描述颜色<!--Del-->，可进行HDR提亮<!--DelEnd-->。支持[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置属性。不设置时，默认边框颜色为[Color](ts-appendix-enums.md#color).Transparent，即没有边框。异常值undefined和null按照默认值处理，NaN和Infinity按照[Color](ts-appendix-enums.md#color).Black处理。
+设置边框颜色，相较于图形绘制通用属性中的[stroke()](ts-drawing-components-common.md#stroke)接口，本接口新增支持使用[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)描述颜色<!--Del-->，可进行HDR提亮<!--DelEnd-->。支持[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置属性。不设置时，默认边框颜色为[Color](ts-appendix-enums.md#color).Transparent，即没有边框。异常值undefined和null按照默认值处理，NaN和Infinity按照[Color](ts-appendix-enums.md#color).Black处理。
 
 **起始版本：** 26.0.0
 
@@ -98,7 +98,7 @@ stroke(value: ResourceColor | ColorMetrics)
 
 fill(value: ResourceColor | ColorMetrics)
 
-设置填充区域的颜色，相较于图形绘制通用属性中的[fill](ts-drawing-components-common.md#fill)接口，本接口新增支持使用[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)描述颜色<!--Del-->，可进行HDR提亮<!--DelEnd-->。支持[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置属性。不设置时，默认填充颜色为[Color](ts-appendix-enums.md#color).Black。异常值undefined、null、NaN和Infinity按照默认值处理。与通用属性foregroundColor同时设置时，后设置的属性生效。
+设置填充区域的颜色，相较于图形绘制通用属性中的[fill()](ts-drawing-components-common.md#fill)接口，本接口新增支持使用[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)描述颜色<!--Del-->，可进行HDR提亮<!--DelEnd-->。支持[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置属性。不设置时，默认填充颜色为[Color](ts-appendix-enums.md#color).Black。异常值undefined、null、NaN和Infinity按照默认值处理。与通用属性foregroundColor同时设置时，后设置的属性生效。
 
 **起始版本：** 26.0.0
 

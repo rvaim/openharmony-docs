@@ -5411,11 +5411,12 @@ function testSendUssdResponse() {
 
 |        名称              | 类型                               | 只读 | 可选 | 说明                                         |
 | ------------------------ | ---------------------------------- | ---- | ---- | ------------------------------------------- |
-| accountId <sup>9+</sup>  | number                             | 否   | 是   | 账户Id。<br/>- 0：卡槽1。<br/>- 1：卡槽2。    |
-| videoState <sup>9+</sup> | [VideoStateType](#videostatetype7) | 否   | 是   | 视频状态类型。                               |
-| dialScene <sup>9+</sup>  | [DialScene](#dialscene8)           | 否   | 是   | 拨号场景。                                   |
-| dialType <sup>9+</sup>   | [DialType](#dialtype8)             | 否   | 是   | 拨号类型。                                   |
-| xCallType                | [xCallType](#xcalltype)            | 否   | 是   | XCALL类型。 <br>**起始版本:** 26.0.0         |
+| accountId <sup>9+</sup>   | number                             | 否   | 是   | 账户Id。<br/>- 0：卡槽1。<br/>- 1：卡槽2。    |
+| videoState <sup>9+</sup>  | [VideoStateType](#videostatetype7) | 否   | 是   | 视频状态类型。                               |
+| dialScene <sup>9+</sup>   | [DialScene](#dialscene8)           | 否   | 是   | 拨号场景。                                   |
+| dialType <sup>9+</sup>    | [DialType](#dialtype8)             | 否   | 是   | 拨号类型。                                   |
+| extraParams<sup>14+</sup> | Record\<string, Object\>           | 否   | 是   | 表示额外的呼叫参数。                          |
+| xCallType                 | [xCallType](#xcalltype)            | 否   | 是   | XCALL类型。 <br>**起始版本:** 26.0.0         |
 
 
 ## ImsCallMode<sup>8+</sup>
@@ -5639,7 +5640,7 @@ VoIP通话信息。
 | 名称                                   | 值   | 说明     |
 | ------------------------------------- | ---- | --------|
 | TYPE_VOICE                            | 0    | 语音状态。 |
-| TYPE_VIDEO                            | 1    | 视频状态。<br>**说明：**从API version 7开始支持，从API version 11开始废弃。建议使用TYPE_VIDEO_BIDIRECTIONAL替代。 |
+| TYPE_VIDEO<sup>\(deprecated\)</sup>       | 1    | 视频状态。<br>**说明：**从API version 7开始支持，从API version 11开始废弃。建议使用TYPE_VIDEO_BIDIRECTIONAL替代。 |
 | TYPE_VIDEO_SEND_ONLY<sup>11+</sup>    | 1    | 视频通话只发送数据状态。 |
 | TYPE_VIDEO_RECEIVE_ONLY<sup>11+</sup> | 2    | 视频通话只接收数据状态。 |
 | TYPE_VIDEO_BIDIRECTIONAL<sup>11+</sup>| 3    | 视频通话接收发送数据状态。|
