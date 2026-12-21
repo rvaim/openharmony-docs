@@ -526,7 +526,7 @@ export default class EntryAbility extends UIAbility {
 
 - 应用侧代码，视频托管使用示例。通过[AVPlayer](../media/media/media-kit-intro.md#avplayer)托管Web媒体的播放。
 
-<!-- @[AVPlayer for Web Playback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[AVPlayer for Web Playback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/App_takeovers_web_media/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
 import { webview } from '@kit.ArkWeb';
