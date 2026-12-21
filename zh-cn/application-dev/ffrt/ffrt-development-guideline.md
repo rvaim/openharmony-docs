@@ -32,8 +32,8 @@ FFRT提供开发者队列级和任务级超时维测机制，用来监控用户�
 
 | C++接口                                                                                                                                   | C接口                                                                                | 描述                   |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------- |
-| [queue_attr::timeout](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-timeout)   | [ffrt_queue_attr_set_timeout](ffrt-api-guideline-c.md#ffrt_queue_attr_t)   | 设置队列超时时间。     |
-| [queue_attr::callback](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-callback) | [ffrt_queue_attr_set_callback](ffrt-api-guideline-c.md#ffrt_queue_attr_t) | 设置队列超时回调函数。 |
+| [queue_attr::timeout](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-timeout)   | [ffrt_queue_attr_set_timeout()](ffrt-api-guideline-c.md#ffrt_queue_attr_t)   | 设置队列超时时间。     |
+| [queue_attr::callback](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-callback) | [ffrt_queue_attr_set_callback()](ffrt-api-guideline-c.md#ffrt_queue_attr_t) | 设置队列超时回调函数。 |
 
 ### 长耗时任务监测
 
@@ -71,14 +71,14 @@ W C01719/ffrt: #09 pc 00000000000467b0 /system/lib64/chipset-sdk/libffrt.so
 
 **机制**
 
-FFRT提供一个对外的接口`ffrt_dump`以便转储FFRT子系统运行时的内部信息，主要包含：
+FFRT提供一个对外的接口`ffrt_dump()`以便转储FFRT子系统运行时的内部信息，主要包含：
 
 1. FFRT统计信息：提交任务数，运行任务数，协程切换次数，任务完成数；
 2. Worker线程信息：每个QoS下的Worker数量，Worker id，当前运行的任务id，任务名以及任务类型；
 3. 普通任务信息：当前进程中还未释放的普通任务，dump每个任务的任务名，id及调用栈信息；
 4. 队列任务信息：当前进程中还未释放的队列任务，dump每个任务的任务名，id及调用栈信息。
 
-在当前进程发生freeze时，OH的DFX模块会主动调用`ffrt_dump`接口转储FFRT的信息，落盘到freeze文件中，存储到`/data/log/faultlog/faultlogger/`目录下，用户可以直接利用该文件中的任务调用栈信息定位对应任务的卡顿问题。
+在当前进程发生freeze时，OH的DFX模块会主动调用`ffrt_dump()`接口转储FFRT的信息，落盘到freeze文件中，存储到`/data/log/faultlog/faultlogger/`目录下，用户可以直接利用该文件中的任务调用栈信息定位对应任务的卡顿问题。
 
 **样例**
 
@@ -117,7 +117,7 @@ proc status: taskCnt 23 vercnt 0sigCnt0
 
 **注意事项**
 
-由于OH DFX模块在freeze时有处理时间的要求，存在较小概率会导致`ffrt_dump`中收集的信息不全，freeze处理时间耗尽，此时落盘的信息会有缺失。
+由于OH DFX模块在freeze时有处理时间的要求，存在较小概率会导致`ffrt_dump()`中收集的信息不全，freeze处理时间耗尽，此时落盘的信息会有缺失。
 
 ### 黑匣子日志
 

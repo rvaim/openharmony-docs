@@ -68,4 +68,4 @@
     - `ratio` 表示任务数和worker数的比例。
     - `max` 表示最大worker数。
 
-任务伙伴并发范式开发样例可以参考[任务伙伴(C++)](ffrt-concurrency-job-partner-cpp.md)
+协作并发范式开发样例可以参考[任务伙伴(C++)](ffrt-concurrency-job-partner-cpp.md)
