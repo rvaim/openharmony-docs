@@ -9,7 +9,7 @@
 
 ## 概述
 
-ImageProcessing模块提供图片处理功能的API接口，包括色彩空间转换、元数据生成和图片缩放。
+ImageProcessing模块提供图片处理功能的API接口，包括色彩空间转换和元数据生成。
 
 <!--RP1--><!--RP1End-->
 

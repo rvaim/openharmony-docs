@@ -82,7 +82,7 @@ target_link_libraries(entry PUBLIC
    ```c++
    ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetInputPixelmap(imageEffectPtr.get(), pixelmapNativePtr.get());
    CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
-                            "OH_ImageEffect_SetInputPixelmap fail! errorCode = %{public}d", errorCode);
+                            "OH_ImageEffect_SetInputPixelMap fail! errorCode = %{public}d", errorCode);
 
    // 设置输出的Pixelmap（可选），不调用该接口时会在输入Pixelmap上直接生效滤镜效果。
    errorCode = OH_ImageEffect_SetOutputPixelmap(imageEffectPtr.get(), pixelmapNativePtr.get());
@@ -114,7 +114,7 @@ target_link_libraries(entry PUBLIC
    // 设置输入的URI。
    ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetInputUri(imageEffectPtr.get(), path.c_str());
    CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
-                            "OH_ImageEffect_SetInputUri fail! errorCode = %{public}d", errorCode);
+                            "OH_ImageEffect_SetInputPixelMap fail! errorCode = %{public}d", errorCode);
 
    // 设置输出的URI（可选），不调用该接口时会在输入URI上直接生效滤镜效果。
    errorCode = OH_ImageEffect_SetOutputUri(imageEffect, path.c_str());
@@ -462,7 +462,7 @@ target_link_libraries(entry PUBLIC
   <!-- @[image_effect_lookup_filter_info_by_name](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
   ```c++
   OH_EffectFilterInfo *filterInfo = OH_EffectFilterInfo_Create();
-  // 根据滤镜名查询滤镜信息。
+  // 示例代码：传入nullptr的format，获取OH_Formats的size。
   ImageEffect_ErrorCode errorCode = OH_EffectFilter_LookupFilterInfo(filterName.c_str(), filterInfo);
   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
                            "OH_EffectFilter_LookupFilterInfo fail! errorCode = %{public}d", errorCode);

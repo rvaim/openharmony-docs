@@ -184,10 +184,8 @@ async function enhanceDetail(sourceImage: image.PixelMap, width: number, height:
   await videoProcessingEngine.initializeEnvironment();
   let imageProcessor = videoProcessingEngine.create() as videoProcessingEngine.ImageProcessor;
   // 示例：width可配置为1024，height可配置为1280。
-  let enhancedPixelMap: image.PixelMap =
-    await imageProcessor.enhanceDetail(sourceImage, width, height, videoProcessingEngine.QualityLevel.HIGH);
-
-  console.info(`Succeeded in enhancing detail. Width: ${enhancedPixelMap.getImageInfoSync().size.width}`);
+  let enhancedPixelMap: Promise<image.PixelMap> =
+    imageProcessor.enhanceDetail(sourceImage, width, height, videoProcessingEngine.QualityLevel.HIGH);
 }
 ```
 
@@ -348,7 +346,7 @@ function enhanceDetailSync(sourceImage: image.PixelMap, scale: number) {
 
 | 名称  | 值  | 说明  |
 | ------------ | ------------ | ------------ |
-| NONE  | 0  | 不启用抗锯齿的缩放档位，仅适用于缩放场景，支持改变宽高比例。<br>- 输入分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。  |
-|  LOW |  1 | 低质量缩放的档位，仅适用于缩放场景，支持改变宽高比例，当前为默认级别。<br>- 输入分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。  |
-|  MEDIUM | 2  | 中等质量缩放的档位，仅适用于缩放场景，支持改变宽高比例。<br>- 输入分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。  |
+| NONE  | 0  | 仅适用于缩放场景，支持改变宽高比例。<br>- 输入分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。  |
+|  LOW |  1 | 仅适用于缩放场景，支持改变宽高比例，当前为默认级别。<br>- 输入分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。  |
+|  MEDIUM | 2  | 仅适用于缩放场景，支持改变宽高比例。<br>- 输入分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[32，3000]，高：[32，3000]。  |
 |  HIGH |  3 |  1. 缩放场景，不支持改变宽高比例。<br>- 输入分辨率要求（单位为像素，px）：宽：(32，512) (2000，8192]，高：(32，512) (2000，8192]。<br>- 输出分辨率要求（单位为像素，px）：宽：(32，512) (2000，8192]，高：(32，512) (2000，8192]。 <br>2. 清晰度增强、缩放场景，支持改变宽高比例。<br>- 输入分辨率要求（单位为像素，px）：宽：[512，2000]，高：[512，2000]。<br>- 输出分辨率要求（单位为像素，px）：宽：[512，2000]，高：[512，2000]。 |
