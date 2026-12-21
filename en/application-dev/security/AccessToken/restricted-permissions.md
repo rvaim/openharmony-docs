@@ -66,9 +66,9 @@ Allows an application to add, remove, and modify **Contacts**.
 
 **Authorization mode**: user_grant
 
-**Since**: 8
-
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
+**Since**: 8
 
 ## ohos.permission.READ_AUDIO
 
