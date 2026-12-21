@@ -206,7 +206,7 @@
       - [Adapting Components to Immersive Lighting](arkts-immersive-light-sense-component-adaptation.md)
       - [Immersive System Material Visual Effects](arkts-immersive-light-sense-common-capability.md)
     - [Power Consumption Optimization for Immersive Lighting](arkts-immersive-light-sense-constraints.md)
-      - [Adapting Components to Immersive Lighting](arkts-immersive-light-sense-component-adaptation.md)
+    - [Typical Scenarios of Immersive Lighting](arkts-immersive-light-sample.md)
     - [FAQs About Immersive Lighting](arkts-immersive-light-sense-faq.md)
   - Geometric Shapes<!--arkts-draw-graphics-->
     - [Geometric Shape Drawing Overview](arkts-shape-overview.md)
