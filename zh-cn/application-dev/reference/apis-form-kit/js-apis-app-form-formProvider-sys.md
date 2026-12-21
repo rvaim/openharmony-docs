@@ -44,8 +44,8 @@ requestPublishForm(want: Want, formBindingData: formBindingData.FormBindingData,
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -110,8 +110,8 @@ requestPublishForm(want: Want, callback: AsyncCallback&lt;string&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -177,8 +177,8 @@ requestPublishForm(want: Want, formBindingData?: formBindingData.FormBindingData
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -235,8 +235,8 @@ isRequestPublishFormSupported(callback: AsyncCallback&lt;boolean&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16501000 | An internal functional error occurred. |
 
@@ -302,7 +302,7 @@ isRequestPublishFormSupported(): Promise&lt;boolean&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error. |
 | 16501000 | An internal functional error occurred. |
 
@@ -372,8 +372,8 @@ activateSceneAnimation(formId: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 801 | Capability not supported.function activateSceneAnimation cannot work correctly due to limited device capabilities. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -431,8 +431,8 @@ deactivateSceneAnimation(formId: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 801 | Capability not supported.function deactivateSceneAnimation cannot work correctly due to limited device capabilities. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -490,7 +490,7 @@ updateTemplateFormDetailInfo(templateFormInfo: Array&lt;formInfo.TemplateFormDet
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error. |
 | 16501013 | The system does not support the current operation. |
 
@@ -547,8 +547,8 @@ onPublishFormCrossBundleControl(callback: formInfo.PublishFormCrossBundleControl
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permissions denied. |
-| 202 | The application is not a system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error. |
 
 **示例：**
@@ -589,8 +589,8 @@ openFormManagerCrossBundle(want: Want): void
 
 | 错误码ID | 错误信息                                      |
 | -------- | -------------------------------------------- |
-| 201      | Permissions denied.                          |
-| 202      | The application is not a system application. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                          |
+| 202      | Permission verification failed. A non-system application calls a system API. |
 | 801      | Capability not supported.                    |
 | 16500050 | IPC connection error.                        |
 
@@ -643,8 +643,8 @@ offPublishFormCrossBundleControl(callback?: formInfo.PublishFormCrossBundleContr
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permissions denied. |
-| 202 | The application is not a system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error. |
 
 **示例：**
