@@ -1070,7 +1070,8 @@ display，position，z-index，visibility，opacity，background-color，backgro
         // 使用时需要自行替换视频链接。
         avPlayer.url = 'xxx/demo.mp4';
       } catch (error) {
-        console.error(`Failed to create or play video. Code is ${(error as BusinessError).code}, message is ${(error as BusinessError).message}`);
+        console.error(`Failed to create or play video. Code is ${(error as BusinessError).code}, `+
+          `message is ${(error as BusinessError).message}`);
       }
     }
   }
