@@ -336,7 +336,7 @@ try {
 | 名称     | 类型                           | 只读 | 可选 | 说明                                                         |
 | -------- | ------------------------------ | ---- | ---- | ------------------------------------------------------------ |
 | result   | number                         |  否  |  否  | 用户认证结果。若成功返回SUCCESS(12500000)，若失败返回相应错误码。错误码包括：<br>- FAIL(12500001)：认证不通过。<br>- CANCELED(12500003)：认证取消。<br>- TIMEOUT(12500004)：认证超时。<br>- LOCKED(12500009)：认证器锁定。<br>- NOT_ENROLLED(12500010)：未注册凭据。<br>- PIN_EXPIRED(12500013)：锁屏密码过期。<br>完整错误码列表参见[UserAuthResultCode](#userauthresultcode9)。 |
-| token    | Uint8Array                     |  否  |  是  | 认证通过时，返回认证通过的令牌信息。令牌最大长度为1024字节，包含用户身份认证的凭证，可用于后续的安全操作验证（如支付确认、敏感数据访问等）。令牌中包含认证时的挑战值，业务可通过验证挑战值来防止重放攻击。 |
+| token    | Uint8Array                     |  否  |  是  | 认证通过时，返回认证通过的令牌信息。令牌最大长度为1024字节，包含用户身份认证的凭据，可用于后续的安全操作验证（如支付确认、敏感数据访问等）。令牌中包含认证时的挑战值，业务可通过验证挑战值来防止重放攻击。 |
 | authType | [UserAuthType](#userauthtype8) |  否  |  是  | 认证通过时，返回实际使用的认证类型。当[AuthParam](#authparam10)的authType指定了多种认证类型时，此字段标识用户实际选择并完成认证的类型。                           |
 | enrolledState<sup>12+</sup> | [EnrolledState](#enrolledstate12) |  否  |  是  | 认证通过时，返回注册凭据的状态。包含当前认证类型的凭据摘要和数量。应用可通过对比此值与之前保存的值，判断用户凭据是否发生变化。若启用了认证结果复用且之前认证使用的凭据已被删除（人脸或指纹），返回的enrolledState中credentialCount和credentialDigest均为0。|
 
@@ -358,7 +358,7 @@ type AuthCallbackOnResultFunc = (result: UserAuthResult) => void
 
 ## IAuthCallback<sup>10+</sup>
 
-返回认证结果的回调对象。该接口定义了认证结果的回调方法，用于在认证完成后获取认证结果。应用通过实现onResult方法，可以在认证通过时获取认证令牌，在认证不通过时获取错误码和相关信息。
+返回认证结果的回调对象。该接口定义了认证结果的回调方法，用于在认证完成后获取认证结果。应用通过实现onResult()方法，可以在认证通过时获取认证令牌，在认证不通过时获取错误码和相关信息。
 
 ### onResult<sup>10+</sup>
 
@@ -1276,7 +1276,7 @@ type UserRecognitionResultCallback = (result: UserRecognitionResult) => void
 
 > **说明：**
 >
-> 每次调用getUserRecognitionMgr返回新的UserRecognitionMgr实例。on和off需使用同一实例。
+> 每次调用getUserRecognitionMgr()返回新的UserRecognitionMgr实例。onUserRecognitionChange()和offUserRecognitionChange()需使用同一实例。
 
 **起始版本：** 26.0.1
 
@@ -1488,7 +1488,7 @@ if (mgr == null) {
 | 名称         | 类型   | 只读 | 可选 | 说明                 |
 | ----------- | ------ | ---- | ---- | -------------------- |
 | result        | number | 否 | 否 | 认证结果。       |
-| token        | Uint8Array | 否 | 是 | 用户身份认证通过的凭证。 |
+| token        | Uint8Array | 否 | 是 | 用户身份认证通过的凭据。 |
 | remainAttempts  | number     | 否 | 是 | 剩余的认证尝试次数。 |
 | lockoutDuration | number     | 否 | 是 | 认证操作的锁定时长，时间单位为毫秒ms。 |
 
