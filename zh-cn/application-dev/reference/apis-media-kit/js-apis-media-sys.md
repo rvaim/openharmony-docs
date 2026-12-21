@@ -318,6 +318,16 @@ media.createParallelSoundPool(5, audioRendererInfo).then((soundpool_: media.Soun
 });
 ```
 
+## AVMetadata<sup>11+</sup>
+
+音视频元数据，包含各个元数据字段。公开属性请参见[AVMetadata](arkts-apis-media-i.md#avmetadata11)，此处仅列出系统接口属性。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVMetadataExtractor
+
+| 名称     | 类型   |  只读   |   可选    |  说明                   |
+| -------- | ------ |   ------| ------ | ---------------------- |
+| gltf_offset<sup>21+</sup>  | string |  否   |  是   | 媒体文件中GLTF 3D模型的偏移值。不支持AVRecorder设置该属性。如果媒体文件中没有GLTF 3D模型，该值为undefined。<br/>**系统接口：** 此接口为系统接口。      |
+
 ## PixelMapParams<sup>11+</sup>
 
 获取视频缩略图时，输出缩略图的格式参数。
@@ -327,6 +337,7 @@ media.createParallelSoundPool(5, audioRendererInfo).then((soundpool_: media.Soun
 | 名称     | 类型   |  只读   |   可选    |  说明                   |
 | -------- | ------ |   ------| ------ | ---------------------- |
 | colorFormat  | [PixelFormat](#pixelformat11) |  否   |  是   | 输出的缩略图颜色格式。<br/>**系统接口：** 此接口为系统接口。      |
+| autoFlip<sup>21+</sup>  | boolean |  否   |  是   | 视频带有镜像属性（垂直翻转或水平翻转）时，自动翻转缩略图。如果值为false，返回的缩略图不进行翻转。<br/>**系统接口：** 此接口为系统接口。      |
 
 ## PixelFormat<sup>11+</sup>
 
