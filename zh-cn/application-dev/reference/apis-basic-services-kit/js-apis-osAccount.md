@@ -212,8 +212,6 @@ checkOsAccountActivated(localId: number, callback: AsyncCallback&lt;boolean&gt;)
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
 
-判断ID为100的系统账号是否处于激活状态。
-
 ### checkOsAccountActivated<sup>(deprecated)</sup>
 
 checkOsAccountActivated(localId: number): Promise&lt;boolean&gt;
@@ -250,8 +248,6 @@ checkOsAccountActivated(localId: number): Promise&lt;boolean&gt;
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
-
-判断ID为100的系统账号是否处于激活状态。
 
 ### isOsAccountConstraintEnabled<sup>11+</sup>
 
@@ -335,8 +331,6 @@ checkOsAccountConstraintEnabled(localId: number, constraint: string, callback: A
 | 12300002 | Invalid localId or constraint.    |
 | 12300003 | Account not found. |
 
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
-
 ### checkOsAccountConstraintEnabled<sup>(deprecated)</sup>
 
 checkOsAccountConstraintEnabled(localId: number, constraint: string): Promise&lt;boolean&gt;
@@ -374,8 +368,6 @@ checkOsAccountConstraintEnabled(localId: number, constraint: string): Promise&lt
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or constraint.    |
 | 12300003 | Account not found. |
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
 
 ### checkOsAccountTestable<sup>9+</sup>
 
@@ -1116,8 +1108,6 @@ getOsAccountConstraints(localId: number, callback: AsyncCallback&lt;Array&lt;str
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
 
-获取ID为100的系统账号的全部约束。
-
 ### getOsAccountConstraints<sup>(deprecated)</sup>
 
 getOsAccountConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
@@ -1154,8 +1144,6 @@ getOsAccountConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
-
-获取ID为100的系统账号的全部约束。
 
 ### getActivatedOsAccountLocalIds<sup>9+</sup>
 
@@ -1729,8 +1717,6 @@ isOsAccountActived(localId: number, callback: AsyncCallback&lt;boolean&gt;): voi
 | localId  | number                       | 是   | 系统账号ID。                                            |
 | callback | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示账号已激活；返回false表示账号未激活。 |
 
-判断ID为100的系统账号是否处于激活状态。
-
 ### isOsAccountActived<sup>(deprecated)</sup>
 
 isOsAccountActived(localId: number): Promise&lt;boolean&gt;
@@ -1757,8 +1743,6 @@ isOsAccountActived(localId: number): Promise&lt;boolean&gt;
 | --------------------- | ----------------------------------------------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示账号已激活；返回false表示账号未激活。 |
 
-判断ID为100的系统账号是否处于激活状态。
-
 ### isOsAccountConstraintEnable<sup>(deprecated)</sup>
 
 isOsAccountConstraintEnable(localId: number, constraint: string, callback: AsyncCallback&lt;boolean&gt;): void
@@ -1780,8 +1764,6 @@ isOsAccountConstraintEnable(localId: number, constraint: string, callback: Async
 | localId    | number                       | 是   | 系统账号ID。                                 |
 | constraint | string                       | 是   | 指定的[约束](appendix-osAccount-constraints.md)名称。                                |
 | callback   | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示已使能指定的约束；返回false表示未使能指定的约束。 |
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
 
 ### isOsAccountConstraintEnable<sup>(deprecated)</sup>
 
@@ -1809,8 +1791,6 @@ isOsAccountConstraintEnable(localId: number, constraint: string): Promise&lt;boo
 | 类型                   | 说明                                                                   |
 | ---------------------- | --------------------------------------------------------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示已使能指定的约束；返回false表示未使能指定的约束。 |
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
 
 ### isTestOsAccount<sup>(deprecated)</sup>
 
@@ -2010,8 +1990,6 @@ getOsAccountLocalIdFromUid(uid: number, callback: AsyncCallback&lt;number&gt;): 
 | uid      | number                      | 是   | 进程uid。                                                              |
 | callback | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果查询成功，err为null，data为对应的系统账号ID；否则为错误对象。 |
 
-查询值为12345678的uid所属的系统账号ID。
-
 ### getOsAccountLocalIdFromUid<sup>(deprecated)</sup>
 
 getOsAccountLocalIdFromUid(uid: number): Promise&lt;number&gt;
@@ -2035,8 +2013,6 @@ getOsAccountLocalIdFromUid(uid: number): Promise&lt;number&gt;
 | 类型                  | 说明                                  |
 | -------------------- | ----------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回uid对应的系统账号ID。 |
-
-查询值为12345678的uid所属的系统账号ID。
 
 ### getOsAccountLocalIdFromDomain<sup>(deprecated)</sup>
 
@@ -2106,8 +2082,6 @@ getOsAccountAllConstraints(localId: number, callback: AsyncCallback&lt;Array&lt;
 | localId  | number                                   | 是   | 系统账号ID。                                                                                    |
 | callback | AsyncCallback&lt;Array&lt;string&gt;&gt; | 是   | 回调函数。如果获取成功，err为null，data为指定系统账号的全部[约束](appendix-osAccount-constraints.md)；否则为错误对象。 |
 
-获取ID为100的系统账号的全部约束。
-
 ### getOsAccountAllConstraints<sup>(deprecated)</sup>
 
 getOsAccountAllConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
@@ -2133,8 +2107,6 @@ getOsAccountAllConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
 | 类型                               | 说明                                                         |
 | --------------------------------- | ----------------------------------------------------------- |
 | Promise&lt;Array&lt;string&gt;&gt; | Promise对象，返回指定系统账号的全部[约束](appendix-osAccount-constraints.md)。 |
-
-获取ID为100的系统账号的全部约束。
 
 ### queryActivatedOsAccountIds<sup>(deprecated)</sup>
 
@@ -2307,8 +2279,6 @@ getOsAccountLocalIdBySerialNumber(serialNumber: number, callback: AsyncCallback&
 | serialNumber | number                      | 是   | 账号SN码。                                                                        |
 | callback     | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果查询成功，err为null，data为与SN码关联的系统账号的账号ID；否则为错误对象。 |
 
-查询与SN码12345关联的系统账号的ID。
-
 ### getOsAccountLocalIdBySerialNumber<sup>(deprecated)</sup>
 
 getOsAccountLocalIdBySerialNumber(serialNumber: number): Promise&lt;number&gt;
@@ -2333,8 +2303,6 @@ getOsAccountLocalIdBySerialNumber(serialNumber: number): Promise&lt;number&gt;
 | --------------------- | -------------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回与SN码关联的系统账号的账号ID。 |
 
-查询与SN码12345关联的系统账号的ID。
-
 ### getSerialNumberByOsAccountLocalId<sup>(deprecated)</sup>
 
 getSerialNumberByOsAccountLocalId(localId: number, callback: AsyncCallback&lt;number&gt;): void
@@ -2353,8 +2321,6 @@ getSerialNumberByOsAccountLocalId(localId: number, callback: AsyncCallback&lt;nu
 | -------- | --------------------------- | ---- | --------------------------------------------------------------------------- |
 | localId  | number                      | 是   | 系统账号ID。                                                                 |
 | callback | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果获取成功，err为null，data为与该系统账号关联的SN码；否则为错误对象。 |
-
-获取ID为100的系统账号关联的SN码。
 
 ### getSerialNumberByOsAccountLocalId<sup>(deprecated)</sup>
 
@@ -2379,8 +2345,6 @@ getSerialNumberByOsAccountLocalId(localId: number): Promise&lt;number&gt;
 | 类型                  | 说明                                    |
 | --------------------- | -------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回与该系统账号关联的SN码。 |
-
-获取ID为100的系统账号关联的SN码。
 
 ### getOsAccountName<sup>12+</sup>
 
