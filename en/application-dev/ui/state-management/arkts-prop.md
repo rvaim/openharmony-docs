@@ -607,7 +607,7 @@ To enable an \@Component decorated component to be reusable, \@Prop allows for o
 
 In the following example, the child component contains two @Prop decorated variables:
 
-- **customCounter** is not initialized locally. Therefore, the parent component needs to provide the data source to deinitialize \@Prop. When the data source of the parent component changes, \@Prop is updated.
+- **customCounter** is not initialized locally. Therefore, the parent component needs to provide the data source to initialize \@Prop. When the data source of the parent component changes, \@Prop is updated.
 
 - **customCounter2** has local initialization. In this case, specifying a synchronization source in the parent component is allowed but not mandatory.
 

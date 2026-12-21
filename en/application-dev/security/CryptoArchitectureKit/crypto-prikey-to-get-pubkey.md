@@ -30,7 +30,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 
 5. Call [PubKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the binary data of the **PubKey** object.
 
-6. Compares the binary data of the two public key objects.
+6. Compare the binary data of the two public key objects.
 
 - Example: Generate an RSA key pair asynchronously (by calling [getPubKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23)):
 
