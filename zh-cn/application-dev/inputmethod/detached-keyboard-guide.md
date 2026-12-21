@@ -364,6 +364,20 @@ public startMovingPanel(): void {
     this.addLog(`startMovingPanel catch error: ${error.code} ${error.message}`);
   }
 }
+
+// 移动键盘位置后刷新热区
+public movePanelByComponentPos(componentX: number, componentY: number): void {
+  if (this.mPanel === undefined) {
+    this.addLog('movePanelByComponentPos panel is undefined');
+    return;
+  }
+  this.mPanel!.moveTo(Double.toInt(componentX), Double.toInt(componentY)).then(() => {
+    // 移动后按当前面板尺寸刷新热区，否则移动后键盘点击不生效
+    this.refreshSplitHotZone(this.mPanelWidth, this.mPanelHeight);
+  }).catch((err: Error): void => {
+    this.addLog(`movePanelByComponentPos catch error: ${(err as BusinessError).code} ${(err as BusinessError).message}`);
+  });
+}
 ```
 
 ### 切换回固定态

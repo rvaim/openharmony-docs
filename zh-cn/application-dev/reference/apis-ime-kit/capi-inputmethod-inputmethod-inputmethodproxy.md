@@ -12,7 +12,7 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy
 
 ## 概述
 
-应用与输入法服务之间的交互代理对象，应用可通过此对象调用输入法服务的相关接口，并接收输入法服务的事件回调。该结构体为不透明类型（opaque type），调用者不可直接访问其内部成员，仅可通过本模块提供的函数接口进行操作。
+应用与输入法服务之间的交互代理对象，应用可通过此对象调用输入法服务的相关接口，向输入法服务发送请求和通知。该结构体为不透明类型（opaque type），调用者不可直接访问其内部成员，仅可通过本模块提供的函数接口进行操作。
 
 **起始版本：** 12
 
@@ -54,4 +54,4 @@ InputMethod_InputMethodProxy是应用端与输入法服务交互的核心代理�
 
 关联关系：
 - 与TextEditorProxy的关系：[InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md)负责接收输入法应用的请求和通知，InputMethod_InputMethodProxy负责向输入法服务发送请求和通知。两者在Attach时同时建立关联，构成双向通信通道。
-- 与AttachOptions的关系：[InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md)在Attach时传入，用于配置绑定选项（如是否显示键盘、请求键盘原因等），Attach成功后生成InputMethod_InputMethodProxy实例。
+- 与AttachOptions的关系：[InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md)在Attach时传入，用于配置绑定选项（如是否显示键盘、请求键盘原因等），Attach成功后生成InputMethod_InputMethodProxy实例。其中'是否显示键盘'选项用于设置Attach时的初始键盘显示状态，后续可通过OH_InputMethodProxy_ShowKeyboard()/OH_InputMethodProxy_HideKeyboard()动态调整键盘显示与隐藏。

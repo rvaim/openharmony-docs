@@ -41,7 +41,7 @@
 // 以下为阐述调用逻辑的伪代码
 
 // 1. 连接系统通道（必须在其他操作之前调用）
-inputMethodSystemPanelManager.connectSystemChannel();
+await inputMethodSystemPanelManager.connectSystemChannel();
 
 // 2. 订阅系统面板状态变化事件
 inputMethodSystemPanelManager.onSystemPanelStatusChange((status) => {
@@ -173,6 +173,7 @@ offSystemPrivateCommand(callback?: Callback&lt;Record&lt;string, CommandDataType
 
 使用场景：当系统面板不再需要接收来自输入法应用的私有命令通知时使用此接口，如面板关闭或退出时。
 
+前提条件：需先调用connectSystemChannel()建立系统通道连接。
 相关接口间的配合/制约关系：取消订阅后，之前通过[onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand)注册的回调将不再被触发。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
@@ -253,6 +254,7 @@ offSystemPanelStatusChange(callback?: Callback&lt;SystemPanelStatus&gt;): void
 
 使用场景：当系统面板不再需要接收面板状态变化通知时使用此接口，如面板关闭或退出时。
 
+前提条件：需先调用connectSystemChannel()建立系统通道连接。
 相关接口间的配合/制约关系：取消订阅后，之前通过[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)注册的回调将不再被触发。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework

@@ -93,7 +93,7 @@ customSettings参数使用建议：
 
 - 取值范围：键（key）为任意非空字符串；值（value）的类型为[CustomValueType](#customvaluetype22)，即number、string或boolean。同一个键只能对应一个值。
 - 规格限制：信息的总长度不超过32KB。当总长度超过32KB时，超出部分的信息将不被传递。开发者可通过计算所有键值对的JSON序列化长度来判断是否超出限制。
-- 生效机制：扩展信息在编辑框应用通过`@ohos.inputMethod`模块的`InputMethodController.attach()`绑定输入法时生效，随`TextConfig.extraConfig`属性一并传递给输入法应用。未调用`attach()`或`TextConfig`中未设置`extraConfig`时，扩展信息不会被传递。
+- 生效机制：扩展信息在编辑框应用通过`TextInput`控件的`onWillAttachIME`回调绑定输入法时生效，编辑框应用在回调中通过`IMEClient.setExtraConfig`将`InputMethodExtraConfig`传递给输入法应用。未调用`onWillAttachIME`或未在其中调用`setExtraConfig`时，扩展信息不会被传递。
 - 注意事项：
   - 开发建议：键名建议采用有意义的命名规范（如'inputMode'、'showEmojiPanel'），便于输入法应用解析和使用；避免使用过于简短或无意义的键名（如'a'、'x1'），以免降低可读性和可维护性。
   - 开发建议：键名应避免与输入法框架内部使用的键名冲突。建议使用应用专属前缀（如'com.example.chat.inputMode'）以防止命名冲突。

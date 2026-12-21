@@ -7,7 +7,7 @@
 <!--Adviser: @zhang_yixin13-->
 
 ```c
-typedef struct InputMethod_CursorInfo InputMethod_CursorInfo
+typedef struct InputMethod_CursorInfo InputMethod_CursorInfo;
 ```
 
 ## 概述

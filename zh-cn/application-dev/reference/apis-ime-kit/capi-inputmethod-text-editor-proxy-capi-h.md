@@ -439,6 +439,8 @@ typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(InputMethod_TextEditorP
 
 输入法设置预上屏文本时触发的回调函数。预上屏是输入法的候选文本展示功能，通常在用户输入拼音或输入码未确定汉字时显示。此函数负责设置预上屏文本及其光标位置。与[OH_TextEditorProxy_FinishTextPreviewFunc()](#oh_texteditorproxy_finishtextpreviewfunc)配合使用：先调用SetPreviewTextFunc设置预上屏内容，当用户选择候选词或取消输入时，调用FinishTextPreviewFunc结束预上屏。
 
+注意：当输入法应用设置带有样式的预上屏文本时，会同时回调本函数，开发者需要注意避免重复处理预上屏文本内容。
+
 使用场景：当输入法应用需要展示候选文本（如拼音输入时的预上屏文本）时，系统将自动调用此回调。
 
 使用后效果：回调执行后，编辑框应将text内容以预上屏样式显示在start到end范围内，并将返回值反馈给输入法。
@@ -995,7 +997,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetDeleteForwardFunc(InputMethod_TextEd
 | 参数项 | 描述 |
 | -- | -- |
 | [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *proxy | 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。 |
-| [OH_TextEditorProxy_DeleteForwardFunc()](#oh_texteditorproxy_deleteforwardfunc) *deleteForwardFunc | 输出指针，表示从proxy获取到的函数指针。不可为NULL。 |
+| [OH_TextEditorProxy_DeleteForwardFunc()](#oh_texteditorproxy_deleteforwardfunc) *deleteForwardFunc | 输出指针，表示从proxy获取到的函数指针。由调用者分配内存。不可为NULL。 |
 
 **返回：**
 
@@ -1361,9 +1363,9 @@ typedef int32_t (*OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc)(
 | -- | -- |
 | textEditorProxy | 接收请求的编辑器代理。 |
 | text | UTF-16编码的预上屏文本，仅在回调期间访问；需要异步使用时应按length复制。 |
-| length | text文本的长度。类型为uint32_t。 |
-| start | 预上屏文本替换范围的起点。 |
-| end | 预上屏文本替换范围的终点。 |
+| length | text文本的长度（单位：char16_t字符个数）。类型为uint32_t。 |
+| start | 预上屏文本替换范围的起点（单位：字符偏移量，相对于文本开头）。取值原则：start应大于等于0且小于等于end。 |
+| end | 预上屏文本替换范围的终点（单位：字符偏移量，相对于文本开头）。取值原则：end应大于等于start且小于文本总长度。 |
 | style | 预上屏文本样式，指向[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)的只读指针。回调内读取属性，不能销毁或修改框架传入的对象。 |
 
 **返回：**
