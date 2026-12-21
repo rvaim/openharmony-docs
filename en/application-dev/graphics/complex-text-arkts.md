@@ -372,7 +372,7 @@ For details, see [Example 8](#example-8-line-spacing-adjustment).
 
 ### Ellipsis Style Settings
 
-Starting from API version 12, you can set the ellipsis style to truncate text when the content exceeds the drawing area. Starting from API version 24, the multiline ellipsis mode is supported.
+Starting from API version 22, you can set the ellipsis style to truncate text when the content exceeds the drawing area. Starting from API version 24, the multiline ellipsis mode is supported.
 
 Set the ellipsis mode through the `textStyle` attribute in [ParagraphStyle](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#paragraphstyle). For available ellipsis modes, see [EllipsisMode](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#ellipsismode).
 
@@ -382,7 +382,7 @@ For the specific effect, see [Example 9](#example-9-ellipsis-style) below.
 
 ### Line Break Mode Settings
 
-Starting from API version 12, you can set a break strategy during text layout. The break strategy determines how text is wrapped at the end of a line.
+Starting from API version 22, you can set a break strategy during text layout. The break strategy determines how text is wrapped at the end of a line.
 
 Control the break strategy by setting the `breakStrategy` attribute in [ParagraphStyle](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#paragraphstyle). For available break strategies, see [BreakStrategy](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#breakstrategy).
 
