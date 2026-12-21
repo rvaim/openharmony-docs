@@ -6,70 +6,7 @@
 <!--Tester: @mhy123456789-->
 <!--Adviser: @RayShih-->
 
-## 概述
-
 `ohos-location` 是位置服务提供的命令行工具，用于查询位置开关、启用/禁用位置开关、获取缓存位置以及获取当前位置。本文档按子命令说明调用方式、约束、参数、返回字段、错误码与示例。
-
-## 通用说明
-
-### 命令格式
-
-```bash
-ohos-location <subcommand> [options...]
-```
-
-- 参数与选项之间使用**空格**分隔（如 `--userId 100`、`--timeout 5000`），不使用 `--key=value` 形式。
-- 每个子命令均支持 `--help` 查看自身帮助，例如：
-
-```bash
-ohos-location is-enabled --help
-```
-
-- `ohos-location help`、`ohos-location --help`、`ohos-location -h` 输出整体帮助（纯文本，非 JSON）。
-
-### 输出格式
-
-命令结果统一输出到标准输出（stdout），为单行 JSON。调用方应先按 `type` 字段区分日志与最终结果：
-
-- `type = "log"`：过程日志，可忽略；
-- `type = "result"`：最终结果，`status` 为 `success` 或 `failed`。
-
-成功：
-
-```json
-{"type":"result","status":"success","data":{}}
-```
-
-失败：
-
-```json
-{"type":"result","status":"failed","errCode":"<错误码>","errMsg":"<错误信息>","suggestion":"<处理建议，可能为空>"}
-```
-
-日志：
-
-```json
-{"type":"log","level":"info","message":"..."}
-```
-
-### 约束与权限
-
-- **开放对象限制**：本工具面向系统侧/系统 CLI 使用，不支持非系统权限的第三方应用发起定位请求；开放对象以实际白名单配置为准。
-- **设备与权限要求**：设备需支持位置服务能力，且位置服务正常运行。
-- **权限（来自 `config.json`）**：
-  - 工具整体声明：`ohos.permission.MANAGE_SECURE_SETTINGS`、`ohos.permission.CONTROL_LOCATION_SWITCH`、`ohos.permission.APPROXIMATELY_LOCATION`、`ohos.permission.LOCATION`；
-  - `enable` / `disable`：`ohos.permission.cli.CONTROL_LOCATION_SWITCH`；
-  - 获取位置类命令：粗略位置 `ohos.permission.APPROXIMATELY_LOCATION`，精确位置 `ohos.permission.LOCATION`。
-- **数据约束**：位置开关状态仅针对当前用户（`enable`/`disable` 可通过 `--userId` 指定用户）。
-
-### 公共错误码
-
-| 错误码 | 说明 | 处理建议 |
-| -------- | -------- | -------- |
-| ERR_UNKNOWN_COMMAND | 未知子命令 | 使用 `ohos-location --help` 查看可用命令 |
-| ERR_ARG_INVALID | 参数缺失或取值非法 | 检查参数取值是否在允许范围内 |
-
----
 
 ## 查看帮助命令（help）
 
@@ -81,24 +18,30 @@ ohos-location is-enabled --help
 
 ```bash
 ohos-location help
-ohos-location <subcommand> --help
+ohos-location <command> --help
 ```
 
 ### 约束限制
 
-- 输出为纯文本（`[INFO] ...`），非 JSON 格式。
+- **开放对象限制**：本工具面向系统侧/系统 CLI 使用，不支持非系统权限的第三方应用发起定位请求；开放对象以实际白名单配置为准。
+- **设备与权限要求**：设备需支持位置服务能力，且位置服务正常运行。
+- **权限（来自 `config.json`）**：
+  - 工具整体声明：`ohos.permission.MANAGE_SECURE_SETTINGS`、`ohos.permission.CONTROL_LOCATION_SWITCH`、`ohos.permission.APPROXIMATELY_LOCATION`、`ohos.permission.LOCATION`；
+  - `enable` / `disable`：`ohos.permission.cli.CONTROL_LOCATION_SWITCH`；
+  - 获取位置类命令：粗略位置 `ohos.permission.APPROXIMATELY_LOCATION`，精确位置 `ohos.permission.LOCATION`。
+- **数据约束**：位置开关状态仅针对当前用户（`enable`/`disable` 可通过 `--userId` 指定用户）。
 
 ### 参数说明
 
-无。
-
-### 返回字段说明
-
-无（纯文本）。
+| 参数 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| command | string | 否 | 子命令名称。缺省时显示总帮助；填写时显示该子命令的详细帮助。取值：list-added-printers、start-print-job。 |
 
 ### 错误码
 
-无。
+| 错误码 | 说明 | 处理建议 |
+| -------- | -------- | -------- |
+| INVALID_COMMAND | 未知的子命令名称。该错误码为工具级错误码（help命令专用），无ERR_前缀。 | 执行`ohos-location help`查看可用子命令。 |
 
 ### 示例代码
 
