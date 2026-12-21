@@ -2252,8 +2252,7 @@ bypassVsyncCondition(condition: WebBypassVsyncCondition)
             try {
               this.controller.scrollBy(0, 5);
             } catch (error){
-              console.error(`Failed to create or play video. Code is ${(error as BusinessError).code}, `+
-                `message is ${(error as BusinessError).message}`);
+              console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: 'www.example.com', controller: this.controller })
