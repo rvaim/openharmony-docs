@@ -1,4 +1,10 @@
-# ohos-location CLI 命令指导文档
+# 位置服务命令 （ohos-location）
+<!--Kit: Location Kit-->
+<!--Subsystem: Location-->
+<!--Owner: @liu-binjun-->
+<!--Designer: @liu-binjun-->
+<!--Tester: @mhy123456789-->
+<!--Adviser: @RayShih-->
 
 ## 概述
 
@@ -31,7 +37,7 @@ ohos-location is-enabled --help
 成功：
 
 ```json
-{"type":"result","status":"success","data":{...}}
+{"type":"result","status":"success","data":{}}
 ```
 
 失败：
