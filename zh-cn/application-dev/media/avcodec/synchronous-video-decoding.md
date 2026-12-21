@@ -209,7 +209,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
    示例中的变量说明如下：
 
-   window：获取方式请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)的“步骤-6：设置surface”。
+   window：获取方式请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)的“步骤-7：设置surface”。
 
    <!-- @[decoder_set_surface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 

@@ -425,7 +425,46 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    ret = OH_VideoDecoder_SetDecryptionConfig(decoder_, session, secureVideoPath);
    ```
 
-5. 调用OH_VideoDecoder_Configure()配置解码器。
+5. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
+
+   从API 26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
+
+   <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
+
+   ```c++
+   // 资源回收回调OH_AVCodecOnReclaim实现，系统回收实例时触发。
+   // 回调中请勿执行耗时操作，建议仅设置标志并尽快返回，由业务线程完成停流、销毁和重建。
+   void SampleCallback::OnReclaim(OH_AVCodec *codec, void *userData)
+   {
+       (void)codec;
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+       if (codecUserData->isDestroyed.load() || codecUserData->isReclaimed.exchange(true)) {
+           return;
+       }
+       codecUserData->SignalError();
+   }
+   ```
+
+   <!-- @[decoder_set_reclaimcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
+
+   ```c++
+   // 注册资源回收回调，必须在Prepare之前调用。
+   int32_t VideoDecoder::SetReclaimCallback(CodecUserData *codecUserData)
+   {
+       const int32_t ret = OH_VideoDecoder_RegisterReclaimCallback(decoder_, SampleCallback::OnReclaim, codecUserData);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "Register decoder reclaim callback failed, ret: %{public}d", ret);
+       AVCODEC_SAMPLE_LOGI("Video decoder reclaim callback registered");
+       return AV_ERR_OK;
+   }
+   ```
+
+   > **说明：**
+   >
+   > - 注册成功后不可重复注册；调用OH_VideoDecoder_Reset成功后，可重新注册。
+   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
+   > - 如需继续解码，请重新创建解码器实例，并重新执行配置、注册回调、启动等流程。
+
+6. 调用OH_VideoDecoder_Configure()配置解码器。
 
    详细可配置选项的说明请参考[媒体数据键值对](../../reference/apis-avcodec-kit/capi-codecbase.md#媒体数据键值对)中的视频专有键值对。
 
@@ -459,7 +498,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-6. 设置surface。
+7. 设置surface。
 
    本例中的nativeWindow，有两种方式获取：
 
@@ -516,7 +555,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    > 2. 1号解码器用surface1，2号解码器先调用OH_ConsumerSurface_Create()接口创建临时surface，等1号解码器释放后，再调用OH_VideoDecoder_SetSurface()接口将2号解码器绑定至surface1上，详情请参见：[创建视频解码器和NativeWindow初始化并行](../../media/avcodec/parallel-decoding-nativeWindow.md)。
 
 
-7. 调用OH_VideoDecoder_Prepare()解码器就绪。
+8. 调用OH_VideoDecoder_Prepare()解码器就绪。
 
    该接口将在解码器运行前进行一些数据的准备工作。
 
@@ -534,7 +573,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-8. 调用OH_VideoDecoder_Start()启动解码器。
+9. 调用OH_VideoDecoder_Start()启动解码器。
 
    <!-- @[decoder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -549,27 +588,27 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-9. （可选）OH_VideoDecoder_SetParameter()动态配置解码器surface参数。
+10. （可选）OH_VideoDecoder_SetParameter()动态配置解码器surface参数。
 
-   详细可配置选项的说明请参考[媒体数据键值对](../../reference/apis-avcodec-kit/capi-codecbase.md#媒体数据键值对)中的视频专有键值对。
+    详细可配置选项的说明请参考[媒体数据键值对](../../reference/apis-avcodec-kit/capi-codecbase.md#媒体数据键值对)中的视频专有键值对。
 
-   <!-- @[decoder_setparameter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
+    <!-- @[decoder_setparameter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
-   ```c++
-   int32_t VideoDecoder::SetParameter(OH_AVFormat *format)
-   {
-       CHECK_AND_RETURN_RET_LOG(decoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Decoder is null");
-       CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Parameter format is null");
+    ```c++
+    int32_t VideoDecoder::SetParameter(OH_AVFormat *format)
+    {
+        CHECK_AND_RETURN_RET_LOG(decoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Decoder is null");
+        CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Parameter format is null");
 
-       // 配置显示旋转角度。
-       const int32_t ret = OH_VideoDecoder_SetParameter(decoder_, format);
-       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
-           "Set parameter failed, ret: %{public}d", ret);
-       return AVCODEC_SAMPLE_ERR_OK;
-   }
-   ```
+        // 配置显示旋转角度。
+        const int32_t ret = OH_VideoDecoder_SetParameter(decoder_, format);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+            "Set parameter failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
+    }
+    ```
 
-10. （可选）调用OH_AVCencInfo_SetAVBuffer()，设置cencInfo。
+11. （可选）调用OH_AVCencInfo_SetAVBuffer()，设置cencInfo。
 
     若当前播放的节目是DRM加密节目，应用自行实现媒体解封装功能而非使用系统[解封装](audio-video-demuxer.md)功能时，需调用OH_AVCencInfo_SetAVBuffer()将cencInfo设置到AVBuffer，这样AVBuffer携带待解密的数据以及cencInfo，以实现AVBuffer中媒体数据的解密。当应用使用系统[解封装](audio-video-demuxer.md)功能时，则无需调用此接口。
 
@@ -639,7 +678,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-11. 调用OH_VideoDecoder_PushInputBuffer()写入解码码流。
+12. 调用OH_VideoDecoder_PushInputBuffer()写入解码码流。
 
     送入输入队列进行解码，以下示例中bufferInfo的成员变量：
 
@@ -692,7 +731,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-12. 调用OH_VideoDecoder_RenderOutputBuffer()/OH_VideoDecoder_RenderOutputBufferAtTime()显示并释放解码帧，或调用OH_VideoDecoder_FreeOutputBuffer()释放解码帧。
+13. 调用OH_VideoDecoder_RenderOutputBuffer()/OH_VideoDecoder_RenderOutputBufferAtTime()显示并释放解码帧，或调用OH_VideoDecoder_FreeOutputBuffer()释放解码帧。
 
     以下示例中，变量说明：
     - bufferInfo的成员变量：
@@ -756,7 +795,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     > 1. 如果要获取buffer的属性，如pixel_format、stride等可通过调用[OH_NativeWindow_NativeWindowHandleOpt()](../../reference/apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)接口获取。
     > 2. 显示并释放解码帧时，推荐优先调用[OH_VideoDecoder_RenderOutputBufferAtTime()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_renderoutputbufferattime)接口。
 
-13. （可选）调用OH_VideoDecoder_Flush()刷新解码器。
+14. （可选）调用OH_VideoDecoder_Flush()刷新解码器。
 
     调用OH_VideoDecoder_Flush()接口后，解码器仍处于运行态，但会清除解码器中缓存的输入和输出数据及参数集如H.264格式的PPS/SPS。重新开始解码时，需要调用OH_VideoDecoder_Start()接口，并重新推送视频帧PPS/SPS数据。
 
@@ -784,9 +823,9 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤8启动解码器，[Surface模式](#surface模式)-步骤11重新推送视频帧PPS/SPS数据。
+    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤9启动解码器，[Surface模式](#surface模式)-步骤12重新推送视频帧PPS/SPS数据。
 
-14. （可选）调用OH_VideoDecoder_Reset()重置解码器。
+15. （可选）调用OH_VideoDecoder_Reset()重置解码器。
 
     调用OH_VideoDecoder_Reset()接口后，解码器回到初始化的状态。重新开始解码时，需要调用OH_VideoDecoder_Configure()接口、OH_VideoDecoder_SetSurface()接口和OH_VideoDecoder_Prepare()接口重新配置，再调用OH_VideoDecoder_Start()接口启动解码器。
 
@@ -816,9 +855,9 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤5至8配置并启动解码器。
+    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤6至9配置并启动解码器。
 
-15. （可选）调用OH_VideoDecoder_Stop()停止解码器。
+16. （可选）调用OH_VideoDecoder_Stop()停止解码器。
 
     调用OH_VideoDecoder_Stop()后，解码器保留了解码实例，释放输入输出buffer。开发者可以直接调用OH_VideoDecoder_Start()接口继续解码，首帧需要携带参数集如PPS/SPS数据，且从IDR帧开始送入。
 
@@ -847,9 +886,9 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤8启动解码器。
+    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤9启动解码器。
 
-16. 调用OH_VideoDecoder_Destroy()销毁解码器实例，释放资源。
+17. 调用OH_VideoDecoder_Destroy()销毁解码器实例，释放资源。
 
     <!-- @[player_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/core/PlayerRelease.cpp)-->
 
@@ -1093,7 +1132,46 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    ret = OH_VideoDecoder_SetDecryptionConfig(decoder_, session, secureVideoPath);
    ```
 
-5. 调用OH_VideoDecoder_Configure()配置解码器。
+5. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
+
+   从API 26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
+
+   <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
+
+   ```c++
+   // 资源回收回调OH_AVCodecOnReclaim实现，系统回收实例时触发。
+   // 回调中请勿执行耗时操作，建议仅设置标志并尽快返回，由业务线程完成停流、销毁和重建。
+   void SampleCallback::OnReclaim(OH_AVCodec *codec, void *userData)
+   {
+       (void)codec;
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+       if (codecUserData->isDestroyed.load() || codecUserData->isReclaimed.exchange(true)) {
+           return;
+       }
+       codecUserData->SignalError();
+   }
+   ```
+
+   <!-- @[decoder_set_reclaimcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
+
+   ```c++
+   // 注册资源回收回调，必须在Prepare之前调用。
+   int32_t VideoDecoder::SetReclaimCallback(CodecUserData *codecUserData)
+   {
+       const int32_t ret = OH_VideoDecoder_RegisterReclaimCallback(decoder_, SampleCallback::OnReclaim, codecUserData);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "Register decoder reclaim callback failed, ret: %{public}d", ret);
+       AVCODEC_SAMPLE_LOGI("Video decoder reclaim callback registered");
+       return AV_ERR_OK;
+   }
+   ```
+
+   > **说明：**
+   >
+   > - 注册成功后不可重复注册；调用OH_VideoDecoder_Reset成功后，可重新注册。
+   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
+   > - 如需继续解码，请重新创建解码器实例，并重新执行配置、注册回调、启动等流程。
+
+6. 调用OH_VideoDecoder_Configure()配置解码器。
 
    与Surface模式相同，此处不再赘述。
 
@@ -1121,7 +1199,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-6. 调用OH_VideoDecoder_Prepare()解码器就绪。
+7. 调用OH_VideoDecoder_Prepare()解码器就绪。
 
    该接口将在解码器运行前进行一些数据的准备工作。
 
@@ -1139,7 +1217,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-7. 调用OH_VideoDecoder_Start()启动解码器。
+8. 调用OH_VideoDecoder_Start()启动解码器。
 
    <!-- @[decoder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -1154,7 +1232,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-8. （可选）OH_VideoDecoder_SetParameter()动态配置解码器参数。
+9. （可选）OH_VideoDecoder_SetParameter()动态配置解码器参数。
 
    详细可配置选项的说明请参考[媒体数据键值对](../../reference/apis-avcodec-kit/capi-codecbase.md#媒体数据键值对)中的视频专有键值对。
 
@@ -1174,65 +1252,65 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-9. （可选）调用OH_AVCencInfo_SetAVBuffer()，设置cencInfo。
+10. （可选）调用OH_AVCencInfo_SetAVBuffer()，设置cencInfo。
 
-   与Surface模式相同，此处不再赘述。
+    与Surface模式相同，此处不再赘述。
 
-   使用示例：
+    使用示例：
 
-   ```c++
-   uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-   uint8_t keyId[] = {
-       0xd4, 0xb2, 0x01, 0xe4, 0x61, 0xc8, 0x98, 0x96,
-       0xcf, 0x05, 0x22, 0x39, 0x8d, 0x09, 0xe6, 0x28};
-   uint32_t ivLen = DRM_KEY_IV_SIZE;
-   uint8_t iv[] = {
-       0xbf, 0x77, 0xed, 0x51, 0x81, 0xde, 0x36, 0x3e,
-       0x52, 0xf7, 0x20, 0x4f, 0x72, 0x14, 0xa3, 0x95};
-   uint32_t encryptedBlockCount = 0;
-   uint32_t skippedBlockCount = 0;
-   uint32_t firstEncryptedOffset = 0;
-   uint32_t subsampleCount = 1;
-   DrmSubsample subsamples[1] = { {0x10, 0x16} };
-   // 创建CencInfo实例。
-   OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
-   if (cencInfo == nullptr) {
-       // 异常处理。
-   }
-   // 设置解密算法。
-   OH_AVErrCode errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
-   if (errNo != AV_ERR_OK) {
-       // 异常处理。
-   }
-   // 设置KeyId和Iv。
-   errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
-   if (errNo != AV_ERR_OK) {
-       // 异常处理。
-   }
-   // 设置Sample信息。
-   errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-       subsampleCount, subsamples);
-   if (errNo != AV_ERR_OK) {
-       // 异常处理。
-   }
-   // 设置模式：KeyId、Iv和SubSamples已被设置。
-   errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
-   if (errNo != AV_ERR_OK) {
-       // 异常处理。
-   }
-   // 将CencInfo设置到AVBuffer中。
-   errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, buffer);
-   if (errNo != AV_ERR_OK) {
-       // 异常处理。
-   }
-   // 销毁CencInfo实例。
-   errNo = OH_AVCencInfo_Destroy(cencInfo);
-   if (errNo != AV_ERR_OK) {
-       // 异常处理。
-   }
-   ```
+    ```c++
+    uint32_t keyIdLen = DRM_KEY_ID_SIZE;
+    uint8_t keyId[] = {
+        0xd4, 0xb2, 0x01, 0xe4, 0x61, 0xc8, 0x98, 0x96,
+        0xcf, 0x05, 0x22, 0x39, 0x8d, 0x09, 0xe6, 0x28};
+    uint32_t ivLen = DRM_KEY_IV_SIZE;
+    uint8_t iv[] = {
+        0xbf, 0x77, 0xed, 0x51, 0x81, 0xde, 0x36, 0x3e,
+        0x52, 0xf7, 0x20, 0x4f, 0x72, 0x14, 0xa3, 0x95};
+    uint32_t encryptedBlockCount = 0;
+    uint32_t skippedBlockCount = 0;
+    uint32_t firstEncryptedOffset = 0;
+    uint32_t subsampleCount = 1;
+    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    // 创建CencInfo实例。
+    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    if (cencInfo == nullptr) {
+        // 异常处理。
+    }
+    // 设置解密算法。
+    OH_AVErrCode errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
+    if (errNo != AV_ERR_OK) {
+        // 异常处理。
+    }
+    // 设置KeyId和Iv。
+    errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
+    if (errNo != AV_ERR_OK) {
+        // 异常处理。
+    }
+    // 设置Sample信息。
+    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
+        subsampleCount, subsamples);
+    if (errNo != AV_ERR_OK) {
+        // 异常处理。
+    }
+    // 设置模式：KeyId、Iv和SubSamples已被设置。
+    errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
+    if (errNo != AV_ERR_OK) {
+        // 异常处理。
+    }
+    // 将CencInfo设置到AVBuffer中。
+    errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, buffer);
+    if (errNo != AV_ERR_OK) {
+        // 异常处理。
+    }
+    // 销毁CencInfo实例。
+    errNo = OH_AVCencInfo_Destroy(cencInfo);
+    if (errNo != AV_ERR_OK) {
+        // 异常处理。
+    }
+    ```
 
-10. 调用OH_VideoDecoder_PushInputBuffer()写入解码码流。
+11. 调用OH_VideoDecoder_PushInputBuffer()写入解码码流。
 
     与Surface模式相同，此处不再赘述。
 
@@ -1281,7 +1359,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-11. 调用OH_VideoDecoder_FreeOutputBuffer()释放解码帧。
+12. 调用OH_VideoDecoder_FreeOutputBuffer()释放解码帧。
 
     以下示例中，变量说明：
 
@@ -1344,18 +1422,20 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-    硬件解码器输出的buffer图像数据，为适配硬件内存对齐规则，存在填充冗余数据。对解码输出数据进行保存或处理时，需要获取数据的宽、高、跨距、像素格式来保证解码输出数据被正确的处理。
+    **解码输出图像的跨距对齐处理**
 
-    以NV12图像为例，width、height、wStride、hStride图像排布参考下图：
+    解码器输出的视频帧buffer为适配内存对齐规则，会自动填充冗余数据。为防止播放花屏，在保存、处理解码输出帧时，必须使用图像的有效宽高、跨距以及像素格式进行处理，保证图像数据解析正确。
+
+    以NV12图像为例，width、height、wStride、hStride图像排布参考下图，详细参数说明请参考文档[创建视频解码器和NativeWindow初始化并行](parallel-decoding-nativeWindow.md)。
 
     - OH_MD_KEY_VIDEO_PIC_WIDTH表示width；
     - OH_MD_KEY_VIDEO_PIC_HEIGHT表示height；
     - OH_MD_KEY_VIDEO_STRIDE表示widthStride；
     - OH_MD_KEY_VIDEO_SLICE_HEIGHT表示heightStride。
 
-     width、height、widthStride与heightStride的获取参考[Buffer模式](#buffer模式)步骤3-调用OH_VideoDecoder_RegisterCallback()设置回调函数。
-
     ![copy by line](figures/copy-by-line-decoder.png)
+
+    width、height、widthStride与heightStride的获取参考[Buffer模式](#buffer模式)步骤3-调用OH_VideoDecoder_RegisterCallback()设置回调函数。
 
     <!-- @[decoder_save_file_YUV420](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoPresentation.cpp)-->
 
@@ -1379,15 +1459,15 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-> **说明：**
->
-> 上述示例兼容8bit NV12/NV21和10bit HEVC Main10格式。需要注意的是，8bit NV12/NV21的Y分量每个像素占1字节，10bit HEVC Main10的Y分量每个像素占2字节。
+    > **说明：**
+    >
+    > 上述示例兼容8bit NV12/NV21和10bit HEVC Main10格式。需要注意的是，8bit NV12/NV21的Y分量每个像素占1字节，10bit HEVC Main10的Y分量每个像素占2字节。
 
-后续流程（包括刷新、重置、停止和销毁解码器）与Surface模式基本一致，请参考[Surface模式](#surface模式)的步骤13-16。
+后续流程（包括刷新、重置、停止和销毁解码器）与Surface模式基本一致，请参考[Surface模式](#surface模式)的步骤14-17。
 
 ## 注意事项
 
-1. 解码器执行Flush/Reset/Stop操作之后，再次调用OH_VideoDecoder_Start()接口重新开始解码时，必须重新向解码器发送SPS/PPS码流参数集。具体示例请参考[Surface模式](#surface模式)中的“步骤-13. 调用OH_VideoDecoder_Flush()刷新解码器”。
+1. 解码器执行Flush/Reset/Stop操作之后，再次调用OH_VideoDecoder_Start()接口重新开始解码时，必须重新向解码器发送SPS/PPS码流参数集。具体示例请参考[Surface模式](#surface模式)中的“步骤-14. 调用OH_VideoDecoder_Flush()刷新解码器”。
 2. Flush、Reset、Stop、Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
 3. 由于硬件解码器资源有限，每个解码器在使用完毕后都必须调用OH_VideoDecoder_Destroy()接口销毁实例，释放资源。
 4. 视频解码输入码流仅支持AnnexB格式，且同一帧的多个slice需一次送入解码器。
@@ -1395,7 +1475,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 6. DRM解密能力在Surface模式下既支持非安全视频通路，也支持安全视频通路。在Buffer模式下仅支持非安全视频通路。
 7. 在Buffer模式下，开发者通过输出回调函数OH_AVCodecOnNewOutputBuffer()获取到OH_AVBuffer后，必须调用OH_VideoDecoder_FreeOutputBuffer()接口释放，确保系统能够将后续解码的数据写入到相应的位置。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP6--><!--RP6End-->
-
+8. 解码输出图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-12。
 <!--RP5--><!--RP5End-->
 
 ## 视频解码支持的能力
@@ -1403,5 +1483,5 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 |          支持的能力                       |             使用简述                                                    |
 | --------------------------------------- | ----------------------------------------------------------------------- |
 | 动态分辨率切换         | 仅硬件解码器支持输入码流分辨率发生变化，发生变化后会触发OH_VideoDecoder_RegisterCallback()接口设置的回调函数OnStreamChanged。<br>具体可参考上文中：Surface模式步骤-3或Buffer模式步骤-3。  |
-| 动态切换surface  | 通过调用OH_VideoDecoder_SetSurface()可动态切换OHNativeWindow，仅Surface模式支持。<br>具体可参考上文中：Surface模式步骤-6。    |
-| 低时延解码  | 通过调用OH_VideoDecoder_Configure()接口配置低时延键值。<br>具体可参考上文中：Surface模式的步骤-5或Buffer模式步骤-5。      |
+| 动态切换surface  | 通过调用OH_VideoDecoder_SetSurface()可动态切换OHNativeWindow，仅Surface模式支持。<br>具体可参考上文中：Surface模式步骤-7。    |
+| 低时延解码  | 通过调用OH_VideoDecoder_Configure()接口配置低时延键值。<br>具体可参考上文中：Surface模式的步骤-6或Buffer模式步骤-6。      |

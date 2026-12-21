@@ -1034,9 +1034,13 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
    }
    ```
 
-   跨距对齐处理用于去除图像内存中填充占位（padding）区域，不同像素格式内存排布逻辑不同，开发者需结合图像格式进行适配。
+   **编码输入图像的跨距对齐处理**
 
-   以NV12图像为例，结合示意图讲解跨距偏移实现方式，width、height、wStride、hStride图像排布参考下图：
+   向编码器输入图像buffer前，开发者需要把图像数据按跨距对齐规则拷贝到编码回调提供的AVBuffer中，防止编码后画面花屏。
+
+   图像内存里存在对齐产生的填充占位（padding）区域，跨距对齐处理就是正确剔除/跳过该冗余区域。不同像素格式的内存排布规则不一样，开发者需要根据当前图像格式单独适配。
+
+   以NV12图像为例，结合示意图讲解跨距偏移实现方式，width、height、wStride、hStride图像排布参考下图，详细参数说明请参考文档[创建视频解码器和NativeWindow初始化并行](parallel-decoding-nativeWindow.md)。
 
    - OH_MD_KEY_WIDTH表示width；
    - OH_MD_KEY_HEIGHT表示height；
@@ -1046,6 +1050,8 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
    **图3** NV12图像排布示意图
 
    ![copy by line](figures/copy-by-line-encoder.png)
+
+   width、height、widthStride与heightStride的获取参考[Buffer模式](#buffer模式)的步骤3-调用OH_VideoEncoder_RegisterCallback()接口设置回调函数。
 
    添加头文件。
 
@@ -1193,6 +1199,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 4. 一旦调用Flush，Reset，Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
 5. 在Buffer模式下，开发者通过输入回调函数OH_AVCodecOnNeedInputBuffer()获取到OH_AVBuffer的指针实例后，必须调用OH_VideoEncoder_PushInputBuffer()接口来通知系统该实例已被使用完毕。确保系统能够将该实例里面的数据进行编码。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取到OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP14--><!--RP14End-->
+6. 编码输入图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-8。
 
 ## 视频编码支持的能力
 

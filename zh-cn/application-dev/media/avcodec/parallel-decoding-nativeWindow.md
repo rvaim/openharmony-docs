@@ -114,7 +114,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 5. 配置解码器。
 
-   具体开发指导请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)“步骤-5：调用OH_VideoDecoder_Configure()配置解码器”。
+   具体开发指导请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)“步骤-6：调用OH_VideoDecoder_Configure()配置解码器”。
 
 6. 设置surface。
 
@@ -132,7 +132,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 7. 启动解码器。
 
-   具体开发指导请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)“步骤-8：调用OH_VideoDecoder_Start()启动解码器”。
+   具体开发指导请参考异步模式视频解码[Surface模式](video-decoding.md#surface模式)“步骤-9：调用OH_VideoDecoder_Start()启动解码器”。
 
 8. 切换为业务实际surface。
 
