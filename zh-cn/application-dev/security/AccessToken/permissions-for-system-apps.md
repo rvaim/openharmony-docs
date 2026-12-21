@@ -6530,6 +6530,8 @@
 
 **是否支持证书授权**：true
 
+**支持设备**：Phone | PC/2in1
+
 **起始版本**：18
 
 ## ohos.permission.INSTALL_PLUGIN_BUNDLE
