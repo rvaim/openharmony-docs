@@ -387,3 +387,85 @@ struct SheetTitleBarBlurExample {
 ```
 
 ![zh-cn_sheet](figures/sheet12-blur.gif)
+
+### 示例5（半模态设置标题栏提亮压暗）
+
+该示例通过titleBarVibrancyMode属性设置半模态标题栏内容的提亮压暗模式，配合systemMaterial通透材质背景，使标题栏内容与背景混合，兼顾可读性与背景融合效果。点击半模态内按钮可按AUTO、BRIGHTEN、DARKEN、DISABLED循环切换模式，观察标题、副标题和关闭按钮的效果变化。请在高算力或中算力设备上运行。
+
+从API版本26.1.0开始，[SheetOptions](#sheetoptions)新增titleBarVibrancyMode属性。
+
+```ts
+// xxx.ets
+import { uiMaterial } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct SheetTitleBarVibrancyExample {
+  @State isShow: boolean = false;
+  @State vibrancyMode: VibrancyMode | undefined = VibrancyMode.AUTO;
+
+  private getModeName(mode: VibrancyMode | undefined): string {
+    if (mode === VibrancyMode.BRIGHTEN) {
+      return 'BRIGHTEN';
+    }
+    if (mode === VibrancyMode.DARKEN) {
+      return 'DARKEN';
+    }
+    if (mode === VibrancyMode.AUTO) {
+      return 'AUTO';
+    }
+    return 'DISABLED';
+  }
+
+  private nextMode(): void {
+    if (this.vibrancyMode === VibrancyMode.AUTO) {
+      this.vibrancyMode = VibrancyMode.BRIGHTEN;
+    } else if (this.vibrancyMode === VibrancyMode.BRIGHTEN) {
+      this.vibrancyMode = VibrancyMode.DARKEN;
+    } else if (this.vibrancyMode === VibrancyMode.DARKEN) {
+      this.vibrancyMode = VibrancyMode.DISABLED;
+    } else {
+      this.vibrancyMode = VibrancyMode.AUTO;
+    }
+  }
+
+  @Builder
+  myBuilder() {
+    Column() {
+      Button(`切换提亮压暗模式（当前: ${this.getModeName(this.vibrancyMode)}）`)
+        .onClick(() => {
+          this.nextMode();
+        })
+        .fontSize(16)
+        .margin(20)
+    }
+    .width('100%')
+  }
+
+  build() {
+    Stack() {
+      Column() {
+        Button('拉起半模态')
+          .onClick(() => {
+            this.isShow = true;
+          })
+          .fontSize(20)
+          .margin(10)
+          .bindSheet($$this.isShow, this.myBuilder(), {
+            height: SheetSize.MEDIUM,
+            title: { title: '标题', subtitle: '副标题' },
+            systemMaterial: new uiMaterial.ImmersiveMaterial({
+              style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+            }),
+            titleBarVibrancyMode: this.vibrancyMode,
+          })
+      }
+      .justifyContent(FlexAlign.Center)
+      .width('100%')
+      .height('100%')
+    }
+  }
+}
+```
+
+![zh-cn_sheet](figures/sheet13-vibrancy.gif)
