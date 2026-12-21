@@ -113,7 +113,7 @@ struct CustomPropertyExample {
 
 ### 示例2（自定义组件设置自定义属性）
 
-从API版本26.0.0开始，自定义组件支持通过[customProperty](#customproperty)接口设置自定义属性。本示例以[自定义组件的自定义布局](../../../ui/state-management/arkts-page-custom-components-layout.md)场景为例，在自定义组件上设置自定义属性，并在其[onMeasureSize](ts-custom-component-layout.md#onmeasuresize10)回调中获取所设置的自定义属性。
+从API版本26.0.0开始，自定义组件支持通过[customProperty()](#customproperty)接口设置自定义属性。本示例以[自定义组件的自定义布局](../../../ui/state-management/arkts-page-custom-components-layout.md)场景为例，在自定义组件上设置自定义属性，并在其[onMeasureSize()](ts-custom-component-layout.md#onmeasuresize10)回调中获取所设置的自定义属性。
 
 ```ts
 // xxx.ets

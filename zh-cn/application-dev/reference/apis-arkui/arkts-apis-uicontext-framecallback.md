@@ -16,7 +16,7 @@
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - 以下API需要配合[UIContext](arkts-apis-uicontext-uicontext.md)中的[postFrameCallback](arkts-apis-uicontext-uicontext.md#postframecallback12)和[postDelayedFrameCallback](arkts-apis-uicontext-uicontext.md#postdelayedframecallback12)使用。开发者需要继承该类并重写[onFrame](#onframe12)或[onIdle](#onidle12)方法，实现具体的业务逻辑。
+> - 以下API需要配合[UIContext](arkts-apis-uicontext-uicontext.md)中的[postFrameCallback()](arkts-apis-uicontext-uicontext.md#postframecallback12)和[postDelayedFrameCallback()](arkts-apis-uicontext-uicontext.md#postdelayedframecallback12)使用。开发者需要继承该类并重写[onFrame()](#onframe12)或[onIdle()](#onidle12)方法，实现具体的业务逻辑。
 
 ## onFrame<sup>12+</sup>
 
@@ -24,7 +24,7 @@ onFrame(frameTimeInNano: number): void
 
 在下一帧进行渲染时，该方法将被执行。
 
-继承FrameCallback类并重写该方法后，可配合[UIContext](arkts-apis-uicontext-uicontext.md)中的[postFrameCallback](arkts-apis-uicontext-uicontext.md#postframecallback12)或[postDelayedFrameCallback](arkts-apis-uicontext-uicontext.md#postdelayedframecallback12)使用。
+继承FrameCallback类并重写该方法后，可配合[UIContext](arkts-apis-uicontext-uicontext.md)中的[postFrameCallback()](arkts-apis-uicontext-uicontext.md#postframecallback12)或[postDelayedFrameCallback()](arkts-apis-uicontext-uicontext.md#postdelayedframecallback12)使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -84,7 +84,7 @@ onIdle(timeLeftInNano: number): void
 
 下一帧渲染任务结束后，若当前时间到下一个VSync信号的剩余时间大于1ms，则执行该回调；若剩余时间小于等于1ms，则将回调顺延至后续某一帧，待当前时间到下一个VSync信号的剩余时间大于1ms时执行。若当前没有已请求的下一帧，系统会自动请求一帧。
 
-继承FrameCallback类并重写该方法后，可配合[UIContext](arkts-apis-uicontext-uicontext.md)中的[postFrameCallback](arkts-apis-uicontext-uicontext.md#postframecallback12)或[postDelayedFrameCallback](arkts-apis-uicontext-uicontext.md#postdelayedframecallback12)使用。
+继承FrameCallback类并重写该方法后，可配合[UIContext](arkts-apis-uicontext-uicontext.md)中的[postFrameCallback()](arkts-apis-uicontext-uicontext.md#postframecallback12)或[postDelayedFrameCallback()](arkts-apis-uicontext-uicontext.md#postdelayedframecallback12)使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
