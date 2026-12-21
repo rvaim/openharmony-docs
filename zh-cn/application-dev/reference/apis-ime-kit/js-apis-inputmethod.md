@@ -1355,9 +1355,9 @@ onTerminated(): void
 
 > **说明：**
 >
-> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 当应用取消注册时，会触发当前已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用取消注册时，会触发当前已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3970,7 +3970,7 @@ InputMethodSetting提供输入法配置与查询能力，面向前台应用提�
 - 输入法变化订阅：通过[on('imeChange')](#onimechange9)订阅输入法及子类型变化事件，当用户切换输入法时收到通知。
 - 输入法列表查询：通过[getInputMethods()](#getinputmethods9)查询已激活/未激活输入法列表，通过[getAllInputMethods()](js-apis-inputmethod.md#getallinputmethods11)查询所有已安装输入法列表，通过[listInputMethodSubtype()](#listinputmethodsubtype9)查询指定输入法的子类型列表。
 - 面板可见性查询：通过isPanelShown()查询输入法面板是否显示。
-- 输入法选择对话框：通过[showOptionalInputMethods()](#showoptionalinputmethodsdeprecated)显示输入法选择对话框（已废弃，建议使用InputMethodListDialog）。
+- 输入法选择对话框：通过[showOptionalInputMethods()](#showoptionalinputmethodsdeprecated)显示输入法选择对话框（已废弃，建议使用[InputMethodListDialog](js-apis-inputmethodlist.md#inputmethodlistdialog)）。
 
 需通过[getSetting()](#inputmethodgetsetting9)获取InputMethodSetting实例后使用。
 
