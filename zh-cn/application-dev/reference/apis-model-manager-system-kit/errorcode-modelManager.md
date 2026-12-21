@@ -138,11 +138,11 @@ Operation not allowed in current state.
 
 **可能原因**
 
-模型处于下载中、安装中或已暂停等不可执行该操作的状态。
+模型处于不可执行该操作的状态。
 
 **处理步骤**
 
-通过[getInstallModelInfo()](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认当前操作的合法状态后重试。
+通过[onModelStatusChange()](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)订阅并查看模型状态，确认当前操作的合法状态后重试。
 
 ## 37003002 下载任务不存在
 
@@ -161,7 +161,7 @@ Download task not found.
 
 **处理步骤**
 
-1. 通过[getInstallModelInfo()](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型状态，确认存在进行中的下载任务后重试。
+1. 通过[onModelStatusChange()](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)订阅并查看模型状态，确认存在进行中的下载任务后重试。
 2. 重新调用[downloadModel()](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)创建下载任务。
 
 ## 37003003 WLAN自动下载关闭
