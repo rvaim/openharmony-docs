@@ -47,7 +47,7 @@ saveEditedContentWithUri(uri: string): Promise\<AbilityResult\>
 
 |  错误码ID | 错误信息  |
 | ------------ | ------------ |
-| 401  | Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
+| 401  | [Async] Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
 | 29600001  | Internal error. |
 | 29600002  | Image input error. |
 | 29600003  | Image too big. |
@@ -89,7 +89,7 @@ struct Index {
                   + writeLen);
                 let result = await context.saveEditedContentWithUri(filePath);
                 hilog.info(0x0000, TAG,
-                  `saveContentEditingWithUri result: ${JSON.stringify(result)}`);
+                  `saveEditedContentWithUri result: ${JSON.stringify(result)}`);
               } catch (err) {
                 hilog.error(0x0000, TAG, `writeImage failed:${err}`);
               } finally {
@@ -133,7 +133,7 @@ saveEditedContentWithImage(pixelMap: image.PixelMap, option: image.PackingOption
 
 |  错误码ID | 错误信息  |
 | ------------ | ------------ |
-| 401  | Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
+| 401  | [Async] Params error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.  |
 | 29600001  | Internal error. |
 | 29600002  | Image input error. |
 | 29600003  | Image too big. |
@@ -165,7 +165,7 @@ struct Index {
               context.saveEditedContentWithImage(this.originalImage as image.PixelMap,
                 packOpts).then(data => {
                   hilog.info(0x0000, TAG,
-                    `saveContentEditingWithImage result: ${JSON.stringify(data)}`);
+                    `saveEditedContentWithImage result: ${JSON.stringify(data)}`);
                 }).catch((error: BusinessError) => {
                   hilog.error(0x0000, TAG, `saveEditedContentWithImage failed: ${error.message}`);
                 });
