@@ -39,7 +39,7 @@ type SizeUpdateCallback = (size: window.Size, keyboardArea: KeyboardArea) => voi
 
 ## Panel<sup>10+</sup>
 
-下列API均需使用[createPanel](./js-apis-inputmethodengine.md#createpanel10)获取到Panel实例后，通过实例调用。
+下列API均需使用[createPanel()](./js-apis-inputmethodengine.md#createpanel10)获取到Panel实例后，通过实例调用。
 
 ### on('sizeUpdate')<sup>14+</sup>
 
@@ -55,7 +55,7 @@ on(type: 'sizeUpdate', callback: SizeUpdateCallback): void
 
 > **说明:**
 >
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过[adjustPanelRect](./js-apis-inputmethodengine.md#adjustpanelrect15)等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如：超出屏幕等场景）。输入法应用可通过该回调获取最终的面板大小，完成最终的面板布局刷新。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过[adjustPanelRect()](./js-apis-inputmethodengine.md#adjustpanelrect15)等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如：超出屏幕等场景）。输入法应用可通过该回调获取最终的面板大小，完成最终的面板布局刷新。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 

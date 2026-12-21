@@ -758,7 +758,8 @@ on(type: 'privateCommand', callback: Callback<Record<string, CommandDataType>>):
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -793,7 +794,8 @@ off(type: 'privateCommand', callback?: Callback<Record<string, CommandDataType>>
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -3036,7 +3038,7 @@ getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPanelInsets&gt;
 
 | 参数名   | 类型                   | 必填 | 说明     |
 | -------- | ---------------------- | ---- | -------- |
-| displayId | number | 是   | 输入法键盘所在屏幕的displayId，可通过[getDisplayId](#getdisplayid15)获取 |
+| displayId | number | 是   | 输入法键盘所在屏幕的displayId，可通过[getDisplayId()](#getdisplayid15)获取 |
 
 **返回值：**
 
