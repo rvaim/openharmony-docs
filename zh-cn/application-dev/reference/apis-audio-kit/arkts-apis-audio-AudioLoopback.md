@@ -296,7 +296,7 @@ audioLoopback.enable(true).then((isSuccess) => {
   if (isSuccess) {
     console.info('audio loopback enable success');
   } else {
-    console.info('audio loopback enable fail');
+    console.error('audio loopback enable fail');
   }
 }).catch((err: BusinessError) => {
   console.error(`ERROR: ${err}`);
