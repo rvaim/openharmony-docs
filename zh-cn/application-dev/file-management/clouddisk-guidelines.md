@@ -1444,7 +1444,7 @@ static napi_value Execute(napi_env env, napi_callback_info info)
 
 **触发水合与取消水合**
 
-应用需要获取占位符文件对应的云侧数据时（如用户在文件管理器请求打开文件、应用预取数据），可调用OH_CloudDisk_HydratePlaceholder()接口触发水合（type参数传入OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA）：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件。不再需要取数时，可通过同一接口取消水合（type参数传入OH_CLOUD_DISK_CALLBACK_TYPE_CANCEL_FETCH_DATA），取消时已收到的部分数据保留在文件中，文件处于部分水合状态；后续应用可再次调用该接口重新发起水合。
+应用需要获取占位符文件对应的云侧数据时，可调用OH_CloudDisk_HydratePlaceholder()接口触发水合（type参数传入OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA）：占位符状态由未水合推进到部分水合、完全水合；水合完成后文件仍是占位符文件。不再需要取数时，可通过同一接口取消水合（type参数传入OH_CLOUD_DISK_CALLBACK_TYPE_CANCEL_FETCH_DATA），取消时已收到的部分数据保留在文件中，文件处于部分水合状态；后续应用可再次调用该接口重新发起水合。
 
 > **注意：**
 >
