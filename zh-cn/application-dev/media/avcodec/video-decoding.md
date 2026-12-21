@@ -1475,7 +1475,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 6. DRM解密能力在Surface模式下既支持非安全视频通路，也支持安全视频通路。在Buffer模式下仅支持非安全视频通路。
 7. 在Buffer模式下，开发者通过输出回调函数OH_AVCodecOnNewOutputBuffer()获取到OH_AVBuffer后，必须调用OH_VideoDecoder_FreeOutputBuffer()接口释放，确保系统能够将后续解码的数据写入到相应的位置。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP6--><!--RP6End-->
-8. 解码输出图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-12。
+9. 解码输出图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-12。
 <!--RP5--><!--RP5End-->
 
 ## 视频解码支持的能力

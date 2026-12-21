@@ -1199,7 +1199,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 4. 一旦调用Flush，Reset，Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
 5. 在Buffer模式下，开发者通过输入回调函数OH_AVCodecOnNeedInputBuffer()获取到OH_AVBuffer的指针实例后，必须调用OH_VideoEncoder_PushInputBuffer()接口来通知系统该实例已被使用完毕。确保系统能够将该实例里面的数据进行编码。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取到OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP14--><!--RP14End-->
-6. 编码输入图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-8。
+7. 编码输入图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-8。
 
 ## 视频编码支持的能力
 
