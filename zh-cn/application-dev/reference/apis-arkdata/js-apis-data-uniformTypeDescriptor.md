@@ -346,7 +346,7 @@ isHigherLevelType(type: string): boolean
 **示例：**
 
 ```ts
-// index.ets
+// Index.ets
 import { uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
