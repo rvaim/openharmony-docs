@@ -1153,7 +1153,11 @@ try {
 
 getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
 
-获取所有当前已创建窗口的信息。使用Promise异步回调。
+获取所有窗口信息，包括应用窗口和系统窗口。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1174,7 +1178,7 @@ getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
 | 202     | Permission verification failed. A non-system application calls a system API. |
-| 801     | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 1300003 | This window manager service works abnormally. Possible cause: Internal task error. |
 
 **示例：**
