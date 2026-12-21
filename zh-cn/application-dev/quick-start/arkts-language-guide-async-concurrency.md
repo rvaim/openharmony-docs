@@ -229,7 +229,7 @@ Worker线程使用时需注意以下约束：
 
 `TaskPool`为应用程序提供由系统统一管理的多线程环境，无需开发者管理线程生命周期。工作线程数量由系统根据任务负载动态扩缩容，调度和资源利用率更优。
 
-使用`TaskPool`的基本流程：任务函数需要使用`@Concurrent`装饰器标注，通过`taskpool.execute`传入任务函数和参数后，任务被调度到后台线程执行，结果以`Promise`形式返回。相比`Worker`，`TaskPool`接口更易用、资源开销更低，是大多数耗时任务（如[耗时任务并发场景](../arkts-utils/time-consuming-task-overview.md)）的推荐选择。
+使用`TaskPool`的基本流程：任务函数需要使用`@Concurrent`装饰器标注，通过`taskpool.execute()`传入任务函数和参数后，任务被调度到后台线程执行，结果以`Promise`形式返回。相比`Worker`，`TaskPool`接口更易用、资源开销更低，是大多数耗时任务（如[耗时任务并发场景](../arkts-utils/time-consuming-task-overview.md)）的推荐选择。
 
 <!-- @[taskpool_basic_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TaskPoolUsage.ets) -->
 
