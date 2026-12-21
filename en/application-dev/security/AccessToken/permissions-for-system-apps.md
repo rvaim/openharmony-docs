@@ -10393,3 +10393,31 @@ Allows an application to control the upgrade and installation of the application
 **Supported devices**: cars
 
 **Since**: 26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+Allows a system application to delete model files of the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+Allows a system application to use model files managed by the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0

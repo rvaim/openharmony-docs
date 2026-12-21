@@ -51,7 +51,7 @@ When the system updates the key state information of a widget, it sends the widg
 |stopOverflow|The widget exits the animation.|
 |startSwipe|The user triggers a horizontal swipe gesture on the home screen.|
 |endSwipe|The user completes the horizontal swipe gesture on the home screen.|
-|extensionready|The widget's state has been switched.|
+|extensionReady|The widget's state has been switched.|
 |longPress|The user triggers a long-press gesture on the widget, and the system is about to display the widget's long-press menu.|
 
 ### Constraints

@@ -76,7 +76,7 @@ libudmf.so, libhilog_ndk.z.so
 <!-- @[use_plaintext_datastructure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/UniformDataStructure_C/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 1. Create a pointer to an PlainText object.
+// 1. Create a pointer to a PlainText object.
 OH_UdmfRecord *plainTextRecord = OH_UdmfRecord_Create();
 if (plainTextRecord == nullptr) {
     return Udmf_ErrCode::UDMF_ERR;

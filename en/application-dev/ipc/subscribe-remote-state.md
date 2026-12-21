@@ -21,7 +21,7 @@ IPC/RPC subscription is applicable to the following scenarios:<br>
 1. In IPC, the proxy object needs to detect the status of the process hosting the remote stub object.
 2. In RPC, the proxy object needs to detect the status of the process hosting the remote stub object, or the DSoftBus connection status on which RPC depends.
 
-When the proxy detects the death of the remote stub object, proxy objects and clear local resources should be cleared.
+When the proxy detects the death of the remote stub object, the local proxy object and related resources should be cleared.
 > **NOTE**
 >
 > Subscription to death notifications of anonymous stub objects (not registered with SAMgr) is supported in IPC, but not in RPC.
@@ -292,7 +292,7 @@ function disconnectAbility(context: common.UIAbilityContext) {
 
 ## Reverse Death Notification (Anonymous Stub)
 
-Forward dead notification is a mechanism that allows the proxy to detect death notifications of the stub. To achieve reverse dead notification, you can leverage the forward dead notification mechanism. Suppose there are two processes, A (the process hosting the original stub) and B (the process hosting the original proxy). After obtaining the proxy object of process A, process B creates an anonymous stub object (that is, a stub object not registered with SAMgr), which can be called a callback stub. Then, process B calls [sendMessageRequest](../reference/apis-ipc-kit/js-apis-rpc.md#sendmessagerequest9-2) to send the callback stub to the original stub of process A. Then, process A obtains the callback proxy of process B. As long as the death notification is registered with the callback proxy, when process B (callback stub) dies or the DSoftBus connection on which RPC depends is disabled, the callback proxy can detect the death and notify process A (original stub). In this way, the reverse death notification is implemented.
+Forward death notification is a mechanism that allows the proxy to detect death notifications of the stub. To achieve reverse death notification, you can leverage the forward death notification mechanism. Suppose there are two processes, A (the process hosting the original stub) and B (the process hosting the original proxy). After obtaining the proxy object of process A, process B creates an anonymous stub object (that is, a stub object not registered with SAMgr), which can be called a callback stub. Then, process B calls [sendMessageRequest](../reference/apis-ipc-kit/js-apis-rpc.md#sendmessagerequest9-2) to send the callback stub to the original stub of process A. Then, process A obtains the callback proxy of process B. As long as the death notification is registered with the callback proxy, when process B (callback stub) dies or the DSoftBus connection on which RPC depends is disabled, the callback proxy can detect the death and notify process A (original stub). In this way, the reverse death notification is implemented.
 
 > **NOTE**
 > - Reverse death notification can only be used for cross-process communication within a device.

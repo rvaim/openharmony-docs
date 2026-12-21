@@ -2098,7 +2098,7 @@ Parameters
 
 - `mutex`: pointer to the target mutex.
 
-- `time_point`: 'pointer to the object specifying the waiting time limit.
+- `time_point`: pointer to the object specifying the waiting time limit.
 
 Return Values
 

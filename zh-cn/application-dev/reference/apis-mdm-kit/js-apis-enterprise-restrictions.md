@@ -418,7 +418,7 @@ let wantTemp: Want = {
   abilityName: 'EnterpriseAdminAbility'
 };
 // 需根据实际情况进行替换
-let valueList:Array<string> = ["com.xx.aa.", "com.xx.bb"];
+let valueList:Array<string> = ["com.xx.aa", "com.xx.bb"];
 try {
   // 参数需根据实际情况进行替换
   restrictions.addDisallowedListForAccount(wantTemp, 'snapshotSkip', valueList, 100);
@@ -476,7 +476,7 @@ let wantTemp: Want = {
   abilityName: 'EnterpriseAdminAbility'
 };
 // 需根据实际情况进行替换
-let valueList:Array<string> = ["com.xx.aa.", "com.xx.bb"];
+let valueList:Array<string> = ["com.xx.aa", "com.xx.bb"];
 try {
   // 参数需根据实际情况进行替换
   restrictions.removeDisallowedListForAccount(wantTemp, 'snapshotSkip', valueList, 100);

@@ -579,7 +579,7 @@ The following walks you through how to implement the entire video encoding proce
 
 14. (Optional) Call **OH_VideoEncoder_Flush()** to refresh the encoder.
 
-    After **OH_VideoEncoder_Flush** is called, the encoder remains in the Running state, but the input and output data and parameter set (such as the H.264 PPS/SPS) buffered in the encoder are cleared.
+    After **OH_VideoEncoder_Flush** is called, the encoder enters the Flushed substate of the Executing state. This clears the input and output data and parameter sets (such as H.264 PPS/SPS) buffered in the encoder.
 
     To continue encoding, you must call **OH_VideoEncoder_Start** again.
 
