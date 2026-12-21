@@ -261,8 +261,8 @@ function get(): void {
     if (result) {
       let node : Node | null = result.getNodeByPath("rootNode/Scene/");
       if (node) {
-        // 从children中get 0号节点
-        result.root?.children.get(0)?.children.insertAfter(node, null);
+        // 获取children中下标为0的节点，若无则返回null。
+        let childNode : Node | null = result.root?.children.get(0);
       }
     }
   }).catch((err: Error) => {
@@ -387,7 +387,7 @@ function getNode(): void {
   scene.then(async (result: Scene) => {
     if (result && result.root) {
       // 查找节点
-      let geo : Node | null = result.root.getNodeByPath("scene/node");
+      let node : Node | null = result.root.getNodeByPath("scene/node");
     }
   });
 }
