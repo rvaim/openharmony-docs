@@ -1155,13 +1155,13 @@ telephonyManager.getSmsMessages(queryConfig).then((result) => {
 
 addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
-添加短彩信发送的允许或禁用名单，如果不添加名单，任意号码都可以发送短彩信，添加后只有名单内的号码允许或禁止发送短彩信。例如，企业可限制员工只能向客户服务热线等授权号码发送短彩信，或禁止向特定号码发送短彩信。
+添加短信发送的允许或禁用名单，如果不添加名单，任意号码都可以发送短信，添加后只有名单内的号码允许或禁止发送短信。例如，企业可限制员工只能向客户服务热线等授权号码发送短信，或禁止向特定号码发送短信。
 
-以下情况下，通过本接口添加短彩信发送的允许或禁用名单，会报策略冲突：
+以下情况下，通过本接口添加短信发送的允许或禁用名单，会报策略冲突：
 
-1. 已经通过 [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短彩信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
-2. 已经通过本接口设置了短彩信发送的禁用名单，再通过本接口添加短彩信发送允许名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短彩信发送禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了短彩信发送的允许名单，再通过本接口添加短彩信发送禁用名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短彩信发送允许名单移除后，可解除冲突。
+1. 已经通过 [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+2. 已经通过本接口设置了短信发送的禁用名单，再通过本接口添加短信发送允许名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信发送的允许名单，再通过本接口添加短信发送禁用名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -1182,7 +1182,7 @@ addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): v
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 短彩信号码列表，当前仅支持全号码匹配。数组总长度没有上限。 |
+| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1207,12 +1207,12 @@ import { adminManager, telephonyManager } from '@kit.MDMKit';
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // 设置要添加到禁用名单的短彩信号码
+  // 设置要添加到禁用名单的短信号码
   let numbers: Array<string> = [
     // 需根据实际情况进行替换
     '13112345678'
   ];
-  // 添加短彩信发送禁用名单
+  // 添加短信发送禁用名单
   telephonyManager.addSendSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in adding outgoing SMS policy.');
 } catch (err) {
@@ -1224,11 +1224,11 @@ try {
 
 removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
-移除短彩信发送的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短彩信发送限制、恢复员工正常发送短彩信权限时使用。
+移除短信发送的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信发送限制、恢复员工正常发送短信权限时使用。
 
-以下情况下，通过本接口移除短彩信发送的允许或禁用名单，会报策略冲突：
+以下情况下，通过本接口移除短信发送的允许或禁用名单，会报策略冲突：
 
-已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短彩信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
 
 > **说明：**
 >
@@ -1249,7 +1249,7 @@ removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 待移除的短彩信号码数组。数组总长度没有上限。 |
+| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1273,12 +1273,12 @@ import { adminManager, telephonyManager } from '@kit.MDMKit';
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // 设置要从禁用名单中移除的短彩信号码
+  // 设置要从禁用名单中移除的短信号码
   let numbers: Array<string> = [
     // 需根据实际情况进行替换
     '13112345678'
   ];
-  // 移除短彩信发送禁用名单中的指定号码
+  // 移除短信发送禁用名单中的指定号码
   telephonyManager.removeSendSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in removing outgoing SMS policy.');
 } catch (err) {
@@ -1290,7 +1290,7 @@ try {
 
 getSendSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryPolicy): Array\<string>
 
-获取短彩信发送的允许或禁用名单。
+获取短信发送的允许或禁用名单。
 
 **起始版本：** 26.1.0
 
@@ -1305,13 +1305,13 @@ getSendSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryP
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| queryPolicy | [common.QueryPolicy](js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的短彩信黑白名单。 |
+| queryPolicy | [common.QueryPolicy](js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的短信黑白名单。 |
 
 **返回值：**
 
 | 类型            | 说明                         |
 | --------------- | ---------------------------- |
-| Array\<string> | 短彩信发送禁用或允许名单的号码数组。 |
+| Array\<string> | 短信发送禁用或允许名单的号码数组。 |
 
 **错误码**：
 
@@ -1332,7 +1332,7 @@ import { adminManager, telephonyManager, common } from '@kit.MDMKit';
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // 获取短彩信发送禁用名单
+  // 获取短信发送禁用名单
   let numbers: Array<string> = telephonyManager.getSendSmsPolicyNumbers(policy, common.QueryPolicy.SELF);
   console.info(`Succeeded in getting outgoing SMS policy. result: ${JSON.stringify(numbers)}`);
 } catch (err) {
@@ -1344,13 +1344,13 @@ try {
 
 addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
-添加短彩信接收的允许或禁用名单，如果不添加名单，任意号码都可以接收短彩信，添加后只有名单内的号码允许或禁止接收短彩信。例如，企业可限制员工只能接收特定号码发来的短彩信，或禁止接收骚扰号码发来的短彩信。
+添加短信接收的允许或禁用名单，如果不添加名单，任意号码都可以接收短信，添加后只有名单内的号码允许或禁止接收短信。例如，企业可限制员工只能接收特定号码发来的短信，或禁止接收骚扰号码发来的短信。
 
-以下情况下，通过本接口添加短彩信接收的允许或禁用名单，会报策略冲突：
+以下情况下，通过本接口添加短信接收的允许或禁用名单，会报策略冲突：
 
-1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短彩信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
-2. 已经通过本接口设置了短彩信接收的禁用名单，再通过本接口添加短彩信接收允许名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短彩信接收禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了短彩信接收的允许名单，再通过本接口添加短彩信接收禁用名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短彩信接收允许名单移除后，可解除冲突。
+1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -1371,7 +1371,7 @@ addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 短彩信号码列表，当前仅支持全号码匹配。数组总长度没有上限。 |
+| numbers | Array\<string> | 是 | 短信号码列表，当前仅支持全号码匹配。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1396,12 +1396,12 @@ import { adminManager, telephonyManager } from '@kit.MDMKit';
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // 设置要添加到禁用名单的短彩信号码
+  // 设置要添加到禁用名单的短信号码
   let numbers: Array<string> = [
     // 需根据实际情况进行替换
     '13112345678'
   ];
-  // 添加短彩信接收禁用名单
+  // 添加短信接收禁用名单
   telephonyManager.addReceiveSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in adding incoming SMS policy.');
 } catch (err) {
@@ -1413,11 +1413,11 @@ try {
 
 removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): void
 
-移除短彩信接收的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短彩信接收限制、恢复员工正常接收短彩信权限时使用。
+移除短信接收的允许或禁用名单，若在该名单尚未设置时进行移除，则会移除失败。例如，企业可在解除短信接收限制、恢复员工正常接收短信权限时使用。
 
-以下情况下，通过本接口移除短彩信接收的允许或禁用名单，会报策略冲突：
+以下情况下，通过本接口移除短信接收的允许或禁用名单，会报策略冲突：
 
-已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短彩信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
 
 > **说明：**
 >
@@ -1438,7 +1438,7 @@ removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<strin
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| numbers | Array\<string> | 是 | 待移除的短彩信号码数组。数组总长度没有上限。 |
+| numbers | Array\<string> | 是 | 待移除的短信号码数组。数组总长度没有上限。 |
 
 **错误码**：
 
@@ -1462,12 +1462,12 @@ import { adminManager, telephonyManager } from '@kit.MDMKit';
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // 设置要从禁用名单中移除的短彩信号码
+  // 设置要从禁用名单中移除的短信号码
   let numbers: Array<string> = [
     // 需根据实际情况进行替换
     '13112345678'
   ];
-  // 移除短彩信接收禁用名单中的指定号码
+  // 移除短信接收禁用名单中的指定号码
   telephonyManager.removeReceiveSmsPolicyNumbers(policy, numbers);
   console.info('Succeeded in removing incoming SMS policy.');
 } catch (err) {
@@ -1479,7 +1479,7 @@ try {
 
 getReceiveSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.QueryPolicy): Array\<string>
 
-获取短彩信接收的允许或禁用名单。
+获取短信接收的允许或禁用名单。
 
 **起始版本：** 26.1.0
 
@@ -1494,13 +1494,13 @@ getReceiveSmsPolicyNumbers(policy: adminManager.Policy, queryPolicy?: common.Que
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | policy | [adminManager.Policy](js-apis-enterprise-adminManager.md#policy20) | 是 | 允许或禁用名单策略。BLOCK_LIST为禁用名单，TRUST_LIST为允许名单。 |
-| queryPolicy | [common.QueryPolicy](js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的短彩信黑白名单。 |
+| queryPolicy | [common.QueryPolicy](js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的短信黑白名单。 |
 
 **返回值：**
 
 | 类型            | 说明                         |
 | --------------- | ---------------------------- |
-| Array\<string> | 短彩信接收禁用或允许名单的号码数组。 |
+| Array\<string> | 短信接收禁用或允许名单的号码数组。 |
 
 **错误码**：
 
@@ -1521,7 +1521,7 @@ import { adminManager, telephonyManager, common } from '@kit.MDMKit';
 try {
   // 设置策略类型为禁用名单
   let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // 获取短彩信接收禁用名单
+  // 获取短信接收禁用名单
   let numbers: Array<string> = telephonyManager.getReceiveSmsPolicyNumbers(policy, common.QueryPolicy.SELF);
   console.info(`Succeeded in getting incoming SMS policy. result: ${JSON.stringify(numbers)}`);
 } catch (err) {
