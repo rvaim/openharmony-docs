@@ -68,6 +68,8 @@ Allows an application to add, remove, and modify **Contacts**.
 
 **Since**: 8
 
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
 ## ohos.permission.READ_AUDIO
 
 Allows an application to access the audio files in a user public directory.
