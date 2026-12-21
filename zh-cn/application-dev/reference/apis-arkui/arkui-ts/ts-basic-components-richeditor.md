@@ -1015,7 +1015,7 @@ onWillChange(callback: Callback\<[RichEditorChangeValue](#richeditorchangevalue1
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -- | -- | -- | -- |
-| callback | Callback\<[RichEditorChangeValue](#richeditorchangevalue12) , boolean\> | 是    | [RichEditorChangeValue](#richeditorchangevalue12)为图文变化信息；boolean表示当前图文是否允许被更改，true：允许图文被更改；false：不允许图文被更改。 |
+| callback | Callback\<[RichEditorChangeValue](#richeditorchangevalue12) , boolean\> | 是    | 回调参数类型为[RichEditorChangeValue](#richeditorchangevalue12)时，包含图文变化信息。回调返回值为boolean时，表示当前图文是否允许被更改，true：允许图文被更改；false：不允许图文被更改。 |
 
 ### onDidChange<sup>12+</sup>
 
