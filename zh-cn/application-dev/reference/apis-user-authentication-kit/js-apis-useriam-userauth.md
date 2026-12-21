@@ -54,25 +54,24 @@
 
 使用userAuth模块进行身份认证的典型流程如下：
 
+<!--no-check-->
 ```ts
 // 以下为阐述调用逻辑的伪代码，仅提供步骤说明，不提供详细的可执行代码。
 // 1. 检查认证能力是否可用。
 userAuth.getAvailableStatus(userAuth.UserAuthType.FACE, userAuth.AuthTrustLevel.ATL3);
 
 // 2. 获取认证实例。
-let authInstance = userAuth.getUserAuthInstance({
-  challenge: new Uint8Array([]), // challenge用于防止重放攻击，必须使用安全随机数生成器获取。
-  authType: [userAuth.UserAuthType.FACE, userAuth.UserAuthType.PIN],
-  authTrustLevel: userAuth.AuthTrustLevel.ATL3
-});
+let authInstance = userAuth.getUserAuthInstance(authParam, widgetParam); 
 
 // 3. 订阅认证结果事件。
-authInstance.on('result', (result: userAuth.UserAuthResult) => {
-  // 处理认证结果。
+authInstance.on('result', {
+  onResult: (result: userAuth.UserAuthResult) => {
+    // 处理认证结果。
+  }
 });
 
 // 4. 订阅认证提示事件（可选）。
-authInstance.on('authTip', (tipCode: userAuth.UserAuthTipCode) => {
+authInstance.on('authTip', (authTipInfo: userAuth.AuthTipInfo) => {
   // 处理认证提示信息
 });
 
@@ -596,7 +595,7 @@ try {
 
   const userAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
   console.info('get userAuth instance successfully.');
-  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过onAuthTip获取到认证中间状态。
+  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过on('authTip')获取到认证中间状态。
   userAuthInstance.on('authTip', (authTipInfo: userAuth.AuthTipInfo) => {
     console.info('userAuthInstance callback');
   });
@@ -938,6 +937,8 @@ cancel(): void
 
 **错误码：**
 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
@@ -1047,7 +1048,7 @@ try {
   };
   const userAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
   console.info('get userAuth instance successfully.');
-  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过onAuthTip获取到认证中间状态。
+  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过on('authTip')获取到认证中间状态。
   userAuthInstance.on('authTip', (authTipInfo: userAuth.AuthTipInfo) => {
     console.info('userAuthInstance callback.');
   });
@@ -1923,7 +1924,7 @@ getAvailableStatus(authType: UserAuthType, authTrustLevel: AuthTrustLevel): void
 
 | 参数名         | 类型                               | 必填 | 说明                       |
 | -------------- | ---------------------------------- | ---- | -------------------------- |
-| authType       | [UserAuthType](#userauthtype8)     | 是   | 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。<br>**说明**：<br>从API version 11开始支持PIN查询。<br>从API版本26.0.0开始支持COMPANION_DEVICE查询。<br>**注意**：若用户注册的锁屏口令是4位PIN时，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。|
+| authType       | [UserAuthType](#userauthtype8)     | 是   | 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。<br>**说明**：<br>从API version 11开始支持PIN查询。<br>从API版本26.0.0开始支持COMPANION_DEVICE查询。<br>**注意**：若用户注册的锁屏口令是4位PIN，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。|
 | authTrustLevel | [AuthTrustLevel](#authtrustlevel8) | 是   | 认证信任等级。用于指定查询的认证可信等级，有效值为ATL1(10000)、ATL2(20000)、ATL3(30000)、ATL4(40000)。等级越高，对认证方案的活体检测能力要求越高。       |
 
 **错误码：**
