@@ -1175,7 +1175,7 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
 | -------- | -------- |
 | CloudDisk_ErrorCode OH_CloudDisk_RegisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath, void (*callback)(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext)) | 注册回调表。注册后，网盘服务底座在水合取数、取消取数、脱水等场景通过回调通知网盘接入方应用。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath) | 取消注册回调表，取消注册后不再接收相关回调通知。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
-| CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext, OH_CloudDisk_CallbackResponse rsp) | 网盘接入方应用响应水合取数回调请求，将获取的数据块写入活跃的占位符水合任务。取数回调类型需在rsp参数中携带响应数据；取消取数回调类型无需调用OH_CloudDisk_Execute()作为确认，应用停止对应的取数任务即可。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
+| CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext, OH_CloudDisk_CallbackResponse rsp) | 网盘接入方应用响应水合取数回调请求，将获取的数据块写入活跃的占位符水合任务。取数回调类型需在rsp参数中携带响应数据；取消取数回调类型调用OH_CloudDisk_Execute()时无需在rsp中携带响应数据，Execute()将直接取消对应的水合任务。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath, OH_CloudDisk_CallbackType type, OH_CloudDisk_HydratePriority priority) | 触发占位符水合或取消水合。开始水合前需已注册回调表。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 | CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath) | 将完全或部分水合的占位符文件脱水为未水合的占位符文件（部分水合时已水合的数据将被丢弃），目标不能处于水合进行中；脱水是否执行由应用在DEHYDRATE回调中授权确认，应用拒绝时返回OH_CLOUD_DISK_DEHYDRATE_DENIED。<br>**说明**：从API版本26.0.1开始，支持该接口。 |
 
