@@ -215,7 +215,7 @@ removePreferencesFromCache(context: Context, options: Options): Promise&lt;void&
 
 从缓存中移除指定的Preferences实例，使用Promise异步回调。
 
-应用首次调用[getPreferences](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences将会重新读取持久化文件，生成新的Preferences实例。
+应用首次调用[getPreferences()](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences()](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences将会重新读取持久化文件，生成新的Preferences实例。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -272,7 +272,7 @@ removePreferencesFromCacheSync(context: Context, options: Options):void
 
 从缓存中移除指定的Preferences实例，此为同步接口。
 
-应用首次调用[getPreferences](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences将会重新读取持久化文件，生成新的Preferences实例。
+应用首次调用[getPreferences()](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences()](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences将会重新读取持久化文件，生成新的Preferences实例。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -497,7 +497,7 @@ for (let value of Object.keys(keyValues)) {
 
 put(key: string, value: lang.ISendable): Promise&lt;void&gt;
 
-将数据写入缓存的Preferences实例中，可通过[flush](#flush)将Preferences实例持久化，使用Promise异步回调。
+将数据写入缓存的Preferences实例中，可通过[flush()](#flush)将Preferences实例持久化，使用Promise异步回调。
 
   > **说明：**
   >
@@ -548,7 +548,7 @@ promise.then(() => {
 
 putSync(key: string, value: lang.ISendable): void
 
-将数据写入缓存的Preferences实例中，可通过[flush](#flush)将Preferences实例持久化，此为同步接口。
+将数据写入缓存的Preferences实例中，可通过[flush()](#flush)将Preferences实例持久化，此为同步接口。
 
   > **说明：**
   >
@@ -676,7 +676,7 @@ if (isExist) {
 
 delete(key: string): Promise&lt;void&gt;
 
-从缓存的Preferences实例中删除名为给定Key的存储键值对，可通过[flush](#flush)将Preferences实例持久化，使用Promise异步回调。
+从缓存的Preferences实例中删除名为给定Key的存储键值对，可通过[flush()](#flush)将Preferences实例持久化，使用Promise异步回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -720,7 +720,7 @@ promise.then(() => {
 
 deleteSync(key: string): void
 
-从缓存的Preferences实例中删除名为给定Key的存储键值对，可通过[flush](#flush)将Preferences实例持久化，此为同步接口。
+从缓存的Preferences实例中删除名为给定Key的存储键值对，可通过[flush()](#flush)将Preferences实例持久化，此为同步接口。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -820,7 +820,7 @@ preferences.flushSync();
 
 clear(): Promise&lt;void&gt;
 
-清除缓存的Preferences实例中的所有数据，可通过[flush](#flush)将Preferences实例持久化，使用Promise异步回调。
+清除缓存的Preferences实例中的所有数据，可通过[flush()](#flush)将Preferences实例持久化，使用Promise异步回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -857,7 +857,7 @@ promise.then(() => {
 
 clearSync(): void
 
-清除缓存的Preferences实例中的所有数据，可通过[flush](#flush)将Preferences实例持久化，此为同步接口。
+清除缓存的Preferences实例中的所有数据，可通过[flush()](#flush)将Preferences实例持久化，此为同步接口。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -881,7 +881,7 @@ preferences.clearSync();
 
 on(type: 'change', callback: Callback&lt;string&gt;): void
 
-订阅数据变更，订阅的Key的值发生变更后，在执行flush方法后，触发callback回调。
+订阅数据变更，订阅的Key的值发生变更后，在执行flush()方法后，触发callback回调。
 
 > **不同订阅方法的对比：**
 > - on('change')：订阅所有Key变化，适合全局数据变化感知需求。
@@ -891,7 +891,7 @@ on(type: 'change', callback: Callback&lt;string&gt;): void
 >
   > **说明：**
   >
-  > 当调用[removePreferencesFromCache](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
+  > 当调用[removePreferencesFromCache()](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences()](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -934,7 +934,7 @@ preferences.flush().then(() => {
 
 on(type: 'multiProcessChange', callback: Callback&lt;string&gt;): void
 
-订阅进程间数据变更，多个进程持有同一个首选项文件时，在任意一个进程（包括本进程）执行[flush](#flush)方法，持久化文件发生变更后，触发callback回调。
+订阅进程间数据变更，多个进程持有同一个首选项文件时，在任意一个进程（包括本进程）执行[flush()](#flush)方法，持久化文件发生变更后，触发callback回调。
 
 本接口提供给申请了[dataGroupId](#options)的应用进行使用，未申请的应用不推荐使用，多进程操作可能会损坏持久化文件，导致数据丢失。
 
@@ -942,7 +942,7 @@ on(type: 'multiProcessChange', callback: Callback&lt;string&gt;): void
   >
   > 同一持久化文件在当前进程订阅进程间数据变更的最大数量为50次，超过最大限制后会订阅失败。建议在触发callback回调后及时取消订阅。
   >
-  > 当调用[removePreferencesFromCache](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
+  > 当调用[removePreferencesFromCache()](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences()](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -986,11 +986,11 @@ preferences.flush().then(() => {
 
 on(type: 'dataChange', keys: Array&lt;string&gt;, callback: Callback&lt;lang.ISendable&gt;): void
 
-精确订阅数据变更，只有被订阅的Key值发生变更后，在执行[flush](#flush)方法后，触发callback回调。
+精确订阅数据变更，只有被订阅的Key值发生变更后，在执行[flush()](#flush)方法后，触发callback回调。
 
   > **说明：**
   >
-  > 当调用[removePreferencesFromCache](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
+  > 当调用[removePreferencesFromCache()](#sendablepreferencesremovepreferencesfromcache)或者[deletePreferences()](#sendablepreferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#sendablepreferencesgetpreferences)后需要重新订阅数据变更。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1041,7 +1041,7 @@ off(type: 'change', callback?: Callback&lt;string&gt;): void
 
 **配对调用：**
 - 与on('change')成对使用，用于取消数据变更订阅。
-- 如果不需要监听数据变更，建议及时调用off取消订阅。
+- 如果不需要监听数据变更，建议及时调用off()取消订阅。
 
 **相关方法：**
 - on('change')：订阅数据变更
@@ -1137,7 +1137,7 @@ off(type: 'dataChange', keys: Array&lt;string&gt;, callback?: Callback&lt;lang.I
 
 **配对调用：**
 - 与on('dataChange')成对使用，用于取消精确数据变更订阅。
-- 如果不需要监听特定Key的数据变更，建议及时调用off取消订阅。
+- 如果不需要监听特定Key的数据变更，建议及时调用off()取消订阅。
 
 **相关方法：**
 - on('dataChange')：精确订阅数据变更
