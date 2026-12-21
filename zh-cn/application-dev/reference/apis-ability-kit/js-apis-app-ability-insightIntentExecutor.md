@@ -43,9 +43,9 @@ onExecuteInUIAbilityForegroundMode(name: string, param: Record\<string, Object>,
 
 当意图执行依赖[UIAbility](./js-apis-app-ability-uiAbility.md)组件前台启动时，会在UIAbility组件生命周期执行中触发本意图执行接口。支持同步返回和使用Promise异步返回。
 
-- 若UIAbility组件冷启动，意图执行时UIAbility组件生命周期触发顺序：[onCreate](./js-apis-app-ability-uiAbility.md#oncreate)、[onWindowStageCreate](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)、onExecuteInUIAbilityForegroundMode、[onForeground](./js-apis-app-ability-uiAbility.md#onforeground)。
-- 若UIAbility组件热启动，且启动时UIAbility组件处于后台，意图执行时UIAbility组件生命周期触发顺序：[onNewWant](./js-apis-app-ability-uiAbility.md#onnewwant)、onExecuteInUIAbilityForegroundMode、[onForeground](./js-apis-app-ability-uiAbility.md#onforeground)。
-- 若UIAbility组件热启动，且启动时UIAbility组件处于前台，意图执行时UIAbility组件生命周期触发顺序：onExecuteInUIAbilityForegroundMode。
+- 若UIAbility组件冷启动，意图执行时UIAbility组件生命周期触发顺序：[onCreate()](./js-apis-app-ability-uiAbility.md#oncreate)、[onWindowStageCreate()](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)、onExecuteInUIAbilityForegroundMode()、[onForeground()](./js-apis-app-ability-uiAbility.md#onforeground)。
+- 若UIAbility组件热启动，且启动时UIAbility组件处于后台，意图执行时UIAbility组件生命周期触发顺序：[onNewWant()](./js-apis-app-ability-uiAbility.md#onnewwant)、onExecuteInUIAbilityForegroundMode()、[onForeground()](./js-apis-app-ability-uiAbility.md#onforeground)。
+- 若UIAbility组件热启动，且启动时UIAbility组件处于前台，意图执行时UIAbility组件生命周期触发顺序：onExecuteInUIAbilityForegroundMode()。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -57,7 +57,7 @@ onExecuteInUIAbilityForegroundMode(name: string, param: Record\<string, Object>,
 | -------- | -------- | -------- | -------- |
 | name | string | 是 | 意图名称。 |
 | param | Record\<string, Object> | 是 | 意图参数，表示本次意图执行由系统入口传递给应用的数据。 |
-| pageLoader | [window.WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md) | 是 | 表示windowStage实例对象，和[onWindowStageCreate](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)接口的windowStage实例是同一个，通过调用其loadContent方法加载意图执行的页面，参数为页面路径字符串。 |
+| pageLoader | [window.WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md) | 是 | 表示windowStage实例对象，和[onWindowStageCreate()](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)接口的windowStage实例是同一个，通过调用其loadContent()方法加载意图执行的页面，参数为页面路径字符串。 |
 
 **返回值：**
 
@@ -172,8 +172,8 @@ onExecuteInUIAbilityForegroundMode(name: string, param: Record\<string, Object>,
 | -------- | -------- | -------- | -------- |
 | name | string | 是 | 意图名称。 |
 | param | Record\<string, Object> | 是 | 意图参数，表示本次意图执行由系统入口传递给应用的数据。 |
-| pageLoader | [window.WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md) | 是 | 表示windowStage实例对象，和[onWindowStageCreate](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)接口的windowStage实例是同一个，可用于加载意图执行的页面。 |
-| executionContext | [InsightIntentExecutionContext](#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled](#iscancelled)。 |
+| pageLoader | [window.WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md) | 是 | 表示windowStage实例对象，和[onWindowStageCreate()](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)接口的windowStage实例是同一个，可用于加载意图执行的页面。 |
+| executionContext | [InsightIntentExecutionContext](#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener()](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled()](#iscancelled)。 |
 
 **返回值：**
 
@@ -187,8 +187,8 @@ onExecuteInUIAbilityBackgroundMode(name: string, param: Record\<string, Object>)
 
 当意图执行依赖[UIAbility](./js-apis-app-ability-uiAbility.md)组件后台启动时，会在UIAbility组件生命周期执行中触发本意图执行接口。支持同步返回和使用Promise异步返回。
 
-- 若UIAbility组件冷启动，意图执行时UIAbility组件生命周期触发顺序：[onCreate](./js-apis-app-ability-uiAbility.md#oncreate)、onExecuteInUIAbilityBackgroundMode、[onBackground](./js-apis-app-ability-uiAbility.md#onbackground)。
-- 若UIAbility组件热启动，意图执行时UIAbility组件生命周期触发顺序：onExecuteInUIAbilityBackgroundMode。
+- 若UIAbility组件冷启动，意图执行时UIAbility组件生命周期触发顺序：[onCreate()](./js-apis-app-ability-uiAbility.md#oncreate)、onExecuteInUIAbilityBackgroundMode()、[onBackground()](./js-apis-app-ability-uiAbility.md#onbackground)。
+- 若UIAbility组件热启动，意图执行时UIAbility组件生命周期触发顺序：onExecuteInUIAbilityBackgroundMode()。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -286,7 +286,7 @@ onExecuteInUIAbilityBackgroundMode(name: string, param: Record\<string, Object>,
 | -------- | -------- | -------- | -------- |
 | name | string | 是 | 意图名称。 |
 | param | Record\<string, Object> | 是 | 意图参数，表示本次意图执行由系统入口传递给应用的数据。 |
-| executionContext | [InsightIntentExecutionContext](#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled](#iscancelled)。 |
+| executionContext | [InsightIntentExecutionContext](#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener()](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled()](#iscancelled)。 |
 
 **返回值：**
 
@@ -300,7 +300,7 @@ onExecuteInUIExtensionAbility(name: string, param: Record\<string, Object>, page
 
 当意图执行依赖[UIExtensionAbility](./js-apis-app-ability-uiExtensionAbility.md)启动时，会在UIExtensionAbility组件生命周期执行中触发本意图执行接口。支持同步返回和使用Promise异步返回。
 
-- 意图执行时UIExtensionAbility生命周期触发顺序：[onCreate](./js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、onExecuteInUIExtensionAbility、[onForeground](./js-apis-app-ability-uiExtensionAbility.md#onforeground)。
+- 意图执行时UIExtensionAbility生命周期触发顺序：[onCreate()](./js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate()](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、onExecuteInUIExtensionAbility()、[onForeground()](./js-apis-app-ability-uiExtensionAbility.md#onforeground)。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -310,7 +310,7 @@ onExecuteInUIExtensionAbility(name: string, param: Record\<string, Object>, page
 | -------- | -------- | -------- | -------- |
 | name | string | 是 | 意图名称。 |
 | param | Record\<string, Object> | 是 | 意图参数，表示本次意图执行由系统入口传递给应用的数据。 |
-| pageLoader | [UIExtensionContentSession](./js-apis-app-ability-uiExtensionContentSession.md) | 是 | 表示UIExtensionContentSession实例对象，和[onSessionCreate](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)接口的UIExtensionContentSession实例是同一个，可用于加载意图执行的页面。 |
+| pageLoader | [UIExtensionContentSession](./js-apis-app-ability-uiExtensionContentSession.md) | 是 | 表示UIExtensionContentSession实例对象，和[onSessionCreate()](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)接口的UIExtensionContentSession实例是同一个，可用于加载意图执行的页面。 |
 
 **返回值：**
 
@@ -401,7 +401,7 @@ onExecuteInServiceExtensionAbility(name: string, param: Record\<string, Object>)
 
 当意图执行依赖ServiceExtensionAbility组件启动时，会在ServiceExtensionAbility组件生命周期执行中触发本意图执行接口。支持同步返回和使用Promise异步返回。
 
-- 意图执行时ServiceExtensionAbility生命周期触发顺序：onCreate、onRequest、onExecuteInServiceExtensionAbility。
+- 意图执行时ServiceExtensionAbility生命周期触发顺序：onCreate()、onRequest()、onExecuteInServiceExtensionAbility()。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -513,7 +513,7 @@ onExecuteInServiceExtensionAbility(name: string, param: Record\<string, Object>,
 | -------- | -------- | -------- | -------- |
 | name | string | 是 | 意图名称。 |
 | param | Record\<string, Object> | 是 | 意图参数，表示本次意图执行由系统入口传递给应用的数据。 |
-| executionContext | [InsightIntentExecutionContext](#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled](#iscancelled)。 |
+| executionContext | [InsightIntentExecutionContext](#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener()](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled()](#iscancelled)。 |
 
 **返回值：**
 
@@ -525,7 +525,7 @@ onExecuteInServiceExtensionAbility(name: string, param: Record\<string, Object>,
 
 系统在实现方进程中重建的取消信号代理，通过[InsightIntentExecutor](#insightintentexecutor)的执行接口传入。该代理仅对声明了可取消能力（即cancellable为true）的意图生效，其中的signal实时反映当前执行的取消状态。实现方只需在执行接口内就地注册取消监听器，直接通过闭包捕获当前执行的业务上下文，无需在执行器实例上按执行维度自行维护状态映射表。
 
-若取消通知先于[setOnCancelListener](#setoncancellistener)注册到达，框架会在注册时立刻补调一次监听器。监听器在本次执行期间保持注册状态，待执行结束收敛时由框架自动注销。监听器返回void；若资源清理需要异步完成，请在监听器内部启动异步清理任务，并在完成后通过[insightIntentProvider.sendExecuteResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendexecuteresult)回传执行结果（需在系统宽限期内完成）。
+若取消通知先于[setOnCancelListener()](#setoncancellistener)注册到达，框架会在注册时立刻补调一次监听器。监听器在本次执行期间保持注册状态，待执行结束收敛时由框架自动注销。监听器返回void；若资源清理需要异步完成，请在监听器内部启动异步清理任务，并在完成后通过[insightIntentProvider.sendExecuteResult()](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendexecuteresult)回传执行结果（需在系统宽限期内完成）。
 
 **起始版本**：26.1.0
 
@@ -593,4 +593,4 @@ setOnCancelListener(listener: insightIntent.CancelListenerCallback): void
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| cancellationSignal | [InsightIntentCancellationSignal](#insightintentcancellationsignal) | 是 | 否 | 系统在实现方进程重建的取消信号代理。通过[setOnCancelListener](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled](#iscancelled)。 |
+| cancellationSignal | [InsightIntentCancellationSignal](#insightintentcancellationsignal) | 是 | 否 | 系统在实现方进程重建的取消信号代理。通过[setOnCancelListener()](#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled()](#iscancelled)。 |

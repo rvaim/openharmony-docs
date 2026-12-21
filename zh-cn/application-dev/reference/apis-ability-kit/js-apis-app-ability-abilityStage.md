@@ -72,7 +72,7 @@ onAcceptWant(want: Want): string
 
 > **说明：**
 >
-> 从API version 20开始，当[AbilityStage.onAcceptWantAsync](#onacceptwantasync20)实现时，本回调函数将不会被触发。
+> 从API version 20开始，当[AbilityStage.onAcceptWantAsync()](#onacceptwantasync20)实现时，本回调函数将不会被触发。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -112,7 +112,7 @@ onNewProcessRequest(want: Want): string
 
 如果该应用已有相同标识的进程存在，则待启动的UIAbility<!--Del-->或UIExtensionAbility<!--DelEnd-->运行在此进程中，否则创建新的进程。
 
-如果开发者同时实现onNewProcessRequest和[onAcceptWant](#onacceptwant)，将先收到onNewProcessRequest回调，再收到onAcceptWant回调。
+如果开发者同时实现onNewProcessRequest()和[onAcceptWant()](#onacceptwant)，将先收到onNewProcessRequest()回调，再收到onAcceptWant()回调。
 
 <!--Del-->
 仅支持sys/commonUI类型的UIExtensionAbility组件在[module.json5配置文件](../../quick-start/module-configuration-file.md)配置文件中配置isolationProcess字段为true。
@@ -121,7 +121,7 @@ onNewProcessRequest(want: Want): string
 > **说明：**
 >
 > - 在API version 19及之前版本，仅支持在指定进程中启动UIAbility。<!--Del-->从API version 20开始，新增支持在指定进程中启动UIExtensionAbility。<!--DelEnd-->
-> - 从API version 20开始，当[AbilityStage.onNewProcessRequestAsync](#onnewprocessrequestasync20)实现时，本回调函数将不执行。
+> - 从API version 20开始，当[AbilityStage.onNewProcessRequestAsync()](#onnewprocessrequestasync20)实现时，本回调函数将不执行。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -163,7 +163,7 @@ onConfigurationUpdate(newConfig: Configuration): void
 
 > **说明：**
 >
-> 该回调方法在实际触发时存在一定限制。例如如果开发者通过[setLanguage](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)接口设置应用的语言，即便系统语言发生变化，系统也不再触发onConfigurationUpdate回调。详见[使用场景](../../application-models/subscribe-system-environment-variable-changes.md#使用场景)。
+> 该回调方法在实际触发时存在一定限制。例如如果开发者通过[setLanguage()](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)接口设置应用的语言，即便系统语言发生变化，系统也不再触发onConfigurationUpdate()回调。详见[使用场景](../../application-models/subscribe-system-environment-variable-changes.md#使用场景)。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -253,7 +253,7 @@ onPrepareTermination(): AbilityConstant.PrepareTermination
 >
 > - 仅当应用正常退出（例如，通过任务栏/托盘关闭应用，或者应用随设备关机而退出）时会调用该接口。如果应用被强制关闭，则不会调用该接口。
 >
-> - 当[AbilityStage.onPrepareTerminationAsync](#onprepareterminationasync15)实现时，本回调函数将不执行。
+> - 当[AbilityStage.onPrepareTerminationAsync()](#onprepareterminationasync15)实现时，本回调函数将不执行。
 
 **需要权限**：ohos.permission.PREPARE_APP_TERMINATE
 
@@ -446,7 +446,7 @@ onAboutToCreateAbility(): void
 
 > **说明：**
 >
-> - 从API版本26.0.0开始，若实现了[AbilityStage.onAboutToCreateAbilityAsync](#onabouttocreateabilityasync)，则不会触发本回调函数。
+> - 从API版本26.0.0开始，若实现了[AbilityStage.onAboutToCreateAbilityAsync()](#onabouttocreateabilityasync)，则不会触发本回调函数。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -477,7 +477,7 @@ onAboutToCreateAbilityAsync(): Promise\<void\>
 
 > **说明：**
 >
-> 若同时实现[onAboutToCreateAbility](#onabouttocreateability24)和此方法，仅此方法生效。
+> 若同时实现[onAboutToCreateAbility()](#onabouttocreateability24)和此方法，仅此方法生效。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
