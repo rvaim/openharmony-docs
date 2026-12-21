@@ -239,7 +239,6 @@ try {
 } catch (err) {
     console.error(`Failed to get power sub mode. Code: ${err.code}, message: ${err.message}`);
 }
-console.info('power sub mode: ' + subMode);
 ```
 
 ## DevicePowerSubMode
@@ -264,5 +263,5 @@ console.info('power sub mode: ' + subMode);
 
 | 名称                    | 值   | 说明                   |
 | ----------------------- | ---- | ---------------------- |
-| DISABLE_LONG_PRESS_FILTERING | 0  | 表示禁用对电源键长按事件进行过滤的策略，默认值。 |
+| DISABLE_LONG_PRESS_FILTERING | 0  | 表示禁用电源键长按事件的过滤策略，默认值。 |
 | LONG_PRESS_FILTERING_ONCE | 1  | 表示仅过滤当前电源键长按事件，下一次不过滤。 |
