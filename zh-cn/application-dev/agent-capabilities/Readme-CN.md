@@ -30,3 +30,6 @@
     - [电源管理命令（ohos-powerManager）](cli-command-power-manager.md)
     - [电池管理命令（ohos-batteryManager）](cli-command-battery-manager.md)
     - [显示状态管理命令（ohos-displayManager）](cli-command-display-manager.md)
+    <!--Del-->
+    - [网络共享管理工具（ohos-networkShare）](cli-command-networkshare.md)
+    <!--DelEnd-->
