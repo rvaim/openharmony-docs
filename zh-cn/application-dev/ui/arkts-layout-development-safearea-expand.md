@@ -6,28 +6,29 @@
 <!--Tester: @Brilliantry_Rui-->
 <!--Adviser: @Brilliantry_Rui-->
 
-开发应用页面时，ArkUI默认将正文、图标和交互控件布局在安全区域内，自动避让状态栏、底部导航区域等避让区域，防止内容被遮挡或交互受到干扰。当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。
+开发应用页面时，ArkUI默认将正文、图标和交互控件布局在安全区域内，自动避让状态栏、底部导航区域等避让区域，防止内容被遮挡或交互受到干扰。
 
-不同设备形态与窗口状态下的系统避让区域及ArkUI布局默认表现如下：
+默认避让的范围因设备与窗口形态而异，各场景的默认行为及启用或关闭方式如下：
 
-| 场景 | 涉及的避让与遮挡区域 | ArkUI布局默认行为与适配要点 |
-| --- | --- | --- |
-| 手机、平板与折叠屏全屏主窗 | 状态栏、底部导航区域、固定态软键盘；带挖孔屏幕含挖孔或刘海区域。 | 状态栏与底部导航区域默认避让；挖孔需通过avoid_cutout或ImmersiveStrategy.AVOID_CUTOUT开启；旋转换边和折叠开合时自动重算。 |
-| 分屏与非自由悬浮窗 | 与窗口边缘相交的系统避让区域、窗口顶部控制条与固定态软键盘。 | 仅对与窗口相交的边生效；避让范围随窗口位置动态变化，通过声明式延伸自适应。 |
-| [自由窗口](../windowmanager/freeform-window-overview.md)主窗 | 常驻窗口标题栏；隐藏标题栏后为右上角窗口控制按钮；输入时含固定态软键盘。 | 常驻标题栏位于页面布局区外；隐藏标题栏后，从API版本26.1.0起可通过ImmersiveStrategy.AVOID_WINDOW_CONTROLS避让控制按钮。 |
-| 折叠屏悬停与圆形穿戴屏 | 除常规系统栏外，还包含屏内折痕区域或圆形屏幕边角裁切区域。 | 不属于常规四边安全区；半折叠悬停配合[FolderStack](../reference/apis-arkui/arkui-ts/ts-container-folderstack.md)避开折痕，圆形屏通过[ScreenShape](../reference/apis-arkui/js-apis-display.md#screenshape18)识别并选用[ArcList](../reference/apis-arkui/arkui-ts/ts-container-arclist.md)等弧形组件。 |
-| 智慧屏与车机 | 车机含系统导航栏或工具栏；智慧屏按系统配置显示状态栏等区域。 | 按实际下发的系统避让区域布局，焦点与边缘内容保留安全边距。 |
-| 应用子窗与全局悬浮窗 | 按窗口与屏幕边缘交集及窗口侧避让使能配置提供。 | 应用子窗默认处于沉浸式布局，不自动避让系统区域；全局悬浮窗等需按[窗口沉浸式](../windowmanager/immersive-window-feature.md)显式使能避让。 |
+| 场景 | 涉及的系统避让与硬件遮挡区域 | 默认是否避让 | 手动启用或关闭方式 |
+| --- | --- | --- | --- |
+| 手机、平板与折叠屏全屏主窗 | 状态栏、底部导航区域、固定态软键盘；挖孔屏还包含摄像头挖孔或刘海区域。 | 默认避让状态栏、底部导航区域与软键盘（横竖屏旋转、换边或折叠开合时自动重算）；默认不避让挖孔。 | 关闭整窗避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入true进入沉浸式布局。<br/>启用挖孔避让：配置[avoid_cutout](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)或[ImmersiveStrategy.AVOID_CUTOUT](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)（后者优先级低于module.json5中的avoid_cutout配置）。 |
+| 分屏与悬浮窗 | 与窗口边缘重叠的系统避让区域、窗口顶部控制条与固定态软键盘。 | 仅默认避让与窗口边缘重叠的边，随窗口位置实时更新。 | 关闭整窗避让：与全屏主窗相同。 |
+| [自由窗口](../windowmanager/freeform-window-overview.md)主窗 | 窗口标题栏（隐藏标题栏后，右上角保留最小化、最大化、关闭等窗口控制按钮）；输入时包含固定态软键盘。 | 显示标题栏时，标题栏位于页面外，不遮挡内容；隐藏标题栏后，右上角控制按钮默认不避让。 | 隐藏标题栏：调用[setWindowDecorVisible()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowdecorvisible11)传入false。<br/>启用控制按钮避让：从API版本26.1.0开始，配置[ImmersiveStrategy.AVOID_WINDOW_CONTROLS](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。 |
+| 折叠屏悬停与圆形穿戴屏 | 除常规系统栏外，还包含屏内折痕区域或圆形屏幕的边角裁切区域。 | 折痕和圆形边角不属于常规四边安全区，默认不自动避让。 | 避开折痕：半折叠悬停时使用[FolderStack](../reference/apis-arkui/arkui-ts/ts-container-folderstack.md)。<br/>适配圆形屏：通过[ScreenShape](../reference/apis-arkui/js-apis-display.md#screenshape18)识别后选用[ArcList](../reference/apis-arkui/arkui-ts/ts-container-arclist.md)等弧形组件。 |
+| 智慧屏与车机 | 车机包含系统导航栏或工具栏；智慧屏按系统配置显示状态栏等区域。 | 按系统实际下发的避让区域默认避让。 | 关闭整窗避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入true进入沉浸式布局；焦点与边缘内容需保留安全边距。 |
+| [应用子窗](../windowmanager/subwindow-guide.md) | 子窗与屏幕边缘重叠的系统避让区域。 | 创建后默认进入沉浸式布局，不自动避让。 | 启用默认避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入false退出沉浸式布局。 |
+| [全局悬浮窗](../windowmanager/global-floating-window-guide.md) | 悬浮窗与屏幕边缘重叠的系统避让区域。 | 默认不自动避让，且默认无法获取避让区域。 | 启用避让区获取：调用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)传入true，再按[窗口沉浸式](../windowmanager/immersive-window-feature.md)自行适配。 |
 
 > **说明：**
 >
 > - PC/2in1默认处于自由窗口状态，部分平板和手机也可切换至自由多窗或电脑模式，实际生效的避让区域以当前窗口状态与系统配置为准。
 >
-> - 悬浮态软键盘不产生底部避让区域；软键盘弹出时的页面避让方式可通过[setKeyboardAvoidMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)配置。
+> - 固定态软键盘默认避让，可通过[setKeyboardAvoidMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)切换避让方式，或设为KeyboardAvoidMode.NONE关闭避让；悬浮态软键盘不产生底部避让区域。
 >
 > - ArkUI默认避让会将挖孔、右上角控制按钮等局部区域合并为整条边的安全区留白；如需按局部矩形精细排版，可参见[窗口沉浸式](../windowmanager/immersive-window-feature.md)读取原始避让矩形。
 
-针对该场景，ArkUI提供了安全区域延伸的组件级沉浸式方案：按需对组件声明即可生效，无需监听避让区域并在回调中手动计算和调整样式。与窗口沉浸式的使用场景差异如下：
+在默认避让的基础上，当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。针对该场景，ArkUI提供了安全区域延伸的组件级沉浸式方案：按需对组件声明即可生效，无需监听避让区域并在回调中手动计算和调整样式。与窗口沉浸式的使用场景差异如下：
 
 | 方案 | 适用场景 | 实现效果与特点 |
 | --- | --- | --- |
