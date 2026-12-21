@@ -154,7 +154,7 @@ Field description:
 | Orientation | Window orientation. | Reserved. |
 | IsStartingWindow | Whether to show the launch page. | **true** indicates that the window is displaying the [app launch page](launch-page-overview.md); **false** indicates that the window is displaying normal app content. |
 | FirstFrameCallbackCalled | First-frame callback status. | **0** indicates that the first-frame callback has not returned; **1** indicates that the first-frame callback has returned. |
-| VisibilityState | Visibility state. | **0** indicates that the window is fully visible (no occlusion); **1** indicates that the window is partially visible (partially occluded); **2** indicates that the window is completely invisible (fully occluded or hidden). |
+| VisibilityState | Visibility state. | **0** indicates that the window is visible; **1** indicates that the window is hidden; **2** indicates that the window is partially visible. |
 | Focusable | Whether the window can gain focus. | **true** indicates that the window can gain focus; **false** indicates that the window cannot gain focus. |
 | DecoStatus | Decoration status. | **true** indicates that window decoration is enabled (with a title bar, etc.); **false** indicates that the window has no decoration. |
 | IsPrivacyMode | Whether privacy mode is enabled. | **true** indicates a privacy window; **false** indicates a normal window. Privacy windows behave differently on different devices during screen capture. For details, see [Privacy Mode](./screenshot-and-privacy-mode.md#specification-and-behavior). |
@@ -207,7 +207,7 @@ Window touch area anomaly
 
 4. Focus on key attributes:
    <!--Del-->
-   - **VisibilityState**: Check the window visibility (fully visible, partially visible, or completely invisible).
+   - **VisibilityState**: Check whether the window is displayed.
    <!--DelEnd-->
    - ZOrd: Check the hierarchical relationship.
    - **WindowRect**: Check the window size and position.
