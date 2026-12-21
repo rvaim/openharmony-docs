@@ -25,7 +25,7 @@ Add a metadata configuration file (.json) containing the following parameters fo
 | displayedMode     | - **list**: indicates the list view.<br>- **card**: indicates the widget view, which is not supported currently.| Yes      | Currently, only the list view is available no matter whether you set this parameter to **list** or **card**.|
 | mainTitleResource | Name of the main title string displayed on the entry menu.                           | Yes      | -                                                 |
 | dstAbilityMode    | - **0**: A UIAbility is to be started.<br>- **1**: A UIExtensionAbility is to be started. | Yes      | -                                                 |
-| dstAbilityName    | Name of the target ability to start.<br>- If **dstAbilityMode** is **0**, a UIAbility will be started.<br>- if **dstAbilityMode** is **1**, the ability inherits from a UIExtensionAbility and the caller loads its own page in this ability. | Yes      | -                                                 |
+| dstAbilityName    | Name of the target ability to start.<br>- If **dstAbilityMode** is **0**, a UIAbility will be started.<br>- If **dstAbilityMode** is **1**, the ability inherits from a UIExtensionAbility and the caller loads its own page in this ability. | Yes      | -                                                 |
 | dstBundleName     | Bundle name of the application.                                        | Yes      | -                                                 |
 | displayUserConfig | - **ONLY_PRIMARY_USER**: display the content only to the primary user.<br>- **ONLY_SUB_USER**: display the content only to sub-users.| No      | If this parameter is left blank, the content is displayed to all users.                 |
 

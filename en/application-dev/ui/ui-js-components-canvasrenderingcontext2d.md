@@ -125,7 +125,7 @@ export default {
             // Up
             this.ctx.beginPath();
             this.ctx.moveTo(100, 150);
-            // Path for a cubic Bézier curve
+            // Path for a quadratic Bézier curve
             this.ctx.quadraticCurveTo(300, 50, 500, 150);
             this.ctx.stroke();
             // Left
@@ -179,7 +179,7 @@ export default {
             this.ctx.stroke();
             // Lower left
             this.ctx.beginPath();
-            // Fill a triangular between the common endpoint of connected segments.
+            // Fill a triangle between the common endpoint of connected segments.
             this.ctx.lineJoin = 'bevel';
             this.ctx.moveTo(100, 300);
             this.ctx.lineTo(200, 400);

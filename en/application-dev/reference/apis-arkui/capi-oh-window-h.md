@@ -5,7 +5,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2547dab181408a0be74327d89c0a8d212eecf21d translatedAt=2026-12-04T11:40:49.252Z pushedAt=2026-12-07T01:37:51.106Z nl=1 -->
+<!-- md-trans-meta sourceCommit=39c9a1a266ebfcb124929eaeaea98df938667668 translatedAt=2026-12-16T09:08:34.658Z pushedAt=2026-12-18T11:24:44.727Z nl=1 -->
 
 ## Overview
 
@@ -67,6 +67,21 @@ The file declares the window management APIs. You can use the APIs to set and ob
 | [int32_t OH_WindowManager_RegisterDensityInfoChangeCallback(int32_t windowId, OH_WindowManager_DensityInfoCallback callback)](#oh_windowmanager_registerdensityinfochangecallback) | - | Registers a callback for listening to window scale factor changes.<br> This callback will be triggered when any of the following changes: the scale factor of the system display size of the screen where the window is located, the scale factor of the system default display size, or the scale factor of the custom display size.<br> To unregister the callback, call the [OH_WindowManager_UnregisterDensityInfoChangeCallback](#oh_windowmanager_unregisterdensityinfochangecallback) API.|
 | [int32_t OH_WindowManager_UnregisterDensityInfoChangeCallback(int32_t windowId, OH_WindowManager_DensityInfoCallback callback)](#oh_windowmanager_unregisterdensityinfochangecallback) | - | Unregisters the callback for listening to window scale factor changes.<br> This callback will not be triggered after being unregistered even if any of the following changes: the scale factor of the system display size of the screen where the window is located, the scale factor of the system default display size, or the scale factor of the custom display size.<br>|
 | [int32_t OH_WindowManager_DensityInfo_Release(const OH_WindowManager_DensityInfo* info)](#oh_windowmanager_densityinfo_release) | - | Releases the memory occupied by the window scale factor object.|
+| [int32_t OH_WindowManager_GetAllWindowInfo(OH_WindowManager_WindowInfoArray** array, int32_t* count)](#oh_windowmanager_getallwindowinfo) | - | Obtains window information of all applications. Window information is sorted by window ID in ascending order. |
+| [const OH_WindowManager_WindowInfo* OH_WindowManager_GetWindowInfoByIndex(OH_WindowManager_WindowInfoArray* array, int32_t index)](#oh_windowmanager_getwindowinfobyindex) | - | Obtains the information entry of a single window by index from the window information array. |
+| [void OH_WindowManager_ReleaseWindowInfoArray(OH_WindowManager_WindowInfoArray* array)](#oh_windowmanager_releasewindowinfoarray) | - | Releases the memory occupied by the window information array. |
+| [int32_t OH_WindowManager_WindowInfo_GetWindowId(const OH_WindowManager_WindowInfo* info, int32_t* windowId)](#oh_windowmanager_windowinfo_getwindowid) | - | Obtains the window ID of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetPid(const OH_WindowManager_WindowInfo* info, int32_t* pid)](#oh_windowmanager_windowinfo_getpid) | - | Obtains the process ID of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowInfo* info, OH_WindowManager_VisibilityState* visibility)](#oh_windowmanager_windowinfo_getvisibility) | - | Obtains the window visibility of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetWindowType(const OH_WindowManager_WindowInfo* info, WindowManager_WindowType* windowType)](#oh_windowmanager_windowinfo_getwindowtype) | - | Obtains the window type of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetWindowStatusType(const OH_WindowManager_WindowInfo* info, OH_WindowManager_WindowStatusType* windowStatusType)](#oh_windowmanager_windowinfo_getwindowstatustype) | - | Obtains the window status type of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetZOrder(const OH_WindowManager_WindowInfo* info, int32_t* zOrder)](#oh_windowmanager_windowinfo_getzorder) | - | Obtains the window z-order of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetParentId(const OH_WindowManager_WindowInfo* info, int32_t* parentId)](#oh_windowmanager_windowinfo_getparentid) | - | Obtains the parent window ID of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowInfo* info, uint64_t* displayId)](#oh_windowmanager_windowinfo_getdisplayid) | - | Obtains the ID of the display where the window corresponding to the specified window information entry is located.|
+| [int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* info, const char** title)](#oh_windowmanager_windowinfo_gettitle) | - | Obtains the window title of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetBundleName(const OH_WindowManager_WindowInfo* info, const char** bundleName)](#oh_windowmanager_windowinfo_getbundlename) | - | Obtains the application bundle name of the specified window information entry. |
+| [int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* info, WindowManager_Rect* rect)](#oh_windowmanager_windowinfo_getrect) | - | Obtains the window rectangle information of the specified window information entry. |
+| [int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* pixelMap)](#oh_windowmanager_getwindowsnapshot) | - | Obtains the snapshot of the specified window. |
 
 ## Function Description
 
@@ -818,7 +833,7 @@ Obtains the intended start timestamp of the current frame.
 
 | Name | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input parameter] Pointer to the frame rate metric data object, which cannot be null. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input parameter] Pointer to the frame metric data object, which cannot be null. |
 | uint64_t *timestamp | [Output parameter] Pointer to the intended start timestamp of the current frame, in nanoseconds, which cannot be null. |
 
 **Returns**
@@ -843,7 +858,7 @@ Obtains the total time required to render this frame and send it to the display 
 
 | Name | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input] Pointer to the frame rate metric data object, which cannot be null. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input] Pointer to the frame metric data object, which cannot be null. |
 | uint64_t *duration | [Output] Pointer to the total time required to render this frame and send it to the display subsystem, in nanoseconds, which cannot be null. |
 
 **Returns**
@@ -868,7 +883,7 @@ Obtains the time consumed by executing animation callbacks in a frame.
 
 | Name | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input parameter] Pointer to the frame rate metric data object, which cannot be null. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [Input parameter] Pointer to the frame metric data object, which cannot be null. |
 | uint64_t *duration | [Output parameter] Pointer to the time consumed by executing animation callbacks in a frame, in nanoseconds, which cannot be null. |
 
 **Returns**
@@ -1112,3 +1127,377 @@ Releases the memory occupied by the window scale factor object.
 | Type| Description|
 | -- | -- |
 | int32_t | One of the following result codes:<br>**OK**: The function is successfully called.<br>**WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM**: A parameter is incorrect. Possible cause: The parameter value is invalid.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode).|
+
+### OH_WindowManager_GetAllWindowInfo()
+
+```c
+int32_t OH_WindowManager_GetAllWindowInfo(OH_WindowManager_WindowInfoArray** array, int32_t* count)
+```
+
+**Description**
+
+Obtains window information of all applications. Window information is sorted by window ID in ascending order.
+
+The number of array elements is given by the output parameter **count**, and the two must be used in pairs. The caller must call the [OH_WindowManager_ReleaseWindowInfoArray()](#oh_windowmanager_releasewindowinfoarray) API to release the array after use; otherwise, memory leaks will occur.
+
+**Required permissions**: ohos.permission.WINDOW_CAPTURE
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)** array | [Output parameter] Double pointer to the array of window information of all windows. |
+| int32_t* count | [Output parameter] Pointer to the number of window information entries in the array. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_NO_PERMISSION** if the permission verification failed.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>Returns **WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL** if the window manager service is abnormal.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_GetWindowInfoByIndex()
+
+```c
+const OH_WindowManager_WindowInfo* OH_WindowManager_GetWindowInfoByIndex(OH_WindowManager_WindowInfoArray* array, int32_t index)
+```
+
+**Description**
+
+Obtains the information entry of a single window by index from the window information array.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | [Input parameter] Pointer to the window information array obtained through [OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo). |
+| int32_t index | [Input parameter] Index of the window information entry to retrieve. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* | Pointer to the window information entry. If the index is out of range, **NULL** is returned. |
+
+### OH_WindowManager_ReleaseWindowInfoArray()
+
+```c
+void OH_WindowManager_ReleaseWindowInfoArray(OH_WindowManager_WindowInfoArray* array)
+```
+
+**Description**
+
+Releases the memory occupied by the window information array.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)* array | [Input parameter] Pointer to the window information array obtained through [OH_WindowManager_GetAllWindowInfo()](#oh_windowmanager_getallwindowinfo). If this parameter is **NULL**, the API does not perform any operation. After release, the array and its entry pointers become invalid, and must not be released again.|
+
+### OH_WindowManager_WindowInfo_GetWindowId()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetWindowId(const OH_WindowManager_WindowInfo* info, int32_t* windowId)
+```
+
+**Description**
+
+Obtains the window ID of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| int32_t* windowId | [Output parameter] Pointer to the window ID. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetPid()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetPid(const OH_WindowManager_WindowInfo* info, int32_t* pid)
+```
+
+**Description**
+
+Obtains the process ID of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| int32_t* pid | [Output parameter] Pointer to the ID of the process to which the window belongs. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetVisibility()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetVisibility(const OH_WindowManager_WindowInfo* info, OH_WindowManager_VisibilityState* visibility)
+```
+
+**Description**
+
+Obtains the window visibility of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| [OH_WindowManager_VisibilityState](capi-oh-window-comm-h.md#oh_windowmanager_visibilitystate)* visibility | [Output parameter] Pointer to the window visibility. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetWindowType()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetWindowType(const OH_WindowManager_WindowInfo* info, WindowManager_WindowType* windowType)
+```
+
+**Description**
+
+Gets the window type of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [in] Window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| [WindowManager_WindowType](capi-oh-window-comm-h.md#windowmanager_windowtype)* windowType | [out] Window type. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if the parameter is invalid.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetWindowStatusType()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetWindowStatusType(const OH_WindowManager_WindowInfo* info, OH_WindowManager_WindowStatusType* windowStatusType)
+```
+
+**Description**
+
+Obtains the window status type of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| [OH_WindowManager_WindowStatusType](capi-oh-window-comm-h.md#oh_windowmanager_windowstatustype)* windowStatusType | [Output parameter] Pointer to the window status type. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetZOrder()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetZOrder(const OH_WindowManager_WindowInfo* info, int32_t* zOrder)
+```
+
+**Description**
+
+Obtains the window z-order of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| int32_t* zOrder | [Output parameter] Pointer to the window z-order information. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetParentId()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetParentId(const OH_WindowManager_WindowInfo* info, int32_t* parentId)
+```
+
+**Description**
+
+Obtains the parent window ID of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| int32_t* parentId | [Output parameter] Pointer to the parent window ID. The value **-1** indicates that there is no parent window. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetDisplayId()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetDisplayId(const OH_WindowManager_WindowInfo* info, uint64_t* displayId)
+```
+
+**Description**
+
+Obtains the ID of the display where the window corresponding to the specified window information entry is located.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| uint64_t* displayId | [Output parameter] Pointer to the ID of the display where the window is located. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetTitle()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetTitle(const OH_WindowManager_WindowInfo* info, const char** title)
+```
+
+**Description**
+
+Obtains the window title of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| const char** title | [Output parameter] Double pointer to the window title. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br> Returns **OK** if the function is successfully called.<br> Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br> For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetBundleName()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetBundleName(const OH_WindowManager_WindowInfo* info, const char** bundleName)
+```
+
+**Description**
+
+Obtains the application bundle name of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| const char** bundleName | [Output parameter] Double pointer to the application bundle name. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_WindowInfo_GetRect()
+
+```c
+int32_t OH_WindowManager_WindowInfo_GetRect(const OH_WindowManager_WindowInfo* info, WindowManager_Rect* rect)
+```
+
+**Description**
+
+Obtains the window rectangle information of the specified window information entry.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)* info | [Input parameter] Pointer to the window information entry obtained through [OH_WindowManager_GetWindowInfoByIndex()](#oh_windowmanager_getwindowinfobyindex). |
+| [WindowManager_Rect](capi-windowmanager-rect.md)* rect | [Output parameter] Pointer to the window rectangle. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br> Returns **OK** if the function is successfully called.<br> Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br> For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
+
+### OH_WindowManager_GetWindowSnapshot()
+
+```c
+int32_t OH_WindowManager_GetWindowSnapshot(int32_t windowId, OH_PixelmapNative* pixelMap)
+```
+
+**Description**
+
+Obtains the snapshot of the specified window.
+
+**Required permissions**: ohos.permission.WINDOW_CAPTURE
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| int32_t windowId | [Input parameter] ID of the target window. |
+| [OH_PixelmapNative](capi-struct.md)* pixelMap | [Output parameter] Pointer to the window snapshot. The caller needs to create an **OH_PixelmapNative** object first and then pass it in; the API writes data into this object. The caller must call the [OH_PixelmapNative_Release](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release) API to release the object after use; otherwise, memory leaks will occur. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result code.<br>Returns **OK** if the function is successfully called.<br>Returns **WINDOW_MANAGER_ERRORCODE_NO_PERMISSION** if the permission verification failed.<br>Returns **WINDOW_MANAGER_ERRORCODE_INVALID_PARAM** if a parameter error occurs.<br>Returns **WINDOW_MANAGER_ERRORCODE_STATE_ABNORMAL** if the window status is abnormal.<br>Returns **WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED** if the snapshot is not allowed.<br>Returns **WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL** if the window manager service is abnormal.<br>For details, see [WindowManager_ErrorCode](capi-oh-window-comm-h.md#windowmanager_errorcode). |
