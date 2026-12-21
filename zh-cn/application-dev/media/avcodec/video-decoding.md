@@ -461,7 +461,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    > **说明：**
    >
    > - 注册成功后不可重复注册；调用OH_VideoDecoder_Reset成功后，可重新注册。
-   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
+   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调用OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
    > - 如需继续解码，请重新创建解码器实例，并重新执行配置、注册回调、启动等流程。
 
 6. 调用OH_VideoDecoder_Configure()配置解码器。
@@ -1168,7 +1168,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    > **说明：**
    >
    > - 注册成功后不可重复注册；调用OH_VideoDecoder_Reset成功后，可重新注册。
-   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
+   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调用OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
    > - 如需继续解码，请重新创建解码器实例，并重新执行配置、注册回调、启动等流程。
 
 6. 调用OH_VideoDecoder_Configure()配置解码器。
