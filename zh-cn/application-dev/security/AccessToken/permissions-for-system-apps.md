@@ -5874,6 +5874,20 @@
 
 **起始版本**：12
 
+## ohos.permission.CAMERA_CONTROL
+
+允许系统应用和系统SA持久化禁用相机。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：12
+
 ## ohos.permission.CALLED_UIEXTENSION_ON_LOCK_SCREEN
 
 允许UIExtensionAbility显示在锁屏之上。
@@ -7187,6 +7201,20 @@
 ## ohos.permission.CLOUD_ROM_UPDATE
 
 允许系统应用调用升级接口下载、更新和卸载云ROM特性。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：20
+
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+允许picker读取和修改“安全星盾微动效”的数据库。
 
 **权限级别**：system_basic
 
@@ -9108,7 +9136,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Car | Wearable
 
 **起始版本**：26.0.0
 
@@ -10332,6 +10360,20 @@
 
 **起始版本**：26.1.0
 
+## ohos.permission.MOUNT_SANDBOX_SETTINGS
+ 
+允许应用将指定文件目录挂载到Settings应用沙箱目录。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Phone | PC/2in1 | Tablet
+ 
+**起始版本**：26.1.0
+
 ## ohos.permission.ACCESS_DATA_PROXY_SERVICE
 
 允许应用访问并管控数据更新代理服务组件。
@@ -10351,6 +10393,76 @@
 ## ohos.permission.DLP_ACTIVE_SECURITY
 
 允许系统应用使用AI主动保护敏感信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+允许应用获取系统版本信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+允许应用推送OTA升级状态及进度以更新HMI界面。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+允许应用控制应用层设备的升级安装。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+允许系统应用删除模型管理服务的模型文件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+允许系统应用使用模型管理服务的模型文件。
 
 **权限级别**：system_basic
 

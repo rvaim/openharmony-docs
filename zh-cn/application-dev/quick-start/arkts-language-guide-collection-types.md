@@ -88,7 +88,7 @@ if (index >= 0 && index < arr.length) {
 
 ### 数组的遍历
 
-数组遍历常用于数据处理、查找、统计和转换。选择方式时：只需值用`for...of`，需要索引用`for`循环，函数式处理用`forEach`，遍历中不要修改数组长度。
+数组遍历常用于数据处理、查找、统计和转换。选择方式时：只需值用`for...of`，需要索引用`for`循环，函数式处理用`forEach()`，遍历中不要修改数组长度。
 
 <!-- @[array_for_loop_iteration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -105,7 +105,7 @@ for (let i = 0; i < iterArr.length; i++) {
 }
 ```
 
-`forEach`方法以函数式风格遍历数组，对每个元素执行回调：
+`forEach()`方法以函数式风格遍历数组，对每个元素执行回调：
 
 <!-- @[array_forEach_method](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -117,7 +117,7 @@ forEachArr.forEach((value: number, index: number): void => {
 });
 ```
 
-`forEach`不支持`break`，需要提前退出遍历时使用`for...of`或`for`循环。
+`forEach()`不支持`break`，需要提前退出遍历时使用`for...of`或`for`循环。
 
 <!-- @[array_indexed_iteration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -494,7 +494,7 @@ let opsHas10: boolean = opsSet.has(10); // false
 console.info(`${opsSet.size}`);  // 4（元素为1、3、4、5）
 ```
 
-遍历`Set`用`for...of`或`forEach`，也可通过`values()`、`keys()`获取迭代器：
+遍历`Set`用`for...of`或`forEach()`，也可通过`values()`、`keys()`获取迭代器：
 
 <!-- @[set_iteration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 
@@ -650,7 +650,7 @@ console.info(`${opsMap.size}`);  // 0
 
 ### Map的遍历
 
-`Map`遍历使用`forEach`或`for...of`循环，可以遍历键、值或键值对。
+`Map`遍历使用`forEach()`或`for...of`循环，可以遍历键、值或键值对。
 
 <!-- @[map_iteration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Collections.ets) -->
 

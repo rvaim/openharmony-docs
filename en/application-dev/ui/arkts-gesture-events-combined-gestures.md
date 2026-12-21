@@ -173,7 +173,7 @@ For example, if the tap gesture and the double-tap gesture are bound to the **Co
 
 For exclusive recognition, the value of **GestureMode** is **Exclusive**. In this gesture recognition mode, all registered gestures are recognized at once. Once any of the gestures is recognized successfully, the gesture recognition ends, and all other gestures fail to be recognized.
 
-For example, consider a Column component bound with both a tap gesture and a double‑tap gesture in an exclusive recognition combination. If the tap gesture is bound before the double‑tap, the double‑tap cannot be triggered because the tap requires only a single tap to fire, whereas the double‑tap requires two; each tap event is consumed by the tap gesture and never accumulates into a double‑tap. Conversely, if the double‑tap is bound first, the double‑tap is recognized and the tap gesture is not triggered.
+For example, consider a Column component bound with both a tap gesture and a double-tap gesture in an exclusive recognition combination. If the tap gesture is bound before the double-tap, the double-tap cannot be triggered because the tap requires only a single tap to fire, whereas the double-tap requires two; each tap event is consumed by the tap gesture and never accumulates into a double-tap. Conversely, if the double-tap is bound first, the double-tap is recognized and the tap gesture is not triggered.
 
   <!-- @[mutual_exclusion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GestureGroup/entry/src/main/ets/pages/Exclusive.ets) -->
   
@@ -224,7 +224,7 @@ For example, consider a Column component bound with both a tap gesture and a dou
 
 ## Example Scenario
 
-The following example implements a child component bound to both a long press gesture and a pan gesture. These two gestures can trigger in parallel, but when the long press gesture is not successfully recognized, the built‑in pan gesture of the parent **Swiper** component should take effect. Because the child's pan gesture competes with the parent's built‑in pan gesture and has higher priority, dynamic control is required to decide whether the child's pan gesture should be triggered.
+The following example implements a child component bound to both a long press gesture and a pan gesture. These two gestures can trigger in parallel, but when the long press gesture is not successfully recognized, the built-in pan gesture of the parent **Swiper** component should take effect. Because the child's pan gesture competes with the parent's built-in pan gesture and has higher priority, dynamic control is required to decide whether the child's pan gesture should be triggered.
 
   <!-- @[scene_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GestureGroup/entry/src/main/ets/pages/SceneExample.ets) -->
   

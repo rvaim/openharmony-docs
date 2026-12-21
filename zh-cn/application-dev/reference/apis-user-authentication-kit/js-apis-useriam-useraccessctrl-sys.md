@@ -29,7 +29,7 @@
 
 ### 核心函数类型
 
-- **[verifyAuthToken](#useraccessctrlverifyauthtoken)**：userAccessCtrl模块的核心验证函数，用于验证认证令牌并返回解析后的认证信息。
+- **[verifyAuthToken()](#useraccessctrlverifyauthtoken)**：userAccessCtrl模块的核心验证函数，用于验证认证令牌并返回解析后的认证信息。
 - **[redeemScheduledAuthToken()](#useraccessctrlredeemscheduledauthtoken)**：兑换定时认证令牌，获取实时认证令牌。
 
 ### 核心接口类型

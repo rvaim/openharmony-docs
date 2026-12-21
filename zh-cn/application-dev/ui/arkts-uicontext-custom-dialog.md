@@ -364,7 +364,7 @@ export struct CustomDialogHoverModeExample {
 <!-- @[prompt_action_class_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/common/PromptActionClassNew.ts) -->  
 
 ``` TypeScript
-// PromptActionClassNew.ets
+// PromptActionClassNew.ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { ComponentContent, promptAction, UIContext } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';

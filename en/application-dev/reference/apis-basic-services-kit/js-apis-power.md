@@ -6,7 +6,7 @@
 <!--Designer: @wangyantian0-->
 <!--Tester: @alien0208-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=b059b47d399447b512910e67cfcc81779f08ec3f translatedAt=2026-11-06T01:42:02.566Z pushedAt=2026-11-09T03:13:44.641Z nl=1 -->
+<!-- md-trans-meta sourceCommit=80945489822848e850f27ac4cbf54ed52fcd2eca translatedAt=2026-12-15T03:02:41.244Z pushedAt=2026-12-17T01:52:41.489Z nl=1 -->
 
 This module provides APIs for querying the screen status, querying the power mode, and detecting the standby mode. It also provides the capability of configuring the power key filtering policy. You can use the APIs of this module to obtain the active state, power mode, screen on/off state, and standby low-power state of a device. These APIs are applicable to scenarios where service logic needs to be adjusted based on the device power state, for example, restricting background activities in low-power mode and optimizing battery life strategies in standby mode.
 
@@ -75,6 +75,8 @@ power.rebootDevice('reboot_test');
 getPowerMode(): DevicePowerMode
 
 Obtains the power mode of the current device. Different power modes correspond to different device behavior policies. You can adjust app behavior based on the returned mode value to adapt to the current mode. For the definition and description of each mode, see [DevicePowerMode](#devicepowermode9).
+
+To obtain the power sub-mode of the device, use [power.getPowerSubMode](#powergetpowersubmode).
 
 **System capability**: SystemCapability.PowerManager.PowerManager.Core
 
@@ -194,8 +196,59 @@ Enumerates power modes.
 | MODE_NORMAL             | 600  | Standard mode. It is the default value.|
 | MODE_POWER_SAVE         | 601  | Power saving mode.        |
 | MODE_PERFORMANCE        | 602  | Performance mode.        |
-| MODE_EXTREME_POWER_SAVE | 603  | Ultra power saving mode.    |
+| MODE_EXTREME_POWER_SAVE | 603  | Extended power saving mode. This mode supports sub-modes. For the sub-mode definition, see [DevicePowerSubMode](#devicepowersubmode).     |
 | MODE_CUSTOM_POWER_SAVE<sup>20+</sup>  | 650  | Custom power saving mode.    |
+
+## power.getPowerSubMode
+
+getPowerSubMode(): DevicePowerSubMode
+
+Obtains the power sub-mode of the device. For the definition and description of each sub-mode, see [DevicePowerSubMode](#devicepowersubmode).
+
+**SUB_MODE_INVALID** is returned when the current power mode does not support sub-modes.
+
+To obtain the power mode of the device, use [power.getPowerMode](#powergetpowermode9).
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| [DevicePowerSubMode](#devicepowersubmode) | Power sub-mode. **SUB_MODE_INVALID** is returned when the current power mode does not support sub-modes. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md).
+
+| ID | Error Message |
+| --- | --- |
+| 4900101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+let subMode = power.getPowerSubMode();
+console.info('power sub mode: ' + subMode);
+```
+
+## DevicePowerSubMode
+
+Enumerates the power sub-modes, which are used to distinguish different power saving scenarios in the same power mode. **SUB_MODE_SUPER_POWER_SAVE** and **SUB_MODE_EMERGENCY** are valid only when the power mode is **MODE_EXTREME_POWER_SAVE (603)**. **SUB_MODE_INVALID (-1)** indicates that the current power mode does not support sub-modes.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+| Name | Value | Description |
+| --- | --- | --- |
+| SUB_MODE_INVALID | -1 | Invalid sub-mode. This value is used when the current power mode does not support sub-modes. |
+| SUB_MODE_SUPER_POWER_SAVE | 603001 | Ultra power saving sub-mode. It applies to **MODE_EXTREME_POWER_SAVE (603)**. |
+| SUB_MODE_EMERGENCY | 603002 | Emergency sub-mode. It applies to **MODE_EXTREME_POWER_SAVE (603)**, and this value is the default sub-mode of **603**. |
 
 ## PowerKeyFilteringStrategy<sup>21+</sup>
 

@@ -28,7 +28,7 @@ The final call frame of **libace_compatible.z.so** typically belongs to one of t
 
 **Possible Causes**
 
-The application registers a callback object of type [OH_NativeXComponent_Callback](../reference/apis-arkui/capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent-callback.md) using [OH_NativeXComponent_RegisterCallback](../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_nativexcomponent_registercallback). Internally, this callback is stored as a raw pointer within the **XComponentPattern**. The callbacks is controlled by the application. If the application destroys the **OH_NativeXComponent_Callback** object prematurely, the pointer becomes invalid, leading to a use-after-free error.
+The application registers a callback object of type [OH_NativeXComponent_Callback](../reference/apis-arkui/capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent-callback.md) using [OH_NativeXComponent_RegisterCallback](../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_nativexcomponent_registercallback). Internally, this callback is stored as a raw pointer within the **XComponentPattern**. The callback is controlled by the application. If the application destroys the **OH_NativeXComponent_Callback** object prematurely, the pointer becomes invalid, leading to a use-after-free error.
 
 ![OH_NativeXComponent_Callback](figures/OH_NativeXComponent_Callback.png)
 

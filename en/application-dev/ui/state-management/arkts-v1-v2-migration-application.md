@@ -1291,7 +1291,7 @@ export class Env {
   public colorMode: ConfigurationConstant.ColorMode | undefined;
   // Font size scaling multiplier.
   public fontSizeScale: number | undefined;
-  // Font width scaling multiplier.
+  // Font weight scaling multiplier.
   public fontWeightScale: number | undefined;
 }
 

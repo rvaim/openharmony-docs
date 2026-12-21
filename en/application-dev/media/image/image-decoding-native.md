@@ -268,7 +268,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
          OhosImageSourceUpdateData secondData{};
          secondData.buffer = data;
          secondData.bufferSize = len;
-         secondData.isCompleted = true; // Last loading, to indicating that loading is complete.
+         secondData.isCompleted = true; // Last loading, to indicate that loading is complete.
          secondData.offset = 2048; // 2048 bytes of data have been loaded. Offset the data to load for the second time.
          secondData.updateLength = len - 2048; // Load the remaining data for the second time.
          OH_ImageSource_UpdateData(imageSourceNative_c, &secondData);

@@ -7,7 +7,7 @@
 <!--Adviser: @Brilliantry_Rui-->
 <!-- md-trans-meta sourceCommit=801b27418faacdfbd8e1f11a24cc6e3ccb992822 translatedAt=2026-12-07T11:53:33.941Z pushedAt=2026-12-11T01:55:26.886Z nl=1 -->
 
-The **ImageAnimator** component enables images to be played a frame-by-frame basis. The list of images to be played as well as the duration of each image can be configured.
+The **ImageAnimator** component enables images to be played on a frame-by-frame basis. The list of images to be played as well as the duration of each image can be configured.
 
 >  **NOTE**
 >

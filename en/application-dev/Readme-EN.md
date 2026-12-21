@@ -73,7 +73,7 @@
   - AI<!--ai-->
     - [MindSpore Lite Kit](ai/mindspore/Readme-EN.md)
     - [Neural Network Runtime Kit](ai/nnrt/Readme-EN.md)
-  - [IDL Specifications and User Guide](IDL/idl-guidelines.md)
+  - [IDL Specifications and User Guide (for System Applications Only)](IDL/idl-guidelines.md)
   - [Native APIs](napi/Readme-EN.md)
 - Tools
   - [DevEco Studio (OpenHarmony) User Guide](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-tools-overview)
@@ -83,5 +83,3 @@
   - [Codelabs](https://gitee.com/openharmony/codelabs/tree/master)
 - [API References](reference/Readme-EN.md)
 - [FAQs](faqs/Readme-EN.md)
-- Contribution
-  - [How to Contribute](../contribute/documentation-contribution.md)

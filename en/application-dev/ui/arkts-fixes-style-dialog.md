@@ -386,7 +386,7 @@ export struct TimePickerDialogExample {
 
 The text picker dialog box allows users to select text from the given range, presenting the text information clearly.
 
-You use the [showTextPickerDialog](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#showtextpickerdialog) API in **UIContext** to implement a date picker dialog box.
+You use the [showTextPickerDialog](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#showtextpickerdialog) API in **UIContext** to implement a text picker dialog box.
 
 This example demonstrates how to implement a three-column text picker dialog box by setting the **range** parameter type to **TextCascadePickerRangeContent[]**. When the confirm button is touched, the dialog box returns the currently selected text and index value through the **onAccept** callback. To display the last confirmed text when the dialog box is shown again, reassign the value to **select** in the callback.
 

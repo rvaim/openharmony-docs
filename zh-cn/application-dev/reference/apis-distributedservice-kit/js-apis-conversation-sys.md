@@ -6,7 +6,7 @@
 <!--Tester: @Ytt-test-->
 <!--Adviser: @hu-zhiqiang1-->
 
-分布式软总线conversation模块为应用提供跨设备交互能力，包括获取可信设备列表、发送和接收会话数据。通过本模块，应用可以获取同一账号下的可信设备，注册监听器以接收跨设备数据，并通过会话通道向指定设备发送数据。适用于需要跨设备协作和多设备数据传递的场景，可降低跨设备交互的开发复杂度。
+分布式软总线`conversation`模块为应用提供跨设备交互能力，包括获取可信设备列表、发送和接收会话数据。通过本模块，应用可以获取同一账号下的可信设备，注册监听器以接收跨设备数据，并通过会话通道向指定设备发送数据。适用于需要跨设备协作和多设备数据传递的场景，可降低跨设备交互的开发复杂度。
 
 **起始版本：** 26.0.1
 
@@ -16,7 +16,7 @@
 
 ## 导入模块
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 ```
 
@@ -26,7 +26,7 @@ getTrustedDevices(): DeviceNodeInfo[]
 
 获取可信设备列表。典型使用场景包括：跨设备数据发送前查询可用目标设备。
 
-**需要权限**：必选权限ohos.permission.DISTRIBUTED_DATASYNC，可选权限ohos.permission.sec.ACCESS_UDID。
+**需要权限**：必选权限`ohos.permission.DISTRIBUTED_DATASYNC`，可选权限`ohos.permission.sec.ACCESS_UDID`。
 
 **系统能力**：SystemCapability.Communication.SoftBus.Core
 
@@ -38,7 +38,7 @@ getTrustedDevices(): DeviceNodeInfo[]
 
 | 类型                  | 说明               |
 | ------------------- | ---------------- |
-| [DeviceNodeInfo[]](#devicenodeinfo) | 获取到的设备信息列表。配置了`ohos.permission.sec.ACCESS_UDID`权限时，返回的设备信息中的udid字段才有效，否则为空字符串。 |
+| [DeviceNodeInfo[]](#devicenodeinfo) | 获取到的设备信息列表。配置了`ohos.permission.sec.ACCESS_UDID`权限时，返回的设备信息中的`udid`字段才有效，否则为空字符串。 |
 
 **错误码**：
 
@@ -53,7 +53,7 @@ getTrustedDevices(): DeviceNodeInfo[]
 
 **示例**：
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -64,8 +64,8 @@ try {
     console.info(`device name: ${device.deviceName}, networkId: ${device.networkId}`);
   }
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`getTrustedDevices errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`getTrustedDevices errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 
@@ -75,7 +75,7 @@ postConversationData(deviceId:&nbsp;string,&nbsp;bundleName:&nbsp;string,&nbsp;a
 
 向目标设备发送会话数据。目标设备须为同一账号下的可信设备。以目标设备的networkId或UDID进行设备寻址，数据发送至目标设备上与指定Bundle名和Ability名匹配的已注册监听应用。典型使用场景包括：跨设备协同指令发送。
 
-**需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
+**需要权限**：`ohos.permission.DISTRIBUTED_DATASYNC`
 
 **系统能力**：SystemCapability.Communication.SoftBus.Core
 
@@ -88,9 +88,15 @@ postConversationData(deviceId:&nbsp;string,&nbsp;bundleName:&nbsp;string,&nbsp;a
 | 参数名       | 类型                                       | 必填   | 说明       |
 | --------- | ---------------------------------------- | ---- | -------- |
 | deviceId  | string  | 是    | 目标设备的networkId或UDID。可通过调用[getTrustedDevices()](#conversationgettrusteddevices)获取。传入UDID时可支持更广泛的跨设备消息传输场景，传入networkId时可满足基础的消息传输需求，建议优先传入UDID。networkId、UDID的长度都应为64字节。传入无效值时返回错误码401。  |
-| bundleName | string  | 是    | 数据发送目标Bundle名，Bundle名长度范围为1-127字节，需与目标设备上通过[registerConversationListener](#conversationregisterconversationlistener)注册会话监听的应用Bundle名一致。不满足此要求时，数据将无法送达目标应用。传入无效或空值时返回错误码401。  |
+| bundleName | string  | 是    | 数据发送目标Bundle名，Bundle名长度范围为1-127字节，需与目标设备上通过[registerConversationListener()](#conversationregisterconversationlistener)注册会话监听的应用Bundle名一致。不满足此要求时，数据将无法送达目标应用。传入无效或空值时返回错误码401。  |
 | abilityName | string  | 是    | 数据发送目标Ability名，Ability名长度范围为1-127字节，需与目标设备上已注册会话监听的Ability名一致。不满足此要求时，数据将无法送达目标应用。传入无效或空值时返回错误码401。  |
 | msg | ArrayBuffer  | 是    | 要发送的数据内容，一次调用最大支持发送10240字节。数据结构由应用层协议定义。传入空数据或无效数据时返回错误码401。  |
+
+**返回值**：
+
+| 类型                    | 说明                       |
+| ------------------- | ------------------ |
+| Promise&lt;void&gt; | 无返回值的Promise对象。 |
 
 **错误码**：
 
@@ -110,7 +116,7 @@ postConversationData(deviceId:&nbsp;string,&nbsp;bundleName:&nbsp;string,&nbsp;a
 
 **示例**：
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -128,8 +134,8 @@ try {
     console.error(`postConversationData errCode: ${err.code}, errMessage: ${err.message}`);
   });
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`postConversationData errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`postConversationData errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 
@@ -137,11 +143,11 @@ try {
 
 registerConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;string,&nbsp;dataCallback:&nbsp;DataCallback):&nbsp;void
 
-注册会话监听，接收来自同一账号下可信设备的数据。当远端设备通过[postConversationData](#conversationpostconversationdata)发送数据到达本地设备后，数据分发至与Bundle名和Ability名匹配的已注册回调函数。同一Bundle名和Ability名只能注册一个监听器，重复注册将覆盖之前已注册的监听器。
+注册会话监听，接收来自同一账号下可信设备的数据。当远端设备通过[postConversationData()](#conversationpostconversationdata)发送数据到达本地设备后，数据分发至与Bundle名和Ability名匹配的已注册回调函数。同一Bundle名和Ability名只能注册一个监听器，重复注册将覆盖之前已注册的监听器。
 
-**配对调用**：需与注销监听器[unregisterConversationListener](#conversationunregisterconversationlistener)配对使用，不再需要接收消息时应调用注销监听器以释放资源，未注销会导致资源持续占用。
+**配对调用**：需与注销监听器[unregisterConversationListener()](#conversationunregisterconversationlistener)配对使用，不再需要接收消息时应调用注销监听器以释放资源，未注销会导致资源持续占用。
 
-**需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
+**需要权限**：`ohos.permission.DISTRIBUTED_DATASYNC`
 
 **系统能力**：SystemCapability.Communication.SoftBus.Core
 
@@ -171,7 +177,7 @@ registerConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;str
 
 **示例**：
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -184,8 +190,8 @@ try {
   });
   console.info(`registerConversationListener success`);
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`registerConversationListener errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`registerConversationListener errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 
@@ -193,9 +199,9 @@ try {
 
 unregisterConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;string):&nbsp;void
 
-注销指定Bundle名和Ability名的会话监听。需与注册监听器[registerConversationListener](#conversationregisterconversationlistener)配对使用，用于注销已注册的会话监听器。在不再需要接收消息时应调用注销监听器以释放资源，未注销会导致资源持续占用。同一Bundle名和Ability名只能注册一个监听器，重复注册会覆盖之前的监听器，注销后将移除当前生效的监听器。调用此接口后，应用将不再接收对应Bundle名和Ability名的会话数据。如果之前未注册过指定Bundle名和Ability名的监听器，此接口同样返回成功。
+注销指定Bundle名和Ability名的会话监听。需与注册监听器[registerConversationListener()](#conversationregisterconversationlistener)配对使用，用于注销已注册的会话监听器。在不再需要接收消息时应调用注销监听器以释放资源，未注销会导致资源持续占用。同一Bundle名和Ability名只能注册一个监听器，重复注册会覆盖之前的监听器，注销后将移除当前生效的监听器。调用此接口后，应用将不再接收对应Bundle名和Ability名的会话数据。如果之前未注册过指定Bundle名和Ability名的监听器，此接口同样返回成功。
 
-**需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
+**需要权限**：`ohos.permission.DISTRIBUTED_DATASYNC`
 
 **系统能力**：SystemCapability.Communication.SoftBus.Core
 
@@ -224,7 +230,7 @@ unregisterConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;s
 
 **示例**：
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -235,8 +241,8 @@ try {
   conversation.unregisterConversationListener(bundleName, abilityName);
   console.info(`unregisterConversationListener success`);
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`unregisterConversationListener errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`unregisterConversationListener errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 

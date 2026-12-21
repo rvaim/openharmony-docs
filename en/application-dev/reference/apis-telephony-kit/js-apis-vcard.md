@@ -5,7 +5,7 @@
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=14047a635a9cc5f9823087396220870197d8184c translatedAt=2026-11-03T04:10:35.738Z pushedAt=2026-11-03T10:44:19.517Z nl=1 -->
+<!-- md-trans-meta sourceCommit=afba2dd81c973fdd40686eac2252ddd9d1a0c0ea translatedAt=2026-12-15T01:59:19.520Z pushedAt=2026-12-18T01:47:38.778Z nl=1 -->
 
 VCard is a file format standard for electronic name cards. It can contain information such as name, address, phone number, URL, logo, and photo. The VCard module provides VCard capabilities, including importing VCard files into the contact database and exporting contact data as VCard files.
 
@@ -35,7 +35,7 @@ Imports a VCard file into the contact database. This API is applicable to scenar
 | -------- | --------------------------- | ---- | -------------------------------------- |
 | context   | [Context](../apis-ability-kit/js-apis-inner-application-context.md)   | Yes  | Application context.|
 | filePath   | string                      | Yes   | File address of the VCF (VCard file). |
-| accountId | number | Yes                 | Contact account ID.|
+| accountId | number | Yes | Contact account ID.<br>The value is limited to an integer. |
 | callback | AsyncCallback&lt;void&gt; | Yes  |Callback used to return the result.  |
 
 **Error codes**:
@@ -86,7 +86,7 @@ Imports a VCard file into the contact database. This API is applicable to scenar
 | -------- | --------------------------- | ---- | -------------------------------------- |
 | context   | [Context](../apis-ability-kit/js-apis-inner-application-context.md)      | Yes  | Application context.|
 | filePath   | string                      | Yes   | File address of the VCF (VCard file). |
-| accountId   | number                      | No   | ID of the contact account. The default account is used if this parameter is not passed. |
+| accountId   | number                      | No   | Contact account ID. If not passed, the default account is used.<br>The value is limited to an integer.|
 
 **Return value**
 

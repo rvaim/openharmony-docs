@@ -6,7 +6,7 @@
 <!--Designer: @qq_43802146-->
 <!--Tester: @furryfurry123-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=52508bfb2562117e9336eb10ee746725610b3638 translatedAt=2026-09-09T09:01:26.789Z pushedAt=2026-09-09T11:28:16.397Z -->
+<!-- md-trans-meta sourceCommit=0458a0f5fa8bb493715466c0613b81e48e740e33 translatedAt=2026-12-15T02:39:07.781Z pushedAt=2026-12-18T03:46:15.144Z nl=2 -->
 
 - ArkTS APIs<!--connectivity-arkts-->
   - [@ohos.bluetooth.a2dp (Bluetooth A2DP Module)](js-apis-bluetooth-a2dp.md)
@@ -83,7 +83,7 @@
   - [Bluetooth Error Codes](errorcode-bluetoothManager.md)
   - [Wi-Fi Error Codes](errorcode-wifi.md)
   - [NFC Error Codes](errorcode-nfc.md)
-  - [SE Error Codes](errorcode-se.md)
+  - [SecureElement Error Codes](errorcode-se.md)
   - [Error Codes of the Converged Short-Range Service Subsystem](errorcode-fusionConnectivity.md)
   - [NearLink Error Codes](errorcode-nearlink-service.md)
 - APIs No Longer Maintained<!--connectivity-arkts-dep-->
@@ -96,4 +96,3 @@
   - [@ohos.bluetooth (Bluetooth) (System API)](js-apis-bluetooth-sys.md)
   - [@ohos.wifi (WLAN) (System API)](js-apis-wifi-sys.md)
   <!--DelEnd-->
-<!--no_check-->

@@ -84,7 +84,7 @@ fs.copyFile(file.fd, 'dstPath', 0).then(() => {
 
 Perform the following steps:
 
-1. Use **fs.openSyn** to obtain the FD of the JSON file.
+1. Use **fs.openSync** to obtain the FD of the JSON file.
 
    ```
    import fs from '@ohos.file.fs';  
@@ -110,7 +110,7 @@ Perform the following steps:
    fs.writeSync(file.fd, JSON.stringify(obj));
    ```
 
-For more information, see [@ohos.file.fs](../reference/apis/js-apis-file-fs.md).
+For more information, see [@ohos.file.fs](../reference/apis-core-file-kit/js-apis-file-fs.md).
 
 ## What is the real path corresponding to the file path obtained through the fileAccess module? (API version 9)
 
@@ -122,7 +122,7 @@ The files are stored in the **/storage/media/100/local/files** directory. The sp
 
 **References** 
 
-For more information, see [Uploading and Downloading an Application File](../file-management/app-file-upload-download.md).
+For more information, see [Uploading and Downloading Application Files](../basic-services/request/app-file-upload-download.md).
 
 ## How do I listen for the changes of a file or folder? (API version 10)
 
@@ -132,4 +132,4 @@ You can use **fs.createWatcher** to listen for the changes of a file or folder w
 
 **References** 
 
-[@ohos.file.fs](../reference/apis/js-apis-file-fs.md#fscreatewatcher10)
+[fileIo.createWatcher](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiocreatewatcher10)

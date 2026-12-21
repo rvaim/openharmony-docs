@@ -279,7 +279,7 @@ Creates a content modifier.
 
 | Name| Type                                         | Mandatory| Description                                            |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------ |
-| modifier  | [ContentModifier](./ts-universal-attributes-content-modifier.md#contentmodifiert)\<[TextClockConfiguration](#textclockconfiguration12) | Yes   | Content modifier to apply to the **TextClock** component.<br>**modifier**: content modifier. You need to customize a class to implement the **ContentModifier** API. |
+| modifier  | [ContentModifier](./ts-universal-attributes-content-modifier.md#contentmodifiert)\<[TextClockConfiguration](#textclockconfiguration12)> | Yes   | Content modifier to apply to the **TextClock** component.<br>**modifier**: content modifier. You need to customize a class to implement the **ContentModifier** API. |
 
 ### dateTimeOptions<sup>12+</sup>
 

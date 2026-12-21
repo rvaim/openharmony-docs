@@ -29,6 +29,7 @@
    import { camera } from '@kit.CameraKit';
    import { photoAccessHelper } from '@kit.MediaLibraryKit';
    import { BusinessError } from '@kit.BasicServicesKit';
+   import { image } from '@kit.ImageKit';
    ```
 
 2. 确定拍照输出流。

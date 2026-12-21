@@ -24,7 +24,7 @@ JSVM-API provides APIs for directly managing JavaScript (JS) arrays.
 JSVM-API can be used to create, access, modify, and traverse arrays. Before using JSVM-API to work with arrays, it is helpful if you understand the following concepts:
 
 - Array creation: You can use **OH_JSVM_CreateArray** to create an array and pass it to the JS layer.
-- Array-related operations: You can use the APIs provides by the JSVM module to obtain the length of a JS array, retrieve the element at the specified index, and set the element value of the specified index.
+- Array-related operations: You can use the APIs provided by the JSVM module to obtain the length of a JS array, retrieve the element at the specified index, and set the element value of the specified index.
 - **TypedArray**: A **TypedArray** object in JS is an array-like view of an underlying binary data buffer. It can be regarded as an array-like data view of the specified type. There is no constructor for **TypedArray** objects, but they can be constructed by their child class constructors. The child classes of **TypedArray** include **Int8Array**, **Uint8Array**, **Uint8ClampedArray**, **Int16Array**, and **Int32Array**.
 - **ArrayBuffer**: **ArrayBuffer** is a data struct used to represent a binary data buffer of fixed length.
 - **DataView**: **DataView** is a JS view that allows a variety of number types to be read and written in an **ArrayBuffer** object.

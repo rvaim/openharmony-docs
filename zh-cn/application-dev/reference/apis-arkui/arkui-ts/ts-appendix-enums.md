@@ -766,10 +766,10 @@ FontWeight是字重[fontWeight](./ts-basic-components-text.md#fontweight)入参v
 | Top         | 1 | 从下向上。 |
 | Right       | 2 | 从左向右。 |
 | Bottom      | 3 | 从上向下。 |
-| LeftTop     | 4 | 从左上向右下。   |
-| LeftBottom  | 5 | 从左下向右上。   |
-| RightTop    | 6 | 从右上向左下。   |
-| RightBottom | 7 | 从右下向左上。   |
+| LeftTop     | 4 | 从右下向左上。   |
+| LeftBottom  | 5 | 从右上向左下。   |
+| RightTop    | 6 | 从左下向右上。   |
+| RightBottom | 7 | 从左上向右下。   |
 | None        | 8 | 无。    |
 
 ## GestureCollectIntervention

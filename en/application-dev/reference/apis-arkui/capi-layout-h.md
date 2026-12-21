@@ -1,12 +1,11 @@
 # layout.h
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @fenglinbailu-->
 <!--Designer: @fenglinbailu-->
 <!--Tester: @l30014443-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f3c11decfd21fde5edd9d4f0af458b50090e67d7 translatedAt=2026-08-21T04:10:29.310Z pushedAt=2026-08-21T09:05:05.313Z -->
+<!-- md-trans-meta sourceCommit=c9c89e6aa12c6135f4a2c290f4386e763208d159 translatedAt=2026-12-16T08:45:26.013Z pushedAt=2026-12-17T06:41:29.170Z nl=1 -->
 
 ## Overview
 
@@ -42,7 +41,7 @@ Defines layout-related enumerations and APIs.
 | -- | -- | -- |
 | [ArkUI_Alignment](#arkui_alignment) | ArkUI_Alignment | Enumerates the alignment modes.|
 | [ArkUI_ItemAlignment](#arkui_itemalignment) | ArkUI_ItemAlignment | Enumerates the modes in which components are laid out along the cross axis of the container.|
-| [ArkUI_FlexAlignment](#arkui_flexalignment) | ArkUI_FlexAlignment | Enumerates the vertical alignment modes of the flex container.|
+| [ArkUI_FlexAlignment](#arkui_flexalignment) | ArkUI_FlexAlignment | Enumerates the alignment modes in the main axis direction. |
 | [ArkUI_FlexDirection](#arkui_flexdirection) | ArkUI_FlexDirection | Enumerates the directions of the main axis in the flex container.|
 | [ArkUI_FlexWrap](#arkui_flexwrap) | ArkUI_FlexWrap | Enumerates the layout modes for rows and columns of the flex container.|
 | [ArkUI_Direction](#arkui_direction) | ArkUI_Direction | Enumerates the modes in which components are laid out along the main axis of the container.|
@@ -79,7 +78,7 @@ Defines layout-related enumerations and APIs.
 | [void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)](#oh_arkui_barrieroption_setreferencedid) | Sets the referenced components of a barrier.|
 | [const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getid) | Obtains the ID of a barrier.|
 | [ArkUI_BarrierDirection OH_ArkUI_BarrierOption_GetDirection(ArkUI_BarrierOption* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getdirection) | Obtains the direction of a barrier.|
-| [const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierStyle, int32_t index , int32_t referencedIndex)](#oh_arkui_barrieroption_getreferencedid) | Obtains the referenced components of a barrier.|
+| [const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)](#oh_arkui_barrieroption_getreferencedid) | Obtains the referenced components of a barrier. |
 | [int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getreferencedidsize) | Obtains the number of referenced components of a barrier.|
 | [ArkUI_AlignmentRuleOption* OH_ArkUI_AlignmentRuleOption_Create()](#oh_arkui_alignmentruleoption_create) | Creates an alignment rule configuration for this **RelativeContainer** component.|
 | [void OH_ArkUI_AlignmentRuleOption_Dispose(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_dispose) | Disposes of an alignment rule configuration of this **RelativeContainer** component.|
@@ -93,16 +92,16 @@ Defines layout-related enumerations and APIs.
 | [void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption* option, float vertical)](#oh_arkui_alignmentruleoption_setbiasvertical) | Sets the bias value of the component in the vertical direction under the anchor constraints.|
 | [const char* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getstartid) | Obtains the ID in left alignment parameters.|
 | [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetStartAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getstartalignment) | Obtains the alignment mode in left alignment parameters.|
-| [const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getendid) | Obtains the ID in right alignment parameters.|
-| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getendalignment) | Obtains the alignment mode in right alignment parameters.|
-| [const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteridhorizontal) | Obtains the ID in horizontal center alignment parameters.|
-| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteralignmenthorizontal) | Obtains the alignment mode in horizontal center alignment parameters.|
-| [const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_gettopid) | Obtains the ID in top alignment parameters.|
-| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_gettopalignment) | Obtains the alignment mode in top alignment parameters.|
-| [const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbottomid) | Obtains the ID in bottom alignment parameters.|
-| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbottomalignment) | Obtains the alignment mode in bottom alignment parameters.|
-| [const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteridvertical) | Obtains the ID in vertical center alignment parameters.|
-| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteralignmentvertical) | Obtains the alignment mode in vertical center alignment parameters.|
+| [const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getendid) | Obtains the ID in right alignment parameters. |
+| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getendalignment) | Obtains the alignment mode in right alignment parameters. |
+| [const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteridhorizontal) | Obtains the ID in horizontal center alignment parameters. |
+| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteralignmenthorizontal) | Obtains the alignment mode in horizontal center alignment parameters. |
+| [const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_gettopid) | Obtains the ID in top alignment parameters. |
+| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_gettopalignment) | Obtains the alignment mode in top alignment parameters. |
+| [const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbottomid) | Obtains the ID in bottom alignment parameters. |
+| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbottomalignment) | Obtains the alignment mode in bottom alignment parameters. |
+| [const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteridvertical) | Obtains the ID in vertical center alignment parameters. |
+| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteralignmentvertical) | Obtains the alignment mode in vertical center alignment parameters. |
 | [float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbiashorizontal) | Obtains the bias value in the horizontal direction.|
 | [float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbiasvertical) | Obtains the bias value in the vertical direction.|
 | [ArkUI_PositionEdges* OH_ArkUI_PositionEdges_Create()](#oh_arkui_positionedges_create) | Creates a **PositionEdges** object.|
@@ -117,7 +116,7 @@ Defines layout-related enumerations and APIs.
 | [void OH_ArkUI_PositionEdges_SetRight(ArkUI_PositionEdges* edges, float value)](#oh_arkui_positionedges_setright) | Sets the value of the **PositionEdges** object in the right direction.|
 | [int32_t OH_ArkUI_PositionEdges_GetRight(ArkUI_PositionEdges* edges, float* value)](#oh_arkui_positionedges_getright) | Obtains the value of the **PositionEdges** object in the right direction.|
 | [ArkUI_PixelRoundPolicy* OH_ArkUI_PixelRoundPolicy_Create()](#oh_arkui_pixelroundpolicy_create) | Creates a **PixelRoundPolicy** object.|
-| [void OH_ArkUI_PixelRoundPolicy_Dispose(ArkUI_PixelRoundPolicy* policy)](#oh_arkui_pixelroundpolicy_dispose) | Disposes of the **PixelRoundPolicy** object.|
+| [void OH_ArkUI_PixelRoundPolicy_Dispose(ArkUI_PixelRoundPolicy* policy)](#oh_arkui_pixelroundpolicy_dispose) | Disposes of the **PixelRoundPolicy** object. |
 | [void OH_ArkUI_PixelRoundPolicy_SetTop(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_settop) | Sets the top edge pixel rounding policy for the **PixelRoundPolicy** object.|
 | [int32_t OH_ArkUI_PixelRoundPolicy_GetTop(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy* value)](#oh_arkui_pixelroundpolicy_gettop) | Obtains the top edge pixel rounding policy from the **PixelRoundPolicy** object.|
 | [void OH_ArkUI_PixelRoundPolicy_SetStart(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setstart) | Sets the start edge pixel rounding policy for the **PixelRoundPolicy** object.|
@@ -182,7 +181,7 @@ enum ArkUI_FlexAlignment
 
 **Description**
 
-Enumerates the vertical alignment modes of the flex container.
+Enumerates the alignment modes in the main axis direction.
 
 **Since:** 12
 
@@ -457,6 +456,7 @@ Enumerates pixel rounding calculation policies.
 | ARKUI_PIXELROUNDCALCPOLICY_FORCECEIL | Round-up calculation.|
 | ARKUI_PIXELROUNDCALCPOLICY_FORCEFLOOR | Round-down calculation.|
 
+
 ## Function Description
 
 ### OH_ArkUI_GuidelineOption_Create()
@@ -558,7 +558,7 @@ Sets the distance between a guideline and the left or top of the container.
 | Name| Description|
 | -- | -- |
 | [ArkUI_GuidelineOption](capi-arkui-nativemodule-arkui-guidelineoption.md)* guideline | Pointer to a guideline configuration.|
-| float value | Distance between the guideline and the left or top of the container.|
+| float value | Distance from the left or top of the container. The unit is vp. |
 | int32_t index | Index of the guideline.|
 
 ### OH_ArkUI_GuidelineOption_SetPositionEnd()
@@ -578,7 +578,7 @@ Sets the distance between a guideline and the right or bottom of the container.
 | Name| Description|
 | -- | -- |
 | [ArkUI_GuidelineOption](capi-arkui-nativemodule-arkui-guidelineoption.md)* guideline | Pointer to a guideline configuration.|
-| float value | Distance between the guideline and the right or bottom of the container.|
+| float value | Distance from the right or bottom of the container. The unit is vp. |
 | int32_t index | Index of the guideline.|
 
 ### OH_ArkUI_GuidelineOption_GetId()
@@ -836,7 +836,7 @@ Obtains the direction of a barrier.
 ### OH_ArkUI_BarrierOption_GetReferencedId()
 
 ```c
-const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierStyle, int32_t index , int32_t referencedIndex)
+const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)
 ```
 
 **Description**
@@ -1350,7 +1350,7 @@ ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(
 
 **Description**
 
-Obtains the alignment mode in vertical center alignment parameters.
+Gets the alignment mode in the vertical center alignment parameters.
 
 **Since:** 12
 

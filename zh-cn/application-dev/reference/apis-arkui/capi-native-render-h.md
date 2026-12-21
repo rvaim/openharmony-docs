@@ -46,13 +46,13 @@
 | [ArkUI_CommandPath](./capi-arkui-nativemodule-arkui-commandpathoption.md)               | ArkUI_CommandPathOption                                | 定义自定义绘制路径配置项，用于为渲染节点创建基于路径的遮罩或裁剪效果。       |
 | [ArkUI_RenderNodeMaskOption](./capi-arkui-nativemodule-arkui-rendernodemaskoption.md)               | ArkUI_RenderNodeMaskOption                                | 定义渲染节点遮罩配置项，用于通过矩形、圆角矩形、圆形、椭圆形或自定义绘制路径描述渲染节点的遮罩区域，并作为[OH_ArkUI_RenderNodeUtils_SetMask](capi-native-render-h.md#oh_arkui_rendernodeutils_setmask)的入参为渲染节点应用遮罩。       |
 | [ArkUI_RenderNodeClipOption](./capi-arkui-nativemodule-arkui-rendernodeclipoption.md)               | ArkUI_RenderNodeClipOption                                | 定义渲染节点裁剪配置项，用于通过矩形、圆角矩形、圆形、椭圆形或自定义绘制路径描述渲染节点的裁剪区域，并作为[OH_ArkUI_RenderNodeUtils_SetClip](capi-native-render-h.md#oh_arkui_rendernodeutils_setclip)的入参为渲染节点应用裁剪。       |
-| [ArkUI_RenderBlurStyleOption](./capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)               | ArkUI_RenderBlurStyleOption                                | 定义模糊样式结构体。       |
+| [ArkUI_RenderBlurStyleOption](./capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)               | ArkUI_RenderBlurStyleOption                                | 定义模糊样式配置项。       |
 
 ### 枚举
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | 定义子渲染节点的挂载策略，用于指定子节点及其完整渲染节点子树是否继承父渲染节点的实例。 |
+| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | 定义子渲染节点的挂载策略，用于指定被添加的子节点及其完整渲染节点子树是否继承父渲染节点的实例。 |
 
 ### 函数
 
@@ -224,7 +224,7 @@ enum OH_ArkUI_RenderNodeAttachPolicy
 
 **描述：**
 
-定义子渲染节点的挂载策略，用于指定子节点及其完整渲染节点子树是否继承父渲染节点的实例。
+定义子渲染节点的挂载策略，用于指定被添加的子节点及其完整渲染节点子树是否继承父渲染节点的实例。
 
 **起始版本：** 26.1.0
 
@@ -621,7 +621,7 @@ int32_t OH_ArkUI_RenderNodeUtils_GetChildren(ArkUI_RenderNodeHandle node, ArkUI_
 **描述：**
 获取父渲染节点的所有子渲染节点。
 
-调用者负责释放返回的子节点数组。
+调用方负责释放返回的子节点数组。
 
 **起始版本：** 20
 

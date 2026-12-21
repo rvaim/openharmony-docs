@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=7fab64bae6fa4a978d4a17e244637bd03fe29fc6 translatedAt=2026-09-15T02:54:02.408Z pushedAt=2026-09-16T09:42:53.185Z -->
+<!-- md-trans-meta sourceCommit=d8ade8a1bf6997e046fa12b246312a0a6ac17ea5 translatedAt=2026-12-15T01:51:40.832Z pushedAt=2026-12-18T02:17:22.765Z nl=1 -->
 
 The **Bluetooth** module provides classic Bluetooth capabilities and Bluetooth Low Energy (BLE) scan and advertising.
 
@@ -40,7 +40,7 @@ Cancels a paired remote device.
 
 | Name     | Type    | Mandatory  | Description                                   |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to be removed, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -51,5 +51,5 @@ Cancels a paired remote device.
 **Example**
 
 ```js
-let result : boolean = bluetooth.cancelPairedDevice("XX:XX:XX:XX:XX:XX");
+let result : boolean = bluetooth.cancelPairedDevice("11:22:33:44:55:66");
 ```

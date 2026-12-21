@@ -34,7 +34,7 @@ Always-on control is used to determine whether the screen remains lit for a peri
 
 ## Controlling Screen Always-On
 
-Controlling screen always-on refers to calling the [setWindowKeepScreenOn()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowkeepscreenon9-1) API to set whether the device screen remains always-on when the current window is in the foreground. When a window set to always-on exists in the foreground, the device's automatic screen-off timeout capability will be disabled. This does not take effect on heterogenous virtual screens.
+Controlling screen always-on refers to calling the [setWindowKeepScreenOn()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowkeepscreenon9-1) API to set whether the device screen remains always-on when the current window is in the foreground. When a window set to always-on exists in the foreground, the device's automatic screen-off timeout capability will be disabled. This does not take effect on heterogeneous virtual screens.
 
 It is recommended to use this in scenarios where it is clear and necessary to keep the screen always-on, such as navigation, video playback, drawing, and gaming. In scenarios without screen interaction, pure audio playback, or other situations where the screen does not need to stay on continuously, setting screen always-on is not recommended.
 

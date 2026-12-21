@@ -5,7 +5,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=97feebb4982ea37e78b849d777e545884e1693de translatedAt=2026-11-17T01:11:43.227Z pushedAt=2026-11-17T01:34:01.738Z nl=1 -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T02:10:38.988Z pushedAt=2026-12-18T02:25:10.039Z nl=1 -->
 
 
 This module provides basic NearLink management capabilities, including checking whether NearLink is supported, obtaining local device information, managing the NearLink status, and subscribing to status change events.
@@ -144,7 +144,7 @@ try {
 
 getLocalName(): string
 
-Queries the NearLink name on the local device.
+Queries the NearLink name of the local device.
 
 Before calling this API, you can call [isNearLinkSupported](#managerisnearlinksupported) to check whether the device supports NearLink.
 
@@ -232,9 +232,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let pairedDevices: string[] = manager.getPairedDevices();
   if (pairedDevices.length > 0) {
-        console.info('getPairedDevices return: ' + JSON.stringify(pairedDevices));
+      console.info('getPairedDevices return: ' + JSON.stringify(pairedDevices));
     } else {
-        console.info('No Paired Devices found.');
+      console.info('No Paired Devices found.');
     }
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
