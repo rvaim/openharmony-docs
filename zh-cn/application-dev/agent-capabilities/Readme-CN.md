@@ -28,4 +28,4 @@
     - [振动器控制工具（ohos-vibratorControl）](cli-command-vibrator.md)
     - [电源管理命令（ohos-powerManager）](cli-command-power-manager.md)
     - [电池管理命令（ohos-batteryManager）](cli-command-battery-manager.md)
- 	- [显示状态管理命令（ohos-displayManager）](cli-command-display-manager.md)
+    - [显示状态管理命令（ohos-displayManager）](cli-command-display-manager.md)
