@@ -9295,6 +9295,7 @@ getScrollOffset(): ScrollOffset
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
+import { componentUtils } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -9321,9 +9322,11 @@ struct WebComponent {
         .key("web_01")
         .overScrollMode(this.mode)
         .onTouch(() => {
-          this.controllerX = this.controller.getScrollOffset().x;
-          this.controllerY = this.controller.getScrollOffset().y;
-          let componentInfo = this.getUIContext().getComponentUtils().getRectangleById("web_01");
+          let offset = this.controller.getScrollOffset();
+          this.controllerX = offset.x;
+          this.controllerY = offset.y;
+          // 通过getRectangleById获取Web组件高度，用于判断网页向上过滚动时下边界与Web组件下边界的偏移量
+          let componentInfo: componentUtils.ComponentInfo = this.getUIContext().getComponentUtils().getRectangleById("web_01");
           let webHeight = this.getUIContext().px2vp(componentInfo.size.height);
           let pageHeight = this.controller.getPageHeight();
           if (this.controllerY < 0) {

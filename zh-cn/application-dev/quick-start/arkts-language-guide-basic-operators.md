@@ -257,7 +257,7 @@ console.info(`${nan1 === nan2}`);        // false
 console.info(`${Number.isNaN(nan1)}`);   // true
 ```
 
-`NaN`不等于任何值（包括自身），`NaN === NaN`恒为`false`，因此不能用`===`判断浮点计算结果是否为`NaN`，应使用`Number.isNaN`判断。
+`NaN`不等于任何值（包括自身），`NaN === NaN`恒为`false`，因此不能用`===`判断浮点计算结果是否为`NaN`，应使用`Number.isNaN()`判断。
 
 ArkTS还支持松散相等（==）。由于静态类型检查限制了不同类型值之间的比较，`==`与`===`的差异主要体现在对`null`与`undefined`的处理上：`==`将两者视为相等，`===`则严格区分。若无特殊需要，建议使用更严谨的`===`：
 

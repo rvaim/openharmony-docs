@@ -94,7 +94,7 @@ Configure styles and other attributes using chained method calls, one per line r
     .height(100)
   ```
 
-- Attribute methods accept expressions and variables as well constant parameters.
+- Attribute methods accept expressions and variables as well as constant parameters.
 
   <!-- @[segment7](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DeclarativeUIDescription/entry/src/main/ets/pages/Index.ets) -->
 
@@ -197,7 +197,7 @@ For a component with child components, for example, a container component, add t
   }
   ```
 
-- Configure nested child components in the **Column** component:.
+- Configure nested child components in the **Column** component:
 
   <!-- @[segment14](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DeclarativeUIDescription/entry/src/main/ets/pages/Index.ets) -->
 

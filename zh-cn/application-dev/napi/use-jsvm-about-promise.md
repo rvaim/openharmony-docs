@@ -99,7 +99,9 @@ JSVM OH_JSVM_IsPromise success:0
 
 ### OH_JSVM_CreatePromise
 
-OH_JSVM_CreatePromise用于创建一个Promise对象。代码示例见[下一节](#oh_jsvm_resolvedeferred--oh_jsvm_rejectdeferred)。
+OH_JSVM_CreatePromise创建一个延迟对象和一个JavaScript promise。
+
+代码示例见[下一节](#oh_jsvm_resolvedeferred--oh_jsvm_rejectdeferred)。
 
 ### OH_JSVM_ResolveDeferred & OH_JSVM_RejectDeferred
 
@@ -184,8 +186,6 @@ const char *SRC_CALL_NATIVE_RESOLVE_REJECT_DEFERRED2 = R"JS(resolveRejectDeferre
 
 预期结果：
 ```txt
-JSVM CreatePromise success:1
-OH_JSVM_ResolveDeferred resolve
 OH_JSVM_RejectDeferred reject
 ```
 

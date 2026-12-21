@@ -9112,7 +9112,7 @@ Allows an application to update widgets of other applications.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet | TV | Car
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | cars | wearables
 
 **Since**: 26.0.0
 
