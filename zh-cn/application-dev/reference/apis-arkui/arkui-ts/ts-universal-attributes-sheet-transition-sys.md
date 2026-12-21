@@ -467,5 +467,3 @@ struct SheetTitleBarVibrancyExample {
   }
 }
 ```
-
-![zh-cn_sheet](figures/sheet13-vibrancy.gif)
