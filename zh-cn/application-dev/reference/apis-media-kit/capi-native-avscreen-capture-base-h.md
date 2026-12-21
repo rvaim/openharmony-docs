@@ -589,7 +589,7 @@ typedef void (*OH_AVScreenCapture_OnDisplaySelected)(OH_AVScreenCapture *capture
 
 **描述**
 
-当一个显示屏幕开始被捕获时，将调用函数指针。使用前需将该回调注册到OH_AVScreenCapture实例中。应在录屏开始前完成注册。
+当一个显示设备开始被捕获时，将调用函数指针。使用前需将该回调注册到OH_AVScreenCapture实例中。应在录屏开始前完成注册。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVScreenCapture
 
