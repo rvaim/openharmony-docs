@@ -16,7 +16,7 @@ Image为图片组件，常用于在应用中显示图片。Image支持加载[Pix
 >
 > - 使用快捷组合键对Image组件复制时，Image组件必须处于获焦状态，如何获焦请参考[设置组件是否可获焦](../../../ui/arkts-common-events-focus-event.md#设置组件是否可获焦)。Image组件默认不获焦，需将[focusable](ts-universal-attributes-focus.md#focusable)属性设置为true，即可使用Tab键将焦点切换到组件上，再将[focusOnTouch](ts-universal-attributes-focus.md#focusontouch9)属性设置为true，即可实现点击获焦。
 >
-> - 图片格式支持SVG图源，SVG标签文档请参考[SVG标签说明](./ts-basic-svg.md)。
+> - 图片格式支持SVG图源，SVG标签文档请参考[SVG标签说明](../../../ui/arkts-svg-tags.md)。
 >
 > - 动图的播放依赖于Image节点的可见性变化，其默认行为是不播放的。当节点可见时，通过回调启动动画，当节点不可见时，停止动画。可见性状态的判断是通过[onVisibleAreaChange](./ts-universal-component-visible-area-change-event.md#onvisibleareachange)事件触发的，当可见阈值ratios大于0时，表明Image处于可见状态。
 >
@@ -389,7 +389,7 @@ fitOriginalSize(value: boolean)
 
 fillColor(value: ResourceColor)
 
-设置填充颜色。仅对SVG图源生效，设置后会替换SVG图片中所有可绘制元素的填充颜色。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。
+设置SVG图源的填充颜色。填充范围受[supportSvg2](#supportsvg221)及SVG元素fill属性约束，具体规则见参数说明。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。
 
 当组件的参数类型为[AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。
 
@@ -409,7 +409,7 @@ fillColor(value: ResourceColor)
 
 fillColor(color: ResourceColor|ColorContent)
 
-设置填充颜色。仅对SVG图源生效，设置后会替换SVG图片中所有可绘制元素的填充颜色。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。如果想重置填充颜色可以传入[ColorContent](#colorcontent15)类型。
+设置SVG图源的填充颜色。填充范围受[supportSvg2](#supportsvg221)及SVG元素fill属性约束，具体规则见参数说明。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。如果想重置填充颜色可以传入[ColorContent](#colorcontent15)类型。
 
 当组件的参数类型为[AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。
 
@@ -429,7 +429,7 @@ fillColor(color: ResourceColor|ColorContent)
 
 fillColor(color: ResourceColor|ColorContent|ColorMetrics)
 
-设置填充颜色。仅对SVG图源生效，设置后会替换SVG图片中所有可绘制元素的填充颜色。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。如果想重置填充颜色可以传入[ColorContent](#colorcontent15)类型。支持通过传入[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)类型设置P3色域颜色值<!--Del-->，从API version 24开始，支持BT2020色域颜色值<!--DelEnd-->，可在支持高色域的设备上获得更丰富的色彩表现。
+设置SVG图源的填充颜色。填充范围受[supportSvg2](#supportsvg221)及SVG元素fill属性约束，具体规则见参数说明。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。如果想重置填充颜色可以传入[ColorContent](#colorcontent15)类型。支持通过传入[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)类型设置P3色域颜色值<!--Del-->，从API version 24开始，支持BT2020色域颜色值<!--DelEnd-->，可在支持高色域的设备上获得更丰富的色彩表现。
 
 当组件的参数类型为[AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。
 
@@ -741,7 +741,7 @@ SVG类型图源不支持该属性。
 
 supportSvg2(enable: boolean)
 
-开启或关闭[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)，开启后相关SVG图片显示效果会有变化。
+开启或关闭[SVG标签解析能力增强功能](../../../ui/arkts-svg2-capabilities.md)，开启后相关SVG图片显示效果会有变化。
 
 Image组件创建后，不支持动态修改该属性的值。
 
@@ -1170,7 +1170,7 @@ type BusinessError\<T = void> = import('../api/@ohos.base').BusinessError\<T>
 | 102112    | read file failed.              | 数据加载 | 媒体库文件 | 读取媒体库文件数据失败，可能为I/O异常或文件损坏。 | 请确认文件完整可读，必要时重新获取或拷贝文件。 |
 | 102130    | decoded data is empty.         | 数据加载 | 媒体库缩略图文件 | 解码后得到的图片数据为空，可能为缩略图不存在或生成失败。 | 请确认原文件可正常生成缩略图，必要时更换图源。 |
 | 102131    | load shared memory image data timeout. | 数据加载 | 共享内存文件 | 从共享内存加载图片数据超时，可能为数据未及时写入或消费方处理过慢。 | 请确认共享内存数据写入与读取节奏匹配，必要时增大超时或检查数据流。 |
-| 103100    | make svg dom failed.           | 数据加载 | 矢量图文件 | 构造SVG DOM失败，可能为SVG文件格式不合法或存在不支持的标签。 | 请检查SVG文件是否符合规范，参考[SVG标签说明](./ts-basic-svg.md)。 |
+| 103100    | make svg dom failed.           | 数据加载 | 矢量图文件 | 构造SVG DOM失败，可能为SVG文件格式不合法或存在不支持的标签。 | 请检查SVG文件是否符合规范，参考[SVG标签说明](../../../ui/arkts-svg-tags.md)。 |
 | 103200    | image data size is invalid.    | 数据加载 | 位图文件 | 图片数据尺寸非法，可能为宽高为0或超过解码限制。 | 请确认图片尺寸在合法范围内，必要时调整图片分辨率。 |
 | 111000    | image source create failed.    | 数据解码 | 位图文件 | 创建图片源失败，可能为数据格式不支持或数据损坏。 | 请确认图片格式受支持（png、jpg、bmp、svg、gif、heif、webp、tiff等），并核实数据完整性。 |
 | 111001    | pixelmap create failed.        | 数据解码 | 位图文件 | 创建PixelMap失败，可能为内存不足或解码参数不合法。 | 请确认设备内存充足，并检查解码参数（如尺寸、格式）是否合法。 |

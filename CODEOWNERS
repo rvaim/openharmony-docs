@@ -2915,7 +2915,7 @@ zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-gestures-pinchgestu
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-gestures-rotationgesture.md @zhou-chaobo @piggyguy @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-gestures-swipegesture.md @zhou-chaobo @piggyguy @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-gestures-tapgesture.md @zhou-chaobo @piggyguy @Brilliantry_Rui
-zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-svg.md @liyujie43 @weixin_52725220 @Brilliantry_Rui
+zh-cn/application-dev/ui/arkts-svg-tags.md @liyujie43 @weixin_52725220 @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md @camlostshi @fenglinbailu @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-colorpickercontroller.md @piggyguy @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-combined-gestures.md @zhou-chaobo @piggyguy @Brilliantry_Rui
@@ -3025,7 +3025,7 @@ zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-gesture-customize-judge.m
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-gesture-settings.md @zhou-chaobo @piggyguy @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-gesturehandler.md @zhou-chaobo @piggyguy @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-image-common.md @liyujie43 @weixin_52725220 @Brilliantry_Rui
-zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-image-svg2-capabilities.md @liyujie43 @weixin_52725220 @Brilliantry_Rui
+zh-cn/application-dev/ui/arkts-svg2-capabilities.md @liyujie43 @weixin_52725220 @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-information-display-common.md @Zhang-Dong-hui @xiangyuan6 @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-inputeventmonitor.md @zhou-chaobo @piggyguy @Brilliantry_Rui
 zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-keyframeAnimateTo.md @hehongyang3 @Brilliantry_Rui

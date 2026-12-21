@@ -107,7 +107,7 @@ colorFilter(filter: ColorFilter | DrawingColorFilter)
 
 supportSvg2(enable: Optional\<boolean>)
 
-开启或关闭[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)，开启后支持SVG解析新能力，适用于需要使用SVG新特性的场景；关闭则保持原有SVG解析能力，适用于兼容旧版本SVG图片显示的场景。未通过该接口设置时，默认保持原有SVG解析能力。
+开启或关闭[SVG标签解析能力增强功能](../../../ui/arkts-svg2-capabilities.md)，开启后支持SVG解析新能力，适用于需要使用SVG新特性的场景；关闭则保持原有SVG解析能力，适用于兼容旧版本SVG图片显示的场景。未通过该接口设置时，默认保持原有SVG解析能力。
 
 ImageSpan组件创建后，不支持动态修改该属性的值。
 
@@ -119,7 +119,7 @@ ImageSpan组件创建后，不支持动态修改该属性的值。
 
 | 参数名 | 类型                                                     | 必填 | 说明                                                         |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| enable  | Optional\<boolean> | 是   | 是否开启[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)。<br>true：支持SVG解析新能力；false：保持原有SVG解析能力。 |
+| enable  | Optional\<boolean> | 是   | 是否开启[SVG标签解析能力增强功能](../../../ui/arkts-svg2-capabilities.md)。<br>true：支持SVG解析新能力；false：保持原有SVG解析能力。 |
 
 ### resizable
 
@@ -449,7 +449,7 @@ struct SpanExample {
 ![imagespan](figures/image_span_alt.gif)
 ### 示例6（使用supportSvg2属性时，SVG图片的显示效果）
 
-从API version 22开始，该示例通过设置[supportSvg2](#supportsvg222)属性，使[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)的[SVG易用性提升](ts-image-svg2-capabilities.md#svg易用性提升)能力生效。
+从API version 22开始，该示例通过设置[supportSvg2](#supportsvg222)属性，使[SVG标签解析能力增强功能](../../../ui/arkts-svg2-capabilities.md)的[SVG易用性提升](../../../ui/arkts-svg2-capabilities.md#svg易用性提升)能力生效。
 
 ```ts
 import { drawing } from '@kit.ArkGraphics2D';
