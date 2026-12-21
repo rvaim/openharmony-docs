@@ -1076,17 +1076,17 @@ export default class ShareExtAbility extends ShareExtensionAbility {
       this.context.reportDrawnCompleted((err) => {
         if (err.code) {
           // 处理业务逻辑错误
-          console.error(`reportDrawnCompleted failed, code is ${err.code}, message is ${err.message}`);
+          console.error(TAG, `reportDrawnCompleted failed, code is ${err.code}, message is ${err.message}`);
           return;
         }
         // 执行正常业务
-        console.info('reportDrawnCompleted succeed');
+        console.info(TAG, 'reportDrawnCompleted succeed');
       });
     } catch (err) {
       // 捕获同步的参数错误
       let code = (err as BusinessError).code;
       let message = (err as BusinessError).message;
-      console.error(`reportDrawnCompleted failed, code is ${code}, message is ${message}`);
+      console.error(TAG, `reportDrawnCompleted failed, code is ${code}, message is ${message}`);
     }
   }
 }
