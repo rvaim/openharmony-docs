@@ -10,7 +10,7 @@
 
 提供NativeRender接口的类型定义，支持创建和管理渲染节点、设置渲染属性、自定义绘制内容，以及配置遮罩、裁剪和模糊效果，适用于在Native侧构建和管理自定义渲染节点树、扩展自定义绘制效果的场景。更多详细介绍请参考[构建渲染节点](../../ui/ndk-embed-render-components.md)。
 
-**引用文件：** <arkui/native_render.h>
+**引用文件：** \<arkui/native_render.h\>
 
 **库：** libace_ndk.z.so
 
@@ -46,13 +46,13 @@
 | [ArkUI_CommandPath](./capi-arkui-nativemodule-arkui-commandpathoption.md)               | ArkUI_CommandPathOption                                | 定义自定义绘制路径配置项，用于为渲染节点创建基于路径的遮罩或裁剪效果。       |
 | [ArkUI_RenderNodeMaskOption](./capi-arkui-nativemodule-arkui-rendernodemaskoption.md)               | ArkUI_RenderNodeMaskOption                                | 定义渲染节点遮罩配置项，用于通过矩形、圆角矩形、圆形、椭圆形或自定义绘制路径描述渲染节点的遮罩区域，并作为[OH_ArkUI_RenderNodeUtils_SetMask](capi-native-render-h.md#oh_arkui_rendernodeutils_setmask)的入参为渲染节点应用遮罩。       |
 | [ArkUI_RenderNodeClipOption](./capi-arkui-nativemodule-arkui-rendernodeclipoption.md)               | ArkUI_RenderNodeClipOption                                | 定义渲染节点裁剪配置项，用于通过矩形、圆角矩形、圆形、椭圆形或自定义绘制路径描述渲染节点的裁剪区域，并作为[OH_ArkUI_RenderNodeUtils_SetClip](capi-native-render-h.md#oh_arkui_rendernodeutils_setclip)的入参为渲染节点应用裁剪。       |
-| [ArkUI_RenderBlurStyleOption](./capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)               | ArkUI_RenderBlurStyleOption                                | 定义模糊样式结构体。       |
+| [ArkUI_RenderBlurStyleOption](./capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)               | ArkUI_RenderBlurStyleOption                                | 定义模糊样式配置项。       |
 
 ### 枚举
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | 定义子渲染节点的挂载策略，用于指定子节点及其完整渲染节点子树是否继承父渲染节点的实例。 |
+| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | 定义子渲染节点的挂载策略，用于指定被添加的子节点及其完整渲染节点子树是否继承父渲染节点的实例。 |
 
 ### 函数
 
@@ -224,7 +224,7 @@ enum OH_ArkUI_RenderNodeAttachPolicy
 
 **描述：**
 
-定义子渲染节点的挂载策略，用于指定子节点及其完整渲染节点子树是否继承父渲染节点的实例。
+定义子渲染节点的挂载策略，用于指定被添加的子节点及其完整渲染节点子树是否继承父渲染节点的实例。
 
 **起始版本：** 26.1.0
 
@@ -621,7 +621,7 @@ int32_t OH_ArkUI_RenderNodeUtils_GetChildren(ArkUI_RenderNodeHandle node, ArkUI_
 **描述：**
 获取父渲染节点的所有子渲染节点。
 
-调用者负责释放返回的子节点数组。
+调用方负责释放返回的子节点数组。
 
 **起始版本：** 20
 
@@ -2029,8 +2029,8 @@ ArkUI_Vector2PropertyHandle OH_ArkUI_RenderNodeUtils_CreateVector2Property(float
 **参数：**
 | 参数项 | 描述 |
 | -- | -- |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2052,8 +2052,8 @@ int32_t OH_ArkUI_RenderNodeUtils_SetVector2PropertyValue(ArkUI_Vector2PropertyHa
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_Vector2PropertyHandle](./capi-arkui-nativemodule-arkui-vector2propertyhandle.md) property | 二维向量属性。 |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2281,8 +2281,8 @@ ArkUI_Vector2AnimatablePropertyHandle OH_ArkUI_RenderNodeUtils_CreateVector2Anim
 **参数：**
 | 参数项 | 描述 |
 | -- | -- |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2304,8 +2304,8 @@ int32_t OH_ArkUI_RenderNodeUtils_SetVector2AnimatablePropertyValue(ArkUI_Vector2
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_Vector2AnimatablePropertyHandle](./capi-arkui-nativemodule-arkui-vector2animatablepropertyhandle.md) property | 可动画的二维向量属性。 |
-| float x | 属性的X坐标值。 |
-| float y | 属性的Y坐标值。 |
+| float x | 属性的X坐标值，单位：px。 |
+| float y | 属性的Y坐标值，单位：px。 |
 
 **返回：**
 | 类型 | 说明 |
@@ -2928,7 +2928,7 @@ void OH_ArkUI_RenderNodeUtils_SetCommandPathOptionCommands(ArkUI_CommandPathOpti
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_CommandPathOption](./capi-arkui-nativemodule-arkui-commandpathoption.md)* option | 指向自定义绘制路径的指针。 |
-| char* commands | 命令值。入参格式为SVG[基础形状](./arkui-ts/ts-basic-svg.md#基础形状)中的\<path>形状标签。 |
+| char* commands | 命令值。入参格式为SVG[基础形状](./arkui-ts/ts-basic-svg.md#基础形状)中的\<path\>形状标签。 |
 
 ### OH_ArkUI_RenderNodeUtils_CreateRenderNodeMaskOptionFromRectShape()
 
@@ -3282,8 +3282,8 @@ void OH_ArkUI_RenderNodeUtils_SetRectShapeOptionValue(ArkUI_RectShapeOption* opt
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_RectShapeOption](./capi-arkui-nativemodule-arkui-rectshapeoption.md)* option | 指向待配置矩形形状选项的指针。 |
-| float x | 矩形左上角的X坐标，用于确定左边界位置。 |
-| float y | 矩形左上角的Y坐标，用于确定上边界位置。 |
+| float x | 矩形左上角的X坐标，用于确定左边界位置，单位：px。 |
+| float y | 矩形左上角的Y坐标，用于确定上边界位置，单位：px。 |
 | float width | 矩形宽度，表示从X坐标起的水平跨度，用于确定右侧边界的位置，即矩形右下角的X坐标 = x + width。 |
 | float height | 矩形高度，表示从Y坐标起的垂直跨度，用于确定底部边界的位置，即矩形右下角的Y坐标 = y + height。 |
 
@@ -3302,8 +3302,8 @@ void OH_ArkUI_RenderNodeUtils_SetRoundRectShapeOptionValue(ArkUI_RoundRectShapeO
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_RoundRectShapeOption](./capi-arkui-nativemodule-arkui-roundrectshapeoption.md)* option | 指向待配置圆角矩形形状选项的指针。 |
-| float x | 矩形左上角的X坐标，用于确定左边界位置。 |
-| float y | 矩形左上角的Y坐标，用于确定上边界位置。 |
+| float x | 矩形左上角的X坐标，用于确定左边界位置，单位：px。 |
+| float y | 矩形左上角的Y坐标，用于确定上边界位置，单位：px。 |
 | float width | 矩形宽度，表示从X坐标起的水平跨度，用于确定右侧边界的位置，即矩形右下角的X坐标 = x + width。 |
 | float height | 矩形高度，表示从Y坐标起的垂直跨度，用于确定底部边界的位置，即矩形右下角的Y坐标 = y + height。 |
 

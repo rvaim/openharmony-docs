@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:28:02.906Z pushedAt=2026-11-23T08:03:17.380Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:44:04.201Z pushedAt=2026-12-10T06:37:04.251Z nl=1 -->
 
 For details about the algorithm specifications, see [Supported Algorithms and Specifications](crypto-generate-message-digest-overview.md#supported-algorithms-and-specifications).
 
@@ -22,13 +22,13 @@ The following provides examples of MD operations with different data passing met
 
 ### Generating an MD by Passing In Full Data
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **MD5** to create a message digest (**Md**) instance.
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **MD5** to create a message digest (**Md**) instance.
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in the full data. The amount of data to be passed in by a single **Md.update()** operation is not limited.
+2. Call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in a custom message and perform digest update calculation. The data to be passed in by a single **update()** operation is not size bound.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to generate an MD.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the MD computation result.
 
-4. Call [Md.getMdLength](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
+4. Call [Md.getMdLength()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
 
 - Example: Pass in the full data to generate an MD using **await**.
 
@@ -38,7 +38,7 @@ The following provides examples of MD operations with different data passing met
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function doMd() {
     try {
       let mdAlgName = 'MD5'; // Digest algorithm name.
@@ -67,7 +67,7 @@ The following provides examples of MD operations with different data passing met
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function doMdBySync() {
     try {
       let mdAlgName = 'MD5'; // digest algorithm name.
@@ -90,13 +90,13 @@ The following provides examples of MD operations with different data passing met
 
 ### Generating an MD by Passing In Data by Segment
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **MD5** to create a message digest (**Md**) instance.
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **MD5** to create a message digest (**Md**) instance.
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-7) multiple times to pass in 20 bytes each time.
+2. Call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-7) multiple times to pass in 20 bytes each time.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest-1) to generate an MD.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest-1) to generate an MD.
 
-4. Call [Md.getMdLength](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
+4. Call [Md.getMdLength()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
 
 - Example: Pass in data by segment to generate an MD using **await**.
 
@@ -106,12 +106,12 @@ The following provides examples of MD operations with different data passing met
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function doLoopMd() {
     try {
       let mdAlgName = 'MD5'; // Digest algorithm name.
       let md = cryptoFramework.createMd(mdAlgName);
-      // Assume the information totals 43 bytes, and after decoding with utf-8, it is also 43 bytes.
+      // Assume the information is total 43 bytes, and it is also 43 bytes after utf-8 encoding.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume with 20 bytes as the unit to perform segment update, no actual requirement.
@@ -137,16 +137,15 @@ The following provides examples of MD operations with different data passing met
   <!-- @[message_digest_md5_segmentation_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageDigestComputation/entry/src/main/ets/pages/md5/segmentation/SegmentationSync.ets) -->
   
   ``` TypeScript
-  
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function doLoopMdBySync() {
     try {
       let mdAlgName = 'MD5'; // Digest algorithm name.
       let md = cryptoFramework.createMd(mdAlgName);
-      // Assume the information totals 43 bytes, and it is also 43 bytes after decoding according to utf-8.
+      // Assume the information is total 43 bytes, and after UTF-8 encoding, it is also 43 bytes.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume with 20 bytes as the unit to segment the update, and there is no actual requirement.

@@ -19,7 +19,7 @@ status: active
 
 ### Audio Focus；音频焦点
 
-  系统音频管理的策略机制。当多个应用同时播放音频时，系统通过音频焦点控制播放优先级，避免音频冲突。AVPlayer通过AudioInterruptMode配置焦点处理策略。
+  系统音频管理的策略机制。当多个应用同时播放音频时，系统通过音频焦点控制播放优先级，避免音频冲突。AVPlayer通过audioInterruptMode配置焦点处理策略。
 
 ### AVImageGenerator；视频帧生成器
 
@@ -35,7 +35,7 @@ status: active
 
 ### AVPlayer；播放器
 
-  提供端到端播放能力的组件，支持播放各种音视频格式（如mp4、mp3、mkv）。将媒体资源转码为可渲染的图像和音频信号，通过输出设备播放。支持流媒体播放（HLS、DASH、HTTP-FLV）、字幕添加、倍速播放等功能。
+  提供端到端播放能力的组件，支持播放各种音视频格式（如mp4、mp3、mkv）。将媒体资源解码为可渲染的图像和音频信号，通过输出设备播放。支持流媒体播放（HLS、DASH、HTTP-FLV）、字幕添加、倍速播放等功能。
 
 ### AVRecorder；录制器
 

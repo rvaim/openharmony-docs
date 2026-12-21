@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=738606f5486c126c23bfa72ac763b04445875809 translatedAt=2026-11-16T01:40:10.885Z pushedAt=2026-11-20T07:27:23.138Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2de5eccf9b13feccad49fe242e824465d76a2e12 translatedAt=2026-12-15T12:48:16.792Z pushedAt=2026-12-16T07:52:36.504Z nl=1 -->
 
 > **NOTE**
 >
@@ -19,11 +19,17 @@
 
 **Error Message**
 
-Inner error.
+- For devices running versions earlier than <!--RP1-->OpenHarmony 7.1<!--RP1End-->, the error message is:
+
+  Inner error.
+
+- For devices running <!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message is:
+
+  Inner error. Possible causes: 1. The number of bind args is incorrect; 2. Invalid args: table is empty or row is empty; 3. No transaction in session for rollback; 4. Failed to rename backup file; 5. Other inner errors.
 
 **Error description**
 
-This error code is reported if an internal error is thrown.
+Internal error. For devices running <!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message carries the specific error cause for easy location of the root cause.
 
 **Possible Causes**
 
@@ -35,6 +41,7 @@ This error code is reported if an internal error is thrown.
 6. The root key fails to be generated. HUKS fails to generate the root key, so the key for the encrypted database cannot be further generated. Therefore, calling APIs such as [getRdbStore](arkts-apis-data-relationalStore-f.md#relationalstoregetrdbstore) to open an encrypted database fails.
 7. No data is found during remote query. If the data to be queried does not exist in the peer database, calling the [remoteQuery](arkts-apis-data-relationalStore-RdbStore.md#remotequery) API to perform a remote query and then calling APIs such as [goToFirstRow](arkts-apis-data-relationalStore-ResultSet.md#gotofirstrow) to retrieve data after obtaining the result set will fail.
 8. The data management service fails to start. When the data management service fails to start, a distributed table cannot be set. Therefore, calling APIs such as [setDistributedTables](arkts-apis-data-relationalStore-RdbStore.md#setdistributedtables) to set a distributed table fails.
+9. The number of SQL bind parameters does not match the number of placeholders. Calling APIs such as [execute](arkts-apis-data-relationalStore-RdbStore.md#execute12), [executeSync](arkts-apis-data-relationalStore-RdbStore.md#executesync12), [executeSql](arkts-apis-data-relationalStore-RdbStore.md#executesql), or [querySql](arkts-apis-data-relationalStore-RdbStore.md#querysql) to execute SQL will fail.
 
 **Solution**
 
@@ -61,7 +68,11 @@ This error code is reported if an internal error is thrown.
    - No: Ensure that the data to be queried exists before performing the remote query.
 8. Confirm whether the key log `Get distributed data manager failed` can be found near the time point when the issue occurred.
    - Yes: The data management service failed to start. The business needs to retry setting the distributed table.
-   - No: Provide the hilog system log and contact technical support personnel for locating the issue.
+   - No: Proceed to the next step.
+9. Troubleshoot the service code to check whether the number of placeholders in the SQL statement is consistent with the number of bind parameters passed in.
+   - Yes: Proceed to next step.
+   - No: Adjust the number of placeholders to match the number of bind parameters, then execute the SQL.
+10. Provide the HiLog system log and contact technical support for troubleshooting.
 
 ## 14800001 Invalid Parameter
 
@@ -217,11 +228,17 @@ Open the RDB store or obtain the result set.
 
 **Error Message**
 
-The database does not respond.
+- For devices running versions earlier than <!--RP1-->OpenHarmony 7.1<!--RP1End-->, the error message is:
+
+  The database does not respond.
+
+- For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message is:
+
+  The database does not respond. database busy, dbName: {dbName}.
 
 **Description**
 
-This error code is reported if the RDB store does not respond.
+The database does not respond. For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message carries the name of the faulty database (excluding the absolute path) for easy location of the unresponsive database.
 
 **Possible Causes**
 
@@ -576,11 +593,17 @@ Divide the query operation into multiple small queries, which process part of th
 
 **Error Message**
 
-SQLite: Abort due to constraint violation.
+- For devices running versions earlier than <!--RP1-->OpenHarmony 7.1<!--RP1End-->, the error message is:
+
+  SQLite: Abort due to constraint violation.
+
+- For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message is:
+
+  SQLite: Abort due to constraint violation. UNIQUE constraint failed: {tableName}.{columnName} database: {dbName} table: {tableName}.
 
 **Description**
 
-This error code is reported if the database operation violates the constraint rule and is aborted.
+SQLite: Abort due to constraint violation. For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message carries the constraint conflict details (table name and column name) and the database name for easy location of the specific position where the conflict occurs.
 
 **Possible Causes**
 
@@ -595,7 +618,7 @@ When data is written or updated by calling APIs such as [insert](arkts-apis-data
 
 **Solution**
 
-1. Confirm whether there is a log print ending with `constraint failed` around the time the problem occurred. This log usually indicates the specific constraint type and the involved table name and column name.
+1. Confirm whether there is a log print containing `constraint failed` around the time of the problem. This log usually indicates the specific constraint type and the involved table name and column name.
    - Yes: go to the corresponding step based on the constraint type indicated in the log.
    - No: go to step 2.
 2. Troubleshoot the NOT NULL constraint conflict: check the data passed to [insert](arkts-apis-data-relationalStore-RdbStore.md#insert) or [update](arkts-apis-data-relationalStore-RdbStore.md#update) in the business code, and confirm whether the column declared as NOT NULL is omitted or assigned NULL.
@@ -671,6 +694,62 @@ The data type of the specified column does not match the type of the data obtain
 **Solution**
 
 Ensure the data type of the specified column matches the type required by the corresponding API.
+
+<!--Del-->
+## 14800042 Database Does Not Exist
+
+**Error Message**
+
+The database does not exist. Possible causes: 1. The database is deleted; 2. The database is not created.
+
+**Description**
+
+The database does not exist. Possible causes: 1. The database has been deleted; 2. The database is not created.
+
+**Possible Causes**
+
+1. The database has been deleted, and the [retainDeviceData()](js-apis-data-relationalStore-sys.md#retaindevicedata24) API fails when called.
+2. The database is not created, and the [retainDeviceData()](js-apis-data-relationalStore-sys.md#retaindevicedata24) API fails when called.
+
+**Solution**
+
+1. Check whether the database has been deleted.
+   - Yes: Recreate the database, and then perform the related operation.
+   - No: Proceed to the next step.
+2. Check whether the database has been created.
+   - Yes: Provide the HiLog system log and contact technical support personnel for locating the issue.
+   - No: Create the database first, and then perform the related operation.
+<!--DelEnd-->
+
+<!--Del-->
+## 14800043 The Database Does Not Support This Scenario
+
+**Error Message**
+
+The database does not support this scenario. Possible causes: 1. The database type is not supported; 2. The table type is not supported; 3. This is a read-only database.
+
+**Description**
+
+The database does not support this scenario. Possible causes: 1. The database type is not supported; 2. The table type is not supported; 3. This is a read-only database.
+
+**Possible Causes**
+
+1. The database type is not supported. Calling APIs such as [retainDeviceData()](js-apis-data-relationalStore-sys.md#retaindevicedata24), [updateDistributedInfo()](js-apis-data-relationalStore-sys.md#updatedistributedinfo24), or [cleanDeviceDirtyData()](js-apis-data-relationalStore-sys.md#cleandevicedirtydata) will fail.
+2. The table type is not supported (for example, no distributed table is set up). Calling the preceding APIs will fail.
+3. The database is a read-only database. Calling the preceding APIs will fail.
+
+**Solution**
+
+1. Confirm whether the database type supports the current operation.
+   - Yes: Proceed to next step.
+   - No: Replace it with a database type that supports the current operation.
+2. Confirm whether the table type supports the current operation, for example, whether it has been set as a distributed table through [setDistributedTables()](arkts-apis-data-relationalStore-RdbStore.md#setdistributedtables).
+   - Yes: Proceed to next step.
+   - No: Set the table type as required by the API, and then perform the related operation.
+3. Confirm whether the database is opened in read-only mode.
+   - Yes: Open the database in read/write mode or replace the database, then perform the related operation.
+   - No: Provide the hilog system log and contact technical support personnel for locating the issue.
+<!--DelEnd-->
 
 ## 14800047 WAL File Size Exceeds the Default Limit
 

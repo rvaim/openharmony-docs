@@ -5,7 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=bb8be30ac20777cbedde0933e1c8687834bf89bb translatedAt=2026-09-03T03:52:35.599Z pushedAt=2026-09-07T08:19:20.497Z -->
+<!-- md-trans-meta sourceCommit=d656b37ff3480b8ae114dfc7ae60e5e6cc8ddd8f translatedAt=2026-12-07T11:49:24.786Z pushedAt=2026-12-08T02:39:07.347Z nl=1 -->
 
 **DatePicker** is a component for selecting a date through scrolling interaction. It supports switching between the Gregorian and lunar calendars, and allows you to configure the date range, selection mode, and text style. It is used in application scenarios where users need to select a date, providing a unified date selection interaction experience, improving user experience, and reducing development workload.
 
@@ -46,8 +46,8 @@ Describes the parameters of the date picker.
 
 | Name    | Type| Read Only| Optional| Description                                                        |
 | -------- | ---- | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| start    | Date | No  | Yes  | Start date of the picker. It applies to scenarios where the lower limit of selectable dates needs to be restricted, for example, only dates after a certain date are allowed to be selected. <!--RP1--><!--RP1End--><br>Default value: **Date('1970-01-01')**<br>Value range: \[Date('1900-01-31'), Date('2100-12-31')]<br>**Note:**<br>When **start** or **end** is set to a non-default value, **canLoop** does not take effect.<br>**Atomic service API:** This API can be used in atomic services since API version 11.          |
-| end      | Date | No  | Yes  | End date of the picker. It applies to scenarios where the upper limit of selectable dates needs to be restricted, for example, setting the expiration date of a validity period. <!--RP2--><!--RP2End--><br>Default value: **Date('2100-12-31')**<br>Value range: \[Date('1900-01-31'), Date('2100-12-31')]<br>**Note:**<br>When **start** or **end** is set to a non-default value, **canLoop** does not take effect.<br>**Atomic service API:** This API can be used in atomic services since API version 11.        |
+| start    | Date | No  | Yes  | Start date of the picker. It applies to scenarios where the lower limit of the selectable date needs to be restricted, for example, only dates after a certain date are allowed.<br>Default value: **Date('1970-01-01')**<br>Value range: \[Date('1900-01-31'), Date('2100-12-31')]<br>**NOTE**<br>When **start** or **end** is set to a non-default value, before API version 26.0.0, **canLoop** takes effect on all columns normally; from API version 26.0.0 to API version 26.0.1, **canLoop** does not take effect; since API version 26.1.0, **canLoop** takes effect on non-boundary columns but not on boundary columns.<br>**Atomic service API:** This API can be used in atomic services since API version 11.          |
+| end      | Date | No  | Yes  | End date of the picker. It applies to scenarios where the upper limit of the selectable date needs to be restricted, for example, setting an expiration date.<br>Default value: **Date('2100-12-31')**<br>Value range: \[Date('1900-01-31'), Date('2100-12-31')]<br>**NOTE**<br>When **start** or **end** is set to a non-default value, before API version 26.0.0, **canLoop** takes effect on all columns normally; from API version 26.0.0 to API version 26.0.1, **canLoop** does not take effect; since API version 26.1.0, **canLoop** takes effect on non-boundary columns but not on boundary columns.<br>**Atomic service API:** This API can be used in atomic services since API version 11.        |
 | selected | Date | No  | Yes  | Date of the selected item. It applies to scenarios where an initial selected date needs to be preset, for example, editing an existing record or displaying a specified date by default.<br>Default value: current system date (affected by the **start** and **end** parameters; see the abnormal situation description below for details).<br>Configurable date range of the **Date** object: \[Date('1900-01-31'), Date('2100-12-31')\]. The valid range of the **selected** parameter: it must be within the date range set by the **start** and **end** parameters.<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | mode<sup>18+</sup> | [DatePickerMode](#datepickermode18) | No  | Yes  | Date display mode. It applies to scenarios where the date display columns need to be customized, for example, only the year and month or the month and day need to be selected. If this parameter is not passed, **DatePickerMode.DATE** is used by default, and the year, month, and day columns are displayed.<br>In [DatePickerDialog](ts-methods-datepicker-dialog.md), when **showTime** of [DatePickerDialogOptions](ts-methods-datepicker-dialog.md#datepickerdialogoptions) is set to **true**, this parameter does not take effect, and the year, month, and day columns are displayed by default. This is to ensure layout rationality, because an additional time column is displayed when **showTime** is set to **true**.<br>**Note:**<br>The preceding **DatePickerDialog**-related restriction applies only to the **DatePickerDialog** component.<br>**Atomic service API:** This API can be used in atomic services since API version 18.<br>**Model restriction:** This API can be used only in the stage model. |
 
@@ -73,7 +73,7 @@ Describes the parameters of the date picker.
 | The start date is later than the current system date, and the selected date is not set.   | The start date is set to the selected date. |
 | The end date is earlier than the current system date, and the selected date is not set.   | The end date is set to the selected date. |
 | The set date is in invalid format, for example, **'1999-13-32'**.  | The default value is used. |
-| The start date or end date is earlier than the earliest date in the valid date range.   | The start date or end date is set to the default state date.|
+| The start date or end date is earlier than the earliest date in the valid date range.   | The start date or end date is set to the default start date.|
 | The start date or end date is later than the latest date in the valid date range.   | The start date or end date is set to the default end date.|
 | Both the start date and end date are earlier than the earliest date in the valid date range.| The start date and end date are set to the earliest date in the valid date range.|
 | Both the start date and end date are later than the latest date in the valid date range.| The start date and end date are set to the latest date in the valid date range.|
@@ -116,7 +116,7 @@ Sets whether to display dates in lunar calendar format.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -156,7 +156,7 @@ Sets the text style for edge items (the second item above or below the selected 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                                        |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -200,7 +200,7 @@ Sets the text style for candidate items (the first item immediately above or bel
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                                        |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -244,7 +244,7 @@ Sets the text style for the selected item.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                                        |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -333,7 +333,7 @@ Sets whether to enable cyclic scrolling.
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| isLoop  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes   | Whether to enable cyclic scrolling.<br>- **true**: enable cyclic scrolling. The year increments/decrements in a linked manner as the month scrolls cyclically, and the month increments/decrements in a linked manner as the day scrolls cyclically.<br>- **false**: disable cyclic scrolling. The year, month, and day stop scrolling when they reach the top or bottom of their respective columns, and they remain independent of each other without linked increment/decrement.<br>Default value: **true**<br>If the value of **isLoop** is undefined, the default value is used.<br>**Note:**<br>When [start](#datepickeroptions) or [end](#datepickeroptions) is set to a non-default value, **canLoop** does not take effect. This is because after a date range limit is set, cyclic scrolling may cause the date to exceed the valid range. To ensure the accuracy of date selection, the non-cyclic mode is forcibly used. |
+| isLoop  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes   | Whether to enable cyclic scrolling.<br>- **true**: Cyclic scrolling is enabled, where the year values increment or decrement with month cycling, and month values increment or decrement with day cycling.<br>- **false**: Cyclic scrolling is disabled. When the year, month, or day reaches the top or bottom of its column, scrolling stops. The year, month, and day remain independent of each other and are not incremented or decremented in linkage.<br>Default value: **true**<br>When the value of **isLoop** is **undefined**, the default value is used. |
 
 ## Events
 
@@ -367,7 +367,7 @@ Triggered when the options are completely settled at the selected position after
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description                                                        |
 | ------ | ---- | ---- | ------------------------------------------------------------ |
@@ -568,3 +568,33 @@ struct DatePickerExample {
 }
 ```
 ![datePicker](figures/DatePickerDemo4.gif)
+
+### Example 5: Setting Start and End Dates
+
+This example demonstrates how to set the **start** and **end** parameters in [DatePickerOptions](#datepickeroptions) to limit the selectable date range to between 2020-01-01 and 2030-12-31, and preset the selected date to 2024-06-15.
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct DatePickerExample {
+  private selectedDate: Date = new Date('2024-06-15');
+
+  build() {
+    Column() {
+      DatePicker({
+        // In the scenario where start or end is set to a non-default value, canLoop does not take effect before API version 26.1.0. Since API version 26.1.0, canLoop takes effect on non-boundary columns but not on boundary columns.
+        start: new Date('2020-01-01'),
+        end: new Date('2030-12-31'),
+        selected: this.selectedDate
+      })
+        .onDateChange((value: Date) => {
+          this.selectedDate = value;
+          console.info('select current date is: ' + value.toString());
+        })
+    }.width('100%')
+  }
+}
+```
+
+![datePicker](figures/DatePickerDemo5.gif)

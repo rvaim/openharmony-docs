@@ -5,8 +5,9 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:18:38.490Z pushedAt=2026-12-10T06:44:30.622Z nl=1 -->
 
-The **SymbolGlyph** component displays a preset icon symbol, which supports setting style attributes such as the color, size, thickness, rendering policy, and animation policy. It is applicable to scenarios where system icons need to be displayed in an application, such as the navigation bar icon, button icon, and status indicator icon. Compared with image resources, symbol glyphs have advantages such as small size, dynamic coloring, and support for animations.<!--RP1--><!--RP1End-->
+The **SymbolGlyph** component displays a preset icon symbol, which supports setting style attributes such as the color, size, thickness, rendering strategy, and effect strategy. It is applicable to scenarios where system icons need to be displayed in an application, such as the navigation bar icon, button icon, and status indicator icon. Compared with image resources, symbol glyphs have advantages such as small size, dynamic coloring, and support for animations.<!--RP1--><!--RP1End-->
 
 >  **NOTE**
 >
@@ -32,11 +33,11 @@ SymbolGlyph(value?: Resource)
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| value | [Resource](ts-types.md#resource)| No| Resource of the **SymbolGlyph** component, for example, **$r('sys.symbol.ohos_wifi')**. If no value is passed, the symbol is not displayed.|
+| value | [Resource](ts-types.md#resource)| No | Resource of the **SymbolGlyph** component, for example, **$r('sys.symbol.ohos_wifi')**. If no value is passed, the symbol is not displayed. |
 
 >  **NOTE**
 >
->  The resource referenced in **$r('sys.symbol.ohos_wifi')** is preset in the system. The **SymbolGlyph** component supports only the preset symbol resource names. If a non-symbol resource is referenced, an exception occurs.
+>  The resources referenced in **$r('sys.symbol.ohos_wifi')** are preset in the system. The **SymbolGlyph** component supports only the preset symbol resources. If unsupported resources are referenced, an exception occurs.
 
 ## Attributes
 
@@ -58,11 +59,11 @@ Sets the font color of the **SymbolGlyph** component.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| value  | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | Yes  | Font color of the **SymbolGlyph** component.<br> When **value** is set to **undefined**, the default color of the symbol is used. The default color follows the theme.<br>The color setting effect varies depending on the rendering policy. For details, see the enumeration description of [SymbolRenderingStrategy](#symbolrenderingstrategy11).|
+| value  | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | Yes | Font color of the **SymbolGlyph** component.<br> When **value** is set to **undefined**, the default color of the symbol is used. The default color follows the theme.<br>The color setting effect varies depending on the rendering strategy. For details, see the enumeration description of [SymbolRenderingStrategy](#symbolrenderingstrategy11). |
 
 ### fontColor
 
@@ -82,11 +83,11 @@ Sets the font color of the **SymbolGlyph** component. Compared with the [fontCol
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
-| Name| Type| Mandatory| Description |
+| Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ----- |
-| value  | Array\<[ResourceColor](ts-types.md#resourcecolor)&nbsp;\|&nbsp;[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)\>&nbsp;\|&nbsp;undefined | Yes  | Font color of the **SymbolGlyph** component. An array of the `ResourceColor` or `ColorMetrics` type can be passed.<br> When **value** is set to **undefined**, the default color of the symbol is used. The default color follows the theme.|
+| value  | Array\<[ResourceColor](ts-types.md#resourcecolor)&nbsp;\|&nbsp;[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)\>&nbsp;\|&nbsp;undefined | Yes   | Font color of the **SymbolGlyph** component.<br> When **value** is **undefined**, the default color of the symbol is used. The default color follows the theme. |
 
 ### fontSize
 
@@ -106,11 +107,11 @@ The display size of the symbol glyph is controlled by the **fontSize** setting. 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes  | Font size of the **SymbolGlyph** component.<br>Value range: [0, +∞)<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>Percentage strings are not supported.|
+| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes   | Font size of the **SymbolGlyph** component.<br>Value range: [0, +∞)<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>Percentage strings are not supported.|
 
 ### fontWeight
 
@@ -130,11 +131,11 @@ The **sys.symbol.ohos_lungs** icon does not support font weight setting.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                               |
 | ------ | ------------------------------------------------------------ | ---- | --------------------------------------------------- |
-| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;string | Yes  | Font weight of the **SymbolGlyph** component.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, strings of the number type are supported, for example, **"400"**, and **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>**NOTE**<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirement, the default value is used (only values that are multiples of 100 integers are supported).|
+| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;string | Yes   | Font weight of the **SymbolGlyph** component.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. The default value is **400**. A larger value indicates a heavier font weight. For the string type, strings of the number type are supported, for example, **"400"**, and **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>**NOTE**<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirement, the default value is used (only values that are multiples of 100 integers are supported).|
 
 ### fontWeight
 
@@ -152,10 +153,10 @@ Sets the font weight of the symbol in the **SymbolGlyph** component. You can use
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
-| value | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes| Font weight of the symbol in the **SymbolGlyph** component.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, and **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used.|
-| fontWeightConfigs | [FontWeightConfigs](ts-text-common.md#fontweightconfigs24)| No| Font weight configurations. This parameter is passed when variable font weight adjustment is required (for example, setting a fine font weight value that is not a multiple of 100, such as 220 or 660) or when the font weight needs to be automatically updated based on the device's font weight setting. The default value is inherited from [FontWeightConfigs](ts-text-common.md#fontweightconfigs24).|
+| value | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes | Font weight of the symbol of the **SymbolGlyph** component.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. The default value is **400**. A larger value indicates a heavier font weight. For the string type, only strings of the number type are supported, for example, **"400"**, as well as **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used. |
+| fontWeightConfigs | [FontWeightConfigs](ts-text-common.md#fontweightconfigs24) | No | Font weight configurations. This parameter is passed when variable font weight adjustment is required (for example, setting a fine font weight value that is not a multiple of 100, such as 220 or 660) or when the font weight needs to be automatically updated based on the device's font weight setting. The default value is inherited from [FontWeightConfigs](ts-text-common.md#fontweightconfigs24). |
 
 ### renderingStrategy
 
@@ -173,11 +174,11 @@ Sets the rendering strategy of the **SymbolGlyph** component. If this API is not
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| value  | [SymbolRenderingStrategy](#symbolrenderingstrategy11) | Yes  | Rendering strategy of the **SymbolGlyph** component.|
+| value  | [SymbolRenderingStrategy](#symbolrenderingstrategy11) | Yes   | Rendering strategy of the **SymbolGlyph** component. |
 
 The figure below shows the effects of different rendering strategies.
 
@@ -204,11 +205,11 @@ Sets the effect strategy of the **SymbolGlyph** component. If this API is not us
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| value  | [SymbolEffectStrategy](#symboleffectstrategy11) | Yes  | Effect strategy of the **SymbolGlyph** component.|
+| value  | [SymbolEffectStrategy](#symboleffectstrategy11) | Yes   | Effect strategy of the **SymbolGlyph** component.|
 
 ### symbolEffect<sup>12+</sup>
 
@@ -226,12 +227,12 @@ Sets the symbol effect and effect state for the **SymbolGlyph** component. If th
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| symbolEffect  | [SymbolEffect](#symboleffect12) | Yes  | Effect strategy of the **SymbolGlyph** component.|
-| isActive  | boolean | No  | Whether the effect is active.<br>**true**: playing. **false**: not playing.|
+| symbolEffect  | [SymbolEffect](#symboleffect12) | Yes   | Effect strategy of the **SymbolGlyph** component.|
+| isActive  | boolean | No   | Whether the effect is active.<br>**true**: playing. **false**: not playing.|
 
 ### symbolEffect<sup>12+</sup>
 
@@ -245,12 +246,12 @@ Sets the symbol effect and effect trigger for the **SymbolGlyph** component. If 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| symbolEffect | [SymbolEffect](#symboleffect12) | Yes  | Effect strategy of the **SymbolGlyph** component.|
-| triggerValue | number | No  | Value that, when changed, initiates the animation of the **SymbolGlyph** component.<br>To prevent the motion effect from triggering initially, set it to **-1**.|
+| symbolEffect | [SymbolEffect](#symboleffect12) | Yes | Effect strategy of the **SymbolGlyph** component.|
+| triggerValue | number | No   | Value that, when changed, initiates the animation of the **SymbolGlyph** component.<br>To prevent the motion effect from triggering initially, set it to **-1**.|
 
 >  **NOTE**
 >
@@ -266,11 +267,11 @@ Sets the minimum font scale factor for the **SymbolGlyph** component. This API i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| scale  |[Optional](ts-universal-attributes-custom-property.md#optionalt)\<number&nbsp;\|&nbsp;[Resource](ts-types.md#resource)>  | Yes  | Minimum font scale factor for the **SymbolGlyph** component.<br>Value range: [0, 1]<br>The value **0** results in the minimum scaling.<br>**NOTE**<br>A value less than 0 is handled as 0. Values greater than 1 are treated as **1**. Abnormal values are ineffective by default. If this parameter is not set, the minimum scale factor is not limited.  |
+| scale  |[Optional](ts-universal-attributes-custom-property.md#optionalt)\<number&nbsp;\|&nbsp;[Resource](ts-types.md#resource)>  | Yes   | Minimum font scale factor for the **SymbolGlyph** component.<br>Value range: [0, 1] <br>The value **0** results in the minimum scaling.<br>**NOTE** <br>A value less than 0 is handled as **0**. Values greater than 1 are treated as **1**. Abnormal values are ineffective by default. If this parameter is not set, the minimum scale factor is not limited.   |
 
 ### maxFontScale<sup>18+</sup>
 
@@ -282,11 +283,11 @@ Sets the maximum font scale factor for the **SymbolGlyph** component. This API i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| scale  |[Optional](ts-universal-attributes-custom-property.md#optionalt)\<number&nbsp;\|&nbsp;[Resource](ts-types.md#resource)>  | Yes  | Maximum font scale factor for the **SymbolGlyph** component.<br>Value range: [1, +∞)<br>**NOTE**<br>Values less than 1 are treated as **1**. If this parameter is not set, the maximum scale factor is not limited.|
+| scale  |[Optional](ts-universal-attributes-custom-property.md#optionalt)\<number&nbsp;\|&nbsp;[Resource](ts-types.md#resource)>  | Yes   | Maximum font scale factor for the **SymbolGlyph** component.<br>Value range: [1, +∞)<br>**NOTE** <br>Values less than 1 are treated as **1**. If this parameter is not set, the maximum scale factor is not limited. |
 
 ### shaderStyle<sup>20+</sup>
 
@@ -304,7 +305,7 @@ The shader effect can be a radial gradient ([RadialGradientStyle](../arkui-ts/ts
 
 | Name    | Type                                        | Mandatory                            | Description                              |
 | -------------- | -------------------------------------------- | ----------------------------------- | ----------------------------------- |
-| shader | Array\<[ShaderStyle](../arkui-ts/ts-text-common.md#shaderstyle20) \| undefined\> \| [ShaderStyle](../arkui-ts/ts-text-common.md#shaderstyle20) | Yes| Shader effect.<br>Input types and behavior:<br>Single **ShaderStyle** object: applies the specified effect to all layers. Array of **ShaderStyle** objects: applies the specified effect to the corresponding layer. Array of **undefined**: applies the default **SymbolGlyph** color to the corresponding layer. Layers unset retain their default color.<br> Based on the input, the system applies a radial gradient ([RadialGradientStyle](../arkui-ts/ts-text-common.md#radialgradientstyle20)), linear gradient ([LinearGradientStyle](../arkui-ts/ts-text-common.md#lineargradientstyle20)), or solid color ([ColorShaderStyle](../arkui-ts/ts-text-common.md#colorshaderstyle20)) to the **SymbolGlyph** component.<br>**NOTE**<br>Specify the center point and radius using percentages. If a non-percentage value (e.g., **10px**) is provided, it will be interpreted as 1000%.<br>You are advised to specify the radius using percentages.<br>Percentages are relative to the icon's size. The recommended value range is [0, 1).|
+| shader | Array\<[ShaderStyle](../arkui-ts/ts-text-common.md#shaderstyle20) \| undefined\> \| [ShaderStyle](../arkui-ts/ts-text-common.md#shaderstyle20) | Yes | Shader effect.<br>Input types and behavior:<br>Single **ShaderStyle** object: applies the specified effect to all layers. Array of **ShaderStyle** objects: applies the specified effect to the corresponding layer. Array of **undefined**: applies the default **SymbolGlyph** color to the corresponding layer. Layers unset retain their default color. Based on the input, the system applies a radial gradient ([RadialGradientStyle](../arkui-ts/ts-text-common.md#radialgradientstyle20)), linear gradient ([LinearGradientStyle](../arkui-ts/ts-text-common.md#lineargradientstyle20)), or solid color ([ColorShaderStyle](../arkui-ts/ts-text-common.md#colorshaderstyle20)) to the **SymbolGlyph** component.<br>**NOTE** <br>Specify the center point and radius using percentages. If a non-percentage value (e.g., **10px**) is provided, it will be interpreted as 1000%.<br>You are advised to specify the radius using percentages.<br>Percentages are relative to the icon's size. The recommended value range is [0, 1). |
 
 ### symbolShadow<sup>20+</sup>
 
@@ -322,7 +323,7 @@ Sets the shadow effect of the **SymbolGlyph** component. If this API is not used
 
 | Name| Type| Mandatory| Description |
 | ------ | ---- | ---- | ----- |
-| shadow  |[Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)>  | Yes | Shadow effect of the **SymbolGlyph** component.<br>Unit: [vp](ts-pixel-units.md#basic-pixel-units)<br>**NOTE**<br>Only the **radius**, **color**, **offsetX**, and **offsetY** attributes in **ShadowOptions** are supported. The **fill** and **type** attributes and the **ColoringStrategy** enumeration in **color** are not supported.|
+| shadow  |[Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)>  | Yes  | Shadow effect of the **SymbolGlyph** component.<br>Unit: [vp](ts-pixel-units.md#basic-pixel-units)<br>**NOTE**<br>Only the **radius**, **color**, **offsetX**, and **offsetY** attributes in **ShadowOptions** are supported. The **fill** and **type** attributes and the **ColoringStrategy** enumeration in **color** are not supported.|
 
 ## ScaleSymbolEffect<sup>12+</sup>
 
@@ -338,8 +339,8 @@ Inherits from **SymbolEffect**.
 
 | Name| Type| Read-Only| Optional| Description |
 | ---- | ---- | ---- | ---- | ---- |
-| scope     | [EffectScope](#effectscope12)  |  No  | Yes| Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**   |
-| direction | [EffectDirection](#effectdirection12) |  No  | Yes| Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN**|
+| scope     | [EffectScope](#effectscope12)  |  No   | Yes | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**    |
+| direction | [EffectDirection](#effectdirection12) |  No   | Yes | Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN** |
 
 ### constructor<sup>12+</sup>
 
@@ -357,8 +358,8 @@ A constructor used to create a **ScaleSymbolEffect** instance, which comes with 
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| scope     | [EffectScope](#effectscope12)         | No  | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**|
-| direction | [EffectDirection](#effectdirection12) | No  | Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN**|
+| scope     | [EffectScope](#effectscope12)         | No   | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER** |
+| direction | [EffectDirection](#effectdirection12) | No   | Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN** |
 
 ## HierarchicalSymbolEffect<sup>12+</sup>
 
@@ -374,7 +375,7 @@ Inherits from **SymbolEffect**.
 
 | Name| Type| Read-Only| Optional| Description |
 | ---- | ---- | ---- | ---- | ---- |
-| fillStyle | [EffectFillStyle](#effectfillstyle12) | No  | Yes| Effect fill style.<br>Default value: **EffectFillStyle.CUMULATIVE**|
+| fillStyle | [EffectFillStyle](#effectfillstyle12) | No | Yes | Effect fill style.<br>Default value: **EffectFillStyle.CUMULATIVE** |
 
 ### constructor<sup>12+</sup>
 
@@ -392,7 +393,7 @@ A constructor used to create a **HierarchicalSymbolEffect** instance, which come
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| fillStyle | [EffectFillStyle](#effectfillstyle12) | No  | Effect fill style. For details about the enumerated values and their description, see the description of **EffectFillStyle**.<br>Default value: **EffectFillStyle.CUMULATIVE**|
+| fillStyle | [EffectFillStyle](#effectfillstyle12) | No   | Effect fill style. For details about the enumerated values and their description, see the description of **EffectFillStyle**.<br>Default value: **EffectFillStyle.CUMULATIVE** |
 
 ## AppearSymbolEffect<sup>12+</sup>
 
@@ -408,7 +409,7 @@ Inherits from **SymbolEffect**.
 
 | Name| Type| Read-Only| Optional| Description |
 | ---- | ---- | ---- | ---- | ---- |
-| scope | [EffectScope](#effectscope12) | No  | Yes| Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**|
+| scope | [EffectScope](#effectscope12) | No | Yes | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER** |
 
 ### constructor<sup>12+</sup>
 
@@ -426,7 +427,7 @@ A constructor used to create an **AppearSymbolEffect** instance, which comes wit
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| scope  | [EffectScope](#effectscope12) | No  | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**|
+| scope  | [EffectScope](#effectscope12) | No   | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER** |
 
 ## DisappearSymbolEffect<sup>12+</sup>
 
@@ -442,7 +443,7 @@ Inherits from **SymbolEffect**.
 
 | Name| Type| Read-Only| Optional| Description |
 | ---- | ---- | ---- | ---- | ---- |
-| scope | [EffectScope](#effectscope12) | No  | Yes| Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**|
+| scope | [EffectScope](#effectscope12) | No | Yes | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER** |
 
 ### constructor<sup>12+</sup>
 
@@ -460,7 +461,7 @@ A constructor used to create a **DisappearSymbolEffect** instance, which comes w
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| scope  | [EffectScope](#effectscope12) | No  | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**|
+| scope  | [EffectScope](#effectscope12) | No   | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER** |
 
 ## BounceSymbolEffect<sup>12+</sup>
 
@@ -476,8 +477,8 @@ Inherits from **SymbolEffect**.
 
 | Name| Type| Read-Only| Optional| Description |
 | ---- | ---- | ---- | ---- | ---- |
-| scope     | [EffectScope](#effectscope12)         | No  | Yes| Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**   |
-| direction | [EffectDirection](#effectdirection12) | No  | Yes| Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN**|
+| scope     | [EffectScope](#effectscope12)         | No   | Yes | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**    |
+| direction | [EffectDirection](#effectdirection12) | No   | Yes | Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN** |
 
 ### constructor<sup>12+</sup>
 
@@ -495,8 +496,8 @@ A constructor used to create a **BounceSymbolEffect** instance, which comes with
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| scope     | [EffectScope](#effectscope12)         | No  | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**   |
-| direction | [EffectDirection](#effectdirection12) | No  | Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN**|
+| scope     | [EffectScope](#effectscope12)         | No   | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**    |
+| direction | [EffectDirection](#effectdirection12) | No   | Effect direction. For details about the enumerated values and their description, see the description of **EffectDirection**.<br>Default value: **EffectDirection.DOWN** |
 
 ## ReplaceSymbolEffect<sup>12+</sup>
 
@@ -512,8 +513,8 @@ Inherits from **SymbolEffect**.
 
 | Name| Type| Read-Only| Optional| Description |
 | ---- | ---- | ---- | ---- | ---- |
-| scope | [EffectScope](#effectscope12) | No  | Yes| Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**<br>**Widget capability**: This API can be used in ArkTS widgets since API version 12.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| replaceType<sup>20+</sup>  | [ReplaceEffectType](#replaceeffecttype20) | No  | Yes| Replacement effect type. For details about the enumerated values and their description, see the description of **ReplaceEffectType**.<br>Default value: **ReplaceEffectType.SEQUENTIAL**<br>**Widget capability**: This API can be used in ArkTS widgets since API version 20.<br>**Atomic service API**: This API can be used in atomic services since API version 20.|
+| scope | [EffectScope](#effectscope12) | No   | Yes | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**<br>**Widget capability**: This API can be used in ArkTS widgets since API version 12.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| replaceType<sup>20+</sup>  | [ReplaceEffectType](#replaceeffecttype20) | No   | Yes | Replacement effect type. For details about the enumerated values and their description, see the description of **ReplaceEffectType**.<br>Default value: **ReplaceEffectType.SEQUENTIAL**<br>**Widget capability**: This API can be used in ArkTS widgets since API version 20.<br>**Atomic service API**: This API can be used in atomic services since API version 20. |
 
 ### constructor<sup>12+</sup>
 
@@ -531,7 +532,7 @@ A constructor used to create a **ReplaceSymbolEffect** instance, which comes wit
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| scope  | [EffectScope](#effectscope12) | No  | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER**|
+| scope  | [EffectScope](#effectscope12) | No   | Effect scope. For details about the enumerated values and their description, see the description of **EffectScope**.<br>Default value: **EffectScope.LAYER** |
 
 ### constructor<sup>20+</sup>
 
@@ -549,8 +550,8 @@ A constructor used to create a **ReplaceSymbolEffect** instance, which comes wit
 
 | Name| Type| Mandatory| Description |
 | ---- | ---- | ---- | ---- |
-| scope  | [EffectScope](#effectscope12) | No  | Effect scope.<br>Default value: **EffectScope.LAYER**|
-| replaceType  | [ReplaceEffectType](#replaceeffecttype20) | No  | Replacement effect type.<br>Default value: **ReplaceEffectType.SEQUENTIAL**|
+| scope  | [EffectScope](#effectscope12) | No   | Effect scope.<br>Default value: **EffectScope.LAYER** |
+| replaceType  | [ReplaceEffectType](#replaceeffecttype20) | No   | Replacement effect type.<br>Default value: **ReplaceEffectType.SEQUENTIAL** |
 
 ## SymbolEffectStrategy<sup>11+</sup>
 
@@ -580,9 +581,9 @@ Enumerates the rendering modes.
 
 | Name    | Value| Description                         |
 | ------ | --- | ----------------------------- |
-| SINGLE  | 0 | Single-color mode (default value).<br> The default color is black.<br> You can set one or multiple colors, but only the first color will be applied.|
+| SINGLE  | 0 | Single-color mode (default value).<br> The default color is black.<br> You can set one or multiple colors, but only the first color will be applied. |
 | MULTIPLE_COLOR  | 1 | Multi-color mode.<br> A maximum of three colors can be set. If only one color is set, it updates the color of the first layer, leaving other colors at their default values.<br> The sequence of color settings matches the layering order of the symbol; any colors beyond the number of symbol layers will not take effect.|
-|  MULTIPLE_OPACITY   | 2 | Layered mode.<br> The default color is black. You can set one or multiple colors, but only the first color will be applied.<br>Opacity is not related to layers. For a common symbol, the default transparency of the first layer is 100%, the second layer is 50%, and the third layer is 20%. If the specified color includes transparency, the specified transparency is combined with the default transparency of each layer.|
+|  MULTIPLE_OPACITY   | 2 | Layered mode.<br> The default color is black. You can set one or multiple colors, but only the first color will be applied.<br>Opacity is related to layers. For a common symbol, the default transparency of the first layer is 100%, the second layer is 50%, and the third layer is 20%. If the specified color includes transparency, the specified transparency is combined with the default transparency of each layer. |
 
 ## SymbolEffect<sup>12+</sup>
 
@@ -798,7 +799,7 @@ struct Index {
           SymbolGlyph(this.replaceFlag ? $r('sys.symbol.checkmark_circle') : $r('sys.symbol.repeat_1'))
             .fontSize(96)
             .symbolEffect(new ReplaceSymbolEffect(EffectScope.WHOLE), this.triggerValueReplace)
-          Button('trigger')
+          Button('Trigger')
             .onClick(() => {
               this.replaceFlag = !this.replaceFlag;
               this.triggerValueReplace = this.triggerValueReplace + 1;
@@ -814,7 +815,7 @@ struct Index {
             .fontSize(96)
             .renderingStrategy(this.renderMode)
             .symbolEffect(new ReplaceSymbolEffect(EffectScope.LAYER, ReplaceEffectType.SLASH_OVERLAY), this.triggerValueReplace1)
-          Button('trigger')
+          Button('Trigger')
             .onClick(() => {
               this.replaceFlag1 = !this.replaceFlag1;
               this.triggerValueReplace1 = this.triggerValueReplace1 + 1;
@@ -826,7 +827,7 @@ struct Index {
           SymbolGlyph(this.replaceFlag2 ? $r('sys.symbol.checkmark_circle') : $r('sys.symbol.repeat_1'))
             .fontSize(96)
             .symbolEffect(new ReplaceSymbolEffect(EffectScope.WHOLE, ReplaceEffectType.CROSS_FADE), this.triggerValueReplace2)
-          Button('trigger')
+          Button('Trigger')
             .onClick(() => {
               this.replaceFlag2 = !this.replaceFlag2;
               this.triggerValueReplace2 = this.triggerValueReplace2 + 1;

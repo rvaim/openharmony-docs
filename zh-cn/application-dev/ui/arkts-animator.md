@@ -1,4 +1,4 @@
-# 帧动画（ohos.animator）
+# 帧动画 (ohos.animator)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hehongyang3-->

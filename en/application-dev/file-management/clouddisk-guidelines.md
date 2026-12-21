@@ -5,18 +5,19 @@
 <!--Designer: @wangyanyue-->
 <!--Tester: @zsyztt-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=e4dec04fa8e8c0a22d3f9bd967b695e5ca3e7425 translatedAt=2026-10-29T10:30:53.763Z pushedAt=2026-10-29T10:30:53.763Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ed547f20bfdb9f28c5265849a007749d859c8dc translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
 The cloud disk service foundation provides efficient and secure file management capabilities for managing and querying the status of cloud disk sync roots and their subdirectories, and listening for changes. These APIs are provided by the CloudDisk module. For details, see [oh_cloud_disk_manager.h](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md).
 
-This development guide covers the following four aspects, which have layered dependencies on one another:
+This development guide covers the following five aspects, which have layered dependencies on one another:
 
-- [Sync Root Management](#sync-root-management): registers/unregisters and activates/deactivates sync roots. This is a prerequisite for the other three capabilities.
+- [Sync Root Management](#sync-root-management): registers/unregisters and activates/deactivates sync roots. This is a prerequisite for all other capabilities.
 - [File Change Perception and Sync Status Management](#file-change-perception-and-sync-status-management): listens for file changes under a sync root, queries historical operation records, and manages file sync status. These capabilities require a registered sync root.
 - [Placeholder File Operation](#placeholder-file-operation): creates, updates, and identifies placeholder files under the sync root, and queries the hydration status and reads/writes custom information. Placeholder files are the objects of hydration/dehydration operations, and this capability depends on a registered sync root.
 - [On-Demand Hydration and Dehydration](#on-demand-hydration-and-dehydration): triggers hydration/dehydration after registering the callback table. This depends on created placeholder files and a registered sync root.
+- [Placeholder Metadata Consistency](#placeholder-metadata-consistency): describes the effects of a mismatch between the preset placeholder size and the actual cloud file size, and the requirements for setting and correcting the size. This capability depends on created placeholder files.
 
 ## Constraints
 
@@ -27,7 +28,7 @@ To use the APIs related to the cloud disk service foundation capabilities, ensur
 The IDE and SDK version requirements vary for different cloud disk service foundation capabilities. Select the version based on the capabilities you actually use:
 
 - [Sync Root Management](#sync-root-management) and [File Change Perception and Sync Status Management](#file-change-perception-and-sync-status-management): DevEco Studio 6.0.0 Release or later, and SDK API version 21 or later.
-- [Placeholder File Operation](#placeholder-file-operation) and [On-Demand Hydration and Dehydration](#on-demand-hydration-and-dehydration): DevEco Studio 26.0.0 Release or later, and SDK API version 26.0.1 or later.
+- [Placeholder File Operation](#placeholder-file-operation), [On-Demand Hydration and Dehydration](#on-demand-hydration-and-dehydration), and [Placeholder Metadata Consistency](#placeholder-metadata-consistency): DevEco Studio 26.0.0 Release or later, and SDK API version 26.0.1 or later.
 
 To use all capabilities of the cloud disk service foundation, use DevEco Studio 26.0.0 Release and above, with SDK API version 26.0.1 and above. IDE download address: [DevEco Studio official website](https://developer.huawei.com/consumer/en/deveco-studio/).
 
@@ -224,6 +225,10 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
 At application startup or when the configuration page needs to display all currently registered sync roots, or to determine whether the registration limit has been reached, you can call **OH_CloudDisk_GetSyncFolders()** to query the list of all registered sync roots.
 
+> **NOTE**
+>
+> The cloud disk service allocates the returned sync root array and its strings. When you are done, call `delete[]` on `path.value` and `displayNameInfo.customAlias` for each element, then call `delete[]` on the array itself. Free the returned array pointer even if the count is 0.
+
 <!-- @[get_sync_folders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
@@ -238,20 +243,28 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     } else {
         LOGI("OH_CloudDisk_GetSyncFolders success, count: %{public}zu.", count);
     }
-    if (ret != CLOUD_DISK_OK || count == 0) {
-        // Return an empty array when there is no sync root, to avoid complicating the null-check logic on the JS side.
+    if (ret != CLOUD_DISK_OK) {
+        // If the query fails, the API does not allocate memory and the output pointer remains nullptr. There is nothing to free.
         napi_value emptyArray;
         napi_create_array_with_length(env, 0, &emptyArray);
         return emptyArray;
     }
 
-    // Create a JS array and convert each C struct into a JS object, then add it to the array.
+    // Create a JS array and insert an object for each C struct. A count of 0 produces an empty array.
     napi_value jsArray;
     napi_create_array_with_length(env, count, &jsArray);
     for (size_t i = 0; i < count; i++) {
         napi_value syncFolderValue = ParseNapiSyncFolder(env, &syncFolders[i]);
         napi_set_element(env, jsArray, i, syncFolderValue);
     }
+
+    // Free the memory allocated by the cloud disk service. Free each element's strings first, then free the array.
+    // A count of 0 still produces a zero-length array. Free it with delete[] as well.
+    for (size_t i = 0; i < count; i++) {
+        delete[] syncFolders[i].path.value;
+        delete[] syncFolders[i].displayNameInfo.customAlias;
+    }
+    delete[] syncFolders;
     return jsArray;
 }
 ```
@@ -316,6 +329,10 @@ File change detection under a sync root helps cloud disk provider applications s
 
 To detect file additions, deletions, and modifications under a sync root in real time and drive application synchronization, call **OH_CloudDisk_RegisterSyncFolderChanges()** to register a listener. After registration, callbacks notify the application of file changes in real time.<br>
 
+> **NOTE**
+>
+> The cloud disk service allocates the callback data (`syncFolderPath.value`, the `changeDatas` array, and its strings) and does not reclaim it after the callback returns. Free the strings and array with `delete[]` in the callback after you finish using them. In contrast, `reqHead` and `reqContext` in the [on-demand hydration and dehydration callbacks](#on-demand-hydration-and-dehydration) are borrowed pointers. They become invalid when the callback returns and must not be freed.
+
 1. **OnChangeDataCallback()** is the listening callback function.
 
    <!-- @[on_change_data_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
@@ -337,6 +354,17 @@ To detect file additions, deletions, and modifications under a sync root in real
            std::string msg = "CloudDiskChange";
            napi_call_threadsafe_function(g_tsFn, new std::string(msg), napi_tsfn_blocking);
        }
+
+       // The cloud disk service allocates the callback data and does not reclaim it. Free it in the callback when you are done:
+       // 1. Free the strings in each change. 2. Free the change array. 3. Free the sync root path string.
+       // Remove const from the array parameter before freeing it. Using delete[] on a null pointer is safe.
+       for (size_t i = 0; i < length; ++i) {
+           delete[] changeDatas[i].fileId.value;
+           delete[] changeDatas[i].parentFileId.value;
+           delete[] changeDatas[i].relativePathInfo.value;
+       }
+       delete[] const_cast<CloudDisk_ChangeData*>(changeDatas);
+       delete[] syncFolderPath.value;
    }
    ```
 2. **OH_CloudDisk_RegisterSyncFolderChanges()** registers a change listener for the sync root.
@@ -414,6 +442,8 @@ When the application needs to pull changes missed while offline at application s
 > **NOTE**
 >
 > A maximum of 100 records can be queried per request.
+>
+> The API allocates `CloudDisk_ChangesResult` with `malloc` and the `fileId`, `parentFileId`, and `relativePathInfo` strings of each change with `new[]`. When you are done, call `delete[]` on each of those strings, then call `free()` on the result.
 
 <!-- @[get_sync_folder_changes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -453,7 +483,17 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
         return nullVal;
     }
     // Convert the C struct to a JS object (ChangesResult) and return it.
-    return ParseNapiChangesResult(env, changesResult);
+    napi_value jsResult = ParseNapiChangesResult(env, changesResult);
+
+    // Free the memory allocated by the cloud disk service. First free the strings in each change, which were allocated with new[].
+    // Then free CloudDisk_ChangesResult itself with free because it was allocated with malloc.
+    for (size_t i = 0; i < changesResult->bufferLength; ++i) {
+        delete[] changesResult->changeDatas[i].fileId.value;
+        delete[] changesResult->changeDatas[i].parentFileId.value;
+        delete[] changesResult->changeDatas[i].relativePathInfo.value;
+    }
+    free(changesResult);
+    return jsResult;
 }
 ```
 
@@ -464,16 +504,51 @@ After completing the upload or download sync of a file, you can call the **OH_Cl
 > **NOTE**
 >
 > A maximum of 100 file paths can be passed per request.
+>
+> The cloud disk service allocates the `failedLists` array and its path strings. When you are done, call `delete[]` on `pathInfo.value` for each element, then call `delete[]` on the array. If no updates fail, the API returns `nullptr` and there is nothing to free.
 
 <!-- @[set_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// Print the path and error for each file whose update failed.
+static void LogFailedLists(const CloudDisk_FailedList* failedLists, size_t failedCount)
+{
+    if (failedCount == 0 || failedLists == nullptr) {
+        return;
+    }
+    for (size_t i = 0; i < failedCount; i++) {
+        LOGE("  failed[%{public}zu]: path=%{public}s, reason=%{public}d.",
+             i, failedLists[i].pathInfo.value ? failedLists[i].pathInfo.value : "(null)",
+             failedLists[i].errorReason);
+    }
+}
+
+// Free the NAPI-side input array, the failure list returned by the cloud disk service, and the input path strings.
+static void ReleaseSetFileSyncStatesMemory(CloudDisk_FileSyncState* fileSyncStates, size_t arraySize,
+                                           CloudDisk_FailedList* failedLists, size_t failedCount, char* path)
+{
+    // Free the memory allocated during conversion.
+    if (fileSyncStates != nullptr) {
+        for (size_t i = 0; i < arraySize; i++) {
+            free(fileSyncStates[i].filePathInfo.value);
+        }
+        free(fileSyncStates);
+    }
+    // Free the failure list returned by the cloud disk service. Free each element's path string first, then free the array.
+    if (failedLists != nullptr) {
+        for (size_t i = 0; i < failedCount; i++) {
+            delete[] failedLists[i].pathInfo.value;
+        }
+        delete[] failedLists;
+    }
+    delete[] path;
+}
+
 static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 {
     size_t argc = 3;
     napi_value args[3] = {nullptr};
     GetArgs(env, info, argc, args);
-
     // Define the parameter indexes of SetFileSyncStates.
     enum ArgIndex {
         ARG_SYNC_PATH = 0,
@@ -490,12 +565,10 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
         return result;
     }
     uint64_t length = static_cast<uint64_t>(GetNumberParam(env, args[ARG_LENGTH]));
-
     // Convert the JS array to a C struct array (memory is allocated internally and must be freed after use).
     CloudDisk_FileSyncState* fileSyncStates = nullptr;
     size_t arraySize = 0;
     ConvertToFileSyncStates(env, args[ARG_STATE_ARRAY], &fileSyncStates, &arraySize);
-
     // Set the sync status in batches. Failed items are written to failedLists (path + failure reason).
     CloudDisk_FailedList* failedLists = nullptr;
     size_t failedCount = 0;
@@ -511,22 +584,9 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
     }
 
     // Print the failed items (path + error reason) for troubleshooting.
-    if (failedCount != 0 && failedLists) {
-        for (size_t i = 0; i < failedCount; i++) {
-            LOGE("  failed[%{public}zu]: path=%{public}s, reason=%{public}d.",
-                 i, failedLists[i].pathInfo.value ? failedLists[i].pathInfo.value : "(null)",
-                 failedLists[i].errorReason);
-        }
-    }
-
-    // Free the memory allocated during conversion.
-    if (fileSyncStates) {
-        for (size_t i = 0; i < arraySize; i++) {
-            free(fileSyncStates[i].filePathInfo.value);
-        }
-        free(fileSyncStates);
-    }
-    delete[] path;
+    LogFailedLists(failedLists, failedCount);
+    // Free the converted input array, the returned failure list, and the input path strings.
+    ReleaseSetFileSyncStatesMemory(fileSyncStates, arraySize, failedLists, failedCount, path);
 
     napi_value val;
     napi_create_int32(env, ret, &val);
@@ -541,16 +601,37 @@ When you need to query the current sync status of files under a sync root (for e
 > **NOTE**
 >
 > A maximum of 100 files can be queried per request.
+>
+> The cloud disk service allocates the `resultLists` array and its path strings. When you are done, call `delete[]` on `pathInfo.value` for each element, then call `delete[]` on the array. If the query returns no results, the API returns `nullptr` and there is nothing to free.
 
 <!-- @[get_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// Free the NAPI-side input array and the results returned by the cloud disk service.
+static void ReleaseGetFileSyncStatesMemory(CloudDisk_PathInfo* paths, size_t arraySize,
+                                           CloudDisk_ResultList* resultLists, size_t resultCount)
+{
+    // Release the memory allocated during conversion.
+    if (paths != nullptr) {
+        for (size_t i = 0; i < arraySize; i++) {
+            free(paths[i].value);
+        }
+        free(paths);
+    }
+    // Free the results returned by the cloud disk service. Free each element's path string first, then free the array.
+    if (resultLists != nullptr) {
+        for (size_t i = 0; i < resultCount; i++) {
+            delete[] resultLists[i].pathInfo.value;
+        }
+        delete[] resultLists;
+    }
+}
+
 static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 {
     size_t argc = 3;
     napi_value args[3] = {nullptr};
     GetArgs(env, info, argc, args);
-
     // Define the parameter indexes for GetFileSyncStates.
     enum ArgIndex {
         ARG_SYNC_PATH = 0,
@@ -567,12 +648,10 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         return nullVal;
     }
     uint64_t length = static_cast<uint64_t>(GetNumberParam(env, args[ARG_LENGTH]));
-
     // Convert the JS path array to a C struct array (memory is allocated internally and must be released after use).
     CloudDisk_PathInfo* paths = nullptr;
     size_t arraySize = 0;
     ConvertToPathInfos(env, args[ARG_PATH_ARRAY], &paths, &arraySize);
-
     // Query in batches and return the status result list for each file.
     CloudDisk_ResultList* resultLists = nullptr;
     size_t resultCount = 0;
@@ -602,14 +681,8 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         napi_value resultValue = ParseNapiResultList(env, &resultLists[i]);
         napi_set_element(env, jsArray, i, resultValue);
     }
-
-    // Release the memory allocated during conversion.
-    if (paths) {
-        for (size_t i = 0; i < arraySize; i++) {
-            free(paths[i].value);
-        }
-        free(paths);
-    }
+    // Free the query results and the converted input array.
+    ReleaseGetFileSyncStatesMemory(paths, arraySize, resultLists, resultCount);
 
     return jsArray;
 }
@@ -636,7 +709,7 @@ Cloud files are mapped to local placeholders that store only metadata, without w
 
 **Creating a Placeholder File**
 
-Call **OH_CloudDisk_CreatePlaceholder()** to create a local placeholder file representing actual cloud data so that cloud files can be browsed on the device. A sync root must already be registered. The placeholder is the target of subsequent hydration and dehydration operations. You can optionally pass custom information, such as a cloud file identifier, in **customInfo**. Pass **NULL** to omit it. Use **OH_CloudDisk_GetPlaceholderCustomInfo()** to read the information later.
+Call **OH_CloudDisk_CreatePlaceholder()** to create a local placeholder file representing actual cloud data so that cloud files can be browsed on the device. A sync root must already be registered. The placeholder is the target of subsequent hydration and dehydration operations. You can optionally pass custom information, such as a cloud file identifier, in **customInfo**. Pass **NULL** to omit it. Use **OH_CloudDisk_GetPlaceholderCustomInfo()** to read the information later. When creating a placeholder, set **logicalSize** (the preset placeholder size) to the actual cloud file size to prevent an incorrect file size after hydration due to a size mismatch. For details, see [Placeholder Metadata Consistency](#placeholder-metadata-consistency).
 
 <!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1270,7 +1343,21 @@ After receiving a hydration data retrieval request in the callback, the applicat
 
 > **NOTE**
 >
-> When data is transferred in multiple parts, call the API repeatedly until fetchDataRsp.isComplete is true.
+> - When data is transferred in multiple parts, call the API repeatedly until fetchDataRsp.isComplete is true.
+> - The total amount of data to hydrate is determined by **fetchDataRsp.totalSize** provided in the first **OH_CloudDisk_Execute()** call. The **totalSize** provided in subsequent responses must match the first value. Otherwise, **CLOUD_DISK_INVALID_ARG** is returned.
+> - The placeholder's **logicalSize** is the preset size specified when the placeholder is created. It does not control the total amount of data to hydrate. A mismatch between this preset size and the provided **totalSize** may result in an incorrect file size after hydration. For details, see [Placeholder Metadata Consistency](#placeholder-metadata-consistency).
+> - The system does not guarantee that the actual amount of data in the local file after hydration matches the preset placeholder size (**logicalSize**). The application must promptly call **OH_CloudDisk_UpdatePlaceholder()** to update the placeholder metadata to match the actual cloud file size. For details, see [Placeholder Metadata Consistency](#placeholder-metadata-consistency).
+
+Before calling **OH_CloudDisk_Execute()** to return data, note the following cloud disk service foundation limits on placeholders and hydration tasks:
+
+| Constraint | Limit/Rule | Result |
+| -------- | -------- | -------- |
+| Maximum placeholder logicalSize | The theoretical maximum value of int64 (9223372036854775807 bytes). In practice, set it to the actual cloud file size. | Creating or updating a placeholder that exceeds this limit returns OH_CLOUD_DISK_FILE_TOO_LARGE. |
+| Maximum data chunk size per Execute call | 128 KiB | The response is rejected, and CLOUD_DISK_INVALID_ARG is returned. |
+| Maximum concurrent hydration tasks per application (in the hydrating state) | 5 | Additional tasks are queued without an error. Their data retrieval callbacks are delivered later. |
+| Hydration task idle timeout | 5 minutes, measured from the last successful data response and reset by each Execute response. Queued tasks are excluded. | The task is canceled, and a data retrieval cancellation request is delivered through the callback table. |
+
+The following example shows the core process for returning data through **OH_CloudDisk_Execute()**. It is simplified and does not demonstrate chunked responses. In practice, each response must not exceed 128 KiB. Split larger data into chunks and call Execute multiple times, setting **fetchDataRsp.isComplete** to **true** for the last chunk.
 
 <!-- @[execute](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1432,4 +1519,60 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
     napi_create_int32(env, ret, &result);
     return result;
 }
+```
+
+## Placeholder Metadata Consistency
+
+A placeholder's **logicalSize** is the preset size specified when the application creates the placeholder to represent the actual cloud file size. This section describes the effects of a mismatch between the preset placeholder size and the actual cloud file size, and the requirements for setting and correcting the size in the application. It depends on the placeholder creation and update capabilities described in [Placeholder File Operation](#placeholder-file-operation).
+
+### Effects of a Mismatch Between the Preset Placeholder Size and the Actual Cloud File Size
+
+- The preset placeholder size (**logicalSize**) is smaller than the actual cloud file size: hydration expands the file to the actual data size. The hydration progress percentage, the file size displayed in File Manager, and the file size recorded locally by the application are inconsistent. The application can no longer use the preset size to verify file data consistency.
+- The preset placeholder size (**logicalSize**) is larger than the actual cloud file size: after hydration, the local file is larger than the actual amount of data, with no actual data in the trailing region. Reading, copying, or uploading the entire file based on its local size treats the trailing region as real data. Writing actual data to that region also consumes additional disk space, increasing disk usage and data traffic.
+
+### Code Example
+
+- When creating a placeholder, set **logicalSize** to the actual cloud file size. If the cloud file size is unknown, obtain the actual size from the cloud metadata maintained by the application before creating the placeholder. Avoid creating placeholders for files of unknown size.
+- When the cloud file size changes, first call **OH_CloudDisk_GetPlaceholderState()** to verify that the target is a placeholder file. Then call **OH_CloudDisk_UpdatePlaceholder()** to reset the placeholder using the latest cloud metadata. Resetting clears locally hydrated data and returns the placeholder to the unhydrated state. If a hydration task exists, **OH_CLOUD_DISK_HYDRATE_IN_PROGRESS** is returned. Retry later or cancel hydration before retrying. See the sample code below.
+- Do not use the local file size to determine the actual amount of file data. An unhydrated placeholder has a local file size equal to its preset size but contains no local data. Use the cloud file size recorded by the application instead.
+
+The following example resets a placeholder after the cloud file size changes. It comes from the placeholder metadata update module in the CloudDisk sample, where **cloudDisk** is the project's ETS wrapper for the C APIs.
+
+<!-- @[update_on_cloud_size_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+Button($r('app.string.update_on_cloud_size_change_btn'))
+  .id('updateOnCloudSizeChangeBtn')
+  .onClick(() => {
+    // Step 1: Query the placeholder hydration state to verify that the target is a placeholder file.
+    // (Placeholder metadata cannot be updated for a non-placeholder file.)
+    let stateRet: PlaceholderStateResult = cloudDisk.getPlaceholderState(
+      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath);
+    if (stateRet.code !== 0) {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + stateRet.code.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(stateRet.code), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+      return;
+    }
+    if (stateRet.state === 0) {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: $r('app.string.not_placeholder'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+      return;
+    }
+    // Step 2: Use the latest cloud metadata (size and timestamps are obtained from cloud metadata;
+    // input parameters simulate them here. Input validation is simplified; validate input in production).
+    // Update the placeholder: clear locally hydrated data and return the placeholder to the unhydrated state.
+    // If a hydration task exists, OH_CLOUD_DISK_HYDRATE_IN_PROGRESS is returned. Retry later or cancel hydration before retrying.
+    // After the reset, call OH_CloudDisk_HydratePlaceholder() to trigger hydration again.
+    // On receiving the hydration data retrieval callback, call OH_CloudDisk_Execute() to return the latest cloud data and complete rehydration.
+    let ret: number = cloudDisk.updatePlaceholder(
+      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath,
+      parseInt(this.updateOnCloudSizeChangeAtimeMs) || 0,
+      parseInt(this.updateOnCloudSizeChangeMtimeMs) || 0,
+      parseInt(this.updateOnCloudSizeChangeSize) || 0
+    );
+    if (ret === 0) {
+      // Reset succeeded: the placeholder is unhydrated and local data is cleared. Display the target state after the reset.
+      this.promptAction.showDialog({ title: $r('app.string.update_success'), message: $r('app.string.state_unhydrated'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+    } else {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + ret.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(ret), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+    }
+  })
 ```

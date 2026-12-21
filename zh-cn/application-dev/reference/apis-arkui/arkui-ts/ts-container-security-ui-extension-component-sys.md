@@ -15,6 +15,8 @@ SecurityUIExtensionComponent用于支持在本页面内嵌入其他应用提供�
 > - 本模块接口为系统接口。
 >
 > - 本模块接口仅可在Stage模型下使用。
+>
+> - SecurityUIExtensionComponent不支持在UIExtensionAbility中嵌套拉起使用。
 
 **起始版本：** 26.0.0
 
@@ -474,14 +476,14 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
   import { UIExtensionContentSession } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   
-  let storage = LocalStorage.getShared();
   AppStorage.setOrCreate('message', 'UIExtensionAbility');
   
-  @Entry(storage)
+  @Entry
   @Component
   struct SecurityExtension {
     @StorageLink('message') storageLink: string = '';
-    private session: UIExtensionContentSession | undefined = storage.get<UIExtensionContentSession>('session');
+    storage = this.getUIContext().getSharedLocalStorage();
+    private session: UIExtensionContentSession | undefined = this.storage?.get<UIExtensionContentSession>('session');
   
     build() {
       Scroll() {
@@ -515,7 +517,7 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
               if (this.session != undefined) {
                 this.session.terminateSelf();
               }
-              storage.clear();
+              this.storage?.clear();
             })
   
           Button('terminate with result')
@@ -534,9 +536,9 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
                   }
                 });
               }
-              storage.clear();
+              this.storage?.clear();
             })
-
+  
           Button('setReceiveDataCallback')
             .fontSize(12)
             .width('80%')

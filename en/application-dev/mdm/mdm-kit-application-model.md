@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=83d6beb8f3cf1e754bb3202a677b6894be2473ec translatedAt=2026-10-30T03:21:54.371Z pushedAt=2026-10-30T03:21:54.371Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 
@@ -78,6 +78,3 @@ MDM management APIs verify access permissions through [ACL authorization](../sec
 **Figure 6** EDM verification logic
 
 ![permission_check](./figures/permission_check.png)
-
-
-

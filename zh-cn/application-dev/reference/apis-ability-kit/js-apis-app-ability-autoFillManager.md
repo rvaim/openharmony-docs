@@ -85,7 +85,7 @@ onSuccess(): void
 
 **示例：**
 
-参见[autoFillManager.requestAutoSave](#autofillmanagerrequestautosave)。
+参见[autoFillManager.requestAutoSave()](#autofillmanagerrequestautosave)。
 
 ### onFailure
 
@@ -101,7 +101,7 @@ onFailure(): void
 
 **示例：**
 
-参见[autoFillManager.requestAutoSave](#autofillmanagerrequestautosave)。
+参见[autoFillManager.requestAutoSave()](#autofillmanagerrequestautosave)。
 
 ## AutoFillCallback
 
@@ -122,11 +122,11 @@ onFailure(): void
 
 **示例：**
 
-参见[autoFillManager.requestAutoFill](#autofillmanagerrequestautofill)。
+参见[autoFillManager.requestAutoFill()](#autofillmanagerrequestautofill)。
 
 > **说明：**
 >
-> 示例中从AppStorage中取得的UiContext为预先在EntryAbility（拉起此页面的Ability）中OnWindowStageCreate生命周期获得，并存储到AppStorage中，具体可参考[requestAutoSave](#autofillmanagerrequestautosave)。
+> 示例中从AppStorage中取得的UiContext为预先在EntryAbility（拉起此页面的Ability）中onWindowStageCreate生命周期获得，并存储到AppStorage中，具体可参考[requestAutoSave()](#autofillmanagerrequestautosave)。
 
 ## autoFillManager.requestAutoSave
 
@@ -154,7 +154,7 @@ requestAutoSave(context: UIContext, callback?: AutoSaveCallback): void
 以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | The parameter check failed. Possible causes: 1. Get instance id failed; 2. Parse instance id failed; 3. The second parameter is not of type callback. |
+| 401      | [Async] The parameter check failed. Possible causes: 1. Get instance id failed; 2. Parse instance id failed; 3. The second parameter is not of type callback. |
 | 16000050 | Internal error. |
 
 **示例：**

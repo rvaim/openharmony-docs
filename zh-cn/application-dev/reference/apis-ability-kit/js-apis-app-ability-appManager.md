@@ -60,7 +60,7 @@ isRunningInStabilityTest(callback: AsyncCallback&lt;boolean&gt;): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -179,7 +179,7 @@ isRamConstrainedDevice(callback: AsyncCallback\<boolean>): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -255,7 +255,7 @@ getAppMemorySize(callback: AsyncCallback\<number>): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -353,7 +353,7 @@ API版本9-10：ohos.permission.GET_RUNNING_INFO（该权限仅系统应用可�
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -400,7 +400,7 @@ on(type: 'applicationState', observer: ApplicationStateObserver): number
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -474,7 +474,7 @@ on(type: 'applicationState', observer: ApplicationStateObserver, bundleNameList:
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -549,7 +549,7 @@ off(type: 'applicationState', observerId: number): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -633,7 +633,7 @@ off(type: 'applicationState', observerId: number, callback: AsyncCallback\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -700,7 +700,7 @@ try {
 
 killProcessesByBundleName(bundleName: string, clearPageStack: boolean, appIndex?: number): Promise\<void>
 
-终止指定应用包名的应用进程。使用Promise异步回调。
+终止所有用户下指定应用包名的应用进程。使用Promise异步回调。
 
 **需要权限**：ohos.permission.KILL_APP_PROCESSES 或 ohos.permission.CLEAN_BACKGROUND_PROCESSES
 
@@ -727,7 +727,7 @@ killProcessesByBundleName(bundleName: string, clearPageStack: boolean, appIndex?
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | If the input parameter is not valid parameter. |
+| 401 | [Async] If the input parameter is not valid parameter. |
 | 16000050 | Internal error. |
 
 **示例：**
@@ -787,7 +787,7 @@ isAppRunning(bundleName: string, appCloneIndex?: number): Promise\<boolean>
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000050 | Internal error. |
 | 16000073 | The app clone index is invalid. |
 
@@ -1009,3 +1009,35 @@ type ProcessData = _ProcessData.default
 | 类型 | 说明 |
 | --- | --- |
 | _[ProcessData](js-apis-inner-application-processData.md).default | 进程数据。 |
+
+## FocusedApplicationObserver
+
+type FocusedApplicationObserver = _FocusedApplicationObserver
+
+获焦应用监听器，可以作为入参传入[onFocusedApplicationChanged](#appmanageronfocusedapplicationchanged)方法，监听获焦应用变化。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+| 类型 | 说明 |
+| --- | --- |
+| _[FocusedApplicationObserver](js-apis-inner-application-focusedApplicationObserver.md) | 获焦应用监听器。 |
+
+## FocusedApplicationInfo
+
+type FocusedApplicationInfo = _FocusedApplicationInfo
+
+定义获焦应用变化时上报的获焦应用信息。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+| 类型 | 说明 |
+| --- | --- |
+| _[FocusedApplicationInfo](js-apis-inner-application-focusedApplicationInfo.md) | 获焦应用信息。 |

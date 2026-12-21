@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Explains video encoding and decoding dimensions, including width/height, picWidth/picHeight, stride/sliceHeight, and Crop, and how to calculate the valid decoded region to read and write image data correctly."
-keywords: [video dimensions, stride, stride, sliceHeight, cropping, Crop, picWidth, memory alignment, decoder output]
+keywords: [width and height, stride, stride, sliceHeight, cropping, Crop, picWidth, memory alignment, decoder output]
 doctype: faq
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2ad293edae36fdd9e0da20f8f6b6d2798fbf3d07 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=842025c17f8eb853c02cd979228099880e5957ad translatedAt=2026-12-18T10:05:00.115Z nl=1 -->
 
 ## Overview
 
@@ -118,7 +118,7 @@ The following table describes the parameters in Figure 1.
 |------|------|------|
 | width | `OH_MD_KEY_WIDTH` | The valid image width configured by the developer. |
 | height | `OH_MD_KEY_HEIGHT` | The valid image height configured by the developer. |
-| stride | `OH_MD_KEY_VIDEO_STRIDE` | The actual number of pixels per row in the buffer (including right-side padding). |
+| stride | `OH_MD_KEY_VIDEO_STRIDE` | The actual number of bytes per row in the buffer (including right-side padding). |
 | sliceHeight | `OH_MD_KEY_VIDEO_SLICE_HEIGHT` | The actual number of rows in the Y-plane region (including bottom padding). |
 
 **Memory Layout on the Decoder Side**
@@ -134,7 +134,7 @@ The following table describes the parameters in Figure 2.
 |------|------|------|
 | picWidth | `OH_MD_KEY_VIDEO_PIC_WIDTH` | Actual valid width of the decoded image. |
 | picHeight | `OH_MD_KEY_VIDEO_PIC_HEIGHT` | Actual valid height of the decoded image. |
-| stride | `OH_MD_KEY_VIDEO_STRIDE` | Actual number of pixels per row in the buffer (including right-side padding). |
+| stride | `OH_MD_KEY_VIDEO_STRIDE` | Actual number of bytes per row in the buffer (including right-side padding). |
 | sliceHeight | `OH_MD_KEY_VIDEO_SLICE_HEIGHT` | Actual number of rows in the Y-component region (including bottom padding). |
 
 ### Crop Rectangle

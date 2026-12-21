@@ -1275,7 +1275,8 @@ NODE_BACKDROP_BLUR = 99
 NODE_BACKGROUND_IMAGE_RESIZABLE_WITH_SLICE = 100
 ```
 
-设置背景图在拉伸时可调整大小的属性，支持属性设置，属性重置和属性获取。<br>
+设置背景图在拉伸时的切片拉伸属性，通过指定四个方向的切片宽度定义图片中可拉伸区域与固定不变的区域。支持属性设置，属性重置和属性获取接口。<br>
+规格约束请参考[ResizableOptions](arkui-ts/ts-basic-components-image.md#resizableoptions11)。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 19
@@ -1285,19 +1286,19 @@ NODE_BACKGROUND_IMAGE_RESIZABLE_WITH_SLICE = 100
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].f32 | 图片左部拉伸时，图片的像素值保持不变，单位为vp，默认值0。 |
-| .value[1].f32 | 图片顶部拉伸时，图片的像素值保持不变，单位为vp，默认值0。 |
-| .value[2].f32 | 图片右部拉伸时，图片的像素值保持不变，单位为vp，默认值0。 |
-| .value[3].f32 | 图片底部拉伸时，图片的像素值保持不变，单位为vp，默认值0。 |
+| .value[0].f32 | 图片左部切片宽度（对应ResizableOptions.slice中的left），拉伸时该区域图像保持不变，单位为vp，默认值0。 |
+| .value[1].f32 | 图片顶部切片宽度（对应ResizableOptions.slice中的top），拉伸时该区域图像保持不变，单位为vp，默认值0。 |
+| .value[2].f32 | 图片右部切片宽度（对应ResizableOptions.slice中的right），拉伸时该区域图像保持不变，单位为vp，默认值0。 |
+| .value[3].f32 | 图片底部切片宽度（对应ResizableOptions.slice中的bottom），拉伸时该区域图像保持不变，单位为vp，默认值0。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].f32 | 图片左部拉伸时，图片的像素值保持不变，单位为vp。 |
-| .value[1].f32 | 图片顶部拉伸时，图片的像素值保持不变，单位为vp。 |
-| .value[2].f32 | 图片右部拉伸时，图片的像素值保持不变，单位为vp。 |
-| .value[3].f32 | 图片底部拉伸时，图片的像素值保持不变，单位为vp。 |
+| .value[0].f32 | 图片左部切片宽度（对应ResizableOptions.slice中的left），单位为vp。 |
+| .value[1].f32 | 图片顶部切片宽度（对应ResizableOptions.slice中的top），单位为vp。 |
+| .value[2].f32 | 图片右部切片宽度（对应ResizableOptions.slice中的right），单位为vp。 |
+| .value[3].f32 | 图片底部切片宽度（对应ResizableOptions.slice中的bottom），单位为vp。 |
 
 ## NODE_TRANSLATE_WITH_PERCENT
 
@@ -1393,7 +1394,7 @@ NODE_SYSTEM_MATERIAL = 127
 
 定义系统材质属性，支持属性设置，属性重置和属性获取接口。
 
-仅支持系统材质的设备可使用此属性。否则，当设置此属性时，将返回错误码[ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。设备是否支持系统材质可通过调用[OH_ArkUI_NativeModule_GetSystemMaterialSupported](./capi-native-material-h.md#oh_arkui_nativemodule_getsystemmaterialsupported)获取。遇到此错误码时，建议先确认设备是否支持系统材质，若不支持则不应使用此属性。设备是否支持系统材质可通过调用[OH_ArkUI_NativeModule_GetSystemMaterialSupported](capi-native-material-h.md#oh_arkui_nativemodule_getsystemmaterialsupported)获取。
+仅支持系统材质的设备可使用此属性。否则，当设置此属性时，将返回错误码[ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。遇到此错误码时，建议先确认设备是否支持系统材质，若不支持则不应使用此属性。设备是否支持系统材质可通过调用[OH_ArkUI_NativeModule_GetSystemMaterialSupported](capi-native-material-h.md#oh_arkui_nativemodule_getsystemmaterialsupported)获取。
 
 材质效果在不同算力的设备上表现不同。算力等级由[ArkUI_MaterialLevel](./capi-native-material-h.md#arkui_materiallevel)定义，可通过[OH_ArkUI_NativeModule_GetGlobalMaterialLevel](./capi-native-material-h.md#oh_arkui_nativemodule_getglobalmateriallevel)获取。在算力等级为[ARKUI_MATERIAL_LEVEL_SMOOTH](./capi-native-material-h.md#arkui_materiallevel)的设备上，设置NODE_SYSTEM_MATERIAL会覆盖NODE_SHADOW/NODE_CUSTOM_SHADOW的阴影效果、NODE_OUTLINE_COLOR的外描边颜色、NODE_OUTLINE_WIDTH的外描边宽度，并改变组件背景颜色。在算力等级为[ARKUI_MATERIAL_LEVEL_EXQUISITE](./capi-native-material-h.md#arkui_materiallevel)或[ARKUI_MATERIAL_LEVEL_GENTLE](./capi-native-material-h.md#arkui_materiallevel)的设备上，会影响阴影属性并在系统材质层添加滤镜效果，可产生类似玻璃的效果。
 

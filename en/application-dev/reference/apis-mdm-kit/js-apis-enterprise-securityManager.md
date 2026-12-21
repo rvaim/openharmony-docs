@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=06427ce882491fa79e50e9e08245cbbbe238a7a3 translatedAt=2026-11-03T05:26:33.037Z pushedAt=2026-11-03T12:08:25.559Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-09T01:50:16.240Z pushedAt=2026-12-11T01:56:09.624Z nl=1 -->
 
 This module provides enterprise device security management capabilities, including certificate management, device security policy management, password policy management, clipboard policy management, watermark policy management, and permission management. Enterprises can use this module to monitor the device security status in real time, manage the lifecycle of enterprise certificates, configure device password policies in a unified manner, control the use of the app clipboard, set screen and app watermarks to prevent information leakage, and implement refined management of app permissions. This helps enterprises enhance device security protection capabilities and reduce data leakage risks.
 
@@ -335,7 +335,7 @@ Sets the device screen lock password policy. After the policy is set, when a use
 
 > **NOTE**
 >
-> In multiple MDM application scenarios, following the [configuration](../../mdm/mdm-kit-multi-mdm.md#rule-3-latest-configuration-precedence) rule, when any MDM application is deactivated, the device screen lock password policy set by that application will be cleared.
+> In multiple MDM application scenarios, following the [configuration](../../mdm/mdm-kit-multi-mdm.md#rule-3-latest-configuration-precedence) rule, when any MDM application is deactivated, the device lock screen password policy set by that application will be cleared.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_SECURITY
 
@@ -1080,11 +1080,17 @@ try {
 
 setPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permissions: Array\<string>, managedState: PermissionManagedState): void
 
-Sets the management policy for the [user_grant permission](../../security/AccessToken/permissions-for-all-user.md) of a specified application. This is applicable to enterprise application batch deployment scenarios, such as granting permissions silently to reduce permission prompt interruptions, and unifying permission management policies for enterprise applications, thereby improving employee user experience and management efficiency.
+Sets the management policy for the [user_grant permissions](../../security/AccessToken/permissions-for-all-user.md) and [manual_settings permissions](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings-manual-authorization) of the specified application. This API is applicable to the enterprise application batch deployment scenario, for example, silent authorization to reduce permission dialog interruptions and unified enterprise application permission management policies, thereby improving the employee experience and management efficiency.
 
 > **NOTE**
 >
-> In a multi-MDM application scenario, the same permission of the same app instance is [exclusive](../../mdm/mdm-kit-multi-mdm.md#rule-2-policy-exclusivity), and different permissions of different app instances are [merged](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
+> Before accessing and using this capability, you need to inform users of the types of personal information collected in the privacy policy, the purpose of use, the privacy policy link, and other information, and obtain the user's consent or other legal basis.
+>
+> In multiple MDM application scenarios, the same permission of the same application instance is [exclusive](../../mdm/mdm-kit-multi-mdm.md#rule-2-policy-exclusivity), and different permissions of different application instances are [merged](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
+>
+> Starting from API version 26.1.0, management of permissions of the [manual_settings](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings-manual-authorization) type is supported.
+>
+> When no management policy is set (managedState is DEFAULT), permissions are managed by the user in the default manner: user_grant permissions are authorized by the user in the permission dialog, and manual_settings permissions are authorized by the user in the system settings application. After the policy is set, the authorization state of the corresponding permission is fixed to the state specified by the policy: GRANTED indicates that the permission is silently granted, and DENIED indicates that the permission is silently denied. While the permission is under control, the user cannot modify the authorization state of the permission through the permission dialog or the system settings UI, and the application can perceive the authorization result of the permission through a permission verification API (such as [checkAccessTokenSync](../apis-ability-kit/js-apis-abilityAccessCtrl.md#checkaccesstokensync10)). Setting managedState to DEFAULT cancels the control, and after the control is canceled, the permission returns to a state manageable by the user.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
 
@@ -1098,7 +1104,7 @@ Sets the management policy for the [user_grant permission](../../security/Access
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | Yes   | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.     |
 | applicationInstance    | [ApplicationInstance](#applicationinstance20)  | Yes| Application instance.|
-| permissions | Array&lt;string&gt;  | Yes| List of permissions to be managed. Only [user_grant permission](../../security/AccessToken/permissions-for-all-user.md) is supported. The list is grouped by [application permission groups](../../security/AccessToken/app-permission-group-list.md) and must include all permissions in the same permission group declared by the application in [module.json5](../../quick-start/module-configuration-file.md). For example, if an application declares ohos.permission.READ_CALENDAR and ohos.permission.WRITE_CALENDAR in **module.json5**, the input permission list must contain both ohos.permission.READ_CALENDAR and ohos.permission.WRITE_CALENDAR.|
+| permissions | Array&lt;string&gt;  | Yes | List of permission names to be managed, which supports [user_grant permissions](../../security/AccessToken/permissions-for-all-user.md) and [manual_settings permissions](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings-manual-authorization). The permission name list is organized by [application permission group](../../security/AccessToken/app-permission-group-list.md). The list must contain all permissions in the same permission group declared by the application in [module.json5](../../quick-start/module-configuration-file.md). For example, if an application declares the ohos.permission.READ_CALENDAR and ohos.permission.WRITE_CALENDAR permissions in module.json5, the passed-in permission name list must contain both ohos.permission.READ_CALENDAR and ohos.permission.WRITE_CALENDAR. |
 | managedState | [PermissionManagedState](#permissionmanagedstate20) | Yes| Management policy for application permissions.|
 
 **Error codes**
@@ -1144,7 +1150,15 @@ try {
 
 getPermissionManagedState(admin: Want, applicationInstance: ApplicationInstance, permission: string): PermissionManagedState
 
-Obtains the management policy for the [user_grant permission](../../security/AccessToken/permissions-for-all-user.md) of a specified application.
+Obtains the management policy for the specified [user_grant permission](../../security/AccessToken/permissions-for-all-user.md) and [manual_settings permission](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings-manual-authorization) of the specified application.
+
+> **NOTE**
+>
+> Before accessing and using this capability, you need to inform users of the types of personal information collected in the privacy policy, the purpose of use, the privacy policy link, and other information, and obtain the user's consent or other legal basis.
+>
+> In multiple MDM application scenarios, the same permission of the same application instance is [exclusive](../../mdm/mdm-kit-multi-mdm.md#rule-2-policy-exclusivity), and different permissions of different application instances are [merged](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
+>
+> Starting from API version 26.1.0, obtaining the management policy for permissions of the [manual_settings](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings-manual-authorization) type is supported.
 
 **Required permissions**: ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION
 
@@ -1158,7 +1172,7 @@ Obtains the management policy for the [user_grant permission](../../security/Acc
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | Yes   | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.     |
 | applicationInstance  | [ApplicationInstance](#applicationinstance20)  | Yes| Application instance.|
-| permission | string | Yes| Name of the permission required for obtaining the management policy. Only the **user_grant** permission is supported.|
+| permission | string | Yes | Permission name required to obtain the management policy. Both [user_grant permission](../../security/AccessToken/permissions-for-all-user.md) and [manual_settings permission](../../security/AccessToken/app-permission-mgmt-overview.md#manual_settings-manual-authorization) are supported. |
 
 **Return value**
 
@@ -1389,11 +1403,11 @@ try {
 
 installEnterpriseReSignatureCertificate(admin: Want, certificateAlias: string, fd: number, accountId: number): void
 
-Installs the enterprise application re-signing certificate. After the installation is successful, the enterprise can use the certificate to re-sign applications.
+Installs the enterprise application re-signing certificate. After the installation is successful, the enterprise can use this certificate to re-sign applications. <!--RP5--><!--RP5End-->
 
 A maximum of 10 distinct certificates can be deployed per user. The certificate alias serves as a unique identifier for each certificate and cannot be duplicated during deployment. To update a certificate with an existing alias, you must first uninstall the old certificate by calling [uninstallEnterpriseReSignatureCertificate](#securitymanageruninstallenterpriseresignaturecertificate24).
 
-The installed certificates are retained on the device and will not be removed when the MDM app is uninstalled or the admin privilege is deactivated.
+In the scenario where the MDM application is uninstalled or the admin is deactivated, the installed certificate is retained on the device and will not be removed.
 
 In the enterprise app distribution scenario, <!--RP2--><!--RP2End-->you can use the re-signing certificate to re-sign enterprise apps. After re-signing, the app package is provided to enterprise administrators, who can then install the re-signed app on enterprise devices where the corresponding re-signing certificate has been deployed.
 
@@ -1469,7 +1483,7 @@ uninstallEnterpriseReSignatureCertificate(admin: Want, certificateAlias: string,
 
 Uninstalls the enterprise application re-signing certificate. After the enterprise re-signing certificate is uninstalled, the applications signed using this certificate can run properly before the device is restarted, but cannot run after the device is restarted.
 
-Usage scenarios:<br>1. Installing a new certificate: After a new certificate is installed via the [installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24) API, applications re-signed using the new certificate can run properly. If the application corresponding to the old signing certificate is a super device administrator application, the application must be deactivated before the certificate can be uninstalled. Otherwise, after the certificate is uninstalled, the application cannot be uninstalled or run.<br>2. Restoring a mistakenly deleted certificate: After a mistakenly deleted certificate is re-installed via the [installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24) API, re-signed applications can run normally without being affected.
+Scenarios:<br>1. Install a new certificate: After calling [installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24) to install a new certificate, applications re-signed with the new certificate can run normally. If the application corresponding to the old signing certificate is a super device management application, the certificate can be uninstalled only after the application is deactivated; otherwise, after the certificate is uninstalled, the application cannot be uninstalled and cannot run.<br>2. Restore a certificate deleted by mistake: After calling [installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24) to reinstall the certificate deleted by mistake, the re-signed applications can run normally and are not affected.
 
 > **NOTE**
 >
@@ -1524,6 +1538,60 @@ try {
   console.error(`Failed to uninstall enterprise re signature certificate.
     Code: ${err.code}, message: ${err.message}`);
 };
+```
+
+## securityManager.getEnterpriseReSignatureCertificates
+
+getEnterpriseReSignatureCertificates(accountId: number): Array&lt;ReSignatureCertificateInfo&gt;
+
+Obtains the enterprise resigning certificate information under the specified user. This API queries the certificates installed under the specified user through the [installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24) API. If you need to uninstall a certificate, call the [uninstallEnterpriseReSignatureCertificate](#securitymanageruninstallenterpriseresignaturecertificate24) API.
+
+**Since:** 26.1.0
+
+**Required permission:** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                                         |
+| --------- | ------ | ---- | ------------------------------------------------------------ |
+| accountId | number | Yes   | User ID, which is used to specify a specific user. The value range is greater than or equal to 0. The accountId can be obtained through APIs such as [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) in @ohos.account.osAccount. |
+
+**Return value**
+
+| Type   | Description                 |
+| ------ | -------------------- |
+| Array&lt;[ReSignatureCertificateInfo](#resignaturecertificateinfo)&gt; | List of enterprise resigning certificate information installed under the specified user. |
+
+**Error codes**
+
+For details about the following errors, see [Enterprise Device Management error code](errorcode-enterpriseDeviceManager.md) and [universal error code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+// Replace it based on the actual situation.
+let accountId: number = 100;
+try {
+  let result: Array<securityManager.ReSignatureCertificateInfo> =
+    securityManager.getEnterpriseReSignatureCertificates(accountId);
+  console.info(`Succeeded in getting enterprise re-signature certificates, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get enterprise re-signature certificates. Code: ${err.code}, message: ${err.message}`);
+}
 ```
 
 ## securityManager.setScreenWatermarkImage
@@ -2842,6 +2910,220 @@ try {
 }
 ```
 
+## securityManager.setEnterpriseResetPolicy
+
+setEnterpriseResetPolicy(policy: EnterpriseResetPolicy): void
+
+Sets the enterprise device reset policy, which is used to control the enterprise account authentication requirement when the device is reset (restored to factory settings). The policy takes effect immediately after it is set (hot effect). You can use [getEnterpriseResetPolicy](#securitymanagergetenterpriseresetpolicy) to query the current policy and verify whether the setting takes effect.
+
+> **NOTE**
+>
+> After the policy is set to ENTERPRISE_ACCOUNT_AUTH_ON, when a user restores the device to factory settings through the menu path "Settings - System - Reset - Factory reset - Reset this device", enterprise account authentication is required.
+
+**Since:** 26.1.0
+
+**Required permission:** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Device behavior differences:** This API can only be called normally on PC/2-in-1 devices. If it is called on other devices, error code 801 is returned.
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type     | Mandatory | Description                                                         |
+| ------ | -------- | ---- | ------------------------------------------------------------ |
+| policy | [EnterpriseResetPolicy](#enterpriseresetpolicy) | Yes   | Enterprise device reset policy. For the values and their meanings, see [EnterpriseResetPolicy](#enterpriseresetpolicy). It is recommended that you first query the current policy on the device through [getEnterpriseResetPolicy](#securitymanagergetenterpriseresetpolicy), and then set it based on the enterprise security requirements. |
+
+**Error codes**
+
+For details about the error codes, see [Enterprise Device Management error code](errorcode-enterpriseDeviceManager.md) and [universal error code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+try {
+  // Enable enterprise account authentication. Authentication through the enterprise account is required before device reset.
+  securityManager.setEnterpriseResetPolicy(securityManager.EnterpriseResetPolicy.ENTERPRISE_ACCOUNT_AUTH_ON);
+  console.info('Succeeded in setting enterprise reset policy');
+
+  // Query the policy after setting to verify whether it takes effect.
+  let policy: securityManager.EnterpriseResetPolicy = securityManager.getEnterpriseResetPolicy();
+  console.info(`Current enterprise reset policy: ${policy}`);
+} catch (err) {
+  console.error(`Failed to set enterprise reset policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getEnterpriseResetPolicy
+
+getEnterpriseResetPolicy(): EnterpriseResetPolicy
+
+Queries the current enterprise device reset policy, that is, whether enterprise account authentication is required when the device is restored to factory settings. For the policy values, see [EnterpriseResetPolicy](#enterpriseresetpolicy). An enterprise can use this API to perform policy audit and compliance check, and verify whether the delivered policy takes effect.
+
+**Since:** 26.1.0
+
+**Required permission:** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Return value**
+
+| Type     | Description                                                         |
+| -------- | ------------------------------------------------------------ |
+| [EnterpriseResetPolicy](#enterpriseresetpolicy) | Current enterprise device reset policy. For the meaning of each value, see [EnterpriseResetPolicy](#enterpriseresetpolicy). |
+
+**Error codes:**
+
+For details about the following error codes, see [Enterprise Device Management error codes](errorcode-enterpriseDeviceManager.md) and [Universal error codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**Example**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+try {
+  let policy: securityManager.EnterpriseResetPolicy = securityManager.getEnterpriseResetPolicy();
+  console.info(`Succeeded in getting enterprise reset policy, policy: ${policy}`);
+} catch (err) {
+  console.error(`Failed to get enterprise reset policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getCredentialId
+
+getCredentialId(authToken: Uint8Array, allowableDuration: number): Promise&lt;bigint&gt;
+
+Parses the authentication token and obtains the user credential ID (for example, the face or fingerprint ID). An enterprise can use this API to obtain the user credential ID for scenarios such as enterprise device security audit and identity verification. This API uses a promise to return the result asynchronously.
+
+> **NOTE**
+>
+> The user credential ID returned by this API is a numeric ID issued by the system user authentication framework. It is different from the credentialId (of the Uint8Array type) in the user extended credential information returned by [getUserExtendCredential](#securitymanagergetuserextendcredential). Pay attention to the difference.
+>
+> The user credential ID involves sensitive user information. Follow the privacy compliance requirements, use it only after notifying the user and obtaining authorization, and encrypt the user credential ID for storage and secure transmission to prevent leakage.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| authToken | Uint8Array | Yes | Authentication token, which is issued by the [user authentication](../apis-user-authentication-kit/js-apis-useriam-userauth.md) module after the user passes face, fingerprint, or other authentication. The maximum length is 1024 bytes. |
+| allowableDuration | number | Yes | Validity period for parsing the authentication token, in milliseconds. The value must be greater than 0 and less than or equal to 86400000. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Promise&lt;bigint&gt; | Promise object that returns the user credential ID. |
+
+**Error codes**
+
+For details about the error codes, see [Enterprise Device Management error codes](errorcode-enterpriseDeviceManager.md) and [universal error codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+| 9201057  | Invalid authentication token. |
+| 9201058  | The authentication token parsing duration is out of the allowed range. |
+
+**Example**
+
+```ts
+import { userAuth } from '@kit.UserAuthenticationKit';
+import { securityManager } from '@kit.MDMKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// First call the user authentication module to complete user authentication and obtain authToken, and then call the getCredentialId API to obtain the user credential ID.
+
+/**
+ * Step 1: Call the authentication module API to complete user authentication and obtain authToken.
+ */
+function getAuthToken(): Promise<Uint8Array> {
+  return new Promise<Uint8Array>((resolve, reject) => {
+    try {
+      // Step 1.1: Set the authentication parameters. challenge is a random number no longer than 32 bytes, used to prevent replay attacks.
+      const challenge: Uint8Array = cryptoFramework.createRandom().generateRandomSync(16).data;
+      const authParam: userAuth.AuthParam = {
+        challenge: challenge,
+        authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
+        authTrustLevel: userAuth.AuthTrustLevel.ATL3
+      };
+      // Step 1.2: Configure the authentication UI.
+      const widgetParam: userAuth.WidgetParam = {
+        title: 'identity authentication'
+      };
+      // Step 1.3: Obtain the authentication object.
+      const userAuthInstance: userAuth.UserAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
+      // Step 1.4: Subscribe to the authentication result.
+      userAuthInstance.on('result', {
+        onResult: (result: userAuth.UserAuthResult) => {
+          userAuthInstance.off('result');
+          if (result.result === userAuth.UserAuthResultCode.SUCCESS && result.token !== undefined) {
+            resolve(result.token);
+          } else {
+            reject(new Error(`Authentication failed. result: ${result.result}`));
+          }
+        }
+      });
+      // Step 1.5: Start authentication.
+      userAuthInstance.start();
+    } catch (error) {
+      reject(error as BusinessError);
+    }
+  });
+}
+
+/**
+ * Step 2: Use authToken to call getCredentialId to obtain the user credential ID.
+ */
+async function queryCredentialId(): Promise<void> {
+  try {
+    // Step 2.1: Obtain authToken.
+    const authToken: Uint8Array = await getAuthToken();
+    // Step 2.2: Set allowableDuration and call the getCredentialId API. The unit of allowableDuration is millisecond, and the value range is (0, 86400000].
+    const allowableDuration: number = 60000;
+    const credentialId: bigint = await securityManager.getCredentialId(authToken, allowableDuration);
+    // Step 2.3: The user credential ID involves sensitive information. Do not print it in plaintext in actual development.
+    console.info('Succeeded in getting credentialId.');
+  } catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to get credentialId. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
 ## CertBlob
 
 Represents the certificate information.
@@ -3004,6 +3286,22 @@ Represents the information about a third-party custom identity authentication cr
 | credentialId | Uint8Array | No        | No       | Indicates the credential ID.         |
 | pluginInfo   | string     | No        | No       | Indicates the authentication plug-in information. |
 
+## EnterpriseResetPolicy
+
+Enumerates the enterprise device reset policies.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name                      | Value | Description                                                         |
+| ------------------------- | ----- | ------------------------------------------------------------ |
+| DEFAULT                   | 0     | Default policy. The default enterprise reset authentication requirement of the system is used. |
+| ENTERPRISE_ACCOUNT_AUTH_ON | 1     | Enterprise account authentication is enabled. Before a device reset, enterprise account authentication must be passed; the reset cannot be completed if the authentication fails. |
+| ENTERPRISE_ACCOUNT_AUTH_OFF | 2     | Enterprise account authentication is disabled. Passing enterprise account authentication is not required for a device reset. |
+
 ## UnlockPolicy
 
 Represents the device unlock policy.
@@ -3017,5 +3315,22 @@ Represents the device unlock policy.
 | Name                  | Value | Description                                       |
 | --------------------- | -- | ------------------------------------------ |
 | DEFAULT               | 0  | The device is unlocked using only the built-in system authentication method, that is, the built-in lock screen authentication method.                         |
-| EXTENDED_AUTH_ONLY    | 1  | The device is unlocked using only third-party custom authentication. When the device is unlocked, identity verification is performed only through the third-party custom authentication method, without requiring the system lock screen password.                       |
-| EXTENDED_AUTH_REQUIRED | 2  | The device is unlocked using a combination of third-party custom authentication and built-in system authentication. When the device is unlocked, identity verification must pass both the third-party custom authentication method and the system lock screen password.           |
+| EXTENDED_AUTH_ONLY    | 1  | Third-party custom authentication is used for standalone unlock. When unlocking the device, identity authentication is performed only through the third-party custom authentication method, without the need for the system built-in lock screen authentication method.                       |
+| EXTENDED_AUTH_REQUIRED | 2  | Third-party custom authentication and system built-in authentication are used for combined unlock. When unlocking the device, identity authentication must be performed through both the third-party custom authentication and the system built-in authentication.           |
+| EXTENDED_AUTH_OPTIONAL | 3  | Third-party custom authentication and system built-in authentication are used for optional unlock. When unlocking the device, identity authentication can be performed through either the third-party custom authentication or the system built-in authentication.<br>**Since:** 26.1.0    |
+
+## ReSignatureCertificateInfo
+
+Defines the enterprise resigning certificate information.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name    | Type   | Mandatory | Description                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------ | -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| certificateAlias | string | Yes  | Certificate alias.                                                                                                                                                                                                                                                                                                                         |
+| enterpriseName   | string | Yes  | Enterprise name.                                                                                                                                                                                                                                                                                                                         |
+| expirationTime   | number | Yes  | Expiration time, which is the timestamp in milliseconds from 1970-01-01 00:00:00 UTC to the certificate [notAfter](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/js-apis-certmanager#certinfo). The [notAfter](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/js-apis-certmanager#certinfo) field of the certificate can be viewed by running the certutil -dump <certificate name> command, which is the expiration time in the "year/month/day hour:minute:second" format. |

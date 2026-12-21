@@ -172,7 +172,7 @@ getDLPPermissionInfo(): Promise&lt;DLPPermissionInfo&gt;
 
 查询当前DLP沙箱的权限信息，包括文件授权类型及可执行操作（如查看、编辑、复制等）。仅支持在DLP沙箱应用中调用，使用Promise异步回调。
 
-建议先调用[isInSandbox](#dlppermissionisinsandbox)判断当前是否处于沙箱环境。
+建议先调用[isInSandbox()](#dlppermissionisinsandbox)判断当前是否处于沙箱环境。
 
 在DLP沙箱中处理文件时，可根据权限信息判断当前用户可以执行哪些操作，避免调用无权限的功能。
 
@@ -831,7 +831,7 @@ getRetentionSandboxList(bundleName: string, callback: AsyncCallback&lt;Array&lt;
 ```ts
 import { dlpPermission } from '@kit.DataProtectionKit';
 
-dlpPermission.getRetentionSandboxList('bundleName', (err, sandboxList) => {
+dlpPermission.getRetentionSandboxList('com.example.app', (err, sandboxList) => {
   if (err) {
     console.error(`Failed to get retention sandbox list. Code: ${err.code}, message: ${err.message}`);
   } else {
@@ -1262,7 +1262,7 @@ import { dlpPermission } from '@kit.DataProtectionKit';
 dlpPermission.isDLPFeatureProvided().then((isFeatureProvided) => { // 查询当前系统是否提供加密保护特性。
   console.info('isFeatureProvided', JSON.stringify(isFeatureProvided));
 }).catch((err: BusinessError) => {
-  console.error(`Failed to check if DLP feature is provided. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+  console.error(`Failed to check if DLP feature is provided. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 
@@ -1768,11 +1768,11 @@ dlpPermission.queryDlpPolicy(dlpFd).then((policy) => {
 
 ## DlpConnPlugin<sup>21+</sup>
 
-被用于registerPlugin接口中，将回调能力注册到SA（System Ability）中。
+被用于[registerPlugin()](#registerplugin21)接口中，将回调能力注册到SA（System Ability）中。
 
 > **说明：**
 >
-> [registerPlugin](#registerplugin21)接口的参数需要继承该接口，[connectServer](#connectserver21)由SA（System Ability）侧调用，通过callback进行回传参数。
+> [registerPlugin()](#registerplugin21)接口的参数需要继承该接口，[connectServer()](#connectserver21)由SA（System Ability）侧调用，通过callback进行回传参数。
 
 **系统能力：** SystemCapability.Security.DataLossPrevention
 
@@ -1787,7 +1787,7 @@ connectServer(requestId: string, requestData: string, callback: Callback\<string
 
 > **说明：**
 >
-> connectServer接口代表系统能力侧向前端通信的一次调用。
+> [connectServer()](#connectserver21)接口代表系统能力侧向前端通信的一次调用。
 
 **需要权限：** 从API版本26.0.0开始，需要申请权限ohos.permission.ENTERPRISE_ACCESS_DLP_FILE或ohos.permission.ACCESS_DLP_SERVICE；对于API版本21 - 24，需要申请权限ohos.permission.ENTERPRISE_ACCESS_DLP_FILE。
 
@@ -1835,11 +1835,11 @@ let plugin: dlpPermission.DlpConnPlugin = new DataCapsulePlugin();
  
 ## DlpConnManager<sup>21+</sup>
   
-用于调用registerPlugin和unregisterPlugin接口，在SA（System Ability）中注册或注销回调能力。
+用于调用[registerPlugin()](#registerplugin21)和[unregisterPlugin()](#unregisterplugin21)接口，在SA（System Ability）中注册或注销回调能力。
 
 > **说明：**
 >
-> registerPlugin接口将回调能力注册进SA（System Ability），而unregisterPlugin接口将回调能力从SA（System Ability）中注销。
+> [registerPlugin()](#registerplugin21)接口将回调能力注册进SA（System Ability），而[unregisterPlugin()](#unregisterplugin21)接口将回调能力从SA（System Ability）中注销。
 
 **系统能力：** SystemCapability.Security.DataLossPrevention
 
@@ -1881,7 +1881,7 @@ static registerPlugin(plugin: DlpConnPlugin): number
 
 > **说明：**
 >
-> registerPlugin将plugin注册到SA（System Ability）侧，待SA（System Ability）调用。
+> [registerPlugin()](#registerplugin21)将plugin注册到SA（System Ability）侧，待SA（System Ability）调用。
 
 **需要权限：** 从API版本26.0.0开始，需要申请权限ohos.permission.ENTERPRISE_ACCESS_DLP_FILE或ohos.permission.ACCESS_DLP_SERVICE；对于API版本21 - 24，需要申请权限ohos.permission.ENTERPRISE_ACCESS_DLP_FILE。
 
@@ -1891,7 +1891,7 @@ static registerPlugin(plugin: DlpConnPlugin): number
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| plugin | [DlpConnPlugin](#dlpconnplugin21) | 是 |回调插件对象，用于注册回调能力到SA（System Ability）侧。需要继承DlpConnPlugin接口并实现connectServer方法，以便SA侧调用时能够通过回调返回处理结果。 |
+| plugin | [DlpConnPlugin](#dlpconnplugin21) | 是 |回调插件对象，用于注册回调能力到SA（System Ability）侧。需要继承DlpConnPlugin接口并实现[connectServer()](#connectserver21)方法，以便SA侧调用时能够通过回调返回处理结果。 |
 
 **返回值：**
 
@@ -1948,7 +1948,7 @@ static unregisterPlugin(): void
 
 > **说明：**
 >
-> unregisterPlugin将plugin从SA（System Ability）侧注销。
+> [unregisterPlugin()](#unregisterplugin21)将plugin从SA（System Ability）侧注销。
   
 **需要权限：** 从API版本26.0.0开始，需要申请权限ohos.permission.ENTERPRISE_ACCESS_DLP_FILE或ohos.permission.ACCESS_DLP_SERVICE；对于API版本21 - 24，需要申请权限ohos.permission.ENTERPRISE_ACCESS_DLP_FILE。
 
@@ -2003,7 +2003,7 @@ queryOpenedEnterpriseDlpFiles(options?: DlpFileQueryOptions): Promise&lt;Array&l
 
 > **说明：**
 >
-> - 该接口仅能查询调用方应用通过[generateDlpFileForEnterprise](#dlppermissiongeneratedlpfileforenterprise21)生成的企业DLP文件，无法查询其他应用生成的企业DLP文件。
+> - 该接口仅能查询调用方应用通过[generateDlpFileForEnterprise()](#dlppermissiongeneratedlpfileforenterprise21)生成的企业DLP文件，无法查询其他应用生成的企业DLP文件。
 > - 相同分类标签的只读企业DLP文件在同一个沙箱中打开。如果一个沙箱中打开了多个相同标签的只读企业DLP文件，则查询结果返回所有该沙箱打开过文件的URI（包括手动关闭的文件）。
 
 **起始版本：** 26.0.0
@@ -2066,7 +2066,7 @@ closeOpenedEnterpriseDlpFiles(options?: DlpFileQueryOptions): Promise&lt;void&gt
 
 > **说明：**
 >
-> 该接口仅能关闭调用方应用通过[generateDlpFileForEnterprise](#dlppermissiongeneratedlpfileforenterprise21)生成的企业DLP文件。
+> 该接口仅能关闭调用方应用通过[generateDlpFileForEnterprise()](#dlppermissiongeneratedlpfileforenterprise21)生成的企业DLP文件。
   
 **起始版本：** 26.0.0
 
@@ -2185,7 +2185,7 @@ getControlledAppLists(): Promise&lt;Array&lt;string&gt;&gt;
 
 >**说明：**
 >
-> 该接口仅能查询通过[setControlledAppLists](#dlppermissionsetcontrolledapplists)设置的受企业DLP控制的应用程序列表。
+> 该接口仅能查询通过[setControlledAppLists()](#dlppermissionsetcontrolledapplists)设置的受企业DLP控制的应用程序列表。
 
 **起始版本：** 26.0.0
 

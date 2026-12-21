@@ -2,7 +2,7 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @rongShao-Z; @wind_-->
+<!--Owner: @shengu_lancer; @wind_-->
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -17,7 +17,7 @@ List的懒加载是指组件按需加载显示区域内的子组件。相比全�
 
 - 当List和带[virtualScroll](./ts-rendering-control-repeat.md#virtualscroll)的Repeat结合，它的懒加载行为和LazyForEach一致。当List和不带virtualScroll的Repeat结合，它的懒加载行为和ForEach一致。
 
-如果可滚动组件嵌套List组件，并且滚动方向相同，List组件又没有设置主轴尺寸时，List组件会全量加载子组件，导致懒加载失效。该场景推荐使用List嵌套[ListItemGroup](ts-container-listitemgroup.md)组件以优化性能。
+从API版本26.1.0开始，当List组件未设置有效的主轴尺寸约束时，编译器将输出WARNING级告警。该告警的典型场景之一是：在可滚动组件中嵌套了List组件且两者的滚动方向相同时，如果List组件未设置有效的主轴尺寸约束，List组件会一次性创建并加载全部子组件，导致懒加载失效。该场景推荐使用List嵌套[ListItemGroup](ts-container-listitemgroup.md)组件以优化性能。
 
 List的预加载是指除了加载显示区域内可见的子组件外，还支持在空闲时隙提前加载部分显示区域外不可见的子组件。使用预加载可以减少滚动丢帧，提升流畅性。预加载需要结合懒加载才会生效。List支持通过[cachedCount](#cachedcount)设置预加载的数量。默认会预加载显示区域上下各一屏子组件（最大预加载16行子组件）。List和[ForEach](../../../ui/rendering-control/arkts-rendering-control-foreach.md)、[LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md)、[Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md)结合，预加载能力存在差异：
 
@@ -809,24 +809,6 @@ scrollPlaceholder(provider?: PlaceholderProvider)
 | ------ | ---- | ---- | ---- |
 | provider | [PlaceholderProvider](#placeholderprovider) | 否   | 列表项的占位提供者，返回undefined表示该列表项不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。未设置此属性时，关闭滚动占位，List保持既有行为，并且不会影响[syncLoad](#syncload20)的行为。 |
 
-## PlaceholderProvider
-
-type PlaceholderProvider = import('../api/@ohos.arkui.placeholderRegister').PlaceholderProvider
-
-列表项占位信息的提供函数。
-
-**起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-| 类型 | 说明 |
-| ---- | ---- |
-| [PlaceholderProvider](../arkts-apis-placeholderregister.md#placeholderprovider) | 列表项占位信息的提供函数。 |
-
 ### scrollSnapStrategy
 
 scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider)
@@ -1043,6 +1025,24 @@ ListItemGroup吸顶或吸底效果枚举。
 | color<sup>7+</sup> | [ResourceColor](ts-types.md#resourcecolor) | 否   | 是 | 分割线颜色。<br/>默认值：0x08000000<br/>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | startMargin<sup>7+</sup> | [Length](ts-types.md#length) | 否   | 是 | 分割线与列表侧边起始端的距离。<br/>默认值：0 <br/>单位：vp<br/>**说明：** <br/>设置为负数或者百分比时，按默认值处理。<br/>endMargin + startMargin 超过列宽度后startMargin和endMargin均会被置0。<br/>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
 | endMargin<sup>7+</sup> | [Length](ts-types.md#length) | 否   | 是 | 分割线与列表侧边结束端的距离。<br/>默认值：0 <br/>单位：vp<br/> **说明：** <br/>设置为负数或者百分比时，按默认值处理。<br/>endMargin + startMargin 超过列宽度后startMargin和endMargin均会被置0。<br/>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
+
+## PlaceholderProvider
+
+type PlaceholderProvider = import('../api/@ohos.arkui.placeholderRegister').PlaceholderProvider
+
+列表项占位信息的提供函数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [PlaceholderProvider](../arkts-apis-placeholderregister.md#placeholderprovider) | 列表项占位信息的提供函数。 |
 
 ## 事件
 

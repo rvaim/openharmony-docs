@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:38:27.463Z pushedAt=2026-11-23T08:04:58.491Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T03:10:45.857Z pushedAt=2026-12-10T08:37:06.229Z nl=1 -->
 
 For the corresponding algorithm specifications, see [Symmetric Key Encryption and Decryption Algorithm Specifications: SM4](crypto-encryption-decryption.md#sm4).
 
@@ -14,35 +14,35 @@ For the corresponding algorithm specifications, see [Symmetric Key Encryption an
 
 **Encrypting a Message**
 
-1. Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
+1. Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
    
    To generate an SM4 symmetric key, refer to the following example and understand it together with [Symmetric Key Generation and Conversion Specifications: SM4](crypto-key-generation-conversion.md#sm4) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly.md). The reference documents may differ from the current example in input parameters, so pay attention to the differences when reading.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'SM4_128|ECB|PKCS7'` to create a `Cipher` instance with the symmetric key type SM4_128, block mode ECB, and padding mode PKCS7, which is used to complete the encryption operation.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'SM4_128|ECB|PKCS7'` to create a `Cipher` instance with the symmetric key type SM4_128, block mode ECB, and padding mode PKCS7, which is used to complete the encryption operation.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`SymKey`), and initialize the encryption `Cipher` instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`SymKey`), and initialize the encryption `Cipher` instance.
    
    ECB mode has no encryption parameters, so pass null directly.
 
-4. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
+4. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
    
    - When the data volume is small, you can call doFinal directly after init is complete.
    - When the amount of data is large, you can call update multiple times, that is, perform segmented encryption and decryption.
 
-5. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
+5. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
    
    - Since data has been passed in through update, pass null for data here.
    - The doFinal output result may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
 **Decryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'SM4_128|ECB|PKCS7'` to create a `Cipher` instance with the symmetric key type SM4_128, block mode ECB, and padding mode PKCS7, which is used to complete the decryption operation.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'SM4_128|ECB|PKCS7'` to create a `Cipher` instance with the symmetric key type SM4_128, block mode ECB, and padding mode PKCS7, which is used to complete the decryption operation.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`SymKey`), and initialize the decryption `Cipher` instance. The ECB mode has no encryption parameters, so pass `null` directly.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`SymKey`), and initialize the decryption `Cipher` instance. The ECB mode has no encryption parameters, so pass `null` directly.
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
 
 If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call doFinal During Decryption Using SM4-ECB/CBC](../../reference/apis-crypto-architecture-kit/errorcode-crypto-framework.md#failed-to-call-dofinal-during-decryption-using-sm4-ecbcbc).
 
@@ -54,7 +54,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|ECB|PKCS7');
@@ -62,7 +62,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
     let encryptData = await cipher.doFinal(plainText);
     return encryptData;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|ECB|PKCS7');
@@ -70,7 +70,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
     let decryptData = await decoder.doFinal(cipherText);
     return decryptData;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let symGenerator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -78,7 +78,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function main() {
     try {
       let keyData = new Uint8Array([7, 154, 52, 176, 4, 236, 150, 43, 237, 9, 145, 166, 141, 174, 224, 131]);
@@ -110,7 +110,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // Encrypt message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|ECB|PKCS7');
@@ -118,7 +118,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
     let encryptData = cipher.doFinalSync(plainText);
     return encryptData;
   }
-  
+
   // Decrypt message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|ECB|PKCS7');
@@ -126,7 +126,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
     let decryptData = decoder.doFinalSync(cipherText);
     return decryptData;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let symGenerator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -134,7 +134,7 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([7, 154, 52, 176, 4, 236, 150, 43, 237, 9, 145, 166, 141, 174, 224, 131]);
@@ -162,33 +162,33 @@ If SM4 (ECB mode) decryption fails with error code 17630001, see [Failed to Call
 
 **Encrypting a Message**
 
-1. Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
+1. Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
    
    To generate an SM4 symmetric key, refer to the following example and understand it together with [Symmetric Key Generation and Conversion Specifications: SM4](crypto-key-generation-conversion.md#sm4) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly.md). The reference documents may differ from the current example in input parameters, so pay attention to the differences when reading.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher), specify the string parameter 'SM4_128|CBC|PKCS7', and create a Cipher instance with the symmetric key type SM4_128, block mode CBC, and padding mode PKCS7, used to complete the encryption operation.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'SM4_128|CBC|PKCS7'` to create a `Cipher` instance with the symmetric key type SM4_128, block mode CBC, and padding mode PKCS7, which is used to complete the encryption operation.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1), set the mode to encryption (cryptoFramework.CryptoMode.ENCRYPT_MODE), specify the encryption key (SymKey) and the encryption parameters corresponding to CBC mode (IvParamsSpec), and initialize the encryption Cipher instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (`cryptoFramework.CryptoMode.ENCRYPT_MODE`), specify the encryption key (`SymKey`) and the encryption parameters corresponding to CBC mode (`IvParamsSpec`), and initialize the encryption `Cipher` instance.
 
-4. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
+4. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
    
    - When the data volume is small, you can call doFinal directly after init is complete.
    - When the amount of data is large, you can call update multiple times, that is, perform segmented encryption and decryption.
 
-5. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
+5. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
    
    - Since data has been passed in through update, pass null for data here.
    - The doFinal output result may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
 **Decryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher), specify the string parameter 'SM4_128|CBC|PKCS7', and create a Cipher instance with the symmetric key type SM4_128, block mode CBC, and padding mode PKCS7, used to complete the decryption operation.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter `'SM4_128|CBC|PKCS7'` to create a `Cipher` instance with the symmetric key type SM4_128, block mode CBC, and padding mode PKCS7, which is used to complete the decryption operation.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1), set the mode to decryption (cryptoFramework.CryptoMode.DECRYPT_MODE), specify the decryption key (SymKey) and the decryption parameters corresponding to CBC mode (IvParamsSpec), and initialize the decryption Cipher instance.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (`cryptoFramework.CryptoMode.DECRYPT_MODE`), specify the decryption key (`SymKey`) and the decryption parameters corresponding to CBC mode (`IvParamsSpec`), and initialize the decryption `Cipher` instance.
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
 
 If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed to Call doFinal During Decryption Using SM4-ECB/CBC](../../reference/apis-crypto-architecture-kit/errorcode-crypto-framework.md#failed-to-call-dofinal-during-decryption-using-sm4-ecbcbc).
 
@@ -200,13 +200,13 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genIvParamsSpec() {
     let ivBlob = generateRandom(16); // 16 bytes
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
@@ -215,9 +215,9 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return ivParamsSpec;
   }
-  
+
   let iv = genIvParamsSpec();
-  
+
   // Encrypt message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|CBC|PKCS7');
@@ -225,7 +225,7 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let encryptData = await cipher.doFinal(plainText);
     return encryptData;
   }
-  
+
   // Decrypt message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|CBC|PKCS7');
@@ -233,7 +233,7 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptData = await decoder.doFinal(cipherText);
     return decryptData;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let symGenerator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -241,7 +241,7 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function main() {
     try {
       let keyData = new Uint8Array([7, 154, 52, 176, 4, 236, 150, 43, 237, 9, 145, 166, 141, 174, 224, 131]);
@@ -274,13 +274,13 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genIvParamsSpec() {
     let ivBlob = generateRandom(16); // 16 bytes
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
@@ -289,9 +289,9 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return ivParamsSpec;
   }
-  
+
   let iv = genIvParamsSpec();
-  
+
   // Encrypt message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|CBC|PKCS7');
@@ -299,7 +299,7 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let encryptData = cipher.doFinalSync(plainText);
     return encryptData;
   }
-  
+
   // Decrypt message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|CBC|PKCS7');
@@ -307,7 +307,7 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptData = decoder.doFinalSync(cipherText);
     return decryptData;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let symGenerator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -315,7 +315,7 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([7, 154, 52, 176, 4, 236, 150, 43, 237, 9, 145, 166, 141, 174, 224, 131]);
@@ -342,22 +342,22 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
 
 **Encrypting a Message**
 
-1. Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
+1. Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
    
    To generate an SM4 symmetric key, refer to the following example and understand it together with [Symmetric Key Generation and Conversion Specifications: SM4](crypto-key-generation-conversion.md#sm4) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly.md). The reference documents may differ from the current example in input parameters, so pay attention to the differences when reading.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the encryption operation.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the encryption operation.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (cryptoFramework.CryptoMode.ENCRYPT_MODE), specify the encryption key (SymKey) and the encryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the encryption Cipher instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (cryptoFramework.CryptoMode.ENCRYPT_MODE), specify the encryption key (SymKey) and the encryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the encryption Cipher instance.
 
-4. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
+4. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (plaintext).
    
    There is no limit on the length of a single update. You can determine how to call update based on the amount of data.
 
    - When the data volume is small, you can call doFinal directly after init is complete.
    - When the data volume is large, you can call update multiple times, that is, [segmented encryption and decryption](crypto-sm4-sym-encrypt-decrypt.md#encrypting-and-decrypting-with-an-sm4-symmetric-key-gcm-mode).
 
-5. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
+5. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
    - Since data has been passed in through update, pass null for data here.
    - The doFinal output result may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
 
@@ -367,13 +367,13 @@ If SM4 (CBC mode) decryption fails and returns error code 17630001, see [Failed 
 
 **Decryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the decryption operation.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the decryption operation.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (cryptoFramework.CryptoMode.DECRYPT_MODE), specify the decryption key (SymKey) and the decryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the decryption Cipher instance.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (cryptoFramework.CryptoMode.DECRYPT_MODE), specify the decryption key (SymKey) and the decryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the decryption Cipher instance.
 
-3. Call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
+3. Call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) to update the data (ciphertext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
 
 If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed to Call doFinal During Decryption Using SM4-GCM](../../reference/apis-crypto-architecture-kit/errorcode-crypto-framework.md#failed-to-call-dofinal-during-decryption-using-sm4-gcm).
 
@@ -385,13 +385,13 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12); // 12 bytes
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -411,9 +411,9 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|GCM');
@@ -423,7 +423,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     gcmParams.authTag = await cipher.doFinal(null);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|GCM');
@@ -436,7 +436,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     }
     return decryptUpdate;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let sm4Generator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -444,7 +444,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -476,13 +476,13 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12); // 12 bytes
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -502,9 +502,9 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|GCM');
@@ -514,7 +514,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     gcmParams.authTag = cipher.doFinalSync(null);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|GCM');
@@ -527,7 +527,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     }
     return decryptUpdate;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let sm4Generator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -535,7 +535,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -563,15 +563,15 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
 
 **Encrypting a Message**
 
-1. Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
+1. Call [cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator) and [SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1) to generate a symmetric key (SymKey) with the SM4 algorithm and a key length of 128 bits.
    
    To generate an SM4 symmetric key, refer to the following example and understand it together with [Symmetric Key Generation and Conversion Specifications: SM4](crypto-key-generation-conversion.md#sm4) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly.md). The reference documents may differ from the current example in input parameters, so pay attention to the differences when reading.
 
-2. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the encryption operation.
+2. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the encryption operation.
 
-3. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (cryptoFramework.CryptoMode.ENCRYPT_MODE), specify the encryption key (SymKey) and the encryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the encryption Cipher instance.
+3. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to encryption (cryptoFramework.CryptoMode.ENCRYPT_MODE), specify the encryption key (SymKey) and the encryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the encryption Cipher instance.
 
-4. Set the amount of data passed in at a time to 20 bytes, and call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) multiple times to update the data (plaintext).
+4. Set the data size passed in one time to 20 bytes, and call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) multiple times to update the data (plaintext).
    
    - There is no limit on the length of a single update. You can determine how to call update based on the amount of data.
    - It is recommended that you check whether the result of each update is null, and when the result is not null, extract the data from it and concatenate it to form the complete ciphertext. This is because in different modes, the result of update may be affected differently.
@@ -580,7 +580,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
 
       2) For stream cipher modes (such as CTR and OFB modes), the ciphertext length is usually equal to the plaintext length.
 
-5. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
+5. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the encrypted data.
    
    - Since data has been passed in through update, pass null for data here.
    - The doFinal output result may be null. Before accessing the specific data, check whether the result is null to avoid exceptions.
@@ -591,13 +591,13 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
 
 **Decryption**
 
-1. Call [cryptoFramework.createCipher](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the decryption operation.
+1. Call [cryptoFramework.createCipher()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatecipher) with the string parameter 'SM4_128|GCM' to create a Cipher instance with the symmetric key type SM4_128 and the block mode GCM, which is used to complete the decryption operation.
 
-2. Call [Cipher.init](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (cryptoFramework.CryptoMode.DECRYPT_MODE), specify the decryption key (SymKey) and the decryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the decryption Cipher instance.
+2. Call [Cipher.init()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#init-1) to set the mode to decryption (cryptoFramework.CryptoMode.DECRYPT_MODE), specify the decryption key (SymKey) and the decryption parameters corresponding to the GCM mode (GcmParamsSpec), and initialize the decryption Cipher instance.
 
-3. Set the amount of data passed in at a time to 20 bytes, and call [Cipher.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) multiple times to update the data (ciphertext).
+3. Set the data size passed in one time to 20 bytes, and call [Cipher.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-1) multiple times to update the data (ciphertext).
 
-4. Call [Cipher.doFinal](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
+4. Call [Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1) to obtain the decrypted data.
 
 If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed to Call doFinal During Decryption Using SM4-GCM](../../reference/apis-crypto-architecture-kit/errorcode-crypto-framework.md#failed-to-call-dofinal-during-decryption-using-sm4-gcm).
 
@@ -608,13 +608,14 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12);
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -633,9 +634,9 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message in segments.
   async function encryptMessageUpdateBySegment(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|GCM');
@@ -658,7 +659,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherBlob: cryptoFramework.DataBlob = { data: cipherText };
     return cipherBlob;
   }
-  
+
   // Decrypt the message in segments.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|GCM');
@@ -683,7 +684,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptBlob: cryptoFramework.DataBlob = { data: decryptText };
     return decryptBlob;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let sm4Generator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -691,19 +692,26 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function sm4() {
-    let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
-    let symKey = await genSymKeyByData(keyData);
-    let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // Assume the message is 43 bytes in total, which is also 43 bytes after UTF-8 decoding.
-    let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
-    let encryptText = await encryptMessageUpdateBySegment(symKey, plainText);
-    let decryptText = await decryptMessagePromise(symKey, encryptText);
-    if (plainText.data.toString() === decryptText.data.toString()) {
-      console.info('decrypt ok.');
-      console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
-    } else {
-      console.error('decrypt failed.');
+    try {
+      let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
+      let symKey = await genSymKeyByData(keyData);
+      let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // Assuming the information totals 43 bytes, and after UTF-8 encoding, it is also 43 bytes.
+      let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
+      let encryptText = await encryptMessageUpdateBySegment(symKey, plainText);
+      let decryptText = await decryptMessagePromise(symKey, encryptText);
+      if (plainText.data.toString() === decryptText.data.toString()) {
+        console.info('decrypt ok.');
+        console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
+      } else {
+        console.error('decrypt failed.');
+        // ...
+      }
+    } catch (error) {
+      let e: BusinessError = error as BusinessError;
+      console.error(`SM4 failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -715,13 +723,14 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12); // 12 bytes
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -740,9 +749,9 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message in segments.
   function encryptMessageUpdateBySegment(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('SM4_128|GCM');
@@ -765,7 +774,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherBlob: cryptoFramework.DataBlob = { data: cipherText };
     return cipherBlob;
   }
-  
+
   // Decrypt the message in segments.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('SM4_128|GCM');
@@ -790,7 +799,7 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptBlob: cryptoFramework.DataBlob = { data: decryptText };
     return decryptBlob;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let sm4Generator = cryptoFramework.createSymKeyGenerator('SM4_128');
@@ -798,19 +807,26 @@ If SM4 (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
-    let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
-    let symKey = genSymKeyByData(keyData);
-    let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // Assume the message is 43 bytes in total, and it is also 43 bytes after UTF-8 decoding.
-    let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
-    let encryptText = encryptMessageUpdateBySegment(symKey, plainText);
-    let decryptText = decryptMessage(symKey, encryptText);
-    if (plainText.data.toString() === decryptText.data.toString()) {
-      console.info('decrypt ok.');
-      console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
-    } else {
-      console.error('decrypt failed.');
+    try {
+      let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
+      let symKey = genSymKeyByData(keyData);
+      let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // assuming the information totals 43 bytes, according to utf-8 encoding, it is also 43 bytes.
+      let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
+      let encryptText = encryptMessageUpdateBySegment(symKey, plainText);
+      let decryptText = decryptMessage(symKey, encryptText);
+      if (plainText.data.toString() === decryptText.data.toString()) {
+        console.info('decrypt ok.');
+        console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
+      } else {
+        console.error('decrypt failed.');
+        // ...
+      }
+    } catch (error) {
+      let e: BusinessError = error as BusinessError;
+      console.error(`SM4 failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```

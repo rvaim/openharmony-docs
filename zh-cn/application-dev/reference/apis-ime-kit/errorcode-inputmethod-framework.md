@@ -130,7 +130,7 @@ Input method controller error. Possible cause: create InputMethodController obje
 **处理步骤**
 
 1. 开发者执行命令`ps -A | grep inputmethod`检查输入法管理服务进程是否正常运行。若进程不存在，建议重启设备后重试。
-2. 若进程存在但仍报错，将应用后台进程杀死后重新启动应用，再次调用[getController](js-apis-inputmethod.md#inputmethodgetcontroller9)获取InputMethodController实例。
+2. 若进程存在但仍报错，将应用后台进程杀死后重新启动应用，再次调用[getController()](js-apis-inputmethod.md#inputmethodgetcontroller9)获取InputMethodController实例。
 
 ## 12800007 输入法设置器异常
 
@@ -149,7 +149,7 @@ Input method setter error. Possible cause: create InputMethodSetting object fail
 **处理步骤**
 
 1. 开发者执行命令`ps -A | grep inputmethod`检查输入法管理服务进程是否正常运行。若进程不存在，建议重启设备后重试。
-2. 若进程存在但仍报错，将应用后台进程杀死后重新启动应用，再次调用[getSetting](js-apis-inputmethod.md#inputmethodgetsetting9)获取InputMethodSetting实例。
+2. 若进程存在但仍报错，将应用后台进程杀死后重新启动应用，再次调用[getSetting()](js-apis-inputmethod.md#inputmethodgetsetting9)获取InputMethodSetting实例。
 
 ## 12800008 输入法管理服务异常
 
@@ -185,7 +185,7 @@ Input method client detached.
 
 **处理步骤**
 
-需先执行[attach](js-apis-inputmethod.md#attach10)接口操作建立绑定，然后再调用showTextInput等接口进行键盘操作。完整调用流程：attach → showTextInput（显示键盘）→ hideTextInput（隐藏键盘），hideTextInput与showTextInput需配对使用以释放资源。
+需先执行[attach()](js-apis-inputmethod.md#attach10)接口操作建立绑定，然后再调用showTextInput等接口进行键盘操作。完整调用流程：attach → showTextInput（显示键盘）→ hideTextInput（隐藏键盘），hideTextInput与showTextInput需配对使用以释放资源。
 
 ## 12800010 不是系统配置的默认输入法
 
@@ -203,7 +203,7 @@ Not the preconfigured default input method.
 
 **处理步骤**
 
-开发者可以通过接口[getDefaultInputMethod](js-apis-inputmethod.md#inputmethodgetdefaultinputmethod11)查询系统配置默认输入法，判断当前应用是否为默认输入法，若不是，则不支持调用此接口。
+开发者可以通过接口[getDefaultInputMethod()](js-apis-inputmethod.md#inputmethodgetdefaultinputmethod11)查询系统配置默认输入法，判断当前应用是否为默认输入法，若不是，则不支持调用此接口。
 
 ## 12800011 当前输入框不支持预上屏
 
@@ -221,7 +221,7 @@ Text preview not supported.
 
 **处理步骤**
 
-开发者可通过接口[getEditorAttributeSync](js-apis-inputmethodengine.md#geteditorattributesync10)获取编辑框属性[EditorAttribute](js-apis-inputmethodengine.md#editorattribute)的isTextPreviewSupported，读取当前输入框是否支持预上屏，若不支持，则此接口不支持调用。
+开发者可通过接口[getEditorAttributeSync()](js-apis-inputmethodengine.md#geteditorattributesync10)获取编辑框属性[EditorAttribute](js-apis-inputmethodengine.md#editorattribute)的isTextPreviewSupported，读取当前输入框是否支持预上屏，若不支持，则此接口不支持调用。
 
 ## 12800012 软键盘类型面板未创建
 
@@ -239,7 +239,7 @@ The input method panel does not exist.
 
 **处理步骤**
 
-开发者可以通过接口[createPanel](js-apis-inputmethodengine.md#createpanel10)创建。
+开发者可以通过接口[createPanel()](js-apis-inputmethodengine.md#createpanel10)创建。
 
 ## 12800013 窗口管理服务错误
 
@@ -259,7 +259,7 @@ Window manager service error.
 
 建议重启设备后重试调用接口。
 
-## 12800014 输入法应用非完全访问模式
+## 12800014 输入法应用非完整访问模式
 
 **错误信息**
 
@@ -267,15 +267,15 @@ The input method is in basic mode.
 
 **错误描述**
 
-输入法应用非完全访问模式。
+输入法应用非完整访问模式。
 
 **可能原因**
 
-调用需开启完全访问模式的接口时，若当前输入法非完全访问模式，则抛出此错误码。
+调用需开启完整访问模式的接口时，若当前输入法非完整访问模式，则抛出此错误码。
 
 **处理步骤**
 
-在设置中开启当前输入法的完全访问模式。
+在设置中开启当前输入法的完整访问模式。
 
 ## 12800015 消息接收端无法接收自定义通信数据
 
@@ -293,7 +293,7 @@ The other side does not accept the request.
 
 **处理步骤**
 
-消息接收端需先注册MessageHandler接收自定义通信数据，然后才能调用recvMessage接收消息。调用顺序：先注册MessageHandler（监听数据），再调用recvMessage（接收数据）。输入法应用侧调用[recvMessage](js-apis-inputmethodengine.md#recvmessage15)，输入法客户端侧调用[recvMessage](js-apis-inputmethod.md#recvmessage15)。未注册MessageHandler即调用recvMessage会导致无法接收数据。
+消息接收端需先注册MessageHandler接收自定义通信数据，然后才能调用recvMessage接收消息。调用顺序：先注册MessageHandler（监听数据），再调用recvMessage（接收数据）。输入法应用侧调用[recvMessage()](js-apis-inputmethodengine.md#recvmessage15)，输入法客户端侧调用[recvMessage()](js-apis-inputmethod.md#recvmessage15)。未注册MessageHandler即调用recvMessage会导致无法接收数据。
 
 ## 12800016 输入法客户端未处于编辑状态
 
@@ -307,11 +307,11 @@ Input method client is not editable.
 
 **可能原因**
 
-输入法客户端绑定后退出编辑状态。例如：自绘控件调用`Attach`后，又调用了[hideTextInput](js-apis-inputmethod.md#hidetextinput10)操作等。
+输入法客户端绑定后退出编辑状态。例如：自绘控件调用`Attach`后，又调用了[hideTextInput()](js-apis-inputmethod.md#hidetextinput10)操作等。
 
 **处理步骤**
 
-输入法客户端绑定后退出编辑状态，需重新进入编辑状态。完整调用流程：attach（建立绑定）→ showTextInput（进入编辑状态）→ hideTextInput（退出编辑状态）。如：自绘控件需调用[showTextInput](js-apis-inputmethod.md#showtextinput10)重新进入编辑状态。注意：hideTextInput后不能直接调用其他编辑操作，必须先调用showTextInput重新进入编辑状态。
+输入法客户端绑定后退出编辑状态，需重新进入编辑状态。完整调用流程：attach（建立绑定）→ showTextInput（进入编辑状态）→ hideTextInput（退出编辑状态）。如：自绘控件需调用[showTextInput()](js-apis-inputmethod.md#showtextinput10)重新进入编辑状态。注意：hideTextInput后不能直接调用其他编辑操作，必须先调用showTextInput重新进入编辑状态。
 
 ## 12800017 无效的面板类型或面板状态
 
@@ -348,7 +348,7 @@ The input method is not found.
 
 **处理步骤**
 
-开发者可以通过接口[getAllInputMethods](js-apis-inputmethod.md#getallinputmethods11)查询所有已经安装的输入法。
+开发者可以通过接口[getAllInputMethods()](js-apis-inputmethod.md#getallinputmethods11)查询所有已经安装的输入法。
 
 ## 12800019 系统配置的默认输入法不支持此操作
 
@@ -362,11 +362,11 @@ Current operation cannot be applied to the preconfigured default input method.
 
 **可能原因**
 
-开发者调用接口[enableInputMethod](js-apis-inputmethod-sys.md#enableinputmethod20)设置系统配置的默认输入法的启用状态或访问模式[EnabledState](js-apis-inputmethod.md#enabledstate15)。
+开发者调用接口[enableInputMethod()](js-apis-inputmethod-sys.md#enableinputmethod20)设置系统配置的默认输入法的启用状态或访问模式[EnabledState](js-apis-inputmethod.md#enabledstate15)。
 
 **处理步骤**
 
-开发者可以通过接口[getDefaultInputMethod](js-apis-inputmethod.md#inputmethodgetdefaultinputmethod11)查询系统配置的默认输入法，判断当前操作的输入法是否为系统配置的默认输入法，若是，则不做处理。
+开发者可以通过接口[getDefaultInputMethod()](js-apis-inputmethod.md#inputmethodgetdefaultinputmethod11)查询系统配置的默认输入法，判断当前操作的输入法是否为系统配置的默认输入法，若是，则不做处理。
 
 <!--DelEnd-->
 
@@ -387,7 +387,7 @@ Invalid immersive effect.
 
 **可能原因**
 
-开发者调用接口[setImmersiveEffect](js-apis-inputmethodengine.md#setimmersiveeffect20)设置输入法沉浸效果[ImmersiveEffect](js-apis-inputmethodengine.md#immersiveeffect20)时，传入的参数不满足上述条件。
+开发者调用接口[setImmersiveEffect()](js-apis-inputmethodengine.md#setimmersiveeffect20)设置输入法沉浸效果[ImmersiveEffect](js-apis-inputmethodengine.md#immersiveeffect20)时，传入的参数不满足上述条件。
 
 **处理步骤**
 1. 先设置ImmersiveEffect的immersiveEnabled属性为true启用沉浸模式，再设置gradientMode启用渐变模式和fluidLightMode启用流光模式。
@@ -404,16 +404,16 @@ This operation is allowed only after adjustPanelRect or resize is called.
 **错误描述**
 
 必须先调用以下任一接口，才能调用setImmersiveEffect接口：
-  - [adjustPanelRect](js-apis-inputmethodengine.md#adjustpanelrect12)(支持API version 12)
-  - [adjustPanelRect](js-apis-inputmethodengine.md#adjustpanelrect15)(支持API version 15)
-  - [resize](js-apis-inputmethodengine.md#resize10)(支持API version 10)
+  - [adjustPanelRect()](js-apis-inputmethodengine.md#adjustpanelrect12)(支持API version 12)
+  - [adjustPanelRect()](js-apis-inputmethodengine.md#adjustpanelrect15)(支持API version 15)
+  - [resize()](js-apis-inputmethodengine.md#resize10)(支持API version 10)
 
 **可能原因**
 
-开发者调用接口[setImmersiveEffect](js-apis-inputmethodengine.md#setimmersiveeffect20)之前，没有调用以下任一接口：
-  - [adjustPanelRect](js-apis-inputmethodengine.md#adjustpanelrect12)(支持API version 12)
-  - [adjustPanelRect](js-apis-inputmethodengine.md#adjustpanelrect15)(支持API version 15)
-  - [resize](js-apis-inputmethodengine.md#resize10)(支持API version 10)
+开发者调用接口[setImmersiveEffect()](js-apis-inputmethodengine.md#setimmersiveeffect20)之前，没有调用以下任一接口：
+  - [adjustPanelRect()](js-apis-inputmethodengine.md#adjustpanelrect12)(支持API version 12)
+  - [adjustPanelRect()](js-apis-inputmethodengine.md#adjustpanelrect15)(支持API version 15)
+  - [resize()](js-apis-inputmethodengine.md#resize10)(支持API version 10)
 
 **处理步骤**
 
@@ -433,11 +433,11 @@ displayId无效或不存在。
 
 **可能原因**
 
-调用[getSystemPanelCurrentInsets](js-apis-inputmethodengine.md#getsystempanelcurrentinsets21)接口传入的displayId为无效的值时，会导致接口调用失败并抛出此错误码。
+调用[getSystemPanelCurrentInsets()](js-apis-inputmethodengine.md#getsystempanelcurrentinsets21)接口传入的displayId为无效的值时，会导致接口调用失败并抛出此错误码。
 
 **处理步骤**
 
-开发者可以通过接口[getDisplayId](js-apis-inputmethodengine.md#getdisplayid15)获取当前窗口的所在id。
+开发者可以通过接口[getDisplayId()](js-apis-inputmethodengine.md#getdisplayid15)获取当前窗口的所在id。
 
 <!--Del-->
 ## 12800023 指定的用户不存在
@@ -515,7 +515,7 @@ Input method system panel error. Possible causes:
 
 **处理步骤**
 
-1. 开发者确保已调用[connectSystemChannel](js-apis-inputmethod-system-panel-manager-sys.md#inputmethodsystempanelmanagerconnectsystemchannel)接口连接系统通道。
+1. 开发者确保已调用[connectSystemChannel()](js-apis-inputmethod-system-panel-manager-sys.md#inputmethodsystempanelmanagerconnectsystemchannel)接口连接系统通道。
 2. 开发者根据[IPC的约束与限制](../../ipc/ipc-rpc-overview.md#约束与限制)，需先调整传输数据量，控制为较小规模后再发起请求。需特别注意：一次接口调用在IPC层的总传输数据量=应用侧发送的数据量+系统层处理所需的必要数据量，因此应用调用接口时实际可发送的最大数据量，会小于IPC本身限制的最大数据量。
 3. 开发者确保调用者为系统面板。
 <!--DelEnd-->
@@ -568,8 +568,44 @@ The input type is not supported.
 
 **可能原因**
 
-调用[requestSystemInputCapability](js-apis-inputmethod.md#requestsysteminputcapability)请求翻译输入能力时，当前输入法未设置翻译输入类型。
+调用[requestSystemInputCapability()](js-apis-inputmethod.md#requestsysteminputcapability)请求翻译输入能力时，当前输入法未设置翻译输入类型。
 
 **处理步骤**
 
 开发者需确认当前输入法已配置对应能力的子类型后再发起请求。
+
+## 12800030 指定的窗口不存在
+
+**错误信息**
+
+the specified window does not exist.
+
+**错误描述**
+
+指定的窗口不存在。
+
+**可能原因**
+
+调用接口时传入的窗口ID（windowId）对应的窗口不存在。
+
+**处理步骤**
+
+开发者可通过窗口管理相关接口确认目标窗口是否存在，并使用有效的窗口ID重新发起调用。
+
+## 12800031 指定的窗口不支持此操作
+
+**错误信息**
+
+the specified window does not support this operation. Possible cause: Multiple windows exist in the same application process.
+
+**错误描述**
+
+指定的窗口不支持此操作。
+
+**可能原因**
+
+同一应用进程存在多个窗口。
+
+**处理步骤**
+
+确认目标应用为单窗口应用，或改用需要持有焦点的常规文本注入接口。

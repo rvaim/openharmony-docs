@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-针对[utd.h](../reference/apis-arkdata/capi-utd-h.md)中定义的部分常见UTD标准化数据类型，为了方便业务使用，提供了标准化数据结构。例如，系统定义的桌面图标类型（标准化数据类型标识为'OH_UdsAppItem'）明确定义了相关描述信息。
+针对[utd.h](../reference/apis-arkdata/capi-utd-h.md)中定义的部分常见UTD标准化数据类型，为了方便业务使用，提供了标准化数据结构。例如，系统定义的桌面图标类型（标准化数据类型标识为'openharmony.app-item'）明确定义了相关描述信息。
 
 某些业务场景下应用可以直接使用我们具体定义的UTD标准化数据结构，例如跨应用拖拽场景。拖出方应用可以按照标准化数据结构将拖拽数据写入[绑定拖拽事件](../ui/ndk-drag-event.md)，拖入方应用从拖拽事件中读取拖拽数据并按照标准化数据结构进行数据的解析。这使得不同应用间的数据交互遵从相同的标准定义，有效减少了跨应用数据交互的开发工作量。
 
@@ -122,7 +122,7 @@ OH_UdsPlainText_Destroy(plainText2);
 ## fileUri类型的数据结构的使用
 
 1. 创建fileUri类型的数据结构。
-2. 设置fileUri中的URL和描述信息。
+2. 设置fileUri中的URL和文件类型信息。
 3. 创建OH_UdmfRecord对象，并向OH_UdmfRecord中添加fileUri类型数据。
 4. 获取fileUri数据。
 5. 使用完成后销毁指针。

@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=93c44f09729518908d6cf3484da6e70f75e17aad translatedAt=2026-09-23T01:51:02.445Z pushedAt=2026-09-24T06:00:14.183Z -->
+<!-- md-trans-meta sourceCommit=0191c09816f342ba1aa224ea23a57999e9e4a41b translatedAt=2026-12-15T11:51:46.562Z pushedAt=2026-12-16T07:52:36.370Z nl=1 -->
 
 > **NOTE**
 >
@@ -111,11 +111,15 @@ This error code is reported if a system internal error occurs.
 
 2. A null pointer is present.
 
+3. When [TLSSocket.connect()](js-apis-socket.md#connect9) is called with **certAlias** set, the system does not enable the required certificate management backend, or the TLS signature capability is insufficient, or the signature environment fails to initialize.
+
 **Solution**
 
 1. Check whether the memory space is sufficient. If not, clear the memory and try again.
 
 2. Check whether the system is normal. If not, try again later or restart the device.
+
+3. If this error occurs when **TLSSocket.connect()** is called with **certAlias** set, verify the system version and product configuration, confirm that the required certificate management backend is enabled and the required TLS signature capability is available, and re-initiate the connection in a supported environment.
 
 ## 2301206 Failed to Connect to the Proxy Server via SOCKS5
 
@@ -974,3 +978,107 @@ The socket is not connected.
 1. Establish the connection before executing the operation.
 
 2. Check the connection status and initiate the connection again.
+
+## 2303603 Hostname Verification Error
+
+**Error Message**
+
+SSL server hostname verification failed.
+
+**Description**
+
+The target domain name or IP address failed the hostname verification of the server certificate.
+
+**Possible Causes**
+
+1. The target domain name does not match the DNS name in the server certificate.
+
+2. The target IP does not match the iPAddress in the SAN of the server certificate.
+
+**Solution**
+
+1. Check whether the domain name or IP address used for verification is correct.
+
+2. Ensure that the SAN of the certificate contains a matching iPAddress.
+
+3. Try to re-establish the TLS connection.
+
+## 2303604 Certificate Key Alias Does Not Exist or Certificate Unavailable
+
+**Error Message**
+
+Certificate alias not found or the certificate is unavailable.
+
+**Description**
+
+When [TLSSocket.connect()](js-apis-socket.md#connect9) is called and a certificate key alias is specified through **certAlias**, the alias does not exist in the private credential of the current call application, or the client certificate cannot be obtained or parsed, or the public key type of the client certificate is not supported.
+
+**Possible Causes**
+
+1. The alias does not exist in the private credential of the current call application.
+
+2. The corresponding credential has been deleted, the certificate data is missing, or the certificate format cannot be parsed.
+
+3. The public key type of the client certificate corresponding to the certificate key alias is not supported.
+
+**Solution**
+
+1. Verify the case and spaces of the alias, and confirm that it is exactly the same as the alias used when installing the credential.
+
+2. Refer to [Application Certificate Development](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md), check whether the credential of the current application exists and whether the certificate is valid, and re-install the credential if necessary before re-initiating the connection.
+
+3. The client certificate public key type is not supported. Use a credential whose client certificate public key type is RSA or EC, and reconnect using the corresponding certificate key alias.
+
+## 2303605 Certificate Management Service Exception
+
+**Error Message**
+
+Certificate manager service error.
+
+**Description**
+
+When **TLSSocket.connect()** is called with the **certAlias** parameter to establish a TLS connection, the certificate management service call fails, returns abnormal data, or does not support the current credential query, read, or sign operation while preparing the client credential or performing private key signing.
+
+**Possible Causes**
+
+1. Communication with the certificate management service fails, or the certificate management service encounters an exception during handling.
+
+2. The credential data returned by the certificate management service is abnormal, the signing session is lost, or the length of the returned signature data is abnormal.
+
+3. The certificate management service returns multiple credentials matching the certificate key alias, so the credential to use cannot be uniquely determined.
+
+4. The certificate management service does not support the current credential query, read, or sign operation.
+
+**Solution**
+
+1. Record the error code and error message, and check the running status of the certificate management service in combination with system logs.
+
+2. Refer to [Application Certificate Development](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md) to check whether the credential can be queried and used normally.
+
+3. If multiple matching credentials exist, verify the credential and certificate key alias of the current application, and reconnect using an alias that uniquely matches the target credential.
+
+4. Verify the certificate management service capability, and switch to an environment or credential that supports the current credential query, read, or sign operation.
+
+5. If the failure is temporary, re-initiate the connection after the fault is restored. If the failure persists, troubleshoot the cause of the service or credential exception to avoid infinite retries.
+
+## 2303606 No Permission to Use the Private Key Corresponding to the Alias
+
+**Error Message**
+
+Access to the private key of the alias is denied.
+
+**Description**
+
+When **TLSSocket.connect()** is called with the certAlias parameter to establish a TLS connection, if the authorization check for the use of the corresponding private key fails, the connection fails and this error code is returned. For example, when the system calls the private key for signing during the TLS handshake, this error code may be returned due to a failure in the authorization check for the use of the private key.
+
+Having the [ohos.permission.ACCESS_CERT_MANAGER](../../security/AccessToken/permissions-for-all.md#ohospermissionaccess_cert_manager) permission does not mean having the permission to use the private key corresponding to the alias. If the application lacks the **ohos.permission.ACCESS_CERT_MANAGER** permission, error code [201](../errorcode-universal.md#201-api-permission-verification-failed) is returned.
+
+**Possible Causes**
+
+The current calling application does not have the permission to use the corresponding private key, or the related authorization verification fails.
+
+**Solution**
+
+1. Verify the certificate key alias and the identity of the calling application, and confirm that the credential corresponding to the alias belongs to the current calling application.
+
+2. Refer to the [Application Certificate Development](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md), check the permission to use the private key corresponding to the credential, and re-initiate the connection after confirming that the permission is available.

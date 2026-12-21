@@ -6,7 +6,7 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4411ebca9ae11d221073cfa470199e385cdf6bec translatedAt=2026-11-02T12:55:31.202Z pushedAt=2026-11-09T02:06:05.602Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-14T03:19:12.431Z pushedAt=2026-12-14T07:00:36.663Z nl=1 -->
 
 The UIObserver class provides non-intrusive monitoring capabilities for UI component behavior changes. Non-intrusive monitoring means that after registering a callback, you do not need to manually poll or actively query component states; when the target component state changes, the system automatically triggers the callback and returns the updated information. UIObserver supports monitoring various UI behaviors, including Navigation page state changes (NavDestination), scroll events, route page states, screen pixel density changes, draw and layout completion, click events, gesture trigger information, text changes, and component content switching. This class is suitable for scenarios such as page lifecycle monitoring, scroll event handling, and rendering performance optimization.
 
@@ -709,7 +709,7 @@ Listens for drawing instruction dispatch in each frame.
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| type     | string                                                       | Yes  | Event event. The value **'willDraw'** indicates whether drawing is about to occur.|
+| type     | string                                                       | Yes  | Event type. The value **'willDraw'** indicates whether drawing is about to occur.|
 | callback | Callback\<void\>        | Yes  | Callback function with no input parameters and no return value. It is used to receive notifications and execute custom processing when the drawing commands of each frame are issued.                |
 
 **Example**
@@ -759,7 +759,7 @@ Unregisters the listener for drawing instruction dispatch in each frame.
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| type     | string                                                       | Yes  | Event event. The value **'willDraw'** indicates whether drawing is about to occur.|
+| type     | string                                                       | Yes  | Event type. The value **'willDraw'** indicates whether drawing is about to occur.|
 | callback | Callback\<void\>        | No  | Target listener to unregister. If no parameter is provided, all drawing instruction dispatch listeners are unregistered.                 |
 
 **Example**
@@ -1179,7 +1179,7 @@ Unregisters the click event command dispatch listener previously registered usin
 | Name  | Type                                                        | Mandatory| Description                                                 |
 | -------- | ------------------------------------------------------------ | ---- | ----------------------------------------------------- |
 | type     | string                                                       | Yes  | Event type. The value **'willClick'** indicates click event instruction dispatch.|
-| callback | [GestureEventListenerCallback](arkts-apis-uicontext-t.md#gestureeventlistenercallback) | No   | Listener to unregistered. If no parameter is provided, all click event instruction dispatch listeners are unregistered.                                |
+| callback | [GestureEventListenerCallback](arkts-apis-uicontext-t.md#gestureeventlistenercallback) | No   | Listener to unregister. If no parameter is provided, all click event instruction dispatch listeners are unregistered.                                |
 
 **Example**
 
@@ -1764,7 +1764,7 @@ See the example for [on('tabChange')](#ontabchange22-1).
 
 on(type: 'textChange', callback: Callback\<observer.TextChangeEventInfo\>): void
 
-Listens globally for text input field changes events.
+Listens globally for text input field change events.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -1774,7 +1774,7 @@ Listens globally for text input field changes events.
 
 | Name  | Type                                                 | Mandatory| Description                                                                    |
 | -------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------------------ |
-| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field changes events.|
+| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field change events.|
 | callback | Callback\<observer.[TextChangeEventInfo](js-apis-arkui-observer.md#textchangeeventinfo22)\> | Yes  | Callback used to return the text change information.|
 
 **Example**
@@ -1867,7 +1867,7 @@ struct TextUiObserver {
 
 off(type: 'textChange', callback?: Callback\<observer.TextChangeEventInfo\>): void
 
-Unregisters the global listener for text input field changes events.
+Unregisters the global listener for text input field change events.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -1877,8 +1877,8 @@ Unregisters the global listener for text input field changes events.
 
 | Name  | Type                                                 | Mandatory| Description                                                                    |
 | -------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------------------ |
-| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field changes events.|
-| callback | Callback\<observer.[TextChangeEventInfo](js-apis-arkui-observer.md#textchangeeventinfo22)\> | No  | Target listener to unregister. If no parameter is provided, all listeners registered for text input field changes events are unregistered.|
+| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field change events.|
+| callback | Callback\<observer.[TextChangeEventInfo](js-apis-arkui-observer.md#textchangeeventinfo22)\> | No  | Target listener to unregister. If no parameter is provided, all listeners registered for text input field change events are unregistered.|
 
 **Example**
 
@@ -1898,7 +1898,7 @@ Registers a local listener for text changes in the input box with the specified 
 
 | Name  | Type                                                 | Mandatory| Description                                                                    |
 | -------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------------------ |
-| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field changes events.|
+| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field change events.|
 | identity | observer.[ObserverOptions](js-apis-arkui-observer.md#observeroptions12) | Yes  | ID of the text input component to be listened on.                            |
 | callback | Callback\<observer.[TextChangeEventInfo](js-apis-arkui-observer.md#textchangeeventinfo22)\> | Yes  | Callback used to return the text change information.|
 
@@ -1920,7 +1920,7 @@ Unregisters the local listener for text changes in the text input box with the s
 
 | Name  | Type                                                 | Mandatory| Description                                                                    |
 | -------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------------------ |
-| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field changes events.|
+| type     | string                                                | Yes  | Event type. The value is fixed at **'textChange'**, indicating text input field change events.|
 | identity | observer.[ObserverOptions](js-apis-arkui-observer.md#observeroptions12) | Yes  | ID of the text input component listened on.|
 | callback | Callback\<observer.[TextChangeEventInfo](js-apis-arkui-observer.md#textchangeeventinfo22)\> | No  | Target listener to unregister. If no parameter is passed, all listeners for the text input component with the specified IDs are canceled.|
 
@@ -2604,7 +2604,7 @@ Registers a callback for window size layout breakpoint changes. This enables ada
 | Name      | Type                                                        | Mandatory| Description                                                        |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | type         | string                                                       | Yes  | Event type. The value is fixed at **'windowSizeLayoutBreakpointChange'**, indicating window size layout breakpoint changes.|
-| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)> | Yes  | Callback used to return the result. It carries **WindowSizeLayoutBreakpointInfo** that contains the layout breakpoint enumeration values for the window width and height.|
+| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)\> | Yes   | Callback used to return the result. It carries **WindowSizeLayoutBreakpointInfo** that contains the layout breakpoint enumeration values for the window width and height. |
 
 **Example**
 
@@ -2674,7 +2674,7 @@ Unregisters previously registered window size layout breakpoint change listeners
 | Name      | Type                                          | Mandatory| Description                                                        |
 | ------------ | ---------------------------------------------- | ---- | ------------------------------------------------------------ |
 | type         | string                                         | Yes  | Event type. The value is fixed at **'windowSizeLayoutBreakpointChange'**, indicating window size layout breakpoint changes.|
-| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)>    | No  | Target listener to unregister. If no parameter is provided, all window size layout breakpoint change listeners for the current [UIContext](arkts-apis-uicontext-uicontext.md) are removed.|
+| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)\>    | No   | Target listener to unregister. If no parameter is provided, all window size layout breakpoint change listeners for the current [UIContext](arkts-apis-uicontext-uicontext.md) are removed. |
 
 **Example**
 
@@ -2762,7 +2762,7 @@ Unregister the listener for content switching events of the **Swiper** component
 
 | Name  | Type                        | Mandatory| Description                                                        |
 | -------- | ---------------------------- | ---- | ------------------------------------------------------------ |
-| callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)> | No  | Target listener to unregister. If this parameter is not passed, all listener callbacks for content switch events on all Swiper components are unregistered.|
+| callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)\> | No   | Target listener to unregister. If this parameter is not passed, all listener callbacks for content switch events on all **Swiper** components are unregistered. |
 
 **Example**
 
@@ -2782,7 +2782,7 @@ Listens for content switching events of a specific **Swiper** component identifi
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| config  | observer.[ObserverOptions](js-apis-arkui-observer.md#observeroptions12) | Yes  | Swiper component to be listened. This parameter identifies the Swiper component whose content switch events need to be listened for, via attributes such as **id**.                                  |
+| config  | observer.[ObserverOptions](js-apis-arkui-observer.md#observeroptions12) | Yes  | Swiper component to be listened to. This parameter identifies the Swiper component whose content switch events need to be listened for, via attributes such as **id**.                                  |
 | callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)\>  | Yes  | Callback used to return the result. It provides the **Swiper** content switching information using a **SwiperContentInfo** object. |
 
 **Example**
@@ -3146,4 +3146,44 @@ Removes the listener callback registered using the **onNavDestinationSizeChangeB
 
 See the example for the [onNavDestinationSizeChangeByUniqueId](#onnavdestinationsizechangebyuniqueid23) API.
 
-<!--no_check-->
+## onNodeSensitiveInput
+
+onNodeSensitiveInput(nodeIdentity: NodeIdentity, callback: NodeSensitiveInputCallback): void
+
+Registers a callback for listening to the touch, mouse, or key input of a specified node and triggers the callback before event distribution. User input, agent input, and agent input blocked by [agentControlMode](arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode) can all trigger the listening. Events whose hit test target is a child node are not reported.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | Yes | Identity of the node to listen to. If the node does not exist, the registration does not take effect. |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | Yes | Callback invoked before event distribution. Multiple callbacks can be registered for the same node. |
+
+## offNodeSensitiveInput
+
+offNodeSensitiveInput(nodeIdentity: NodeIdentity, callback?: NodeSensitiveInputCallback): void
+
+Unregisters the callback for listening to the sensitive input event of the specified node.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | Yes | Node identity. |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | No | Callback to unregister. If no value is passed, all callbacks for listening to the sensitive input event of the node are unregistered. |

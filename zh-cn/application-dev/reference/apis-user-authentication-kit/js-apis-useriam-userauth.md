@@ -146,7 +146,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 ## EnrolledState<sup>12+</sup>
 
-用户注册凭据的状态。该接口用于描述用户已注册的认证凭据（如人脸、指纹、伴随设备）的当前状态，包括凭据摘要和数量。应用可通过[getEnrolledState](#userauthgetenrolledstate12)接口查询凭据状态，用于检测用户凭据是否发生变化（如新增或删除指纹/人脸/伴随设备），以便做出相应的业务处理。
+用户注册凭据的状态。该接口用于描述用户已注册的认证凭据（如人脸、指纹、伴随设备）的当前状态，包括凭据摘要和数量。应用可通过[getEnrolledState()](#userauthgetenrolledstate12)接口查询凭据状态，用于检测用户凭据是否发生变化（如新增或删除指纹/人脸/伴随设备），以便做出相应的业务处理。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -327,7 +327,7 @@ try {
 
 ## UserAuthResult<sup>10+</sup>
 
-用户认证结果。认证通过时，返回认证类型和认证通过的令牌信息；认证不通过时，返回相应的错误码。该接口用于描述认证完成后的结果信息，应用可通过[IAuthCallback](#iauthcallback10)的onResult回调获取此结果。
+用户认证结果。认证通过时，返回认证类型和认证通过的令牌信息；认证不通过时，返回相应的错误码。该接口用于描述认证完成后的结果信息，应用可通过[IAuthCallback](#iauthcallback10)的onResult()回调获取此结果。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -339,6 +339,22 @@ try {
 | token    | Uint8Array                     |  否  |  是  | 认证通过时，返回认证通过的令牌信息。令牌最大长度为1024字节，包含用户身份认证的凭证，可用于后续的安全操作验证（如支付确认、敏感数据访问等）。令牌中包含认证时的挑战值，业务可通过验证挑战值来防止重放攻击。 |
 | authType | [UserAuthType](#userauthtype8) |  否  |  是  | 认证通过时，返回实际使用的认证类型。当[AuthParam](#authparam10)的authType指定了多种认证类型时，此字段标识用户实际选择并完成认证的类型。                           |
 | enrolledState<sup>12+</sup> | [EnrolledState](#enrolledstate12) |  否  |  是  | 认证通过时，返回注册凭据的状态。包含当前认证类型的凭据摘要和数量。应用可通过对比此值与之前保存的值，判断用户凭据是否发生变化。若启用了认证结果复用且之前认证使用的凭据已被删除（人脸或指纹），返回的enrolledState中credentialCount和credentialDigest均为0。|
+
+## AuthCallbackOnResultFunc
+
+type AuthCallbackOnResultFunc = (result: UserAuthResult) => void
+
+回调函数，返回认证结果。认证成功时，可以通过[UserAuthResult](#userauthresult10)获取到认证成功的令牌信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| result | [UserAuthResult](#userauthresult10) | 是 | 用户认证结果。包含认证结果码、认证令牌等信息。 |
 
 ## IAuthCallback<sup>10+</sup>
 
@@ -545,7 +561,7 @@ type AuthTipCallback = (authTipInfo: AuthTipInfo) => void
 
 | 参数名 | 类型                                | 必填 | 说明       |
 | ------ | -----------------------------------| ---- | ---------- |
-| authTipInfo | [AuthTipInfo](#authtipinfo20)   | 是   | 认证中间状态。包含认证类型(tipType)和状态码(tipCode)。应用应根据tipCode执行相应处理：<br>- COMPARE_FAILURE(1)：提示用户重新尝试。<br>- TIMEOUT(2)：提示用户操作超时。<br>- TEMPORARILY_LOCKED(3)：提示用户等待冻结解除。<br>- PERMANENTLY_LOCKED(4)：提示用户需PIN解锁。<br>- WIDGET_LOADED(5)：认证界面已加载，可执行初始化。<br>- WIDGET_RELEASED(6)：认证界面已释放，可执行后续操作。<br>- COMPARE_FAILURE_WITH_FROZEN(7)：提示用户认证不通过且已冻结。 |
+| authTipInfo | [AuthTipInfo](#authtipinfo20)   | 是   | 认证中间状态。包含认证类型（tipType）、状态码（tipCode）和可选的扩展信息（extraInfo）。应用应根据tipCode执行相应处理：<br>- COMPARE_FAILURE(1)：提示用户重新尝试。<br>- TIMEOUT(2)：提示用户操作超时。<br>- TEMPORARILY_LOCKED(3)：提示用户等待冻结解除。<br>- PERMANENTLY_LOCKED(4)：提示用户需PIN解锁。<br>- WIDGET_LOADED(5)：认证界面已加载，可执行初始化。<br>- WIDGET_RELEASED(6)：认证界面已释放，可执行后续操作。<br>- COMPARE_FAILURE_WITH_FROZEN(7)：提示用户认证不通过且已冻结。 |
 
 **示例：**
 <!--code_no_check-->
@@ -597,7 +613,7 @@ try {
 
 用于执行用户身份认证，并支持使用统一用户身份认证控件。该接口提供了完整的用户认证能力，包括订阅认证结果、订阅认证中间状态、启动认证和取消认证等操作。通过统一认证控件，可以为用户提供标准化的认证界面和一致的认证体验。
 
-使用以下接口前，需先通过[getUserAuthInstance](#userauthgetuserauthinstance10)方法获取UserAuthInstance对象。
+使用以下接口前，需先通过[getUserAuthInstance()](#userauthgetuserauthinstance10)方法获取UserAuthInstance对象。
 
 > **说明：**
 >
@@ -622,7 +638,7 @@ on(type: 'result', callback: IAuthCallback): void
 | 参数名   | 类型                              | 必填 | 说明                                       |
 | -------- | --------------------------------- | ---- | ------------------------------------------ |
 | type     | 'result'                          | 是   | 订阅事件类型，表明该事件用来返回认证结果，当[start()](#start10)调用完成，发起身份认证并完成认证交互后，触发该事件。 |
-| callback | [IAuthCallback](#iauthcallback10) | 是   | 认证接口的回调函数，用于返回认证结果。     |
+| callback | [IAuthCallback](#iauthcallback10) | 是   | 用于返回认证结果的回调函数。     |
 
 **错误码：**
 
@@ -769,7 +785,7 @@ off(type: 'result', callback?: IAuthCallback): void
 | 参数名   | 类型                              | 必填 | 说明                                       |
 | -------- | --------------------------------- | ---- | ------------------------------------------ |
 | type     | 'result'                          | 是   | 订阅事件类型，表明该事件用来返回认证结果。 |
-| callback | [IAuthCallback](#iauthcallback10) | 否   | 认证接口的回调函数，用于返回认证结果。当不传该参数时默认值为调用[on('result')](#onresult10-1)接口时传递的参数值。|
+| callback | [IAuthCallback](#iauthcallback10) | 否   | 要取消订阅的回调函数。当不传该参数时默认值为调用[on('result')](#onresult10-1)接口时传递的参数值。|
 
 **错误码：**
 
@@ -832,7 +848,8 @@ start(): void
 
 > **说明：**
 >
-> 每个UserAuthInstance只能进行一次认证，需要再次认证时，必须重新获取UserAuthInstance。
+> - 每个UserAuthInstance只能进行一次认证，需要再次认证时，必须重新获取UserAuthInstance。
+> - 当应用需要发起后台认证时，需申请ohos.permission.USER_AUTH_FROM_BACKGROUND，该能力及权限仅面向系统应用开放。
 
 **需要权限：** 
 
@@ -1139,7 +1156,7 @@ getUserAuthInstance(authParam: AuthParam, widgetParam: WidgetParam): UserAuthIns
 
 | 类型                                    | 说明                       |
 | --------------------------------------- | -------------------------- |
-| [UserAuthInstance](#userauthinstance10) | 支持用户界面的认证器对象。获取实例后，需调用[on('result')](#onresult10-1)订阅认证结果，再调用[start](#start10)启动认证。认证完成后，可通过回调获取认证结果。 |
+| [UserAuthInstance](#userauthinstance10) | 支持用户界面的认证器对象。获取实例后，需调用[on('result')](#onresult10-1)订阅认证结果，再调用[start()](#start10)启动认证。认证完成后，可通过回调获取认证结果。 |
 
 **错误码：**
 
@@ -1255,7 +1272,7 @@ type UserRecognitionResultCallback = (result: UserRecognitionResult) => void
 
 ## UserRecognitionMgr
 
-提供查询和订阅用户识别结果的接口。通过[getUserRecognitionMgr](#userauthgetuserrecognitionmgr)获取实例。
+提供查询和订阅用户识别结果的接口。通过[getUserRecognitionMgr()](#userauthgetuserrecognitionmgr)获取实例。
 
 > **说明：**
 >
@@ -1383,7 +1400,7 @@ offUserRecognitionChange(callback?: UserRecognitionResultCallback): void
 
 | 参数名   | 类型                                                         | 必填 | 说明                           |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------ |
-| callback | [UserRecognitionResultCallback](#userrecognitionresultcallback) | 否   | 要取消的回调。仅可取消通过本实例[onUserRecognitionChange](#onuserrecognitionchange)订阅的回调；不指定则取消本实例下所有已注册的回调。 |
+| callback | [UserRecognitionResultCallback()](#userrecognitionresultcallback) | 否   | 要取消的回调。仅可取消通过本实例[onUserRecognitionChange()](#onuserrecognitionchange)订阅的回调；不指定则取消本实例下所有已注册的回调。 |
 
 **错误码：**
 
@@ -1669,7 +1686,7 @@ try {
           // do others.
       }
     }
-  } as userAuth.AuthEvent);
+  });
   auth.start();
   console.info('auth start successfully.');
 } catch (error) {
@@ -1889,6 +1906,13 @@ getAvailableStatus(authType: UserAuthType, authTrustLevel: AuthTrustLevel): void
 
 查询指定类型和等级的认证能力是否支持。该接口用于检查当前设备是否支持指定的认证类型和认证可信等级，帮助应用在发起认证前判断认证能力是否可用，从而避免不必要的认证不通过。若查询通过（无错误抛出），表示认证能力可用；若抛出错误，应用应根据错误码判断具体原因并采取相应处理。
 
+> **说明：**
+>
+> - 如果未注册对应执行器，系统不支持该认证能力，需返回12500005。
+> - 如果已注册对应执行器，功能未禁用，但认证安全等级低于业务指定时，需返回12500006。
+> - 如果已注册对应执行器，功能未禁用，但用户未注册凭据时，需返回12500010。
+> - 如果已注册对应执行器，功能未禁用，但密码过期时，需返回12500013。
+
 **需要权限：** ohos.permission.ACCESS_BIOMETRIC
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
@@ -1899,22 +1923,8 @@ getAvailableStatus(authType: UserAuthType, authTrustLevel: AuthTrustLevel): void
 
 | 参数名         | 类型                               | 必填 | 说明                       |
 | -------------- | ---------------------------------- | ---- | -------------------------- |
-| authType       | [UserAuthType](#userauthtype8)     | 是   | 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。<br>**说明**：<br>从API version 11开始支持PIN查询。<br>从API版本26.0.0开始支持COMPANION_DEVICE查询。|
+| authType       | [UserAuthType](#userauthtype8)     | 是   | 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。<br>**说明**：<br>从API version 11开始支持PIN查询。<br>从API版本26.0.0开始支持COMPANION_DEVICE查询。<br>**注意**：若用户注册的锁屏口令是4位PIN时，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。|
 | authTrustLevel | [AuthTrustLevel](#authtrustlevel8) | 是   | 认证信任等级。用于指定查询的认证可信等级，有效值为ATL1(10000)、ATL2(20000)、ATL3(30000)、ATL4(40000)。等级越高，对认证方案的活体检测能力要求越高。       |
-
-> **错误码返回顺序说明：**
->
-> 如果未注册对应执行器，系统不支持该认证能力，需返回12500005。
->
-> 如果已注册对应执行器，功能未禁用，但认证安全等级低于业务指定时，需返回12500006。
->
-> 如果已注册对应执行器，功能未禁用，但用户未注册凭据时，需返回12500010。
->
-> 如果已注册对应执行器，功能未禁用，但密码过期时，需返回12500013。
-
-> **注意：**
->
-> 若用户注册的锁屏口令是4位PIN时，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。
 
 **错误码：**
 
@@ -1959,7 +1969,7 @@ try {
 | TRUST_LEVEL_NOT_SUPPORT          | 12500006      | 认证等级不支持。表示指定的认证可信等级高于当前认证类型所能达到的最高等级。建议降低认证等级或使用更安全的认证类型。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | BUSY                             | 12500007      | 系统繁忙。表示认证服务正忙于处理其他请求，建议稍后重试。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。     |
 | INVALID_PARAMETERS<sup>20+</sup> | 12500008      | 参数校验失败。表示传入的参数不符合要求，如参数类型错误、参数值超出范围等。建议检查参数并重新调用。<br> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。  |
-| LOCKED                           | 12500009      | 认证器已锁定。表示认证器因连续多次认证不通过而进入冻结状态，用户需等待冻结解除或使用PIN解锁后才能继续认证。可通过[getAuthLockState](#userauthgetauthlockstate22)查询具体冻结状态。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。  |
+| LOCKED                           | 12500009      | 认证器已锁定。表示认证器因连续多次认证不通过而进入冻结状态，用户需等待冻结解除或使用PIN解锁后才能继续认证。可通过[getAuthLockState()](#userauthgetauthlockstate22)查询具体冻结状态。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。  |
 | NOT_ENROLLED                     | 12500010      | 用户未录入指定的系统身份认证凭据。表示用户未注册所请求的认证类型（如请求指纹认证但用户未录入指纹）。建议引导用户先注册相应凭据。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | CANCELED_FROM_WIDGET<sup>10+</sup> | 12500011 | 用户取消了系统认证方式，选择应用自定义认证。表示用户点击了认证界面上的导航按钮，选择使用应用提供的自定义认证方式。应用需拉起自定义认证界面。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | PIN_EXPIRED<sup>12+</sup> | 12500013 | 锁屏密码过期。表示系统锁屏口令已过期（如企业策略要求定期更换密码），用户需更新锁屏密码后才能继续使用认证功能。<br> **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |

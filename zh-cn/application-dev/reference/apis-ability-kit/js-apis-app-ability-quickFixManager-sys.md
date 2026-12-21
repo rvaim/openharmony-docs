@@ -80,7 +80,7 @@ applyQuickFix(hapModuleQuickFixFiles: Array\<string>, callback: AsyncCallback\<v
 | ------- | -------- |
 | 201      | Permission denied. |
 | 202      | Not system application. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 18500002 | Invalid patch package. |
 | 18500008 | Internal error. |
 
@@ -141,7 +141,7 @@ applyQuickFix(hapModuleQuickFixFiles: Array\<string>): Promise\<void>;
 | ------- | -------- |
 | 201      | Permission denied. |
 | 202      | Not system application. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 18500002 | Invalid patch package. |
 | 18500008 | Internal error. |
 
@@ -191,7 +191,7 @@ getApplicationQuickFixInfo(bundleName: string, callback: AsyncCallback\<Applicat
 | ------- | -------- |
 | 201      | Permission denied. |
 | 202      | Not system application. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 18500001 | The bundle does not exist or no patch has been applied. |
 | 18500008 | Internal error. |
 
@@ -247,7 +247,7 @@ getApplicationQuickFixInfo(bundleName: string): Promise\<ApplicationQuickFixInfo
 | ------- | -------- |
 | 201      | Permission denied. |
 | 202      | Not system application. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 18500001 | The bundle does not exist or no patch has been applied. |
 | 18500008 | Internal error. |
 
@@ -296,7 +296,7 @@ revokeQuickFix(bundleName: string, callback: AsyncCallback\<void>): void;
 | ------- | -------- |
 | 201      | The application does not have permission to call the interface. |
 | 202      | The application is not system-app, can not use system-api. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 18500001 | The bundle does not exist or no patch has been applied. |
 | 18500009 | The application has an ongoing quick fix task. |
 
@@ -348,7 +348,7 @@ revokeQuickFix(bundleName: string): Promise\<void>;
 | ------- | -------- |
 | 201      | The application does not have permission to call the interface. |
 | 202      | The application is not system-app, can not use system-api. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 18500001 | The bundle does not exist or no patch has been applied. |
 | 18500009 | The application has an ongoing quick fix task. |
 

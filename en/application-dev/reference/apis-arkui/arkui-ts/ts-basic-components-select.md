@@ -5,6 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=aaf11588de03c67d5a90c2cfd613fc16c89ff299 translatedAt=2026-12-07T12:08:05.165Z pushedAt=2026-12-11T02:04:40.301Z nl=1 -->
 
 The **Select** component provides a drop-down menu that allows users to select among multiple options. The **Select** component allows you to set option icons, custom styles, and dividers. It is suitable for scenarios where multiple options need to be displayed in a limited space for users to select.
 
@@ -60,7 +61,7 @@ Since API version 18, this attribute supports two-way binding through [!!](../..
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                    |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------ |
@@ -80,7 +81,7 @@ This attribute supports two-way binding through [$$](../../../ui/state-managemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -100,7 +101,7 @@ Since API version 18, this attribute supports two-way binding through [!!](../..
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                    |
 | ------ | ---------------------------------------------------- | ---- | ------------------------ |
@@ -120,7 +121,7 @@ This attribute supports two-way binding through [$$](../../../ui/state-managemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -138,7 +139,7 @@ Sets the size of the **Select** component.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                             |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------- |
@@ -164,7 +165,7 @@ Sets the size of the **Select** component. Compared with [controlSize](#controls
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -234,7 +235,7 @@ Sets the divider style. If this attribute is not set, the divider is displayed b
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                                 |
 | ------ | ------- | ---- | --------------------------------------------------------------------- |
@@ -269,7 +270,7 @@ Sets the text style of the drop-down button. When **size** is set to **0**, the 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
@@ -287,7 +288,7 @@ Sets the text style of the drop-down button. When **size** is set to **0**, the 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                                        | Mandatory| Description                                                        |
 | ---------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -303,7 +304,7 @@ Sets the font color of the drop-down button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -321,7 +322,7 @@ Sets the font color of the drop-down button. Compared with [fontColor](#fontcolo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -337,7 +338,7 @@ Sets the background color of the selected option in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -355,7 +356,7 @@ Sets the background color of the selected option in the drop-down menu. Compared
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -371,7 +372,7 @@ Sets the text font of the selected option in the drop-down menu. When **size** i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
@@ -389,7 +390,7 @@ Sets the text font of the selected option in the drop-down menu. When **size** i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                                        | Mandatory| Description                                                        |
 | ---------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -405,7 +406,7 @@ Sets the font color of the selected option in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -423,7 +424,7 @@ Sets the font color of the selected option in the drop-down menu. Compared with 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -439,7 +440,7 @@ Sets the background color of options in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -457,7 +458,7 @@ Sets the background color of options in the drop-down menu. Compared with [optio
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -473,7 +474,7 @@ Sets the text font of options in the drop-down menu. When **size** is set to **0
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
@@ -493,7 +494,7 @@ Compared with [optionFont](#optionfont), this API supports the **undefined** typ
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                                        | Mandatory| Description                                                        |
 | ---------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -509,7 +510,7 @@ Sets the font color of options in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -527,7 +528,7 @@ Sets the font color of options in the drop-down menu. Compared with [optionFontC
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -545,7 +546,7 @@ Sets the spacing between the text and arrow of a drop-down menu option. This att
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                            |
 | ------ | ---------------------------- | ---- | ------------------------------------------------ |
@@ -563,7 +564,7 @@ Sets the spacing between the text and arrow of a drop-down menu option. This att
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name     | Type                                                        | Mandatory| Description                                                        |
 | ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -581,7 +582,7 @@ Sets the alignment between the text and arrow of an option.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -599,7 +600,7 @@ Sets the alignment between the text and arrow of an option. Compared with [arrow
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -617,7 +618,7 @@ Sets the alignment between the drop-down button and the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                     | Mandatory| Description                                                        |
 | --------- | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -636,7 +637,7 @@ Sets the alignment between the drop-down button and the drop-down menu. Compared
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                                        | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -659,7 +660,7 @@ The **Select** component maintains 16 vp spacing from both left and right screen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
@@ -681,7 +682,7 @@ The **Select** component maintains 16 vp spacing from both left and right screen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -703,7 +704,7 @@ If the actual height of all drop-down menu options is less than the set height, 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                | Mandatory| Description                    |
 | ------ | ------------------------------------ | ---- | ------------------------ |
@@ -725,7 +726,7 @@ If the actual height of all drop-down menu options is less than the set height, 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -747,7 +748,7 @@ Sets the background color of the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -765,7 +766,7 @@ Sets the background color of the drop-down menu. Compared with [menuBackgroundCo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -787,7 +788,7 @@ Sets the background blur style of the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -805,7 +806,7 @@ Sets the background blur style of the drop-down menu. Compared with [menuBackgro
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -823,7 +824,7 @@ Sets the avoidance mode for the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                     | Mandatory| Description                                                        |
 | --------- | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -841,7 +842,7 @@ Sets the outline style for the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -859,7 +860,7 @@ Sets whether to display the default selection icon.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -881,7 +882,7 @@ Creates a text modifier to customize the text style of the **Select** button. Af
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -903,7 +904,7 @@ Creates an arrow modifier to customize the drop-down arrow icon style of the **S
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -927,7 +928,7 @@ If the font of both [optionFont](#optionfont) and **optionTextModifier** is set,
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -951,7 +952,7 @@ If the font of both [selectedOptionFont](#selectedoptionfont) and **selectedOpti
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -969,7 +970,7 @@ Sets whether the drop-down menu is displayed in the subwindow. If this API is no
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -987,7 +988,7 @@ Sets whether the drop-down menu avoids the soft keyboard. If this API is not use
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1005,7 +1006,7 @@ Sets the minimum distance for the **Select** component to avoid the soft keyboar
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1025,7 +1026,7 @@ Sets the background blur style of the drop-down menu of the **Select** component
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1045,7 +1046,7 @@ Sets the background effect of the drop-down menu of the **Select** component.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                                        | Mandatory| Description                                      |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------ |
@@ -1065,7 +1066,7 @@ Sets the system material of the drop-down menu. Different system materials corre
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1163,7 +1164,7 @@ Triggered when a drop-down menu option is selected.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                         |
 | ------ | ------ | ---- | ----------------------------- |
@@ -1182,7 +1183,7 @@ Triggered when a drop-down menu option is selected. Compared with [onSelect](#on
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1200,7 +1201,7 @@ Defines the callback invoked when a drop-down menu option is selected.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1838,7 +1839,7 @@ struct Index {
 
 This example shows how to call [menuSystemMaterial](#menusystemmaterial) to set the system material of the drop-down menu to achieve the immersive light effect, and call [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) to set the system material of the **Select** component to achieve the immersive light effect.
 
-The figures in this example show the strong immersive light effects on a high-computing device. The immersive light effect of the component automatically adapts to the device's computing power and the immersive light effect set by the user in the system. No additional adaptation is required.
+The illustration in this example shows the strong effect on a high-computing-power device. The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
 
 Since API version 26.0.0, the **menuSystemMaterial** API is added.
 
@@ -1857,14 +1858,14 @@ struct Index {
         { value: 'SelectOption' }])
         .value('Click Show Options')
         /**
-         * Configure immersive frosted material for the selection box.
-         * ULTRA_THIN: ultra-thin translucent frosted effect with high transparency, making underlying content more visible.
+         * Configure the immersive frosted material of the selection box.
+         * ULTRA_THIN: ultra-thin transparent frosted effect with high transparency, making underlying content more visible.
          */
         .systemMaterial(new uiMaterial.ImmersiveMaterial({
             style: uiMaterial.ImmersiveStyle.ULTRA_THIN
           }))
         /**
-         * Configure immersive frosted material for the drop-down panel.
+         * Configure the immersive frosted material of the drop-down panel.
          * THICK: thick frosted effect with lower transparency and stronger occlusion.
          */
         .menuSystemMaterial(new uiMaterial.ImmersiveMaterial({

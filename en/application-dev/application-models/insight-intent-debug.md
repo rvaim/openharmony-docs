@@ -1,14 +1,22 @@
+---
+kits: ["Ability Kit"]
+description: "Describes how to enable the Intent Framework debugging capability in Developer options on a phone, query registered intents, and execute intents to verify the integration result."
+keywords: [intent debugging, Developer options, intent query, intent execution, debugging tool, API 20]
+doctype: guide
+status: active
+---
 # Debugging Intents
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @linjunjie6-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=38e33dd242ec56ce47875ecd0127fa2c1d4eee7c translatedAt=2026-12-09T07:59:44.582Z pushedAt=2026-12-10T11:05:53.705Z nl=1 -->
 
 ## Overview
-The InsightIntent framework provides an intent debugging tool for debugging intents after they access the framework. This tool can be used to query and execute intents.
+Starting from API version 20, the Intent Framework provides an intent debugging tool for intent debugging after integrating the Intent Framework. The tool supports querying intents and executing intents.
 
 ## Constraints
 Intent debugging is supported only on mobile phones, and the corresponding API version must be 20 or later.
@@ -42,4 +50,4 @@ Intent debugging is supported only on mobile phones, and the corresponding API v
       | [@InsightIntentEntry](../../application-dev/reference/apis-ability-kit/js-apis-app-ability-InsightIntentDecorator.md#insightintententry)| UI_EXTENSION_ABILITY | A semi-modal window appears in the lower part to display the embedded [UIExtensionAbility](../../application-dev/reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#uiextensionability) page.|
       | <!--DelRow--> [@InsightIntentEntry](../../application-dev/reference/apis-ability-kit/js-apis-app-ability-InsightIntentDecorator.md#insightintententry) | SERVICE_EXTENSION_ABILITY | A semi-modal window appears in the lower part to display the intent call return result.|
       | [@InsightIntentFunctionMethod](../../application-dev/reference/apis-ability-kit/js-apis-app-ability-InsightIntentDecorator.md#insightintentfunctionmethod) | UI_ABILITY_BACKGROUND | A semi-modal window appears in the lower part to display the intent call return result.|
-      | [@InsightIntentForm](../../application-dev/reference/apis-ability-kit/js-apis-app-ability-InsightIntentDecorator.md#insightintentform) | - | An embedded widget page. You can tap the widget to go to the application.|
+      | [@InsightIntentForm](../../application-dev/reference/apis-ability-kit/js-apis-app-ability-InsightIntentDecorator.md#insightintentform) | - | An embedded widget page. You can tap the widget to go to the application. |

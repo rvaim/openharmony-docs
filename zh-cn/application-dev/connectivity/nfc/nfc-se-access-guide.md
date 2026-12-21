@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍如何通过OMAPI访问设备中的eSE或SIM安全单元，完成服务创建、Reader选择、会话与逻辑通道建立、APDU收发及资源释放。"
+keywords: [安全单元, SE, OMAPI, eSE, SIM, 逻辑通道, APDU, 访问控制]
+doctype: guide
+status: active
+---
 # 安全单元访问开发指南
 
 <!--Kit: Connectivity Kit-->
@@ -38,7 +45,7 @@
 
 > **注意：**
 >
-> - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage模型)，作为目前主推并长期演进的模型。
+> - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)，作为目前主推并长期演进的模型。
 > - 由于SE的安全级别较高，必须将构建模式设置为release进行打包，否则应用将无法正常运行。
 
 ```ts

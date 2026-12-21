@@ -74,6 +74,17 @@ static&nbsp;connect\<T extends object\>( <br>
 | -------------------------------------- | ------------------------------------------------------------ |
 | T \| undefined | 创建或获取AppStorageV2数据成功时，返回数据；否则返回undefined。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140104 | The data is not stored in AppStorageV2, and the constructor used to obtain the default value is not a valid function. |
+| 140107 | The default value type or the connected data type does not match the key. |
+| 140116 | The key is invalid; for example, the type name cannot be resolved to a valid key. |
+
 **示例：**
 
 ```ts
@@ -114,6 +125,13 @@ static&nbsp;remove\<T\>(keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithAr
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs](#typeconstructorwithargst)\<T\> | 是   | 需要删除的key；如果指定的是type类型，删除的key为type的name。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140116 | The key is invalid: the actual type does not match the type or the string. |
 
 **示例：**
 
@@ -204,6 +222,18 @@ static globalConnect\<T extends object\>(type: ConnectOptions\<T\>): T | undefin
 |类型   |说明                 |
 |----------|-----------------------------------|
 |T \| undefined    |创建或获取数据成功时，返回数据；否则返回undefined。    |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **示例：**
 仅供开发者了解globalConnect用法，完整使用需开发者自行编写@Entry组件。
@@ -308,6 +338,18 @@ struct Page1 {
 |----------|-----------------------------------|
 |T \| undefined    |创建或获取数据成功时，返回数据；否则返回undefined。    |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
+
 **示例：**
 
 如下展示globalConnect持久化Map类型的示例代码：
@@ -357,6 +399,10 @@ static&nbsp;save\<T\>(keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs
 > 由于非[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md)的数据改变不会触发[PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md)的自动持久化，当非\@Trace的数据发生变化且需要持久化时，可调用该接口持久化对应key的数据。
 >
 > 手动持久化当前内存中不处于connect状态的key是无意义的。
+>
+> 持久化过程中发生错误（如序列化失败或配额超限）时，若已通过[notifyOnError](#notifyonerror)注册回调，则错误通过该回调上报。建议开发者注册回调以感知持久化失败；否则，持久化失败将根据错误类型以抛出异常或输出错误日志的方式提示开发者。
+>
+> 入参为**null**或**undefined**时不会抛出异常，仅上报警告，该接口不生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -367,6 +413,15 @@ static&nbsp;save\<T\>(keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs
 | 参数名   | 类型   | 必填 | 说明               |
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是   | 需要持久化的key；如果指定的是type类型，持久化的key为type的name。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **示例：**
 
@@ -402,7 +457,7 @@ static notifyOnError(callback: PersistenceErrorCallback | undefined): void
 
 | 参数名   | 类型   | 必填 | 说明               |
 | -------- | ------ | ---- | ---------------------- |
-| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | 是   | 持久化失败时的回调函数。回调参数包括：key（出错的键值）、reason（出错原因类型，取值为'quota'、'serialization'或'unknown'）、message（出错的详细信息）和oldValue（反序列化失败时返回的旧数据，可选）。 |
+| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | 是   | 持久化失败时的回调函数。回调参数包括：key（出错的键值）、reason（出错原因类型，取值为'quota'、'serialization'或'unknown'）、message（出错的详细信息）和oldValue（反序列化失败时返回的旧数据，可选）。若未调用该接口（或传入**undefined**取消注册回调），持久化失败将根据错误类型以抛出异常或输出错误日志的方式提示开发者。建议开发者注册回调以感知持久化失败。 |
 
 **示例：**
 
@@ -426,7 +481,7 @@ globalConnect参数类型。
 |type        | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst)   |否   |否   |指定的类型。         |
 |key         | string   |否   |是   |传入的key，不传则使用type的名字作为key。             |
 |defaultCreator   | [StorageDefaultCreator\<T\>](#storagedefaultcreatort)   |否   |是   |默认数据的构造器，建议传递，如果globalConnect是第一次连接key，不传会报错。 |
-|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |否   |是    |加密级别：EL1-EL5，对应数值：0-4，详见[加密级别](../../application-models/application-context-stage.md#获取和修改加密分区)。不传时默认为EL2，不同加密级别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4会直接运行crash。同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。 |
+|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |否   |是    |加密级别：EL1-EL5，对应数值：0-4，详见[加密级别](../../application-models/application-context-stage.md#获取和修改加密分区)。不传时默认为EL2，不同加密级别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4范围内，将抛出**BusinessError**异常（140106）。<br>同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。 |
 |ignoreReadOnlyProperties      | boolean   |否   |是    |是否忽略只读属性。当值为false时，反序列化含有只读属性的类（例如被[@Computed](../../ui/state-management/arkts-new-computed.md)装饰的getter函数）时会抛出错误。当值为true时，将忽略只读属性，不会抛出错误。默认值为false。<br>**起始版本：** 26.1.0 <br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## ConnectOptionsCollections\<T, S\><sup>23+</sup>
@@ -1174,9 +1229,9 @@ static addMonitor(target: object, path: string | string[], monitorCallback: Moni
 以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|addMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|addMonitor failed because path must be string or Array of string.|
+|130002|addMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **示例：**
 下面的示例：
@@ -1247,9 +1302,9 @@ static clearMonitor(target: object, path: string | string[], monitorCallback?: M
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|clearMonitor failed because path must be string or Array of string.|
+|130002|clearMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **示例：**
 在下面的示例中：
@@ -2340,7 +2395,7 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
 
-具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-component-async-load.md)。
+具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-components-async-load.md)。
 
 **起始版本：** 26.1.0
 
@@ -2360,7 +2415,6 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 以下示例在\@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
@@ -2401,7 +2455,6 @@ struct HeavyComponent {
 
 以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
@@ -2872,15 +2925,15 @@ type ReusableComponentConstructor = Function
 
 ## RecoverableStorage
 
-提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage: 可恢复的UI状态存储](../../ui/state-management/arkts-new-recoverablestorage.md)。
+提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage：自动恢复UI状态](../../ui/state-management/arkts-new-recoverablestorage.md)。
 
 >**说明：**
 >
 >可恢复场景包括：
 >
->- 资源管控终止（如低内存）场景：恢复退后台时保存的值。
+>- 资源管控终止（如低内存）场景：恢复应用退后台时保存的值。前提是应用已调用[setRestoreEnabled](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)(true)开启恢复能力。
 >
->- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）且未注册错误观察者。
+>- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）、在UIAbility的onCreate中调用[restoreWindowStage](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)，已在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable`为true，且未注册错误观察者。
 >
 >仅系统携带恢复重启参数拉起的启动会执行恢复。用户手动启动应用始终为冷启动，[connect](#connect-1)返回默认值。
 
@@ -2908,9 +2961,11 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 >
 >3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError`上报错误。
 >
->4. 典型用法为修改所连接对象的属性。对例如[状态管理V1](../../ui/state-management/arkts-application-state-management-overview.md)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值会导致已存引用失效，不被跟踪。
+>4. 典型用法为修改所连接对象的属性（如`this.draft.text = 'new text'`）。反之，若对变量整体重新赋值（如`this.draft = new Draft()`）会导致已存引用失效，此后的修改不被跟踪。
 >
 >5. 变量按component入参获取的窗口级实例ID隔离，归属于不同窗口实例的变量互不影响。
+>
+>6. 单实例可保存的序列化数据上限为150KB，推荐数据总量不超过100KB。超出上限的数据不会被保存，并经`notifyOnError`上报错误。
 
 **起始版本：** 26.1.0
 
@@ -2947,7 +3002,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 可恢复状态变量的类型
 class Draft {
-  text: string = '';
+  public text: string = '';
   constructor(text: string = '') {
     this.text = text;
   }
@@ -2976,11 +3031,11 @@ struct DraftPage {
 
 static&nbsp;keys(component:&nbsp;BaseCustomComponent):&nbsp;Array\<string\>
 
-获取当前实例（以[component](#recoverableconnectoptionst-s)的窗口级实例ID，即每个窗口实例的唯一标识）注册的所有可恢复状态变量的key。
+获取指定组件实例注册的所有可恢复状态变量的key，实例以窗口级实例ID（每个窗口实例的唯一标识）区分。
 
 >**说明：**
 >
->key在Array中的顺序是无序的，与key注册的顺序无关。
+>key在返回数组中的排列顺序与注册顺序无关。
 
 **起始版本：** 26.1.0
 
@@ -3009,7 +3064,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 可恢复状态变量的类型
 class Draft {
-  text: string = '';
+  public text: string = '';
 }
 
 @Entry
@@ -3039,7 +3094,7 @@ struct MyPage {
 
 static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs\<T\>):&nbsp;void
 
-注销当前实例（以[component](#recoverableconnectoptionst-s)的窗口级实例ID标识）指定key的可恢复状态变量。注销后该变量不再保存与恢复，再次通过[connect](#connect-1)连接该key时返回默认值。
+注销指定组件实例中指定key的可恢复状态变量，实例以窗口级实例ID区分。注销后该变量不再保存与恢复，再次通过[connect](#connect-1)连接该key时返回默认值。
 
 >**说明：**
 >
@@ -3067,13 +3122,13 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 可恢复状态变量的类型
 class Draft {
-  text: string = '';
+  public text: string = '';
 }
 
 @Entry
 @Component
 struct MyPage {
-  // 连接可恢复状态变量
+  // 连接可恢复状态变量，未指定key时使用类型名作为key
   @State draft: Draft = RecoverableStorage.connect({
     component: this,   // 传入当前组件实例
     type: Draft,
@@ -3082,12 +3137,12 @@ struct MyPage {
 
   build() {
     Column() {
-      // 按key注销
-      Button('remove draft').onClick(() => {
-        RecoverableStorage.remove(this, 'draft');
+      // 按key注销，key为类型名Draft
+      Button('remove by key').onClick(() => {
+        RecoverableStorage.remove(this, 'Draft');
       })
-      // 按类型注销
-      Button('remove Draft').onClick(() => {
+      // 按类型注销，等价于注销以类型名Draft为key的变量
+      Button('remove by type').onClick(() => {
         RecoverableStorage.remove(this, Draft);
       })
     }
@@ -3107,14 +3162,14 @@ struct MyPage {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------| ---- | ---------------------- |
-| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
-| type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
-| key | string | 否 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
-| defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 是 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
-| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 集合嵌套\@Type成员的构造器，恢复时用于重建嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
-| notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+|--------|------| ---- | ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 否 | 否 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
+| key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
+| defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 否 | 否 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
+| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 容器元素构造器，恢复时用于重建容器中的嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
+| notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 是 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
 
 ## RecoverableStorageError
 
@@ -3128,18 +3183,17 @@ struct MyPage {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------| ---- | ---------------------- |
-| reason | 'serialization' \| 'deserialization' | 是 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。推荐数据总量：每实例≤100KB。（150KB序列化数据上限，与系统数据共享） |
-| keys | Array\<string\> | 是 | 保存或恢复失败所影响的可恢复状态变量key列表。 |
-| message | string | 是 | 错误的附加信息。 |
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+|--------|------| ---- | ---- | ---------------------- |
+| reason | 'serialization' \| 'deserialization' | 否 | 否 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。 |
+| keys | Array\<string\> | 否 | 否 | 保存或恢复失败所影响的可恢复状态变量key列表。 |
+| message | string | 否 | 否 | 错误的附加信息。 |
 
 ## NotifyOnErrorCallback
 
 type&nbsp;NotifyOnErrorCallback&nbsp;=&nbsp;(error:&nbsp;RecoverableStorageError)&nbsp;=>&nbsp;void
 
 定义用于上报[RecoverableStorage](#recoverablestorage)序列化/反序列化错误的回调类型。设置于连接选项（notifyOnError），回调在UI线程执行，回调内不应抛出异常。
-
 
 **起始版本：** 26.1.0
 

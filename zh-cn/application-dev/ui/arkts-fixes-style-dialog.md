@@ -1,8 +1,8 @@
 # 固定样式弹出框
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
@@ -41,7 +41,7 @@
 
 创建并显示操作菜单后，菜单的响应结果会异步返回选中按钮在buttons数组中的索引。
 
-<!-- @[fixed_style_pop_up_box](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/fixedstyledialog/ShowActionMenu.ets) -->
+<!-- @[fixed_style_pop_up_box](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/fixedstyledialog/ShowActionMenu.ets) --> 
 
 ``` TypeScript
 import { PromptAction } from '@kit.ArkUI';
@@ -80,7 +80,6 @@ export struct ShowActionMenuExample {
                     console.error('showActionMenu error: ' + err);
                   })
               } catch (error) {
-                console.error('showActionMenu catch error: ' + error);
               }
             })
         }.width('100%')
@@ -172,7 +171,7 @@ export struct ShowDialogExample {
 
 通过配置[CalendarDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md#calendardialogoptions对象说明)中的acceptButtonStyle、cancelButtonStyle属性可以实现自定义按钮样式。
 
-<!-- @[calender_picker_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/fixedstyledialog/CalendarPickerDialog.ets) -->
+<!-- @[calender_picker_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/fixedstyledialog/CalendarPickerDialog.ets) -->  
 
 ``` TypeScript
 // xxx.ets
@@ -219,8 +218,8 @@ export struct CalendarDialog {
       .padding({ left: 12, right: 12 })
     }
     // ...
-    // 请将$r('app.string.CustomDialog_calender')替换为实际资源文件，在本示例中该资源文件的value值为"日历选择器弹窗"
-    .title($r('app.string.CustomDialog_calender'))
+    // 请将$r('app.string.CustomDialog_calendar')替换为实际资源文件，在本示例中该资源文件的value值为"日历选择器弹窗"
+    .title($r('app.string.CustomDialog_calendar'))
   }
 }
 ```
@@ -454,7 +453,7 @@ export struct TextPickerCNDialogExample {
 ``` TypeScript
 @Entry
 @Component
-export struct showActionSheetExample {
+export struct ShowActionSheetExample {
 
   build() {
     NavDestination() {
@@ -545,7 +544,7 @@ export struct showActionSheetExample {
 
 @Entry
 @Component
-export struct showAlertDialogExample {
+export struct ShowAlertDialogExample {
   build() {
     NavDestination() {
       Column({ space: 12 }) {

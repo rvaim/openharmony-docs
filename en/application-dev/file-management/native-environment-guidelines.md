@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=5cff366f409fdf6e54a7830cc6fc1d6e0b852e63 translatedAt=2026-10-29T10:30:53.815Z pushedAt=2026-10-29T10:30:53.815Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9a5a11a998d0e34509fb6df0929684b9775cda3d translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 
@@ -14,7 +14,7 @@
 ## Constraints
 
 - Before using the APIs of the **Environment** module, ensure that the device has SystemCapability.FileManagement.File.Environment.FolderObtain.
-- The APIs provided by the **Environment** module can be used to obtain the application sandbox paths of the user directories. To operate the related directory and its subdirectories, user authorization is required via a dialog box. For details, see [Requesting User Authorization](../security/AccessToken/request-user-authorization.md).
+- This API only returns the path of a public directory in the application sandbox. To access that directory or any of its subdirectories, ask the user to grant permission through a dialog. For details, see [Requesting User Authorization](../security/AccessToken/request-user-authorization.md).
 
 ## Available APIs
 
@@ -33,16 +33,7 @@ For details about the APIs, see [oh_environment.h](../reference/apis-core-file-k
 Add the following library to **CMakeLists.txt**.
 
 ```txt
-target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
-```
-
-**Adding Header Files**
-
-```c++
-#include <cstdlib>
-#include <filemanagement/environment/oh_environment.h>
-#include <filemanagement/fileio/oh_fileio.h>
-#include <hilog/log.h>
+target_link_libraries(entry PUBLIC libohenvironment.so libhilog_ndk.z.so)
 ```
 
 1. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory. The memory allocated must be released using **free()**. <br>Example:
@@ -104,10 +95,6 @@ target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
 
 4. Call **OH_Environment_GetUserDocumentDir** to obtain the sandbox path of the user **Document** directory, and use the **stat** function to determine the space of the **Document** directory. <br>Example:
 
-   Include the following header file before using the API.
-   ``` C++
-   #include <sys/stat.h>
-   ```
    <!--@[get_user_download_dir_size_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->        
    
    ``` C++

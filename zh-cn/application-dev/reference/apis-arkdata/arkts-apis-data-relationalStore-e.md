@@ -236,7 +236,7 @@ export default class EntryAbility extends UIAbility {
 | CURSOR_FIELD        | '#_cursor'     | 用于cursor查找的字段名。|
 | ORIGIN_FIELD        | '#_origin'     | 用于cursor查找时指定数据来源的字段名。    |
 | DELETED_FLAG_FIELD  | '#_deleted_flag' | 用于cursor查找的结果集返回时填充的字段，表示云端删除的数据同步到本地后数据是否清理。<br>返回的结果集中，该字段对应的value为false表示数据未清理，true表示数据已清理。|
-| DATA_STATUS_FIELD<sup>12+</sup>   | '#_data_status' | 用于cursor查找的结果集返回时填充的字段，返回的结果集中，该字段对应的0表示正常数据，1表示退出账号保留数据，2表示云侧同步删除，3表示退出账户删除数据。|
+| DATA_STATUS_FIELD<sup>12+</sup>   | '#_data_status' | 用于cursor查找的结果集返回时填充的字段，返回的结果集中，该字段对应的0表示正常数据，1表示退出账号保留数据，2表示云侧同步删除，3表示退出账号删除数据。|
 | OWNER_FIELD  | '#_cloud_owner' | 用于共享表中查找owner时，返回的结果集中填充的字段，表示当前共享记录的共享发起者。|
 | PRIVILEGE_FIELD  | '#_cloud_privilege' | 用于共享表中查找共享数据权限时，返回的结果集中填充的字段，表示当前共享记录的允许的操作权限。|
 | SHARING_RESOURCE_FIELD   | '#_sharing_resource_field' | 用于数据共享查找共享数据的共享资源时，返回的结果集中填充的字段，表示共享数据的共享资源标识。|
@@ -344,6 +344,8 @@ export default class EntryAbility extends UIAbility {
 | NO_SPACE_FOR_ASSET    | 6    | 表示云空间剩余空间小于待同步的资产大小。                                          |
 | BLOCKED_BY_NETWORK_STRATEGY<sup>12+</sup>    | 7    | 表示端云同步被网络策略限制。                                                |
 | STOP_CLOUD_SYNC    | 8    | 表示端云同步被停止。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。                                                    |
+| NO_LOCAL_SPACE_FOR_ASSET    | 9    | 表示本地存储空间不足，无法完成所请求的资产操作。<br>当尝试下载或写入资产且可用本地存储空间不足时，返回此错误码。请检查本地存储空间并清理后重试。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。                                                    |
+| DEVICE_TEMPERATURE_TOO_HIGH    | 10    | 表示设备温度超出资产操作的安全阈值。<br>当设备处于可能损害数据完整性或设备安全的高温状态时尝试资产操作，返回此错误码。请在设备温度恢复至正常范围后重试。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。                                                    |
 
 ## TransactionType<sup>14+</sup>
 
@@ -381,7 +383,7 @@ export default class EntryAbility extends UIAbility {
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
-**模型约束：** 此接口仅可在Stage模型下可用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称                | 值   | 说明                                    |
 | ------------------ | --- | ---------------------------------------- |

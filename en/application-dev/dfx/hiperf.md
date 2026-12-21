@@ -6,12 +6,12 @@
 <!--Designer: @Maplestroy91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=cc8019d4e5ccb14b951951b691112e929b491445 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3ab12f44ae20977fc2d040c150a1d5f0d56906c4 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 hiperf is a command line tool that integrates multiple performance analysis capabilities, enabling you to identify system bottlenecks, locate software hotspots, optimize code efficiency, and collect and analyze runtime performance data.
 
 
-You can use hiperf through [Deveco Studio](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-software-install) or [SmartPerf](https://gitcode.com/openharmony/developtools_smartperf_host/releases) to collect the function call stack, obtain the execution time of each function on the call stack, and view the call chain information in a swimlane diagram for performance analysis. For details, see [Basic Time Analysis: Time](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-insight-session-time) and [hiperf Usage](https://gitcode.com/openharmony/developtools_smartperf_host/blob/master/smartperf_host/ide/src/doc/md/quickstart_hiperf.md). To specify the event, sampling period, collection duration, and number of CPU cores, you can use HiPerf. The **perf.data** file can be opened using SmartPerf and displayed in a flame graph.
+You can use hiperf through [DevEco Studio](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-software-install) or [SmartPerf](https://gitcode.com/openharmony/developtools_smartperf_host/releases) to collect the function call stack, obtain the execution time of each function on the call stack, and view the call chain information in a swimlane diagram for performance analysis. For details, see [Basic Time Analysis: Time](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-insight-session-time) and [hiperf Usage](https://gitcode.com/openharmony/developtools_smartperf_host/blob/master/smartperf_host/ide/src/doc/md/quickstart_hiperf.md). To specify the event, sampling period, collection duration, and number of CPU cores, you can use HiPerf. The **perf.data** file can be opened using SmartPerf and displayed in a flame graph.
 
 
 This topic describes how to use hiperf to perform performance analysis.
@@ -246,8 +246,10 @@ Collects the performance data of a specified process or application, including t
 > **NOTE**
 >
 > The process to be collected must be an [app signed with a debug certificate](hiperf.md#what-should-i-do-if-hiperf-fails-to-collect-applications-without-the-debug-certificate-signature).
-> Since API version 24, on PC devices, you can use the terminal command-line app to collect apps with the profileable attribute enabled in [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file).
-> Since API version 26.0.0, you can collect apps with the profileable attribute enabled in [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file).
+>
+> Since API version 24, you can use the HiShell terminal app on PCs to collect profiling data from apps whose [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file) enable the profileable attribute.
+>
+> Since API version 26.0.0, you can collect profiling data on all devices for apps with the profileable attribute enabled in [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file).
 
 **Parameters of the record command**
 
@@ -323,8 +325,10 @@ Monitors the specified application and periodically prints the values of perform
 > **NOTE**
 >
 > The process to be collected must be an [app signed with a debug certificate](hiperf.md#what-should-i-do-if-hiperf-fails-to-collect-applications-without-the-debug-certificate-signature).
-> Since API version 24, on PC devices, you can use the terminal command-line app to collect apps with the profileable attribute enabled in [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file).
-> Since API version 26.0.0, you can collect apps with the profileable attribute enabled in [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file).
+>
+> Since API version 24, you can use the HiShell terminal app on PCs to collect profiling data from apps whose [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file) enable the profileable attribute.
+>
+> Since API version 26.0.0, you can collect profiling data on all devices for apps with the profileable attribute enabled in [configuration file tags](../quick-start/app-configuration-file.md#tags-in-the-configuration-file).
 
 **Parameters of the stat command**
 
@@ -361,7 +365,7 @@ hiperf stat [options] [command [command-args]]
 Run the **stat** command to monitor the performance data of the process **2349** that runs on CPU 0 for three seconds.
 
 ```shell
-$ hiperf stat -p 1745 -d 3 -c 0
+$ hiperf stat -p 2349 -d 3 -c 0
 ```
 
 
@@ -475,7 +479,7 @@ Or
 hdc shell "bm dump -n bundlename | grep profileable"
 ```
 
-If the app corresponding to the bundle name is a debuggable app with the profileable tag attribute enabled, the expected output is as follows:
+If the app corresponding to the bundle name is an app signed with a release certificate with the profileable tag attribute enabled, the expected output is as follows:
 
 ```shell
 "profileable": true

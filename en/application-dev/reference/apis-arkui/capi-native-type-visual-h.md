@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-04T08:55:34.562Z pushedAt=2026-11-05T06:59:46.761Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e9e1a73666ffb09dd546f563b19723f0d8fc9483 translatedAt=2026-12-16T09:03:28.789Z pushedAt=2026-12-18T06:47:23.683Z nl=1 -->
 
 ## Overview
 
@@ -104,8 +104,8 @@ Defines the visual types for the native module.
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4TranslationOptions_GetY(const ArkUI_Matrix4TranslationOptions* options, float* y)](#oh_arkui_matrix4translationoptions_gety) | - | Obtains the translation value of a translation object on the y-axis for matrix operations, in px. If the value of **y** has never been set, the default value is **0**.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4TranslationOptions_SetZ(ArkUI_Matrix4TranslationOptions* options, const float z)](#oh_arkui_matrix4translationoptions_setz) | - | Sets the translation value of a translation object on the z-axis for matrix operations, in px.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4TranslationOptions_GetZ(const ArkUI_Matrix4TranslationOptions* options, float* z)](#oh_arkui_matrix4translationoptions_getz) | - | Obtains the translation value of a translation object on the z-axis for matrix operations, in px. If the value of **z** has never been set, the default value is **0**.|
-| [ArkUI_Matrix4* OH_ArkUI_Matrix4_CreateIdentity()](#oh_arkui_matrix4_createidentity) | - | Creates a fourth-order identity matrix object. When the object is no longer used, call [OH_ArkUI_Matrix4_Dispose()](#oh_arkui_matrix4_dispose) to dispose of it.|
-| [ArkUI_Matrix4* OH_ArkUI_Matrix4_CreateByElements(const float* elements)](#oh_arkui_matrix4_createbyelements) | - | Creates a fourth-order matrix object by specifying each element of the matrix. When the object is no longer used, call [OH_ArkUI_Matrix4_Dispose()](#oh_arkui_matrix4_dispose) to dispose of it.|
+| [ArkUI_Matrix4* OH_ArkUI_Matrix4_CreateIdentity()](#oh_arkui_matrix4_createidentity) | - | Creates a fourth-order identity matrix object. When the object is no longer used, call [OH_ArkUI_Matrix4_Dispose](#oh_arkui_matrix4_dispose) to dispose of it.|
+| [ArkUI_Matrix4* OH_ArkUI_Matrix4_CreateByElements(const float* elements)](#oh_arkui_matrix4_createbyelements) | - | Creates a fourth-order matrix object by specifying each element of the matrix. When the object is no longer used, call [OH_ArkUI_Matrix4_Dispose](#oh_arkui_matrix4_dispose) to dispose of it.|
 | [void OH_ArkUI_Matrix4_Dispose(ArkUI_Matrix4* matrix)](#oh_arkui_matrix4_dispose) | - | Disposes of the pointer to the matrix object.|
 | [ArkUI_Matrix4* OH_ArkUI_Matrix4_Copy(const ArkUI_Matrix4* matrix)](#oh_arkui_matrix4_copy) | - | Creates a copy of a fourth-order matrix object, which is used to perform operations on the same matrix to obtain different matrix objects.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_Invert(ArkUI_Matrix4* matrix)](#oh_arkui_matrix4_invert) | - | Performs an inverse matrix transformation on the input matrix. The input matrix object will be modified after the transformation. This API will modify the input matrix object.|
@@ -117,7 +117,7 @@ Defines the visual types for the native module.
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_TransformPoint(const ArkUI_Matrix4* matrix, const ArkUI_PointF* oriPoint, ArkUI_PointF* result)](#oh_arkui_matrix4_transformpoint) | - | Calculates the new coordinates of a point after matrix transformation.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_SetPolyToPoly(ArkUI_Matrix4* matrix, const ArkUI_PointF* src, const ArkUI_PointF* dst, const uint32_t pointCount)](#oh_arkui_matrix4_setpolytopoly) | - | Maps the vertex coordinates of a polygon to those of another polygon and calculates the required matrix. The value of **pointCount** determines the type of transformation to be calculated: The value **0** indicates an identity matrix transformation, **1** indicates translation, **2** indicates rotation or scaling, **3** indicates an affine transformation, and **4** indicates a perspective transformation. If any other value is passed, [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_GetElements(const ArkUI_Matrix4* matrix, float* result)](#oh_arkui_matrix4_getelements) | - | Obtains the 16 elements of a fourth-order matrix. The array is stored in row-major order. The length must be greater than or equal to 16. Otherwise, undefined behavior occurs.|
-| [ArkUI_MotionPathOptions* OH_ArkUI_MotionPathOptions_Create()](#oh_arkui_motionpathoptions_create) | - | Creates a motion path option for path animation. When the object is no longer used, call [OH_ArkUI_MotionPathOptions_Dispose()](#oh_arkui_motionpathoptions_dispose) to dispose of it.|
+| [ArkUI_MotionPathOptions* OH_ArkUI_MotionPathOptions_Create()](#oh_arkui_motionpathoptions_create) | - | Creates a motion path option for path animation. When the object is no longer used, call [OH_ArkUI_MotionPathOptions_Dispose](#oh_arkui_motionpathoptions_dispose) to dispose of it.|
 | [void OH_ArkUI_MotionPathOptions_Dispose(ArkUI_MotionPathOptions* options)](#oh_arkui_motionpathoptions_dispose) | - | Disposes of a motion path option of path animation.|
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_SetPath(ArkUI_MotionPathOptions* options, const char* svgPath)](#oh_arkui_motionpathoptions_setpath) | - | Sets the motion path of path animation.|
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_GetPath(const ArkUI_MotionPathOptions* options, char* svgPathBuffer, const int32_t bufferSize, int32_t* writeLength)](#oh_arkui_motionpathoptions_getpath) | - | Obtains the motion path string stored in the motion path configuration item of the path animation.|
@@ -127,9 +127,9 @@ Defines the visual types for the native module.
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_GetTo(const ArkUI_MotionPathOptions* options, float* to)](#oh_arkui_motionpathoptions_getto) | - | Obtains the end progress of the path animation.|
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_SetRotatable(ArkUI_MotionPathOptions* options, const bool rotatable)](#oh_arkui_motionpathoptions_setrotatable) | - | Sets whether a component rotates along the motion path.|
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_GetRotatable(const ArkUI_MotionPathOptions* options, bool* rotatable)](#oh_arkui_motionpathoptions_getrotatable) | - | Obtains whether a component rotates along the motion path.|
-| [OH_ArkUI_ShadowOptions* OH_ArkUI_ShadowOptions_Create()](#oh_arkui_shadowoptions_create) | - | Creates a shadow option object. In the newly created object, the default value of the blur radius (**radius**) is 0, the default value of the shadow type (**type**) is **ARKUI_SHADOW_TYPE_COLOR**, the default value of the shadow color (**color**) is **0xFF000000**, the default value of the x-axis offset (**offsetX**) is 0, the default value of the y-axis offset (**offsetY**) is 0, and the default value of **isFill** is **false**. If the object is no longer used, call [OH_ArkUI_ShadowOptions_Destroy()](#oh_arkui_shadowoptions_destroy) to destroy it.|
+| [OH_ArkUI_ShadowOptions* OH_ArkUI_ShadowOptions_Create()](#oh_arkui_shadowoptions_create) | - | Creates a shadow option object. In the newly created object, the default value of the blur radius (**radius**) is 0, the default value of the shadow type (**type**) is **ARKUI_SHADOW_TYPE_COLOR**, the default value of the shadow color (**color**) is **0xFF000000**, the default value of the x-axis offset (**offsetX**) is 0, the default value of the y-axis offset (**offsetY**) is 0, and the default value of **isFill** is **false**. If the object is no longer used, call [OH_ArkUI_ShadowOptions_Destroy](#oh_arkui_shadowoptions_destroy) to destroy it.|
 | [void OH_ArkUI_ShadowOptions_Destroy(OH_ArkUI_ShadowOptions* options)](#oh_arkui_shadowoptions_destroy) | - | Destroys the shadow option object.|
-| [ArkUI_ErrorCode OH_ArkUI_ShadowOptions_SetRadius(OH_ArkUI_ShadowOptions* options, float radius)](#oh_arkui_shadowoptions_setradius) | - | Sets the blur radius for the shadow options. The value range is [0, +∞), in vp. If a negative value is passed, [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned.|
+| [ArkUI_ErrorCode OH_ArkUI_ShadowOptions_SetRadius(OH_ArkUI_ShadowOptions* options, float radius)](#oh_arkui_shadowoptions_setradius) | - | Sets the blur radius for the shadow options. The value range is (-∞, +∞), in vp. If a negative value is passed, [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned. |
 | [ArkUI_ErrorCode OH_ArkUI_ShadowOptions_GetRadius(OH_ArkUI_ShadowOptions* options, float* radius)](#oh_arkui_shadowoptions_getradius) | - | Obtains the blur radius of the shadow options.|
 | [ArkUI_ErrorCode OH_ArkUI_ShadowOptions_SetType(OH_ArkUI_ShadowOptions* options, ArkUI_ShadowType type)](#oh_arkui_shadowoptions_settype) | - | Sets the shadow type for the shadow options.|
 | [ArkUI_ErrorCode OH_ArkUI_ShadowOptions_GetType(OH_ArkUI_ShadowOptions* options, ArkUI_ShadowType* type)](#oh_arkui_shadowoptions_gettype) | - | Obtains the shadow type of the shadow options.|
@@ -314,7 +314,7 @@ Enumerates blend modes.
 | ARKUI_BLEND_MODE_DST_IN = 7 | r = d * sa: Only the part of the target pixels that overlap with the source pixels is displayed.|
 | ARKUI_BLEND_MODE_SRC_OUT = 8 | r = s * (1 - da): Only the part of the source pixels that do not overlap with the target pixels is displayed.|
 | ARKUI_BLEND_MODE_DST_OUT = 9 | r = d * (1 - sa): Only the part of the target pixels that do not overlap with the source pixels is displayed.|
-| ARKUI_BLEND_MODE_SRC_ATOP = 10 | r = s * da + d * (1 - sa): The part of the source pixels that overlap with the target pixels is displayed and the part of the target pixels that do not overlap with the source pixels are displayed.|
+| ARKUI_BLEND_MODE_SRC_ATOP = 10 | r = s * da + d * (1 - sa): The part of the source pixels that overlap with the target pixels is displayed and the part of the target pixels that do not overlap with the source pixels is displayed.|
 | ARKUI_BLEND_MODE_DST_ATOP = 11 | r = d * sa + s * (1 - da): The part of the target pixels that overlap with the source pixels and the part of the source pixels that do not overlap with the target pixels are displayed.|
 | ARKUI_BLEND_MODE_XOR = 12 | r = s * (1 - da) + d * (1 - sa): Only the non-overlapping part between the source pixels and the target pixels is displayed.|
 | ARKUI_BLEND_MODE_PLUS = 13 | r = min(s + d, 1): New pixels resulting from adding the source pixels to the target pixels are displayed.|
@@ -322,7 +322,7 @@ Enumerates blend modes.
 | ARKUI_BLEND_MODE_SCREEN = 15 | r = s + d - s * d: Pixels are blended by adding the source pixels to the target pixels and subtracting the product of their multiplication.|
 | ARKUI_BLEND_MODE_OVERLAY = 16 | The **MULTIPLY** or **SCREEN** mode is used based on the target pixels.|
 | ARKUI_BLEND_MODE_DARKEN = 17 | rc = s + d - max(s * da, d * sa), ra = kSrcOver: When two colors overlap, whichever is darker is used.|
-| ARKUI_BLEND_MODE_LIGHTEN = 18 | rc = s + d - min(s * da, d * sa), ra = kSrcOver: The darker of the pixels (source and target) is used.|
+| ARKUI_BLEND_MODE_LIGHTEN = 18 | rc = s + d - min(s * da, d * sa), ra = kSrcOver: The lighter of the pixels (source and target) is used.|
 | ARKUI_BLEND_MODE_COLOR_DODGE = 19 | The colors of the target pixels are lightened to reflect the source pixels.|
 | ARKUI_BLEND_MODE_COLOR_BURN = 20 | The colors of the target pixels are darkened to reflect the source pixels.|
 | ARKUI_BLEND_MODE_HARD_LIGHT = 21 | The **MULTIPLY** or **SCREEN** mode is used, depending on the source pixels.|
@@ -871,7 +871,7 @@ Applies rotation transformation to the original matrix to obtain the rotated mat
 
 | Type| Description|
 | -- | -- |
-| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br> Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br> Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **matrix** or **rotation** is a null pointer. Ensure that a valid object pointer is passed.|
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br> Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br> Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **matrix** or **rotate** is a null pointer. Ensure that a valid object pointer is passed.|
 
 ### OH_ArkUI_Matrix4_Skew()
 
@@ -2112,7 +2112,7 @@ Obtains the blur radius of the shadow options.
 | Name| Description|
 | -- | -- |
 | [OH_ArkUI_ShadowOptions](capi-arkui-nativemodule-oh-arkui-shadowoptions.md)* options | Pointer to the [OH_ArkUI_ShadowOptions](capi-arkui-nativemodule-oh-arkui-shadowoptions.md) object.|
-| float* radius | Pointer to the blur radius of the shadow, in px. The value **0** indicates no blur effect is applied.|
+| float* radius | Pointer to the blur radius of the shadow, in vp. The value **0** indicates no blur effect is applied. |
 
 **Returns**
 
@@ -2386,7 +2386,7 @@ Creates an object for linear gradient blur options.
 
 | Type | Description |
 | -- | -- |
-| [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md)* | Pointer to the [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md) object. The caller owns the returned object and must call [OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy()](#oh_arkui_nativemodule_lineargradientbluroptions_destroy) to destroy it when it is no longer needed. |
+| [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md)* | Pointer to the [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md) object. The caller owns the returned object and must call [OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy](#oh_arkui_nativemodule_lineargradientbluroptions_destroy) to destroy it when it is no longer needed. |
 
 ### OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy()
 
@@ -2500,7 +2500,7 @@ Obtains the gradient blur fraction stops in linear gradient blur options.
 | -- | -- |
 | const [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md) *options | [Input parameter] Pointer to the [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md) object. |
 | float *fractionStops | [Output parameter] Pointer to the buffer used to receive the flattened float array of (blur value, position) pairs. |
-| int32_t stopsSize | [Input parameter] Size of the buffer allocated by the caller for the **fractionStops** array (number of float elements). If the buffer is insufficient to hold all gradient blur segment data, [ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned and **writeLength** is set to the required size. |
+| int32_t stopsSize | [Input parameter] Size of the buffer allocated by the caller for the **fractionStops** array (number of float elements). If the buffer is insufficient to hold all gradient blur fraction stop data, [ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned and **writeLength** is set to the required size. |
 | int32_t *writeLength | [Output parameter] Pointer to the number of float elements actually written to the **fractionStops** buffer when [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned; pointer to the minimum buffer size required to hold **fractionStops** when [ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned. |
 
 **Return value**

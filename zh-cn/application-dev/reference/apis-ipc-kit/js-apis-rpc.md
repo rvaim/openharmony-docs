@@ -2,7 +2,7 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211@luodonghui0157-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
 
@@ -358,7 +358,7 @@ getSize(): number
 
   | 类型   | 说明                                            |
   | ------ | ----------------------------------------------- |
-  | number | 获取的MessageSequence实例的数据大小。以字节为单位。用于调整数据读取范围，建议设置为实际写入数据的大小。 |
+  | number | 获取的MessageSequence实例的数据大小。以字节为单位。 |
 
 **示例：**
 
@@ -11558,7 +11558,7 @@ readDataFromAshmem(size: number, offset: number): ArrayBuffer
 
 > **说明：**
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11621,7 +11621,7 @@ readAshmem(size: number, offset: number): number[]
 >
 > 从API version 9 开始支持，API version 11 开始废弃，建议使用[readDataFromAshmem](#readdatafromashmem11)替代。
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11679,7 +11679,7 @@ readFromAshmem(size: number, offset: number): number[]
 >
 > 从API version 8 开始支持，API version 9 开始废弃，建议使用[readDataFromAshmem](#readdatafromashmem11)替代。
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 

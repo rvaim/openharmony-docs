@@ -19,7 +19,7 @@ status: active
 从API version 20开始，支持开发者使用[AppServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md)组件，为应用提供后台服务能力，其他三方应用可通过启动或连接该AppServiceExtensionAbility组件获取相应的服务。
 
 例如，企业部署的数据防泄露 (DLP) 软件需要能够长期无界面运行，持续监听文件操作、网络流量，并拦截违规行为，可以使用AppServiceExtensionAbility组件来实现其核心的后台监控服务。
-> **说明**
+> **说明：**
 >
 > 本文将被启动或被连接的AppServiceExtensionAbility组件称为服务端，将启动或连接AppServiceExtensionAbility组件的应用组件（当前仅支持UIAbility）称为客户端。
 
@@ -31,7 +31,9 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
 
 ### 规格限制
 
-- 应用集成AppServiceExtensionAbility组件需要申请ACL权限（ohos.permission.SUPPORT_APP_SERVICE_EXTENSION）。该ACL权限当前只对企业普通应用开放申请。
+- 集成AppServiceExtensionAbility组件的应用需要获授ACL权限（具体方式请参考[权限申请指导](../security/AccessToken/declare-permissions.md)）：
+  - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED](../security/AccessToken/permissions-for-mdm-apps.md#ohospermissionsupport_app_service_extension_advanced)**（推荐）：仅向MDM应用开放。
+  - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION](../security/AccessToken/permissions-for-enterprise-apps.md#ohospermissionsupport_app_service_extension)**：从API 版本26.1.0起已停止开放申请；此前已获授该权限的应用，仍可继续在PC/2in1设备上正常使用。<!--RP14--><!--RP14End-->
 
 - 针对AppServiceExtensionAbility接口调用限制，详情请参考 [@ohos.app.ability.AppServiceExtensionAbility (应用后台服务扩展组件)](../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md) 的约束限制。
 
@@ -45,7 +47,7 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
 下表展示了拉起和连接的几种场景：
 
 
-> **说明**
+> **说明：**
 >
 > “客户端是否可信”为是时，表示客户端属于服务端所属应用或已配置在appIdentifierAllowList中。为否时，表示客户端不属于服务端所属应用且未配置在appIdentifierAllowList中。
 
@@ -344,7 +346,7 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
       hilog.info(DOMAIN_NUMBER, TAG, 'onDisconnect callback');
     },
     onFailed(code: number): void {
-      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback', JSON.stringify(code));
+      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback, code: %{public}d', code);
     }
   };
 

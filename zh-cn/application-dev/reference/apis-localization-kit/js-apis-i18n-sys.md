@@ -1014,6 +1014,43 @@ try {
 }
 ```
 
+### restoreLocalizationSettings
+
+static restoreLocalizationSettings(): boolean
+
+将系统语言、系统地区、系统时制等本地化设置恢复为出厂默认值。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.UPDATE_CONFIGURATION
+
+**系统能力**：SystemCapability.Global.I18n
+
+**返回值：**
+
+| 类型                     | 说明    |
+| ---------------------- | ----- |
+| boolean | 本地化设置恢复为出厂默认值是否成功。true表示恢复为出厂默认值成功，false表示恢复为出厂默认值失败。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID  | 错误信息                   |
+| ------ | ---------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+
+**示例：**
+
+```ts
+let result = i18n.System.restoreLocalizationSettings();
+```
+
 ## SystemLocaleManager<sup>10+</sup>
 
 提供语言、地区和时区信息排序的能力。

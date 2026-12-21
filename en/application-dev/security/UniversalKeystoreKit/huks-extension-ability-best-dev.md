@@ -6,11 +6,11 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=afc00ea13fc0a3fa63e7c76bf4005d4a63c32f80 translatedAt=2026-11-20T03:21:39.118Z pushedAt=2026-11-20T06:15:23.553Z nl=1 -->
+<!-- md-trans-meta sourceCommit=02ff7918f78125b53d07b099c17b1e93ea0e417c translatedAt=2026-12-11T07:53:01.106Z pushedAt=2026-12-11T08:03:40.420Z nl=1 -->
 
 ## Development Modes
 
-Currently, the following development modes are available for two-way SSL authentication:
+Starting from API version 22, two-way SSL login in browsers is supported. For two-way SSL authentication scenarios, the following two development modes are commonly used.
 
 ### Browser Uses System ArkWeb Capabilities and a Custom Client
 
@@ -29,7 +29,7 @@ Currently, the following development modes are available for two-way SSL authent
 3. Perform the following operations based on the authentication result:
 
    - If the authentication is not performed, the application on the device needs to start PIN authentication. In this case, the application receives the authentication request, processes the event, and calls the certificate management capability to open the PIN authentication dialog box. After obtaining the authentication result, the application returns the result to the **Web** component and then performs the authenticated process.
-   - If the authentication is successful, the **Web** component can directly call the [initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)/[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)/[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) APIs of HUKS for signing.
+   - If the authentication is successful, the **Web** component can directly call the three-phase APIs of HUKS, [initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)/[updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)/[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9), for signing.
 
 > **NOTE**
 >
@@ -39,7 +39,7 @@ Currently, the following development modes are available for two-way SSL authent
 
 The following is an example of using the system capability for two-way SSL authentication in a browser.
 
-1. The application on the device calls the certificate management capability to open the certificate selection dialog box [certificateManagerDialog.openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) and waits for the user to select a certificate.
+1. The on-device application calls the certificate management capability to bring up the certificate selection dialog box [certificateManagerDialog.openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) and waits for the user to select a certificate.
 
    <!-- @[open_authorize_dialog_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/ets/pages/OpenAuthorizeDialog.ets) -->
 
@@ -92,13 +92,13 @@ The following is an example of using the system capability for two-way SSL authe
    }
    ```
 
-2. The **Web** component parses the certificate, calls the HUKS to open the resource, and queries the PIN authentication status.
+2. The ArkWeb component parses the certificate, calls HUKS to open the resource, and queries the PIN authentication status.
 
-   First, call the NDK API of certificate management, [OH_CertManager_GetUkeyCertificate](../../reference/apis-device-certificate-kit/capi-cm-native-api-h.md#oh_certmanager_getukeycertificate), to parse the certificate selected by the user and obtain the corresponding certificate data.
+   First, call the NDK API of certificate management, [OH_CertManager_GetUkeyCertificate()](../../reference/apis-device-certificate-kit/capi-cm-native-api-h.md#oh_certmanager_getukeycertificate), to parse the certificate selected by the user and obtain the corresponding certificate data.
 
-   Next, use **keyUri** selected by the user as the resource ID to call the HUKS NDK API, [OH_Huks_OpenResource](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource) to open the resource.
+   Next, use the **keyUri** selected by the user as the resource ID to call the HUKS NDK API, [OH_Huks_OpenResource()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource), to open the resource.
 
-   Finally, call the HUKS NDK API [OH_Huks_GetUkeyPinAuthState](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getukeypinauthstate) to query the PIN authentication status.
+   Finally, call the HUKS NDK API [OH_Huks_GetUkeyPinAuthState()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getukeypinauthstate) to query the PIN authentication status.
 
    <!-- @[ukey_best_practice_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -313,7 +313,7 @@ The following is an example of using the system capability for two-way SSL authe
 
 3. Perform the following operations based on the authentication result:
 
-   If the authentication is not performed, the application needs to start PIN authentication. In this case, the device application receives the authentication request, processes the event, and calls the certificate management capability to open the PIN authentication dialog box [certificateManagerDialog.openUkeyAuthDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenukeyauthdialog22). After obtaining the authentication result, the application returns the result to the **Web** component and then performs the authenticated process.
+   If the authentication is not performed, the on-device application needs to bring up PIN authentication. At this point, the on-device application receives the authentication request, processes the event, and calls the certificate management capability to bring up the PIN authentication dialog box [certificateManagerDialog.openUkeyAuthDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenukeyauthdialog22). After obtaining the authentication result, the application returns the result to the ArkWeb component and then executes the authenticated flow.
 
    <!-- @[open_ukey_auth_dialog_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/ets/pages/UkeyAuthDialog.ets) -->
 
@@ -357,10 +357,10 @@ The following is an example of using the system capability for two-way SSL authe
    }
    ```
 
-   If the authentication is successful, the **Web** component can directly call the HUKS three-stage APIs for signing.
+   If the authentication is successful, the ArkWeb component can directly call the three-phase APIs of HUKS for signing.
 
    <!-- @[ukey_sign_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    /* Call the HUKS three-stage API to obtain the signed data. */
    static struct OH_Huks_Param g_signParamsTest[] = {
@@ -378,17 +378,17 @@ The following is an example of using the system capability for two-way SSL authe
            .uint32Param = OH_HUKS_PADDING_PSS
        }, {
            .tag = OH_HUKS_TAG_DIGEST,
-           .uint32Param = OH_HUKS_DIGEST_SHA384
+           .uint32Param = OH_HUKS_DIGEST_SHA256
        }, {
            .tag = OH_HUKS_TAG_KEY_CLASS,
            .uint32Param = OH_HUKS_KEY_CLASS_EXTENSION
        }
    };
-
+   
    static const uint32_t RSA_COMMON_SIZE = 1024;
    static const char *DATA_TO_SIGN = "testData";
    static const char *KEY_ALIAS = "testKeyAlias";
-
+   
    static napi_value Sign(napi_env env, napi_callback_info info)
    {
        struct OH_Huks_Blob keyAlias = {
@@ -421,7 +421,7 @@ The following is an example of using the system capability for two-way SSL authe
            }
        } while (0);
        OH_Huks_FreeParamSet(&signParamSet);
-
+   
        napi_value ret;
        napi_create_int32(env, ohResult.errorCode, &ret);
        return ret;

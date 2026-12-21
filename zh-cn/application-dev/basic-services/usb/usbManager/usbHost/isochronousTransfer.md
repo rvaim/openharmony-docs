@@ -201,7 +201,7 @@
    } catch (error) {
      let errorObj: BusinessError = error as BusinessError;
      console.error(`connectDevice failed: code=${errorObj.code}, message=${errorObj.message}`);
-     this.logInfo_ += '\n[ERROR] connectDevice: code=' + errorObj.code + ', message=' + errorObj.message;
+     this.logInfo_ += '\n[ERROR] connectDevice failed: code=' + errorObj.code + ', message=' + errorObj.message;
      return
    }
    let usbConfigs: usbManager.USBConfiguration[] = usbDevice.configs;
@@ -269,7 +269,7 @@
       return;
     }
     
-    // 传输类型为“实时传输”时，需设置设备接口。设置成功返回0，注册失败返回其他错误码。
+    // 传输类型为“实时传输”时，需设置设备接口。设置成功返回0，设置失败返回其他错误码。
     if (usbEndpoint.type === usbManager.UsbEndpointTransferType.TRANSFER_TYPE_ISOCHRONOUS) {
       try {
         let setInterfaceResult = usbManager.setInterface(devicePipe, usbInterface);

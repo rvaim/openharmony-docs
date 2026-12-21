@@ -772,7 +772,7 @@ let queueItemDescription_1: avSession.AVMediaDescription = {
 let queueItem_1: avSession.AVQueueItem = {
   itemId: 1,
   description: queueItemDescription_1
-} as avSession.AVQueueItem;
+};
 let queueItemDescription_2: avSession.AVMediaDescription = {
   assetId: '002',
   title: 'music_name',
@@ -784,7 +784,7 @@ let queueItemDescription_2: avSession.AVMediaDescription = {
 let queueItem_2: avSession.AVQueueItem = {
   itemId: 2,
   description: queueItemDescription_2
-} as avSession.AVQueueItem;
+};
 let queueItemsArray: avSession.AVQueueItem[] = [queueItem_1, queueItem_2];
 currentAVSession.setAVQueueItems(queueItemsArray).then(() => {
   console.info('Succeeded in setting AVQueueItems.');
@@ -1018,7 +1018,7 @@ currentAVSession.setExtras({extras : "This is custom media packet"}, (err: Busin
     return;
   }
   console.info('Succeeded in setting extras.');
-})
+});
 ```
 
 ## sendCustomData<sup>20+</sup>
@@ -1100,7 +1100,7 @@ enableDesktopLyric(enable: boolean): Promise\<void>
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).enableDesktopLyric(true).then(() => {
     console.info('Succeeded in enabling desktop lyric.');
-  })
+  });
 }
 ```
 
@@ -1182,7 +1182,7 @@ isDesktopLyricVisible(): Promise\<boolean>
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).isDesktopLyricVisible().then((visible: boolean) => {
     console.info(`isDesktopLyricVisible: ${visible}`);
-  })
+  });
 }
 ```
 
@@ -1215,7 +1215,7 @@ onDesktopLyricVisibilityChanged(callback: Callback\<boolean>): void
 ```ts
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).onDesktopLyricVisibilityChanged((visible: boolean) => {
-    console.info(`desktop lyric visible state: ${visible}`);
+    console.info(`desktop lyric visible : ${visible}`);
   });
 }
 ```
@@ -1295,7 +1295,7 @@ let state: avSession.DesktopLyricState = {
 };
 currentAVSession.setDesktopLyricState(state).then(() => {
   console.info('Succeeded in setting desktop lyric state.');
-})
+});
 ```
 
 ## getDesktopLyricState<sup>23+</sup>
@@ -1334,7 +1334,7 @@ if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).getDesktopLyricState()
     .then((state: avSession.DesktopLyricState) => {
     console.info(`getDesktopLyricState: ${state.isLocked}`);
-  })
+  });
 }
 ```
 
@@ -1368,7 +1368,7 @@ onDesktopLyricStateChanged(callback: Callback\<DesktopLyricState>): void
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).onDesktopLyricStateChanged((state: avSession.DesktopLyricState) => {
     console.info(`desktop lyric isLocked : ${state.isLocked}`);
-  })
+  });
 }
 ```
 
@@ -1624,8 +1624,8 @@ getController(): Promise\<AVSessionController>
 **示例：**
 
 ```ts
-currentAVSession.getController().then((avcontroller: avSession.AVSessionController) => {
-  console.info(`Succeeded in getting controller, sessionid: ${avcontroller.sessionId}`);
+currentAVSession.getController().then((avSessionController: avSession.AVSessionController) => {
+  console.info(`Succeeded in getting controller, sessionId: ${avSessionController.sessionId}`);
 });
 ```
 
@@ -1655,12 +1655,12 @@ getController(callback: AsyncCallback\<AVSessionController>): void
 **示例：**
 
 ```ts
-currentAVSession.getController((err: BusinessError, avcontroller: avSession.AVSessionController) => {
+currentAVSession.getController((err: BusinessError, avSessionController: avSession.AVSessionController) => {
   if (err) {
     console.error(`Failed to get controller, code: ${err.code}, message: ${err.message}`);
     return;
   }
-  console.info(`Succeeded in getting controller, sessionid: ${avcontroller.sessionId}`);
+  console.info(`Succeeded in getting controller, sessionId: ${avSessionController.sessionId}`);
 });
 ```
 
@@ -1693,8 +1693,8 @@ getAVCastController(): Promise\<AVCastController>
 
 ```ts
 let avCastController: avSession.AVCastController;
-currentAVSession.getAVCastController().then((avcontroller: avSession.AVCastController) => {
-  avCastController = avcontroller;
+currentAVSession.getAVCastController().then((controller: avSession.AVCastController) => {
+  avCastController = controller;
   console.info('Succeeded in getting AV cast controller.');
 });
 ```
@@ -1728,12 +1728,12 @@ getAVCastController(callback: AsyncCallback\<AVCastController>): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let avCastController: avSession.AVCastController;
-currentAVSession.getAVCastController((err: BusinessError, avcontroller: avSession.AVCastController) => {
+currentAVSession.getAVCastController((err: BusinessError, controller: avSession.AVCastController) => {
   if (err) {
     console.error(`Failed to get AV cast controller, code: ${err.code}, message: ${err.message}`);
     return;
   }
-  avCastController = avcontroller;
+  avCastController = controller;
   console.info('Succeeded in getting AV cast controller.');
 });
 ```
@@ -1768,7 +1768,7 @@ getOutputDevice(): Promise\<OutputDeviceInfo>
 ```ts
 currentAVSession.getOutputDevice().then((outputDeviceInfo: avSession.OutputDeviceInfo) => {
   console.info(`Succeeded in getting output device, devices length: ${outputDeviceInfo.devices.length}`);
-})
+});
 ```
 
 ## getOutputDevice<sup>10+</sup>
@@ -2747,7 +2747,7 @@ on(type: 'toggleFavorite', callback: (assetId: string) => void): void
 
 ```ts
 currentAVSession.on('toggleFavorite', (assetId: string) => {
-  console.info(`on toggleFavorite mode : ${assetId}`);
+  console.info(`on toggleFavorite, assetId : ${assetId}`);
 });
 ```
 

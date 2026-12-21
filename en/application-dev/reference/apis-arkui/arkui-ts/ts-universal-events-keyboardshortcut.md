@@ -1,17 +1,17 @@
-# Component Keyboard Shortcut Event
+# Keyboard Shortcut Event
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-03T03:56:05.705Z pushedAt=2026-11-13T01:06:00.164Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d5e9853bba5dc2f174047f965a98b56fea8a55e1 translatedAt=2026-12-11T07:00:17.123Z pushedAt=2026-12-11T08:51:57.209Z nl=1 -->
 
-Developers can set custom key combinations for a component. Each component can be configured with multiple key combinations. This is applicable to scenarios where component operations need to be triggered quickly through the keyboard, improving keyboard operation efficiency.
+ArkUI provides two keyboard shortcut capabilities: component-level keyboard shortcuts and application-level keyboard shortcuts. A component-level keyboard shortcut is bound to a component instance and applies to scenarios where a component operation is quickly triggered via keyboard. An application-level keyboard shortcut takes effect globally within the application and does not depend on component mounting or focus state. It applies to scenarios where keyboard shortcut responses need to be shared across UIAbility instances.
 
-A component will still respond to the set custom shortcuts even if it is not in focus or visible on the active page, as long as it is part of the component tree within a window that has focus.
+Component-level keyboard shortcut: Even if the component is not focused or its page is not displayed, the custom key combination will respond as long as the component is mounted on the component tree of the focused window. When setting the key combination, developers can also set a custom event. When the key combination is pressed, the custom event is triggered. If no custom event is set, the key behavior is consistent with the click behavior.
 
-Better yet, you can set custom events for custom keyboard shortcuts, so that when the defined keys of a keyboard shortcut are pressed, the custom event is triggered. If no custom event is set, the behavior of a keyboard shortcut is the same as that of a click.
+Application-level keyboard shortcut: It is registered through [UIContext.registerApplicationShortcut](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut). The keyboard shortcut takes effect globally within the application. Each registration returns a positive integer registration identifier that is unique within the application. Multiple registrations of the same keyboard shortcut are all reserved. When a key is pressed, all callbacks with unregistered bindings are triggered. The registration identifier is not reused during the running of the application.
 
 >  **NOTE**
 >
@@ -46,6 +46,21 @@ Sets custom key combinations for a component. The response, binding, and ineffec
 ## Precautions for Using Keyboard Shortcuts
 
 A keyboard shortcut is a response to system keys and takes precedence over the common key event `onKeyEvent`. For details about the logic of key event triggering, see [Key Event Data Flow](../../../ui/arkts-interaction-development-guide-keyboard.md#key-event-data-flow).
+
+The triggering priority of key events, from high to low, is as follows: component-level keyboard shortcut > application-level keyboard shortcut > onKeyEvent. After a high-priority keyboard shortcut is triggered, low-priority keyboard shortcuts and key events no longer respond.
+
+The differences between component-level keyboard shortcuts and application-level keyboard shortcuts are as follows:
+
+| Scenario | Component-level Keyboard Shortcut | Application-level Keyboard Shortcut |
+| -------- | -------- | -------- |
+| Effective scope | The component responds once it is mounted on the component tree of the focused window, regardless of whether the component is focused or displayed. | Takes effect globally within the application and does not depend on component mounting or focus state. |
+| Priority | Higher than application-level keyboard shortcuts. When the same key combination is matched by both, only the component-level keyboard shortcut responds. | Lower than component-level keyboard shortcuts. After a component-level keyboard shortcut is matched, the application-level keyboard shortcut is not triggered. |
+| Registration method | Bound to a component instance through the [keyboardShortcut](#keyboardshortcut) attribute. | Registered through [UIContext.registerApplicationShortcut](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut), which returns a registration identifier. |
+| Unregistration method | Cancel the binding by passing an empty string. A component with multiple keyboard shortcuts bound cannot have them unbound. | Unregistered by registration identifier through [UIContext.unregisterApplicationShortcut](../arkts-apis-uicontext-uicontext.md#unregisterapplicationshortcut). Only the corresponding binding is removed, and other bindings are not affected. |
+| Multiple registrations | When the same key combination is registered repeatedly for the same component, the later registration overrides the earlier one. | Multiple registrations of the same keyboard shortcut are all retained. When a key is pressed, all callbacks with unregistered bindings are triggered. |
+| Callback parameter | No callback parameter. Triggers **onClick** or a custom action. | The callback parameter carries the [UIContext](../arkts-apis-uicontext-uicontext.md) of the triggering instance. |
+
+The precautions for component-level keyboard shortcuts are as follows:
 
 | Scenario                                      | Processing Logic                           | Example                                      |
 | ---------------------------------------- | ---------------------------------- | ---------------------------------------- |
@@ -171,3 +186,4 @@ struct Index {
 ```
 
  ![keyEvent](figures/keyboard-shortcut-cancel.gif)
+ <!--no_check-->

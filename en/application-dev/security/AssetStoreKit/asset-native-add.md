@@ -6,11 +6,11 @@
 <!--Designer: @skye_you-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:49:59.662Z pushedAt=2026-10-31T08:47:02.163Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:04:48.483Z pushedAt=2026-12-10T02:52:30.835Z nl=1 -->
 
 ## Available APIs
 
-You can use [OH_Asset_Add](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_add) to add an asset.
+You can refer to the API documentation for details about the API for adding an asset: [OH_Asset_Add()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_add).
 
 The following table describes the attributes for adding an asset.
 

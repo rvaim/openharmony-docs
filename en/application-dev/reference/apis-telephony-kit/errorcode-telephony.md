@@ -5,7 +5,7 @@
 <!--Designer: @wnazgul-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e18aa6ae4cd46a6bbc1dd1cc86ff0e2296e9d983 translatedAt=2026-11-03T03:44:32.668Z pushedAt=2026-11-03T08:26:09.015Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e7bee9841900a985adc237e44c8fa8178ce0e1cc translatedAt=2026-12-15T01:36:50.196Z pushedAt=2026-12-18T01:37:26.242Z nl=1 -->
 
 > **NOTE**
 >
@@ -92,6 +92,77 @@ No SIM card is inserted or the SIM card is not properly inserted.
 
 Insert the SIM card or remove and insert the SIM card again.
 
+## 8300005 Airplane Mode Enabled
+
+**Error Message**
+
+Airplane mode is on.
+
+**Description**
+
+Airplane mode is enabled.
+
+**Possible Causes**
+
+Airplane mode is enabled.
+
+**Solution**
+
+Disable airplane mode.
+
+## 8300006 No Network Service
+
+**Error Message**
+
+Network not in service.
+
+**Description**
+
+No network service.
+
+**Possible Causes**
+
+Carrier network problem.
+
+**Solution**
+
+Re-plug the SIM card or move to a place with better network coverage.
+
+## 8300007 Number of Calls in the Conference Exceeds the Limit
+
+**Error Message**
+
+The number of conference calls exceeds the limit. 
+
+**Description**
+
+The number of calls in the conference exceeds the limit.
+
+**Possible Causes**
+
+The number of calls allowed in the conference has reached the upper limit, and new access requests are rejected.
+
+**Solution**
+
+Wait until a conference member exits and try again.
+
+## 8300008 Conference call not activated
+
+**Error Message**
+
+Conference call is not active.
+
+**Description**
+
+Conference call is not activated.
+
+**Possible Causes**
+
+Activate the conference call service.
+
+**Solution**
+
+Activate conference call service.
 
 ## 8300999 Internal Error
 
@@ -297,7 +368,6 @@ Service startup or IPC connection has failed.
 **Procedure**
 
 Operation error. Try again later.
-
 
 
 ## 8800003 System Internal Error

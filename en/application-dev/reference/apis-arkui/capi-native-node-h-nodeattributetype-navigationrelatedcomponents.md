@@ -678,7 +678,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name | Description |
 | -- | -- |
-| .value[0].u32 | Text color, in 0xARGB format. The default value is **0x99182431**, which indicates dark blue with slight transparent. |
+| .value[0].u32 | Text color, in 0xARGB format. The default value is **0x99182431**, which indicates dark blue with slightly transparent. |
 
 **Returns**
 
@@ -770,7 +770,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name | Description |
 | -- | -- |
-| .value[0].u32 | Background color, in 0xARGB format. The default value is **0xD8404040**, which indicates dark gray with slight transparent. |
+| .value[0].u32 | Background color, in 0xARGB format. The default value is **0xD8404040**, which indicates dark gray with slightly transparent. |
 
 **Returns**
 

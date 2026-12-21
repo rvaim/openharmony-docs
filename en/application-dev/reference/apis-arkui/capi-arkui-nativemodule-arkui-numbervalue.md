@@ -5,6 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:40:24.456Z pushedAt=2026-12-16T02:50:50.166Z nl=1 -->
 
 ```c
 typedef union {...} ArkUI_NumberValue
@@ -18,7 +19,7 @@ Defines a numeric type used by ArkUI on the native side, including floating-poin
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)
 
 ## Summary
 

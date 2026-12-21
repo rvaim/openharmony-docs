@@ -40,6 +40,7 @@ Function调用的可选参数。包含Function调用时的应用上下文信息�
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | taskId | string | 否 | 表示任务ID，用于任务执行过程中调用意图拉起进程归因。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.1.0开始支持。 |
+| cancellationSignal | [insightIntentDriver.CancellationSignal](js-apis-app-ability-insightIntentDriver-sys.md#cancellationsignal) | 否 | 绑定到本次Function调用的取消信号，Agent可通过CancellationSignal.cancel取消正在执行中的意图调用。使用时需满足以下约束：<br>**独占绑定**：一个CancellationSignal实例只能被使用一次，即仅能绑定一次执行中的调用。<br>**能力校验**：仅当目标Function对应的意图已声明可取消能力（**cancellable**为true）时才生效；若对未声明可取消能力的Function传入取消信号，框架将判定为参数错误。<br>**说明**：从API版本26.1.0开始支持。 |
 
 ## InvokeResult
 
@@ -150,11 +151,12 @@ invokeFunction(functionNamespace: string, functionName: string, args: Record\<st
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
 | 35600060 | The function does not exist. |
 | 35600061 | The function execute failed. |
 | 35600062 | The function execute timeout. |
+| 35600063 | The function invocation was cancelled through InvokeOptions.cancellationSignal. |
 
 **示例：**
 

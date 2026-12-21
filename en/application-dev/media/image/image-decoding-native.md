@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to decode JPEG, PNG, and other image formats into a PixelMap using the JS-dependent Image C APIs. These APIs no longer receive new features. Use Image_NativeModule instead."
+keywords: [image decoding, Image C API, PixelMap, JPEG, PNG, GIF, WebP, JS object dependency, image_source_mdk]
+doctype: guide
+status: not_recommended
+---
+
 # Image Decoding
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=406573431f644885d96f704c64c6d6b49db88774 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image files in supported formats can be decoded into PixelMaps for image display or [image processing](image-transformation.md) in an app or system.
 
@@ -260,7 +268,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
          OhosImageSourceUpdateData secondData{};
          secondData.buffer = data;
          secondData.bufferSize = len;
-         secondData.isCompleted = true; // Last loading, to indicating that loading is complete.
+         secondData.isCompleted = true; // Last loading, to indicate that loading is complete.
          secondData.offset = 2048; // 2048 bytes of data have been loaded. Offset the data to load for the second time.
          secondData.updateLength = len - 2048; // Load the remaining data for the second time.
          OH_ImageSource_UpdateData(imageSourceNative_c, &secondData);

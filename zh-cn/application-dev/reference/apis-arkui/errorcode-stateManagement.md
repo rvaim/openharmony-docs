@@ -14,7 +14,7 @@
 
 **错误信息**
 
-The target is not a custom component instance or V2 class instance.
+addMonitor/clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
 
 **错误描述**
 
@@ -30,7 +30,7 @@ The target is not a custom component instance or V2 class instance.
 
 确保addMonitor/clearMonitor的目标对象合法，详情请参见[addMonitor/clearMonitor开发指南](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#限制条件)。
 
-## 130001 addMonitor/clearMonitor非法路径
+## 130001 addMonitor/clearMonitor/@SyncMonitor非法路径
 
 **错误信息**
 
@@ -38,7 +38,7 @@ The path is invalid.
 
 **错误描述**
 
-addMonitor/clearMonitor的路径参数不合法。
+addMonitor/clearMonitor/@SyncMonitor的路径参数不合法。
 
 **可能原因**
 
@@ -46,7 +46,7 @@ addMonitor/clearMonitor的路径参数不合法。
 
 **处理步骤**
 
-确保addMonitor/clearMonitor的路径合法，详情请参见[addMonitor/clearMonitor开发指南](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#限制条件)。
+确保addMonitor/clearMonitor/@SyncMonitor的路径合法，详情请参见[addMonitor/clearMonitor开发指南](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#限制条件)和[@SyncMonitor装饰器](../../ui/state-management/arkts-new-syncmonitor.md)。
 
 ## 130002 addMonitor/clearMonitor非法回调方法
 
@@ -367,13 +367,13 @@ Unsupported type or parameters.
 
 **错误描述**
 
-调用RecoverableStorage.connect时传入了不支持的类型（如number、string、boolean等基本类型）或非法参数（如null/undefined组件实例、非构造器类型、非法key等）。
+调用RecoverableStorage.connect时传入了不支持的类型（如number、string、boolean等基本类型）或非法参数（如null/undefined的组件实例、非构造器类型、非法key等）。
 
 **可能原因**
 
 1. type参数传入基本类型（number、string、boolean）或不支持的数据类型（如PixelMap、NativePointer、ArrayList等）。
 2. component参数传入null、undefined或非自定义组件实例。
-3. key为空字符串或长度超过1024字节。
+3. key为空字符串或长度大于等于1024字节。
 4. 同一key连接不同类型的数据。
 5. defaultCreator返回的值不是指定type的实例。
 

@@ -5,6 +5,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=ba241357e59a8c677eb76e1111a92616fd0b871d translatedAt=2026-12-15T02:15:46.173Z pushedAt=2026-12-18T02:25:57.010Z nl=1 -->
 
 
 This module provides the capabilities of connecting to and managing NearLink remote devices, including connecting to and disconnecting from remote devices, pairing with a trusted device and confirmation, adjusting the connection interval, and subscribing to pairing requests.
@@ -13,7 +14,7 @@ This module provides the capabilities of connecting to and managing NearLink rem
 
 > **NOTE**
 >
-> The APIs provided by this module are system APIs.
+> This page contains only the System APIs of this module. For other public APIs, see [@ohos.nearlink.remoteDevice (NearLink remote device connection capability)](js-apis-nearlink-remote-device.md).
 
 
 ## Importing Modules
@@ -32,6 +33,10 @@ Enumerates the connection intervals.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System API:** This is a system API.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Type| Description|
@@ -46,6 +51,10 @@ Describes the model of a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System API:** This is a system API.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -54,6 +63,104 @@ Describes the model of a remote device.
 | subModelId | string | No| No| Sub-model ID of the remote device.|
 | iconId | string | No| No| Icon ID of the remote device.|
 
+## remoteDevice.onPairingRequest
+
+onPairingRequest(callback: Callback&lt;PairingRequestParam&gt;): void
+
+Subscribes to the pairing request event. This API uses an asynchronous callback to return the result.
+
+The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
+
+By default, a random address is returned for the event. If the app has the system permission **ohos.permission.GET_NEARLINK_PEER_MAC**, the actual device address is returned.
+
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
+**Since**: 26.0.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| callback | Callback&lt;[PairingRequestParam](js-apis-nearlink-remote-device.md#pairingrequestparam)&gt; | Yes | Callback used to return the pairing request field. |
+
+**Error codes**
+
+For details about the error codes, see [General Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 36100099 | Operation failed. |
+
+**Example**
+```typescript
+import { remoteDevice } from '@kit.ConnectivityKit';
+import { BusinessError, Callback } from '@kit.BasicServicesKit';
+
+let callback: Callback<remoteDevice.PairingRequestParam> = (data: remoteDevice.PairingRequestParam) => {
+  console.info('pairing request param: ' + JSON.stringify(data));
+};
+
+try {
+  remoteDevice.onPairingRequest(callback);
+} catch (err) {
+  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+## remoteDevice.offPairingRequest
+
+offPairingRequest(callback?: Callback&lt;PairingRequestParam&gt;): void
+
+Unsubscribes from the pairing request event. This API uses an asynchronous callback to return the result.
+
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
+**Since**: 26.0.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| callback | Callback&lt;[PairingRequestParam](js-apis-nearlink-remote-device.md#pairingrequestparam)&gt; | No | Callback used to return the pairing request field.<br>If this parameter is specified, the subscription of the current callback is canceled. If this parameter is not specified, all callbacks corresponding to this event are canceled. |
+
+**Error codes**
+
+For details about the error codes, see [General Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 36100099 | Operation failed. |
+
+**Example**
+```typescript
+import { remoteDevice } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  remoteDevice.offPairingRequest();
+} catch (err) {
+  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## RemoteDevice
 
 Provides the method for operating on a remote device. Before using this method, you need to call [remoteDevice.createRemoteDevice](js-apis-nearlink-remote-device.md#remotedevicecreateremotedevice) to create a [RemoteDevice](js-apis-nearlink-remote-device.md#remotedevice) instance. You need to create only one instance for a device.
@@ -61,6 +168,8 @@ Provides the method for operating on a remote device. Before using this method, 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -91,15 +200,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example:**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let addr: string = '11:22:33:44:AA:FF';
@@ -138,15 +247,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example:**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let addr: string = '11:22:33:44:AA:FF';
@@ -185,15 +294,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let addr: string = '11:22:33:44:AA:FF';
@@ -230,15 +339,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let addr: string = '11:22:33:44:AA:FF';
@@ -277,15 +386,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let addr: string = '11:22:33:44:AA:FF';
@@ -295,6 +404,120 @@ try {
   });
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+### enableAutoConnect
+
+enableAutoConnect(): Promise&lt;void&gt;
+
+Enables auto connection of the remote device. This API uses a promise to return the result.
+
+After enabling, when the remote device is connectable, the system automatically initiates a connection. After the connection is disconnected, the system automatically initiates a reconnect. The application can actively call [disableAutoConnect](#disableautoconnect) to disable auto connection.
+
+Before calling this API, the remote device must be paired with the local device. Otherwise, this API cannot be called successfully. Unlike the one-time connection request initiated by [connect](#connect), this API only needs to be called once for the same remote device, and repeated calls have no additional effect. Connection state changes are reported through [remoteDevice.onConnectionStateChange](js-apis-nearlink-remote-device.md#remotedeviceonconnectionstatechange).
+
+> **NOTE**
+>
+> After NearLink is disabled, the calling application exits, or disableAutoConnect is called, the enabling of auto connection becomes invalid, and this API must be called again to enable it. The promise returned by this API indicates the enabling result, not the connection result.
+
+**Since:** 26.1.0
+
+**System API:** This is a system API.
+
+**Required permissions:** ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [General Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 36100003 | NearLink disabled. |
+| 36100099 | Operation failed. Possible causes: The remote device is not paired with the local device. |
+
+**Example**
+```typescript
+import { remoteDevice } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let addr: string = '11:22:33:44:AA:FF'; // Address of the remote device paired with the local device.
+  let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
+  // Enable auto connection. The same remote device only needs to be called once.
+  device.enableAutoConnect().then(() => {
+    console.info('Succeeded in enabling auto connect.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to enable auto connect. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  console.error(`Failed to enable auto connect. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+}
+```
+
+### disableAutoConnect
+
+disableAutoConnect(): Promise&lt;void&gt;
+
+Disables auto connection of the remote device. This API uses a promise to return the result asynchronously.
+
+Only subsequent auto connection and auto reconnect are canceled, and the established connection will not be disconnected. This API will not terminate a connection that is currently being established. If auto connection is not enabled, this API has no effect. To disconnect the current connection, use [disconnect](#disconnect).
+
+> **NOTE**
+>
+> When canceling the pairing of the remote device ([removePairedDevice](#removepaireddevice)), the application is advised to actively call this API to disable auto connection.
+
+**Since:** 26.1.0
+
+**System API:** This is a system API.
+
+**Required permissions:** ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [General Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 36100003 | NearLink disabled. |
+| 36100099 | Operation failed. |
+
+**Example**
+```typescript
+import { remoteDevice } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let addr: string = '11:22:33:44:AA:FF'; // Address of the remote device with auto connection enabled.
+  let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
+  // Disable auto connection. This will not disconnect the established connection.
+  device.disableAutoConnect().then(() => {
+    console.info('Succeeded in disabling auto connect.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to disable auto connect. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  console.error(`Failed to disable auto connect. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
 }
 ```
 
@@ -324,8 +547,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100046 | String exceeds maximum length. |
 | 36100099 | Operation failed. |
@@ -333,7 +556,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let addr: string = '11:22:33:44:AA:FF'; // Remote device address obtained through scanning
 let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
@@ -372,15 +595,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let addr: string = '11:22:33:44:AA:FF'; // Remote device address obtained through scanning
 let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
@@ -418,7 +641,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
@@ -463,8 +686,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
@@ -518,8 +741,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100045 | Passcode must be a 6-digit number. |
 | 36100099 | Operation failed. |
@@ -569,8 +792,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
@@ -618,8 +841,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
@@ -633,98 +856,6 @@ try {
   let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
   let interval: nearlinkConstant.ConnectionInterval = nearlinkConstant.ConnectionInterval.HIGH_SPEED_INTERVAL_4_5;
   device.setConnectionInterval(interval);
-} catch (err) {
-  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-### remoteDevice.onPairingRequest
-
-onPairingRequest(callback: Callback&lt;PairingRequestParam&gt;): void
-
-Subscribes to the pairing request event. This API uses an asynchronous callback to return the result.
-
-The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
-
-By default, a random address is returned for the event. If the app has the system permission **ohos.permission.GET_NEARLINK_PEER_MAC**, the actual device address is returned.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**System API:** This is a system API.
-
-**System capability:** SystemCapability.Communication.NearLink.Base
-
-**Parameters**
-
-| Name| Type| Mandatory| Description|
-| -------- | -------- | -------- | -------- |
-| callback | Callback&lt;[PairingRequestParam](js-apis-nearlink-remote-device.md#pairingrequestparam)&gt; | Yes| Callback used to return the pairing request field.| 
-
-**Error codes**
-
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
-
-| ID| Error Message|
-| -------- | -------- |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 801 | Capability not supported because the chip does not support it. |
-| 36100099 | Operation failed. |
-
-**Example**
-```typescript
-import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError, Callback } from '@ohos.base';
-
-let callback: Callback<remoteDevice.PairingRequestParam> = (data: remoteDevice.PairingRequestParam) => {
-  console.info('pairing request param: ' + JSON.stringify(data));
-};
-
-try {
-  remoteDevice.onPairingRequest(callback);
-} catch (err) {
-  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-### remoteDevice.offPairingRequest
-
-offPairingRequest(callback?: Callback&lt;PairingRequestParam&gt;): void
-
-Unsubscribes from the pairing request event. This API uses an asynchronous callback to return the result.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**System API:** This is a system API.
-
-**System capability:** SystemCapability.Communication.NearLink.Base
-
-**Parameters**
-
-| Name| Type| Mandatory| Description|
-| -------- | -------- | -------- | -------- |
-| callback | Callback&lt;[PairingRequestParam](js-apis-nearlink-remote-device.md#pairingrequestparam)&gt; | No| Callback used to return the pairing request field.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not set, all callbacks corresponding to the event are unsubscribed.| 
-
-**Error codes**
-
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
-
-| ID| Error Message|
-| -------- | -------- |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 801 | Capability not supported because the chip does not support it. |
-| 36100099 | Operation failed. |
-
-**Example**
-```typescript
-import { remoteDevice } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
-
-try {
-  remoteDevice.offPairingRequest();
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

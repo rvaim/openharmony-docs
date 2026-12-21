@@ -88,7 +88,7 @@ const TAG: string = '[AgentExtensionAbility]';
 export default class AgentExt extends AgentExtensionAbility {
   // 创建AgentExtensionAbility
   onCreate(want: Want) {
-    hilog.info(0x0000, TAG, `onCreate, want: ${want.abilityName}, bundlename: ${want.bundleName}`);
+    hilog.info(0x0000, TAG, `onCreate, want: ${want.abilityName}, bundleName: ${want.bundleName}`);
   }
 }
 ```
@@ -121,7 +121,7 @@ const TAG: string = '[AgentExtensionAbility]';
 
 export default class AgentExt extends AgentExtensionAbility {
   onConnect(want: Want, proxy: common.AgentHostProxy) {
-    hilog.info(0x0000, TAG, `onConnect, want: ${want.abilityName}, bundlename: ${want.bundleName}`);
+    hilog.info(0x0000, TAG, `onConnect, want: ${want.abilityName}, bundleName: ${want.bundleName}`);
   }
 }
 ```
@@ -153,7 +153,7 @@ const TAG: string = '[AgentExtensionAbility]';
 
 export default class AgentExt extends AgentExtensionAbility {
   onDisconnect(want: Want, proxy: common.AgentHostProxy) {
-    hilog.info(0x0000, TAG, `onDisconnect, want: ${want.abilityName}, bundlename: ${want.bundleName}`);
+    hilog.info(0x0000, TAG, `onDisconnect, want: ${want.abilityName}, bundleName: ${want.bundleName}`);
   }
 }
 ```

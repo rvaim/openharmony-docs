@@ -315,8 +315,6 @@
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.GET_LOCAL_ACCOUNTS（该权限仅系统应用可申请）
-
 **取值：** "usual.event.DOMAIN_ACCOUNT_STATUS_CHANGED"
 
 
@@ -549,7 +547,7 @@
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.RECEIVE_SMS（该权限仅系统应用可申请）
+**订阅者所需权限：** 无
 
 **取值：** "usual.event.SCREEN_SHARE"
 

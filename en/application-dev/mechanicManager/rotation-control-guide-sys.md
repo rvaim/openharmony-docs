@@ -1,10 +1,11 @@
 # Device Rotation Control (for System Applications Only)
 <!--Kit: Mechanic Kit-->
 <!--Subsystem: Mechanic-->
-<!--Owner: @hobbycao-->
-<!--Designer: @saga2025-->
-<!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Owner: @qxqxqxqxqx-->
+<!--Designer: @peter__1024-->
+<!--Tester: @Aullar-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=e5ea3de9c8e665c04a69c9f2a4444b873c44f6cb translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Mechanic Kit is supported since API version 20, providing a richer photography experience, such as device rotation control (only for system apps).
 
@@ -357,5 +358,5 @@ To ensure proper functioning of Mechanic Manager, perform the following steps fo
 
 **Test Result Description**
 
-- If a list containing all mechanic device is returned after `getAttachedMechDevices` is called, the device identification is normal.
+- If a list containing all mechanic devices is returned after `getAttachedMechDevices` is called, the device identification is normal.
 - If the device starts to rotate as expected after `rotate` or `rotateBySpeed` is called, the device rotation is normal.

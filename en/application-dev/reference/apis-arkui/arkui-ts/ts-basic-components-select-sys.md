@@ -5,7 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ecf5d58a25055daa53a34747272770e0f3c1f57a translatedAt=2026-09-03T11:53:00.289Z pushedAt=2026-09-16T01:38:59.409Z -->
+<!-- md-trans-meta sourceCommit=84cdc0d767507d1f9df53aa4e8f9ae2ca6cbd16a translatedAt=2026-12-07T12:07:06.769Z pushedAt=2026-12-08T09:23:44.390Z nl=1 -->
 
 The **Select** component provides a drop-down menu that allows users to select among multiple options. It is suitable for scenarios such as form input and preference settings, and can standardize selection interactions, improve operation efficiency, and reduce the misoperation rate.
 
@@ -15,7 +15,11 @@ The **Select** component provides a drop-down menu that allows users to select a
 >
 > - This topic describes only the system APIs provided by the module. For details about its public APIs, see [select](./ts-basic-components-select.md).
 
-## menuDistortionMode
+## Attributes
+
+In addition to the [universal attributes](ts-component-general-attributes.md), the following attributes are supported.
+
+### menuDistortionMode
 
 menuDistortionMode(mode: DistortionMode)
 
@@ -35,7 +39,7 @@ Sets the distortion animation mode for a drop-down menu with the system material
 | ------ | ------ | ---- | -------------- |
 | mode | [DistortionMode](./ts-appendix-enums-sys.md#distortionmode) | Yes | Distortion animation mode of the drop-down menu with the system material. |
 
-## menuEdgeLightMode
+### menuEdgeLightMode
 
 menuEdgeLightMode(mode: EdgeLightMode)
 

@@ -3,11 +3,14 @@
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
 <!--Owner: @liusu23-->
-<!--Designer: @xukeke-->
+<!--Designer: @xiaoyisiayi-->
 <!--Tester: @hid12719688-->
 <!--Adviser: @HelloCrease-->
 
 本章节介绍如何拉起导航类应用扩展面板。
+> **说明：**
+>
+>目前不支持原子化服务拉起导航类应用扩展面板。
 
 ## 导航类应用扩展面板参数说明
 

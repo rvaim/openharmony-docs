@@ -381,7 +381,7 @@ static OH_Huks_Result GenerateAndExportCallerPublicKey(const struct HksImportWra
     if (ret.errorCode != (int32_t)OH_HUKS_SUCCESS) {
         return ret;
     }
-    ret = OH_Huks_ExportPublicKeyItem(params->callerKeyAlias, params->genWrappingKeyParamSet, callerSelfPublicKey);
+    ret = OH_Huks_ExportPublicKeyItem(params->callerKeyAlias, params->genCallerKeyParamSet, callerSelfPublicKey);
     return ret;
 }
 

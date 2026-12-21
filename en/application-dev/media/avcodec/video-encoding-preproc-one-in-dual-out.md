@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Describes one-in dual-out video encoding, in which a primary and a secondary encoder share an input Surface and produce two bitstreams with different specifications for adaptive bitrate live streaming, multi-party meetings, and video calls."
-keywords: [one-in dual-out, primary encoder, secondary encoder, adaptive bitrate live streaming, ABR, dual bitstreams, Surface sharing, video calls, downsampling]
+keywords: [one-in dual-out, primary encoder, secondary encoder, multi-bitrate encoding, MBR Encoding, Surface sharing, video calls, downsampling]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=75a2c3e9f72396952a89950f3f36a78407fa2619 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=842025c17f8eb853c02cd979228099880e5957ad translatedAt=2026-12-18T10:05:00.115Z nl=1 -->
 
 Starting from API version 26.0.0, video encoding supports one input and dual outputs. This capability allows the same video input data to simultaneously drive **two independent encoders** to generate two encoded streams with different configurations.
 
@@ -37,7 +37,7 @@ The following figure shows the architecture of the One Input Dual Outputs featur
 Apps can choose the appropriate mode based on their own scenarios. The following table lists usage examples.
 | Scenario | Primary Encoder | Secondary Encoder | Description |
 |------|---------------------|----------------------|----------|
-| Adaptive bitrate (ABR) streaming | High-bitrate primary bitstream | Downsampled, lower-frame-rate, lower-bitrate stream | Eliminates the need for cloud-side adaptive bitrate transcoding. Encoding both streams on the broadcaster side enables devices with different network conditions to receive the most appropriate stream, reducing cloud transcoding latency and cost. |
+| Multi-bitrate encoding (MBR Encoding) | High-bitrate primary bitstream | Downsampled, lower-frame-rate, lower-bitrate stream | Eliminates the need for cloud-side multi-bitrate transcoding. Encoding both streams on the broadcaster side enables devices with different network conditions to receive the most appropriate stream, reducing cloud transcoding latency and cost. |
 | Region of interest (ROI) | Full-frame encoding for archiving | Cropped ROI encoding | Supports full-frame recording while enabling analysis of regions of interest. |
 | Multi-party video call | High-resolution, high-frame-rate, high-bitrate stream | Downsampled, lower-frame-rate, lower-bitrate stream | Eliminates the need for cloud-side adaptive bitrate transcoding. Encoding both streams on the sender side enables receivers with different device capabilities and network conditions to receive the most appropriate stream, reducing cloud transcoding latency and cost. |
 
@@ -85,10 +85,10 @@ Apps can choose the appropriate mode based on their own scenarios. The following
 
 | Constraint | Description |
 |--------|------|
-| Surface sharing | The primary and secondary encoders share the same Consumer Surface. You only need to obtain it once from `GetSurface` and bind it to the data source (Camera/XComponent). |
+| Surface sharing | The primary and secondary encoders share the same input Surface. You only need to obtain it once from `GetSurface` and bind it to the data source (camera or decoded video output). |
 | Window lifecycle | The window instance obtained through `OH_VideoEncoder_GetSurface` must be released. After all encoders are destroyed, call `OH_NativeWindow_DestroyNativeWindow(window)` to destroy the window. |
 | Preprocessing independence | Each encoder can independently configure different downsampling, cropping, and frame dropping strategies. However, within a single encoder, downsampling and cropping remain mutually exclusive. |
-| Callback independence | The onNewOutputBuffer() callbacks of the two paths are triggered in different threads, and each must release its own FreeOutputBuffer. |
+| Callback independence | The `onNewOutputBuffer()` callbacks for the two streams run on different threads. Call `FreeOutputBuffer` separately for each encoder to release its output buffer. |
 
 
 ## How to Develop
@@ -246,15 +246,16 @@ if (ret != AV_ERR_OK || window == nullptr) {
     return -1;
 }
 
-// Bind the window to the Camera/XComponent data source.
-// cameraManager->SetPreviewSurface(window).
-// nativeXComponent->SetSurface(window).
+// Bind the window to the camera or decoded video output.
+// OH_NativeWindow_GetSurfaceId(window, &surfaceId);
+// cameraManager.createVideoOutput(profile.profile, surfaceId);
+// OH_VideoDecoder_SetSurface(videoDec, window);
 ```
 
 > **Core rules:**
 > - Only the **primary encoder** can call `GetSurface`.
 > - Calling it from the secondary encoder will directly return `AV_ERR_OPERATE_NOT_PERMIT`.
-> - The primary and secondary encoders share the same consumer Surface. Obtain the Surface and bind it to the data source only once.
+> - The primary and secondary encoders share the same input Surface. Obtain the Surface and bind it to the data source only once.
 
 ### Completing Encoder Preparation and Starting Both Encoders
 
@@ -361,7 +362,7 @@ if (window != nullptr){
 - **Primary**: Encodes the full frame for complete video archiving.
 - **Secondary**: Crops a specified ROI for localized analysis or close-up views.
 
-### Mode C: Adaptive Bitrate (ABR)
+### Mode C: Multi-Bitrate Encoding (MBR Encoding)
 
 - **Primary**: Encodes the full frame with moderate frame dropping to produce the primary stream.
 - **Secondary**: Applies aggressive downsampling and frame dropping to produce a backup stream for low-bandwidth networks.
@@ -390,13 +391,13 @@ if (window != nullptr){
 
 **Possible cause**: The secondary encoder handle is used for the call.
 
-**Solution**: Call `GetSurface` only with the primary encoder handle. The primary and secondary encoders share the same consumer Surface.
+**Solution**: Call `GetSurface` only with the primary encoder handle. The primary and secondary encoders share the same input Surface.
 
 ### Secondary Encoder Has No Output
 
 **Possible cause**: The secondary encoder has not been started, the Surface is not bound to a data source, or the callback is not registered correctly.
 
-**Solution**: Check that the secondary encoder has been started, the primary encoder's Surface is bound to the camera or XComponent, and the callback is valid and calls `FreeOutputBuffer`.
+**Solution**: Check that the secondary encoder has been started, the primary encoder's Surface is bound to the data source, and the callback is valid and calls `FreeOutputBuffer`.
 
 ### The Secondary Encoder Is Starved Because the Primary Encoder Callback Is Blocked
 

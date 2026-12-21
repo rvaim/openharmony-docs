@@ -1,11 +1,11 @@
 # @ohos.arkui.uiExtension (uiExtension) (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
-<!--Owner: @Pakoo007-->
-<!--Designer: @stupidb-->
-<!--Tester: @qinliwen0417-->
+<!--Owner: @JUGaaab-->
+<!--Designer: @CheryHome-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=14625634576e5f43c091573fa23d9b97482aee50 translatedAt=2026-08-29T09:39:33.382Z pushedAt=2026-09-01T01:49:21.636Z -->
+<!-- md-trans-meta sourceCommit=f823727f03162fad363f5560fd754e22f3d75ac2 translatedAt=2026-12-04T11:13:56.278Z pushedAt=2026-12-07T02:40:40.913Z nl=1 -->
 
 The **uiExtension** module provides APIs for the EmbeddedUIExtensionAbility (or UIExtensionAbility) to obtain the host application window information or the information about the corresponding **EmbeddedComponent** (or **UIExtensionComponent**).
 
@@ -57,7 +57,7 @@ Sets whether to hide non-secure windows. This API uses a promise to return the r
 | ------------------- | ------------------------- |
 | Promise&lt;void&gt; | Promise that returns no value.|
 
-**Error codes**
+**Error codes** 
 
 | ID| Error Message                         |
 | -------- | --------------------------------- |
@@ -118,7 +118,7 @@ Adds or deletes the watermark flag for this window. This API uses a promise to r
 | ------ | ------- | --- | ------------------------------------------------ |
 | enable | boolean | Yes | Whether to add or delete the flag. The value **true** means to add the watermark flag, and **false** means to delete the watermark flag. |
 
-**Return value**
+**Return value** 
 
 | Type               | Description                     |
 | ------------------- | ------------------------- |
@@ -132,7 +132,7 @@ Adds or deletes the watermark flag for this window. This API uses a promise to r
 | 1300003 | This window manager service works abnormally.  |
 | 1300008 | The display device is abnormal. |
 
-**Example**
+**Example** 
 
 ```ts
 // ExtensionProvider.ets

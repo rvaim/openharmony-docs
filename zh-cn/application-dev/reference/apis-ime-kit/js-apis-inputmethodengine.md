@@ -8,7 +8,7 @@
 
 @ohos.inputMethodEngine模块是同时面向输入法应用（系统输入法和第三方输入法）和普通应用（应用内代理输入法）的输入法服务端API模块，提供与系统输入法框架交互、操作编辑框、监听物理键盘按键与编辑框变化等能力。
 
-通过本模块，输入法应用可以：1）订阅输入法绑定/解绑事件，感知编辑框的连接与断开；2）创建和管理软键盘面板（固定态、悬浮态、候选态）及状态栏面板，控制面板的显示、隐藏、大小调整、位置移动、沉浸模式等；3）通过InputClient对编辑框进行文本插入、删除、选中文本、移动光标、发送功能键和扩展编辑动作等操作；4）通过KeyboardDelegate监听物理键盘按键事件、光标位置变化、文本选择变化、文本内容变化、编辑框属性变化等；5）管理安全模式（基础模式/完全访问模式），支持隐私面板设置；6）与编辑框应用进行私有数据通信和自定义消息通信。
+通过本模块，输入法应用可以：1）订阅输入法绑定/解绑事件，感知编辑框的连接与断开；2）创建和管理软键盘面板（固定态、悬浮态、候选态）及状态栏面板，控制面板的显示、隐藏、大小调整、位置移动、沉浸模式等；3）通过InputClient对编辑框进行文本插入、删除、选中文本、移动光标、发送功能键和扩展编辑动作等操作；4）通过KeyboardDelegate监听物理键盘按键事件、光标位置变化、文本选择变化、文本内容变化、编辑框属性变化等；5）管理安全模式（基础访问模式/完全访问模式），支持隐私面板设置；6）与编辑框应用进行私有数据通信和自定义消息通信。
 
 从API版本26.1.0开始，普通应用可通过应用内代理输入法接口注册代理，自行绘制键盘组件并操作同进程内类型匹配的编辑框。代理侧以ProxyInputMethodAbility为核心入口，提供代理事件订阅，并通过ProxyTextInputClient进行文本编辑、ProxyKeyboardDelegate监听物理键盘按键与编辑框变化、ProxyKeyboardController通知框架自定义键盘已隐藏。开发步骤见[实现应用内自定义键盘](../../inputmethod/in-app-custom-keyboard-guide.md)。
 
@@ -101,7 +101,7 @@ import { inputMethodEngine } from '@kit.IMEKit';
 
 - 功能键常量（ENTER_KEY_TYPE系列）：定义编辑框回车键的功能类型，输入法应用可根据功能键类型在软键盘上显示对应的按键标签（如"搜索""发送"等）。
 - 编辑框常量（PATTERN/OPTION/FLAG/DISPLAY_MODE系列）：定义编辑框的输入类型、输入属性、状态标识和显示模式，输入法应用据此调整键盘布局和输入策略。
-- 光标常量（CURSOR系列）：定义光标移动方向，用于[moveCursor](#movecursor9)和[moveCursorSync](#movecursorsync10)接口指定光标移动方向。
+- 光标常量（CURSOR系列）：定义光标移动方向，用于[moveCursor()](#movecursor9)和[moveCursorSync()](#movecursorsync10)接口指定光标移动方向。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -275,7 +275,7 @@ type SizeChangeCallback = (size: window.Size, keyboardArea?: KeyboardArea) => vo
 >
 > 从API version 8开始支持，从API version 23开始废弃。建议使用[InputMethodAbility](#inputmethodability)替代。
 
-下列API均需使用[getInputMethodEngine](js-apis-inputmethodengine.md#inputmethodenginegetinputmethodenginedeprecated)获取到InputMethodEngine实例后，通过实例调用。
+下列API均需使用[getInputMethodEngine()](js-apis-inputmethodengine.md#inputmethodenginegetinputmethodenginedeprecated)获取到InputMethodEngine实例后，通过实例调用。
 
 ### on('inputStart')<sup>(deprecated)</sup>
 
@@ -393,23 +393,23 @@ inputMethodEngine.getInputMethodEngine().off('keyboardHide');
 
 ## InputMethodAbility
 
-InputMethodAbility是输入法应用的核心能力对象，提供输入法生命周期管理、面板创建与销毁、事件订阅等功能。输入法应用通过[getInputMethodAbility](#inputmethodenginegetinputmethodability9)获取该实例。
+InputMethodAbility是输入法应用的核心能力对象，提供输入法生命周期管理、面板创建与销毁、事件订阅等功能。输入法应用通过[getInputMethodAbility()](#inputmethodenginegetinputmethodability9)获取该实例。
 
 核心功能概述：
 - 生命周期事件订阅：通过on('inputStart')订阅输入法绑定事件获取[KeyboardController](#keyboardcontroller)和[InputClient](#inputclient9)实例，通过on('inputStop')订阅输入法解绑事件，通过on('keyboardShow'|'keyboardHide')订阅软键盘显示/隐藏事件。
-- 面板管理：通过[createPanel](#createpanel10)创建输入法面板，通过[destroyPanel](#destroypanel10)销毁面板。createPanel与destroyPanel需配对调用，防止资源泄漏。
-- 子类型与安全模式：通过on('setSubtype')订阅输入法子类型变化事件，通过on('securityModeChange')订阅安全模式变化事件，通过[getSecurityMode](#getsecuritymode11)获取当前安全模式。
+- 面板管理：通过[createPanel()](#createpanel10)创建输入法面板，通过[destroyPanel()](#destroypanel10)销毁面板。[createPanel()](#createpanel10)与[destroyPanel()](#destroypanel10)需配对调用，防止资源泄漏。
+- 子类型与安全模式：通过on('setSubtype')订阅输入法子类型变化事件，通过on('securityModeChange')订阅安全模式变化事件，通过[getSecurityMode()](#getsecuritymode11)获取当前安全模式。
 - 私有通信：通过on('privateCommand')订阅应用私有数据事件，用于输入法应用与绑定应用之间的私有数据交互。
 - 屏幕与窗口信息：通过on('setCallingWindow')订阅调用方窗口变化事件，通过on('callingDisplayDidChange')订阅屏幕ID变化事件，通过on('discardTypingText')订阅丢弃文本事件。
 
 典型调用顺序：
-1. 输入法应用在[InputMethodExtensionAbility](js-apis-inputmethod-extension-ability.md)的onCreate生命周期中调用getInputMethodAbility()获取实例。
+1. 输入法应用在[InputMethodExtensionAbility](js-apis-inputmethod-extension-ability.md)的onCreate生命周期中调用[getInputMethodAbility()](#inputmethodenginegetinputmethodability9)获取实例。
 2. 订阅on('inputStart')事件，在回调中获取KeyboardController和InputClient实例。
-3. 在on('inputStart')回调中调用createPanel()创建面板，并调用panel.setUiContent()加载键盘页面。
-4. 订阅on('keyboardShow'|'keyboardHide')事件，在回调中调用panel.show()/panel.hide()显示/隐藏面板。
-5. 在InputMethodExtensionAbility的onDestroy生命周期中调用destroyPanel()销毁面板，取消所有事件订阅。
+3. 在on('inputStart')回调中调用[createPanel()](#createpanel10)创建面板，并调用[setUiContent()](#setuicontent10)加载键盘页面。
+4. 订阅on('keyboardShow'|'keyboardHide')事件，在回调中调用[show()](#show10)/[hide()](#hide10)显示/隐藏面板。
+5. 在InputMethodExtensionAbility的onDestroy生命周期中调用[destroyPanel()](#destroypanel10)销毁面板，取消所有事件订阅。
 
-下列API均需使用[getInputMethodAbility](#inputmethodenginegetinputmethodability9)获取到InputMethodAbility实例后，通过实例调用。
+下列API均需使用[getInputMethodAbility()](#inputmethodenginegetinputmethodability9)获取到InputMethodAbility实例后，通过实例调用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -571,7 +571,7 @@ on(type: 'keyboardShow'|'keyboardHide', callback: () => void): void
 
 使用场景：输入法应用需要在软键盘显示/隐藏时，执行相应的界面更新操作（如调整面板布局、更新候选词区域）。
 
-使用后效果：当软键盘显示请求触发时，'keyboardShow'回调被调用，输入法应用应在回调中调用panel.show()显示面板；当软键盘隐藏请求触发时，'keyboardHide'回调被调用，输入法应用应在回调中调用panel.hide()隐藏面板。
+使用后效果：当软键盘显示请求触发时，'keyboardShow'回调被调用，输入法应用应在回调中调用[show()](#show10)显示面板；当软键盘隐藏请求触发时，'keyboardHide'回调被调用，输入法应用应在回调中调用[hide()](#hide10)隐藏面板。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -758,7 +758,8 @@ on(type: 'privateCommand', callback: Callback<Record<string, CommandDataType>>):
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -793,7 +794,8 @@ off(type: 'privateCommand', callback?: Callback<Record<string, CommandDataType>>
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -950,8 +952,8 @@ createPanel(ctx: BaseContext, info: PanelInfo, callback: AsyncCallback\<Panel>):
 创建输入法面板，仅支持输入法应用在[InputMethodExtensionAbility](js-apis-inputmethod-extension-ability.md)（输入法扩展能力）类中调用。使用callback异步回调。
 
 配对调用：
-- 调用createPanel()创建面板后，必须在使用完毕后调用[destroyPanel](#destroypanel10)销毁面板以释放资源。
-- 未调用destroyPanel()会导致面板资源泄漏，影响系统资源使用。
+- 调用[createPanel()](#createpanel10)创建面板后，必须在使用完毕后调用[destroyPanel()](#destroypanel10)销毁面板以释放资源。
+- 未调用[destroyPanel()](#destroypanel10)会导致面板资源泄漏，影响系统资源使用。
 - 单个输入法应用仅允许创建一个软键盘类型和一个状态栏类型的面板。
 
 > **说明：**
@@ -1076,12 +1078,12 @@ class InputMethodExt extends InputMethodExtensionAbility {
 
 destroyPanel(panel: Panel, callback: AsyncCallback&lt;void&gt; ): void
 
-销毁输入法面板。需先通过 [createPanel](#createpanel10) 创建面板后调用。使用callback异步回调。
+销毁输入法面板。需先通过 [createPanel()](#createpanel10) 创建面板后调用。使用callback异步回调。
 
 配对调用：
-- 必须与[createPanel](#createpanel10)方法配合使用，用于销毁由createPanel()创建的输入法面板。
+- 必须与[createPanel()](#createpanel10)方法配合使用，用于销毁由[createPanel()](#createpanel10)创建的输入法面板。
 - 销毁的面板必须是已成功创建的面板对象。
-- 未正确销毁面板会导致资源泄漏，建议在面板使用完毕后及时调用destroyPanel()释放资源。
+- 未正确销毁面板会导致资源泄漏，建议在面板使用完毕后及时调用[destroyPanel()](#destroypanel10)释放资源。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1141,9 +1143,9 @@ destroyPanel(panel: Panel): Promise&lt;void&gt;
 销毁输入法面板。使用promise异步回调。
 
 配对调用：
-- 必须与[createPanel](#createpanel10)方法配合使用，用于销毁由createPanel()创建的输入法面板。
+- 必须与[createPanel()](#createpanel10)方法配合使用，用于销毁由[createPanel()](#createpanel10)创建的输入法面板。
 - 销毁的面板必须是已成功创建的面板对象。
-- 未正确销毁面板会导致资源泄漏，建议在面板使用完毕后及时调用destroyPanel()释放资源。
+- 未正确销毁面板会导致资源泄漏，建议在面板使用完毕后及时调用[destroyPanel()](#destroypanel10)释放资源。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1203,7 +1205,7 @@ if (inputPanel) {
 
 ## KeyboardDelegate
 
-KeyboardDelegate是键盘事件监听代理对象，用于输入法应用监听物理键盘按键事件和编辑框文本/光标/选区变化事件。输入法应用通过[getKeyboardDelegate](#inputmethodenginegetkeyboarddelegate9)获取该实例。
+KeyboardDelegate是键盘事件监听代理对象，用于输入法应用监听物理键盘按键事件和编辑框文本/光标/选区变化事件。输入法应用通过[getKeyboardDelegate()](#inputmethodenginegetkeyboarddelegate9)获取该实例。
 
 核心功能概述：
 - 物理键盘按键事件：通过on('keyDown'|'keyUp')订阅物理按键的按下/抬起事件，通过on('keyEvent')订阅更完整的按键事件（含组合键信息）。callback返回true表示按键事件被消费，返回false表示不消费。
@@ -1215,7 +1217,7 @@ KeyboardDelegate是键盘事件监听代理对象，用于输入法应用监听�
 - 开发物理键盘快捷键处理功能时，订阅on('keyDown'|'keyUp')或on('keyEvent')事件拦截特定按键。
 - 需要根据编辑框实时状态（光标、选区、文本、属性）调整输入法行为时，订阅对应的on事件。
 
-下列API均需使用[getKeyboardDelegate](#inputmethodenginegetkeyboarddelegate9)获取到KeyboardDelegate实例后，通过实例调用。
+下列API均需使用[getKeyboardDelegate()](#inputmethodenginegetkeyboarddelegate9)获取到KeyboardDelegate实例后，通过实例调用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1547,23 +1549,23 @@ inputMethodEngine.getKeyboardDelegate().off('editorAttributeChanged');
 
 ## Panel<sup>10+</sup>
 
-Panel是输入法面板对象，提供面板页面加载、显示/隐藏、尺寸调整、位置移动、模式切换等功能。Panel实例通过InputMethodAbility的[createPanel](#createpanel10)接口获取，使用完毕后需调用[destroyPanel](#destroypanel10)销毁以释放资源。createPanel与destroyPanel必须配对调用。
+Panel是输入法面板对象，提供面板页面加载、显示/隐藏、尺寸调整、位置移动、模式切换等功能。Panel实例通过InputMethodAbility的[createPanel()](#createpanel10)接口获取，使用完毕后需调用[destroyPanel()](#destroypanel10)销毁以释放资源。[createPanel()](#createpanel10)与[destroyPanel()](#destroypanel10)必须配对调用。
 
 核心功能概述：
-- 页面加载：通过[setUiContent](#setuicontent10)为面板加载键盘页面内容，支持加载普通页面和与LocalStorage关联的页面。
-- 显示与隐藏：通过[show](#show10)显示面板，通过[hide](#hide10)隐藏面板。面板的显示/隐藏也可通过订阅on('show')/on('hide')事件监听状态变化。
-- 尺寸与位置调整：通过[resize](#resize10)调整面板尺寸，通过[moveTo](#moveto10)移动面板位置，通过[startMoving](#startmoving15)拖拽移动面板，通过[adjustPanelRect](#adjustpanelrect12)/[updatePanelRect](#updatepanelrect)/[updateRegion](#updateregion15)调整面板区域。
-- 模式设置：通过[changeFlag](#changeflag10)切换面板固定态/浮动态，通过[setPrivacyMode](#setprivacymode11)设置隐私模式，通过[setImmersiveMode](#setimmersivemode15)/[getImmersiveMode](#getimmersivemode15)设置/获取沉浸模式。
+- 页面加载：通过[setUiContent()](#setuicontent10)为面板加载键盘页面内容，支持加载普通页面和与LocalStorage关联的页面。
+- 显示与隐藏：通过[show()](#show10)显示面板，通过[hide()](#hide10)隐藏面板。面板的显示/隐藏也可通过订阅on('show')/on('hide')事件监听状态变化。
+- 尺寸与位置调整：通过[resize()](#resize10)调整面板尺寸，通过[moveTo()](#moveto10)移动面板位置，通过[startMoving()](#startmoving15)拖拽移动面板，通过[adjustPanelRect()](#adjustpanelrect12)/[updatePanelRect()](#updatepanelrect)/[updateRegion()](#updateregion15)调整面板区域。
+- 模式设置：通过[changeFlag()](#changeflag10)切换面板固定态/浮动态，通过[setPrivacyMode()](#setprivacymode11)设置隐私模式，通过[setImmersiveMode()](#setimmersivemode15)/[getImmersiveMode()](#getimmersivemode15)设置/获取沉浸模式。
 - 事件监听：通过on('show')/on('hide')/on('sizeChange')监听面板状态变化事件。
 
 面板生命周期：
-1. 在InputMethodAbility的[createPanel](#createpanel10)中创建Panel实例并指定面板类型和标志位。
-2. 调用[setUiContent](#setuicontent10)加载键盘页面内容。
-3. 调用[show](#show10)显示面板，用户可交互。
-4. 根据需要调用resize、moveTo、changeFlag等接口动态调整面板。
-5. 使用完毕后调用[destroyPanel](#destroypanel10)销毁面板，释放资源。
+1. 在InputMethodAbility的[createPanel()](#createpanel10)中创建Panel实例并指定面板类型和标志位。
+2. 调用[setUiContent()](#setuicontent10)加载键盘页面内容。
+3. 调用[show()](#show10)显示面板，用户可交互。
+4. 根据需要调用[resize()](#resize10)、[moveTo()](#moveto10)、[changeFlag()](#changeflag10)等接口动态调整面板。
+5. 使用完毕后调用[destroyPanel()](#destroypanel10)销毁面板，释放资源。
 
-下列API均需使用[createPanel](#createpanel10)获取到Panel实例后，通过实例调用。
+下列API均需使用[createPanel()](#createpanel10)获取到Panel实例后，通过实例调用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2002,7 +2004,7 @@ show(callback: AsyncCallback&lt;void&gt; ): void
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
-| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800013 | window manager service error. |
 
 **示例：**
@@ -2040,7 +2042,7 @@ show(): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
-| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800013 | window manager service error. |
 
 **示例：**
@@ -2137,7 +2139,7 @@ adjustPanelRect(flag: PanelFlag, rect: PanelRect): void
 >
 > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
 >
-> 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用[updatePanelRect](#updatepanelrect)或[updatePanelRectSync](#updatepanelrectsync)。
+> 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用[updatePanelRect()](#updatepanelrect)或[updatePanelRectSync()](#updatepanelrectsync)。
 >
 > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
 
@@ -2200,9 +2202,9 @@ adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect): void
 
 > **说明:**
 >
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容[adjustPanelRect](#adjustpanelrect12)的调用方法，若入参rect仅填写属性landscapeRect和portraitRect，则默认调用[adjustPanelRect](#adjustpanelrect12)。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容[adjustPanelRect()](#adjustpanelrect12)的调用方法，若入参rect仅填写属性landscapeRect和portraitRect，则默认调用[adjustPanelRect()](#adjustpanelrect12)。
 >
-> 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用[updatePanelRect](#updatepanelrect-1)或[updatePanelRectSync](#updatepanelrectsync-1)。
+> 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用[updatePanelRect()](#updatepanelrect-1)或[updatePanelRectSync()](#updatepanelrectsync-1)。
 >
 > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。
 >
@@ -2340,7 +2342,7 @@ updatePanelRect(flag: PanelFlag, rect: EnhancedPanelRect): Promise&lt;void&gt;
 
 > **说明:**
 >
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容[adjustPanelRect](#adjustpanelrect12)的调用方法，若入参rect仅填写属性landscapeRect和portraitRect，则默认调用[adjustPanelRect](#adjustpanelrect12)。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容[adjustPanelRect()](#adjustpanelrect12)的调用方法，若入参rect仅填写属性landscapeRect和portraitRect，则默认调用[adjustPanelRect()](#adjustpanelrect12)。
 >
 > 此接口为异步接口，接口返回仅代表系统侧收到设置的请求，不代表已完成设置。
 >
@@ -2417,7 +2419,7 @@ updatePanelRectSync(flag: PanelFlag, rect: PanelRect): void
 预设置输入法应用横竖屏大小。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[updatePanelRect](#updatepanelrect)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[updatePanelRect()](#updatepanelrect)。
 >
 > 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
 >
@@ -2483,9 +2485,9 @@ updatePanelRectSync(flag: PanelFlag, rect: EnhancedPanelRect): void
 预设置输入法应用横竖屏大小、位置、自定义避让区域以及热区。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[updatePanelRect](#updatepanelrect)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[updatePanelRect()](#updatepanelrect)。
 >
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容[adjustPanelRect](#adjustpanelrect12)的调用方法，若入参rect仅填写属性landscapeRect和portraitRect，则默认调用[adjustPanelRect](#adjustpanelrect12)。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容[adjustPanelRect()](#adjustpanelrect12)的调用方法，若入参rect仅填写属性landscapeRect和portraitRect，则默认调用[adjustPanelRect()](#adjustpanelrect12)。
 >
 > 此接口为同步接口，接口返回代表系统侧收到设置的请求，并已完成设置。
 >
@@ -2667,10 +2669,10 @@ on(type: 'sizeChange', callback: SizeChangeCallback): void
 
 > **说明:**
 >
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过[adjustPanelRect()](#adjustpanelrect15)等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
 >
 >-  从API version 12-14开始支持，此接口回调函数中仅包含[window.Size](../apis-arkui/arkts-apis-window-i.md#size7)类型的必选参数。
->-  从API version 15起，调用[adjustPanelRect](#adjustpanelrect15)接口后，此接口回调函数增加[KeyboardArea](#keyboardarea15)类型的可选参数。
+>-  从API version 15起，调用[adjustPanelRect()](#adjustpanelrect15)接口后，此接口回调函数增加[KeyboardArea](#keyboardarea15)类型的可选参数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2774,10 +2776,10 @@ off(type: 'sizeChange', callback?: SizeChangeCallback): void
 
 > **说明:**
 >
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过[adjustPanelRect()](#adjustpanelrect15)等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。
 >
 >-  从API version 12-14开始支持，此接口回调函数中仅包含[window.Size](../apis-arkui/arkts-apis-window-i.md#size7)类型的必选参数。
->-  从API version 15起，调用[adjustPanelRect](#adjustpanelrect15)接口后，此接口回调函数增加[KeyboardArea](#keyboardarea15)类型的可选参数。
+>-  从API version 15起，调用[adjustPanelRect()](#adjustpanelrect15)接口后，此接口回调函数增加[KeyboardArea](#keyboardarea15)类型的可选参数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2785,7 +2787,7 @@ off(type: 'sizeChange', callback?: SizeChangeCallback): void
 
 | 参数名   | 类型                                        | 必填 | 说明                                                     |
 | -------- | ------------------------------------------- | ---- | -------------------------------------------------------- |
-| type     | string                                      | 是   | 监听当前面板的大小是否产生变化，固定取值为'sizeChange'。 |
+| type     | string                                      | 是   | 监听当前面板的大小是否产生变化，固定值为'sizeChange'。 |
 | callback | [SizeChangeCallback](#sizechangecallback15) | 否   | 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。参数不填写时，取消订阅type对应的所有回调事件。   |
 
 **错误码：**
@@ -2812,6 +2814,10 @@ changeFlag(flag: PanelFlag): void
 
 将输入法应用的面板状态改变为其他[PanelFlag](#panelflag10)形态，仅对[SOFT_KEYBOARD](#paneltype10)生效。
 
+> **注意：**
+>
+> 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800017。
+
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
@@ -2829,6 +2835,7 @@ changeFlag(flag: PanelFlag): void
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.           |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
 | 12800013 | window manager service error. |
+| 12800017 | invalid panel type or panel flag. Possible causes: <br>1. Panel's type is not SOFT_KEYBOARD and the target flag is FLAG_DETACHED.<br>适用版本：26.1.0+|
 
 **示例：**
 
@@ -2935,14 +2942,14 @@ let mode: inputMethodEngine.ImmersiveMode = panel.getImmersiveMode();
 setImmersiveEffect(effect: ImmersiveEffect): void
 
 设置输入法应用的沉浸效果。
-- 只有在通过[setImmersiveMode](#setimmersivemode15)启用沉浸式模式时，才能使用渐变模式和流光模式。
+- 只有在通过[setImmersiveMode()](#setimmersivemode15)启用沉浸式模式时，才能使用渐变模式和流光模式。
 - 只有在启用渐变模式时，才能使用流光模式。
 - 未启用渐变模式时，渐变高度必须为0px。
 - 只有系统应用才能设置流光模式。
 - 必须先调用以下任一接口，才能调用当前接口：
-  - [adjustPanelRect](#adjustpanelrect12)(支持API version 12)
-  - [adjustPanelRect](#adjustpanelrect15)(支持API version 15)
-  - [resize](#resize10)(支持API version 10)
+  - [adjustPanelRect()](#adjustpanelrect12)(支持API version 12)
+  - [adjustPanelRect()](#adjustpanelrect15)(支持API version 15)
+  - [resize()](#resize10)(支持API version 10)
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3023,7 +3030,7 @@ panel.setKeepScreenOn(true).then(() => {
 
 getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPanelInsets&gt; 
 
-获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮或固定）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3031,7 +3038,7 @@ getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPanelInsets&gt;
 
 | 参数名   | 类型                   | 必填 | 说明     |
 | -------- | ---------------------- | ---- | -------- |
-| displayId | number | 是   | 输入法键盘所在屏幕的displayId，可通过[getDisplayId](#getdisplayid15)获取 |
+| displayId | number | 是   | 输入法键盘所在屏幕的displayId，可通过[getDisplayId()](#getdisplayid15)获取 |
 
 **返回值：**
 
@@ -3047,7 +3054,7 @@ getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPanelInsets&gt;
 | -------- | ------------------------------------------------------- |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
 | 12800013 | window manager service error. |
-| 12800017 | invalid panel type or panel flag. Possible causes: 1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED or FLG_FLOATING. |
+| 12800017 | invalid panel type or panel flag. Possible causes: 1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED. |
 | 12800022 | invalid displayId. |
 
 **示例：**
@@ -3212,7 +3219,7 @@ hideKeyboard(callback: AsyncCallback&lt;void&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.KeyboardController.hide](#hide9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.KeyboardController.hide()](#hide9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3244,7 +3251,7 @@ hideKeyboard(): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.KeyboardController.hide](#hide9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.KeyboardController.hide()](#hide9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3434,11 +3441,11 @@ keyboardController.exitCurrentInputType().then(() => {
 
 > **说明：**
 >
-> 开发者可通过注册此对象来接收已绑定当前输入法应用的编辑框应用所发送的自定义通信数据，接收到自定义通信数据时会触发此对象中[onMessage](#onmessage15)回调函数。
+> 开发者可通过注册此对象来接收已绑定当前输入法应用的编辑框应用所发送的自定义通信数据，接收到自定义通信数据时会触发此对象中[onMessage()](#onmessage15)回调函数。
 >
-> 此对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated](#onterminated15)回调函数。
+> 此对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 若取消注册全局已注册的对象时，会触发被取消对象中[onTerminated](#onterminated15)回调函数。
+> 若取消注册全局已注册的对象时，会触发被取消对象中[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3489,9 +3496,9 @@ onTerminated(): void
 
 > **说明：**
 >
-> 当应用注册新的[MessageHandler](#messagehandler15)对象时，会触发上一个已注册[MessageHandler](#messagehandler15)对象的[onTerminated](#onterminated15)回调函数。
+> 当应用注册新的[MessageHandler](#messagehandler15)对象时，会触发上一个已注册[MessageHandler](#messagehandler15)对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 当应用取消注册时，会触发当前已注册[MessageHandler](#messagehandler15)对象的[onTerminated](#onterminated15)回调函数。
+> 当应用取消注册时，会触发当前已注册[MessageHandler](#messagehandler15)对象的[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3518,14 +3525,14 @@ inputMethodEngine.getInputMethodAbility()
 InputClient是输入法客户端对象，代表当前绑定到输入法应用的编辑框客户端。InputClient实例通过InputMethodAbility的[on('inputStart')](#oninputstart9)事件回调获取，每个绑定事件对应一个InputClient实例，输入法应用通过该实例与编辑框进行文本交互。
 
 核心功能概述：
-- 文本获取：通过[getForward](#getforward9)/[getForwardSync](#getforwardsync10)获取光标前的文本，通过[getBackward](#getbackward9)/[getBackwardSync](#getbackwardsync10)获取光标后的文本，用于分析已输入内容并提供智能补全。
-- 文本编辑：通过[insertText](#inserttext9)/[insertTextSync](#inserttextsync10)插入文本，通过[deleteForward](#deleteforward9)/[deleteForwardSync](#deleteforwardsync10)删除光标前的文本，通过[deleteBackward](#deletebackward9)/[deleteBackwardSync](#deletebackwardsync10)删除光标后的文本。
-- 功能键与光标：通过[sendKeyFunction](#sendkeyfunction9)发送功能键（如回车键），通过[moveCursor](#movecursor9)/[moveCursorSync](#movecursorsync10)移动光标。
-- 选区操作：通过[selectByRange](#selectbyrange10)/[selectByRangeSync](#selectbyrangesync10)按范围选中文本，通过[selectByMovement](#selectbymovement10)/[selectByMovementSync](#selectbymovementsync10)按方向选中文本。
-- 编辑框属性：通过[getEditorAttribute](#geteditorattribute9)/[getEditorAttributeSync](#geteditorattributesync10)获取编辑框属性信息（输入类型、回车键类型等），据此调整键盘布局。
-- 文本预览：通过[setPreviewText](#setpreviewtext12)/[setPreviewTextSync](#setpreviewtextsync12)设置预览文本，通过[finishTextPreview](#finishtextpreview12)/[finishTextPreviewSync](#finishtextpreviewsync12)结束文本预览。
-- 私有通信：通过[sendPrivateCommand](#sendprivatecommand12)向应用发送私有命令，通过[sendMessage](#sendmessage15)/[recvMessage](#recvmessage15)进行消息通信。
-- 富文本获取：通过[getLeftRichText](#getleftrichtext)/[getLeftRichTextSync](#getleftrichtextsync)获取光标前的富文本内容，通过[getRightRichText](#getrightrichtext)/[getRightRichTextSync](#getrightrichtextsync)获取光标后的富文本内容，包括编辑框中的纯文本、图片、符号等多种span类型的富文本数据。
+- 文本获取：通过[getForward()](#getforward9)/[getForwardSync()](#getforwardsync10)获取光标前的文本，通过[getBackward()](#getbackward9)/[getBackwardSync()](#getbackwardsync10)获取光标后的文本，用于分析已输入内容并提供智能补全。
+- 文本编辑：通过[insertText()](#inserttext9)/[insertTextSync()](#inserttextsync10)插入文本，通过[deleteForward()](#deleteforward9)/[deleteForwardSync()](#deleteforwardsync10)删除光标前的文本，通过[deleteBackward()](#deletebackward9)/[deleteBackwardSync()](#deletebackwardsync10)删除光标后的文本。
+- 功能键与光标：通过[sendKeyFunction()](#sendkeyfunction9)发送功能键（如回车键），通过[moveCursor()](#movecursor9)/[moveCursorSync()](#movecursorsync10)移动光标。
+- 选区操作：通过[selectByRange()](#selectbyrange10)/[selectByRangeSync()](#selectbyrangesync10)按范围选中文本，通过[selectByMovement()](#selectbymovement10)/[selectByMovementSync()](#selectbymovementsync10)按方向选中文本。
+- 编辑框属性：通过[getEditorAttribute()](#geteditorattribute9)/[getEditorAttributeSync()](#geteditorattributesync10)获取编辑框属性信息（输入类型、回车键类型等），据此调整键盘布局。
+- 文本预览：通过[setPreviewText()](#setpreviewtext12)/[setPreviewTextSync()](#setpreviewtextsync12)设置预览文本，通过[finishTextPreview()](#finishtextpreview12)/[finishTextPreviewSync()](#finishtextpreviewsync12)结束文本预览。
+- 私有通信：通过[sendPrivateCommand()](#sendprivatecommand12)向应用发送私有命令，通过[sendMessage()](#sendmessage15)/[recvMessage()](#recvmessage15)进行消息通信。
+- 富文本获取：通过[getLeftRichText()](#getleftrichtext)/[getLeftRichTextSync()](#getleftrichtextsync)获取光标前的富文本内容，通过[getRightRichText()](#getrightrichtext)/[getRightRichTextSync()](#getrightrichtextsync)获取光标后的富文本内容，包括编辑框中的纯文本、图片、符号等多种span类型的富文本数据。
 
 注意事项：
 - InputClient实例与当前绑定的编辑框关联，当编辑框失去焦点或输入法解绑时，该实例可能失效。
@@ -3719,7 +3726,7 @@ getForwardSync(length:number): string
 获取光标前固定长度的文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getForward](#getforward9-1)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getForward()](#getforward9-1)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3843,7 +3850,7 @@ getBackwardSync(length:number): string
 获取光标后固定长度的文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getBackward](#getbackward9)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getBackward()](#getbackward9)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3979,7 +3986,7 @@ deleteForwardSync(length:number): void
 删除光标前固定长度的文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[deleteForward](#deleteforward9)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[deleteForward()](#deleteforward9)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4108,7 +4115,7 @@ deleteBackwardSync(length:number): void
 删除光标后固定长度的文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[deleteBackward](#deletebackward9-1)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[deleteBackward()](#deletebackward9-1)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4236,7 +4243,7 @@ insertTextSync(text: string): void
 插入文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[insertText](#inserttext9-1)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[insertText()](#inserttext9-1)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4344,7 +4351,7 @@ getEditorAttributeSync(): EditorAttribute
 获取编辑框属性值。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getEditorAttribute](#geteditorattribute9)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getEditorAttribute()](#geteditorattribute9)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4460,7 +4467,7 @@ moveCursorSync(direction: number): void
 移动光标。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[moveCursor](#movecursor9)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[moveCursor()](#movecursor9)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4577,7 +4584,7 @@ selectByRangeSync(range: Range): void
 根据索引范围选中文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[selectByRange](#selectbyrange10)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[selectByRange()](#selectbyrange10)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4695,7 +4702,7 @@ selectByMovementSync(movement: Movement): void
 根据光标移动方向选中文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[selectByMovement](#selectbymovement10-1)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[selectByMovement()](#selectbymovement10-1)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4801,7 +4808,7 @@ getTextIndexAtCursorSync(): number
 获取光标所在处的文本索引。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getTextIndexAtCursor](#gettextindexatcursor10)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getTextIndexAtCursor()](#gettextindexatcursor10)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -5039,7 +5046,7 @@ setPreviewTextWithStyle(text: string, range: Range, style: PreviewTextStyle): Pr
 | 参数名 | 类型 | 必填 | 说明 |
 | -- | -- | -- | -- |
 | text | string | 是 | 要设置的预上屏文本。接口未单独限制文本长度，数据量过大时可能因IPC传输限制而调用失败。具体限制参见IPC[约束与限制](../../ipc/ipc-rpc-overview.md#约束与限制)。 |
-| range | [Range](#range10) | 是 | 替换范围，遵循[setPreviewText](#setpreviewtext12)的范围约束。传入{ start: -1, end: -1 }表示替换当前预上屏文本；无预上屏文本时按当前编辑位置处理。除该组合外，起止位置均须非负且start不大于end，范围不得超出当前允许替换的文本区域。 |
+| range | [Range](#range10) | 是 | 替换范围，遵循[setPreviewText()](#setpreviewtext12)的范围约束。传入{ start: -1, end: -1 }表示替换当前预上屏文本；无预上屏文本时按当前编辑位置处理。除该组合外，起止位置均须非负且start不大于end，范围不得超出当前允许替换的文本区域。 |
 | style | [PreviewTextStyle](#previewtextstyle) | 是 | 预上屏文本的下划线样式及可选的下划线颜色。 |
 
 **返回值：**
@@ -5098,7 +5105,7 @@ setPreviewTextWithStyleSync(text: string, range: Range, style: PreviewTextStyle)
 | 参数名 | 类型 | 必填 | 说明 |
 | -- | -- | -- | -- |
 | text | string | 是 | 要设置的预上屏文本。接口未单独限制文本长度，数据量过大时可能因IPC传输限制而调用失败。具体限制参见IPC[约束与限制](../../ipc/ipc-rpc-overview.md#约束与限制)。 |
-| range | [Range](#range10) | 是 | 替换范围，遵循[setPreviewText](#setpreviewtext12)的范围约束。传入{ start: -1, end: -1 }表示替换当前预上屏文本；无预上屏文本时按当前编辑位置处理。除该组合外，起止位置均须非负且start不大于end，范围不得超出当前允许替换的文本区域。 |
+| range | [Range](#range10) | 是 | 替换范围，遵循[setPreviewText()](#setpreviewtext12)的范围约束。传入{ start: -1, end: -1 }表示替换当前预上屏文本；无预上屏文本时按当前编辑位置处理。除该组合外，起止位置均须非负且start不大于end，范围不得超出当前允许替换的文本区域。 |
 | style | [PreviewTextStyle](#previewtextstyle) | 是 | 预上屏文本的下划线样式及可选的下划线颜色。 |
 
 **错误码：**
@@ -5186,7 +5193,7 @@ setPreviewTextSync(text: string, range: Range): void
 设置预上屏文本。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[setPreviewText](#setpreviewtext12)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[setPreviewText()](#setpreviewtext12)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -5263,7 +5270,7 @@ finishTextPreviewSync(): void
 结束预上屏。
 > **说明：**
 > 
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[finishTextPreview](#finishtextpreview12)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[finishTextPreview()](#finishtextpreview12)。
 >
 > 若当前输入框已有预上屏状态文本，调用此接口后，预上屏内容将被系统正式上屏。
 
@@ -5292,7 +5299,7 @@ sendMessage(msgId: string, msgParam?: ArrayBuffer): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整体验模式时才能调用。
+> 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整访问模式时才能调用。
 >
 > msgId最大限制256B，msgParam最大限制128KB。
 
@@ -5347,9 +5354,9 @@ recvMessage(msgHandler?: MessageHandler): void;
 
 > **说明：**
 >
-> [MessageHandler](#messagehandler15)对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated](#onterminated15)回调函数。
+> [MessageHandler](#messagehandler15)对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 未填写参数，则取消全局已注册的[MessageHandler](#messagehandler15)，并会触发被取消注册对象中[onTerminated](#onterminated15)回调函数。
+> 未填写参数，则取消全局已注册的[MessageHandler](#messagehandler15)，并会触发被取消注册对象中[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：**  SystemCapability.MiscServices.InputMethodFramework
 
@@ -5357,7 +5364,7 @@ recvMessage(msgHandler?: MessageHandler): void;
 
 | 参数名     | 类型                                | 必填 | 说明                                                         |
 | ---------- | ----------------------------------- | ---- | ------------------------------------------------------------ |
-| msgHandler | [MessageHandler](#messagehandler15) | 否   | 该对象将通过[onMessage](#onmessage15)接收来自已绑定当前输入法应用的编辑框应用所发送的自定义通信数据，并通过[onTerminated](#onterminated15)接收终止此对象订阅的消息。<br>若不填写此参数，则取消全局已注册的[MessageHandler](#messagehandler15)对象，同时触发其[onTerminated](#onterminated15)回调函数。 |
+| msgHandler | [MessageHandler](#messagehandler15) | 否   | 该对象将通过[onMessage()](#onmessage15)接收来自已绑定当前输入法应用的编辑框应用所发送的自定义通信数据，并通过[onTerminated()](#onterminated15)接收终止此对象订阅的消息。<br>若不填写此参数，则取消全局已注册的[MessageHandler](#messagehandler15)对象，同时触发其[onTerminated()](#onterminated15)回调函数。 |
 
 **错误码：**
 
@@ -5565,7 +5572,7 @@ getLeftRichTextSync(length: number): InputMethodRichText
 
 > **说明：**
 >
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getLeftRichText](#getleftrichtext)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getLeftRichText()](#getleftrichtext)。
 >
 > 如果当前绑定输入法的编辑框是ArkUI富文本组件（如RichEditor），则返回对应获取区间的富文本内容；如果绑定的不是富文本组件，则返回的getSpans()数组中只包含SpanType.TEXT类型的span，不包含IMAGE等其他类型的span。
 >
@@ -5693,7 +5700,7 @@ getRightRichTextSync(length: number): InputMethodRichText
 
 > **说明：**
 >
-> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getRightRichText](#getrightrichtext)。
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[getRightRichText()](#getrightrichtext)。
 >
 > 如果当前绑定输入法的编辑框是ArkUI富文本组件（如RichEditor），则返回对应获取区间的富文本内容；如果绑定的不是富文本组件，则返回的getSpans()数组中只包含SpanType.TEXT类型的span，不包含IMAGE等其他类型的span。
 >
@@ -5768,7 +5775,7 @@ try {
 
 ## InputMethodRichText
 
-定义富文本内容。输入法应用通过[getLeftRichText](#getleftrichtext)/[getLeftRichTextSync](#getleftrichtextsync)/[getRightRichText](#getrightrichtext)/[getRightRichTextSync](#getrightrichtextsync)获取该对象实例后，可调用下列方法提取纯文本或遍历span数组。
+定义富文本内容。输入法应用通过[getLeftRichText()](#getleftrichtext)/[getLeftRichTextSync()](#getleftrichtextsync)/[getRightRichText()](#getrightrichtext)/[getRightRichTextSync()](#getrightrichtextsync)获取该对象实例后，可调用下列方法提取纯文本或遍历span数组。
 
 **起始版本：** 26.1.0
 
@@ -6189,7 +6196,7 @@ getForward(length:number, callback: AsyncCallback&lt;string&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getForward](#getforward9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getForward()](#getforward9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6223,7 +6230,7 @@ getForward(length:number): Promise&lt;string&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getForward](#getforward9-1)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getForward()](#getforward9-1)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6260,7 +6267,7 @@ getBackward(length:number, callback: AsyncCallback&lt;string&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getBackward](#getbackward9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getBackward()](#getbackward9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6294,7 +6301,7 @@ getBackward(length:number): Promise&lt;string&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getBackward](#getbackward9-1)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getBackward()](#getbackward9-1)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6335,7 +6342,7 @@ deleteForward(length:number, callback: AsyncCallback&lt;boolean&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteForward](#deleteforward9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteForward()](#deleteforward9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6373,7 +6380,7 @@ deleteForward(length:number): Promise&lt;boolean&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteForward](#deleteforward9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteForward()](#deleteforward9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6418,7 +6425,7 @@ deleteBackward(length:number, callback: AsyncCallback&lt;boolean&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteBackward](#deletebackward9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteBackward()](#deletebackward9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6456,7 +6463,7 @@ deleteBackward(length:number): Promise&lt;boolean&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteBackward](#deletebackward9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.deleteBackward()](#deletebackward9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6496,7 +6503,7 @@ sendKeyFunction(action: number, callback: AsyncCallback&lt;boolean&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.sendKeyFunction](#sendkeyfunction9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.sendKeyFunction()](#sendkeyfunction9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6534,7 +6541,7 @@ sendKeyFunction(action: number): Promise&lt;boolean&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.sendKeyFunction](#sendkeyfunction9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.sendKeyFunction()](#sendkeyfunction9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6579,7 +6586,7 @@ insertText(text:string, callback: AsyncCallback&lt;boolean&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.insertText](#inserttext9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.insertText()](#inserttext9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6616,7 +6623,7 @@ insertText(text:string): Promise&lt;boolean&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.insertText](#inserttext9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.insertText()](#inserttext9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6660,7 +6667,7 @@ getEditorAttribute(callback: AsyncCallback&lt;EditorAttribute&gt;): void
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getEditorAttribute](#geteditorattribute9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getEditorAttribute()](#geteditorattribute9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6695,7 +6702,7 @@ getEditorAttribute(): Promise&lt;EditorAttribute&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getEditorAttribute](#geteditorattribute9)替代。
+> 从API version 8开始支持，从API version 9开始废弃。建议使用[inputMethodEngine.InputClient.getEditorAttribute()](#geteditorattribute9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -6921,21 +6928,21 @@ type ProxyInputStartCallback = (inputClient: ProxyTextInputClient, keyboardContr
 
 ## ProxyTextInputClient
 
-ProxyTextInputClient提供对当前绑定编辑框的文本操作能力，包括插入、删除、获取文本、移动光标、选中文本、发送功能键和扩展编辑动作等。实例通过调用[ProxyInputMethodAbility](#proxyinputmethodability)的[onInputStart](#oninputstart)方法在回调中获取，每次绑定对应一个ProxyTextInputClient实例。
+ProxyTextInputClient提供对当前绑定编辑框的文本操作能力，包括插入、删除、获取文本、移动光标、选中文本、发送功能键和扩展编辑动作等。实例通过调用[ProxyInputMethodAbility](#proxyinputmethodability)的[onInputStart()](#oninputstart)方法在回调中获取，每次绑定对应一个ProxyTextInputClient实例。
 
-- 文本获取：通过[getForward](#getforward)获取光标前的文本，通过[getBackward](#getbackward)获取光标后的文本，用于分析已输入内容并提供智能补全。
-- 文本编辑：通过[insertText](#inserttext)插入文本，通过[deleteForward](#deleteforward)删除光标前的文本，通过[deleteBackward](#deletebackward)删除光标后的文本。
-- 功能键与光标：通过[sendKeyFunction](#sendkeyfunction)发送功能键（如回车键），通过[moveCursor](#movecursor)移动光标。
-- 选区操作：通过[selectByRange](#selectbyrange)按范围选中文本，通过[selectByMovement](#selectbymovement)按方向选中文本。
-- 编辑框属性：通过[getEditorAttribute](#geteditorattribute)获取编辑框属性信息（输入类型、回车键类型等），据此调整键盘布局。
-- 光标索引：通过[getTextIndexAtCursor](#gettextindexatcursor)获取光标在文本中的索引。
-- 扩展动作：通过[sendExtendAction](#sendextendaction)发送扩展编辑动作（如复制、粘贴等）。
+- 文本获取：通过[getForward()](#getforward)获取光标前的文本，通过[getBackward()](#getbackward)获取光标后的文本，用于分析已输入内容并提供智能补全。
+- 文本编辑：通过[insertText()](#inserttext)插入文本，通过[deleteForward()](#deleteforward)删除光标前的文本，通过[deleteBackward()](#deletebackward)删除光标后的文本。
+- 功能键与光标：通过[sendKeyFunction()](#sendkeyfunction)发送功能键（如回车键），通过[moveCursor()](#movecursor)移动光标。
+- 选区操作：通过[selectByRange()](#selectbyrange)按范围选中文本，通过[selectByMovement()](#selectbymovement)按方向选中文本。
+- 编辑框属性：通过[getEditorAttribute()](#geteditorattribute)获取编辑框属性信息（输入类型、回车键类型等），据此调整键盘布局。
+- 光标索引：通过[getTextIndexAtCursor()](#gettextindexatcursor)获取光标在文本中的索引。
+- 扩展动作：通过[sendExtendAction()](#sendextendaction)发送扩展编辑动作（如复制、粘贴等）。
 
 注意事项：
 - ProxyTextInputClient实例与当前绑定的编辑框关联，当编辑框失去焦点或代理输入法解绑时，该实例可能失效。
 - 仅提供异步接口，无Sync同步接口。
 
-下列API均需使用[onInputStart](#oninputstart)获取到ProxyTextInputClient实例后，通过实例调用。
+下列API均需使用[onInputStart()](#oninputstart)获取到ProxyTextInputClient实例后，通过实例调用。
 
 **起始版本：** 26.1.0
 
@@ -7571,11 +7578,11 @@ if (currentInputClient !== null) {
 
 ## ProxyKeyboardController
 
-ProxyKeyboardController是应用内代理输入法的键盘控制器对象，用于在应用隐藏自定义键盘组件后，通过[hideSelf](#hideself)通知框架和编辑框键盘已隐藏。
+ProxyKeyboardController是应用内代理输入法的键盘控制器对象，用于在应用隐藏自定义键盘组件后，通过[hideSelf()](#hideself)通知框架和编辑框键盘已隐藏。
 
-实例通过调用[ProxyInputMethodAbility](#proxyinputmethodability)的[onInputStart](#oninputstart)方法在回调中获取，每次绑定对应一个ProxyKeyboardController实例。该实例与当前绑定的编辑框关联，当编辑框失去焦点或代理输入法解绑时，可能失效。
+实例通过调用[ProxyInputMethodAbility](#proxyinputmethodability)的[onInputStart()](#oninputstart)方法在回调中获取，每次绑定对应一个ProxyKeyboardController实例。该实例与当前绑定的编辑框关联，当编辑框失去焦点或代理输入法解绑时，可能失效。
 
-下列API均需使用[onInputStart](#oninputstart)获取到ProxyKeyboardController实例后，通过实例调用。
+下列API均需使用[onInputStart()](#oninputstart)获取到ProxyKeyboardController实例后，通过实例调用。
 
 **起始版本：** 26.1.0
 
@@ -7644,19 +7651,19 @@ if (currentKeyboardController !== null) {
 
 ## ProxyInputMethodAbility
 
-ProxyInputMethodAbility是应用内代理输入法的核心能力对象，提供代理输入法生命周期事件订阅功能。普通应用通过[getProxyInputMethodAbility](#inputmethodenginegetproxyinputmethodability)获取该实例。
+ProxyInputMethodAbility是应用内代理输入法的核心能力对象，提供代理输入法生命周期事件订阅功能。普通应用通过[getProxyInputMethodAbility()](#inputmethodenginegetproxyinputmethodability)获取该实例。
 
 核心功能概述：
-- 绑定事件订阅：通过[onInputStart](#oninputstart)订阅编辑框绑定事件，在回调中获取[ProxyTextInputClient](#proxytextinputclient)和[ProxyKeyboardController](#proxykeyboardcontroller)实例，用于后续文本操作和键盘控制。
-- 键盘显示/隐藏事件：通过[onKeyboardShow](#onkeyboardshow)/[onKeyboardHide](#onkeyboardhide)订阅自定义键盘的显示/隐藏请求事件，应用据此加载或隐藏自定义键盘组件。
-- 注销事件：通过[onUnregister](#onunregister)订阅代理被框架被动注销的事件，应用收到回调后可根据需要重新注册。
+- 绑定事件订阅：通过[onInputStart()](#oninputstart)订阅编辑框绑定事件，在回调中获取[ProxyTextInputClient](#proxytextinputclient)和[ProxyKeyboardController](#proxykeyboardcontroller)实例，用于后续文本操作和键盘控制。
+- 键盘显示/隐藏事件：通过[onKeyboardShow()](#onkeyboardshow)/[onKeyboardHide()](#onkeyboardhide)订阅自定义键盘的显示/隐藏请求事件，应用据此加载或隐藏自定义键盘组件。
+- 注销事件：通过[onUnregister()](#onunregister)订阅代理被框架被动注销的事件，应用收到回调后可根据需要重新注册。
 
 使用注意事项：
 - 应在注册应用内代理输入法前完成回调订阅。
 - 实例可能为null，使用前须判空。
 - 输入法Extension不能调用此接口。
 
-下列API均需使用[getProxyInputMethodAbility](#inputmethodenginegetproxyinputmethodability)获取到ProxyInputMethodAbility实例后，通过实例调用。
+下列API均需使用[getProxyInputMethodAbility()](#inputmethodenginegetproxyinputmethodability)获取到ProxyInputMethodAbility实例后，通过实例调用。
 
 **起始版本：** 26.1.0
 
@@ -7985,20 +7992,20 @@ type SelectionChangeCallback = (oldBegin: number, oldEnd: number, newBegin: numb
 
 ## ProxyKeyboardDelegate
 
-ProxyKeyboardDelegate是应用内代理输入法的事件监听对象，用于监听编辑框文本/光标/选区/属性变化事件及物理键盘按键事件。普通应用通过[getProxyKeyboardDelegate](#inputmethodenginegetproxykeyboarddelegate)获取该实例。
+ProxyKeyboardDelegate是应用内代理输入法的事件监听对象，用于监听编辑框文本/光标/选区/属性变化事件及物理键盘按键事件。普通应用通过[getProxyKeyboardDelegate()](#inputmethodenginegetproxykeyboarddelegate)获取该实例。
 
 核心功能概述：
-- 物理键盘按键事件：通过[onKeyEvent](#onkeyevent)订阅物理按键事件。callback返回true表示按键事件被消费，返回false表示不消费。
-- 光标与选区变化事件：通过[onCursorContextChange](#oncursorcontextchange-1)订阅光标位置变化事件，通过[onSelectionChange](#onselectionchange-1)订阅文本选区变化事件。应用可根据这些事件调整自定义键盘的候选词位置或输入策略。
-- 文本变化事件：通过[onTextChange](#ontextchange-1)订阅编辑框文本内容变化事件，应用可据此更新候选词或输入建议。
-- 编辑框属性变化事件：通过[onEditorAttributeChanged](#oneditorattributechanged)订阅编辑框属性变化事件，应用可根据编辑框属性变化动态调整键盘布局。
+- 物理键盘按键事件：通过[onKeyEvent()](#onkeyevent)订阅物理按键事件。callback返回true表示按键事件被消费，返回false表示不消费。
+- 光标与选区变化事件：通过[onCursorContextChange()](#oncursorcontextchange-1)订阅光标位置变化事件，通过[onSelectionChange()](#onselectionchange-1)订阅文本选区变化事件。应用可根据这些事件调整自定义键盘的候选词位置或输入策略。
+- 文本变化事件：通过[onTextChange()](#ontextchange-1)订阅编辑框文本内容变化事件，应用可据此更新候选词或输入建议。
+- 编辑框属性变化事件：通过[onEditorAttributeChanged()](#oneditorattributechanged)订阅编辑框属性变化事件，应用可根据编辑框属性变化动态调整键盘布局。
 
 使用注意事项：
 - 应在注册应用内代理输入法前完成回调订阅。
 - 实例可能为null，使用前须判空。
 - 输入法Extension不能调用此接口。
 
-下列API均需使用[getProxyKeyboardDelegate](#inputmethodenginegetproxykeyboarddelegate)获取到ProxyKeyboardDelegate实例后，通过实例调用。
+下列API均需使用[getProxyKeyboardDelegate()](#inputmethodenginegetproxykeyboarddelegate)获取到ProxyKeyboardDelegate实例后，通过实例调用。
 
 **起始版本：** 26.1.0
 

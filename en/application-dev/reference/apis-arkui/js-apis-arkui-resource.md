@@ -5,7 +5,7 @@
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ca610c3b31eac2a84ffac21a107ce522b473feb1 translatedAt=2026-08-29T09:37:19.502Z pushedAt=2026-08-31T12:24:04.921Z -->
+<!-- md-trans-meta sourceCommit=152da4360a8fc9827402502c6789d78f6d4830b8 translatedAt=2026-12-04T11:12:17.342Z pushedAt=2026-12-07T01:41:37.837Z nl=1 -->
 
 Provides APIs for accessing application and system resources. Resources can be accessed through **$r** and **$rawfile**, which are applicable to scenarios such as multi-language adaptation, dark/light mode switch, resolution adaptation for different devices, and loading local raw resource files. For details about resource types and usage, see [Resource Categories and Access](../../quick-start/resource-categories-and-access.md).
 
@@ -63,7 +63,7 @@ For sample code about how to access resources in an HSP, see [Cross-HAP/HSP Reso
 
 $rawfile(value: string): Resource
 
-Obtains information about resources in the **rawfile** directory of the project, which is applicable to loading raw resource files such as local audio, video, and configuration files. **$r** accesses resources through resource identifiers and supports multi-language adaptation, dark/light mode switch, and resolution adaptation for different devices. **$rawfile** accesses resources through file paths and does not support the preceding adaptation capabilities, which is applicable to scenarios where raw resource files are directly accessed. **$rawfile** is converted by the toolchain into a [Resource](../apis-localization-kit/js-apis-resource-manager.md#resource9) object during compilation. For more information, see [Resource Categories and Access](../../quick-start/resource-categories-and-access.md).
+Obtains information about resources in the **rawfile** directory of the project, which is applicable to loading raw resource files such as local audio, video, and configuration files. **\$r** accesses resources through resource identifiers and supports multi-language adaptation, dark/light mode switching, and resolution adaptation on different devices. **\$rawfile** accesses resources through file paths and does not support the preceding adaptation capabilities, which is applicable to scenarios where raw resource files are directly accessed. **\$rawfile** is converted by the toolchain into a [Resource](../apis-localization-kit/js-apis-resource-manager.md#resource9) object during compilation. For more information, see [Resource Categories and Access](../../quick-start/resource-categories-and-access.md).
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -83,6 +83,8 @@ Obtains information about resources in the **rawfile** directory of the project,
 | --------------------------------- | ---------------------------------------------------------- |
 | [Resource](../apis-localization-kit/js-apis-resource-manager.md#resource9) | Resource object containing the package name, module name, resource ID, and more.|
 
+**Example**
+
 ```ts
 // Add startIcon.png to the src/main/resources/rawfile directory.
 
@@ -101,4 +103,4 @@ struct Page {
 }
 ```
 
-For sample code about how to access resources in an HSP, see [Accessing Resources Across HAPs/HSPs](../../quick-start/resource-categories-and-access.md#cross-haphsp-resources).
+For sample code about how to access resources in an HSP, see [Cross-HAP/HSP Resources](../../quick-start/resource-categories-and-access.md#cross-haphsp-resources).

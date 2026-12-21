@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e6c8f80367b2ac46842bf47d90ff527cf89d1de0 translatedAt=2026-09-03T12:52:31.870Z pushedAt=2026-09-08T08:46:21.709Z -->
+<!-- md-trans-meta sourceCommit=2a6b077cd9777cb5f22da52ceb3b252e61dabecf translatedAt=2026-12-09T11:25:52.045Z pushedAt=2026-12-14T08:11:22.189Z nl=1 -->
 
 The **Toggle** component provides checkbox, button, and switch styles, and is suitable for scenarios that require quick state switching or single-choice confirmation, effectively improving the interaction experience and UI intuitiveness.
 
@@ -13,7 +13,7 @@ The **Toggle** component provides checkbox, button, and switch styles, and is su
 >
 > - This component is supported since API version 8. Updates will be marked with a superscript to indicate their earliest API version.
 >
-> - Since API version 26.0.0, the **Toggle** component supports the system material effect. When the **Toggle** component uses the universal system material attribute [systemMaterial](ts-universal-attributes-image-effect.md#systemmaterial), the effect varies with the [ToggleType](#toggletype) type:
+> - Since API version 26.0.0, the **Toggle** component supports the system material effect. When the **Toggle** component uses the universal system material attribute [systemMaterial](ts-universal-attributes-image-effect.md#systemmaterial), the effect varies with the [ToggleType](#toggletype) type:    
 >   - **ToggleType.Checkbox**: The system material effect is not adapted yet. Setting the system material does not produce system material-related animations or visual effects.
 >   - **ToggleType.Switch**: When material parameters are passed in, the preset visual parameters inside the component are used. The passed-in material parameters serve only as a switch flag for enabling the system material and do not affect the actual visual effect. They mainly affect the visual attributes of the **Toggle** component, such as the slider size, slider style, and shadow. After the system material is enabled, a default white point light effect appears on the slider. After [switchPointColor](#switchpointcolor) is set, the point light color follows the **switchPointColor** setting. When **undefined** is passed in, the system material does not take effect, and the original toggle style is displayed.
 >   - **ToggleType.Button**: The effect of setting the system material is the same as that of setting the system material for the [Button](ts-basic-components-button.md) component, mainly affecting visual attributes such as the background color, border, and shadow.
@@ -33,7 +33,7 @@ Toggle(options: ToggleOptions)
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory  | Description          |
 | ---- | ---------- | -----| -------------- |
@@ -77,7 +77,7 @@ Enumerates toggle types.
 | Name    | Value  | Description                                                        |
 | -------- | ---- | ------------------------------------------------------------ |
 | Checkbox | 0    | Checkbox type.<br/>**Note:**<br/>Since API version 11, the default style of the **Checkbox** component is changed from rounded square to circle.<br/>The default value of the universal attribute [margin](ts-universal-attributes-size.md#margin) is as follows:<br/>{<br/>&nbsp;top: '14px',<br/>&nbsp;right: '14px',<br/>&nbsp;bottom: '14px',<br/>&nbsp;left: '14px'<br/> }.<br/>Default size:<br/>{width:'20vp', height:'20vp'}. |
-| Switch   | 1    | Switch type.<br>**Note:**<br/>The default value of the universal attribute [margin](ts-universal-attributes-size.md#margin) is as follows:<br/>{<br/>&nbsp;top: '6px',<br/>&nbsp;right: '14px',<br/>&nbsp;bottom: '6px',<br/>&nbsp;left: '14px'<br/> }.<br/>Default size:<br>{width:'36vp', height:'20vp'}. |
+| Switch   | 1    | Switch type.<br>**NOTE**<br/>The default value of the universal attribute [margin](ts-universal-attributes-size.md#margin) is as follows:<br/>{<br/>&nbsp;top: '6px',<br/>&nbsp;right: '14px',<br/>&nbsp;bottom: '6px',<br/>&nbsp;left: '14px'<br/> }.<br/>Default size:<br>{width:'36vp', height:'20vp'}. |
 | Button   | 2    | Status button type. If child content contains text, the text is displayed on the button. The default height is 28 vp, and there is no default width.|
 
 ## Attributes
@@ -100,7 +100,7 @@ Sets the background color of the component when it is turned on.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -118,7 +118,7 @@ Sets the color of the circular slider when the component is of the **Switch** ty
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                      |
 | ------ | ------------------------------------------ | ---- | -------------------------- |
@@ -140,7 +140,7 @@ Sets the style for the component of the **Switch** type. This attribute is valid
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                 | Mandatory| Description            |
 | ------ | ------------------------------------- | ---- | ---------------- |
@@ -203,7 +203,7 @@ Triggered when the toggle status changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -402,9 +402,9 @@ struct Index {
 
 ### Example 4: Implementing the Immersive Light Effect for the Toggle Component
 
-This example shows the effect comparison of the **Toggle** component of the **Switch** type before and after the immersive light effect is enabled, including the effects of not setting the system material, of setting **undefined**, of setting the system material, and of setting the system material together with [switchPointColor](#switchpointcolor) to set the point light color. In this example, you can use the universal attribute [systemMaterial](ts-universal-attributes-image-effect.md#systemmaterial) to implement the immersive light effect.
+This example shows the effect comparison of the **Toggle** component of the **Switch** type before and after the immersive light effect is enabled. In this example, you can use the universal attribute [systemMaterial](ts-universal-attributes-image-effect.md#systemmaterial) to implement the immersive light effect.
 
-The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
+The illustration in this example shows the strong effect on a high-computing-power device. The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
 
 Since API version 26.0.0, the **systemMaterial** attribute is added.
 
@@ -420,32 +420,21 @@ import { uiMaterial } from '@kit.ArkUI';
 @Component
 struct ToggleMaterialTest {
   build() {
-    Column({ space: 10 }) {
-      // Without setting the system material API, there is no immersive light effect.
-      Toggle({ type: ToggleType.Switch, isOn: true })
-
-      // Set systemMaterial to undefined to restore the effect without immersive light.
-      Toggle({ type: ToggleType.Switch, isOn: true })
-        .systemMaterial(undefined)
-
+    Stack() {
       // Set the system material to enable the immersive light effect (the systemMaterial parameter is arbitrary and serves only as the system material switch; the component-side fixed parameters are ultimately used), with a white point light by default (the color is the default value of switchPointColor).
       Toggle({ type: ToggleType.Switch, isOn: true })
         .systemMaterial(new uiMaterial.Material())
-
-      // Set the system material to enable the immersive light effect (the systemMaterial parameter is arbitrary and serves only as the system material switch; the component-side fixed parameters are ultimately used), with the point light color following the switchPointColor setting.
-      Toggle({ type: ToggleType.Switch, isOn: true })
-        .systemMaterial(new uiMaterial.Material())
-        .switchPointColor(Color.Red)
     }
     .width('100%')
+    .height('100%')
   }
 }
 ```
 
-Example for the device with high computing power
+System material not set
 
-![toggle](figures/toggle-material-high.gif)
+![toggle](figures/toggleWithoutSystemMaterial.gif)
 
-Example for the device with low computing power
+System material set
 
-![toggle](figures/toggle-material-low.gif)
+![toggle](figures/toggleWithSystemMaterial.gif)

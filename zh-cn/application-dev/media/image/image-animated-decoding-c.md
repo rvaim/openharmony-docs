@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API解码GIF、WebP等动图资源，获取帧数、帧延迟时间，支持全量解码或逐帧解码获取PixelMap，适用于Native层动图播放和处理场景。"
+keywords: [动图解码, Image_NativeModule, GIF, WebP, 帧延迟, 逐帧解码, 全量解码, PixelMap, 动图帧数]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成动图解码
 
 <!--Kit: Image Kit-->
@@ -21,7 +29,7 @@
 
 ### 添加链接库
 
-在进行应用开发之前，开发者需要打开native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_source.so、libpixelmap.so以及日志功能依赖的libhilog_ndk.z.so。
+在进行应用开发之前，开发者需要打开Native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_source.so、libpixelmap.so以及日志功能依赖的libhilog_ndk.z.so。
 
 ```txt
 target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixelmap.so)
@@ -64,7 +72,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
 
    <!-- @[define_animatedSourceClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/imageKits.h) -->
    
-   ``` C
+   ``` C++
    class ImageAnimatedNative {
    public:
        OH_ImageSourceNative *source = nullptr;

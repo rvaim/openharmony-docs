@@ -5,13 +5,13 @@
 <!--Designer: @Pawn_loading-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=2827c23030fa3028ff9885a7e0a9042afc4f3ccf translatedAt=2026-10-31T07:15:27.448Z pushedAt=2026-11-02T07:18:51.056Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e40f7edf034eb62d1981e2d23b6cb772771d4b67 translatedAt=2026-12-11T08:04:10.108Z pushedAt=2026-12-11T08:12:24.349Z nl=1 -->
 
 ## When to Use
 
 The PIR protocol (Private Information Retrieval) applies to scenarios where you obtain the attached values of matching items from the other party's dataset without exposing the query conditions, for example, querying configuration information by identifier or querying entitlement information by credential.
 
-Private information retrieval through the PIR protocol involves three steps: generating a privacy target [genPrivacyTarget](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget), performing a privacy search [privacySearch](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch), and obtaining the search result [getSearchResult](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult). The PIR protocol returns the attached value of the matching element upon a hit.
+Private information retrieval through the PIR protocol involves three steps: generating a privacy target [genPrivacyTarget()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget), performing a privacy search [privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch), and obtaining the search result [getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult). The PIR protocol returns the additional value of the matching element on hit.
 
 ## Development Procedure
 
@@ -25,7 +25,7 @@ Private information retrieval through the PIR protocol involves three steps: gen
 
 2. The initiator generates the privacy target.
 
-   Construct [TargetElement](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#targetelement) (the original data of the target element and the hash algorithm) and [PrivacyProtocol](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacyprotocol) (set the protocol type to PIR_PROTOCOL), and call [genPrivacyTarget](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget) to generate the privacy target.
+   Construct [TargetElement](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#targetelement) (the original data of the target element and the hash algorithm) and [PrivacyProtocol](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacyprotocol) (set the protocol type to PIR_PROTOCOL), and call [genPrivacyTarget()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget) to generate the privacy target.
 
    <!-- @[genPrivacyTarget](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/PrivacyComputation/entry/src/main/ets/operations/pir.ets) -->
    
@@ -43,7 +43,7 @@ Private information retrieval through the PIR protocol involves three steps: gen
 
 3. The responder performs the privacy search.
 
-   Construct an array of [Element](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#element) (dataset elements, including the key, hash algorithm, and attached value elemValue), and call [privacySearch](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch) together with the privacy target and protocol configuration to perform the privacy search. elemValue is the attached value returned upon a hit and is used only in the PIR protocol.
+   Construct an array of [Element](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#element) (dataset elements, including the key, hash algorithm, and additional value elemValue), and call [privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch) together with the privacy target and protocol configuration to perform the privacy search. elemValue is the additional value returned on hit and is used only in the PIR protocol.
 
    <!-- @[privacySearch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/PrivacyComputation/entry/src/main/ets/operations/pir.ets) -->
    
@@ -66,7 +66,7 @@ Private information retrieval through the PIR protocol involves three steps: gen
 
 4. The initiator obtains the final result.
 
-   Pass the result returned by [privacySearch](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch) to [getSearchResult](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult) and decrypt it to obtain [SearchResult](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#searchresult). matchedResult indicates whether there is a hit; upon a hit, attachedValues returns the attached value of the matching element.
+   Pass the result returned by [privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch) to [getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult) and decrypt it to obtain [SearchResult](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#searchresult). matchedResult indicates whether there is a hit; on hit, attachedValues returns the additional value of the matching element.
 
    <!-- @[getSearchResult](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/PrivacyComputation/entry/src/main/ets/operations/pir.ets) -->
    
@@ -83,5 +83,3 @@ Private information retrieval through the PIR protocol involves three steps: gen
 >
 > - `privacyProtocol` must remain consistent across the three APIs.
 > - If an exception occurs during the call, use `try/catch` to catch `BusinessError`. For details about the error codes, see [Key Asset Store Service Error Codes](../../reference/apis-asset-store-kit/errorcode-asset.md).
-
-<!--no_check-->

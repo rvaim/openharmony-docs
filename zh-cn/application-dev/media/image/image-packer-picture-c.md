@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API创建ImagePacker并编码Picture多图对象为JPEG或HEIF格式图片，适用于Native层包含主图、辅助图和元数据的HDR图片保存场景。"
+keywords: [Image_NativeModule, C API多图编码, ImagePackerNative, Picture, JPEG, HEIF, HDR图片, 辅助图]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成多图对象编码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -12,7 +20,7 @@
 
 ### 添加链接库
 
-在进行应用开发之前，开发者需要打开native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_packer.so 以及日志依赖libhilog_ndk.z.so。
+在进行应用开发之前，开发者需要打开native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_packer.so以及日志依赖libhilog_ndk.z.so。
 
 ```txt
 target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage_packer.so libpixelmap.so)

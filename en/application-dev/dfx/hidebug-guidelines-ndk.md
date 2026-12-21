@@ -6,7 +6,7 @@
 <!--Designer: @mgce1-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=d820720141c7fbc213549c23e305f6abd77fc0be translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0b7f853e7331521a39464c9353d774a975066f97 translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
 
 The HiDebug C/C++ APIs are independent. You can call them to obtain debugging information. For details, see the following examples.
 
@@ -286,7 +286,7 @@ Step 1: Create a project
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -322,7 +322,7 @@ Step 1: Create a project
      .width('60%')
      .height('5%')
      // Add a click event.
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
 
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
@@ -377,7 +377,7 @@ Starting from API version 26.0.0, the asynchronous context management capability
 
 > **NOTE**
 >
-> This capability is supported only on the ARM64 architecture and is available only in debug-version applications. It must be used together with the [hiprofiler](hiprofiler.md#async_type-parameter-details) tuning component to trace the complete asynchronous call stack.
+> This capability is supported only on the ARM64 architecture and is available only in debug-version applications. To trace the complete asynchronous call stack, use it with the [hiprofiler](hiprofiler.md#async_type-parameter-details) tuning component and enable the configuration parameter described in [Step 2: Running the Project](#step-2-running-the-project).
 
 ### Step 1: Adding the Sample Code for the Async Context Management APIs
 
@@ -556,7 +556,7 @@ Starting from API version 26.0.0, the asynchronous context management capability
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -594,7 +594,7 @@ Starting from API version 26.0.0, the asynchronous context management capability
      .width('60%')
      .height('5%')
      // Add a click event.
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
    
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
@@ -610,7 +610,13 @@ Starting from API version 26.0.0, the asynchronous context management capability
 
 ### Step 2: Running the Project
 
-1. Start a hiprofiler collection task and enable async context tracing.
+1. Enable the configuration parameter.
+
+   ```shell
+   hdc shell param set hilog.debug.async_stack.enable_developer_stack true
+   ```
+
+2. Start a hiprofiler collection task and enable async context tracing.
 
    ```shell
    hdc shell
@@ -642,6 +648,6 @@ Starting from API version 26.0.0, the asynchronous context management capability
    CONFIG
    ```
 
-2. Click the **Run** button in DevEco Studio, and then click **testAsyncContext** on the application UI.
+3. Click the **Run** button in DevEco Studio, and then click **testAsyncContext** on the application UI.
 
-3. At the bottom of DevEco Studio, switch to the **Log** tab and set the filter criteria to **testTag** to view the asynchronous call chain logs.
+4. At the bottom of DevEco Studio, switch to the **Log** tab and set the filter criteria to **testTag** to view the asynchronous call chain logs.

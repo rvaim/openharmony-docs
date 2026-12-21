@@ -94,7 +94,7 @@
    });
    ```
 
-3. 编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，新增按钮触发冻屏告警事件。示例代码如下：
+3. 编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，新增按钮触发应用冻屏告警事件。示例代码如下：
 
    <!-- @[AppFreezeWarning_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    

@@ -220,10 +220,10 @@ struct SetSplitRatioAbility {
 
 ## 指定显示屏幕启动应用
 
-在多屏设备（如平板连接外接显示器、2in1设备等）上，开发者可能需要指定UIAbility在特定的屏幕上启动。例如：
+在多屏设备（如平板连接外接显示器、PC/2in1设备等）上，开发者可能需要指定UIAbility在特定的屏幕上启动。例如：
 
 - 在平板设备上，将视频播放功能启动到外接显示器上。
-- 在2in1设备上，将辅助功能启动到副屏幕上。
+- 在PC/2in1设备上，将辅助功能启动到副屏幕上。
 
 **开发步骤如下：**
 
@@ -495,6 +495,7 @@ struct SetWindowSizeConstraintsAbility {
 > - 目标UIAbility的窗口不会显示在前台。
 > - Dock栏不会有图标。
 > - 目标UIAbility的onForeground生命周期不会被调用。
+> - processMode设置为NEW_PROCESS_ATTACH_TO_PARENT时，该功能仅在PC/2in1和Tablet设备上生效，在其他设备上调用会返回801错误码。
 
 <!-- @[startOptions_startupVisibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/StartOptions/HideStartedUIAbility/src/main/ets/hidestarteduiabilityability/HideStartedUIAbilityAbility.ets) --> 
 

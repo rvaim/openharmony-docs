@@ -8,7 +8,7 @@
 
 ## 功能介绍
 
-Game Controller Kit提供设备上下线事件监听和查询在线设备信息的功能。注册监听事件后，设备拔插时可获取实时回调通知，同时支持查询当前所有在线设备的具体信息。
+从API版本6.0.1(21)开始，Game Controller Kit提供设备上下线事件监听和查询在线设备信息的功能。注册监听事件后，设备拔插时可获取实时回调通知，同时支持查询当前所有在线设备的具体信息。
 
 
 ## 业务流程
@@ -17,7 +17,7 @@ Game Controller Kit提供设备上下线事件监听和查询在线设备信息�
 
 1. 玩家启动游戏。
 
-2. 游戏调用[OH_GameDevice_RegisterDeviceMonitor](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_registerdevicemonitor)接口注册设备状态变化事件监听。
+2. 游戏调用[OH_GameDevice_RegisterDeviceMonitor()](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_registerdevicemonitor)接口注册设备状态变化事件监听。
 
 3. 玩家插拔设备。
 
@@ -25,11 +25,11 @@ Game Controller Kit提供设备上下线事件监听和查询在线设备信息�
 
 5. Game Controller Kit向游戏反馈设备状态变化。
 
-6. 游戏调用[OH_GameDevice_GetAllDeviceInfos](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_getalldeviceinfos)接口向Game Controller Kit查询所有在线的游戏设备信息。
+6. 游戏调用[OH_GameDevice_GetAllDeviceInfos()](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_getalldeviceinfos)接口向Game Controller Kit查询所有在线的游戏设备信息。
 
 7. Game Controller Kit从终端系统获取所有在线的游戏设备信息。
 
-8. 如果不再需要订阅，游戏可以调用[OH_GameDevice_UnregisterDeviceMonitor](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_unregisterdevicemonitor)接口取消设备状态变化事件监听。
+8. 如果不再需要订阅，游戏可以调用[OH_GameDevice_UnregisterDeviceMonitor()](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_unregisterdevicemonitor)接口取消设备状态变化事件监听。
 
 
 ## 接口说明
@@ -66,7 +66,7 @@ target_link_libraries(entry PUBLIC libohgame_controller.z.so)
 
 ### 注册设备上下线监听
 
-调用[OH_GameDevice_RegisterDeviceMonitor](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_registerdevicemonitor)接口注册设备状态变化监听，获取设备上下线的回调通知。
+调用[OH_GameDevice_RegisterDeviceMonitor()](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_registerdevicemonitor)接口注册设备状态变化监听，获取设备上下线的回调通知。
 
 <!-- @[register_device_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/device_api.cpp) -->
 
@@ -98,7 +98,7 @@ void DeviceApi::OnDeviceChanged(const struct GameDevice_DeviceEvent *deviceEvent
 
 ### 取消注册设备上下线监听
 
-如果不再需要订阅，可以调用[OH_GameDevice_UnregisterDeviceMonitor](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_unregisterdevicemonitor)接口取消设备状态变化事件的监听。
+如果不再需要订阅，可以调用[OH_GameDevice_UnregisterDeviceMonitor()](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_unregisterdevicemonitor)接口取消设备状态变化事件的监听。
 
 <!-- @[unregister_device_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/device_api.cpp) -->
 
@@ -118,7 +118,7 @@ int32_t DeviceApi::UnregisterDeviceMonitor()
 
 ### 查询所有在线设备
 
-调用[OH_GameDevice_GetAllDeviceInfos](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_getalldeviceinfos)接口，查询所有在线游戏设备的信息。
+调用[OH_GameDevice_GetAllDeviceInfos()](../reference/apis-game-controller-kit/capi-game-device-h.md#oh_gamedevice_getalldeviceinfos)接口，查询所有在线游戏设备的信息。
 
 <!-- @[query_all_device_infos](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/device_api.cpp) -->
 

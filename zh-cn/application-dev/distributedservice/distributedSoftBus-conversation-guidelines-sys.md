@@ -1,10 +1,10 @@
 # 跨设备唤醒与消息传输开发指南（仅对系统应用开放）
 <!--Kit: Distributed Service Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @wangrui7-->
-<!--Designer: @yangyang2-->
+<!--Owner: @michael4096-->
+<!--Designer: @songzhengteng-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 简介
 
@@ -20,11 +20,13 @@
 
 ### 约束与限制
 
-- 需要配置`ohos.permission.DISTRIBUTED_DATASYNC`和`ohos.permission.sec.ACCESS_UDID`权限。
-- 不同设备间只有相同`bundleName`的应用才能进行消息交互。
-- 目标设备必须是同账号可信设备。
-- 支持系统原生的快速设备唤醒能力，近距离打开蓝牙、Wi-Fi，且Wi-Fi连接同一局域网。
-- 该能力从API版本 26.0.1开始支持。
+- **权限要求**：
+  - 必选权限：`ohos.permission.DISTRIBUTED_DATASYNC`。
+  - 可选权限：`ohos.permission.sec.ACCESS_UDID`。配置后[conversation.getTrustedDevices()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationgettrusteddevices)返回的设备信息中的udid字段才有效，否则为空字符串。
+- **设备要求**：目标设备必须是同账号可信设备，且不同设备间需要相同`bundleName`的应用才能进行消息交互。
+- **设备标识选择**：[conversation.postConversationData()](../reference/apis-distributedservice-kit/js-apis-conversation-sys.md#conversationpostconversationdata)的deviceId参数支持传入udid或networkId。传入udid时可支持更广泛的跨设备消息传输场景，传入networkId时可满足基础的消息传输需求。udid是设备的永久唯一标识，建议优先使用。
+- **网络要求**：支持系统原生的快速设备唤醒能力，近距离打开蓝牙、Wi-Fi，且Wi-Fi连接同一局域网。
+- **版本要求**：该能力从API版本 26.0.1开始支持。
 
 ## 环境准备
 
@@ -34,8 +36,8 @@
 
 ### 搭建环境
 
-1. 在开发PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download)，版本要求在4.1及以上。
-2. 将public-SDK更新到API 26.0.1或以上，具体操作参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)。
+1. 在开发PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，版本要求在26.0.0及以上。
+2. 将full-SDK更新到API版本 26.0.1或以上。
 3. 用USB线缆将两台调试设备（设备A和设备B）连接到开发PC。
 4. 确保两台设备已开启网络连接，并登录相同账号。
 
@@ -45,7 +47,7 @@
 
 | 接口名                                      | 功能描述                                                                                               |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| getTrustedDevices()                        | 获取历史可信设备列表（最新20个）。                                                                               |
+| getTrustedDevices()                        | 获取可信设备列表（最新20个）。                                                                               |
 | postConversationData(deviceId, bundleName, abilityName, msg) | 向指定设备的指定Ability发送会话数据。                                                                                     |
 | registerConversationListener(bundleName, abilityName, dataCallback) | 注册会话监听器，接收来自可信设备的数据。                                                                              |
 | unregisterConversationListener(bundleName, abilityName) | 注销会话监听器，停止接收数据。                                                                                  |
@@ -64,7 +66,7 @@
    import { conversation } from '@kit.DistributedServiceKit'
    ```
 
-2. 在module.json5配置文件中配置分布式数据同步权限和UDID访问权限。
+2. 在module.json5配置文件中配置所需权限。
 
    ```json
    {
@@ -99,48 +101,49 @@
 
    ``` TypeScript
    // 定义消息回调
-   let messageCallback: conversation.DataCallback = (deviceId: string, msg: ArrayBuffer): void => {
-     hilog.info(DOMAIN, TAG, 'Received message from: %{public}s', deviceId);
-     hilog.info(DOMAIN, TAG, 'Message length: %{public}d', msg.byteLength);
-     let bufferView = new Uint8Array(msg);
-     let messageStr = '';
-     for (let i = 0; i < bufferView.length; i++) {
-       messageStr += String.fromCharCode(bufferView[i]);
-     }
-     hilog.info(DOMAIN, TAG, 'Message content: %{public}s', messageStr);
-   }
+    let messageCallback: conversation.DataCallback = (deviceId: string, msg: ArrayBuffer): void => {
+      let bufferView = new Uint8Array(msg);
+      let messageStr = '';
+      for (let i = 0; i < bufferView.length; i++) {
+        messageStr += String.fromCharCode(bufferView[i]);
+      }
+    }
    ```
 
 4. 注册会话监听器，接收来自可信设备的数据。
 
    ``` TypeScript
    // 注册监听器
-   registerListener(): void {
-     hilog.info(DOMAIN, TAG, 'registerListener called');
-     try {
-       conversation.registerConversationListener(bundleName, abilityName, messageCallback);
-       hilog.info(DOMAIN, TAG, 'Listener registered for %{public}s/%{public}s', bundleName, abilityName);
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'registerConversationListener error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    registerListener(): void {
+      // 本应用的Bundle名和Ability名
+      let bundleName: string = 'com.example.demo';
+      let abilityName: string = 'EntryAbility';
+      // 会话监听回调，收到数据时的处理逻辑可参考步骤3
+      let messageCallback: conversation.DataCallback = (deviceId: string, msg: ArrayBuffer): void => {
+        // 处理接收到的消息
+      };
+      try {
+        conversation.registerConversationListener(bundleName, abilityName, messageCallback);
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 5. 注销会话监听器。
 
    ``` TypeScript
    // 注销监听器
-   unregisterListener(): void {
-     hilog.info(DOMAIN, TAG, 'unregisterListener called');
-     try {
-       conversation.unregisterConversationListener(bundleName, abilityName);
-       hilog.info(DOMAIN, TAG, 'Listener unregistered');
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'unregisterConversationListener error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    unregisterListener(): void {
+      // 本应用的Bundle名和Ability名
+      let bundleName: string = 'com.example.demo';
+      let abilityName: string = 'EntryAbility';
+      try {
+        conversation.unregisterConversationListener(bundleName, abilityName);
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 ### 发送端开发指导
@@ -151,7 +154,7 @@
    import { conversation } from '@kit.DistributedServiceKit'
    ```
 
-2. 在module.json5配置文件中配置分布式数据同步权限和UDID访问权限。
+2. 在module.json5配置文件中配置所需权限。
 
    ```json
    {
@@ -185,50 +188,39 @@
 3. 获取可信设备列表，选择目标设备。
 
    ``` TypeScript
-   // 获取受信任设备
-   getTrustedDevices(): void {
-     hilog.info(DOMAIN, TAG, 'getTrustedDevices called');
-     try {
-       let devices = conversation.getTrustedDevices() as conversation.DeviceNodeInfo[];
-       if (devices && devices.length > 0) {
-         let deviceInfo = devices.map((d, idx) =>
-           `${idx + 1}. ${d.deviceName} (${d.networkId}) - Type:${d.deviceTypeId} - Nearby:${d.nearby}`
-         ).join('\n');
-         hilog.info(DOMAIN, TAG, 'Found %{public}d devices', devices.length);
-         hilog.info(DOMAIN, TAG, 'Devices list: \n %{public}s', deviceInfo);
-       } else {
-         hilog.info(DOMAIN, TAG, 'Found %{public}d devices', devices.length);
-       }
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'getTrustedDevices error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    // 获取受信任设备
+    getTrustedDevices(): void {
+      try {
+        let devices = conversation.getTrustedDevices() as conversation.DeviceNodeInfo[];
+        // 从可信设备列表中选择目标设备，其networkId或UDID可作为deviceId，建议优先使用UDID
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```
 
 4. 向指定设备发送会话数据。
 
    ``` TypeScript
-   // 发送消息
-   sendMessage(): void {
-     hilog.info(DOMAIN, TAG, 'sendMessage called');
-     try {
-       let arrayBuffer = new ArrayBuffer(messageToSend.length);
-       let bufferView = new Uint8Array(arrayBuffer);
-       for (let i = 0; i < messageToSend.length; i++) {
-         bufferView[i] = messageToSend.charCodeAt(i);
-       }
-   
-       conversation.postConversationData(deviceId, bundleName, abilityName, arrayBuffer)
-         .then(() => {
-           hilog.info(DOMAIN, TAG, 'Message sent successfully to %{public}s', deviceId);
-         })
-         .catch((err : BusinessError) => {
-           hilog.error(DOMAIN, TAG, 'sendMessage error: %{public}s - %{public}s', err.code, err.message);
-         });
-     } catch (err) {
-       let error = err as BusinessError;
-       hilog.error(DOMAIN, TAG, 'sendMessage error: %{public}s - %{public}s', error.code, error.message);
-     }
-   }
+    // 发送消息
+    sendMessage(): void {
+      // 目标设备上已注册监听的应用Bundle名和Ability名
+      let bundleName: string = 'com.example.demo';
+      let abilityName: string = 'EntryAbility';
+      // 目标设备的networkId或UDID，可通过getTrustedDevices()获取
+      let deviceId: string = 'device_network_id_or_udid';
+      // 待发送的消息内容
+      let messageToSend: string = 'hello';
+      try {
+        let arrayBuffer = new ArrayBuffer(messageToSend.length);
+        let bufferView = new Uint8Array(arrayBuffer);
+        for (let i = 0; i < messageToSend.length; i++) {
+          bufferView[i] = messageToSend.charCodeAt(i);
+        }
+    
+        conversation.postConversationData(deviceId, bundleName, abilityName, arrayBuffer);
+      } catch (err) {
+        let error = err as BusinessError;
+      }
+    }
    ```

@@ -16,7 +16,7 @@
 
 ## 使用说明
 
-通过appManager的[getRunningMultiAppInfo](js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)接口获取。该接口根据应用包名查询应用的多开运行态信息，返回的RunningMultiAppInfo结构包含应用的多开模式（[MultiAppMode (应用多开模式)](js-apis-inner-application-multiAppMode-sys.md#multiappmode)）及对应的运行实例信息：当应用处于分身模式（APP_CLONE）时，runningAppClones字段返回分身应用信息；当应用处于多实例模式（MULTI_INSTANCE）时，runningMultiInstances字段返回多实例应用信息。
+通过appManager的[getRunningMultiAppInfo()](js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)接口获取。该接口根据应用包名查询应用的多开运行态信息，返回的RunningMultiAppInfo结构包含应用的多开模式（[MultiAppMode (应用多开模式)](js-apis-inner-application-multiAppMode-sys.md#multiappmode)）及对应的运行实例信息：当应用处于分身模式（APP_CLONE）时，runningAppClones字段返回分身应用信息；当应用处于多实例模式（MULTI_INSTANCE）时，runningMultiInstances字段返回多实例应用信息。
 
 ## RunningMultiAppInfo
 

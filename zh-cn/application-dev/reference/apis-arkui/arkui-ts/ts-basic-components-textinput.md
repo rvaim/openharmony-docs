@@ -1105,7 +1105,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | 是   | 扩展菜单选项。 |
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | 是   | 扩展菜单选项。 |
 
 ### enablePreviewText<sup>12+</sup>
 
@@ -1491,7 +1491,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。未通过该接口设置时，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。配置后，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1519,7 +1519,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 针对多行文字叠加，支持行高基于文字实际高度自适应。此接口仅当行高小于文字实际高度时生效。未通过该接口设置时，默认行高不基于文字实际高度自适应。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。配置后，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -2641,41 +2641,43 @@ struct TextInputExample {
     let befNumberNoSpace: string = this.removeSpace(this.text);
     this.actualCh = 0;
     if (befNumberNoSpace.length < this.telNumberNoSpace.length) { // 插入场景
-      for (let i = 0; i < this.lastCaretPosition; i++) {
-        if (this.text[i] != ' ') {
+      this.text.substring(0, this.lastCaretPosition).split('').forEach((ch: string) => {
+        if (ch != ' ') {
           this.actualCh += 1;
         }
-      }
+      })
       this.actualCh += this.telNumberNoSpace.length - befNumberNoSpace.length;
       console.info('actualCh: ' + this.actualCh);
-      for (let i = 0; i < nextText.length; i++) {
-        if (nextText[i] != ' ') {
+      nextText.split('').some((ch: string, i: number) => {
+        if (ch != ' ') {
           this.actualCh -= 1;
           if (this.actualCh <= 0) {
             this.nextCaret = i + 1;
-            break;
+            return true;
           }
         }
-      }
+        return false;
+      })
     } else if (befNumberNoSpace.length > this.telNumberNoSpace.length) { // 删除场景
       if (this.lastCaretPosition === this.text.length) {
         console.info('Caret at last, no need to change');
       } else if (this.lastCaretPosition === this.lastCaretPositionEnd) {
         // 按键盘上回退键逐个删除字符的场景
-        for (let i = this.lastCaretPosition; i < this.text.length; i++) {
-          if (this.text[i] != ' ') {
+        this.text.substring(this.lastCaretPosition).split('').forEach((ch: string) => {
+          if (ch != ' ') {
             this.actualCh += 1;
           }
-        }
-        for (let i = nextText.length - 1; i >= 0; i--) {
-          if (nextText[i] != ' ') {
+        })
+        nextText.split('').reverse().some((ch: string, reversedI: number) => {
+          if (ch != ' ') {
             this.actualCh -= 1;
             if (this.actualCh <= 0) {
-              this.nextCaret = i;
-              break;
+              this.nextCaret = nextText.length - 1 - reversedI;
+              return true;
             }
           }
-        }
+          return false;
+        })
       } else {
         // 剪切或通过手柄选择，一次删除多个字符
         this.nextCaret = this.lastCaretPosition; // 保持光标位置

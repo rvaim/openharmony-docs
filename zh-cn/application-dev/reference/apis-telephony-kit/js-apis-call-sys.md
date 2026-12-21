@@ -252,7 +252,7 @@ muteRinger\(\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -349,7 +349,7 @@ answerCall(callId?: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -381,7 +381,7 @@ call.answerCall(1).then(() => {
 
 answerCall(videoState: VideoStateType, callId: number, isRtt:boolean\): Promise\<void\>
 
-接听rtt来电。使用Promise异步回调。
+接听RTT来电。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -395,7 +395,7 @@ answerCall(videoState: VideoStateType, callId: number, isRtt:boolean\): Promise\
 | ------ | ------ | ---- | ------------------------------------------------------------ |
 | videoState | [VideoStateType](#videostatetype7) | 是   | 表示以视频或语音接听呼叫。|
 | callId | number | 是   | 表示待接听的callId。|
-| isRtt | boolean | 是   | 表示该呼叫是否为实时传输(rtt)。<br>true:该呼叫是实时传输<br>false:该呼叫不是实时传输 |
+| isRtt | boolean | 是   | 表示该呼叫是否为实时传输(RTT)。<br>true:该呼叫是实时传输<br>false:该呼叫不是实时传输 |
 
 **返回值：**
 
@@ -500,7 +500,7 @@ hangUpCall\(callId?: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -653,7 +653,7 @@ rejectCall\(callId?: number, options?: RejectMessageOptions\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -805,7 +805,7 @@ holdCall\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -903,7 +903,7 @@ unHoldCall\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1001,7 +1001,7 @@ switchCall\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1095,7 +1095,7 @@ combineConference\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1192,7 +1192,7 @@ kickOutFromConference\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1668,7 +1668,7 @@ setCallWaiting\(slotId: number, activate: boolean\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1863,7 +1863,7 @@ stopDTMF\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1963,7 +1963,7 @@ postDialProceed\(callId: number, proceed: boolean\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -2054,7 +2054,7 @@ isInEmergencyCall\(\): Promise\<boolean\>
 
 | 类型                   | 说明                        |
 | ---------------------- | --------------------------- |
-| Promise&lt;boolean&gt; | 以Promise形式异步返回结果。true表示正在处于紧急呼叫，false表示不处于紧急呼叫。 |
+| Promise&lt;boolean&gt; | Promise对象，无返回结果。true表示正在处于紧急呼叫，false表示不处于紧急呼叫。 |
 
 **错误码：**
 
@@ -2574,6 +2574,240 @@ call.off('postDialDelay', (data: string) => {
 });
 ```
 
+## call.onReceiveRttMessage<sup>22+</sup>
+
+onReceiveRttMessage\(callback: Callback\<RttMessageInfo\>\): void
+
+订阅RTT消息事件。使用callback异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名   | 类型                                                    | 必填 | 说明                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttMessageInfo](#rttmessageinfo22)\> | 是  | 以回调函数的方式返回订阅的RTT消息。     |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+call.onReceiveRttMessage((data: call.RttMessageInfo) => {
+    console.info(`onReceiveRttMessage, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.offReceiveRttMessage<sup>22+</sup>
+
+offReceiveRttMessage\(callback?: Callback\<RttMessageInfo\>\): void
+
+取消订阅RTT消息事件。使用callback异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名   | 类型                                                    | 必填 | 说明                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttMessageInfo](#rttmessageinfo22)\> | 否  | 回调函数。不填该参数将不会收到取消订阅的处理结果。     |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+call.offReceiveRttMessage((data: call.RttMessageInfo) => {
+    console.info(`offReceiveRttMessage, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.onRttModifyInd<sup>22+</sup>
+
+onRttModifyInd\(callback: Callback\<RttEventInfo\>\): void
+
+订阅RTT通话修改请求事件。使用callback异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名   | 类型                                                    | 必填 | 说明                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttEventInfo](#rtteventinfo22)\> | 是  | 以回调函数的方式返回订阅的RTT通话修改请求事件。     |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+call.onRttModifyInd((data: call.RttEventInfo) => {
+    console.info(`onRttModifyInd, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.offRttModifyInd<sup>22+</sup>
+
+offRttModifyInd\(callback?: Callback\<RttEventInfo\>\): void
+
+取消订阅RTT通话修改请求事件。使用callback异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名   | 类型                                                    | 必填 | 说明                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttEventInfo](#rtteventinfo22)\> | 否  | 回调函数。不填该参数将不会收到取消订阅的处理结果。     |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+call.offRttModifyInd((data: call.RttEventInfo) => {
+    console.info(`offRttModifyInd, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.onRttErrCause<sup>22+</sup>
+
+onRttErrCause\(callback: Callback\<RttErrorInfo\>\): void
+
+订阅RTT通话错误报告事件。使用callback异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名   | 类型                                                    | 必填 | 说明                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttErrorInfo](#rtterrorinfo22)\> | 是  | 以回调函数的方式返回订阅的RTT通话错误报告。     |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+call.onRttErrCause((data: call.RttErrorInfo) => {
+    console.info(`onRttErrCause, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.offRttErrCause<sup>22+</sup>
+
+offRttErrCause\(callback?: Callback\<RttErrorInfo\>\): void
+
+取消订阅RTT通话错误报告事件。使用callback异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名   | 类型                                                    | 必填 | 说明                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttErrorInfo](#rtterrorinfo22)\> | 否  | 回调函数。不填该参数将不会收到取消订阅的处理结果。     |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+call.offRttErrCause((data: call.RttErrorInfo) => {
+    console.info(`offRttErrCause, data->${JSON.stringify(data)}`);
+});
+```
+
 ## call.isNewCallAllowed<sup>8+</sup>
 
 isNewCallAllowed\(callback: AsyncCallback\<boolean\>\): void
@@ -2728,7 +2962,7 @@ separateConference\(callId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -2934,7 +3168,7 @@ setCallRestriction\(slotId: number, info: CallRestrictionInfo\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3040,7 +3274,7 @@ setCallRestrictionPassword\(slotId: number, oldPassword: string, newPassword: st
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3245,7 +3479,7 @@ setCallTransfer\(slotId: number, info: CallTransferInfo\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3425,7 +3659,7 @@ setMuted\(\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3508,7 +3742,7 @@ cancelMuted\(\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3605,7 +3839,7 @@ setAudioDevice\(device: AudioDevice): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3705,7 +3939,7 @@ joinConference\(mainCallId: number, callNumberList: Array\<string\>\): Promise\<
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3805,7 +4039,7 @@ updateImsCallMode\(callId: number, mode: ImsCallMode\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3902,7 +4136,7 @@ enableImsSwitch\(slotId: number\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -3999,7 +4233,7 @@ disableImsSwitch\(slotId: number\): Promise\<void\>
 
 | 类型                | 说明                         |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。  |
+| Promise&lt;void&gt; | Promise对象，无返回结果。  |
 
 **错误码：**
 
@@ -4237,7 +4471,7 @@ closeUnfinishedUssd\(slotId: number\): Promise\<void\>
 
 | 类型                | 说明                         |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。  |
+| Promise&lt;void&gt; | Promise对象，无返回结果。  |
 
 **错误码：**
 
@@ -4341,7 +4575,7 @@ setVoNRState\(slotId: number, state: VoNRState\): Promise\<void\>
 
 | 类型                   | 说明                                          |
 | ---------------------- | --------------------------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。     |
+| Promise&lt;void&gt; | Promise对象，无返回结果。     |
 
 **错误码：**
 
@@ -4642,7 +4876,7 @@ inputDialerSpecialCode\(inputCode: string\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -4733,7 +4967,7 @@ removeMissedIncomingCallNotification\(\): Promise\<void\>
 
 | 类型                | 说明                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | 以Promise形式异步返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -4811,6 +5045,296 @@ call.sendCallUiEvent(callId, 'eventName').then(() => {
 });
 ```
 
+## call.setRttCapability<sup>22+</sup>
+
+setRttCapability\(accountId: number, isEnable: boolean\): Promise\<void\>
+
+设置RTT能力。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.PLACE_CALL
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名    | 类型    | 必填 | 说明     |
+| --------- | ------- | ---- | -------- |
+| accountId | number  | 是   | 表示要设置RTT能力的账户ID。 |
+| isEnable  | boolean | 是   | 表示是否开启RTT能力。true表示开启，false表示关闭。 |
+
+**返回值：**
+
+| 类型                | 说明                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let accountId: number = 0;
+call.setRttCapability(accountId, true).then(() => {
+    console.info(`setRttCapability success.`);
+}).catch((err: BusinessError) => {
+    console.error(`setRttCapability fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.sendRttMessage<sup>22+</sup>
+
+sendRttMessage\(callId: number, rttMessage: string\): Promise\<void\>
+
+发送RTT消息。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.PLACE_CALL
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名     | 类型   | 必填 | 说明     |
+| --------- | ------ | ---- | -------- |
+| callId    | number | 是   | 呼叫Id。 |
+| rttMessage | string | 是   | 表示要发送的RTT消息。 |
+
+**返回值：**
+
+| 类型                | 说明                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callId: number = 0;
+call.sendRttMessage(callId, 'rtt message').then(() => {
+    console.info(`sendRttMessage success.`);
+}).catch((err: BusinessError) => {
+    console.error(`sendRttMessage fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.startRtt<sup>22+</sup>
+
+startRtt\(callId: number, type: ImsRttMode\): Promise\<void\>
+
+启动RTT通话。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.PLACE_CALL
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明     |
+| ------ | ------ | ---- | -------- |
+| callId | number | 是   | 呼叫Id。 |
+| type   | [ImsRttMode](#imsrttmode22) | 是   | 表示RTT操作类型。 |
+
+**返回值：**
+
+| 类型                | 说明                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callId: number = 0;
+call.startRtt(callId, call.ImsRttMode.LOCAL_REQUEST_UPGRADE).then(() => {
+    console.info(`startRtt success.`);
+}).catch((err: BusinessError) => {
+    console.error(`startRtt fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.stopRtt<sup>22+</sup>
+
+stopRtt\(callId: number, type: ImsRttMode\): Promise\<void\>
+
+停止RTT通话。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.PLACE_CALL
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明     |
+| ------ | ------ | ---- | -------- |
+| callId | number | 是   | 呼叫Id。 |
+| type   | [ImsRttMode](#imsrttmode22) | 是   | 表示RTT操作类型。 |
+
+**返回值：**
+
+| 类型                | 说明                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callId: number = 0;
+call.stopRtt(callId, call.ImsRttMode.LOCAL_REQUEST_DOWNGRADE).then(() => {
+    console.info(`stopRtt success.`);
+}).catch((err: BusinessError) => {
+    console.error(`stopRtt fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.preloadCallUI<sup>24+</sup>
+
+preloadCallUI\(\): Promise\<boolean\>
+
+预加载通话界面。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**返回值：**
+
+| 类型                   | 说明                        |
+| ---------------------- | --------------------------- |
+| Promise&lt;boolean&gt; | 以Promise形式异步返回预加载结果。true表示预加载成功，false表示预加载失败。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+call.preloadCallUI().then((data: boolean) => {
+    console.info(`preloadCallUI success, promise: data->${JSON.stringify(data)}`);
+}).catch((err: BusinessError) => {
+    console.error(`preloadCallUI fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.unloadCallUI<sup>24+</sup>
+
+unloadCallUI\(\): Promise\<boolean\>
+
+卸载通话应用。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限**：ohos.permission.SET_TELEPHONY_STATE
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+**返回值：**
+
+| 类型                   | 说明                        |
+| ---------------------- | --------------------------- |
+| Promise&lt;boolean&gt; | 以Promise形式异步返回卸载结果。true表示卸载成功，false表示卸载失败。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[电话子系统错误码](errorcode-telephony.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+call.unloadCallUI().then((data: boolean) => {
+    console.info(`unloadCallUI success, promise: data->${JSON.stringify(data)}`);
+}).catch((err: BusinessError) => {
+    console.error(`unloadCallUI fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
 ## call.sendUssdResponse
 
 sendUssdResponse\(slotId: number, content: string\): void
@@ -4872,7 +5396,7 @@ function testSendUssdResponse() {
 
 |        名称              | 类型                               | 只读 | 可选|  说明            |
 | ------------------------ | ---------------------------------- | ---- | ---- | --------------------- |
-| accountId <sup>8+</sup>  | number                             | 否   | 是   | 账户Id。<br/>- 0：卡槽1。<br/>- 1：卡槽2。<br/>。此接口为系统接口。              |
+| accountId <sup>8+</sup>  | number                             | 否   | 是   | 账户Id。<br/>- 0：卡槽1。<br/>- 1：卡槽2。<br/>此接口为系统接口。              |
 | videoState <sup>8+</sup> | [VideoStateType](#videostatetype7) | 否   | 是   | 视频状态类型。此接口为系统接口。                                                |
 | dialScene <sup>8+</sup>  | [DialScene](#dialscene8)           | 否   | 是   | 拨号场景。此接口为系统接口。                                                    |
 | dialType <sup>8+</sup>   | [DialType](#dialtype8)             | 否   | 是   | 拨号类型。此接口为系统接口。                                                    |
@@ -5001,9 +5525,9 @@ IP多媒体系统调用模式。
 | transferNum              | string                                               | 否   | 否   | 转移编号。         |
 | type                     | [CallTransferType](js-apis-call.md#calltransfertype) | 否   | 否   | 呼叫转移类型。     |
 | settingType              | [CallTransferSettingType](#calltransfersettingtype8) | 否   | 否   | 设置呼叫转移类型。 |
-| startHour<sup>9+</sup>   | number                                               | 否   | 否   | 开始时间的小时数。 |
-| startMinute<sup>9+</sup> | number                                               | 否   | 否   | 开始时间的分钟数。 |
-| endHour<sup>9+</sup>     | number                                               | 否   | 否   | 结束时间的小时数。 |
+| startHour<sup>9+</sup>   | number                                               | 否   | 是   | 开始时间的小时数。 |
+| startMinute<sup>9+</sup> | number                                               | 否   | 是   | 开始时间的分钟数。 |
+| endHour<sup>9+</sup>     | number                                               | 否   | 是   | 结束时间的小时数。 |
 | endMinute<sup>9+</sup>   | number                                               | 否   | 是   | 结束时间的分钟数。 |
 
 
@@ -5048,7 +5572,7 @@ IP多媒体系统调用模式。
 | numberLocation<sup>12+</sup> | string | 否   | 否 | 号码归属地信息 |
 | numberMarkInfo<sup>12+</sup> | [NumberMarkInfo](#numbermarkinfo12) | 否   | 否 | 号码标记信息。 |
 | extraParams <sup>14+</sup>   | Record\<string, Object\>       | 否   | 否   | 表示额外的呼叫参数。                          |
-| rttState <sup>22+</sup>   | [RttState](#rttstate22)      | 否   | 否   | rtt通话状态。                          |
+| rttState <sup>22+</sup>   | [RttState](#rttstate22)      | 否   | 否   | RTT通话状态。                          |
 | xCallType | [xCallType](#xcalltype) | 否   | 否 | XCALL类型。 <br>**起始版本:** 26.0.0|
 | isCustomAccessibility  | boolean              | 否   | 否 | 应用是否支持自定义无障碍能力，默认为false。<br>-true:支持<br>-false:不支持  <br>**起始版本:** 26.0.0|
 
@@ -6175,7 +6699,7 @@ call.off('cameraCapabilitiesChange', (data: call.CameraCapabilities) => {
 
 ## RttErrorInfo<sup>22+</sup>
 
-rtt通话错误报告。
+RTT通话错误报告。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6183,14 +6707,14 @@ rtt通话错误报告。
 
 | 名称    |     类型      | 只读 | 可选 | 说明           |
 | ------- | ------------ | ---- | ---- | ------------- |
-| callId  | number       | 否   | 否 | rtt通话id。         |
-| operationType   | number       | 否   | 否 | rtt操作类型。  |
-| causeCode  | number       | 否   | 否 | rtt失败原因值。  |
-| reasonText  | string       | 否   | 否 | rtt失败原因。  |
+| callId  | number       | 否   | 否 | RTT通话id。         |
+| operationType   | number       | 否   | 否 | RTT操作类型。  |
+| causeCode  | number       | 否   | 否 | RTT失败原因值。  |
+| reasonText  | string       | 否   | 否 | RTT失败原因。  |
 
 ## RttEventInfo<sup>22+</sup>
 
-rtt通话事件。
+RTT通话事件。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6198,13 +6722,13 @@ rtt通话事件。
 
 | 名称    |     类型      | 只读 | 可选 | 说明           |
 | ------- | ------------ | ---- | ---- | ------------- |
-| callId  | number       | 否   | 否 | rtt通话id。         |
-| eventType   | number       | 否   | 否 | rtt通话事件类型。  |
-| reason  | number       | 否   | 否 | rtt事件原因。  |
+| callId  | number       | 否   | 否 | RTT通话id。         |
+| eventType   | number       | 否   | 否 | RTT通话事件类型。  |
+| reason  | number       | 否   | 否 | RTT事件原因。  |
 
 ## RttMessageInfo<sup>22+</sup>
 
-rtt通话消息。
+RTT通话消息。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6212,8 +6736,8 @@ rtt通话消息。
 
 | 名称    |     类型      | 只读 | 可选 | 说明           |
 | ------- | ------------ | ---- | ---- | ------------- |
-| callId  | number       | 否   | 否 | rtt通话id。         |
-| rttMessage   | number       | 否   | 否 | rtt消息。  |
+| callId  | number       | 否   | 否 | RTT通话id。         |
+| rttMessage   | string       | 否   | 否 | RTT消息。  |
 
 ## MarkType<sup>12+</sup>
 
@@ -6239,19 +6763,34 @@ rtt通话消息。
 | MARK_TYPE_ENTERPRISE<sup>14+</sup> | 11 | 企业联系人。 |
 
 ## RttState<sup>22+</sup>
- 
-rtt通话状态。
- 
+
+RTT通话状态。
+
 **系统接口：** 此接口为系统接口。
- 
+
 **系统能力**：SystemCapability.Telephony.CallManager
- 
+
 | 名称                           | 值     | 说明     |
 | ------------------------------ | ------ | --------|
-| RTT_STATE_NO | 0      | rtt关闭。 |
-| RTT_STATE_YES | 1      | rtt打开。 |
+| RTT_STATE_NO | 0      | RTT关闭。 |
+| RTT_STATE_YES | 1      | RTT打开。 |
 | RTT_STATE_REMOTE_TTY | 2      | tty模式。 |
-| RTT_STATE_REMOTE_NOT_SUPPORT | 3      | 对端不支持rtt。 |
+| RTT_STATE_REMOTE_NOT_SUPPORT | 3      | 对端不支持RTT。 |
+
+## ImsRttMode<sup>22+</sup>
+
+RTT通话模式。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力**：SystemCapability.Telephony.CallManager
+
+| 名称                           | 值     | 说明     |
+| ------------------------------ | ------ | --------|
+| LOCAL_REQUEST_UPGRADE | 0      | 本端请求升级为RTT通话。 |
+| LOCAL_REQUEST_DOWNGRADE | 1      | 本端请求降级RTT通话。 |
+| REMOTE_REQUEST_UPGRADE_LOCAL_ACCEPT | 2      | 对端请求升级为RTT通话，本端接受。 |
+| REMOTE_REQUEST_UPGRADE_LOCAL_REJECT | 3      | 对端请求升级为RTT通话，本端拒绝。 |
 
 ## XCallType
 
