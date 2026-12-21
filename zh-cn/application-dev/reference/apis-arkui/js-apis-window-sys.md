@@ -1149,7 +1149,7 @@ try {
 }
 ```
 
-## window.getAllWindowInfo<sup>26.1.0+</sup>
+## window.getAllWindowInfo
 
 getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
 
