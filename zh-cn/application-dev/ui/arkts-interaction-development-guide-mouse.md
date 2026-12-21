@@ -531,7 +531,7 @@ struct MouseWheel {
 
 ### 配置鼠标左键或轴事件转触摸
 
-通过配置easy_go.json第二层multiModalInputOptions字段，将对应设备类型下的鼠标左键事件、轴事件转换成触摸事件发送给应用，从而达到类似手机上点击和滑动的效果。
+从API版本26.0.0开始，支持multiModalInputOptions字段。通过配置easy_go.json第二层multiModalInputOptions字段，将对应设备类型下的鼠标左键事件、轴事件转换成触摸事件发送给应用，从而达到类似手机上点击和滑动的效果。
 
 在PC/2in1设备上，配置为鼠标左键事件不转换成触摸事件，示例如下。
 
@@ -546,7 +546,7 @@ struct MouseWheel {
 }
 ```
 
-第一层的2in1表示在PC/2in1类型的设备上鼠标左键事件或轴事件可转换成触摸事件。2in1第二层的multiModalInputOptions字段，用来设置事件输入选项。内部字段说明如下。
+第一层的2in1表示在PC/2in1类型的设备上鼠标左键事件或轴事件可转换成触摸事件。2in1第二层的multiModalInputOptions字段，用来设置事件输入选项。因为当前Phone设备不支持鼠标左键事件或轴事件转换，所以common和phone的第二层不可配置multiModalInputOptions字段。内部字段说明如下。
 
 | 字段名              | 类型 | 说明                         | 可选 |
 | -------------------- | ---- | ---------------------------- | ---- |

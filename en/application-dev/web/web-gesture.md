@@ -87,7 +87,7 @@ struct Index {
 ```
 ![web-gesture-pinch.gif](figures/web-gesture-pinch.gif)
 
-## ArkWep Gesture Judgment
+## ArkWeb Gesture Judgment
 - ArkUI gestures
 
   ArkWeb consumes some ArkUI gestures, for example, the [swipe gesture](../ui/arkts-gesture-events-single-gesture.md#swipe-gesture-swipegesture). If you want to handle these gestures yourself instead of letting ArkWeb consume them, refer to ArkUI's [gesture conflict handling](../ui/arkts-gesture-events-gesture-judge.md). For a specific example, see [example](../reference/apis-arkui/arkui-ts/ts-gesture-customize-judge.md#examples).

@@ -234,7 +234,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
      private rootNode: FrameNode | null = null;
      private myRenderNode = new MyRenderNodeIndirectDisplay();
    
-     // Create a PixeMap in aboutToAppear of MyNodeController.
+     // Create a PixelMap in aboutToAppear of MyNodeController.
      aboutToAppear(): void {
        let task = new taskpool.Task(createPixelMapAsync);
        taskpool.execute(task).then((pixel:Object)=>{

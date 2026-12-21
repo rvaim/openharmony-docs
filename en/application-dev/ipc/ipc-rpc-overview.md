@@ -29,7 +29,7 @@ IPC Kit also provides data serialization through **MessageSequence**, supporting
 >
 >  - IPC is typically used in background services, which use the IPC mechanism to provide the capability of cross-process API calling and data transfer on a single device.
 >
->  - RPC is used <!--Del-->[<!--DelEnd-->in multi-device collaboration<!--Del-->](../application-models/hop-multi-device-collaboration.md)<!--DelEnd--> to implement remote API calls and data transfer cross devices.
+>  - RPC is used <!--Del-->[<!--DelEnd-->in multi-device collaboration<!--Del-->](../application-models/hop-multi-device-collaboration.md)<!--DelEnd--> to implement remote API calls and data transfer across devices.
 
 
 ## Working Principles

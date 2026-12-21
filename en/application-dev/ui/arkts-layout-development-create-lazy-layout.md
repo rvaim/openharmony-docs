@@ -657,7 +657,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
         Scroll() {
           LazyColumnLayout() {
             // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_following') with the actual resource file
-            // In this example, the value of this resource file is "Recommended Following"mended Following"
+            // In this example, the value of this resource file is "Recommended Following".
             Text($r('app.string.lazyColumnLayout_nested_lazyLayout_following'))
               .fontSize(14)
               .fontColor(Color.Gray)
@@ -669,7 +669,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
                 Row() {
                   Text() {
                     // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_item') with the actual resource file
-                    // In this example, the value of this resource file is "List item" item"
+                    // In this example, the value of this resource file is "List item".
                     Span($r('app.string.lazyColumnLayout_nested_lazyLayout_item'))
                     Span(item.toString())
                   }
@@ -691,7 +691,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
             .space(LengthMetrics.vp(10))
 
             // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_popular') with the actual resource file
-            // In this example, the value of this resource file is "Popular Categories"ar categories"
+            // In this example, the value of this resource file is "Popular Categories".
             Text($r('app.string.lazyColumnLayout_nested_lazyLayout_popular'))
               .fontSize(14)
               .fontColor(Color.Gray)
@@ -706,7 +706,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
                     .fontColor([Color.Orange])
                   Text() {
                     // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_category') with the actual resource file
-                    // In this example, the value of this resource file is "Category"egory"
+                    // In this example, the value of this resource file is "Category".
                     Span($r('app.string.lazyColumnLayout_nested_lazyLayout_category'))
                     Span(item.toString())
                   }
@@ -728,7 +728,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
             .columnsGap(LengthMetrics.vp(10))
 
             // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_recommend') with the actual resource file
-            // In this example, the value of this resource file is "Recommended for you"mended for you"
+            // In this example, the value of this resource file is "Recommended for you".
             Text($r('app.string.lazyColumnLayout_nested_lazyLayout_recommend'))
               .fontSize(14)
               .fontColor(Color.Gray)
@@ -738,8 +738,8 @@ export struct LazyColumnLayoutNestedLazyLayout {
             LazyVWaterFlowLayout() {
               LazyForEach(this.flowData, (item: number) => {
                 Text() {
-                  // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_recommendation') with the actual resource file
-                  // In this example, the value of this resource file is "Recommended content"mended content"
+                  // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_recommendation') with the actual resource file.
+                  // In this example, the value of this resource file is "Recommended content".
                   Span($r('app.string.lazyColumnLayout_nested_lazyLayout_recommendation'))
                   Span(item.toString())
                 }
@@ -778,7 +778,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
     }
     .backgroundColor('#f1f2f3')
     // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_title') with the actual resource file
-    // In this example, the value of this resource file is "LazyColumnLayout nested lazy layout container"zy layout container"
+    // In this example, the value of this resource file is "LazyColumnLayout nested lazy layout container".
     .title($r('app.string.lazyColumnLayout_nested_lazyLayout_title'))
   }
 }
@@ -848,10 +848,10 @@ You can add a footer component to a lazy layout container using the [footer](../
 <!-- @[lazy_layout_footer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/lazyLayout/LazyLayoutGroup.ets) -->
 
 ``` TypeScript
-// Outer footer: displays "No more content"e content"
+// Outer footer: displays "No more content"
 @Builder
 GroupFooterBuilder() {
-  // Replace $r('app.string.lazyLayout_no_more_content') with the actual resource file. In this example, the value of this resource file is "—— No more content ——"ontent ——"
+  // Replace $r('app.string.lazyLayout_no_more_content') with the actual resource file. In this example, the value of this resource file is "—— No more content ——".
   Text($r('app.string.lazyLayout_no_more_content'))
     .fontSize(14)
     .fontColor(Color.Gray)
@@ -867,7 +867,7 @@ build() {
           // ...
         }
         // ...
-        .footer(this.GroupFooterBuilder()) // Outer footer: displays "No more content"e content"
+        .footer(this.GroupFooterBuilder()) // Outer footer: displays "No more content".
       }
       .scrollable(ScrollDirection.Vertical)
       .width('100%')
@@ -1037,7 +1037,7 @@ export struct LazyLayoutGroup {
     .alignItems(VerticalAlign.Center)
   }
 
-  // Outer footer: displays "No more content"e content".
+  // Outer footer: displays "No more content".
   @Builder
   GroupFooterBuilder() {
     // Replace $r('app.string.lazyLayout_no_more_content') with the actual resource file. In this example, the value of this resource file is "—— No more content ——"

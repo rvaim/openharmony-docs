@@ -6,8 +6,8 @@
   - Reducing Frame Freezing
     - [LazyForEach Usage](lazyforeach_optimization.md)
     - [Best Practices for Component Reuse](component-recycle.md)
-    - [High-Performance WaterFlow Development](waterflow_optimization.md)
-    - [High-Performance Swiper Development](swiper_optimization.md)
+    - [High-Performance WaterFlow Development](waterflow-optimization.md)
+    - [High-Performance Swiper Development](swiper-optimization.md)
     - [Proper State Management](proper_state_management.md)
     - [Precisely Controlling Render Scope](precisely-control-render-scope.md)
     - [Reasonably Using Multithreaded Shared Memory](thread_memory_shared.md)

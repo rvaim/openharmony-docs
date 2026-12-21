@@ -241,7 +241,7 @@ async function release() {
 
 ### Using AudioCapturer to Record the Local Voice
 
-This process is similar to the process of [using AudioCapturer to develop audio recording (ArkTs)](using-audiocapturer-for-recording.md). The key differences lie in the **audioCapturerInfo** parameter and audio data flow direction. In the **audioCapturerInfo** parameter used for audio streams, **source** must be set to **SOURCE_TYPE_VOICE_COMMUNICATION**.
+This process is similar to the process of [using AudioCapturer to develop audio recording (ArkTS)](using-audiocapturer-for-recording.md). The key differences lie in the **audioCapturerInfo** parameter and audio data flow direction. In the **audioCapturerInfo** parameter used for audio streams, **source** must be set to **SOURCE_TYPE_VOICE_COMMUNICATION**.
 
 You must request the ohos.permission.MICROPHONE permission for all recording tasks. For details, see [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
 

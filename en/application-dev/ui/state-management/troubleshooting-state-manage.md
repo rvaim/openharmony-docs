@@ -9,7 +9,7 @@
 
 In a declarative UI programming framework, the primary responsibility of state management is to trigger a refresh of the components associated with a state variable when that variable changes. Therefore, the most common issue when using state variables is that components fail to refresh. This document addresses two aspects of non-refresh problems that you may encounter when working with state variables.
 - How to troubleshoot when a state variable change does not trigger a component refresh
-- Common cases of non‑refresh issues
+- Common cases of non-refresh issues
 
 ## Primary Methods for Troubleshooting State Variable Refresh Issues
 A state variable triggers a UI refresh in two steps:

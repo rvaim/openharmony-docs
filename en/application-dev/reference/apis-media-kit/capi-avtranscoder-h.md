@@ -5,6 +5,7 @@
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=64b85340b1c873c6a0a5f4ffeb319554526b3189 translatedAt=2026-12-21T02:14:04.673Z pushedAt=2026-12-21T02:37:08.854Z nl=1 -->
 
 ## Overview
 
@@ -316,9 +317,9 @@ Sets the resolution of the output video for transcoding, in px, where **width** 
 
 | Name| Description|
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance, which is created by running [OH_AVTranscoderConfig_Create](#oh_avtranscoderconfig_create).|
-| int32_t width | Width of the output video frame. The value range is [240, 3840]. The default value is the width of the source video frame.|
-| int32_t height | Height of the output video frame. The value range is [240, 2160]. The default value is the height of the source video frame.|
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance, which is created by running [OH_AVTranscoderConfig_Create()](#oh_avtranscoderconfig_create).|
+| int32_t width | Width of the output video frame.<br> Before API version 26.0.1, the value range is [240, 3840].<br> From API version 26.0.1 onward, the value range is [240, the maximum encoding width supported by the device].<br>Set to the width of the source video frame by default.|
+| int32_t height | Height of the output video frame.<br> Before API version 26.0.1, the value range is [240, 2160].<br> From API version 26.0.1 onward, the value range is [240, the maximum encoding height supported by the device].<br>This parameter is set to the height of the source video frame by default. |
 
 **Returns**
 
@@ -623,3 +624,5 @@ Registers a callback for transcoding progress update events.<br> This callback i
 | Type| Description|
 | -- | -- |
 | [OH_AVErrCode](../apis-avcodec-kit/capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The registration is successful.<br>         **AV_ERR_INVALID_VAL**: The input parameter **transcoder** or **callback** is nullptr.|
+
+
