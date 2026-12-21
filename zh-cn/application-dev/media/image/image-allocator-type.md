@@ -107,7 +107,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
        let pixelmap = await imageSource.createPixelMapUsingAllocator(options, type);
        if (pixelmap != undefined) {
          let info = await pixelmap.getImageInfo();
-         // 用DMA_ALLOC内存申请出的pixelmap的stride与SHARE_MEMORY内存申请出的pixelmap的stride不同。
+         // 用DMA内存申请出的pixelmap的stride与SHARE_MEMORY内存申请出的pixelmap的stride不同。
          console.info('stride = ' + info.stride);
        }
        return pixelmap;
