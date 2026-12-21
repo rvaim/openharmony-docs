@@ -68,6 +68,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **起始版本**：8
 
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
 ## ohos.permission.READ_AUDIO
 
 允许读取用户公共目录的音频文件。
