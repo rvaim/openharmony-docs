@@ -1430,7 +1430,7 @@ struct UnloadFontSyncTest {
         .fontFamily("custom")
       Button("load font")
         .onClick(() => {
-          this.fc.loadFontSync("custom", "file:///system/fonts/NotoSansCJK-Regular.ttf")
+          this.fc.loadFontSync("custom", "file:///system/fonts/NotoSansCJK-Regular.ttc")
           this.content = "Custom font"
         })
       Button("unload font")
