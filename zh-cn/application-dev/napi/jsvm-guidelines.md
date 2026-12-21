@@ -257,7 +257,7 @@ static JSVM_Value IncorrectDemo2(JSVM_Env env, JSVM_CallbackInfo info) {
 **正确示例**：
 
 ```cpp
-static JSVM_Value GetArgvDemo1(napi_env env, JSVM_CallbackInfo info) {
+static JSVM_Value GetArgvDemo1(JSVM_Env env, JSVM_CallbackInfo info) {
     size_t argc = 0;
     // argv 传入 nullptr 来获取传入参数真实数量
     OH_JSVM_GetCbInfo(env, info, &argc, nullptr, nullptr, nullptr);
@@ -275,7 +275,7 @@ static JSVM_Value GetArgvDemo1(napi_env env, JSVM_CallbackInfo info) {
     return nullptr;
 }
 
-static JSVM_Value GetArgvDemo2(napi_env env, JSVM_CallbackInfo info) {
+static JSVM_Value GetArgvDemo2(JSVM_Env env, JSVM_CallbackInfo info) {
     size_t argc = 2;
     JSVM_Value argv[2] = {nullptr};
     // OH_JSVM_GetCbInfo 会向 argv 中写入 argc 个 JS 传入参数或 undefined
