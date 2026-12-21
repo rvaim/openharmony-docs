@@ -43,9 +43,9 @@ The dynamic linker must be associated with a specific namespace when it loads th
 
 OpenHarmony has the following types of linker namespaces:
 
-- Default ns: default namespace created for locating the .so files in **/system/lib{abi}** and **/vendor/lib{abi}** when the dynamic linker stats.
+- Default ns: default namespace created for locating the .so files in **/system/lib{abi}** and **/vendor/lib{abi}** when the dynamic linker starts.
 
-- NDK ns: default namespace created for exposing the NDK interfaces in .so files in **/system/lib{abi}/ndk** when the dynamic linker stats.
+- NDK ns: default namespace created for exposing the NDK interfaces in .so files in **/system/lib{abi}/ndk** when the dynamic linker starts.
 
 - App ns: namespace created when an application is started. It directs to the application installation path (sandbox path), that is, the .so file used to load the application.
 
@@ -83,7 +83,7 @@ If the **fd** value passed in **FD_ISSET** is not within the value range [0, 102
 Since API version 12, **locale** in **newlocale()** and **setlocale()** can be set to **C**, **C.UTF-8**, **en_US**, **en_US.UTF-8**, **zh_CN**, or **zh_CN.UTF-8**. **strtod_l**, **wcstod_l**, and **localeconv** support the **locale** values **zh_CN** and **zh_CN.UTF-8**. Note that **strtod_l()** and **wcstod_l()** do not support conversion of hexadecimal numbers and hexadecimal floating-point numbers.
 
 ### fdsan
-File descriptor sanitizer ([fdsan](./fdsan.md)) helps detect the user-after-close and double-close issues of FDs.
+File descriptor sanitizer ([fdsan](./fdsan.md)) helps detect the use-after-close and double-close issues of FDs.
 
 ### Network Usage
 Using **RTM_GETLINK** (the core message type for network interface information) through the **send**, **sendto**, **sendmsg**, **getifaddrs**, and **if_nameindex** APIs on sockets of the route netlink type poses security risks and is therefore not recommended. You are advised to use the C library **ioctl** API and the corresponding **cmd** values to query network interface information.

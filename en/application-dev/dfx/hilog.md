@@ -229,7 +229,7 @@ hilog -D 01B06
    ```
 <!--RP4End-->
 
-## **Viewing Logs of a Specified Domain**
+## **Viewing Logs of a Specified Tag**
 
 ```shell
 hilog -T tag

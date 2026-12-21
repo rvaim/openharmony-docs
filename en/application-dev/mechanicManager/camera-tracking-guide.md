@@ -244,5 +244,5 @@ To ensure proper functioning of Mechanic Manager, perform the following steps fo
 
 **Test Result Description**
 
-- If a list containing all mechanic device is returned after `getAttachedMechDevices` is called, the device identification is normal.
+- If a list containing all mechanic devices is returned after `getAttachedMechDevices` is called, the device identification is normal.
 - If **true** is returned after `getCameraTrackingEnabled` is called, the object tracking photography function is successfully enabled. After the application opens the camera, when a face appears on the screen, the device will rotate to follow the face.

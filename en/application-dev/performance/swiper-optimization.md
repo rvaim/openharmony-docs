@@ -6,7 +6,7 @@ During application development, the **Swiper** component is frequently seen in p
 
 - If the target page uses a custom component decorated by @Component, the build function of the custom component is executed and the internal UI component is created.
 
-- If [LazyForEach](../quick-start/arkts-rendering-control-lazyforeach.md) is used, the UI generation function of LazyForEach is executed to generate UI components.
+- If [LazyForEach](../ui/rendering-control/arkts-rendering-control-lazyforeach.md) is used, the UI generation function of LazyForEach is executed to generate UI components.
 
 - After the UI components are built, their layout is calculated and drawn.
 
@@ -34,14 +34,14 @@ The pre-loading mechanism of **Swiper** is designed to offer an uninterrupted sw
 
 - Set the number of elements to load ahead of time through the [cachedCount](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#attributes) attribute of **Swiper**.
 
-Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cacheCount** attribute set to **1** and **loop** attribute set to **false**.
+Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cachedCount** attribute set to **1** and **loop** attribute set to **false**.
  ![loop=false](figures/swiper_loop_false.png)
 
 \
- Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cacheCount** attribute set to **1** and **loop** attribute set to **true**.
+ Below shows the pre-loading result of the **Swiper** component that contains five pages and its **cachedCount** attribute set to **1** and **loop** attribute set to **true**.
  ![loop=true](figures/swiper_loop_true.png)
 
-- [LazyForEach](../quick-start/arkts-rendering-control-lazyforeach.md) is used to dynamically load and destroy the child components in **Swiper**.
+- [LazyForEach](../ui/rendering-control/arkts-rendering-control-lazyforeach.md) is used to dynamically load and destroy the child components in **Swiper**.
 
 **Example**
 
@@ -165,7 +165,7 @@ In light of this, the [OnAnimationStart](../reference/apis-arkui/arkui-ts/ts-con
 
 The page code of the child component in **Swiper** is as follows.
 
-When the child component is built for the first time (the lifecycle reaches [aboutToAppear](../quick-start/arkts-page-custom-components-lifecycle.md)), the system checks the data source for data that matches the index. If no data is found, the system loads resources before building the node. If data is found, the system directly builds the node.
+When the child component is built for the first time (the lifecycle reaches [aboutToAppear](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)), the system checks the data source for data that matches the index. If no data is found, the system loads resources before building the node. If data is found, the system directly builds the node.
 
 ```TypeScript
 import image from '@ohos.multimedia.image';

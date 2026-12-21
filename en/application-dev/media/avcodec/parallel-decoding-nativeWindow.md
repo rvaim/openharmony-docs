@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=bf5617b1cf670919208143963c6209d7440d8367 translatedAt=2026-12-07T06:25:45.251Z nl=1 -->
+<!-- md-trans-meta sourceCommit=842025c17f8eb853c02cd979228099880e5957ad translatedAt=2026-12-18T10:05:00.115Z nl=1 -->
 
 ## When to Use
 
@@ -27,7 +27,7 @@ The following describes how to concurrently create a video decoder and initializ
 
 **Linking Dynamic Libraries**
 
-``` cmake
+```cmake
 target_link_libraries(sample PUBLIC libnative_image.so)
 target_link_libraries(sample PUBLIC libnative_window.so)
 target_link_libraries(sample PUBLIC libnative_buffer.so)
@@ -51,117 +51,114 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 ```
 
 1. Create an OH_NativeImage instance.
-   
-    ```c++
-    // Create a NativeImage instance as the surface consumer.
-    OH_NativeImage* image = OH_ConsumerSurface_Create();
-    ```
-   
+
+   ```c++
+   // Create a NativeImage instance as the surface consumer.
+   OH_NativeImage* image = OH_ConsumerSurface_Create();
+   ```
+
 2. Obtain the NativeWindow instance that functions as the producer.
 
-    ```c++
-    // Obtain a NativeWindow instance.
-    OHNativeWindow* nativeImageWindow = OH_NativeImage_AcquireNativeWindow(image);
-    ```
+   ```c++
+   // Obtain the producer NativeWindow.
+   OHNativeWindow* nativeImageWindow = OH_NativeImage_AcquireNativeWindow(image);
+   ```
 
 3. Set the width and height of the NativeWindow instance.
 
-    ```c++
-    int code = SET_BUFFER_GEOMETRY;
-    int32_t width = 800;
-    int32_t height = 600;
-    int32_t ret = OH_NativeWindow_NativeWindowHandleOpt(nativeImageWindow, code, width, height);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    ```
+   ```c++
+   int code = SET_BUFFER_GEOMETRY;
+   int32_t width = 800;
+   int32_t height = 600;
+   int32_t ret = OH_NativeWindow_NativeWindowHandleOpt(nativeImageWindow, code, width, height);
+   if (ret != AV_ERR_OK) {
+       // Handle exceptions.
+   }
+   ```
 
 4. Register a callback function for the NativeImage instance.
 
-    Register the **OH_OnFrameAvailableListener**, which contains the following parameters:
+   Register an [OH_OnFrameAvailableListener](../../reference/apis-arkgraphics2d/capi-oh-nativeimage-oh-onframeavailablelistener.md) for the OH_NativeImage instance. The listener contains the following members:
 
-    - **context**: user-defined context information.
-    - **onFrameAvailable**: callback function triggered when a frame is available.
+   - **context**: user-defined context information.
+   - **onFrameAvailable**: callback invoked when a buffer is available.
 
-    ```c++
-    // Implement onFrameAvailable.
-    static void onFrameAvailable()
-    {
-      OHNativeWindowBuffer *buffer = nullptr;
-      int fenceFd;
-      // Obtain an OHNativeWindowBuffer instance through the OH_NativeImage instance on the consumer side.
-      OH_NativeImage_AcquireNativeWindowBuffer(image, &buffer, &fenceFd);
-      // Release the OHNativeWindowBuffer instance through the OH_NativeImage instance.
-      OH_NativeImage_ReleaseNativeWindowBuffer(image, buffer, fenceFd);
-    }
-    
-    static void context()
-    {
-      // Customize the context information.
-    }
+   ```c++
+   // Implement the frame available callback.
+   static void OnFrameAvailable(void *context)
+   {
+       OH_NativeImage *image = static_cast<OH_NativeImage *>(context);
+       OHNativeWindowBuffer *buffer = nullptr;
+       int fenceFd = -1;
+       int32_t ret = OH_NativeImage_AcquireNativeWindowBuffer(image, &buffer, &fenceFd);
+       if (ret != AV_ERR_OK) {
+           return;
+       }
+       ret = OH_NativeImage_ReleaseNativeWindowBuffer(image, buffer, fenceFd);
+       if (ret != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+   }
 
-    // Set a listener.
-    OH_OnFrameAvailableListener listener = {&onFrameAvailable, &context};
-    // Register the listener to listen for frame availability events.
-    ret = OH_NativeImage_SetOnFrameAvailableListener(image, listener);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    ```
+   // Set the callback listener.
+   OH_OnFrameAvailableListener listener = {image, OnFrameAvailable};
+   // Register the frame available callback.
+   ret = OH_NativeImage_SetOnFrameAvailableListener(image, listener);
+   if (ret != AV_ERR_OK) {
+       // Handle exceptions.
+   }
+   ```
 
-    > **NOTE**
-    >
-    > In this example, the callback function just retrieves and releases the buffer. You can customize and expand the callback function based on service requirements.
-    >
+   > **NOTE**
+   >
+   > In this example, the callback function just retrieves and releases the buffer. You can customize and expand the callback function based on service requirements.
 
 5. Configure the decoder.
 
-    For details, see step 5 in [Video Decoding in Surface Mode](video-decoding.md#surface-mode).
+   For details, see step 5 in [Video Decoding in Surface Mode](video-decoding.md#surface-mode).
 
 6. Set the surface.
 
-    Before the actual surface consumer is created, you can use the temporarily created consumer to connect to the decoder.
+   Before the actual surface consumer is created, you can use the temporarily created consumer to connect to the decoder.
 
-    In the code snippet below, the following variables are used:
-    - **videoDec**: pointer to the video decoder instance. For details, see step 2 in [Video Decoding in Surface Mode](video-decoding.md#surface-mode).
+   In the code snippet below, the following variable is used:
+   - **videoDec**: pointer to the video decoder instance. For details, see step 2 in [Video Decoding in Surface Mode](video-decoding.md#surface-mode).
 
-    ```c++
-
-    ret = OH_VideoDecoder_SetSurface(videoDec, nativeImageWindow);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    ```
+   ```c++
+   ret = OH_VideoDecoder_SetSurface(videoDec, nativeImageWindow);
+   if (ret != AV_ERR_OK) {
+       // Handle exceptions.
+   }
+   ```
 
 7. Start the decoder.
 
-    For details, see step 8 in [Video Decoding in Surface Mode](video-decoding.md#surface-mode).
+   For details, see step 8 in [Video Decoding in Surface Mode](video-decoding.md#surface-mode).
 
+8. Switch to the application's actual surface.
 
-8. Set the surface.
+   After the actual surface consumer is created, call **OH_VideoDecoder_SetSurface** to redirect the decoded output to the new surface.
 
-    After the actual surface consumer is created, call **OH_VideoDecoder_SetSurface** to redirect the decoded output to the new surface.
+   You can obtain **nativeWindow** in either of the following ways:
+   1. If the decoded output is displayed directly, obtain it from the XComponent. For details, see [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md).
+   2. If OpenGL post-processing is performed after decoding, obtain it from NativeImage. For details, see [NativeImage](../../graphics/native-image-guidelines.md).
 
-    You can obtain NativeWindow in either of the following ways:
-    - If the image is directly displayed after being decoded, obtain NativeWindow from the **XComponent**. For details about the operation, see [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md).
-    - If OpenGL post-processing is performed after decoding, obtain NativeWindow from NativeImage. For details about the operation, see [NativeImage](../../graphics/native-image-guidelines.md).
-
-    ```c++
-
-    ret = OH_VideoDecoder_SetSurface(videoDec, nativeWindow);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    ```
+   ```c++
+   ret = OH_VideoDecoder_SetSurface(videoDec, nativeWindow);
+   if (ret != AV_ERR_OK) {
+       // Handle exceptions.
+   }
+   ```
 
 9. Unregister the callback of NativeImage and destroy the **OH_NativeImage** instance.
-   
+
    After calling **OH_VideoDecoder_Destroy**, call **OH_NativeImage_UnsetOnFrameAvailableListener** to unregister the frame available callback, and then call **OH_NativeImage_Destroy** to destroy the **OH_NativeImage** instance.
+
    ```c++
-   // Cancel the frame-available callback listener.
+   // Unregister the frame available callback.
    ret = OH_NativeImage_UnsetOnFrameAvailableListener(image);
    if (ret != AV_ERR_OK) {
-      // Handle exceptions.
+      // Exception handling.
    }
 
    // Destroy the OH_NativeImage instance.

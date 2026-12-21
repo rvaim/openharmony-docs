@@ -26,7 +26,7 @@ Compared with ArkUI Inspector, HiDumper allows you to obtain fine-grained compon
 
 
    * **hidumper -s**: exports all ability information of the system.
-   * **idumper -s WindowManagerService -a ['-a']**: exports the ability information of the open window. **-a** indicates that the information is printed, and **['-a']** indicates the detailed information to be printed.
+   * **hidumper -s WindowManagerService -a ['-a']**: exports the ability information of the open window. **-a** indicates that the information is printed, and **['-a']** indicates the detailed information to be printed.
    * **WindowName**: name of the open window. **demo0** is the default window name of the sample application.
    * The table below lists the mapping between **WindowName** values and built-in application windows.
    
