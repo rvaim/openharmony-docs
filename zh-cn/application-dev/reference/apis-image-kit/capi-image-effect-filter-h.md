@@ -1042,7 +1042,7 @@ ImageEffect_FilterNames *OH_EffectFilter_LookupFilters(const char *key)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *key | 查询条件，可根据“Default”关键词查询所有的滤镜。 |
+| const char *key | 查询条件，可根据“Format:default”关键词查询所有的滤镜。 |
 
 **返回：**
 
