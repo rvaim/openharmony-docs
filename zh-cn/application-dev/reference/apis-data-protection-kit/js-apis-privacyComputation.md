@@ -13,6 +13,18 @@
 
 **起始版本**：26.0.1
 
+## 使用限制
+
+使用隐私计算的软件实现时，系统优先使用发起端应用的appIdentifier作为密钥派生材料；仅当appIdentifier为空时，使用appId作为兜底材料。
+
+从调用genPrivacyTarget()生成隐私目标，到调用getSearchResult()解密搜索结果，发起端必须保持为同一设备、同一用户下的同一应用实例，且实际使用的应用标识值必须保持不变。不支持以下场景：
+
+- 生成隐私目标时appIdentifier为空，使用appId派生密钥；解密搜索结果时appIdentifier变为非空，派生材料切换为appIdentifier。
+- 生成隐私目标时appIdentifier非空；解密搜索结果时appIdentifier变为空，派生材料切换为appId。
+- 生成隐私目标与解密搜索结果之间，实际使用的appIdentifier发生变化，或在appIdentifier持续为空的情况下appId发生变化。
+
+上述变化将导致无法恢复原密钥，不能保证搜索结果正确。发生变化后，应重新调用genPrivacyTarget()生成隐私目标，由响应端重新执行privacySearch()，再调用getSearchResult()获取结果，不应继续使用变化前生成的隐私目标及其搜索结果。appIdentifier持续非空且值不变时，仅appId发生变化不影响此项密钥派生。
+
 ## 导入模块
 
 ```ts
@@ -151,6 +163,8 @@ genPrivacyTarget(targetElement: TargetElement, privacyProtocol: PrivacyProtocol)
 
 为给定元素生成隐私目标。隐私目标是搜索元素的加密表示，可用于隐私搜索而不泄露原始数据。使用Promise异步回调。
 
+生成隐私目标与解密搜索结果期间，发起端的应用身份必须满足[使用限制](#使用限制)。
+
 <!--PR1><!--PR1End-->
 
 **起始版本**：26.0.1
@@ -277,6 +291,8 @@ async function search(privacyTarget: Uint8Array) {
 getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: PrivacyProtocol): Promise&lt;SearchResult&gt;
 
 根据隐私搜索结果获取最终搜索结果。解密[privacySearch()](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
+
+解密时应使用生成隐私目标时的应用身份，具体要求参见[使用限制](#使用限制)。
 
 <!--PR1><!--PR1End-->
 
