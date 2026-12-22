@@ -58,7 +58,7 @@ createTimer(options: TimerOptions, callback: AsyncCallback&lt;number&gt;): void
 
 > **注意：**
 > 
-> 需与[systemTimer.destroyTimer](#systemtimerdestroytimer)结合使用，否则会造成内存泄漏。
+> 需与[systemTimer.destroyTimer()](#systemtimerdestroytimer)结合使用，否则会造成内存泄漏。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -109,7 +109,7 @@ createTimer(options: TimerOptions): Promise&lt;number&gt;
 
 > **注意：**
 > 
-> 需与[systemTimer.destroyTimer](#systemtimerdestroytimer)结合使用，否则会造成内存泄漏。
+> 需与[systemTimer.destroyTimer()](#systemtimerdestroytimer)结合使用，否则会造成内存泄漏。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -163,7 +163,7 @@ startTimer(timer: number, triggerTime: number, callback: AsyncCallback&lt;void&g
 
 > **注意：**
 >
-> 需与[systemTimer.stopTimer](#systemtimerstoptimer)配合使用，停止已开启的定时器。典型调用顺序：createTimer → startTimer → stopTimer → destroyTimer。
+> 需与[systemTimer.stopTimer()](#systemtimerstoptimer)配合使用，停止已开启的定时器。典型调用顺序：createTimer → startTimer → stopTimer → destroyTimer。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -223,7 +223,7 @@ startTimer(timer: number, triggerTime: number): Promise&lt;void&gt;
 
 > **注意：**
 >
-> 需与[systemTimer.stopTimer](#systemtimerstoptimer)配合使用，停止已开启的定时器。典型调用顺序：createTimer → startTimer → stopTimer → destroyTimer。
+> 需与[systemTimer.stopTimer()](#systemtimerstoptimer)配合使用，停止已开启的定时器。典型调用顺序：createTimer → startTimer → stopTimer → destroyTimer。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -282,7 +282,7 @@ try {
 
 stopTimer(timer: number, callback: AsyncCallback&lt;void&gt;): void
 
-该方法停止定时器，使用callback进行异步回调。需与[systemTimer.startTimer](#systemtimerstarttimer)配合使用，用于停止已开启的定时器。停止定时器后可调用[systemTimer.destroyTimer](#systemtimerdestroytimer)销毁定时器释放资源。
+该方法停止定时器，使用callback进行异步回调。需与[systemTimer.startTimer()](#systemtimerstarttimer)配合使用，用于停止已开启的定时器。停止定时器后可调用[systemTimer.destroyTimer()](#systemtimerdestroytimer)销毁定时器释放资源。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -338,7 +338,7 @@ try {
 
 stopTimer(timer: number): Promise&lt;void&gt;
 
-此方法用于停止定时器，使用Promise异步回调。需与[systemTimer.startTimer](#systemtimerstarttimer)配合使用，用于停止已开启的定时器。停止定时器后可调用[systemTimer.destroyTimer](#systemtimerdestroytimer)销毁定时器释放资源。
+此方法用于停止定时器，使用Promise异步回调。需与[systemTimer.startTimer()](#systemtimerstarttimer)配合使用，用于停止已开启的定时器。停止定时器后可调用[systemTimer.destroyTimer()](#systemtimerdestroytimer)销毁定时器释放资源。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -401,7 +401,7 @@ destroyTimer(timer: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **注意：**
 >
-> 需与[systemTimer.createTimer](#systemtimercreatetimer)配合使用，用于销毁通过createTimer创建的定时器，避免内存泄漏。建议先调用[systemTimer.stopTimer](#systemtimerstoptimer)停止定时器后再销毁。
+> 需与[systemTimer.createTimer()](#systemtimercreatetimer)配合使用，用于销毁通过createTimer创建的定时器，避免内存泄漏。建议先调用[systemTimer.stopTimer()](#systemtimerstoptimer)停止定时器后再销毁。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -458,7 +458,7 @@ try {
 
 destroyTimer(timer: number): Promise&lt;void&gt;
 
-销毁定时器，使用Promise进行异步回调。需与[systemTimer.createTimer](#systemtimercreatetimer)配合使用，用于销毁通过createTimer创建的定时器，避免内存泄漏。建议先调用[systemTimer.stopTimer](#systemtimerstoptimer)停止定时器后再销毁。
+销毁定时器，使用Promise进行异步回调。需与[systemTimer.createTimer()](#systemtimercreatetimer)配合使用，用于销毁通过createTimer创建的定时器，避免内存泄漏。建议先调用[systemTimer.stopTimer()](#systemtimerstoptimer)停止定时器后再销毁。
 
 **系统能力：** SystemCapability.MiscServices.Time
 
