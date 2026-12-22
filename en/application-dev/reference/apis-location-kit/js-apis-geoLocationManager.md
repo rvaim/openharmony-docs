@@ -5,7 +5,7 @@
 <!--Designer: @liu-binjun-->
 <!--Tester: @mhy123456789-->
 <!--Adviser: @RayShih-->
-<!-- md-trans-meta sourceCommit=7c704f58aa1ad7c5eefeca9c5454849c7eb52634 translatedAt=2026-11-16T01:18:53.383Z pushedAt=2026-11-20T07:28:24.978Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7c704f58aa1ad7c5eefeca9c5454849c7eb52634 translatedAt=2026-11-16T01:18:53.383Z pushedAt=2026-12-22T08:58:13.265Z nl=1 -->
 
 The **geoLocationManager** module provides basic location services such as Global Navigation Satellite System (GNSS)-based positioning, network positioning (for example, base station positioning or WLAN/Bluetooth positioning), geofencing, as well as geocoding and reverse geocoding.
 
@@ -3733,7 +3733,7 @@ Starts a Bluetooth scan to search for the specified Bluetooth devices. The Bluet
 
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
-**System capability:** ohos.permission.APPROXIMATELY_LOCATION
+**Required permissions:**  ohos.permission.APPROXIMATELY_LOCATION
 
 **System capability:** SystemCapability.Location.Location.Core
 
