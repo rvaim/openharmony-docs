@@ -159,7 +159,46 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-2. 调用OH_VideoDecoder_Configure()配置解码器。
+2. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
+
+   从API版本26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
+
+   <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
+
+   ```c++
+   // 资源回收回调OH_AVCodecOnReclaim实现，系统回收实例时触发。
+   // 回调中请勿执行耗时操作，建议仅设置标志并尽快返回，由业务线程完成停流、销毁和重建。
+   void SampleCallback::OnReclaim(OH_AVCodec *codec, void *userData)
+   {
+       (void)codec;
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+       if (codecUserData->isDestroyed.load() || codecUserData->isReclaimed.exchange(true)) {
+           return;
+       }
+       codecUserData->SignalError();
+   }
+   ```
+
+   <!-- @[decoder_set_reclaimcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
+
+   ```c++
+   // 注册资源回收回调，必须在Prepare之前调用。
+   int32_t VideoDecoder::SetReclaimCallback(CodecUserData *codecUserData)
+   {
+       const int32_t ret = OH_VideoDecoder_RegisterReclaimCallback(decoder_, SampleCallback::OnReclaim, codecUserData);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "Register decoder reclaim callback failed, ret: %{public}d", ret);
+       AVCODEC_SAMPLE_LOGI("Video decoder reclaim callback registered");
+       return AV_ERR_OK;
+   }
+   ```
+
+   > **说明：**
+   >
+   > - 注册成功后不可重复注册；调用OH_VideoDecoder_Reset成功后，可重新注册。
+   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调用OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
+   > - 如需继续解码，请重新创建解码器实例，并重新执行配置、注册回调、启动等流程。
+
+3. 调用OH_VideoDecoder_Configure()配置解码器。
 
    - 详细可配置选项的说明请参考[媒体数据键值对](../../reference/apis-avcodec-kit/capi-codecbase.md#媒体数据键值对)。
    - 参数校验规则请参考[OH_VideoDecoder_Configure()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_configure)。
@@ -205,7 +244,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    > 1. 要使能视频解码同步模式，必须将OH_MD_KEY_ENABLE_SYNC_MODE配置为1。
    > 2. 同步模式在调用OH_VideoDecoder_Configure()接口前不能调用OH_VideoDecoder_RegisterCallback()接口，否则为异步模式。
 
-3. 设置surface。
+4. 设置surface。
 
    示例中的变量说明如下：
 
@@ -228,7 +267,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-4. 调用OH_VideoDecoder_Prepare()解码器就绪。
+5. 调用OH_VideoDecoder_Prepare()解码器就绪。
 
    该接口将在解码器运行前进行一些数据的准备工作。
 
@@ -246,7 +285,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-5. 调用OH_VideoDecoder_Start()启动解码器。
+6. 调用OH_VideoDecoder_Start()启动解码器。
 
    <!-- @[decoder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -261,7 +300,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-6. 获取可用buffer并写入码流至解码器。
+7. 获取可用buffer并写入码流至解码器。
 
    - 调用[OH_VideoDecoder_QueryInputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_queryinputbuffer)接口获取下一个可用的输入缓冲区（buffer）的索引（bufferIndex）。
    - 根据获取的索引（bufferIndex），调用[OH_VideoDecoder_GetInputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getinputbuffer)接口获取对应的缓冲区（buffer）实例。
@@ -360,7 +399,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-7. 获取可用buffer显示并释放解码帧。
+8. 获取可用buffer显示并释放解码帧。
 
    - 调用[OH_VideoDecoder_QueryOutputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_queryoutputbuffer)接口获取下一个可用的输出缓冲区（buffer）的索引（bufferIndex）。
    - 根据获取的索引（bufferIndex），调用[OH_VideoDecoder_GetOutputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getoutputbuffer)接口获取对应的缓冲区（buffer）实例。
@@ -498,7 +537,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-8. （可选）调用OH_VideoDecoder_Flush()刷新解码器。
+9. （可选）调用OH_VideoDecoder_Flush()刷新解码器。
 
    调用OH_VideoDecoder_Flush()接口后，解码器仍处于运行态，但会清除解码器中缓存的输入和输出数据及参数集（如H.264格式的PPS/SPS）。此时需要调用OH_VideoDecoder_Start()接口重新开始解码，并重新推送视频帧PPS/SPS数据。
 
@@ -514,9 +553,9 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-   若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤5启动解码器，[Surface模式](#surface模式)-步骤6重新推送视频帧PPS/SPS数据。
+   若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤6启动解码器，[Surface模式](#surface模式)-步骤7重新推送视频帧PPS/SPS数据。
 
-9. （可选）调用OH_VideoDecoder_Reset()重置解码器。
+10. （可选）调用OH_VideoDecoder_Reset()重置解码器。
 
    调用OH_VideoDecoder_Reset()接口后，解码器回到初始化的状态，需要调用接口[OH_VideoDecoder_Configure()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_configure)、[OH_VideoDecoder_SetSurface()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_setsurface)和[OH_VideoDecoder_Prepare()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_prepare)重新配置。
 
@@ -534,13 +573,13 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-   若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤2至5配置并启动解码器。
+   若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤3至6配置并启动解码器。
 
    > **注意：**
    >
    > 解码器回到初始化的状态，调用OH_VideoDecoder_Configure()接口重新配置解码器参数时，同步模式需要重新配置OH_MD_KEY_ENABLE_SYNC_MODE为1，否则为异步模式。
 
-10. （可选）调用OH_VideoDecoder_Stop()停止解码器。
+11. （可选）调用OH_VideoDecoder_Stop()停止解码器。
 
     调用OH_VideoDecoder_Stop()后，解码器保留解码实例，释放输入输出buffer。开发者可以直接调用OH_VideoDecoder_Start()接口继续解码，首帧需要携带参数集如PPS/SPS数据，且从IDR帧开始送入。
 
@@ -557,9 +596,9 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤5启动解码器。
+    若需重新开始解码，可参考上述[Surface模式](#surface模式)-步骤6启动解码器。
 
-11. 调用OH_VideoDecoder_Destroy()销毁解码器实例，释放资源。
+12. 调用OH_VideoDecoder_Destroy()销毁解码器实例，释放资源。
 
     <!-- @[player_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/core/PlayerRelease.cpp)-->
 
@@ -628,7 +667,46 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-2. 调用OH_VideoDecoder_Configure()配置解码器。
+2. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
+
+   从API版本26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
+
+   <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
+
+   ```c++
+   // 资源回收回调OH_AVCodecOnReclaim实现，系统回收实例时触发。
+   // 回调中请勿执行耗时操作，建议仅设置标志并尽快返回，由业务线程完成停流、销毁和重建。
+   void SampleCallback::OnReclaim(OH_AVCodec *codec, void *userData)
+   {
+       (void)codec;
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+       if (codecUserData->isDestroyed.load() || codecUserData->isReclaimed.exchange(true)) {
+           return;
+       }
+       codecUserData->SignalError();
+   }
+   ```
+
+   <!-- @[decoder_set_reclaimcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
+
+   ```c++
+   // 注册资源回收回调，必须在Prepare之前调用。
+   int32_t VideoDecoder::SetReclaimCallback(CodecUserData *codecUserData)
+   {
+       const int32_t ret = OH_VideoDecoder_RegisterReclaimCallback(decoder_, SampleCallback::OnReclaim, codecUserData);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "Register decoder reclaim callback failed, ret: %{public}d", ret);
+       AVCODEC_SAMPLE_LOGI("Video decoder reclaim callback registered");
+       return AV_ERR_OK;
+   }
+   ```
+
+   > **说明：**
+   >
+   > - 注册成功后不可重复注册；调用OH_VideoDecoder_Reset成功后，可重新注册。
+   > - 收到OnReclaim()回调或返回AV_ERR_RECLAIM错误码，均表明实例已被回收。开发者需调用OH_VideoDecoder_Destroy()接口销毁解码器，除该接口外，对该解码器的其余接口调用均返回AV_ERR_RECLAIM。之前通过回调获取到的OH_AVBuffer不可继续使用或操作（相关资源在回调上报0.5s后会相继回收）。
+   > - 如需继续解码，请重新创建解码器实例，并重新执行配置、注册回调、启动等流程。
+
+3. 调用OH_VideoDecoder_Configure()配置解码器。
 
    与Surface模式相同，此处不再赘述。
 
@@ -670,7 +748,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    > 1. 要使能视频解码同步模式，必须将OH_MD_KEY_ENABLE_SYNC_MODE配置为1。
    > 2. 同步模式在调用OH_VideoDecoder_Configure()接口前不能调用OH_VideoDecoder_RegisterCallback()接口，否则为异步模式。
 
-3. 调用OH_VideoDecoder_Prepare()解码器就绪。
+4. 调用OH_VideoDecoder_Prepare()解码器就绪。
 
    该接口将在解码器运行前进行一些数据的准备工作。
 
@@ -688,7 +766,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-4. 调用OH_VideoDecoder_Start()启动解码器。
+5. 调用OH_VideoDecoder_Start()启动解码器。
 
    <!-- @[decoder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
 
@@ -703,7 +781,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-5. 获取可用buffer并写入码流至解码器。
+6. 获取可用buffer并写入码流至解码器。
 
    - 调用[OH_VideoDecoder_QueryInputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_queryinputbuffer)接口获取下一个可用的输入缓冲区（buffer）的索引（bufferIndex）。
    - 根据获取的索引（bufferIndex），调用[OH_VideoDecoder_GetInputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getinputbuffer)接口获取对应的缓冲区（buffer）实例。
@@ -799,7 +877,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-6. 获取可用buffer并释放解码帧。
+7. 获取可用buffer并释放解码帧。
 
    - 调用[OH_VideoDecoder_QueryOutputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_queryoutputbuffer)接口获取下一个可用的输出缓冲区（buffer）的索引（bufferIndex）。
    - 根据获取的索引（bufferIndex），调用[OH_VideoDecoder_GetOutputBuffer()](../../reference/apis-avcodec-kit/capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getoutputbuffer)接口获取对应的缓冲区（buffer）实例。
@@ -910,4 +988,4 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-后续流程（包括刷新、重置、停止和销毁解码器）与Surface模式基本一致，请参考[Surface模式](#surface模式)的步骤8-11。
+后续流程（包括刷新、重置、停止和销毁解码器）与Surface模式基本一致，请参考[Surface模式](#surface模式)的步骤9-12。

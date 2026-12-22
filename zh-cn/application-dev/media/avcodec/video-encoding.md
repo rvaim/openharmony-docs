@@ -1034,13 +1034,13 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
    }
    ```
 
-   **编码输入图像的跨距对齐处理**
+   **编码输入图像的跨距对齐处理：**
 
    向编码器输入图像buffer前，开发者需要把图像数据按跨距对齐规则拷贝到编码回调提供的AVBuffer中，防止编码后画面花屏。
 
    图像内存里存在对齐产生的填充占位（padding）区域，跨距对齐处理就是正确剔除/跳过该冗余区域。不同像素格式的内存排布规则不一样，开发者需要根据当前图像格式单独适配。
 
-   以NV12图像为例，结合示意图讲解跨距偏移实现方式，width、height、wStride、hStride图像排布参考下图，详细参数说明请参考文档[创建视频解码器和NativeWindow初始化并行](parallel-decoding-nativeWindow.md)。
+   以NV12图像为例，结合示意图讲解跨距偏移实现方式。width、height、wStride、hStride图像排布参考下图，详细参数说明请参考文档[创建视频解码器和NativeWindow初始化并行](parallel-decoding-nativeWindow.md)。
 
    - OH_MD_KEY_WIDTH表示width；
    - OH_MD_KEY_HEIGHT表示height；

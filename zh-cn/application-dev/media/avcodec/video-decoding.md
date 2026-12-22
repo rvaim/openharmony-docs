@@ -425,7 +425,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 5. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
 
-   从API 26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
+   从API版本26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
 
    <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
 
@@ -1132,7 +1132,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 5. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
 
-   从API 26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
+   从API版本26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
 
    <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
 
@@ -1420,7 +1420,7 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     }
     ```
 
-    **解码输出图像的跨距对齐处理**
+    **解码输出图像的跨距对齐处理：**
 
     解码器输出的视频帧buffer为适配内存对齐规则，会自动填充冗余数据。为防止播放花屏，在保存、处理解码输出帧时，必须使用图像的有效宽高、跨距以及像素格式进行处理，保证图像数据解析正确。
 
