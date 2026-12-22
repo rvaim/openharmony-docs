@@ -84,7 +84,7 @@ public switchToDetachedPanel(): void {
     this.mPanel.updatePanelRectSync(inputMethodEngine.PanelFlag.FLAG_DETACHED, panelRect);
     this.mPanelWidth = dis.width;
     this.mPanelHeight = dis.width > dis.height ? landHeight : detachedHeight;
-    this.addLog(`switchToDetachedPanel success, width = ${dis.width}, height = ${detachedHeight}`);
+    this.addLog(`switchToDetachedPanel success, width = ${this.mPanelWidth}, height = ${this.mPanelHeight}`);
   } catch (err) {
     let error = err as BusinessError;
     this.addLog(`switchToDetachedPanel catch error: ${error.code} ${error.message}`);
