@@ -33,6 +33,86 @@
 | closeButtonMaterial | [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) | 否 | 是 | 关闭按钮的系统材质效果。<br>默认值：undefined，表示不设置系统材质。<br>从API版本26.0.1开始，当该属性未设置时，使用半模态的[systemMaterial](ts-universal-attributes-sheet-transition.md#sheetoptions)接口设置材质会赋予关闭按钮一种系统内置的材质效果。<br>通过该接口设置的材质效果会覆盖由半模态的systemMaterial接口带来的关闭按钮的内置材质效果。<br>**说明：**<br>全屏模态样式（CONTENT_COVER）下不支持关闭按钮系统材质，该属性设置无效。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。|
 | titleBarVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 标题栏内容的提亮压暗模式，通过对标题栏内容与背景进行混合，在通透材质背景下兼顾内容可读性与背景融合效果，具体效果由VibrancyMode的取值决定。<br>该模式作用于主标题、副标题和关闭按钮，其中主标题、副标题仅对[SheetTitleOptions](./ts-universal-attributes-sheet-transition.md#sheettitleoptions11)形式的系统标题生效，对[CustomBuilder](ts-types.md#custombuilder8)自定义标题不生效。<br>该属性仅对高算力和中算力设备生效，设备算力等级可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取。<br>默认值：undefined，表示不启用该效果。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。|
 
+**示例：**
+
+该示例通过titleBarVibrancyMode属性设置半模态标题栏内容的提亮压暗模式，配合systemMaterial通透材质背景，使标题栏内容与背景混合，兼顾可读性与背景融合效果。点击半模态内按钮可按AUTO、BRIGHTEN、DARKEN、DISABLED循环切换模式，观察主标题、副标题和关闭按钮的提亮压暗效果。请在高算力或中算力设备上运行。
+
+从API版本26.1.0开始，[SheetOptions](#sheetoptions)新增titleBarVibrancyMode属性。
+
+```ts
+// xxx.ets
+import { uiMaterial } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct SheetTitleBarVibrancyExample {
+  @State isShow: boolean = false;
+  @State vibrancyMode: VibrancyMode | undefined = VibrancyMode.AUTO;
+
+  private getModeName(mode: VibrancyMode | undefined): string {
+    if (mode === VibrancyMode.BRIGHTEN) {
+      return 'BRIGHTEN';
+    }
+    if (mode === VibrancyMode.DARKEN) {
+      return 'DARKEN';
+    }
+    if (mode === VibrancyMode.AUTO) {
+      return 'AUTO';
+    }
+    return 'DISABLED';
+  }
+
+  private nextMode(): void {
+    if (this.vibrancyMode === VibrancyMode.AUTO) {
+      this.vibrancyMode = VibrancyMode.BRIGHTEN;
+    } else if (this.vibrancyMode === VibrancyMode.BRIGHTEN) {
+      this.vibrancyMode = VibrancyMode.DARKEN;
+    } else if (this.vibrancyMode === VibrancyMode.DARKEN) {
+      this.vibrancyMode = VibrancyMode.DISABLED;
+    } else {
+      this.vibrancyMode = VibrancyMode.AUTO;
+    }
+  }
+
+  @Builder
+  myBuilder() {
+    Column() {
+      Button(`切换提亮压暗模式（当前: ${this.getModeName(this.vibrancyMode)}）`)
+        .onClick(() => {
+          this.nextMode();
+        })
+        .fontSize(16)
+        .margin(20)
+    }
+    .width('100%')
+  }
+
+  build() {
+    Stack() {
+      Column() {
+        Button('拉起半模态')
+          .onClick(() => {
+            this.isShow = true;
+          })
+          .fontSize(20)
+          .margin(10)
+          .bindSheet($$this.isShow, this.myBuilder(), {
+            height: SheetSize.MEDIUM,
+            title: { title: '标题', subtitle: '副标题' },
+            systemMaterial: new uiMaterial.ImmersiveMaterial({
+              style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+            }),
+            titleBarVibrancyMode: this.vibrancyMode,
+          })
+      }
+      .justifyContent(FlexAlign.Center)
+      .width('100%')
+      .height('100%')
+    }
+  }
+}
+```
+
 ## BlurSnapshotOptions
 
 模糊快照优化选项。设置该对象后，将开启模糊优化。
@@ -387,83 +467,3 @@ struct SheetTitleBarBlurExample {
 ```
 
 ![zh-cn_sheet](figures/sheet12-blur.gif)
-
-### 示例5（半模态设置标题栏提亮压暗）
-
-该示例通过titleBarVibrancyMode属性设置半模态标题栏内容的提亮压暗模式，配合systemMaterial通透材质背景，使标题栏内容与背景混合，兼顾可读性与背景融合效果。点击半模态内按钮可按AUTO、BRIGHTEN、DARKEN、DISABLED循环切换模式，观察标题、副标题和关闭按钮的效果变化。请在高算力或中算力设备上运行。
-
-从API版本26.1.0开始，[SheetOptions](#sheetoptions)新增titleBarVibrancyMode属性。
-
-```ts
-// xxx.ets
-import { uiMaterial } from '@kit.ArkUI';
-
-@Entry
-@Component
-struct SheetTitleBarVibrancyExample {
-  @State isShow: boolean = false;
-  @State vibrancyMode: VibrancyMode | undefined = VibrancyMode.AUTO;
-
-  private getModeName(mode: VibrancyMode | undefined): string {
-    if (mode === VibrancyMode.BRIGHTEN) {
-      return 'BRIGHTEN';
-    }
-    if (mode === VibrancyMode.DARKEN) {
-      return 'DARKEN';
-    }
-    if (mode === VibrancyMode.AUTO) {
-      return 'AUTO';
-    }
-    return 'DISABLED';
-  }
-
-  private nextMode(): void {
-    if (this.vibrancyMode === VibrancyMode.AUTO) {
-      this.vibrancyMode = VibrancyMode.BRIGHTEN;
-    } else if (this.vibrancyMode === VibrancyMode.BRIGHTEN) {
-      this.vibrancyMode = VibrancyMode.DARKEN;
-    } else if (this.vibrancyMode === VibrancyMode.DARKEN) {
-      this.vibrancyMode = VibrancyMode.DISABLED;
-    } else {
-      this.vibrancyMode = VibrancyMode.AUTO;
-    }
-  }
-
-  @Builder
-  myBuilder() {
-    Column() {
-      Button(`切换提亮压暗模式（当前: ${this.getModeName(this.vibrancyMode)}）`)
-        .onClick(() => {
-          this.nextMode();
-        })
-        .fontSize(16)
-        .margin(20)
-    }
-    .width('100%')
-  }
-
-  build() {
-    Stack() {
-      Column() {
-        Button('拉起半模态')
-          .onClick(() => {
-            this.isShow = true;
-          })
-          .fontSize(20)
-          .margin(10)
-          .bindSheet($$this.isShow, this.myBuilder(), {
-            height: SheetSize.MEDIUM,
-            title: { title: '标题', subtitle: '副标题' },
-            systemMaterial: new uiMaterial.ImmersiveMaterial({
-              style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
-            }),
-            titleBarVibrancyMode: this.vibrancyMode,
-          })
-      }
-      .justifyContent(FlexAlign.Center)
-      .width('100%')
-      .height('100%')
-    }
-  }
-}
-```
