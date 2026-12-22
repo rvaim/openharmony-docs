@@ -10,7 +10,7 @@
 
 从API version 21开始，当Image组件的[supportSvg2](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#supportsvg221)属性设置为true时，将启用SVG标签解析能力增强功能，该增强功能主要包含SVG1.1规范中的以下功能。
 
-- 易用性提升：SVG图源颜色默认解析格式从#ARGB变更为符合SVG标准规范的#RGBA；引用的URL类型进行严格校验；Image组件的[colorFilter](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#colorfilter9)属性对整个SVG图源生效；Image组件的[fillColor](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#fillcolor20)属性不对SVG图源中fill = 'none'的元素填充颜色。
+- 易用性提升：SVG图源颜色默认解析格式从#ARGB变更为符合SVG标准规范的#RGBA；引用的国际化资源标识（IRI）类型进行严格校验；Image组件的[colorFilter](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#colorfilter9)属性对整个SVG图源生效；Image组件的[fillColor](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#fillcolor20)属性不对SVG图源中fill = 'none'的元素填充颜色。
 
 - 仿射变换能力扩展：支持变换全局中心点可配置；支持rotate旋转的局部中心点；支持矩阵(matrix)转换方式；支持非法值的校验；裁剪路径内支持仿射变换操作；组合场景支持仿射变换操作。
 
@@ -44,7 +44,7 @@ SVG图源颜色默认解析格式从#ARGB变更为符合SVG标准规范的#RGBA�
 
 >**说明：**
 >
->SVG图片最终显示效果受Image组件的objectFit参数值影响，为了确保SVG图形完整且正确的显示，文档中用例图片都配置了objectFit(ImageFit.Contain)，开发者需要根据实际显示效果正确配置[objectFit](../reference/apis-media-library-kit/ohos-multimedia-movingphotoview.md#objectfit)参数。
+>SVG图片最终显示效果受Image组件的objectFit参数值影响，为了确保SVG图形完整且正确的显示，文档中用例图片都配置了objectFit(ImageFit.Contain)，开发者需要根据实际显示效果正确配置[objectFit](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#objectfit)参数。
 
 SVG图源属性设置8位十六进制格式的颜色时，示例图源和效果如下：
 

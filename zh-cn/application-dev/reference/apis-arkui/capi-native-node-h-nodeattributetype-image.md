@@ -289,12 +289,11 @@ NODE_IMAGE_RESIZABLE = 4011
 ```
 
 设置图像拉伸时，可调整大小的图像选项。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
@@ -304,7 +303,7 @@ NODE_IMAGE_RESIZABLE = 4011
 | .value[3].f32 | 图片下部拉伸时，保持不变距离。单位vp。与NODE_IMAGE_ANTIALIASED一起使用时，NODE_IMAGE_ANTIALIASED属性设置不生效。 |
 | .object | 参数类型为[OH_Drawing_Lattice](../apis-arkgraphics2d/capi-drawing-oh-drawing-lattice.md)。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -322,18 +321,17 @@ NODE_IMAGE_SYNC_LOAD = 4012
 
 图源同步加载属性，支持属性设置，属性重置，属性获取接口。<br>
 [NODE_IMAGE_ALT](#node_image_alt)占位图始终为异步加载，syncLoad对其不生效。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 20
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | .value[0].i32 | 表示是否同步，默认值：false。false表示异步加载图片，true表示同步加载图片。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -371,18 +369,17 @@ NODE_IMAGE_IMAGE_MATRIX = 4014
 ```
 
 设置图片的变换矩阵属性。支持属性设置，属性重置和属性获取接口。支持使用浮点数实现仿射图像变换。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 21
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | .value[0...15].f32 | 4x4矩阵通过长度为16的浮点数数组来表示。当参数个数小于16，属性设置失败并返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)函数参数异常；当参数个数大于16，只取前16个数据。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -418,18 +415,17 @@ NODE_IMAGE_COPY_OPTION = 4016
 ```
 
 设置图片是否可复制。当该属性设置为非ARKUI_COPY_OPTIONS_NONE时，支持使用长按、鼠标右击、快捷组合键'CTRL+C'等方式进行复制。SVG图片不支持复制。当组件的参数类型为[AnimatedDrawableDescriptor()](js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。支持属性设置，属性重置和属性获取接口。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 21
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | .value[0].i32 | 图片是否可复制，取值为[ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions)枚举，默认值为ARKUI_COPY_OPTIONS_NONE。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -511,18 +507,17 @@ NODE_IMAGE_ORIENTATION = 4020
 ```
 
 设置图像内容的显示方向。支持属性设置，属性重置和属性获取接口。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 21
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | .value[0].i32 | 期望的图像内容显示方向[ArkUI_ImageRotateOrientation](capi-image-h.md#arkui_imagerotateorientation)，默认值为ARKUI_ORIENTATION_UP。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -631,18 +626,17 @@ NODE_IMAGE_ANTIALIASED = 4025
 ```
 
 支持设置位图图片边缘抗锯齿的配置，支持属性设置，属性重置，属性获取接口。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 23
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | .value[0].i32 | 表示是否开启位图图片边缘抗锯齿，默认值：false。false表示不开启抗锯齿，true表示开启抗锯齿。与NODE_IMAGE_RESIZABLE一起使用时，该属性不生效。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -818,18 +812,17 @@ NODE_IMAGE_ANIMATOR_INTERPOLATION = 19007
 ```
 
 设置帧动画中帧图片缩放时的插值效果。支持属性设置，属性重置和属性获取接口。<br>
-作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 26.0.1
 
 
-**参数：**
+**属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | .value[0].i32 | 帧图片缩放时的插值效果，参数类型为[ArkUI_ImageInterpolation](capi-image-h.md#arkui_imageinterpolation)，默认值为ARKUI_IMAGE_INTERPOLATION_LOW。 |
 
-**返回：**
+**属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：**
 
 | 类型 | 说明 |
 | -- | -- |

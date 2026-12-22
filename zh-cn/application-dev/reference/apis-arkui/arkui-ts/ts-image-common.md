@@ -102,7 +102,7 @@ constructor()
 
 getImageAnalyzerSupportTypes(): ImageAnalyzerType[]
 
-获取此控制器已绑定组件所支持的AI分析类型。调用前，需先通过Image、ImageAnimator等组件的aiController属性将此控制器绑定到组件；未绑定到组件时，返回空数组。
+获取此控制器已绑定组件所支持的AI分析类型。调用前，需先通过Image组件的[ImageAIOptions](ts-image-common.md#imageaioptions12)参数（aiController字段）将此控制器绑定到组件；未绑定到组件时，返回空数组。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
