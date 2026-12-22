@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "介绍如何通过OH_JSVM_GetVersion获取当前运行时支持的最高JSVM API版本号，并使用OH_JSVM_GetVMInfo查询虚拟机引擎、版本等基础信息。"
+description: "介绍如何通过OH_JSVM_GetVersion()获取当前运行时支持的最高JSVM API版本号，并使用OH_JSVM_GetVMInfo()查询虚拟机引擎、版本等基础信息。"
 keywords: [OH_JSVM_GetVersion, OH_JSVM_GetVMInfo, 版本号, API版本, 虚拟机信息, JSVM_VMInfo, 版本查询]
 doctype: guide
 status: active
@@ -29,7 +29,7 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-### OH_JSVM_GetVersion && OH_JSVM_GetVMInfo
+### OH_JSVM_GetVersion() && OH_JSVM_GetVMInfo()
 
 获取当前环境支持的JSVM API的最高版本号和当前虚拟机的信息。
 

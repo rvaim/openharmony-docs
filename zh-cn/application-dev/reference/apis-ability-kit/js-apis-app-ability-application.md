@@ -32,7 +32,7 @@ import { application } from '@kit.AbilityKit';
 | TYPE_CREATE_PROCESS          | 1   |    进程最终预加载到进程创建完成阶段。      |
 | TYPE_CREATE_ABILITY_STAGE    | 2   |     进程最终预加载到[AbilityStage](./js-apis-app-ability-abilityStage.md)创建完成阶段。   |
 | TYPE_CREATE_WINDOW_STAGE     | 3   |    进程最终预加载到[WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md)创建完成阶段。           |
-| TYPE_CREATE_BACKGROUND_ABILITY <sup>23+</sup>          | 4   |    进程最终预加载到[onBackground](./js-apis-app-ability-uiAbility.md#onbackground)执行完成阶段。      |
+| TYPE_CREATE_BACKGROUND_ABILITY <sup>23+</sup>          | 4   |    进程最终预加载到[onBackground()](./js-apis-app-ability-uiAbility.md#onbackground)执行完成阶段。      |
 
 ## application.createModuleContext
 
@@ -245,7 +245,7 @@ promoteCurrentToCandidateMasterProcess(insertToHead: boolean): Promise\<void>
 
 当[主控进程](../../application-models/ability-terminology.md#masterprocess主控进程)销毁后，再次启动配置了isolationProcess为true的UIAbility/UIExtensionAbility组件时，系统会根据是否存在备选主控进程执行相应操作。
 
-- 如果存在备选主控进程，系统会将备选主控进程链表首节点的进程设置为主控进程，触发[onNewProcessRequest](js-apis-app-ability-abilityStage.md#onnewprocessrequest11)回调。
+- 如果存在备选主控进程，系统会将备选主控进程链表首节点的进程设置为主控进程，触发[onNewProcessRequest()](js-apis-app-ability-abilityStage.md#onnewprocessrequest11)回调。
 - 如果不存在备选主控进程，系统会根据组件类型执行相应的操作。
   - 对于UIAbility组件，系统将创建新的空进程作为主控进程。
   - 对于UIExtensionAbility组件，系统会优先复用已有的UIExtensionAbility进程作为新的主控进程，无可用进程时则创建新的空进程作为主控进程。
@@ -422,7 +422,7 @@ getAppPreloadType(): AppPreloadType
 
 > **说明：**
 >
-> - 只有在进程首次执行[AbilityStage.onCreate](js-apis-app-ability-abilityStage.md#oncreate)完成之前调用该接口，才可以返回真实的预加载类型。
+> - 只有在进程首次执行[AbilityStage.onCreate()](js-apis-app-ability-abilityStage.md#oncreate)完成之前调用该接口，才可以返回真实的预加载类型。
 > - AbilityStage创建完成后，应用的预加载数据将被清除，调用该接口将返回UNSPECIFIED，无法获取到真实的预加载类型。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core

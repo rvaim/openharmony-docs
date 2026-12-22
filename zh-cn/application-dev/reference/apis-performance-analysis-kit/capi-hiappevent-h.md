@@ -948,7 +948,7 @@ int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher* watcher, uint32_t eventNum
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 0：接口调用成功；-5：watcher入参空指针；-6：还未调用OH_HiAppEvent_AddWatcher，操作顺序有误。 |
+| int | 0：接口调用成功；-5：watcher入参空指针；-6：还未调用OH_HiAppEvent_AddWatcher，操作顺序有误；-100：系统调用异常。 |
 
 ### OH_HiAppEvent_AddWatcher()
 

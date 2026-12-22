@@ -31,7 +31,7 @@ upload(options: UploadRequestOptions): void
 
 > **说明：**
 >
-> 从API version 3开始支持，从API version 9开始废弃。建议使用[request.uploadFile](js-apis-request.md#requestuploadfile9)替代。
+> 从API version 3开始支持，从API version 9开始废弃。建议使用[request.uploadFile()](js-apis-request.md#requestuploadfile9)替代。
 
 **参数：**
 

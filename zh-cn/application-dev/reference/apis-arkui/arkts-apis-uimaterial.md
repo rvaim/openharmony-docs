@@ -275,7 +275,7 @@ isImmersiveMaterialSupported(): boolean
 | applyShadow   | boolean                                   | 否 | 是   | 是否添加材质的阴影效果。<br>当该参数为true时，材质中的阴影效果固定生效，优先于[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)通用属性。当该参数为false时，shadow通用属性生效，材质的阴影效果不生效。<br>**说明**：该参数对支持沉浸式材质的所有档位的算力设备的显示效果生效。<br>默认值：true<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 | interactive   | boolean                                   | 否 | 是   | 是否启用交互形变效果。交互形变效果是指组件在用户交互时产生形变的视觉反馈效果。<br>当该参数为true时，启用交互形变效果。当该参数为false时，不启用交互形变效果。<br>**说明**：该参数对支持沉浸式材质的所有档位的算力设备的显示效果生效。<br>默认值：false<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 | lightEffect   | [LightEffectOptions](#lighteffectoptions) \| null                                   | 否 | 是   | 光感交互反馈效果参数。传入LightEffectOptions对象时启用光感交互反馈；传入null时显式禁用光感交互反馈效果；不传入时默认为undefined，取决于组件是否默认有交互光感效果。<br>**说明**：该参数仅对支持沉浸式材质的高算力和中算力设备的显示效果生效。<br>默认值：undefined，跟随组件的默认效果。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
-| colorMode   | [ThemeColorMode](arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明)                                   | 否 | 是   | 材质深浅色模式。设置为非ThemeColorMode.SYSTEM的值时，材质深浅色不再随主题切换而变化，优先级高于[WithTheme](arkui-ts/ts-container-with-theme.md)、colorInvert和系统深浅色主题，此时colorInvert不生效。<br>仅影响材质效果，子组件及其他属性不受影响。<br>默认值：ThemeColorMode.SYSTEM，不指定材质深浅色效果，材质按原有规则跟随colorInvert、WithTheme和系统深浅色主题。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| colorMode   | [ThemeColorMode](arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明)                                   | 否 | 是   | 材质深浅色模式。设置为非ThemeColorMode.SYSTEM的值时，材质深浅色不再随主题切换而变化，优先级高于[WithTheme](arkui-ts/ts-container-with-theme.md)、colorInvert和系统深浅色主题，此时colorInvert不生效。<br>仅影响材质效果，子组件及其他属性不受影响。<br>[CalendarPickerDialog](arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](arkui-ts/ts-methods-datepicker-dialog.md)、[TimePickerDialog](arkui-ts/ts-methods-timepicker-dialog.md)、[TextPickerDialog](arkui-ts/ts-methods-textpicker-dialog.md)等系统弹窗不支持[WithTheme](arkui-ts/ts-container-with-theme.md)调整深浅色，弹窗内容文字颜色也不支持自定义。为此类弹窗的材质设置非ThemeColorMode.SYSTEM的colorMode后，弹窗内文字深浅色仍跟随系统深浅色，可能出现文字颜色与材质颜色接近、内容难以辨认的情况。<br>默认值：ThemeColorMode.SYSTEM，不指定材质深浅色效果，材质按原有规则跟随colorInvert、WithTheme和系统深浅色主题。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 **表1** 特殊资源值对应的深浅色值
 
@@ -478,6 +478,7 @@ ULTRA_THICK样式：
 从API版本26.0.0开始，新增uiMaterial.getMaterialInfo方法和empty方法。
 
 首先在[module.json5](../../quick-start/module-configuration-file.md)文件中配置开关信息，需注意只有在entry类型的module中配置才会生效。
+<!--code_no_check-->
 ``` json5
 {
   "module": {

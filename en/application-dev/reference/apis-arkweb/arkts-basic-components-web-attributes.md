@@ -2805,7 +2805,7 @@ If this method is used together with [selectionMenuOptions<sup>(deprecated)</sup
 
 | Name             | Type                             | Mandatory  | Description         |
 | ------------------- | ------------------------------   | ------ | ------------- |
-| editMenu | [EditMenuOptions](../apis-arkui/arkui-ts/ts-text-common.md#editmenuoptions) | Yes | Custom text menu options for the Web component.<br>The number of menu items, the content size, and the icon size are consistent with those of the ArkUI [Menu](../apis-arkui/arkui-ts/ts-basic-components-menu.md) component.<br>Among the system-provided ID enum values ([TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)) in the menu, only CUT, COPY, PASTE, SELECT_ALL, TRANSLATE, SEARCH, and AI_WRITER are supported in the Web component.<br>In the onMenuItemClick function, the textRange parameter is meaningless in the Web component, and the value passed in is -1.|
+| editMenu | [EditMenuOptions](../apis-arkui/arkui-ts/ts-text-common.md) | Yes | Custom text menu options for the Web component.<br>The number of menu items, the content size, and the icon size are consistent with those of the ArkUI [Menu](../apis-arkui/arkui-ts/ts-basic-components-menu.md) component.<br>Among the system-provided ID enum values ([TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)) in the menu, only CUT, COPY, PASTE, SELECT_ALL, TRANSLATE, SEARCH, and AI_WRITER are supported in the Web component.<br>In the onMenuItemClick function, the textRange parameter is meaningless in the Web component, and the value passed in is -1.|
 
 **Example**
 

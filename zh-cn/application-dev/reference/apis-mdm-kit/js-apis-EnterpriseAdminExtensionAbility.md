@@ -1337,7 +1337,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void
 
-网络接口状态变更事件回调。当网络接口状态发生变更（如启动或关闭）时触发此回调。需要先通过[adminManager.subscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)接口订阅[MANAGED_EVENT_INTERFACE_STATE_CHANGE](./js-apis-enterprise-adminManager.md#managedevent)事件，订阅成功后网络接口状态变更才会触发此回调，适用于企业需要对设备网络连接进行管控与审计等场景，例如通过[networkManager.setNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)禁用或启用指定网络接口后，及时感知网络接口状态变更并执行后续业务处理。
+网络接口状态变更事件回调。当网络接口状态发生变更（如启动或关闭）时触发此回调。需要先通过[adminManager.subscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)接口订阅[MANAGED_EVENT_INTERFACE_STATE_CHANGE](./js-apis-enterprise-adminManager.md#managedevent)事件，订阅成功后网络接口状态变更才会触发此回调，适用于企业需要对设备网络连接进行管控与审计等场景，例如通过[networkManager.setNetworkInterfaceState()](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)禁用或启用指定网络接口后，及时感知网络接口状态变更并执行后续业务处理。
 
 **起始版本：** 26.1.0
 

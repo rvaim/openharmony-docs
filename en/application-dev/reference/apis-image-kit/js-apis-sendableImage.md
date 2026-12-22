@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=bc48ffe9aa34c36ff84c94445d484e1a30fe3ef6 translatedAt=2026-11-06T02:32:26.821Z pushedAt=2026-11-12T11:57:56.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=883e39708e886a1000755db60566db5f3eb7094e translatedAt=2026-12-21T02:15:58.709Z pushedAt=2026-12-21T02:30:37.834Z nl=1 -->
 
 The module provides APIs for image processing based on the [Sendable](../../arkts-utils/arkts-sendable.md) object. You can use the APIs to create a PixelMap object with specified properties or read pixels of an image (or even in a region of an image).
 
@@ -426,7 +426,7 @@ Reads the pixel data of the entire PixelMap and stores it in the buffer accordin
 
 | Name| Type       | Mandatory| Description                                                                                                 |
 | ------ | ----------- | ---- | ----------------------------------------------------------------------------------------------------- |
-| dst    | ArrayBuffer | Yes   | Target buffer to which the obtained pixel data is copied. The pixel format in the buffer is the same as that of the PixelMap, without memory-aligned padding bytes. The buffer size is obtained through the [getPixelBytesNumber](#getpixelbytesnumber) API. |
+| dst | ArrayBuffer | Yes | Target buffer to which the obtained pixel data is copied. The pixel format in the buffer is the same as that of the PixelMap, without memory-aligned padding bytes. The buffer size is obtained through the [getPixelBytesNumber](#getpixelbytesnumber) API. |
 
 **Return value**
 
@@ -463,7 +463,7 @@ Reads the pixel data of the entire PixelMap and stores it in the buffer accordin
 
 | Name  | Type                | Mandatory| Description                                                                                                 |
 | -------- | -------------------- | ---- | ----------------------------------------------------------------------------------------------------- |
-| dst      | ArrayBuffer          | Yes   | Target buffer to which the obtained pixel data is copied. The pixel format in the buffer is the same as that of the PixelMap, excluding memory alignment padding bytes. The buffer size is obtained through the [getPixelBytesNumber](#getpixelbytesnumber) API. |
+| dst      | ArrayBuffer          | Yes   | Target buffer to which the obtained pixel data is copied. The pixel format in the buffer is the same as that of the PixelMap, without memory-aligned padding bytes. The buffer size is obtained through the [getPixelBytesNumber](#getpixelbytesnumber) API. |
 
 **Error codes**
 
@@ -495,14 +495,22 @@ function readPixelsToBufferSync(pixelMap: sendableImage.PixelMap) {
 
 readPixels(area: image.PositionArea): Promise\<void>
 
-Reads the pixel data in the specified region of the PixelMap and stores it in the buffer. If the pixel format of the PixelMap is YUV, the data is stored in the buffer according to the pixel format of the PixelMap; otherwise, it is stored in the BGRA_8888 format. This API uses a promise to return the result.
+Reads the pixel data in the specified region of a PixelMap and stores it in the buffer. If the pixel format of the PixelMap is [YUV](../../media/image/image-glossary.md#yuv-pixel-format), the pixel data is stored in the buffer according to the pixel format of the PixelMap; otherwise, it is stored in the buffer in the BGRA_8888 format. This API uses a promise to return the result asynchronously.
 
-> **NOTE**
->
-> The buffer size required by **PositionArea** can be calculated using the following formulas.
->
-> - Formula for the RGBA region: number of pixels in the read region (**Region.size** {width * height}) * 4 (1x R component + 1x G component + 1x B component + 1x A component)
-> - Formula for the YUV region: number of pixels in the read region (**Region.size** {width * height}) * 1.5 (1x Y component + 0.25x U component + 0.25x V component)
+The minimum required buffer size, in bytes, is calculated using the following formula:
+
+- [RGB](../../media/image/image-glossary.md#rgb-pixel-format) format: `offset + (height - 1) × stride + width × bytes per pixel` (where `stride ≥ width × bytes per pixel` and `stride` is an integer multiple of the bytes per pixel. When `stride` is equal to `width × bytes per pixel` (no row-end padding), this formula can be simplified to `offset + width × height × bytes per pixel`)
+- [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format: `offset + width × height × bytes per pixel` (`stride` is not used for this format)
+
+The meaning of each sign in the formula is as follows:
+
+| Sign | Description | Corresponding field |
+| --- | --- | --- |
+| `offset` | Byte offset of the first pixel in the buffer. | `PositionArea.offset` |
+| `stride` | Number of bytes occupied by each row of pixels (including row-end padding bytes) in the buffer. | `PositionArea.stride` |
+| `width` | Region width to read, in pixels. | `PositionArea.region.size.width` |
+| `height` | Region height to read, in pixels. | `PositionArea.region.size.height` |
+| bytes per pixel | For the number of bytes occupied per pixel in each format, see [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7). | - |
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -561,14 +569,22 @@ function readPixelsYUV(pixelMap: sendableImage.PixelMap) {
 
 readPixelsSync(area: image.PositionArea): void
 
-Reads the pixel data in the specified region of the PixelMap and stores it in the buffer. If the pixel format of the PixelMap is YUV, the data is stored in the buffer according to the pixel format of the PixelMap; otherwise, it is stored in the BGRA_8888 format. This API returns the result synchronously.
+Reads the pixel data in the specified region of a PixelMap and stores it in the buffer. If the pixel format of the PixelMap is [YUV](../../media/image/image-glossary.md#yuv-pixel-format), the pixel data is stored in the buffer according to the pixel format of the PixelMap; otherwise, it is stored in the buffer in the BGRA_8888 format. This API synchronously returns the result.
 
-> **NOTE**
->
-> The buffer size required by **PositionArea** can be calculated using the following formulas.
->
-> - Formula for the RGBA region: number of pixels in the read region (**Region.size** {width * height}) * 4 (1x R component + 1x G component + 1x B component + 1x A component)
-> - Formula for the YUV region: number of pixels in the read region (**Region.size** {width * height}) * 1.5 (1x Y component + 0.25x U component + 0.25x V component)
+The minimum required buffer size, in bytes, is calculated using the following formula:
+
+- [RGB](../../media/image/image-glossary.md#rgb-pixel-format) format: `offset + (height - 1) × stride + width × bytes per pixel` (where `stride ≥ width × bytes per pixel` and `stride` is an integer multiple of the bytes per pixel. When `stride` is equal to `width × bytes per pixel` (no row-end padding), this formula can be simplified to `offset + width × height × bytes per pixel`)
+- [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format: `offset + width × height × bytes per pixel` (`stride` is not used for this format)
+
+The meaning of each symbol in the formula is as follows:
+
+| Symbol | Description | Corresponding field |
+| --- | --- | --- |
+| `offset` | Byte offset of the first pixel in the buffer. | `PositionArea.offset` |
+| `stride` | Number of bytes occupied by each row of pixels in memory (including row-end padding bytes). | `PositionArea.stride` |
+| `width` | Width of the read region, in pixels (px). | `PositionArea.region.size.width` |
+| `height` | Height of the read region, in pixels (px). | `PositionArea.region.size.height` |
+| Bytes per pixel | For the number of bytes occupied per pixel of each format, see [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7). | - |
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -578,7 +594,7 @@ Reads the pixel data in the specified region of the PixelMap and stores it in th
 
 | Name| Type                          | Mandatory| Description                    |
 | ------ | ------------------------------ | ---- | ------------------------ |
-| area   | [image.PositionArea](arkts-apis-image-i.md#positionarea7) | Yes  | Read region data.<br>The region is specified by [PositionArea](arkts-apis-image-i.md#positionarea7).region, and the obtained pixel data is copied to the [PositionArea](arkts-apis-image-i.md#positionarea7).pixels buffer. If the pixel format of the PixelMap is of the YUV type, the obtained pixel data is in the same format as the PixelMap; otherwise, it is converted to the BGRA_8888 format. |
+| area   | [image.PositionArea](arkts-apis-image-i.md#positionarea7) | Yes   | Read region data.<br>The region is specified by [PositionArea](arkts-apis-image-i.md#positionarea7).region, and the obtained pixel data is copied to the [PositionArea](arkts-apis-image-i.md#positionarea7).pixels buffer. If the pixel format of the PixelMap is of the YUV type, the obtained pixel data format is the same as that of the PixelMap; otherwise, it is converted to the BGRA_8888 format. |
 
 **Error codes**
 
@@ -616,14 +632,22 @@ function readPixelsSync(pixelMap: sendableImage.PixelMap) {
 
 writePixels(area: image.PositionArea): Promise\<void>
 
-Writes the pixel data in the buffer to a specified region of the PixelMap. If the pixel format of the PixelMap is YUV, the data in the buffer is parsed according to the pixel format of the PixelMap; otherwise, it is parsed in the BGRA_8888 format. This API uses a promise to return the result.
+Writes the pixel data in the buffer to the specified region of the PixelMap. If the pixel format of the PixelMap is [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format, the data in the buffer is parsed according to the pixel format of the PixelMap; otherwise, it is parsed in the BGRA_8888 format. This API uses a promise to return the result asynchronously.
 
-> **NOTE**
->
-> The buffer size required by **PositionArea** can be calculated using the following formulas.
->
-> - RGBA region: number of pixels in the write region (**Region.size** {width * height}) * 4 (1x R component + 1x G component + 1x B component + 1x A component)
-> - YUV region: number of pixels in the write region (**Region.size** {width * height}) * 1.5 (1x Y component + 0.25x U component + 0.25x V component)
+The minimum required buffer size, in bytes, is calculated as follows:
+
+- [RGB](../../media/image/image-glossary.md#rgb-pixel-format) format: `offset + (height - 1) × stride + width × bytes per pixel` (where `stride ≥ width × bytes per pixel` and `stride` is an integer multiple of the bytes per pixel; when `stride` is equal to `width × bytes per pixel` (no row-end padding), the formula can be simplified to `offset + width × height × bytes per pixel`)
+- [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format: `offset + width × height × bytes per pixel` (this type of format does not use `stride`)
+
+The meaning of each symbol in the formula is as follows:
+
+| Symbol | Description | Corresponding field |
+| --- | --- | --- |
+| `offset` | Byte offset of the first pixel in the buffer. | `PositionArea.offset` |
+| `stride` | Number of bytes occupied by each row of pixels in memory (including row-end padding bytes). | `PositionArea.stride` |
+| `width` | Width of the write region, in pixels (px). | `PositionArea.region.size.width` |
+| `height` | Height of the write region, in pixels (px). | `PositionArea.region.size.height` |
+| Bytes per pixel | For the number of bytes occupied per pixel of each format, see [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7). | - |
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -688,14 +712,22 @@ function writePixelsYUV(pixelMap: sendableImage.PixelMap) {
 
 writePixelsSync(area: image.PositionArea): void
 
-Writes the pixel data in the buffer to a specified region of the PixelMap. If the pixel format of the PixelMap is YUV, the data in the buffer is parsed according to the pixel format of the PixelMap; otherwise, it is parsed in the BGRA_8888 format. This API returns the result synchronously.
+Writes the pixel data in the buffer to the specified region of the PixelMap. If the pixel format of the PixelMap is [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format, the data in the buffer is parsed according to the pixel format of the PixelMap; otherwise, it is parsed in the BGRA_8888 format. This API returns the result synchronously.
 
-> **NOTE**
->
-> The buffer size required by **PositionArea** can be calculated using the following formulas.
->
-> - RGBA region: number of pixels in the write region (**Region.size** {width * height}) * 4 (1x R component + 1x G component + 1x B component + 1x A component)
-> - YUV region: number of pixels in the write region (**Region.size** {width * height}) * 1.5 (1x Y component + 0.25x U component + 0.25x V component)
+The minimum required buffer size, in bytes, is calculated as follows:
+
+- [RGB](../../media/image/image-glossary.md#rgb-pixel-format) format: `offset + (height - 1) × stride + width × bytes per pixel` (where `stride ≥ width × bytes per pixel` and `stride` is an integer multiple of bytes per pixel. When `stride` is equal to `width × bytes per pixel` (no row-end padding), this formula can be simplified to `offset + width × height × bytes per pixel`)
+- [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format: `offset + width × height × bytes per pixel` (`stride` is not used for this type of format)
+
+The meaning of each sign in the formula is as follows:
+
+| Sign | Description | Corresponding field |
+| --- | --- | --- |
+| `offset` | Byte offset of the first pixel in the buffer. | `PositionArea.offset` |
+| `stride` | Number of bytes occupied by each row of pixels in the buffer (including row-end padding bytes). | `PositionArea.stride` |
+| `width` | Width of the region to write, in pixels (px). | `PositionArea.region.size.width` |
+| `height` | Height of the region to write, in pixels (px). | `PositionArea.region.size.height` |
+| bytes per pixel | For the bytes per pixel of each format, see [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7). | - |
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -705,7 +737,7 @@ Writes the pixel data in the buffer to a specified region of the PixelMap. If th
 
 | Name| Type                          | Mandatory| Description                |
 | ------ | ------------------------------ | ---- | -------------------- |
-| area   | [image.PositionArea](arkts-apis-image-i.md#positionarea7) | Yes   | Written region data.<br>The region is specified by [PositionArea](arkts-apis-image-i.md#positionarea7).region. The pixel data in the [PositionArea](arkts-apis-image-i.md#positionarea7).pixels buffer is written to this region of the PixelMap. If the pixel format of the PixelMap is of the YUV type, the pixel data format in the buffer must be the same as that of the PixelMap; otherwise, it must be BGRA_8888. |
+| area   | [image.PositionArea](arkts-apis-image-i.md#positionarea7) | Yes   | Written region data.<br>The region is specified by [PositionArea](arkts-apis-image-i.md#positionarea7).region, and the pixel data in the [PositionArea](arkts-apis-image-i.md#positionarea7).pixels buffer is written to this region of the PixelMap. If the pixel format of the PixelMap is YUV, the pixel data format in the buffer must be the same as that of the PixelMap; otherwise, it must be BGRA_8888. |
 
 **Error codes**
 
@@ -749,6 +781,10 @@ writeBufferToPixels(src: ArrayBuffer): Promise\<void>
 
 Writes the pixel data in the buffer to the entire PixelMap. This API uses a promise to return the result.
 
+> **NOTE**
+>
+> To write the pixel data of a specified region, or when the source data has a custom stride or offset, use [writePixels](#writepixels).
+
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Multimedia.Image.Core
@@ -757,7 +793,7 @@ Writes the pixel data in the buffer to the entire PixelMap. This API uses a prom
 
 | Name| Type       | Mandatory| Description          |
 | ------ | ----------- | ---- | -------------- |
-| src    | ArrayBuffer | Yes   | Source data buffer. The image pixel data in this buffer is written to the PixelMap. The pixel data in the buffer must be the pixel data of the entire PixelMap, and the pixel format must be the same as that of the PixelMap, without memory-aligned padding bytes. The buffer size can be obtained through [getPixelBytesNumber](#getpixelbytesnumber). |
+| src    | ArrayBuffer | Yes   | Buffer of the source pixel data. Its data is copied and overwrites the entire PixelMap.<br>The data is tightly packed according to the pixel format of the PixelMap itself, without row-end padding bytes. The buffer size must be greater than or equal to the pixel byte count of the entire PixelMap, that is, the return value of the [getPixelBytesNumber()](#getpixelbytesnumber) API. The excess part is not written. |
 
 **Return value**
 
@@ -790,6 +826,10 @@ writeBufferToPixelsSync(src: ArrayBuffer): void
 
 Writes the pixel data in the buffer to the entire PixelMap. This API returns the result synchronously.
 
+> **NOTE**
+>
+> To write the pixel data of a specified region, or when the source data has a custom stride or offset, use [writePixelsSync](#writepixelssync).
+
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Multimedia.Image.Core
@@ -798,7 +838,7 @@ Writes the pixel data in the buffer to the entire PixelMap. This API returns the
 
 | Name| Type       | Mandatory| Description          |
 | ------ | ----------- | ---- | -------------- |
-| src    | ArrayBuffer | Yes   | Source data buffer. The image pixel data in this buffer is written to the PixelMap. The pixel data in the buffer must be the pixel data of the entire PixelMap, and the pixel format must be the same as that of the PixelMap, without memory alignment padding bytes. The buffer size can be obtained through [getPixelBytesNumber](#getpixelbytesnumber). |
+| src    | ArrayBuffer | Yes   | Buffer of the source pixel data, whose data is copied and overwritten to the entire PixelMap.<br>The data is tightly packed in the pixel format of the PixelMap itself, without row-end padding bytes. The buffer size must be greater than or equal to the Pixel byte count of the entire PixelMap, that is, the return value of the [getPixelBytesNumber()](#getpixelbytesnumber) API. The excess part is not written. |
 
 **Error codes**
 
@@ -982,7 +1022,7 @@ Sets the opacity of the PixelMap. The specified opacity value is applied to all 
 
 > **NOTE**
 >
-> Setting the opacity is not supported for images in YUV format.
+> Setting the opacity is not supported for images in the [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1023,7 +1063,7 @@ Sets the opacity of the PixelMap. The specified opacity value is applied to all 
 
 > **NOTE**
 >
-> Setting the opacity is not supported for images in YUV format.
+> Setting the opacity is not supported for images in the [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1069,9 +1109,9 @@ Creates an uneditable ALPHA_8 PixelMap object that contains only the alpha chann
 
 > **NOTE**
 >
-> - This API is not supported for the YUV format.
+> - This API is not supported for the [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format.
 > - If the format of the original PixelMap is ALPHA_F16, the newly generated PixelMap retains the ALPHA_F16 format.
-> - Images occupy a large amount of memory. Call [release](#release) to free the memory in a timely manner after the PixelMap object is no longer used. Before releasing the object, ensure that all asynchronous methods of the object have been executed and the object will no longer be used.
+> - Because images occupy a large amount of memory, after the PixelMap object is used, proactively call [release](#release) to free memory in a timely manner. When releasing, ensure that all asynchronous methods of this object have been executed, and no longer use this object.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1105,9 +1145,9 @@ Creates an uneditable ALPHA_8 PixelMap object that contains only the alpha chann
 
 > **NOTE**
 >
-> - This API is not supported for the YUV format.
+> - This API is not supported for the [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format.
 > - If the format of the original PixelMap is ALPHA_F16, the newly generated PixelMap retains the ALPHA_F16 format.
-> - Images occupy a large amount of memory. Call [release](#release) to free the memory in a timely manner after the PixelMap object is no longer used. Before releasing the object, ensure that all asynchronous methods of the object have been executed and that the object will no longer be used.
+> - Because images occupy a large amount of memory, after the PixelMap object is used, proactively call [release](#release) to free memory in a timely manner. When releasing, ensure that all asynchronous methods of this object have been executed, and no longer use this object.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1247,7 +1287,8 @@ Translates this PixelMap based on given coordinates. This API uses a promise to 
 
 > **NOTE**
 >
-> Size of the translated image: width = original width + x, height = original height + y.
+> - After translation, the image size becomes: Width = original width + x, Height = original height + y.
+> - If the translation enlarges the image, the newly added region (outside the original image) is filled with blank: non-[YUV](../../media/image/image-glossary.md#yuv-pixel-format) format is filled with transparent black (all components are 0), and YUV format is filled with white (Y component is 255, UV components are 128).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1290,7 +1331,8 @@ Translates the image based on the given coordinates. This API returns the result
 
 > **NOTE**
 >
-> Image size after the translation: width = original width + x, height = original height + y.
+> - After translation, the image size becomes: Width = original width + x, Height = original height + y.
+> - If the translation enlarges the image, the newly added region (outside the original image) is filled with blank: non-[YUV](../../media/image/image-glossary.md#yuv-pixel-format) format is filled with transparent black (all components are 0), and YUV format is filled with white (Y component is 255, UV components are 128).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1338,9 +1380,8 @@ Rotates this PixelMap based on a given angle. This API uses a promise to return 
 
 > **NOTE**
 >
-> - The YUV format supports only rotation angles that are multiples of 90°.
-> - The rotation angle ranges from 0 to 360 degrees. If the angle is out of this range, it is automatically corrected based on a full circle of 360°. For example, -100° has the same effect as 260°.
-> - If the rotation angle is not a multiple of 90 degrees, the image size changes after rotation.
+> - The rotation angle input parameter is not limited. If it exceeds [0, 360], it is automatically corrected based on a full circle of 360° (for example, -100° has the same effect as 260°). The [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format only supports rotation angles that are multiples of 90°.
+> - If the rotation angle of the image is not an integer multiple of 90, the image size changes after rotation.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1381,9 +1422,8 @@ Rotates this PixelMap based on a given angle. This API returns the result synchr
 
 > **NOTE**
 >
-> - The YUV format supports only rotation angles that are multiples of 90°.
-> - The rotation angle ranges from 0 to 360 degrees. If the angle is out of this range, it is automatically corrected based on a full circle of 360°. For example, -100° has the same effect as 260°.
-> - If the rotation angle is not a multiple of 90 degrees, the image size changes after rotation.
+> - The rotation angle input parameter is not limited. If it exceeds [0, 360], it is automatically corrected based on a full circle of 360° (for example, -100° has the same effect as 260°). The [YUV](../../media/image/image-glossary.md#yuv-pixel-format) format only supports rotation angles that are multiples of 90°.
+> - If the rotation angle of the image is not an integer multiple of 90, the image size changes after rotation.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2214,7 +2254,7 @@ Images occupy a large amount of memory. When you finish using an Image instance,
 | Name    | Type              | Read-Only| Optional| Description                                              |
 | -------- | ------------------ | ---- | ---- | -------------------------------------------------- |
 | clipRect | [Region](#region) | No  | No  | Image area to be cropped.                                |
-| size     | [Size](#size)      | Yes  | No  | Image size.<br>If the Image object stores camera preview stream data (YUV image data), the width and height in **size** reflect the dimensions of the YUV image.<br>If the Image object stores camera capture stream data (JPEG image data), given that it is an encoded file, the width in **size** is the size of the JPEG file, while the height is set to **1**.<br>The type of data stored in the Image object depends on whether the application passes the surface ID in the receiver to a previewOutput or captureOutput object of the camera.<br>For details about the best practices of camera preview and photo capture, see [Dual-Channel Preview (ArkTS)](../../media/camera/camera-dual-channel-preview.md) and [Photo Capture Sample (ArkTS)](../../media/camera/camera-shooting-case.md).|
+| size     | [Size](#size)      | Yes   | No   | Size of the image.<br>If the Image object stores camera preview stream data (YUV image data), the width and height in the obtained size correspond to the width and height of the YUV image, respectively.<br>If the Image object stores camera capture stream data (JPEG image data), because it is already an encoded file, the width in size is equal to the JPEG file size, and the height is equal to 1.<br>Whether the data stored in the Image object is preview stream data or capture stream data depends on whether the application passes the surfaceId in the receiver to the camera as previewOutput or captureOutput.<br>For best practices of camera preview and capture, see [Dual-Channel Preview (ArkTS)](../../media/camera/camera-dual-channel-preview.md) and [Photo Capture (ArkTS)](../../media/camera/camera-shooting.md).|
 | format   | number             | Yes  | No  | Image format. For details, see [OH_NativeBuffer_Format](../apis-arkgraphics2d/capi-buffer-common-h.md#oh_nativebuffer_format).|
 | timestamp| number         | Yes     | No  | Image timestamp. Timestamps, measured in nanoseconds, are usually monotonically increasing. The specific meaning and baseline of these timestamps are determined by the image producer, which is the camera in the camera preview and photo scenarios. As a result, images from different producers may carry timestamps with distinct meanings and baselines, making direct comparison between them infeasible. To obtain the generation time of a photo, you can use [getImageProperty](arkts-apis-image-ImageSource.md#getimageproperty11) to read the related Exif information.|
 

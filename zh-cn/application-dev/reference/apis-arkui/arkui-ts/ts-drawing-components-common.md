@@ -124,7 +124,7 @@ strokeDashOffset(value: number | string): T
 
 | 参数名 | 类型                       | 必填 | 说明                                 |
 | ------ | -------------------------- | ---- | ------------------------------------ |
-| value  | number&nbsp;\|&nbsp;string | 是   | 边框绘制起点的偏移量。<br/>默认值：0<br/>默认单位：vp <br/>异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。|
+| value  | number&nbsp;\|&nbsp;string | 是   | 边框绘制起点的偏移量。<br/>默认值：0<br/>默认单位：vp <br/>string类型可以显式指定[像素单位](ts-pixel-units.md)（如'10px'、'10vp'），不指定单位时默认单位vp（如'10'等同于10vp）。<br/>异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。|
 
 **返回值：**
 

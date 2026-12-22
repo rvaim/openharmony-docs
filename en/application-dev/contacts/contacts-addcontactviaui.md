@@ -18,7 +18,7 @@
 
 ## Creating a Contact
 
-Call **addContactViaUI** to launch the UI for contact creation. Then, uses can complete contact information on the UI.
+Call **addContactViaUI** to launch the UI for contact creation. Then, users can complete contact information on the UI.
 
 <!-- @[contacts_addContactByPicker](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Contacts/ContactsKit/entry/src/main/ets/pages/Index.ets) -->
 

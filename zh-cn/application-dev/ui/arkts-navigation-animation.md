@@ -18,7 +18,7 @@
 | [Navigation自定义转场](#navigation自定义转场) | 当前Navigation内所有页面的转场 | 开发者自行调用[animateTo()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)驱动，动画结束后必须调用[finishTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#finishtransition)通知系统。 | 支持 | 需要全局统一的转场风格，或需要手势跟手。 |
 | [NavDestination自定义转场](#navdestination自定义转场) | 单个NavDestination页面参与的转场 | 在event闭包中修改状态变量，系统按duration、curve、delay自动生成动画，无需调用animateTo()与finishTransition()。 | 不支持 | 个别页面需要特殊转场效果，如底部弹起、淡入淡出。 |
 | [可交互转场](#可交互转场) | 当前Navigation内所有页面的转场 | 由手势进度调用[updateTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#updatetransition12)驱动，结束时调用finishTransition()完成转场，或[cancelTransition()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#canceltransition12)取消转场。 | 支持 | 侧滑返回跟手，由手指滑动进度决定完成还是取消转场。 |
-| [共享元素转场](#共享元素转场) | 两个NavDestination之间id相同的组件 | 将路由操作放入animateTo()闭包，并关闭系统默认转场，避免两种动画叠加。 | 不支持 | 一镜到底效果，如列表项图片过渡到详情页大图。 |
+| [共享元素转场](#共享元素转场) | 两个NavDestination设置了相同id的组件 | 将路由操作放入animateTo()闭包，并关闭系统默认转场，避免两种动画叠加。 | 不支持 | 一镜到底效果，如列表项图片过渡到详情页大图。 |
 
 > **说明：**
 >
@@ -68,12 +68,12 @@ customNavContentTransition()在每次页面切换时被调用，入参为切换�
 1. 实现一个自定义转场动画工具类，通过Map管理各页面的动画回调。页面在创建时（[onReady()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onready11)）注册，在销毁时取消注册。
 2. 在Navigation上设置customNavContentTransition()，返回上述NavigationAnimatedTransition对象。其中transition是动画的具体实现处，典型写法是：先将出场页、入场页设置到动画起始状态（无动画），再在animateTo()闭包中把两个页面修改到结束状态，并在animateTo()的onFinish中调用proxy.finishTransition()通知系统转场结束；自定义动画时长必须小于timeout，否则超时后系统会强制结束转场；若需要手势跟手，将isInteractive置为true，见[可交互转场](#可交互转场)。
 
-下面实现一个“入场页从右侧滑入、出场页向左偏移形成视差”的完整示例。
+下面实现一个“入场页从右侧滑入、出场页向左偏移形成视差”的完整示例，分为四步：实现动画注册工具类、页面注册动画回调、在Navigation上设置customNavContentTransition()、配置路由表。
 
 > **说明：**
 >
 > - transition回调中若不调用finishTransition()，系统会在timeout（默认1000ms）后强制结束转场，表现为页面切换明显卡顿，务必保证所有分支（包括异常分支）都调用了finishTransition()；
-> - 起始状态的设置（setup）必须放在animateTo()闭包**外**，结束状态的设置（play）必须放在animateTo()闭包**内**，否则动画不生效或起止状态被同时动画化；
+> - 起始状态的设置（setup）必须放在animateTo()闭包外，结束状态的设置（play）必须放在animateTo()闭包内，否则动画不生效或起止状态被同时动画化；
 > - 通过from.mode、to.mode排除DIALOG页面，通过`from.index === -1 || to.index === -1`排除Navigation首页（首页没有navDestinationId），让这些场景回落到系统默认转场。
 
 1. 实现动画注册工具类。
@@ -345,24 +345,24 @@ customNavContentTransition()在每次页面切换时被调用，入参为切换�
    }
    ```
 
-路由表配置（`src/main/module.json5`的module字段中配置`"routerMap": "$profile:router_map"`，`src/main/resources/base/profile/router_map.json`）：
+4. 配置路由表。在`src/main/module.json5`的module字段中配置`"routerMap": "$profile:router_map"`，并在`src/main/resources/base/profile/router_map.json`中注册页面：
 
-```json
-{
-  "routerMap": [
-    {
-      "name": "animation-PageOne",
-      "pageSourceFile": "src/main/ets/pages/navigation/animation/PageOne.ets",
-      "buildFunction": "PageOneBuilder"
-    },
-    {
-      "name": "animation-PageTwo",
-      "pageSourceFile": "src/main/ets/pages/navigation/animation/PageTwo.ets",
-      "buildFunction": "PageTwoBuilder"
-    }
-  ]
-}
-```
+   ```json
+   {
+     "routerMap": [
+       {
+         "name": "animation-PageOne",
+         "pageSourceFile": "src/main/ets/pages/navigation/animation/PageOne.ets",
+         "buildFunction": "PageOneBuilder"
+       },
+       {
+         "name": "animation-PageTwo",
+         "pageSourceFile": "src/main/ets/pages/navigation/animation/PageTwo.ets",
+         "buildFunction": "PageTwoBuilder"
+       }
+     ]
+   }
+   ```
 
 ![navigation-animation-NavigationCustomAnimation](figures/navigation-animation-NavigationCustomAnimation.gif)
 

@@ -245,8 +245,8 @@ on(type: 'environment', callback: EnvironmentCallback): number
 
 > **说明：**
 >
-> - 使用[onConfigurationUpdate](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)也可以实现对系统环境变量的监听。相较于Ability的[onConfigurationUpdate](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口，当前接口的使用场景更加灵活，不仅可以在应用组件中使用，还可以在页面中使用，但是支持订阅的环境变量与Ability的[onConfigurationUpdate](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口存在差异，如不支持订阅direction、screenDensity、displayId，详见[Configuration](../apis-ability-kit/js-apis-app-ability-configuration.md#configuration)中各个环境变量的说明。
-> - 当前接口在实际触发时存在一定限制。例如如果开发者通过[setLanguage](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)接口设置应用的语言，即便系统语言发生变化，系统也不再触发当前接口的[callback](js-apis-app-ability-environmentCallback.md)回调。详见[使用场景](../../application-models/subscribe-system-environment-variable-changes.md#使用场景)。
+> - 使用[onConfigurationUpdate()](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)也可以实现对系统环境变量的监听。相较于Ability的[onConfigurationUpdate()](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口，当前接口的使用场景更加灵活，不仅可以在应用组件中使用，还可以在页面中使用，但是支持订阅的环境变量与Ability的[onConfigurationUpdate()](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口存在差异，如不支持订阅direction、screenDensity、displayId，详见[Configuration](../apis-ability-kit/js-apis-app-ability-configuration.md#configuration)中各个环境变量的说明。
+> - 当前接口在实际触发时存在一定限制。例如如果开发者通过[setLanguage()](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)接口设置应用的语言，即便系统语言发生变化，系统也不再触发当前接口的[callback](js-apis-app-ability-environmentCallback.md)回调。详见[使用场景](../../application-models/subscribe-system-environment-variable-changes.md#使用场景)。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -656,7 +656,7 @@ offSystemConfigurationUpdated(callback?: systemConfiguration.UpdatedCallback): v
 
 | 参数名                   | 类型     | 必填 | 说明                           |
 | ------------------------ | -------- | ---- | ------------------------------ |
-| callback | [systemConfiguration.UpdatedCallback](js-apis-app-ability-systemConfiguration.md#updatedcallback) | 否   | 回调函数。取值可以为使用[ApplicationContext.onSystemConfigurationUpdated](#applicationcontextonsystemconfigurationupdated24)方法注册的callback回调，也可以为空。<br/>-&nbsp;如果传入已定义的回调，则取消该监听。 <br/>-&nbsp;如果未传入参数，则取消所有已注册的监听。|
+| callback | [systemConfiguration.UpdatedCallback](js-apis-app-ability-systemConfiguration.md#updatedcallback) | 否   | 回调函数。取值可以为使用[ApplicationContext.onSystemConfigurationUpdated()](#applicationcontextonsystemconfigurationupdated24)方法注册的callback回调，也可以为空。<br/>-&nbsp;如果传入已定义的回调，则取消该监听。 <br/>-&nbsp;如果未传入参数，则取消所有已注册的监听。|
 
 **示例：**
 
@@ -798,7 +798,7 @@ offAppProcessStateChange(observer?: AppProcessStateObserver): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| observer | [AppProcessStateObserver](js-apis-app-ability-appProcessStateObserver.md) | 否 | 通过[ApplicationContext.onAppProcessStateChange](#applicationcontextonappprocessstatechange)方法注册的观察者。<br/>-&nbsp;如果传入已定义的观察者，则取消该观察者的监听。<br/>-&nbsp;如果不传入参数，则取消当前进程注册的所有监听。 |
+| observer | [AppProcessStateObserver](js-apis-app-ability-appProcessStateObserver.md) | 否 | 通过[ApplicationContext.onAppProcessStateChange()](#applicationcontextonappprocessstatechange)方法注册的观察者。<br/>-&nbsp;如果传入已定义的观察者，则取消该观察者的监听。<br/>-&nbsp;如果不传入参数，则取消当前进程注册的所有监听。 |
 
 **错误码**：
 
@@ -811,7 +811,7 @@ offAppProcessStateChange(observer?: AppProcessStateObserver): void
 
 **示例：**
 
-假定已使用[ApplicationContext.onAppProcessStateChange](#applicationcontextonappprocessstatechange)方法注册名为appProcessStateObserver观察者，下面示例展示如何取消对应的事件监听。
+假定已使用[ApplicationContext.onAppProcessStateChange()](#applicationcontextonappprocessstatechange)方法注册名为appProcessStateObserver的观察者，下面示例展示如何取消对应的事件监听。
 
 ```ts
 import { UIAbility, AppProcessStateObserver, appManager} from '@kit.AbilityKit';
@@ -940,7 +940,7 @@ getUIAbilityChildProcessInfos(): Promise\<Array\<ChildProcessInformation>>
 
 获取当前应用的UIAbility子进程信息。使用Promise异步回调。
 
-返回通过[startSelfUIAbilityInChildProcess](js-apis-inner-application-uiAbilityContext.md#startselfuiabilityinchildprocess)接口启动的进程，以及通过[startAbility](js-apis-inner-application-uiAbilityContext.md#startability-2)接口启动且[StartOptions](js-apis-app-ability-startOptions.md)参数中[processMode](js-apis-app-ability-contextConstant.md#processmode12)设置为NEW_PROCESS_ATTACH_TO_PARENT模式启动的子进程。无子进程时返回空数组。
+返回通过[startSelfUIAbilityInChildProcess()](js-apis-inner-application-uiAbilityContext.md#startselfuiabilityinchildprocess)接口启动的进程，以及通过[startAbility()](js-apis-inner-application-uiAbilityContext.md#startability-2)接口启动且[StartOptions](js-apis-app-ability-startOptions.md)参数中[processMode](js-apis-app-ability-contextConstant.md#processmode12)设置为NEW_PROCESS_ATTACH_TO_PARENT模式启动的子进程。无子进程时返回空数组。
 
 **起始版本**：26.0.1
 
@@ -1137,7 +1137,7 @@ setColorMode(colorMode: ConfigurationConstant.ColorMode): void
 
 > **说明：**
 >
-> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
+> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent()](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1190,7 +1190,7 @@ setLanguage(language: string): void
 
 > **说明：**
 >
-> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
+> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent()](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1461,7 +1461,7 @@ setFont(font: string): void
 
 > **说明：**
 >
-> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
+> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent()](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
 >
 > setFont('null')可以恢复系统默认字体类型。
 
@@ -1471,7 +1471,7 @@ setFont(font: string): void
 
 | 参数名 | 类型          | 必填 | 说明                 |
 | ------ | ------------- | ---- | -------------------- |
-| font | string | 是   | 设置字体类型，字体可以通过[UIContext.registerFont](../apis-arkui/arkts-apis-uicontext-font.md#registerfont)方法进行注册使用。  |
+| font | string | 是   | 设置字体类型，字体可以通过[UIContext.registerFont()](../apis-arkui/arkts-apis-uicontext-font.md#registerfont)方法进行注册使用。  |
 
 
 **示例：**
@@ -1517,7 +1517,7 @@ setFont(font: string, enableAnimation: boolean): void
 
 > **说明：**
 >
-> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
+> 调用该接口前，需要确保窗口已完成创建、且UIAbility对应的页面已完成加载，即在[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中通过[loadContent()](../apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法加载页面之后调用。
 
 **起始版本：** 26.1.0
 
@@ -1529,7 +1529,7 @@ setFont(font: string, enableAnimation: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| font | string | 是 | 字体，可以通过[UIContext.registerFont](../apis-arkui/arkts-apis-uicontext-font.md#registerfont)方法进行注册使用。 |
+| font | string | 是 | 字体，可以通过[UIContext.registerFont()](../apis-arkui/arkts-apis-uicontext-font.md#registerfont)方法进行注册使用。 |
 | enableAnimation | boolean | 是 | 本次设置是否使用动画。true表示使用动画，false表示不使用动画。 |
 
 **示例：**
@@ -1864,7 +1864,7 @@ disableDelayedProcessExit(): Promise\<void>
 
 禁用当前进程延迟退出功能，使用Promise异步回调。仅支持主线程调用。
 
-调用此API将会取消[ApplicationContext.enableDelayedProcessExit](#applicationcontextenabledelayedprocessexit)的作用。
+调用此API将会取消[ApplicationContext.enableDelayedProcessExit()](#applicationcontextenabledelayedprocessexit)的作用。
 
 **起始版本**：26.0.0
 

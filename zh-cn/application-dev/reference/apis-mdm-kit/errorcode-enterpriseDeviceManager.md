@@ -1851,6 +1851,26 @@ Failed to disconnect the AppServiceExtensionAbility.
 1. 检查目标AppServiceExtensionAbility的运行状态。
 2. 稍后重试，若仍失败请重启设备后重试。
 
+## 9201080 网卡不存在
+
+**错误信息**
+
+The network interface does not exist.
+
+**错误描述**
+
+调用网络管理相关接口时，传入的网络接口名称不存在。
+
+**可能原因**
+
+1. 传入的网络接口名称有误。
+2. 设备上不存在对应的网络接口。
+
+**处理步骤**
+
+1. 确认传入的网络接口名称正确，可通过[networkManager.getAllNetworkInterfacesSync()](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)接口查询当前设备所有激活的有线网络接口名称。
+2. 确认设备存在对应的网络接口，可通过[networkManager.getAllNetworkInterfacesSync()](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)接口查询，若返回的网络接口名称列表中不包含传入的接口名称，则说明该网口不存在。
+
 ## 9201081 应用清单校验失败
 
 **错误信息**
@@ -1956,22 +1976,41 @@ Failed to create the installation task.
 3. 版本不满足时，确认待安装应用的版本号高于设备上已安装的版本；确需安装低版本时，先卸载设备上已安装的应用再发起安装。
 4. 避免对同一应用并发发起多次安装调用，应待上一次安装结果回调返回后再提交下一次安装。
 
-## 9201080 网卡不存在
+## 9201086 主屏幕无法设置扩展策略
 
 **错误信息**
 
-The network interface does not exist.
+Cannot set the extension policy on the main screen.
 
 **错误描述**
 
-调用[networkManager.getNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagergetnetworkinterfacestate)或[networkManager.setNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)时，传入的网络接口名称不存在。
+设置扩展屏显示模式时，如果screenId为主屏ID或设备未连接扩展屏，会产生此错误码。
 
 **可能原因**
 
-1. 传入的网络接口名称有误。
-2. 设备上不存在对应的网络接口。
+1. 传入的screenId为主屏ID。
+2. 设备未连接扩展屏。
 
 **处理步骤**
 
-1. 确认传入的网络接口名称正确，可以通过get接口查询。
-2. 确认设备存在对应的网络接口。
+1. 检查screenId是否为有效的扩展屏ID，主屏ID不支持设置扩展策略。
+2. 确认设备已连接扩展屏后重试。
+
+## 9201087 屏幕不存在
+
+**错误信息**
+
+Screen does not exist.
+
+**错误描述**
+
+设置扩展屏显示模式时，如果传入的screenId对应的屏幕不存在，会产生此错误码。
+
+**可能原因**
+
+screenId对应的屏幕不存在或已断开连接。
+
+**处理步骤**
+
+1. 通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前有效的屏幕ID。
+2. 使用有效的扩展屏ID重试。

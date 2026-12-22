@@ -129,9 +129,9 @@ Enumerates resolution strategies for **UIContext** objects.
 
 Sets whether the custom keyboard remains persistent during input field switches.
 
-When enabled, the customer keyboard will remain displayed without being dismissed and re-launched during input field switches.
+When enabled, the custom keyboard will remain displayed without being dismissed and re-launched during input field switches.
 
-When disabled, the customer keyboard will dismiss and re-launch during input field switches.
+When disabled, the custom keyboard will dismiss and re-launch during input field switches.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 

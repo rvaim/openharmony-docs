@@ -113,8 +113,8 @@ ArkWeb的网络协议栈错误列表
 |ERR_SSL_CLIENT_AUTH_CERT_BAD_FORMAT | -164 | 无法将客户端证书从平台存储导入SSL库。|
 |ERR_ICANN_NAME_COLLISION | -166 | 将主机名解析为包含IPv4地址“127.0.53.53”的IP地址列表。这是ICANN建议的一个特殊IP地址，用于表示存在名称冲突，并提醒管理员注意潜在问题。|
 |ERR_SSL_SERVER_CERT_BAD_FORMAT | -167 | SSL服务器提供了一个无法解码的证书。这不是证书错误代码，因为没有X509Certificate对象可用。此错误是致命的。|
-|ERR_CT_STH_PARSING_FAILED | -168 | Certificate Transparency: 解析signed tree head失败。|
-|ERR_CT_STH_INCOMPLETE | -169 | Certificate Transparency: 解析signed tree head成功，但是缺少了一些信息。 |
+|ERR_CT_STH_PARSING_FAILED | -168 | 证书透明度：收到的已签名树头解析失败。|
+|ERR_CT_STH_INCOMPLETE | -169 | 证书透明度：收到的已签名树头可以成功解析为JSON，但缺少某些字段。 |
 |ERR_UNABLE_TO_REUSE_CONNECTION_FOR_PROXY_AUTH | -170 | 在使用AuthController生成凭据之前，尝试重新使用连接发送代理身份验证凭据失败。调用方应使用新连接重新使用控制器。|
 |ERR_CT_CONSISTENCY_PROOF_PARSING_FAILED | -171 | Certificate Transparency: 一致性验证解析失败。 |
 |ERR_SSL_OBSOLETE_CIPHER | -172 | SSL服务器需要一个不受支持的密码套件，该套件已被删除。此错误将在密码套件删除后立即在一个或两个版本的回退中临时发出信号，之后回退将被删除。|
@@ -131,8 +131,8 @@ ArkWeb的网络协议栈错误列表
 |ERR_ECH_FALLBACK_CERTIFICATE_INVALID | -184 | ECH已启用，服务器无法解密加密的ClientHello，并且没有提供对公用名称有效的证书。|
 |ERR_CERT_COMMON_NAME_INVALID | -200 | 服务器响应时使用的证书的公用名称与主机名不匹配。这可能意味着：1.攻击者已将本端的流量重定向到他们的服务器，并提供了他们知道私钥的证书。2.服务器配置错误，使用错误的证书进行响应。3.用户在无线网络上，并被重定向到网络的登录页面。4.操作系统使用了DNS搜索后缀，服务器在地址栏中没有缩写名称的证书。|
 |ERR_CERT_DATE_INVALID | -201 | 证书已过期。这可能意味着：1.攻击者正在出示一个旧证书，他们已设法获得该证书的私钥。2.服务器配置错误，没有提供有效的证书。3.设备的时钟错了。 |
-|ERR_CERT_AUTHORITY_INVALID | -202 | 未信任的证书签发机构。这可能意味着：1.攻击者已将真实的证书替换为包含其公钥并由其同伙签名的证书。2.服务器操作员拥有来自本端不知道但应该信任的CA的合法证书。3.服务器提供了一个自签名证书，无法抵御主动攻击者。 |
-|ERR_CERT_CONTAINS_ERRORS | -203 | 证书中包含错误。 |
+|ERR_CERT_AUTHORITY_INVALID | -202 | 未信任的证书签发机构。这可能意味着：1.攻击者已将真实的证书替换为包含其公钥并由其同伙签名的证书。2.服务器操作员拥有来自本端不知道但应该信任的CA的合法证书。3.服务器提供了一个自签名证书，无法抵御主动攻击者（但可以挫败被动攻击者）。 |
+|ERR_CERT_CONTAINS_ERRORS | -203 | 服务器返回的证书包含错误。此错误无法恢复。MSDN对此错误的描述如下：“SSL证书包含错误。”注意：目前尚不清楚这与ERR_CERT_INVALID有何不同。为了保持一致性，从现在开始，请使用ERR_CERT_INVALID代码代替此代码。 |
 |ERR_CERT_NO_REVOCATION_MECHANISM | -204 |证书无吊销机制，实际上，此证书不能被吊销。|
 |ERR_CERT_UNABLE_TO_CHECK_REVOCATION | -205 | 此网站的安全证书的吊销信息不可用。这可能意味着：1.一个攻击者破坏了证书中的私钥，并阻止了本端发现证书已被吊销的尝试。2.证书未被吊销，但吊销服务器正忙或不可用。|
 |ERR_CERT_REVOKED | -206 | 证书已吊销。本端有能力忽略这个错误，但这可能不是本端应该做的事情。|

@@ -1728,9 +1728,9 @@ let wantTemp: Want = {
 };
 
 systemManager.isActivationLockDisabled(wantTemp).then(result => {
-  console.info(`Succeeded in getting activation lock status: ${JSON.stringify(result)}`);
+  console.info(`Succeeded in obtaining activation lock status: ${JSON.stringify(result)}`);
 }).catch((err: BusinessError) => {
-  console.error(`Failed to set activation lock status. Code: ${err.code}, message: ${err.message}`);
+  console.error(`Failed to obtain activation lock status. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 
