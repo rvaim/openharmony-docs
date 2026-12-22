@@ -1167,8 +1167,8 @@ Preferences的存储模式枚举。
 
 
 > **说明：**
->   - 在选择存储模式前，建议调用[isStorageTypeSupported](#preferencesisstoragetypesupported18)检查当前平台是否支持对应存储模式。
->   - 当选择某一模式通过[preferences.getPreferences](#preferencesgetpreferences)接口获取实例后，不允许中途切换模式。
+>   - 在选择存储模式前，建议调用[isStorageTypeSupported()](#preferencesisstoragetypesupported18)检查当前平台是否支持对应存储模式。
+>   - 当选择某一模式通过[preferences.getPreferences()](#preferencesgetpreferences)接口获取实例后，不允许中途切换模式。
 >   - 首选项不支持不同模式间数据的迁移，若需将数据从一种模式切换至另一种模式，需通过读写首选项的形式进行数据迁移。
 >   - 若需要变更首选项的存储路径，不能通过移动或覆盖文件的方式进行，需通过读写首选项的形式进行数据迁移。
 
@@ -1231,7 +1231,7 @@ Preferences实例配置选项。
 
 首选项实例，提供获取和修改存储数据的接口。
 
-下列接口都需先使用[preferences.getPreferences](#preferencesgetpreferences)获取到Preferences实例，再通过此实例调用对应接口。
+下列接口都需先使用[preferences.getPreferences()](#preferencesgetpreferences)获取到Preferences实例，再通过此实例调用对应接口。
 
 
 ### get
@@ -2111,7 +2111,7 @@ on(type: 'change', callback: Callback&lt;string&gt;): void
 >
   > **说明：**
   >
-  > 当调用[removePreferencesFromCache](#preferencesremovepreferencesfromcache)或[deletePreferences](#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#preferencesgetpreferences)后需要重新订阅数据变更。
+  > 当调用[removePreferencesFromCache()](#preferencesremovepreferencesfromcache)或[deletePreferences()](#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#preferencesgetpreferences)后需要重新订阅数据变更。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2164,7 +2164,7 @@ on(type: 'multiProcessChange', callback: Callback&lt;string&gt;): void
   >
   > 同一持久化文件在当前进程对多进程数据变更订阅的最大数量为50次，超过最大限制后订阅会失败。建议在触发callback回调后及时取消订阅。
   >
-  > 当调用[removePreferencesFromCache](#preferencesremovepreferencesfromcache)或[deletePreferences](#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#preferencesgetpreferences)后需要重新订阅数据变更。
+  > 当调用[removePreferencesFromCache()](#preferencesremovepreferencesfromcache)或[deletePreferences()](#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#preferencesgetpreferences)后需要重新订阅数据变更。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2214,7 +2214,7 @@ on(type: 'dataChange', keys: Array&lt;string&gt;,  callback: Callback&lt;Record&
 
   > **说明：**
   >
-  > 当调用[removePreferencesFromCache](#preferencesremovepreferencesfromcache)或[deletePreferences](#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#preferencesgetpreferences)后需要重新订阅数据变更。
+  > 当调用[removePreferencesFromCache()](#preferencesremovepreferencesfromcache)或[deletePreferences()](#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，在重新[getPreferences()](#preferencesgetpreferences)后需要重新订阅数据变更。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
