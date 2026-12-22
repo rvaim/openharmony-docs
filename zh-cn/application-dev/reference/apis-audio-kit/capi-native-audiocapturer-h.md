@@ -74,8 +74,8 @@ API版本10至26.0.1调用本接口需要ohos.permission.MICROPHONE权限。从A
 
 **需要权限：** 
 
-- API版本26.1.0及以后：N/A
-- API版本10至26.0.1：ohos.permission.MICROPHONE
+- API版本26.1.0+：N/A
+- API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
 
@@ -137,8 +137,8 @@ API版本10至26.0.1调用本接口需要ohos.permission.MICROPHONE权限。从A
 
 **需要权限：** 
 
-- API版本26.1.0及以后：N/A
-- API版本10至26.0.1：ohos.permission.MICROPHONE
+- API版本26.1.0+：N/A
+- API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
 
@@ -169,8 +169,8 @@ API版本10至26.0.1调用本接口需要ohos.permission.MICROPHONE权限。从A
 
 **需要权限：** 
 
-- API版本26.1.0及以后：N/A
-- API版本10至26.0.1：ohos.permission.MICROPHONE
+- API版本26.1.0+：N/A
+- API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
 
