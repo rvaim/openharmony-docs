@@ -512,7 +512,7 @@ getRow(): ValuesBucket
 
 | 类型 | 说明 |
 | -------- | -------- |
-| [ValuesBucket](js-apis-data-ValuesBucket-sys.md) | 返回当前行所有列的值。 |
+| [ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket) | 返回当前行所有列的值。 |
 
 **错误码：**
 
@@ -562,7 +562,7 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;[ValuesBucket](js-apis-data-ValuesBucket-sys.md)[]&gt; | Promise对象，返回获取指定行的所有列数据。 |
+| Promise&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)[]&gt; | Promise对象，返回获取指定行的所有列数据。 |
 
 **错误码：**
 

@@ -48,7 +48,7 @@ DataShareResultSet实例被关闭后，继续使用该实例调用getRow、getRo
 
 **处理步骤**
 
-重新通过[query](js-apis-data-dataShare-sys.md#query)接口获取DataShareResultSet实例，再进行使用。
+重新通过[query](js-apis-data-dataShare.md#query)接口获取DataShareResultSet实例，再进行使用。
 
 ## 15600002 结果集为空或行索引越界
 
@@ -69,7 +69,7 @@ The DataShareResultSet is empty or the row index is out of bounds.
 **处理步骤**
 
 1. 调用rowCount属性确认结果集是否有数据。
-2. 调用getRow前，先调用[goToFirstRow](js-apis-data-DataShareResultSet-sys.md#gotofirstrow)并确认返回true。
+2. 调用getRow前，先调用goToFirstRow并确认返回true。
 3. 检查getRows的position参数是否在[0, rowCount-1]范围内。
 
 ## 15600003 参数错误
