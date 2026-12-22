@@ -181,7 +181,6 @@ static JSVM_Value GetValueStringUtf16(JSVM_Env env, JSVM_CallbackInfo info)
     size_t argc = 1;
     JSVM_Value args[1] = {nullptr};
     OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr);
-    JSVM_Value result = nullptr;
     size_t length = 0;
     char16_t buffer[MAX_BUFFER_SIZE] = {0};
     // 字符串的缓冲区大小
@@ -199,7 +198,7 @@ static JSVM_Value GetValueStringUtf16(JSVM_Env env, JSVM_CallbackInfo info)
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM GetValueStringUtf16 success: %{public}s", str.c_str());
     }
-    return result;
+    return nullptr;
 }
 // GetValueStringUtf16注册回调
 static JSVM_CallbackStruct param[] = {

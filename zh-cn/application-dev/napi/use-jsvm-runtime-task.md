@@ -38,6 +38,7 @@ static map<int, JSVM_CallbackStruct *> g_callBackStructMap;
 static uint32_t g_envtagNumber = 0;
 static std::mutex g_envMapLock;
 // ...
+
 #define CHECK_COND(cond)                                                                                          \
     do {                                                                                                          \
         if (!(cond)) {                                                                                            \
