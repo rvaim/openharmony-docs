@@ -2473,6 +2473,8 @@ Allows an application to export heap memory allocation and deallocation informat
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
 **Valid since**: 12
 
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
