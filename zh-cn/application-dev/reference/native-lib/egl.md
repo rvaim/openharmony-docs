@@ -138,7 +138,7 @@ bool EGLCore::PrepareNativeBuffer() {
 OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 ```
 
-**eglPresentationTimeANDROID()**
+**eglPresentationTimeANDROID**
 
 从API version 12开始，支持使用EGL扩展接口eglPresentationTimeANDROID()设置帧的UI时间戳，单位为纳秒。
 
