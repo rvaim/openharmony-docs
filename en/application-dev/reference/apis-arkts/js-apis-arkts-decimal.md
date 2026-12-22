@@ -4034,7 +4034,7 @@ let data: Decimal = Decimal.random(20);
 
 static sign(n: Value): number
 
-Determines the corresponding value based on the parameter: returns 1 when n > 0, returns -1 when n < 0, returns 0 when n == 0, returns -0 when n is -0, and returns NaN otherwise.
+Determines the corresponding value based on the parameter: returns 1 when n > 0, returns -1 when n < 0, returns 0 when n == 0, and returns NaN otherwise.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -4051,7 +4051,7 @@ Determines the corresponding value based on the parameter: returns 1 when n > 0,
 | Type  | Description                              |
 | ------ | ---------------------------------- |
 | Decimal | Applicable version: 12-17. Returns the sign determination result of the parameter. |
-| number | Applicable version: 18+. Returns the sign determination result of the parameter.<br>1: The parameter is a positive number.<br>-1: The parameter is a negative number.<br>0: The parameter is 0.<br>-0: The parameter is -0.<br>NaN: The parameter is NaN. |
+| number | Applicable version: 18+. Returns the sign determination result of the parameter.<br>1: The parameter is a positive number.<br>-1: The parameter is a negative number.<br>0: The parameter is 0.<br>NaN: The parameter is NaN. |
 
 **Error codes**
 
