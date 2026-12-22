@@ -179,7 +179,7 @@
        Column() {
          Row() {
            // $r('app.string.ButtonA_label')需要替换为开发者所需的资源文件
-           Text(($r('app.string.ButtonA_label')))
+           Text($r('app.string.ButtonA_label'))
              .fontSize(24)
              .fontWeight(FontWeight.Bold)
              .textAlign(TextAlign.Start)
