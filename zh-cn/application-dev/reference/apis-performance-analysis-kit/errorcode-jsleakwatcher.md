@@ -78,3 +78,20 @@ The parameter callback is invalid.
 
 索引0为泄漏列表文件名，后缀为.jsleaklist；索引1为虚拟机内存快照文件名，后缀为.rawheap。
 
+## 10801004 参数obj无效
+
+**错误信息**
+
+Parameter invalid. The input parameter cannot be extended to add a marker.
+
+**错误描述**
+
+在调用接口函数markLifecycleEnded时，传入不可扩展ArkTS对象参数obj。
+
+**可能原因**
+
+1. obj参数传入不可扩展的ArkTS对象。
+
+**处理步骤**
+
+确保传入obj参数为自定义可扩展的ArkTS对象。
