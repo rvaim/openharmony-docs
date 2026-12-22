@@ -6,7 +6,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8101f18a7197c4713c906ad32bb0dfa9b8e71d9a translatedAt=2026-12-21T09:42:54.279Z pushedAt=2026-12-22T06:08:50.900Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8101f18a7197c4713c906ad32bb0dfa9b8e71d9a translatedAt=2026-12-21T09:42:54.279Z pushedAt=2026-12-22T08:04:43.391Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -608,7 +608,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Type| Description|
 | -- | -- |
-| .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size. The value is a number, in fp.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
+| .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
 
 ## NODE_TEXT_PICKER_SELECTED_INDEX
 
