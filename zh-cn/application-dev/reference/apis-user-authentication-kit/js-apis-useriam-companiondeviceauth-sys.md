@@ -572,9 +572,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 const localUserId = 100;
 try {
   const statusMonitor = companionDeviceAuth.getStatusMonitor(localUserId);
-  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {
-    templateId: new Uint8Array([])
-  };
+  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {};
   const handler = (isAuthPassed: boolean, authTrustLevel?: userAuth.AuthTrustLevel): void => {
     console.info('continuous auth changed');
     console.info(`isAuthPassed: ${isAuthPassed}`);
@@ -627,9 +625,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 const localUserId = 100;
 try {
   const statusMonitor = companionDeviceAuth.getStatusMonitor(localUserId);
-  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {
-    templateId: new Uint8Array([])
-  };
+  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {};
   const handler = (isAuthPassed: boolean, authTrustLevel?: userAuth.AuthTrustLevel): void => {
     console.info('continuous auth changed');
     console.info(`isAuthPassed: ${isAuthPassed}`);
@@ -694,9 +690,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 const localUserId = 100;
 try {
   const statusMonitor = companionDeviceAuth.getStatusMonitor(localUserId);
-  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {
-    templateId: new Uint8Array([])
-  };
+  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {};
   const handler = (isAuthPassed: boolean, authTrustLevel?: userAuth.AuthTrustLevel): void => {
     console.info('continuous auth changed');
     console.info(`isAuthPassed: ${isAuthPassed}`);
@@ -789,6 +783,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   companionDeviceAuth.registerDeviceSelectCallback((purpose) => {
+    // 实际使用时，设备ID、设备用户ID和设备子身份资料ID可通过onAvailableDeviceChange订阅返回的DeviceStatus.deviceKey获取
     const addDeviceId = 'addDeviceId'; // 用于添加模板的设备ID
     const otherDeviceId = 'otherDeviceId'; // 用于认证的设备ID
     const addDeviceUserId = 100; // 添加模板设备的用户ID
@@ -904,7 +899,8 @@ updateEnabledBusinessIds(templateId: Uint8Array, enabledBusinessIds: number[]): 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-const templateId = new Uint8Array([1, 2, 3]);
+// 示例模板ID（8个0字节），实际使用时需通过getTemplateStatus()获取模板ID
+const templateId = new Uint8Array(8);
 companionDeviceAuth.updateEnabledBusinessIds(templateId, [companionDeviceAuth.BusinessId.DEFAULT])
   .then(() => {
     console.info('business scope updated');
