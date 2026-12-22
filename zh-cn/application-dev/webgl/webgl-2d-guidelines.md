@@ -55,14 +55,14 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 | GLbyte     | byte               | 纹理八位（一个字节），2的补码表示的有符号整数。                |
 | GLshort    | short              | 16位2的补码表示的有符号整数。                             |
 | GLint      | long               | 32位2的补码表示的有符号整数。                           |
-| GLsizei    | long               | 用于描述尺寸，例如绘图缓冲区（drawing buffer）的宽度和高度。      |
+| GLsizei    | long               | 用来描述尺寸（例如：绘画缓冲drawing buffer 的宽和高）。      |
 | GLintptr   | long long          | 用来表示指针的特殊类型，通常用于指定缓冲区对象的偏移量。       |
 | GLsizeiptr | long long          | 用来表示指针的特殊类型，通常用于指定缓冲区对象的大小。         |
 | GLubyte    | octet              | 八位（一个字节）2的补码表示的无符号整数。                 |
 | GLushort   | unsigned short     | 16位2的补码表示的无符号整数。                          |
 | GLuint    | unsigned long     | 32位2的补码表示的无符号整数。                        |
-| GLfloat   | unrestricted float | 符合IEEE 754标准的32位单精度浮点数。                             |
-| GLclampf   | unrestricted float | 符合IEEE 754标准的32位单精度浮点数，取值范围由具体接口限定。                                      |
+| GLfloat   | unrestricted float | 32位的IEEE标准的浮点数。                             |
+| GLclampf   | unrestricted float | 限值32位IEEE浮点数。                                      |
 
 ### 接口说明
 
