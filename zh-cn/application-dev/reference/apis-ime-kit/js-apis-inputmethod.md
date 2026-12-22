@@ -601,7 +601,7 @@ switchCurrentInputMethodAndSubtype(inputMethodProperty: InputMethodProperty, inp
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-|inputMethodProperty |  [InputMethodProperty](#inputmethodproperty8)| 是 | 目标输入法。说明：只需填写name和id字段即可唯一指定一个输入法，无需填写label、icon等可选字段。 |
+|inputMethodProperty |  [InputMethodProperty](#inputmethodproperty8)| 是 | 目标输入法。**说明：** 只需填写name和id字段即可唯一指定一个输入法，无需填写label、icon等可选字段。 |
 |inputMethodSubtype |  [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)| 是 | 目标输入法子类型。 |
 | callback | AsyncCallback&lt;boolean&gt; | 是 | 回调函数。当输入法和子类型切换成功，err为undefined，data为获取到的切换子类型结果true；否则为错误对象。 |
 
