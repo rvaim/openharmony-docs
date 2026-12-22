@@ -1,4 +1,4 @@
-#  使用WebGL绘制图形
+# 使用WebGL绘制图形
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -21,7 +21,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
 将缓冲区中的数据推送到着色器中还需涉及“着色器程序”，一个负责关联着色器和缓冲区的JavaScript对象。一个WebGLProgram对象由两个编译过后的WebGLShader组成，即顶点着色器和片元着色器（均由GLSL语言所写）。
 
-###  着色器
+### 着色器
 
 着色器可以理解为运行在显卡中的指令和数据。在WebGL中，着色器是用OpenGL ES着色语言（GLSL）编写的。
 
@@ -31,7 +31,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
 - 片元着色器：最基本的任务是对需要处理的屏幕上的每个像素输出一个颜色值。
 
-###  图片光栅化
+### 图片光栅化
 
 将顶点着色器输出的二维空间中的点坐标，转化为需要处理的像素并传递给片元着色器的过程。
 
@@ -39,10 +39,9 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
 帧缓冲区对象为绘图缓冲区提供替代呈现目标。它们是颜色、深度和模板缓冲区的集合，通常用于渲染图像。
 
-###  纹理
+### 纹理
 
-纹理是一种图像，可以应用到3D模型的表面上。WebGL中的纹理有许多属性，包括宽度、高度、格式和类型。在使用纹理时，需要将其加载到WebGL中，并将其绑定到一个纹理单元上。
-
+纹理是一种图像，可以应用到3D模型的表面上。WebGL中的纹理有许多属性，包括宽度、高度、格式和类型。使用纹理时，先将纹理对象绑定到当前活动的纹理单元，再上传纹理数据。
 
 ## 变量与接口说明
 
@@ -56,20 +55,20 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 | GLbyte     | byte               | 纹理八位（一个字节），2的补码表示的有符号整数。                |
 | GLshort    | short              | 16位2的补码表示的有符号整数。                             |
 | GLint      | long               | 32位2的补码表示的有符号整数。                           |
-| GLsizei    | long               | 用来描述尺寸（例如：绘画缓冲drawing buffer 的宽和高）。      |
+| GLsizei    | long               | 用于描述尺寸，例如绘图缓冲区（drawing buffer）的宽度和高度。      |
 | GLintptr   | long long          | 用来表示指针的特殊类型，通常用于指定缓冲区对象的偏移量。       |
 | GLsizeiptr | long long          | 用来表示指针的特殊类型，通常用于指定缓冲区对象的大小。         |
 | GLubyte    | octet              | 八位（一个字节）2的补码表示的无符号整数。                 |
 | GLushort   | unsigned short     | 16位2的补码表示的无符号整数。                          |
 | GLuint    | unsigned long     | 32位2的补码表示的无符号整数。                        |
-| GLfloat   | unrestricted float | 32位的IEEE标准的浮点数。                             |
-| GLclampf   | unrestricted float | 限值32位IEEE浮点数。                                      |
+| GLfloat   | unrestricted float | 符合IEEE 754标准的32位单精度浮点数。                             |
+| GLclampf   | unrestricted float | 符合IEEE 754标准的32位单精度浮点数，取值范围由具体接口限定。                                      |
 
 ### 接口说明
 
 | 接口名                                                       | 描述                                                   |
 | ------------------------------------------------------------ | ------------------------------------------------------ |
-| canvas.getContext                                            | 获取Canvas对象的上下文。                                 |
+| canvas.getContext(type: "webgl", options?: WebGLContextAttributes): WebGLRenderingContext | 获取Canvas的WebGL渲染上下文。 |
 | webgl.createBuffer(): WebGLBuffer \| null                    | 创建与初始化WebGL数据缓冲区。                          |
 | webgl.bindBuffer(target: GLenum, buffer: WebGLBuffer \| null): void | 将WebGL数据缓冲区与目标进行绑定。                      |
 | webgl.bufferData(target: GLenum, data: BufferSource \| null, usage: GLenum): void | 创建并初始化WebGL的数据存储区。                        |
@@ -166,7 +165,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 3. 在`index.js`中实现绘制逻辑。
 
    - 点击按钮时，`main()`通过`this.$refs.canvas1`获取画布，调用`getContext('webgl')`获取WebGL上下文，再调用`drawSquare()`绘制正方形。
-   - `drawSquare()`调用`compile()`分别编译顶点着色器和片元着色器，并将两者链接为着色器程序。顶点着色器将顶点坐标从[-1, 1]映射到[0, 1]，片元着色器根据插值后的坐标计算渐变颜色。
+   - `drawSquare()`调用`compile()`分别编译顶点着色器和片元着色器，并将两者链接为着色器程序。顶点着色器将顶点位置写入`gl_Position`，并将顶点的横、纵坐标分别从[-1, 1]映射到[0, 1]，将结果存入`vUV`。片元着色器根据插值后的`vUV`计算渐变颜色。
    - 将左上、左下、右上、右下四个顶点的坐标写入缓冲区，通过`vertexAttribPointer()`指定每个顶点包含两个浮点数，并启用顶点属性`aPosition`。
    - 取绘图缓冲区宽高中较小值的86%作为正方形边长，调用`viewport()`设置居中的正方形视口，避免图形随画布宽高比变化而拉伸。
    - 将画布清为黑色，调用`drawArrays()`以`TRIANGLE_STRIP`模式绘制两个共用一条边的三角形，组成正方形。提交绘制命令后释放缓冲区和着色器程序。
