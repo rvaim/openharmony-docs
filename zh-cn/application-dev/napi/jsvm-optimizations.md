@@ -133,7 +133,7 @@ if (script_run_completed) {
 
 过去发现，针对仅需要判断对象类型的场景，存在一种相对低效的使用方法：
 
-从OH_JSVM_Typeof接口获取类型后，再判断是否与某个类型相同。
+从OH_JSVM_Typeof()接口获取类型后，再判断是否与某个类型相同。
 
 这种方法需要先查询object的类型，这种方法相对于直接使用is方法会更慢，因此我们新增了针对基础类型的IsXXX系列方法，用更高效的接口代替了相对低效的接口。下面的示例中使用到的JSVM-API可以参考 [JSVM数据类型与接口说明](./jsvm-data-types-interfaces.md)，这里仅展示调用的步骤。
 
@@ -163,7 +163,7 @@ bool Test::IsFunction(JSVM_Env env, JSVM_Value jsvmValue) const {
 
 以某生态应用小程序场景为例，这个优化可以带来的性能收益端到端有150ms，总占比约5%。
 
-**直接使用OH_JSVM_CreateReference，避免创建冗余的object**
+**直接使用OH_JSVM_CreateReference()，避免创建冗余的object**
 
 过去存在这样一种创建reference的路径：
 
