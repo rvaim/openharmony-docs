@@ -90,7 +90,7 @@ API版本10至26.0.1调用本接口需要ohos.permission.MICROPHONE权限。从A
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常，例如未获得ohos.permission.MICROPHONE权限。 |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>         AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常。 |
 
 ### OH_AudioCapturer_Start()
 
@@ -153,7 +153,7 @@ API版本10至26.0.1调用本接口需要ohos.permission.MICROPHONE权限。从A
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常，例如未获得ohos.permission.MICROPHONE权限。 |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>         AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常。 |
 
 ### OH_AudioCapturer_Stop()
 
@@ -185,7 +185,7 @@ API版本10至26.0.1调用本接口需要ohos.permission.MICROPHONE权限。从A
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常，例如未获得ohos.permission.MICROPHONE权限。 |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>         AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常。 |
 
 ### OH_AudioCapturer_Flush()
 
