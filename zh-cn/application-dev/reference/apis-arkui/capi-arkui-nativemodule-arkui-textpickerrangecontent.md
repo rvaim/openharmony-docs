@@ -31,9 +31,9 @@ typedef struct {...} ARKUI_TextPickerRangeContent
 
 > **说明：**
 >
-> - 每一项至少提供icon、text其中之一，可为仅icon、仅text或两者同时设置。
+> - 每项可仅设置icon、仅设置text或同时设置两者；两者均为空时，该项无可显示的图文内容。
 > - 当文本长度大于列宽时，text内容会被截断显示。
-> - 建议使用[OH_ArkUI_TextPickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_create)创建数组后，通过[OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_seticonatindex)和[OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_settextatindex)设置各位置数据，以确保数据结构正确性，不建议手动拼装原始结构体。如果手动拼装结构体或未使用Create方法初始化，可能导致数组对象未正确初始化、内存管理异常或类型不匹配等问题。
-> - 在[NODE_TEXT_PICKER_OPTION_RANGE](capi-native-node-h-nodeattributetype-informationselection.md#node_text_picker_option_range)中配合rangeType为`ARKUI_TEXTPICKER_RANGETYPE_RANGE_CONTENT`（取值为2）时使用本结构体。
+> - 从API version 19开始，可使用[OH_ArkUI_TextPickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_create)创建数组句柄，通过[OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_seticonatindex)和[OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_settextatindex)设置各位置数据，使用完毕后调用[OH_ArkUI_TextPickerRangeContentArray_Destroy](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_destroy)释放。
+> - 在[NODE_TEXT_PICKER_OPTION_RANGE](capi-native-node-h-nodeattributetype-informationselection.md#node_text_picker_option_range)中配合rangeType为`ARKUI_TEXTPICKER_RANGETYPE_RANGE_CONTENT`（取值为2）时，object参数应传入数组句柄，不能直接传入本结构体的指针。
 
 

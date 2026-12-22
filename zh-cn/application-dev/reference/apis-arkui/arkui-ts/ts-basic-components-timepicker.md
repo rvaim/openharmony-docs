@@ -423,8 +423,8 @@ enableCascade(enabled: boolean)
 >
 > **制约关系：**
 >
-> - 若loop参数为false或未设置为true，enableCascade(true)将不生效，上午/下午标识不会自动切换。
-> - 必须同时设置loop(true)才能启用自动切换功能。
+> - 若loop为false，enableCascade(true)将不生效，上午/下午标识不会自动切换。
+> - loop默认为true，未设置loop时也可启用自动切换功能，无需显式调用loop(true)。
 > - 设置了非默认start/end时，enableCascade的自动切换也不生效。
 > - 与useMilitaryTime存在依赖：仅当useMilitaryTime为false（12小时制）时，enableCascade才生效。
 
