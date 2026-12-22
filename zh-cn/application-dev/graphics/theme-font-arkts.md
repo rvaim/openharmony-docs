@@ -133,7 +133,7 @@
    }
    ```
 
-7. 创建渲染节点更新函数，并导出函数，供其他文件（如：EntryAbility.ets）使用；重新绘制节点目的为更新排版中字体信息，若不更新字体信息，使用之前残留结果，可能造成文字乱码。
+7. 创建渲染节点更新函数并导出，供其他文件（如EntryAbility.ets）调用；重新绘制节点的目的是更新排版中的字体信息。若未重新绘制，渲染节点将沿用旧字体的排版结果，可能导致文字乱码。
 
    <!-- @[arkts_theme_font_export_update](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ThemeFont/entry/src/main/ets/pages/Index.ets) --> 
    
