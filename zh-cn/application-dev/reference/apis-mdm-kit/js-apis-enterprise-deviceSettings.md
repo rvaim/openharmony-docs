@@ -865,13 +865,7 @@ try {
 
 // 设置电池供电场景下指定用户的电源策略，超时灭屏后自动进入睡眠，延迟时间为60000毫秒
 try {
-  let powerPolicyValue: string = JSON.stringify({
-    powerScene: 0,
-    powerPolicy: {
-      powerPolicyAction: 1,
-      delayTime: 60000
-    }
-  });
+  let powerPolicyValue: string = '{"powerScene":0,"powerPolicy":{"powerPolicyAction":1,"delayTime":60000}}';
   deviceSettings.setValueForAccount(deviceSettings.SettingsItem.POWER_POLICY_DC, accountId, powerPolicyValue);
   console.info('Succeeded in setting power policy for battery power supply scenario.');
 } catch (err) {

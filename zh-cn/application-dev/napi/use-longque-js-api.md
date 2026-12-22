@@ -214,7 +214,7 @@ static const char *STR_TASK = R"JS(
     return obj;
   }
 
-  // 使用Longque JSVM API之后的代码
+  // 使用Longque JS API之后的代码
   function opt(underlying) {
     var delegate = __Longque__.createDelegate(
       underlying,
@@ -255,7 +255,7 @@ static const char *STR_TASK = R"JS(
     const n = 10000;
     // 测试原js代码的运行时间
     doTest('base', base, underlying, n);
-    // 测试使用Longque JSVM API之后的运行时间
+    // 测试使用Longque JS API之后的运行时间
     doTest('opt', opt, underlying, n);
   }
 

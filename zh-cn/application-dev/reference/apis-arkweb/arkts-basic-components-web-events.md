@@ -1676,7 +1676,6 @@ onClientAuthenticationRequest(callback: Callback\<OnClientAuthenticationEvent\>)
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManager } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1685,7 +1684,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
   uri: string = ''
 
   aboutToAppear(): void {
@@ -1967,7 +1966,6 @@ onVerifyPin(callback: OnVerifyPinCallback)
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManagerDialog } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1976,7 +1974,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
 
   aboutToAppear(): void {
     webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.MULTIPLE)
@@ -2318,11 +2316,11 @@ onContextMenuShow(callback: Callback\<OnContextMenuShowEvent, boolean\>)
               console.info(TAG + "x coord = " + event.param.x());
               console.info(TAG + "link url = " + event.param.getLinkUrl());
               this.linkUrl = event.param.getLinkUrl();
+              this.showMenu = true;
+              this.offsetX = 0;
+              this.offsetY = Math.max(this.uiContext.px2vp(event?.param.y() ?? 0), 0);
+              console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
             }
-            console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
-            this.showMenu = true;
-            this.offsetX = 0;
-            this.offsetY = Math.max(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0, 0);
             return true;
           })
           .bindPopup(this.showMenu,
@@ -2526,7 +2524,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
             }
             this.showMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .onContextMenuUpdate((menuItemId, options) => {
@@ -2569,7 +2567,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
 
             this.showNewMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .bindPopup(this.showNewMenu,

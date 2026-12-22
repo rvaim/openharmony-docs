@@ -478,7 +478,7 @@ let originMenusMap: Map<string, C | null> = new Map<string, C | null>
 
 **原因**
 
-`(item instanceof C) ? item: null` 需要声明类型为`C | null`，由于编译器无法推导出`map`的泛型类型参数，需要显式标注。
+`(item instanceof C) ? item: null` 需要声明类型为`C | null`，由于编译器无法推导出`map()`的泛型类型参数，需要显式标注。
 
 ## arkts-no-regexp-literals
 

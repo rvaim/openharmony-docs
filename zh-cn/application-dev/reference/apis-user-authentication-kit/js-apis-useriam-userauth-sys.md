@@ -126,7 +126,7 @@ sendNotice(noticeType: NoticeType, eventData: string): void
 import { userAuth } from '@kit.UserAuthenticationKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-interface  EventData {
+interface EventData {
   widgetContextId: number;
   event: string;
   version: string;
@@ -142,7 +142,7 @@ try {
     version: '1',
     payload: {
       type: ['pin']
-    } as Payload,
+    },
   };
   const jsonEventData = JSON.stringify(eventData);
   let noticeType = userAuth.NoticeType.WIDGET_NOTICE;

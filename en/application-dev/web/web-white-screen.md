@@ -341,8 +341,8 @@ The **Web** component provides two rendering modes, which can be adapted to diff
 - In asynchronous rendering mode (renderMode: [RenderMode](../reference/apis-arkweb/arkts-basic-components-web-e.md#rendermode12).ASYNC_RENDER), the width and height of a **Web** component cannot exceed 7,680 px (physical pixels). Otherwise, a white screen is displayed.
 
 The **Web** component provides the adaptive page layout capability. For details, see [Fitting In the Page Content Layout](web-fit-content.md). Pay attention to the following restrictions when using the capability:
-- Set the synchronous rendering mode through **webSetting({renderingMode: WebRenderingMode.SYNCHRONOUS})**.
-- Disable the scrolling effect through **webSetting({overScrollMode: OverScrollMode.NEVER})**.
+- Set the synchronous rendering mode through `Web({renderMode: RenderMode.SYNC_RENDER})`.
+- Disable the scrolling effect through `.overScrollMode(OverScrollMode.NEVER)`.
 - Do not dynamically adjust the component height in this mode to ensure that the page height is fixed.
 - Do not enable the **RESIZE_CONTENT** attribute in **FIT_CONTENT** mode to avoid layout invalidation.
 - There is a calculation conflict between the CSS style `height: <number> vh` and the adaptive page layout of the **Web** component size. Check whether `height: <number> vh` is the first height CSS style inside the body node. In the following structure, the height of the DOM node with ID 2 will be 0, causing a white screen.

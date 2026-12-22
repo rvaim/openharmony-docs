@@ -698,7 +698,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```ts
 JSVM DefineMethodPropertiesExample success:26
 JSVM defineStringPropertiesExample success:Hello!
-JSVM getterCallback success:Hello world!
+JSVM getterCallback success:Hello
 ```
 
 ### OH_JSVM_GetAllPropertyNames

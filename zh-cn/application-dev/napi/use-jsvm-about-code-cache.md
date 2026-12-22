@@ -111,12 +111,12 @@ JSVM_Value UseCodeCache(JSVM_Env env, JSVM_CallbackInfo info)
     return result;
 }
 
-// Register a callback.
+// 注册回调
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = UseCodeCache}
 };
 static JSVM_CallbackStruct *method = param;
-// Register the C++ callback as a JSVM globalThis.UseCodeCache property for the JS to call.
+// 将C++回调注册为JS可调用的globalThis.UseCodeCache属性
 static JSVM_PropertyDescriptor descriptor[] = {
     {"UseCodeCache", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };

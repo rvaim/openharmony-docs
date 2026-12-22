@@ -671,7 +671,7 @@ startDeviceManager(token: number, callback: AsyncCallback\<void>): void
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -707,7 +707,7 @@ startDeviceManager(token: number, options: ContinuationExtraParams, callback: As
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -749,7 +749,7 @@ startDeviceManager(token: number, options?: ContinuationExtraParams): Promise\<v
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -794,7 +794,7 @@ startContinuationDeviceManager(token: number, callback: AsyncCallback\<void>): v
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -849,7 +849,7 @@ startContinuationDeviceManager(token: number, options: ContinuationExtraParams, 
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -910,7 +910,7 @@ startContinuationDeviceManager(token: number, options?: ContinuationExtraParams)
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -974,7 +974,7 @@ updateConnectStatus(token: number, deviceId: string, status: DeviceConnectState,
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -997,7 +997,7 @@ updateConnectStatus(token: number, deviceId: string, status: DeviceConnectState)
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -1025,7 +1025,7 @@ updateContinuationState(token: number, deviceId: string, status: DeviceConnectSt
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1063,7 +1063,7 @@ updateContinuationState(token: number, deviceId: string, status: DeviceConnectSt
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 

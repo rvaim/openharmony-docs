@@ -171,9 +171,12 @@ JSVM API TEST: Called Finally
 
 cpp 部分代码
 
-```cpp
+<!-- @[oh_jsvm_set_microtask_policy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/setmicrotaskpolicy/src/main/cpp/hello.cpp) -->
+
+``` C++
 // OH_JSVM_SetMicrotaskPolicy的样例方法
-static int SetMicrotaskPolicy(JSVM_VM vm, JSVM_Env env) {
+static int SetMicrotaskPolicy(JSVM_VM vm, JSVM_Env env)
+{
     // 默认或将策略设置为 JSVM_MICROTASK_AUTO 的行为
     const char *scriptEvalMicrotask = R"JS(
         evaluateMicrotask = false;
@@ -203,7 +206,8 @@ static int SetMicrotaskPolicy(JSVM_VM vm, JSVM_Env env) {
     CHECK_RET(OH_JSVM_GetValueBool(env, hasEvaluateMicrotask, &val));
     OH_LOG_INFO(
         LOG_APP,
-        "Policy: JSVM_MICROTASK_EXPLICIT, evaluateMicrotask before calling OH_JSVM_PerformMicrotaskCheckpoint: %{public}d",
+        "Policy: JSVM_MICROTASK_EXPLICIT, evaluateMicrotask before calling "
+        "OH_JSVM_PerformMicrotaskCheckpoint: %{public}d",
         val);
 
     CHECK_RET(OH_JSVM_PerformMicrotaskCheckpoint(vm));
@@ -211,19 +215,22 @@ static int SetMicrotaskPolicy(JSVM_VM vm, JSVM_Env env) {
     CHECK_RET(OH_JSVM_GetValueBool(env, hasEvaluateMicrotask, &val));
     OH_LOG_INFO(
         LOG_APP,
-        "Policy: JSVM_MICROTASK_EXPLICIT, evaluateMicrotask after calling OH_JSVM_PerformMicrotaskCheckpoint: %{public}d",
+        "Policy: JSVM_MICROTASK_EXPLICIT, evaluateMicrotask after calling "
+        "OH_JSVM_PerformMicrotaskCheckpoint: %{public}d",
         val);
 
     return 0;
 }
 
-static void RunDemo(JSVM_VM vm, JSVM_Env env) {
+static void RunDemo(JSVM_VM vm, JSVM_Env env)
+{
     if (SetMicrotaskPolicy(vm, env) != 0) {
         OH_LOG_ERROR(LOG_APP, "Run Microtask Policy failed");
     }
 }
 
-static int32_t TestJSVM() {
+static int32_t TestJSVM()
+{
     JSVM_InitOptions initOptions = {0};
     JSVM_VM vm;
     JSVM_Env env = nullptr;
@@ -255,6 +262,7 @@ static int32_t TestJSVM() {
     return 0;
 }
 ```
+
 
 预期输出结果：
 ```txt

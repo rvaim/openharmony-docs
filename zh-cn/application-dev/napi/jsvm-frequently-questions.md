@@ -69,7 +69,7 @@ status: active
            {"consoleinfo", NULL, &param[0], NULL, NULL, NULL, JSVM_DEFAULT},
            {"add", NULL, &param[1], NULL, NULL, NULL, JSVM_DEFAULT},
        };
-       // create env, register native method, and open env scope
+        // 创建环境，注册native方法，并打开环境作用域
        JSVM_Env env;
        OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env);
       // ...
@@ -80,7 +80,7 @@ status: active
 
    在上述示例代码中，JS引擎实例在函数结束前被关闭，因此可以直接使用栈上的`param`。
 
-3. Q：`OH_JSVM_ReferenceRef`、`OH_JSVM_ReferenceUnRef`、`OH_JSVM_CreateReference`、`OH_JSVM_DeleteReference`时程序崩溃。
+3. Q：`OH_JSVM_ReferenceRef`、`OH_JSVM_ReferenceUnref`、`OH_JSVM_CreateReference`、`OH_JSVM_DeleteReference`时程序崩溃。
 
    A：检查是否同时有多个线程持有和释放`JSVM_Ref`，见[多线程共享引擎实例](jsvm-guidelines.md#多线程共享引擎实例)。
 
