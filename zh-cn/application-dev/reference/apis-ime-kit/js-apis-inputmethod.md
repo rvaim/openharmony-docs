@@ -2120,7 +2120,7 @@ setCallingWindow(windowId: number, callback: AsyncCallback&lt;void&gt;): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口Id。该参数应为整数。推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getWindowProperties9)方法获取窗口id属性。|
+| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口Id。该参数应为整数。推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。|
 | callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当设置成功时，err为undefined；否则为错误对象。 |
 
 **错误码：**
@@ -2167,7 +2167,7 @@ setCallingWindow(windowId: number): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口Id。该参数应为整数。推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getWindowProperties9)方法获取窗口id属性。 |
+| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口Id。该参数应为整数。推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
 
 **返回值：**
 
