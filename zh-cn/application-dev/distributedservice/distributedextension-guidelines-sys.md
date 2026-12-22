@@ -125,7 +125,7 @@ hidumper -s 4700 -a "buscenter -l remote_device_info"
    import { AbilityConstant, Want } from '@kit.AbilityKit';
    import { abilityConnectionManager, DistributedExtensionAbility } from '@kit.DistributedServiceKit';
    ```
-3. 开发者可以自定义 `MDSExtension.ets`文件，类中继承 `DistributedExtensionAbility`，通过重写其 `onCreate()`、`onDestroy()`和 `onCollaborate()`方法，使其达到在分布式能力扩展的创建、销毁和连接回调的使用。
+3. 开发者可以自定义 `MDSExtension.ets`文件，类中继承 `DistributedExtensionAbility`，通过重写其 `onCreate()`、`onDestroy()`和 `onCollaborate()`方法，使其达到在分布式能力扩展的创建、销毁和连接回调的作用。
    
    下面的示例展示了一个空实现的 `MDSExtension.ets`文件，根据对应日志可观测其生命周期：
    
