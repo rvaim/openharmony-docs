@@ -76,7 +76,7 @@ certmgr installUserCA ca_cert.pem
 
 > **说明：**
 >
-> - 使用`-g`参数安装到所有用户级（GlobalUser）目录时，受设备安全策略管控。设备安全策略可通过`installGlobalUserCA_defaultConfig`、`enableInstallGlobalUserCA_userList`和`disableInstallGlobalUserCA_userList`配置项控制是否允许当前用户安装所有用户级CA证书。
+> - 使用`-g`参数安装到所有用户级（GlobalUser）目录时，受设备安全策略管控。设备安全策略可通过`installGlobalUserCA_defaultConfig`、`enableInstallGlobalUserCA_userList`和`disableInstallGlobalUserCA_userList`配置项控制是否允许当前用户安装所有用户级（GlobalUser）CA证书。
 > - 安装证书时系统会拉起身份认证界面，认证界面标题会根据设备系统语言进行本地化显示。
 > - P7B格式证书可能包含多张证书，安装成功后会输出每个证书的URI。
 
@@ -159,7 +159,7 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 
 - certificate count: 始终输出，取值为证书数量。
 - certType: userCA 固定输出，当前命令仅查询用户CA证书。
-- scope 取值为currentUser（当前用户目录，userId 为当前用户）或globalUser（所有用户级目录，userId 为 0）。指定-gu时，每本证书按自身所属目录分别显示。
+- scope 取值为currentUser（当前用户目录，userId 为当前用户）或globalUser（所有用户级（GlobalUser）目录，userId 为 0）。指定-gu时，每本证书按自身所属目录分别显示。
 - state 取值为enable（已启用）或disable（已禁用）。
 - SHA-256 hash:/SHA-1 hash: 仅在指定-z时输出，十六进制大写，按证书 DER 编码计算。
 - pem: 及其后的PEM内容仅在指定-p时输出，PEM 内容本身自带换行。
@@ -312,11 +312,11 @@ cat ca_cert.pem | certmgr uninstallUserCA
 
 **可能原因**
 
-使用`-g`参数安装所有用户级CA证书时，当前用户被设备安全策略禁止管理全局用户CA证书。
+使用`-g`参数安装所有用户级（GlobalUser）CA证书时，当前用户被设备安全策略禁止管理所有用户级（GlobalUser）CA证书。
 
 **处理步骤**
 
-确认设备安全策略配置是否允许当前用户安装所有用户级CA证书。判定逻辑如下：
+确认设备安全策略配置是否允许当前用户安装所有用户级（GlobalUser）CA证书。判定逻辑如下：
 - `disableInstallGlobalUserCA_userList`：用户ID列表，以`|`分隔（如`100|101`）。当前用户ID在该列表中则禁止安装。
 - `installGlobalUserCA_defaultConfig`：默认策略，取值为`enable`或`disable`。当取值为`disable`时，默认禁止所有用户安装，除非当前用户ID在`enableInstallGlobalUserCA_userList`中。
 - `enableInstallGlobalUserCA_userList`：允许安装的用户ID列表，以`|`分隔。仅在`installGlobalUserCA_defaultConfig`为`disable`时生效。
@@ -325,7 +325,7 @@ cat ca_cert.pem | certmgr uninstallUserCA
 
 ### CM_CMD_ERR_INTERNAL_ERROR
 
-Internal error，报错提示：`Install failed: Permission denied`
+内部错误，报错提示：`Install failed: Permission denied`
 
 **可能原因**
 
@@ -353,13 +353,13 @@ Internal error，报错提示：`Install failed: Permission denied`
 
 **可能原因**
 
-通过certFile卸载时，在当前用户或全局用户目录下未找到与指定certFile的SHA-256匹配的已安装用户CA证书。
+通过certFile卸载时，在当前用户或所有用户级（GlobalUser）目录下未找到与指定certFile的SHA-256匹配的已安装用户CA证书。
 
 **处理步骤**
 
 1. 使用`certmgr findUserCA -z`查看已安装的用户CA证书及其SHA-256哈希值。
 2. 确认certFile与安装时使用的证书文件一致，或通过哈希值比对确认证书已安装。
-3. 如需卸载全局用户证书，确保使用`-g`参数指定在全局用户目录下查找。
+3. 如需卸载所有用户级（GlobalUser）证书，确保使用`-g`参数指定在所有用户级（GlobalUser）目录下查找。
 
 ### 查询失败（findUserCA）
 
