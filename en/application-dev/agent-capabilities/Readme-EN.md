@@ -18,6 +18,6 @@
     - [Ability Management Tool (ohos-aa)](cli-command-aa.md)
     - [Querying Application Information (public-dump)](cli-public-dump.md)
     - [Clipboard Tool (ohos-pasteboard)](cli-command-pasteboard.md)
-    - [Font Management Commands (ohos-fontManager)](cli-command-font-manager.md)
+    - [Font Management Commands (ohos-fontManager) (for System Applications Only)](cli-command-font-manager-sys.md)
     - [Window Management Commands (ohos-window)](cli-command-window.md)
     - [Input Method Framework Commands (ohos-imf)](cli-command-imf.md)

@@ -1,4 +1,4 @@
-# Font Management Commands (ohos-fontManager)
+# Font Management Commands (ohos-fontManager) (for System Applications Only)
 
 <!--Kit: Localization Kit-->
 <!--Subsystem: Global-->
