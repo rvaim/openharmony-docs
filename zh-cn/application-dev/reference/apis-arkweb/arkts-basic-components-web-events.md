@@ -1676,7 +1676,6 @@ onClientAuthenticationRequest(callback: Callback\<OnClientAuthenticationEvent\>)
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManager } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1685,7 +1684,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
   uri: string = ''
 
   aboutToAppear(): void {
@@ -1967,7 +1966,6 @@ onVerifyPin(callback: OnVerifyPinCallback)
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManagerDialog } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1976,7 +1974,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
 
   aboutToAppear(): void {
     webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.MULTIPLE)
