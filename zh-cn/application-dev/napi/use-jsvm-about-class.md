@@ -110,12 +110,14 @@ const char *srcCallNative = R"JS(
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 NewInstance:{"name":"apple"}
 ```
 ### OH_JSVM_GetNewTarget()
 
 用于获取函数的元属性new.target值。在JavaScript中，new.target是一个特殊的元属性，用于检测函数或构造函数是否是通过 'new' 运算符被调用的。
+
+示例代码与OH_JSVM_DefineClass()合并展示，请参考下文[OH_JSVM_DefineClass()](#oh_jsvm_defineclass)中的`CreateInstance()`方法。
 
 ### OH_JSVM_DefineClass()
 
@@ -212,7 +214,7 @@ const char *srcCallNative = R"JS(
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 Create Instance
 
 NAPI MyObject::New newTarget != nullptr
@@ -229,9 +231,13 @@ NewInstance:{"name":"lilei"}
 
 在JavaScript对象中封装原生实例。稍后可以使用OH_JSVM_Unwrap()解包原生实例。
 
+示例代码与OH_JSVM_RemoveWrap()合并展示，请参考下文[OH_JSVM_RemoveWrap()](#oh_jsvm_removewrap)中的`WrapObject()`方法。
+
 ### OH_JSVM_Unwrap()
 
-解包JavaScript对象中先前封装的原生实例
+解包JavaScript对象中先前封装的原生实例。
+
+示例代码与OH_JSVM_RemoveWrap()合并展示，请参考下文[OH_JSVM_RemoveWrap()](#oh_jsvm_removewrap)中的`WrapObject()`和`RemoveWrap()`方法。
 
 ### OH_JSVM_RemoveWrap()
 
@@ -244,7 +250,7 @@ cpp部分代码
 ``` C++
 #include <string>
 // ...
-// OH_JSVM_GetNewTarget、OH_JSVM_DefineClass、OH_JSVM_Wrap、OH_JSVM_Unwrap、OH_JSVM_RemoveWrap的样例方法
+// OH_JSVM_Wrap、OH_JSVM_Unwrap、OH_JSVM_RemoveWrap的样例方法
 
 // 自定义类结构体Object
 struct Object {
@@ -332,7 +338,7 @@ const char *srcCallNative = R"JS(
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 JSVM wrap
 
 JSVM name: lilei
@@ -531,6 +537,6 @@ const char *srcCallNative = R"JS(testDefineClassWithOptions();)JS";
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 Run OH_JSVM_DefineClassWithOptions: Success
 ```

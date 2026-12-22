@@ -53,6 +53,7 @@ static bool before_flag1 = false;
 static bool before_flag2 = false;
 static bool after_flag1 = false;
 static bool after_flag2 = false;
+static bool after_flag3 = false;
 
 void OnBeforeGC(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
@@ -83,9 +84,10 @@ void OnAfterGC2(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void
     after_flag2 = true;
 }
 
+// 仅用于测试移除未注册回调场景，预期不会被触发
 void OnAfterGC3(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
-    after_flag2 = true;
+    after_flag3 = true;
 }
 
 static JSVM_Value TriggerGC(JSVM_Env env, JSVM_CallbackInfo info)
@@ -97,6 +99,7 @@ static JSVM_Value TriggerGC(JSVM_Env env, JSVM_CallbackInfo info)
     before_flag2 = false;
     after_flag1 = false;
     after_flag2 = false;
+    after_flag3 = false;
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
     // 设置两个回调函数，在GC执行之前触发回调
@@ -126,6 +129,7 @@ static JSVM_Value TriggerGC(JSVM_Env env, JSVM_CallbackInfo info)
         (before_flag2) &&
         (after_flag1) &&
         (!after_flag2) &&
+        (!after_flag3) &&
         (remove_repeated) &&
         (remove_notAdded) &&
         (add_repeated)) {
@@ -154,7 +158,7 @@ const char *srcCallNative = R"JS(triggerGC();)JS";
 **执行结果**
 
 在LOG中输出下面结果：
-```cpp
+```txt
 == before GC ==
 gc type: 4
 gc flag: 4

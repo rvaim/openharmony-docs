@@ -111,7 +111,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmCreateThrowError();)JS";
 ```
 
 预期输出结果
-```ts
+```txt
 JSVM error message: HasError, error code: -1
 ```
 
@@ -161,7 +161,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmThrowError();jsVmThrowError("self defined
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM error message: has Error, error code: -1
 JSVM error message: self defined error message, error code: self defined error code
 ```
@@ -212,7 +212,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmThrowTypeError();jsVmThrowTypeError("self
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM error message: throwing type error, error code: -1
 JSVM error message: self defined error message, error code: self defined error code
 ```
@@ -259,7 +259,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmThrowRangeError(1);)JS";
 
 
 预期输出结果：
-```ts
+```txt
 JSVM error message: Expected two numbers as arguments, error code: OH_JSVM_ThrowRangeError
 ```
 
@@ -309,7 +309,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmThrowSyntaxError();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM error message: throw syntax error, error code: JsVmThrowSyntaxError
 ```
 
@@ -356,7 +356,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmIsError(Error()))JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API call OH_JSVM_IsError success, result is 1
 ```
 
@@ -401,7 +401,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmCreateTypeError();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API Create TypeError SUCCESS
 ```
 
@@ -446,7 +446,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmCreateRangeError();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API CreateRangeError SUCCESS
 ```
 ### OH_JSVM_CreateSyntaxError()
@@ -490,7 +490,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmCreateSyntaxError();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API CreateSyntaxError SUCCESS
 ```
 
@@ -532,7 +532,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmGetAndClearLastException();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API OH_JSVM_GetAndClearLastException SUCCESS
 ```
 
@@ -586,7 +586,7 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmIsExceptionPending();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API OH_JSVM_IsExceptionPending: SUCCESS
 ```
 
@@ -640,6 +640,6 @@ const char *SRC_CALL_NATIVE = R"JS(jsVmGetLastErrorInfo();)JS";
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM API OH_JSVM_GetLastErrorInfo: SUCCESS, error message is A number was expected, error code is 6
 ```

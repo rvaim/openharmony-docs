@@ -231,16 +231,19 @@ CDP 协议可以参考 chrome 的[官方文档](https://chromedevtools.github.io
 ### 示例代码
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-```cpp
-#include "ark_runtime/jsvm.h"
+<!-- @[heap_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug/snapshot/src/main/cpp/hello.cpp) -->
 
+```cpp
+#include "napi/native_api.h"
+#include "hilog/log.h"
+#include "ark_runtime/jsvm.h"
 #include <fstream>
-#include <iostream>
+// ...
 
 using namespace std;
 
 // 待调优的JS代码。
-static string srcProf = R"JS(
+static string g_srcProf = R"JS(
 function sleep(delay) {
     var start = (new Date()).getTime();
     while ((new Date()).getTime() - start < delay) {
@@ -266,7 +269,8 @@ work1();
 )JS";
 
 // 数据输出流回调，用户自定义，处理返回的调优数据，此处以写入文件为例。
-static bool OutputStream(const char *data, int size, void *streamData) {
+static bool OutputStream(const char *data, int size, void *streamData)
+{
     auto &os = *reinterpret_cast<ofstream *>(streamData);
     if (data) {
         os.write(data, size);
@@ -276,7 +280,8 @@ static bool OutputStream(const char *data, int size, void *streamData) {
     return true;
 }
 
-static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm) {
+static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm)
+{
     // 文件输出流，保存调优数据，/data/storage/el2/base/files为沙箱路径。以包名为com.example.helloworld为例。
     // 实际文件会保存到/data/app/el2/100/base/com.example.helloworld/files/heap-snapshot-begin.heapsnapshot。
     ofstream heapSnapshot("/data/storage/el2/base/files/heap-snapshot-begin.heapsnapshot",
@@ -290,7 +295,8 @@ static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm) {
 }
 
 // 关闭调优数据采集工具
-static void ProfilingEnd(JSVM_VM vm, JSVM_CpuProfiler cpuProfiler) {
+static void ProfilingEnd(JSVM_VM vm, JSVM_CpuProfiler cpuProfiler)
+{
     // 文件输出流，保存调优数据，/data/storage/el2/base/files为沙箱路径。以包名为com.example.helloworld为例。
     // 实际文件会保存到/data/app/el2/100/base/com.example.helloworld/files/cpu-profile.cpuprofile。
     ofstream cpuProfile("/data/storage/el2/base/files/cpu-profile.cpuprofile",
@@ -303,7 +309,8 @@ static void ProfilingEnd(JSVM_VM vm, JSVM_CpuProfiler cpuProfiler) {
     OH_JSVM_TakeHeapSnapshot(vm, OutputStream, &heapSnapshot);
 }
 
-static JSVM_Value RunScriptWithStatistics(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value RunScriptWithStatistics(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
 
@@ -314,7 +321,7 @@ static JSVM_Value RunScriptWithStatistics(JSVM_Env env, JSVM_CallbackInfo info) 
     OH_JSVM_OpenHandleScope(env, &handleScope);
 
     JSVM_Value jsSrc;
-    OH_JSVM_CreateStringUtf8(env, srcProf.c_str(), srcProf.size(), &jsSrc);
+    OH_JSVM_CreateStringUtf8(env, g_srcProf.c_str(), g_srcProf.size(), &jsSrc);
 
     JSVM_Script script;
     OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script);
@@ -337,6 +344,45 @@ static JSVM_CallbackStruct *method = param;
 static JSVM_PropertyDescriptor descriptor[] = {
     {"runScriptWithStatistics", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
+
+const char *SRC_CALL_NATIVE = R"JS(runScriptWithStatistics();)JS";
+
+static int32_t TestJSVM()
+{
+    JSVM_InitOptions initOptions = {0};
+    JSVM_VM vm;
+    JSVM_Env env = nullptr;
+    JSVM_VMScope vmScope;
+    JSVM_EnvScope envScope;
+    JSVM_HandleScope handleScope;
+    JSVM_Value result;
+    // 初始化JavaScript引擎实例
+    if (g_aa == 0) {
+        g_aa++;
+        CHECK(OH_JSVM_Init(&initOptions));
+    }
+    // 创建JSVM环境
+    CHECK(OH_JSVM_CreateVM(nullptr, &vm));
+    CHECK(OH_JSVM_OpenVMScope(vm, &vmScope));
+    CHECK(OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env));
+    CHECK_RET(OH_JSVM_OpenEnvScope(env, &envScope));
+    CHECK_RET(OH_JSVM_OpenHandleScope(env, &handleScope));
+
+    // 通过script调用测试函数
+    JSVM_Script script;
+    JSVM_Value jsSrc;
+    CHECK_RET(OH_JSVM_CreateStringUtf8(env, SRC_CALL_NATIVE, JSVM_AUTO_LENGTH, &jsSrc));
+    CHECK_RET(OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script));
+    CHECK_RET(OH_JSVM_RunScript(env, script, &result));
+
+    // 销毁JSVM环境
+    CHECK_RET(OH_JSVM_CloseHandleScope(env, handleScope));
+    CHECK_RET(OH_JSVM_CloseEnvScope(env, envScope));
+    CHECK(OH_JSVM_DestroyEnv(env));
+    CHECK(OH_JSVM_CloseVMScope(vm, vmScope));
+    CHECK(OH_JSVM_DestroyVM(vm));
+    return 0;
+}
 ```
 样例测试JS
 ```cpp

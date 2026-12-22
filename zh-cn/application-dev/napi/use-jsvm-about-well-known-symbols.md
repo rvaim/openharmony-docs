@@ -67,7 +67,7 @@ static JSVM_Value WellKnownSymbols(JSVM_Env env, JSVM_CallbackInfo info) {
     OH_JSVM_GetSymbolToStringTag(env, &result2);
     bool is_equals = false;
     OH_JSVM_StrictEquals(env, result1, result2, &is_equals);
-    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_GetSymbolToStringTag result is correct : %{public}d\n", is_equals);
+    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_GetSymbolToStringTag result is correct : %{public}d", is_equals);
     OH_JSVM_CloseHandleScope(env, handleScope);
 
     return nullptr;
