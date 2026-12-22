@@ -1698,6 +1698,8 @@ installExistedApp(bundleName: string, accountId: number): Promise&lt;void&gt;
 | 9200016  | Service timeout.                                             |
 | 9201002  | Failed to install the application.                                             |
 | 9201023  | Failed to install the HAP because enterprise device management disallows the installation.                           |
+| 9201083  | Failed to verify the installation package distribution type. |
+| 9201085  | Failed to install the HAP due to target account constraints. |
 
 **示例：**
 
