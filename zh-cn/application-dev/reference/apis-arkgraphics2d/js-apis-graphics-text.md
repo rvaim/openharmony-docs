@@ -1109,7 +1109,7 @@ let fontCollection = text.FontCollection.getLocalInstance();
 
 loadFontSync(name: string, path: string | Resource): void
 
-同步接口，加载自定义字体。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果。支持的字体文件格式包含：ttf、otf、ttc。该接口无index参数，加载ttc文件时固定加载第0个face；需要指定face时，请使用[loadFontSyncWithCheck()](#loadfontsyncwithcheck23)的index参数。
+同步接口，加载自定义字体。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果。支持的字体文件格式包含：ttf、otf。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -1164,7 +1164,7 @@ struct RenderTest {
 
 loadFont(name: string, path: string | Resource): Promise\<void>
 
-加载自定义字体。使用Promise异步回调。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果，支持的字体文件格式包含：ttf、otf、ttc。该接口无index参数，加载ttc文件时固定加载第0个face；需要指定face时，请使用[loadFontWithCheck()](#loadfontwithcheck23)的index参数。
+加载自定义字体。使用Promise异步回调。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果，支持的字体文件格式包含：ttf、otf。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -1419,7 +1419,7 @@ struct UnloadFontSyncTest {
         .fontFamily("custom")
       Button("load font")
         .onClick(() => {
-          this.fc.loadFontSync("custom", "file:///system/fonts/NotoSansCJK-Regular.ttc")
+          this.fc.loadFontSync("custom", "file:///system/fonts/HarmonyOS_Sans.ttf")
           this.content = "自定义字体"
         })
       Button("unload font")
@@ -1482,7 +1482,7 @@ struct UnloadFontTest {
         .fontFamily("custom")
       Button("load font")
         .onClick(async () => {
-          await this.fc.loadFont("custom", "file:///system/fonts/NotoSansCJK-Regular.ttc")
+          await this.fc.loadFont("custom", "file:///system/fonts/HarmonyOS_Sans.ttf")
           this.content = "自定义字体"
         })
       Button("unload font")
