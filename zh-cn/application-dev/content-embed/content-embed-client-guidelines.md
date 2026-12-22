@@ -29,15 +29,15 @@ OE客户端应用指嵌入其他文档的应用，通过调用OE框架层[conten
 
 | 接口名称 | 功能描述 |
 | ------- | ---- |
-| [OH_ContentEmbed_CreateDocumentByFile()](../reference/apis-content-embed-kit/capi-content-embed-document-h.md#oh_contentembed_createdocumentbyfile) | 通过被嵌入文档路径创建[OE文档](content-embed-kit-terminology.md#oe文档)。|
-| [OH_ContentEmbed_CreateDocumentByOEid()](../reference/apis-content-embed-kit/capi-content-embed-document-h.md#oh_contentembed_createdocumentbyoeid) | 通过[OEID](content-embed-kit-terminology.md#oeid)创建OE文档。|
-| [OH_ContentEmbed_LoadDocumentFromFile()](../reference/apis-content-embed-kit/capi-content-embed-document-h.md#oh_contentembed_loaddocumentfromfile) | 通过已存在的[OE格式文件](content-embed-kit-terminology.md#oe格式文件)加载OE文档。|
-| [OH_ContentEmbed_CreateExtensionProxy()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_createextensionproxy) | 创建[客户端OE对象](content-embed-kit-terminology.md#客户端oe对象)。|
+| [OH_ContentEmbed_CreateDocumentByFile()](../reference/apis-content-embed-kit/capi-content-embed-document-h.md#oh_contentembed_createdocumentbyfile) | 通过被嵌入文档路径创建[OE文档](content-embed-kit-terminology.md#oe-documentoe文档)。|
+| [OH_ContentEmbed_CreateDocumentByOEid()](../reference/apis-content-embed-kit/capi-content-embed-document-h.md#oh_contentembed_createdocumentbyoeid) | 通过[OEID](content-embed-kit-terminology.md#oeidoe文档标识符)创建OE文档。|
+| [OH_ContentEmbed_LoadDocumentFromFile()](../reference/apis-content-embed-kit/capi-content-embed-document-h.md#oh_contentembed_loaddocumentfromfile) | 通过已存在的[OE格式文件](content-embed-kit-terminology.md#oe-format-fileoe格式文件)加载OE文档。|
+| [OH_ContentEmbed_CreateExtensionProxy()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_createextensionproxy) | 创建[客户端OE对象](content-embed-kit-terminology.md#client-oe-object客户端oe对象)。|
 | [OH_ContentEmbed_DestroyExtensionProxy()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_destroyextensionproxy) | 销毁客户端OE对象，释放相关资源。|
 | [OH_ContentEmbed_Proxy_RegisterOnUpdateFunc()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_registeronupdatefunc) | 向客户端OE对象注册OE文档更新时的回调函数。|
 | [OH_ContentEmbed_Proxy_RegisterOnErrorFunc()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_registeronerrorfunc) | 向客户端OE对象注册OE文档触发错误时的回调函数。|
 | [OH_ContentEmbed_Proxy_RegisterOnEditingFinishedFunc()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_registeroneditingfinishedfunc) | 向客户端OE对象注册OE文档编辑完成时的回调函数。|
-| [OH_ContentEmbed_Proxy_RegisterOnExtensionStoppedFunc()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_registeronextensionstoppedfunc) | 向客户端OE对象注册[OE Extension](content-embed-kit-terminology.md#oe-extension)停止时的回调函数。|
+| [OH_ContentEmbed_Proxy_RegisterOnExtensionStoppedFunc()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_registeronextensionstoppedfunc) | 向客户端OE对象注册[OE Extension](content-embed-kit-terminology.md#oe-extensionoe扩展)停止时的回调函数。|
 | [OH_ContentEmbed_Proxy_StartWork()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_startwork) | 客户端通过客户端OE对象与Object Editor服务跨进程通信，启动OE Extension组件，并创建服务端OE对象。|
 | [OH_ContentEmbed_Proxy_StopWork()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_stopwork) | 客户端通过客户端OE对象与Object Editor服务跨进程通信，销毁服务端OE对象，释放资源。|
 | [OH_ContentEmbed_Proxy_GetSnapshot()](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md#oh_contentembed_proxy_getsnapshot) | 从客户端OE对象获取当前OE文档的快照图像，用于预览或缩略图显示。|
@@ -278,7 +278,7 @@ ContentEmbed_Format* QueryFormatByOEid(const std::string &oeid, const std::strin
     }
     ```
 
-3. 基于[OE格式文件](content-embed-kit-terminology.md#oe格式文件)加载OE文档，当OE格式文件为数据流存储时需先落盘至本地再使用此接口。
+3. 基于[OE格式文件](content-embed-kit-terminology.md#oe-format-fileoe格式文件)加载OE文档，当OE格式文件为数据流存储时需先落盘至本地再使用此接口。
 
     <!-- @[content_embed_client_load_document_from_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ContentEmbedKit/OEClientDemo/entry/src/main/cpp/content_embed/content_embed_proxy.cpp) -->  
     
