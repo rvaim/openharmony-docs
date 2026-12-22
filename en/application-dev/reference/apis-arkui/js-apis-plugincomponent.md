@@ -5,36 +5,13 @@
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=929cb053abb8e1835779a4783f90dad90a9d7bf4 translatedAt=2026-12-04T11:26:55.424Z pushedAt=2026-12-07T06:33:32.308Z nl=1 -->
+<!-- md-trans-meta sourceCommit=aceb0ca3c7aa7982c91193c4b9999e2758e9e845 translatedAt=2026-12-21T09:48:57.634Z pushedAt=2026-12-22T07:50:39.781Z nl=1 -->
 
 The **PluginComponentManager** module provides APIs for the **PluginComponent** user to request components and data and send component templates and data.
 
 The communication process of the plug-in component is shown in the following figure.
 
-```mermaid
-sequenceDiagram
-    participant User as Component user
-    participant Provider as Component provider
-
-    rect rgb(235, 245, 255)
-        Note over User, Provider: Push communication (proactively pushed by the provider)
-        Provider->>User: push(PushParameters)
-        Note right of Provider: Carries **name**, **data**, and **extraData**
-        User->>User: Triggered by **on('push')**
-        Note left of User: Receives **template**, **data**, and **extraData**
-    end
-
-    rect rgb(255, 245, 235)
-        Note over User, Provider: Request communication (proactively requested by the user)
-        User->>Provider: request(RequestParameters)
-        Note left of User: Carries **name** and **data**
-        Provider->>Provider: Triggered by **on('request')**
-        Note right of Provider: Returns RequestEventResult (**template**, **data**, and **extraData**)
-        Provider-->>User: Returns the request result.
-        User->>User: Triggered by **request**
-        Note left of User: Receives **componentTemplate**, **data**, and **extraData**
-    end
-```
+![Plug-in component communication process](figures/plugincomponent-communication-flow.png)
 
 > **NOTE**
 >
@@ -222,7 +199,7 @@ push(param: PushParameters , callback: AsyncCallback&lt;void&gt;): void
 
 Pushes the component and data to the component user. This API is applicable to scenarios where the provider needs to proactively notify the user to refresh the display after data is updated.
 
-Cooperation method: The user must first call [on('push', callback)](#plugincomponentmanageron) to register a push event listener before receiving the components and data pushed through this API. If the user does not register the listener, the pushed data cannot be received.
+Cooperation method: The user must first call [pluginComponentManager.on](#plugincomponentmanageron) to register a push event listener before receiving the components and data pushed through this API. If the user does not register the listener, the pushed data cannot be received.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -271,7 +248,7 @@ request(param: RequestParameters, callback: AsyncCallback&lt;RequestCallbackPara
 
 Requests the component from the component provider. This API is applicable to scenarios where the user needs to obtain the provider's components and data on demand.
 
-Cooperation method: The provider must first call [on('request', callback)](#plugincomponentmanageron) to register a request event listener before receiving the request initiated by the user through this API and returning data. If the provider does not register the listener, the request cannot be responded to.
+Cooperation method: The provider must first call [pluginComponentManager.on](#plugincomponentmanageron) to register a request event listener before receiving the request initiated by the user through this API and returning data. If the provider does not register the listener, the request cannot be responded to.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
