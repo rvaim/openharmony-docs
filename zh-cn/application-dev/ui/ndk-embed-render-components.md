@@ -234,16 +234,16 @@
    
    std::shared_ptr<ArkUIBaseNode> testRenderNode2(ArkUI_NativeNodeAPI_1 *nodeAPI, ArkUI_ContextHandle context) {
    
-       ArkUI_NodeHandle scroll = nodeAPI->createNode(ARKUI_NODE_COLUMN);
+       ArkUI_NodeHandle rootColumn = nodeAPI->createNode(ARKUI_NODE_COLUMN);
        ArkUI_NumberValue valueWidth[] = {400};
        ArkUI_AttributeItem itemWidth = {valueWidth, sizeof(valueWidth) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(scroll, NODE_WIDTH, &itemWidth);
+       nodeAPI->setAttribute(rootColumn, NODE_WIDTH, &itemWidth);
        ArkUI_NumberValue valueHeight[] = {600};
        ArkUI_AttributeItem itemHeight = {valueHeight, sizeof(valueHeight) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(scroll, NODE_HEIGHT, &itemHeight);
+       nodeAPI->setAttribute(rootColumn, NODE_HEIGHT, &itemHeight);
        ArkUI_NumberValue bgColor[] = {{.u32 = 0xff00F100}};
        ArkUI_AttributeItem bgItem = {bgColor, sizeof(bgColor) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(scroll, NODE_BACKGROUND_COLOR, &bgItem);
+       nodeAPI->setAttribute(rootColumn, NODE_BACKGROUND_COLOR, &bgItem);
    
        ArkUI_NodeHandle column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
        ArkUI_NodeHandle text = nodeAPI->createNode(ARKUI_NODE_TEXT);
@@ -351,8 +351,8 @@
    
        nodeAPI->addChild(column, text);
        nodeAPI->addChild(column, Custom);
-       nodeAPI->addChild(scroll, column);
-       return std::make_shared<ArkUINode>(scroll);
+       nodeAPI->addChild(rootColumn, column);
+       return std::make_shared<ArkUINode>(rootColumn);
    }
 
     napi_value CreateNativeRoot(napi_env env, napi_callback_info info) {

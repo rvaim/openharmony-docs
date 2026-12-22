@@ -25,7 +25,7 @@
 ### onMouse
 
 ```ts
-onMouse(event: (event?: MouseEvent) => void)
+onMouse(event: (event: MouseEvent) => void): T
 ```
 
 鼠标事件回调。每当鼠标指针在绑定该API的组件内产生行为（MouseAction）时，触发事件回调，参数为[MouseEvent](../reference/apis-arkui/arkui-ts/ts-universal-mouse-key.md#mouseevent对象说明)对象，表示触发此次的鼠标事件。该事件支持自定义冒泡设置，默认父子冒泡。常用于开发者自定义的鼠标行为逻辑处理。
@@ -166,7 +166,7 @@ struct StopPropagation {
 如果需要感知鼠标移入或移出控件范围，建议直接使用高级事件[onHover](../reference/apis-arkui/arkui-ts/ts-universal-events-hover.md#onhover)，建议避免直接处理鼠标move事件，以保持代码简洁。
 
 ```ts
-onHover(event: (isHover: boolean) => void)
+onHover(event: (isHover: boolean, event: HoverEvent) => void): T
 ```
 
 悬浮事件回调。参数isHover类型为boolean，表示鼠标进入组件或离开组件。该事件支持自定义冒泡设置，默认父子冒泡。
@@ -531,7 +531,7 @@ struct MouseWheel {
 
 ### 配置鼠标左键或轴事件转触摸
 
-通过配置easy_go.json第二层multiModalInputOptions字段，将对应设备类型下的鼠标左键事件、轴事件转换成触摸事件发送给应用，从而达到类似手机上点击和滑动的效果。
+从API版本26.0.0开始，支持multiModalInputOptions字段。通过配置easy_go.json第二层multiModalInputOptions字段，将对应设备类型下的鼠标左键事件、轴事件转换成触摸事件发送给应用，从而达到类似手机上点击和滑动的效果。
 
 在PC/2in1设备上，配置为鼠标左键事件不转换成触摸事件，示例如下。
 
@@ -546,7 +546,7 @@ struct MouseWheel {
 }
 ```
 
-第一层的2in1表示在PC/2in1类型的设备上鼠标左键事件或轴事件可转换成触摸事件。2in1第二层的multiModalInputOptions字段，用来设置事件输入选项。内部字段说明如下。
+第一层的2in1表示在PC/2in1类型的设备上鼠标左键事件或轴事件可转换成触摸事件。2in1第二层的multiModalInputOptions字段，用来设置事件输入选项。因为当前Phone设备不支持鼠标左键事件或轴事件转换，所以common和phone的第二层不可配置multiModalInputOptions字段。内部字段说明如下。
 
 | 字段名              | 类型 | 说明                         | 可选 |
 | -------------------- | ---- | ---------------------------- | ---- |

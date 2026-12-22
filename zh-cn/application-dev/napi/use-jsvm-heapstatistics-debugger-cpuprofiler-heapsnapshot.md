@@ -27,7 +27,7 @@ status: active
 
 | 接口                       | 功能说明                       |
 |----------------------------|--------------------------------|
-| OH_JSVM_GetVM              |  将检索给定环境的虚拟机实例。 |
+| OH_JSVM_GetVM              |  检索给定环境的虚拟机实例。 |
 | OH_JSVM_GetHeapStatistics  |  返回一组虚拟机堆的统计数据。 |
 | OH_JSVM_StartCpuProfiler   |  创建并启动一个CPU profiler。 |
 | OH_JSVM_StopCpuProfiler    |  停止CPU profiler并将结果输出到流。 |
@@ -64,10 +64,10 @@ static JSVM_Value GetVM(JSVM_Env env, JSVM_CallbackInfo info)
     JSVM_Value result = nullptr;
     if (status != JSVM_OK || testVm == nullptr) {
         OH_LOG_ERROR(LOG_APP, "JSVM OH_JSVM_GetVM: failed");
-        OH_JSVM_GetBoolean(env, true, &result);
+        OH_JSVM_GetBoolean(env, false, &result);
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_GetVM: success");
-        OH_JSVM_GetBoolean(env, false, &result);
+        OH_JSVM_GetBoolean(env, true, &result);
     }
     return result;
 }

@@ -773,8 +773,6 @@ cancelOverflow(formId: string): Promise&lt;void&gt;
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
-**设备行为差异：** 该接口支持Phone中的部分机型，不支持的设备调用会返回[801](../errorcode-universal.md#801-api功能在部分设备不支持)错误码。
-
 **系统能力：** SystemCapability.Ability.Form
 
 **参数：**
@@ -795,14 +793,7 @@ cancelOverflow(formId: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16500050 | IPC connection error. |
-| 16500060 | Service connection error. |
-| 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
-| 16501001 | The ID of the form to be operated does not exist. |
-| 16501003 | The form cannot be operated by the current application. |
-| 16501011 | The form cannot support this operation. |
 
 **示例：**
 

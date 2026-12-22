@@ -3,8 +3,8 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 简介
 
@@ -63,7 +63,7 @@
 ### 搭建环境
 
 1. 在PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，要求版本在4.1及以上。
-2. 将public-SDK更新到API 20或以上，更新SDK的具体操作可参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)。
+2. 将public-SDK更新到API 20或以上。
 3. 打开设备A和设备B的蓝牙，互相识别，实现组网。
 
 ### 检验环境是否搭建成功
@@ -125,7 +125,7 @@ hidumper -s 4700 -a "buscenter -l remote_device_info"
    import { AbilityConstant, Want } from '@kit.AbilityKit';
    import { abilityConnectionManager, DistributedExtensionAbility } from '@kit.DistributedServiceKit';
    ```
-3. 开发者可以自定义 `MDSExtension.ets`文件，类中继承 `DistributedExtensionAbility`，通过重写其 `onCreate、onDestroy`和 `onCollaborate`方法，使其达到在分布式能力扩展的创建、销毁和连接回调的使用。
+3. 开发者可以自定义 `MDSExtension.ets`文件，类中继承 `DistributedExtensionAbility`，通过重写其 `onCreate()`、`onDestroy()`和 `onCollaborate()`方法，使其达到在分布式能力扩展的创建、销毁和连接回调的使用。
    
    下面的示例展示了一个空实现的 `MDSExtension.ets`文件，根据对应日志可观测其生命周期：
    

@@ -1,11 +1,11 @@
 # Class (ContextMenuController)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @H-xinwei-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=85a246303a3306c0a0ebfe5d53b17f767869db93 translatedAt=2026-11-02T12:38:29.472Z pushedAt=2026-11-05T07:11:42.979Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:18:36.364Z pushedAt=2026-12-15T08:28:21.769Z nl=1 -->
 
 Provides the capability to control menu closing. You can use this API to proactively close a menu in specific scenarios, such as timed closing and closing by tapping outside the area.
 

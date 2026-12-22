@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=451e36dee22d047833da6215878b888c723693f0 translatedAt=2026-11-25T08:33:03.494Z pushedAt=2026-11-26T00:59:33.384Z nl=1 -->
 
 The **DriverExtensionAbility** module provides the ExtensionAbility related to drivers. It provides lifecycle callbacks to be invoked when a driver is created, destroyed, connected, or disconnected.
@@ -216,7 +216,7 @@ After the **onDisconnect** lifecycle callback is executed, the application may e
 
 onDump(params: Array\<string>): Array\<string>
 
-Dumps client information. You are advised not to dump sensitive information.
+Called when the client information is dumped. You are advised not to dump sensitive information.
 
 **Model restriction**: This API can be used only in the stage model.
 

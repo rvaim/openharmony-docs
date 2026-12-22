@@ -88,7 +88,7 @@ dataObject['parents']['mom'] = "amy"; // 不支持的修改
 
 ### 对象持久化缓存机制
 
-分布式数据对象主要运行在应用程序的进程空间。当调用分布式数据对象持久化接口时，通过分布式数据库对对象进行持久化和同步，进程退出后数据也不会丢失。分布式数据库会自动实现同步，可调用[on('change')](../reference/apis-arkdata/js-apis-data-distributedobject.md#onchange20)监听数据变更。
+分布式数据对象主要运行在应用程序的进程空间。当调用分布式数据对象持久化接口时，通过分布式数据库对对象进行持久化和同步，进程退出后数据也不会丢失。分布式数据库会自动实现同步，通过[on('change')](../reference/apis-arkdata/js-apis-data-distributedobject.md#onchange20)监听数据变更。
 
 该场景是分布式数据对象的扩展场景，主要用于以下情况：
 
@@ -124,56 +124,29 @@ dataObject['parents']['mom'] = "amy"; // 不支持的修改
 
 - 支持JS接口间的互通，与其他语言不互通。
 
-## 接口说明
-
-以下是分布式数据对象跨设备数据同步功能的相关接口，更多接口及使用方式请见[分布式数据对象](../reference/apis-arkdata/js-apis-data-distributedobject.md)。
-
-
-
-| 接口名称 | 描述 |
-| -------- | -------- |
-| create(context: Context, source: object): DataObject | 创建并得到一个分布式数据对象实例。 |
-| genSessionId(): string | 创建一个sessionId，可作为分布式数据对象的sessionId。 |
-| setSessionId(sessionId: string, callback: AsyncCallback&lt;void&gt;): void | 设置同步的sessionId，当可信组网中有多个设备时，多个设备间的对象如果设置为同一个sessionId，就能自动同步。 |
-| setSessionId(callback: AsyncCallback&lt;void&gt;): void | 退出所有已加入的session。 |
-| on(type: 'change', callback: (sessionId: string, fields: Array&lt;string&gt;) => void): void | 监听分布式数据对象的数据变更。 |
-| off(type: 'change', callback?: (sessionId: string, fields: Array&lt;string&gt;) => void): void | 取消监听分布式数据对象的数据变更。 |
-| on(type: 'status', callback: (sessionId: string, networkId: string, status: 'online' \| 'offline' ) => void): void | 监听分布式数据对象的上下线。 |
-| off(type: 'status', callback?: (sessionId: string, networkId: string, status: 'online' \|'offline' ) => void): void | 取消监听分布式数据对象的上下线。 |
-| save(deviceId: string, callback: AsyncCallback&lt;SaveSuccessResponse&gt;): void | 保存分布式数据对象。 |
-| revokeSave(callback: AsyncCallback&lt;RevokeSaveSuccessResponse&gt;): void | 撤回保存的分布式数据对象。 |
-| bindAssetStore(assetKey: string, bindInfo: BindInfo, callback: AsyncCallback&lt;void&gt;): void | 绑定融合资产。 |
-| setAsset(assetKey: string, uri: string): Promise&lt;void&gt; | 设置单个资产。 |
-| setAssets(assetsKey: string, uris: Array&lt;string&gt;): Promise&lt;void&gt; | 设置资产数组。 |
-| on(type: 'change', callback: DataObserver): void | 监听分布式数据对象的数据变更。 |
-| off(type: 'change', callback?: DataObserver): void |  删除分布式数据对象数据变更监听的回调实例。 |
-| on(type: 'status', callback: StatusObserver): void | 监听分布式数据对象的状态变更。 |
-| off(type: 'status', callback?: StatusObserver): void | 删除分布式数据对象状态变更监听的回调实例。 |
-
-
 ## 开发步骤
 
 ### 在跨端迁移中使用分布式数据对象迁移数据
 
-1. 迁移发起端在onContinue接口中创建分布式数据对象并保存数据到接收端：
+1. 迁移发起端在[onContinue()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncontinue)中创建分布式数据对象并保存数据到接收端：
 
-    1.1 调用create接口创建并得到一个分布式数据对象实例。
+    1.1 调用[create()](../reference/apis-arkdata/js-apis-data-distributedobject.md#distributeddataobjectcreate9)创建并得到一个分布式数据对象实例。
 
-    1.2 调用genSessionId接口创建一个sessionId，调用setSessionId接口设置同步的sessionId，并将这个sessionId放入wantParam。
+    1.2 调用[genSessionId()](../reference/apis-arkdata/js-apis-data-distributedobject.md#distributeddataobjectgensessionid)创建一个sessionId，调用[setSessionId()](../reference/apis-arkdata/js-apis-data-distributedobject.md#setsessionid9)设置同步的sessionId，并将这个sessionId放入wantParam。
 
-    1.3 从wantParam获取接收端设备networkId，使用这个networkId调用save接口保存数据到接收端。
+    1.3 从wantParam获取接收端设备networkId，使用这个networkId调用[save()](../reference/apis-arkdata/js-apis-data-distributedobject.md#save9)保存数据到接收端。
 
-2. 接收端在onCreate和onNewWant接口中创建分布式数据对象并注册恢复状态监听：
+2. 接收端在[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)和[onNewWant()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onnewwant)中创建分布式数据对象并注册恢复状态监听：
 
-    2.1 调用create接口创建并得到一个分布式数据对象实例。
+    2.1 调用create()创建并得到一个分布式数据对象实例。
 
     2.2 注册恢复状态监听。收到状态为'restored'的回调通知时，表示接收端分布式数据对象已恢复发起端保存过来的数据。
 
-    2.3 从want.parameters中获取发起端放入的sessionId，调用setSessionId接口设置同步的sessionId。
+    2.3 从want.parameters中获取发起端放入的sessionId，调用setSessionId()设置同步的sessionId。
 
 > **说明：**
 >
-> - 跨端迁移时，在迁移发起端调用setSessionId接口设置同步的sessionId后，必须再调用save接口保存数据到接收端。跨端迁移过程中save接口仅在首次调用时数据可以同步到接收端（原理是：首次从发起端设备获取数据后迁移任务即已完成，后续数据以接收端设备为准，不需要再同步）。
+> - 跨端迁移时，在迁移发起端调用setSessionId()设置同步的sessionId后，必须再调用save()保存数据到接收端。跨端迁移过程中save()仅在首次调用时数据可以同步到接收端（原理是：首次从发起端设备获取数据后迁移任务即已完成，后续数据以接收端设备为准，不需要再同步）。
 > - 在应用迁移启动时，无论是冷启动还是热启动，都会在执行完onCreate()/onNewWant()后，触发[onWindowStageRestore()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagerestore)生命周期函数，不执行[onWindowStageCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期函数。开发者如果在`onWindowStageCreate()`中进行了一些应用启动时必要的初始化，那么迁移后需要在`onWindowStageRestore()`中执行同样的初始化操作，避免应用异常。
 >
 <!--RP1-->
@@ -294,12 +267,12 @@ export default class EntryAbility extends UIAbility {
       // 1.4 将设置的资产或资产数组保存至迁移发起端
       this.distributedObject?.setSessionId(sessionId);
       this.distributedObject?.save(wantParam.targetDevice as string).catch((err: BusinessError) => {
-        hilog.error(DOMAIN, TAG, 'OnContinue failed to save. code: ', err.code);
-        hilog.error(DOMAIN, TAG, 'OnContinue failed to save. message: ', err.message);
+        hilog.error(DOMAIN, TAG, `OnContinue failed to save. code: ${err.code}`);
+        hilog.error(DOMAIN, TAG, `OnContinue failed to save. message: ${err.message}`);
       });
     } catch (error) {
-      hilog.error(DOMAIN, TAG, 'OnContinue failed code: ', error.code);
-      hilog.error(DOMAIN, TAG, 'OnContinue failed message: ', error.message);
+      hilog.error(DOMAIN, TAG, `OnContinue failed code: ${error.code}`);
+      hilog.error(DOMAIN, TAG, `OnContinue failed message: ${error.message}`);
     }
     hilog.info(DOMAIN, TAG, 'OnContinue success!');
     return AbilityConstant.OnContinueResult.AGREE;
@@ -360,13 +333,13 @@ export default class EntryAbility extends UIAbility {
 
 ### 在多端协同中使用分布式数据对象
 
-1. 调用端调用startAbilityByCall接口拉起对端Ability：
+1. 调用端调用[startAbilityByCall()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilitybycall)拉起对端Ability：
 
-    1.1 调用genSessionId接口创建一个sessionId，通过分布式设备管理接口获取对端设备networkId。
+    1.1 调用genSessionId()创建一个sessionId，通过分布式设备管理接口获取对端设备networkId。
 
     1.2 组装want，并将sessionId放入want。
 
-    1.3 调用startAbilityByCall接口拉起对端Ability。
+    1.3 调用startAbilityByCall()拉起对端Ability。
 
 2. 调用端拉起对端Ability后创建分布式数据对象并加入组网：
 

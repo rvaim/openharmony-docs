@@ -2,9 +2,10 @@
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @oh_wangxk-->
-<!--Designer: @logn; @wulong158-->
-<!--Tester: @qinliwen0417-->
+<!--Designer: @wulong158-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-12-04T11:21:48.134Z pushedAt=2026-12-11T02:14:54.213Z nl=1 -->
 
 This module provides basic capabilities for managing display devices, including obtaining information about the default display device and all display devices, and listening for display device insertion and removal state changes. This module supports the management of multiple types of display devices, which is applicable to scenarios such as multi-screen collaboration, foldable screen adaptation, and screen status listening. It helps you implement features such as adapting application layouts to different display devices, responding to screen status changes, and optimizing multi-screen user experience.
 
@@ -302,7 +303,7 @@ Obtains a Display object based on the display ID.
 
 | Name| Type                     | Mandatory| Description      |
 | ------ | ------------------------- | ---- |----------|
-| displayId     | number                    | Yes  | Screen ID. The value must be a non-negative integer. An object can be obtained only when the passed-in display ID is correct. You can use the value of the **displayId** property in [WindowProperties](arkts-apis-window-i.md#windowproperties) as the input parameter.|
+| displayId     | number                    | Yes  | Display ID. The value must be a non-negative integer. An object can be obtained only when the passed-in display ID is correct. You can use the value of the **displayId** property in [WindowProperties](arkts-apis-window-i.md#windowproperties) as the input parameter.|
 
 **Return value**
 
@@ -749,7 +750,7 @@ Obtains the display mode of this foldable device.
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior differences**: This API can be called properly on devices that support multiple display modes. On other devices, **FoldDisplayMode.FOLD_DISPLAY_MODE_UNKNOWN** is returned.
+**Device behavior differences**: This API can be called properly on devices that support multiple display modes (the return value of [getAllDisplayPhysicalResolution](#displaygetalldisplayphysicalresolution12) contains all display modes supported by the device). On other devices, **FoldDisplayMode.FOLD_DISPLAY_MODE_UNKNOWN** is returned.
 
 **Return value**
 
@@ -824,8 +825,8 @@ To check whether the content is displayed on the inner or outer screen of the fo
 
 | Name  | Type                                      | Mandatory| Description                                                   |
 | -------- |------------------------------------------| ---- | ------------------------------------------------------- |
-| type     | string                                   | Yes  | Event type. The value is fixed at **'foldStatusChange'**, indicating the event of the folding status change of the foldable device.|
-| callback | Callback&lt;[FoldStatus](#foldstatus10)&gt; | Yes  | Callback used to return the folding status.|
+| type     | string                                   | Yes  | Event type. The value is fixed at **'foldStatusChange'**, indicating the event of the fold status change of the foldable device.|
+| callback | Callback&lt;[FoldStatus](#foldstatus10)&gt; | Yes  | Callback used to return the fold status.|
 
 **Error codes**
 
@@ -865,8 +866,8 @@ Unsubscribes from fold status change events of the foldable device.
 
 | Name  | Type                                      | Mandatory| Description                                                   |
 | -------- |------------------------------------------| ---- | ------------------------------------------------------- |
-| type     | string                                   | Yes  | Event type. The value is fixed at **'foldStatusChange'**, indicating the event of the folding status change of the foldable device.|
-| callback | Callback&lt;[FoldStatus](#foldstatus10)&gt; | No  | Callback used to return the folding status. If this parameter is not specified, all subscriptions to the specified event are canceled.|
+| type     | string                                   | Yes  | Event type. The value is fixed at **'foldStatusChange'**, indicating the event of the fold status change of the foldable device.|
+| callback | Callback&lt;[FoldStatus](#foldstatus10)&gt; | No  | Callback used to return the fold status. If this parameter is not specified, all subscriptions to the specified event are canceled.|
 
 **Error codes**
 
@@ -1269,7 +1270,7 @@ Unsubscribes from display mode change events of the foldable device.
 | Name  | Type                                      | Mandatory| Description                                                   |
 | -------- |------------------------------------------| ---- | ------------------------------------------------------- |
 | type     | string                                   | Yes  | Event type. The value is fixed at **'foldDisplayModeChange'**, indicating the event of the screen display mode change of the foldable device.|
-| callback | Callback&lt;[FoldDisplayMode](#folddisplaymode10)&gt; | No  | Callback used to If this parameter is not specified, all subscriptions to the specified event are canceled.|
+| callback | Callback&lt;[FoldDisplayMode](#folddisplaymode10)&gt; | No  | Callback to unregister. If this parameter is not specified, all subscriptions to the specified event are canceled.|
 
 **Error codes**
 
@@ -1790,7 +1791,7 @@ Before calling any API in Display, you must use [getAllDisplays()](#displaygetal
 ### getRoundedCorner<sup>23+</sup>
 getRoundedCorner(): Array&lt;RoundedCorner&gt;
 
-Obtains the rounded corner information of the display. The rounded corner information of the display is determined by the product configuration. Only physical screens that have a defined corner-radius value returns rounded corner information; otherwise, an empty array is returned. Virtual displays always return an empty array.
+Obtains the rounded corner information of the display. The rounded corner information of the display is determined by the product configuration. Only physical screens that have a defined corner-radius value returns rounded corner information; otherwise, an empty array is returned. Virtual screens always return an empty array.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -1916,7 +1917,7 @@ The available area is the space left for applications after the system UI (such 
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior differences**:
+**Device behavior differences**: 
 
 - This API can be properly called on devices running OpenHarmony 7.0.0 or later.
 
@@ -1965,7 +1966,7 @@ Enables listening for changes to the available display area of the current devic
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior differences**:
+**Device behavior differences**: 
 
 - This API can be properly called on devices running OpenHarmony 7.0.0 or later.
 
@@ -2014,7 +2015,7 @@ Unsubscribes from changes of the available area on the display of the current de
 
 **System capability**: SystemCapability.Window.SessionManager
 
-**Device behavior differences**:
+**Device behavior differences**: 
 
 - This API can be properly called on devices running OpenHarmony 7.0.0 or later.
 
@@ -2085,5 +2086,45 @@ try {
   console.info(`Succeeded in getting the live crease region. Data: ${JSON.stringify(data)}`);
 } catch (exception) {
   console.error(`Failed to get the live crease region. Code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
+### getDisplayCapability<sup>18+</sup>
+getDisplayCapability(): string
+
+Obtains the fold state, display mode, rotation angle, and display orientation of the current device display.
+
+**Atomic service API**: This API can be used in atomic services since API version 18.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+**Test API**: This API is used only in automated test scripts.
+
+**Return value**
+
+| Type   | Description                                               |
+| ------ | -------------------------------------------------- |
+| string | JSON string containing the following fields:<br>- **capability**: combinations of each fold state specified by **foldStatus** (for values and meanings, see [FoldStatus](#foldstatus10)) and display mode specified by **foldDisplayMode** (for values and meanings, see [FoldDisplayMode](#folddisplaymode10)) supported by the device, as well as the rotation angle specified by **rotation** (for values and meanings, see the **rotation** property in [Display Attributes](#attributes)) and display orientation specified by **orientation** (for values and meanings, see [Orientation](#orientation10)) supported under each combination.<br>- **foldScreenType**: foldable type of the device. For example, **"6,1,0,0"**, where the first parameter indicates: **1**: large foldable (inward folding), **2**: small foldable, **3**: large foldable (outward folding), **4**: widescreen foldable, **5**: foldable PC, **6**: dual-fold axis device; the second parameter indicates the number of physical screens; the third and fourth parameters are not used yet and return the default value **0**.<br>- **buildin_screen**: whether the device has a built-in screen. The value **"0"** indicates the device has no built-in screen, and **"1"** indicates the device has a built-in screen.<br>- **allCreaseRegion**: crease region specified by **creaseRects** (for values and meanings, see [FoldCreaseRegion](#foldcreaseregion10)) corresponding to different display orientations specified by **displayOrientation** (for values and meanings, see [Orientation](#orientation10)) under each display mode specified by **foldDisplayMode** (for values and meanings, see [FoldDisplayMode](#folddisplaymode10)). This field is returned only on foldables. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Display Error Codes](errorcode-display.md).
+
+| ID | Error Message                                       |
+| -------- | --------------------------------------------- |
+| 801      | Capability not supported. |
+| 1400001  | Invalid display or screen. |
+| 1400003  | This display manager service works abnormally. |
+
+**Example**
+
+```ts
+let displayClass: display.Display | null = null;
+try {
+  displayClass = display.getDefaultDisplaySync();
+  let data: string = displayClass.getDisplayCapability();
+  console.info(`Succeeded in getting the display capability. Data: ${data}`);
+} catch (exception) {
+  console.error(`Failed to get the display capability. Code: ${exception.code}, message: ${exception.message}`);
 }
 ```

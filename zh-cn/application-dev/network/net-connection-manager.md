@@ -50,7 +50,7 @@
    import { BusinessError } from '@kit.BasicServicesKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    ```
-3. 调用[createNetConnection](../reference/apis-network-kit/js-apis-net-connection.md#connectioncreatenetconnection)方法，指定网络能力、网络类型和超时时间(可选，如不传入代表默认网络；创建不同于默认网络时可通过指定这些参数完成)，创建一个NetConnection对象。
+3. 调用[createNetConnection()](../reference/apis-network-kit/js-apis-net-connection.md#connectioncreatenetconnection)方法，指定网络能力、网络类型和超时时间(可选，如不传入代表默认网络；创建不同于默认网络时可通过指定这些参数完成)，创建一个NetConnection对象。
 
    <!-- @[notification_network_create_NetConnection](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/ConnectNetworkBtn.ets) -->
    
@@ -299,7 +299,7 @@ try {
    此权限级别为normal，在申请权限前，请保证符合[权限使用的基本原则](../security/AccessToken/app-permission-mgmt-overview.md#权限使用的基本原则)。然后参考[访问控制-声明权限](../security/AccessToken/declare-permissions.md)声明对应权限。
 2. 查询默认网络或指定网络连接信息代码示例
    
-   通过调用[getDefaultNet](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnet)方法，获取默认的数据网络（NetHandle）；调用[getNetCapabilities](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilities)方法，获取该NetHandle对应网络的能力信息。能力信息包含了网络类型（蜂窝网络、Wi-Fi网络、以太网网络等）、网络具体能力等网络信息。也可以调用[getConnectionProperties](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetconnectionproperties)方法，获取该NetHandle对应网络的连接信息。
+   通过调用[getDefaultNet()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnet)方法，获取默认的数据网络（NetHandle）；调用[getNetCapabilities()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilities)方法，获取该NetHandle对应网络的能力信息。能力信息包含了网络类型（蜂窝网络、Wi-Fi网络、以太网网络等）、网络具体能力等网络信息。也可以调用[getConnectionProperties()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetconnectionproperties)方法，获取该NetHandle对应网络的连接信息。
 
     <!-- @[get_default_network_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/DefaultNetworkBtn.ets) -->
     
@@ -378,7 +378,7 @@ try {
     
 3. 查询所有网络连接信息代码示例
    
-   通过调用[getAllNets](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetallnets)方法，获取所有处于连接状态的网络列表（Array\<NetHandle>）。然后遍历获取到的NetHandle数组，分别调用[getNetCapabilities](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilities)方法，获取该NetHandle对应网络的能力信息，能力信息包含了网络类型（蜂窝网络、Wi-Fi网络、以太网网络等）、网络具体能力等网络信息。也可以调用[getConnectionProperties](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetconnectionproperties)方法，获取该NetHandle对应网络的连接信息。
+   通过调用[getAllNets()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetallnets)方法，获取所有处于连接状态的网络列表（Array\<NetHandle>）。然后遍历获取到的NetHandle数组，分别调用[getNetCapabilities()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilities)方法，获取该NetHandle对应网络的能力信息，能力信息包含了网络类型（蜂窝网络、Wi-Fi网络、以太网网络等）、网络具体能力等网络信息。也可以调用[getConnectionProperties()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetconnectionproperties)方法，获取该NetHandle对应网络的连接信息。
 
     <!-- @[get_net_capabilities_and_get_connection_properties](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/AllNetworksBtn.ets) -->
     
@@ -386,6 +386,7 @@ try {
     // 从@kit.NetworkKit中导入connection命名空间。
     import { connection } from '@kit.NetworkKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
     // ...
       getAllNetworks() {
         // 调用getAllNets,获取所有处于连接状态的网络列表(Array<NetHandle>)。
@@ -399,14 +400,20 @@ try {
               // 循环获取网络列表每个netHandle对应网络的能力信息
               connection.getNetCapabilities(item).then((data: connection.NetCapabilities) => {
                 hilog.info(0x0000, 'testTag', 'getNetCapabilities get data: ' + JSON.stringify(data));
+              }).catch((error: BusinessError) => {
+                hilog.error(0x0000, 'testTag', 'getNetCapabilities error: ' + JSON.stringify(error));
               });
     
               // 循环获取网络列表每个netHandle对应的网络的连接信息
               connection.getConnectionProperties(item).then((data: connection.ConnectionProperties) => {
                 hilog.info(0x0000, 'testTag', 'getConnectionProperties get data: ' + JSON.stringify(data));
+              }).catch((error: BusinessError) => {
+                hilog.error(0x0000, 'testTag', 'getConnectionProperties error: ' + JSON.stringify(error));
               });
             }
           }
+        }).catch((error: BusinessError) => {
+          hilog.error(0x0000, 'testTag', 'getAllNets error: ' + JSON.stringify(error));
         });
       }
     ```
@@ -421,7 +428,7 @@ try {
 
 2. 代码示例
    
-   调用[getDefaultNetSync](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9)方法获取当前默认网络的netHandle。若netHandle有效，再调用[getNetCapabilitiesSync](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilitiessync10)方法获取该NetHandle对应网络的能力信息，并根据能力信息中networkCap数组的取值判断网络是否可用。
+   调用[getDefaultNetSync()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9)方法获取当前默认网络的netHandle。若netHandle有效，再调用[getNetCapabilitiesSync()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetnetcapabilitiessync10)方法获取该NetHandle对应网络的能力信息，并根据能力信息中networkCap数组的取值判断网络是否可用。
    
    NET_CAPABILITY_CHECKING_CONNECTIVITY：表示系统正在进行连通性校验，此时网络可用性尚不确定。
    
@@ -435,31 +442,36 @@ try {
     import { hilog } from '@kit.PerformanceAnalysisKit';
     // ...
         // 获取默认激活的数据网络。
-        let netHandle = connection.getDefaultNetSync();
-        if (!netHandle || netHandle.netId === 0) {
-          hilog.error(0x0000, 'testTag', 'getDefaultNetSync fail');
-          // ...
-        } else {
-          hilog.info(0x0000, 'testTag', 'default network: ' + JSON.stringify(netHandle));
-          // 获取netHandle对应网络的能力信息。
-          let netCapabilities = connection.getNetCapabilitiesSync(netHandle);
-          let cap = netCapabilities.networkCap;
-          hilog.info(0x0000, 'testTag', 'network capabilities: ' + JSON.stringify(netCapabilities));
-          // 判断网络是否可以访问互联网。
-          if (cap?.includes(connection.NetCap.NET_CAPABILITY_CHECKING_CONNECTIVITY)) {
-            // 正在验证网络连通性，请稍后重试。
-            hilog.info(0x0000, 'testTag', 'default network is checking, please try again later');
+        try {
+          let netHandle = connection.getDefaultNetSync();
+          if (!netHandle || netHandle.netId === 0) {
+            hilog.error(0x0000, 'testTag', 'getDefaultNetSync fail');
+            // ...
           } else {
-            if (cap?.includes(connection.NetCap.NET_CAPABILITY_VALIDATED)) {
-              // 网络连通性验证成功，当前默认网络可以访问互联网。
-              hilog.info(0x0000, 'testTag', 'default network is validated');
-              // ...
+            hilog.info(0x0000, 'testTag', 'default network: ' + JSON.stringify(netHandle));
+            // 获取netHandle对应网络的能力信息。
+            let netCapabilities = connection.getNetCapabilitiesSync(netHandle);
+            let cap = netCapabilities.networkCap;
+            hilog.info(0x0000, 'testTag', 'network capabilities: ' + JSON.stringify(netCapabilities));
+            // 判断网络是否可以访问互联网。
+            if (cap?.includes(connection.NetCap.NET_CAPABILITY_CHECKING_CONNECTIVITY)) {
+              // 正在验证网络连通性，请稍后重试。
+              hilog.info(0x0000, 'testTag', 'default network is checking, please try again later');
             } else {
-              // 网络连通性验证失败，当前默认网络不可以访问互联网。
-              hilog.info(0x0000, 'testTag', 'default network is not validated');
-              // ...
+              if (cap?.includes(connection.NetCap.NET_CAPABILITY_VALIDATED)) {
+                // 网络连通性验证成功，当前默认网络可以访问互联网。
+                hilog.info(0x0000, 'testTag', 'default network is validated');
+                // ...
+              } else {
+                // 网络连通性验证失败，当前默认网络不可以访问互联网。
+                hilog.info(0x0000, 'testTag', 'default network is not validated');
+                // ...
+              }
             }
           }
+        } catch (err) { 
+          let error = err as BusinessError; 
+          hilog.error(0x0000, 'testTag', `getDefaultNetSync/getNetCapabilitiesSync error: code: ${error.code}, message: ${error.message}`);
         }
     ```
 
@@ -471,7 +483,7 @@ try {
 
 2. 代码示例
    
-   调用[getAddressesByName](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetaddressesbyname)方法，使用默认网络解析主机名以获取所有IP地址。
+   调用[getAddressesByName()](../reference/apis-network-kit/js-apis-net-connection.md#connectiongetaddressesbyname)方法，使用默认网络解析主机名以获取所有IP地址。
 
     <!-- @[resolve_the_domain_name_and_get_all_ips](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/DefaultNetworkIPBtn.ets) -->
     

@@ -18,6 +18,8 @@ status: active
 
 使用JSVM-API接口处理异步操作。异步操作是指需要一定时间才能完成的操作，例如从网络下载数据或读取大型文件。与同步操作不同，异步操作不会阻塞主线程，而是会在后台执行。当异步操作完成后，事件循环将把它放入任务队列中，等待主线程空闲时执行。
 
+从API版本18开始，支持通过[OH_JSVM_PromiseRegisterHandler](../reference/common/capi-jsvm-h.md#oh_jsvm_promiseregisterhandler)为Promise注册兑现或拒绝后的回调，等效于调用原生的`Promise.then()`或`Promise.catch()`。
+
 ## 基本概念
 
 Promise是JavaScript中用来处理异步操作的对象，Promise有pending（待定）、fulfilled（已兑现）和rejected（已拒绝）三种状态，Promise的初始状态是pending，resolve函数可以使其状态从pending变为fulfilled（已兑现），reject函数可以使其状态从pending变为rejected（已拒绝），一旦兑现或拒绝Promise的状态将不能更改。下面是一些基本概念：
@@ -97,7 +99,9 @@ JSVM OH_JSVM_IsPromise success:0
 
 ### OH_JSVM_CreatePromise
 
-OH_JSVM_CreatePromise用于创建一个Promise对象。代码示例见[下一节](#oh_jsvm_resolvedeferred--oh_jsvm_rejectdeferred)。
+OH_JSVM_CreatePromise创建一个延迟对象和一个JavaScript promise。
+
+代码示例见[下一节](#oh_jsvm_resolvedeferred--oh_jsvm_rejectdeferred)。
 
 ### OH_JSVM_ResolveDeferred & OH_JSVM_RejectDeferred
 
@@ -182,8 +186,6 @@ const char *SRC_CALL_NATIVE_RESOLVE_REJECT_DEFERRED2 = R"JS(resolveRejectDeferre
 
 预期结果：
 ```txt
-JSVM CreatePromise success:1
-OH_JSVM_ResolveDeferred resolve
 OH_JSVM_RejectDeferred reject
 ```
 

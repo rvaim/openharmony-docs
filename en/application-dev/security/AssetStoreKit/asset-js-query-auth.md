@@ -6,7 +6,7 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:44:31.354Z pushedAt=2026-10-31T08:39:20.625Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:04:41.783Z pushedAt=2026-12-10T02:12:57.519Z nl=1 -->
 
 ## Available APIs
 
@@ -14,9 +14,9 @@ The following table describes the APIs used for querying an asset with user auth
 
 | Asynchronous API| Synchronous API| Description|
 | ----- | ------ | ------- |
-| [preQuery(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequery) | [preQuerySync(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequerysync12) | Performs preprocessing.|
-| [query(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquery) | [querySync(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysync12) | Queries the asset.|
-| [postQuery(handle: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquery) | [postQuerySync(handle: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquerysync12) | Performs postprocessing.|
+| [preQuery()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequery) | [preQuerySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequerysync12) | Performs preprocessing.|
+| [query()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquery) | [querySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysync12) | Queries the asset.|
+| [postQuery()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquery) | [postQuerySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquerysync12) | Performs post-processing. |
 
 The following table describes the attributes of **AssetMap** used for querying an asset with user authentication.
 
@@ -43,10 +43,10 @@ The following table describes the attributes of **AssetMap** used for querying a
   | DATA_LABEL_NORMAL_2   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
   | DATA_LABEL_NORMAL_3   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
   | DATA_LABEL_NORMAL_4   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
-  | DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-  | DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-  | DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-  | DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
   | REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: boolean| No| Whether to query the encrypted data of service customized supplementary information. The value **true** means to query the encrypted data of service customized supplementary information; the value **false** means to query the non-encrypted data of service customized supplementary information. The default value is **false**.|
   | GROUP_ID<sup>18+</sup> | Type: Uint8Array<br>Length: 7-127 bytes| No| Group to which the asset to be queried belongs. By default, assets that do not belong to any group are queried.|
 
@@ -71,10 +71,10 @@ The following table describes the attributes of **AssetMap** used for querying a
   | DATA_LABEL_NORMAL_2   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
   | DATA_LABEL_NORMAL_3   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
   | DATA_LABEL_NORMAL_4   | Type: Uint8Array, length: 1-2048 bytes.                        | Optional     | Attached information of the asset. The content is customized by the service and has no integrity protection.<br/>**Note:** In API version 12 and earlier, the length is 1-512 bytes. |
-  | DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-  | DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-  | DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
-  | DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is assigned by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_1<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_2<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_3<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
+  | DATA_LABEL_NORMAL_LOCAL_4<sup>12+</sup> | Type: Uint8Array<br>Length: 1-2048 bytes| No| Local attribute information about the asset. The value is customized by the service without integrity protection and will not be synced.|
   | REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | Type: boolean| No| Whether to query the encrypted data of service customized supplementary information. The value **true** means to query the encrypted data of service customized supplementary information; the value **false** means to query the non-encrypted data of service customized supplementary information. The default value is **false**.|
   | GROUP_ID<sup>18+</sup> | Type: Uint8Array<br>Length: 7-127 bytes| No| Group to which the asset to be queried belongs. By default, assets that do not belong to any group are queried.|
 
@@ -93,7 +93,7 @@ The following table describes the attributes of **AssetMap** used for querying a
 >
 > Before querying an asset, ensure that the asset that requires user authentication exists. For details about how to add an asset, see [Adding an Asset](asset-js-add.md). Otherwise, the **NOT_FOUND** error (24000002) is reported.
 
-Query asset **demo_alias** with user authentication. For details about **@ohos.userIAM.userAuth** used in the example, see [start](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10) in the userAuth documentation.
+Query asset **demo_alias** with user authentication. For details about **@ohos.userIAM.userAuth** used in the example, see [start()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10) in the userAuth documentation.
 
 1. Include the header file and define the tool function.
    <!-- @[import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/AssetStoreKit/AssetStoreArkTS/entry/src/main/ets/operations/query_auth.ets) -->
@@ -182,12 +182,12 @@ Query asset **demo_alias** with user authentication. For details about **@ohos.u
    
    export async function queryUserAuthAsset(): Promise<string> {
      let result: string = '';
-     // Step 1. Call asset.preQuery to obtain the challenge value.
+     // Step 1. Call asset.preQuery to obtain the challenge.
      await preQueryAsset().then(async (challenge: Uint8Array) => {
        try {
-         // Step 2. Pass in the challenge value to start the user authentication dialog box.
+         // Step 2. Pass in the challenge to start the user authentication dialog box.
          let authToken: Uint8Array = await userAuthenticate(challenge);
-         // Step 3. After the user authentication is successful, pass in the challenge value and authorization token to query the plaintext of the asset.
+         // Step 3. After the user authentication is successful, pass in the challenge and authorization token to query the plaintext of the asset.
          let query: asset.AssetMap = new Map();
          query.set(asset.Tag.ALIAS, stringToArray('user_auth_asset'));
          query.set(asset.Tag.RETURN_TYPE, asset.ReturnType.ALL);

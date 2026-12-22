@@ -40,7 +40,7 @@
 
 |                                  接口名                                             | 描述                                                         |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| hasVoiceCapability(): boolean;                                                      | 判断是否具有语音功能，默认true。<br/>-true：是<br/>-false：否                                        |
+| hasVoiceCapability(): boolean;                                                      | 判断是否具有语音功能。<br/>-true：是<br/>-false：否                                        |
 |<!--DelRow--> dialCall(phoneNumber: string, callback: AsyncCallback&lt;void&gt;): void;                 | 拨号。该接口为系统接口。                                      |
 | makeCall(phoneNumber: string, callback: AsyncCallback&lt;void&gt;): void;                 | 跳转到拨号界面，并显示待拨出的号码。                                  |
 
@@ -48,7 +48,7 @@ observer模块为开发者提供订阅和取消订阅通话业务状态的功能
 
 | 接口名                                                       | 描述               |
 | ------------------------------------------------------------ | ------------------ |
-| on(type: 'callStateChange', options: { slotId: number }, callback: Callback<[CallStateInfo](../reference/apis-telephony-kit/js-apis-observer.md#callstateinfo11)>): void; | 监听通话状态变化。 |
+| on(type: 'callStateChange', options: [ObserverOptions](../reference/apis-telephony-kit/js-apis-observer.md#observeroptions11), callback: Callback<[CallStateInfo](../reference/apis-telephony-kit/js-apis-observer.md#callstateinfo11)>): void; | 监听通话状态变化。 |
 
 ## 开发步骤
 

@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2d92658d9313799dcba3d1647b3c1cefe5cc5af1 translatedAt=2026-12-07T07:36:38.424Z nl=1 -->
+<!-- md-trans-meta sourceCommit=842025c17f8eb853c02cd979228099880e5957ad translatedAt=2026-12-18T10:05:00.115Z nl=1 -->
 
 Starting from API version 26.0.0, video encoding supports one input and dual outputs. This capability allows the same video input data to simultaneously drive **two independent encoders** to generate two encoded streams with different configurations.
 
@@ -85,10 +85,10 @@ Apps can choose the appropriate mode based on their own scenarios. The following
 
 | Constraint | Description |
 |--------|------|
-| Surface sharing | The primary and secondary encoders share the same Consumer Surface. You only need to obtain it once from `GetSurface` and bind it to the data source (Camera/XComponent). |
+| Surface sharing | The primary and secondary encoders share the same input Surface. You only need to obtain it once from `GetSurface` and bind it to the data source (camera or decoded video output). |
 | Window lifecycle | The window instance obtained through `OH_VideoEncoder_GetSurface` must be released. After all encoders are destroyed, call `OH_NativeWindow_DestroyNativeWindow(window)` to destroy the window. |
 | Preprocessing independence | Each encoder can independently configure different downsampling, cropping, and frame dropping strategies. However, within a single encoder, downsampling and cropping remain mutually exclusive. |
-| Callback independence | The onNewOutputBuffer() callbacks of the two paths are triggered in different threads, and each must release its own FreeOutputBuffer. |
+| Callback independence | The `onNewOutputBuffer()` callbacks for the two streams run on different threads. Call `FreeOutputBuffer` separately for each encoder to release its output buffer. |
 
 
 ## How to Develop
@@ -246,15 +246,16 @@ if (ret != AV_ERR_OK || window == nullptr) {
     return -1;
 }
 
-// Bind the window to the Camera/XComponent data source.
-// cameraManager->SetPreviewSurface(window).
-// nativeXComponent->SetSurface(window).
+// Bind the window to the camera or decoded video output.
+// OH_NativeWindow_GetSurfaceId(window, &surfaceId);
+// cameraManager.createVideoOutput(profile.profile, surfaceId);
+// OH_VideoDecoder_SetSurface(videoDec, window);
 ```
 
 > **Core rules:**
 > - Only the **primary encoder** can call `GetSurface`.
 > - Calling it from the secondary encoder will directly return `AV_ERR_OPERATE_NOT_PERMIT`.
-> - The primary and secondary encoders share the same consumer Surface. Obtain the Surface and bind it to the data source only once.
+> - The primary and secondary encoders share the same input Surface. Obtain the Surface and bind it to the data source only once.
 
 ### Completing Encoder Preparation and Starting Both Encoders
 
@@ -390,13 +391,13 @@ if (window != nullptr){
 
 **Possible cause**: The secondary encoder handle is used for the call.
 
-**Solution**: Call `GetSurface` only with the primary encoder handle. The primary and secondary encoders share the same consumer Surface.
+**Solution**: Call `GetSurface` only with the primary encoder handle. The primary and secondary encoders share the same input Surface.
 
 ### Secondary Encoder Has No Output
 
 **Possible cause**: The secondary encoder has not been started, the Surface is not bound to a data source, or the callback is not registered correctly.
 
-**Solution**: Check that the secondary encoder has been started, the primary encoder's Surface is bound to the camera or XComponent, and the callback is valid and calls `FreeOutputBuffer`.
+**Solution**: Check that the secondary encoder has been started, the primary encoder's Surface is bound to the data source, and the callback is valid and calls `FreeOutputBuffer`.
 
 ### The Secondary Encoder Is Starved Because the Primary Encoder Callback Is Blocked
 

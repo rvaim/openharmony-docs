@@ -155,7 +155,7 @@ env(safe-area-inset-bottom);
 env(safe-area-inset-left);
 
 /* Set the avoidance value based on fallback. The second parameter indicates the fallback value when the environment variable does not exist. */
-/* For details about the length unit, see https://developer.mozilla.org/en-US/docs/Web/CSS/length. */.
+/* For details about the length unit, see https://developer.mozilla.org/en-US/docs/Web/CSS/length. */
 env(safe-area-inset-top, 20px);
 env(safe-area-inset-right, 1em);
 env(safe-area-inset-bottom, 0.5vh);
@@ -248,7 +248,7 @@ You can use **env(safe-area-inset-*)** to define the CSS style, ensuring that te
 }
 .content {
     margin: 8px;
-    padding-top: calc(env(safe-area-inset-top) + 40px); / * Set the title bar to increase the padding-top height. */
+    padding-top: calc(env(safe-area-inset-top) + 40px); /* Set the title bar to increase the padding-top height. */
 }
 .tabs {
     justify-content: space-around;

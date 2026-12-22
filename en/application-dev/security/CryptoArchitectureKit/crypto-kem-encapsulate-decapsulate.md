@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:32:19.293Z pushedAt=2026-11-23T08:03:45.377Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:50:43.046Z pushedAt=2026-12-10T03:37:39.630Z nl=1 -->
 
 Starting from API version 26.0.0, key encapsulation and decapsulation using the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) algorithm is supported. For the corresponding algorithm specifications, see [KEM Encapsulation and Decapsulation Algorithm Specifications](#algorithm-specifications).
 
@@ -24,19 +24,19 @@ ML-KEM is a lattice-based post-quantum key encapsulation mechanism used to secur
 
 **Encapsulation**
 
-1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key pair (**KeyPair**) with the ML-KEM algorithm.
+1. Call [cryptoFramework.createAsyKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) and [AsyKeyGenerator.generateKeyPair()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair-1) to generate an asymmetric key pair (**KeyPair**) with the ML-KEM algorithm.
 
-2. Call [cryptoFramework.createKem](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekem) with the algorithm parameter set to **KemAlgNameId.ML_KEM_768** to create a Kem instance.
+2. Call [cryptoFramework.createKem()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekem) with the algorithm parameter set to **KemAlgNameId.ML_KEM_768** to create a Kem instance.
 
-3. Call [Kem.encapsulate](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#encapsulate) to perform key encapsulation based on the passed-in public key (**KeyPair.pubKey**), which returns the encapsulation result ([KemEncapResult](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#kemencapresult)).
+3. Call [Kem.encapsulate()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#encapsulate) to perform key encapsulation based on the passed-in public key (**KeyPair.pubKey**), which returns the encapsulation result ([KemEncapResult](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#kemencapresult)).
 
    [KemEncapResult](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#kemencapresult) contains **sharedSecret** (shared secret) and **wrappedKey** (encapsulated key). The encapsulating party retains **sharedSecret** and sends **wrappedKey** to the decapsulating party. When the **ikme** parameter is passed as **null**, the algorithm library internally generates a random ephemeral key.
 
 **Decapsulation**
 
-1. Call [cryptoFramework.createKem](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekem) and specify the algorithm parameter as **KemAlgNameId.ML_KEM_768** to create a Kem instance.
+1. Call [cryptoFramework.createKem()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekem) with the algorithm parameter set to **KemAlgNameId.ML_KEM_768** to create a Kem instance.
 
-2. Call [Kem.decapsulate](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#decapsulate) to perform key decapsulation based on the passed-in private key (**KeyPair.priKey**) and the encapsulated key (**wrappedKey**), which returns the shared secret.
+2. Call [Kem.decapsulate()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#decapsulate) to perform key decapsulation based on the passed-in private key (**KeyPair.priKey**) and the encapsulated key (**wrappedKey**), which returns the shared secret.
 
    The shared secret obtained from decapsulation should be consistent with the shared secret generated during encapsulation.
 

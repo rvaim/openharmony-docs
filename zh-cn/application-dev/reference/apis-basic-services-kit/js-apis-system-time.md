@@ -126,7 +126,7 @@ getCurrentTime(isNano?: boolean): Promise&lt;number&gt;
 
 | 参数名 | 类型    | 必填 | 说明                     |
 | ------ | ------- | ---- | ------------------------- |
-| isNano | boolean | 否   | 返回结果是否为纳秒数，默认值为false。<br>默认值为false。<br>- true：表示返回结果为纳秒数（ns）。 <br>- false：表示返回结果为毫秒数（ms）。 |
+| isNano | boolean | 否   | 返回结果是否为纳秒数，默认值为false。<br>- true：表示返回结果为纳秒数（ns）。 <br>- false：表示返回结果为毫秒数（ms）。 |
 
 **返回值：**
 
@@ -406,7 +406,7 @@ getRealTime(isNano?: boolean): Promise&lt;number&gt;
 
 | 参数名 | 类型    | 必填 | 说明                               |
 | ------ | ------- | ---- | ------------------------------- |
-| isNano | boolean | 否   | 返回结果是否为纳秒数，默认值为false。<br>默认值为false。<br>- true：表示返回结果为纳秒数（ns）。 <br>- false：表示返回结果为毫秒数（ms）。 |
+| isNano | boolean | 否   | 返回结果是否为纳秒数，默认值为false。<br>- true：表示返回结果为纳秒数（ns）。 <br>- false：表示返回结果为毫秒数（ms）。 |
 
 **返回值：**
 
@@ -625,7 +625,7 @@ setTime(time : number, callback : AsyncCallback&lt;void&gt;) : void
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME
+**需要权限：** ohos.permission.SET_TIME（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -675,7 +675,7 @@ setTime(time : number) : Promise&lt;void&gt;
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME
+**需要权限：** ohos.permission.SET_TIME（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -728,7 +728,7 @@ setDate(date: Date, callback: AsyncCallback&lt;void&gt;): void
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME
+**需要权限：** ohos.permission.SET_TIME（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -777,7 +777,7 @@ setDate(date: Date): Promise&lt;void&gt;
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME
+**需要权限：** ohos.permission.SET_TIME（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -829,7 +829,7 @@ setTimezone(timezone: string, callback: AsyncCallback&lt;void&gt;): void
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME_ZONE
+**需要权限：** ohos.permission.SET_TIME_ZONE（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 
@@ -877,7 +877,7 @@ setTimezone(timezone: string): Promise&lt;void&gt;
 >
 > 从API version 7开始支持，从API version 9开始废弃。
 
-**需要权限：** ohos.permission.SET_TIME_ZONE
+**需要权限：** ohos.permission.SET_TIME_ZONE（该权限仅系统应用可用）
 
 **系统能力：** SystemCapability.MiscServices.Time
 

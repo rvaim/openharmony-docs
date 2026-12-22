@@ -5,13 +5,13 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-11-18T08:45:44.091Z pushedAt=2026-11-19T01:44:11.304Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-16T08:41:25.039Z pushedAt=2026-12-17T02:56:16.176Z nl=1 -->
 
 ## Overview
 
 Defines the common types of ArkUI native APIs.
 
-**File to include:** <arkui/common_type.h>
+**File to include:** \<arkui/common_type.h\>
 
 **Library:** libace_ndk.z.so
 

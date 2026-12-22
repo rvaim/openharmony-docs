@@ -1,11 +1,11 @@
 # Class (DialogPresenter)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=55df9c11d6d7c450cc6d9d1ac7b0b998394459f6 translatedAt=2026-11-02T12:40:52.214Z pushedAt=2026-11-05T07:18:58.611Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:18:16.491Z pushedAt=2026-12-15T08:28:28.852Z nl=1 -->
 
 Provides unified Dialog APIs for creating and displaying fixed-style and custom-style dialog boxes, and updating and closing dialog boxes. It applies to scenarios where pop-up interactions such as prompts, confirmations, and selections are required within an application.
 
@@ -20,6 +20,8 @@ Provides unified Dialog APIs for creating and displaying fixed-style and custom-
 present(options?: dialog.DialogStyleOptions): Promise&lt;DialogResult&gt;
 
 Provides a fixed-style dialog box and returns the dialog result. This API uses a promise to return the result. It is applicable to scenarios where the system's unified style is used to display prompts or confirmation information.
+
+**Since**: 26.0.1
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.1.
 
@@ -109,6 +111,8 @@ struct Index {
 present(content: CustomBuilder \| CustomBuilderWithId \| ComponentContent&lt;Object&gt;, options?: dialog.DialogCustomOptions): Promise&lt;DialogResult&gt;
 
 Provides a custom-style dialog box that contains the provided content and returns the dialog result. This API uses a promise to return the result. It is applicable to scenarios where the content, layout, and style of the dialog box need to be customized.
+
+**Since**: 26.0.1
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.1.
 
@@ -241,6 +245,8 @@ update(content: ComponentContent&lt;Object&gt;, options?: dialog.DialogBaseOptio
 
 Updates a displayed custom dialog box, with no return result. This API uses a promise to return the result. It applies to interaction scenarios where the style or position of a dialog box needs to be dynamically updated after it is displayed.
 
+**Since**: 26.0.1
+
 **Atomic service API**: This API can be used in atomic services since API version 26.0.1.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -280,6 +286,8 @@ dismiss(target: number \| ComponentContent&lt;Object&gt;): Promise&lt;void&gt;
 Closes a dialog box with no return result. This API uses a promise to return the result. It is applicable to scenarios where the dialog box needs to be closed after a user completes the interaction.
 
 This API accepts a dialog box ID (**dialogId** in [DialogResult](js-apis-dialog.md#dialogresult) returned by [present](#present)) or a [ComponentContent](./js-apis-arkui-ComponentContent.md) reference as the target, and closes the corresponding dialog box.
+
+**Since**: 26.0.1
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.1.
 

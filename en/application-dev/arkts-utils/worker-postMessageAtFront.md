@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Introduces the capability of a Worker to perform queue-jumping message communication with the host thread: postMessageAtFront inserts a message at the head of the host thread's message queue for priority processing, which is suitable for scenarios where high-priority messages require immediate response. It also explains the queue-jumping mechanism and provides a complete usage example."
-keywords: [message queue-jumping, postMessageAtFront, message queue, high-priority message, priority processing, Worker communication, immediate response, multithreading]
+kits: ["ArkTS Kit"]
+description: "Describes the capability of performing message queue jumping communication from Worker to the host thread: postMessageAtFront inserts the message into the head of the host thread message queue for priority processing, which is suitable for scenarios where high-priority messages require immediate responses, and describes the queue-jumping mechanism and a complete usage example."
+keywords: [message queue jumping, postMessageAtFront, message queue, high-priority message, priority processing, Worker communication, immediate response, multithreading]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-02T14:23:45.906Z pushedAt=2026-11-03T04:23:28.345Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:14:51.565Z pushedAt=2026-12-11T09:22:11.187Z nl=1 -->
 
 ## When to Use
 

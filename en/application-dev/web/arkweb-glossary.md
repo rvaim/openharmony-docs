@@ -95,13 +95,13 @@ A system responsible for display compositing as a system component.
 
 The operation of dragging an element from one position to another and dropping it.
 
-### Dynamic Component
-
-A component created through `NodeController` and `BuilderNode` that can be dynamically mounted and removed.
-
 ### Dump File
 
 A binary file that records process crash information. The file name extension is `.dmp`.
+
+### Dynamic Component
+
+A component created through `NodeController` and `BuilderNode` that can be dynamically mounted and removed.
 
 ## F
 

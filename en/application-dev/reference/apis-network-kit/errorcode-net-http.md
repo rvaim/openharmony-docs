@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=809546be3905d8ba4534b8a83894a78800ebe4e3 translatedAt=2026-09-23T01:46:23.838Z pushedAt=2026-09-24T06:00:14.169Z -->
+<!-- md-trans-meta sourceCommit=d490250426c7af2a5b4fd0ab4ef72ec6a0061f3b translatedAt=2026-12-15T11:51:31.123Z pushedAt=2026-12-16T07:52:36.367Z nl=1 -->
 
 > **NOTE**
 >
@@ -327,6 +327,8 @@ This error code is reported if the operation times out.
 
 5. A custom DNS rule was set by calling [connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11), causing the domain name to be resolved to an expired or incorrect IP address, so the connection cannot be established.
 
+6. Low-speed timeout: When both [lowSpeedLimit](js-apis-http.md#httprequestoptions) and [lowSpeedTime](js-apis-http.md#httprequestoptions) are set, the average rate of the entire transmission (upload and download combined) remains below **lowSpeedLimit**, and the duration exceeds **lowSpeedTime**, causing the request to be interrupted..
+
 **Solution**
 
 1. Check the network connection status and ensure that the network is stable.
@@ -338,6 +340,8 @@ This error code is reported if the operation times out.
 4. Check whether a custom DNS rule was set through [connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11). If the set IP address has expired or is incorrect, call [removeCustomDnsRule](js-apis-net-connection.md#connectionremovecustomdnsrule11) or [clearCustomDnsRules](js-apis-net-connection.md#connectionclearcustomdnsrules11) to clear the rule and try again.
 
 5. You can view the log keyword "HttpClient CURLcode result 28" to locate the error.
+
+6. Check whether the configuration of [lowSpeedLimit](js-apis-http.md#httprequestoptions) and [lowSpeedTime](js-apis-http.md#httprequestoptions) is reasonable: if a lower transmission rate is acceptable, lower **lowSpeedLimit** or increase **lowSpeedTime**; if low-speed detection is not required, do not set these two parameters.
 
 ## 2300047 Maximum Redirections Reached
 
@@ -483,6 +487,12 @@ Remote server SSL certificate or SSH key verification failed.
 
 5. The certificate chain is incomplete.
 
+6. The target IP does not match the iPAddress in the SAN of the server certificate.
+
+7. The target domain name does not match the DNS name in the server certificate.
+
+8. When **enableCertRevocationCheck** is enabled, the certificate has been revoked, or the revocation status cannot be determined because the Certificate Revocation List (CRL) or the Online Certificate Status Protocol (OCSP) response cannot be obtained.
+
 **Solution**
 
 1. It is recommended to refer to [Certificate Verification Process on the TLS Client](../../network/http-request.md#certificate-verification-process-on-the-tls-client) to locate the cause of the problem.
@@ -492,6 +502,15 @@ Remote server SSL certificate or SSH key verification failed.
 3. Check whether the server certificate has expired or whether the domain name matches.
 
 4. You can search for the log keyword "HttpClient CURLcode result 60" to locate the error.
+
+5. Ensure that the SAN of the certificate contains a matching iPAddress.
+
+6. Check whether the domain name or IP address used for verification is correct.
+
+7. When **enableCertRevocationCheck** is enabled, further locate the issue based on the following log keywords:
+ 
+   - "certificate is revoked": indicates that the server certificate has been revoked. Replace it with a valid certificate.
+   - "status undetermined": indicates that the revocation status of the certificate cannot be determined. Check the connectivity of the OCSP/CRL server, and confirm that the OCSP response or CRL can be obtained and is valid.
 
 ## 2300061 Unrecognized or Incorrect HTTP Encoding Format
 
@@ -618,6 +637,30 @@ The specified identity verification field does not match that on the server.
 **Solution**
 
 Check whether the specified identity verification field matches that on the server.
+
+## 2300996 Request Intercepted by the Global HTTP Interceptor
+ 
+**Error Message**
+ 
+The request was intercepted by the HTTP global interceptor.
+ 
+**Description**
+ 
+The request is intercepted by a registered global HTTP interceptor, causing the current request to stop executing.
+ 
+**Possible Causes**
+ 
+The current request is intercepted by a registered global HTTP interceptor, usually because the interceptor determines during the request phase that the current request should not continue, or because the interceptor implementation contains a misjudgment, an abnormal return, or forced interruption logic.
+ 
+**Solution**
+ 
+1. Check whether a global HTTP request interceptor is configured, and confirm whether the interceptor type, registration method, and execution order comply with the business expectations.
+ 
+2. View whether misjudgment conditions exist in the interceptor callback, for example, uniformly rejecting certain requests, interrupting abnormal data in advance, or returning an incorrect abort status.
+ 
+3. Use the log keywords `GlobalRequestInterceptorCheck fail` and `GlobalRequestInterceptorCheck failed` to locate the position where interceptor validation failed or was interrupted.
+ 
+4. If the business allows, adjust the interceptor policy to ensure that requests are intercepted only in necessary scenarios, and verify whether the request parameters and context are correct before interception.
 
 ## 2300997 Plaintext HTTP Access Intercepted
 

@@ -92,7 +92,7 @@
 >
 > 在查询前，需确保已有需要用户认证的关键资产，可参考[指南文档](asset-js-add.md)新增关键资产，否则将抛出NOT_FOUND错误（错误码24000002）。
 
-查询别名是demo_alias且需要用户认证的关键资产。示例中引入的@ohos.userIAM.userAuth用法详见userAuth文档中的[start()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10)接口。
+查询别名是user_auth_asset且需要用户认证的关键资产。示例中引入的@ohos.userIAM.userAuth用法详见userAuth文档中的[start()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10)接口。
 
 1. 引用头文件，定义工具函数。
    <!-- @[import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/AssetStoreKit/AssetStoreArkTS/entry/src/main/ets/operations/query_auth.ets) -->
@@ -197,7 +197,7 @@
            // 解析secret。
            let secret: Uint8Array = res[i].get(asset.Tag.SECRET) as Uint8Array;
            // 将Uint8Array转换为string类型。
-           let secretStr: string = arrayToString(secret);
+           let secretStr: string = arrayToString(secret); // 密文变量不在示例代码中使用，实际情况中请根据业务需求使用。
          }
          // step4. 关键资产明文查询成功后，需要调用asset.postQuery进行查询的后置处理。
          postQueryAsset(challenge);

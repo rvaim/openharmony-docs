@@ -1,4 +1,4 @@
-# 绑定全模态页面（bindContentCover）
+# 绑定全模态页面 (bindContentCover)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hehongyang3-->

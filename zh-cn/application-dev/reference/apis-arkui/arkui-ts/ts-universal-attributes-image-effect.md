@@ -1322,7 +1322,7 @@ systemMaterial(material: SystemUiMaterial \| undefined): T
 
 | 参数名 | 类型                            | 必填 | 说明                                                         |
 | ------ | ------------------------------- | ---- | ------------------------------------------------------------ |
-| material  | [SystemUiMaterial](#systemuimaterial) &nbsp;\|&nbsp; undefined  | 是   | 组件的系统材质对象。仅在支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[isImmersiveMaterialSupported](../arkts-apis-uimaterial.md#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。设置为undefined时恢复为无材质的效果，若同时设置了材质对象影响的通用属性，会恢复至对应通用属性设置的值，冲突的属性由材质对象决定，参考[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial)。<br>**说明：**<br>不同设备算力等级下，材质效果的属性影响有差异，详见上方说明。  |
+| material  | [SystemUiMaterial](#systemuimaterial) &nbsp;\|&nbsp; undefined  | 是   | 组件的系统材质对象。仅在支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[isImmersiveMaterialSupported](../arkts-apis-uimaterial.md#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。设置为undefined时恢复为无材质的效果，若同时设置了材质对象影响的通用属性，会恢复至对应通用属性设置的值，冲突的属性由材质对象决定，参考[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial)。如需关闭组件的沉浸光感效果，应设置为[uiMaterial.Material.empty](../arkts-apis-uimaterial.md#empty)，两者的区别请参考[将systemMaterial属性设置为undefined后沉浸光感效果未关闭](../../../ui/arkts-immersive-light-sense-faq.md#将systemmaterial属性设置为undefined后沉浸光感效果未关闭)。<br>**说明：**<br>不同设备算力等级下，材质效果的属性影响有差异，详见上方说明。  |
 
 **返回值：**
 
@@ -1371,6 +1371,42 @@ doubleSided(value: Optional\<boolean>): T
 | 参数名 | 类型                        | 必填 | 说明                                                         |
 | ------ | -------------------------- | ---- | ------------------------------------------------------------ |
 | value  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean>         | 是   | 是否绘制组件的双面。<br>设置为true表示组件的正面和背面都是可见的。<br>设置为false表示组件的正面是可见的，旋转时组件的背面是不可见的。<br>设置为undefined时效果和设置为true时保持一致，默认开启双面绘制。  |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| T | 返回当前组件，用于链式调用。 |
+
+## colorFilterEffect
+
+colorFilterEffect(filter: ColorFilter | undefined): T
+
+为组件添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。
+
+[ColorFilter](ts-types.md#colorfilter9)内为一个4x5的颜色变换矩阵。矩阵第一行表示R（红色）的向量值，第二行表示G（绿色）的向量值，第三行表示B（蓝色）的向量值，第四行表示A（透明度）的向量值，4行分别代表不同的RGBA的向量值。当矩阵对角线值为1，其余值为0时，保持组件原有色彩。
+
+如果输入的滤镜矩阵如下：
+
+![image-matrix-1](figures/image_matrix_1.png)
+
+像素点的颜色由R（红色）、G（绿色）、B（蓝色）、A（透明度）四个分量表示，各分量的取值范围均为[0, 255]。将分量记为[R, G, B, A]，经过上述4x5矩阵变换后的颜色分量为[R', G', B', A']：
+
+![image-matrix-2](figures/image_matrix_2.png)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型                                                         | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| filter | [ColorFilter](ts-types.md#colorfilter9) \| undefined          | 是   | 应用于组件的颜色滤镜。取值为由4x5颜色矩阵（20个数值）构造的[ColorFilter](ts-types.md#colorfilter9)对象。当filter为undefined时，清除颜色滤镜效果。 |
 
 **返回值：**
 

@@ -5,7 +5,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=7cb32cf558e3c75482fc3404f1f7c011a4ecb00a translatedAt=2026-09-15T16:59:26.234Z pushedAt=2026-09-18T09:56:23.216Z -->
+<!-- md-trans-meta sourceCommit=a75baecb411cae9607019d8fceb7bd847736de9a translatedAt=2026-12-21T02:12:35.911Z pushedAt=2026-12-21T02:33:23.955Z nl=1 -->
 
 ## Overview
 
@@ -13,8 +13,7 @@ The module provides APIs for screen capture. It supports capturing streams and w
 
 You can refer to the corresponding development guide and samples based on your development requirements.
 
-- [Using AVScreenCapture to Capture Screens and Obtain Streams](../../media/media/avscreencapture-c-basic-process.md)
-- [Using AVScreenCapture to Capture Screens and Write Them to Files](../../media/media/using-avscreencapture-for-file.md)
+[AVScreenCapture Screen Recording Basic Process (C/C++)](../../media/media/avscreencapture-c-basic-process.md)
 
 **Since**: 10
 

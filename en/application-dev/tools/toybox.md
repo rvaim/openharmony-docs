@@ -128,7 +128,7 @@ Format: help [-ahu] [COMMAND]
 | date    | Sets or obtains the current date and time.<br>usage: date [-u] [-I RES] [-r FILE] [-d DATE] [+DISPLAY_FORMAT] [-D SET_FORMAT] [SET] |
 | <!--DelRow-->hwclock | Obtains or sets the hardware clock.<br>usage: hwclock [-rswtlu] [-f FILE] |
 | sleep   | Waits before exiting. The value can be a decimal. The optional suffix can be "m" (minute), "h" (hour), "d" (day), or "s" (second, default value).<br>usage: sleep DURATION... |
-| time    | Runs the command line and reports the real time, user time, and system time (in seconds). The real time is the wall clock time, the user time is the actual CPU time spend in user-mode, and the system time is the actual CPU time sped in the kernel.<br>usage: time [-pv] COMMAND... |
+| time    | Runs the command line and reports the real time, user time, and system time (in seconds). The real time is the wall clock time, the user time is the actual CPU time spent in user-mode, and the system time is the actual CPU time spent in the kernel.<br>usage: time [-pv] COMMAND... |
 | uptime  | Displays the current time, how long the system has been running, the number of users, and the average system load in the past 1, 5, and 15 minutes.<br>usage: uptime [-ps] |
 | usleep  | Waits for the configured time before exiting, in microseconds.<br>usage: usleep MICROSECONDS |
 

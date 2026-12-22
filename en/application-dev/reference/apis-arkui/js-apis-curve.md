@@ -5,6 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=2439260214ff69c60181493d3b0556667f290a4f translatedAt=2026-12-04T11:16:55.082Z pushedAt=2026-12-07T03:10:03.063Z nl=1 -->
 
 This module provides the capability of setting interpolation curves for animations, which is used to construct step curve objects, cubic Bézier curve objects, spring curve objects, spring animation curve objects, responsive spring animation curve objects, interpolating spring curve objects, and custom curve objects.
 
@@ -60,7 +61,7 @@ Defines an interpolation curve. For details about the curves and animations, see
 | FastOutSlowIn       | 5 | The animation uses the standard cubic-bezier curve (0.4, 0.0, 0.2, 1.0).                |
 | LinearOutSlowIn     | 6 | The animation uses the deceleration cubic-bezier curve (0.0, 0.0, 0.2, 1.0).                |
 | FastOutLinearIn     | 7 | The animation uses the acceleration cubic-bezier curve (0.4, 0.0, 1.0, 1.0).                |
-| ExtremeDeceleration | 8 | The animation uses the extreme deceleration cubic-bezier curve (0.0, 0.0, 0.0, 1.0).                |
+| ExtremeDeceleration | 8 | The animation uses the extreme deceleration cubic-bezier curve (0.0, 0.0, 0.0, 1.0).                 |
 | Sharp               | 9 | The animation uses the sharp cubic-bezier curve (0.33, 0.0, 0.67, 1.0).              |
 | Rhythm              | 10 | The animation uses the rhythm cubic-bezier curve (0.7, 0.0, 0.2, 1.0).                |
 | Smooth              | 11 | The animation uses the smooth cubic-bezier curve (0.4, 0.0, 0.4, 1.0).                |
@@ -187,9 +188,9 @@ Creates a spring animation curve. Unlike [curves.springCurve](#curvesspringcurve
 
 | Name      | Type    | Mandatory  | Description   |
 | --------- | ------ | ---- | ----- |
-| response  | number | No   | Duration of one complete oscillation.<br>Default value: **0.55**<br>Unit: second<br>Value range: (0, +∞)<br>**NOTE**<br>If this parameter is set to a value less than or equal to 0, the default value **0.55** is used.|
+| response  | number | No    | Duration of one complete oscillation.<br>Default value: **0.55**<br>Unit: s<br>Value range: (0, +∞)<br>**NOTE**<br>If this parameter is set to a value less than or equal to 0, the default value **0.55** is used. |
 | dampingFraction      | number | No   | Damping coefficient.<br>**0**: undamped. In this case, the spring oscillates forever.<br>> 0 and < 1: underdamped. In this case, the spring overshoots the equilibrium position.<br>**1**: critically damped.<br>> 1: overdamped. In this case, the spring approaches equilibrium gradually.<br>Default value: **0.825**<br>Value range: [0, +∞)<br>**NOTE**<br>A value less than 0 evaluates to the default value **0.825**.|
-| overlapDuration | number | No   | Duration for animations to overlap, in seconds. When animation inheritance occurs and the responses of the two spring animations are inconsistent, the response parameter smoothly transitions within the duration specified by **overlapDuration**. If **overlapDuration** is set to **0**, the response parameter does not smoothly transition but immediately switches to the new response value.<br>Default value: **0**<br>Unit: second<br>Value range: [0, +∞)<br> **NOTE**<br>A value less than 0 evaluates to the default value **0**.<br>The spring animation curve is physics-based. Its duration depends on the **springMotion** parameters and the previous velocity, rather than the **duration** parameter in [animation](arkui-ts/ts-animatorproperty.md), [animateTo](arkui-ts/ts-explicit-animation.md), or [pageTransition](arkui-ts/ts-page-transition-animation.md). The time cannot be normalized. Therefore, the interpolation cannot be obtained using the **interpolate** function of the curve.|
+| overlapDuration | number | No    | Duration for animations to overlap, in seconds. When animation inheritance occurs and the responses of the two spring animations are inconsistent, the response parameter smoothly transitions within the duration specified by **overlapDuration**. If **overlapDuration** is set to **0**, the response parameter does not smoothly transition but immediately switches to the new response value.<br>Default value: **0**<br>Unit: s<br>Value range: [0, +∞)<br>**NOTE**<br>A value less than 0 evaluates to the default value **0**.<br>The spring animation curve is physics-based. Its duration depends on the **springMotion** parameters and the previous velocity, rather than the **duration** parameter in [animation](arkui-ts/ts-animatorproperty.md), [animateTo](arkui-ts/ts-explicit-animation.md), and [pageTransition](arkui-ts/ts-page-transition-animation.md). The time cannot be normalized. Therefore, the interpolation cannot be obtained using the **interpolate** API of the curve. |
 
 
 **Return value**
@@ -223,9 +224,9 @@ Creates a responsive spring animation curve. It is a special case of [springMoti
 
 | Name      | Type    | Mandatory  | Description   |
 | --------- | ------ | ---- | ----- |
-| response  | number | No   | See **response** in **springMotion**.<br>Default value: **0.15**<br>Unit: second<br>Value range: (0, +∞)<br>**NOTE**<br>If this parameter is set to a value less than or equal to 0, the default value **0.15** is used.|
+| response  | number | No    | See **response** in **springMotion**.<br>Default value: **0.15**<br>Unit: s<br>Value range: (0, +∞)<br>**NOTE**<br>If this parameter is set to a value less than or equal to 0, the default value **0.15** is used. |
 | dampingFraction      | number | No   | See **dampingFraction** in **springMotion**.<br>Default value: **0.86**<br>Value range: [0, +∞)<br>**NOTE**<br>A value less than 0 evaluates to the default value **0.86**.|
-| overlapDuration | number | No   | See **overlapDuration** in **springMotion**. When **overlapDuration** is set to **0**, the response parameter does not undergo a smooth transition. Instead, it immediately switches to the new response value.<br>Default value: **0.25**<br>Unit: second<br>Value range: [0, +∞)<br>**NOTE**<br>A value less than 0 evaluates to the default value **0.25**.<br>**ResponsiveSpringMotion** is a special case of **springMotion**, with the only difference in the default values. To apply custom settings for a spring animation, you are advised to use **springMotion**. When using **responsiveSpringMotion**, you are advised to retain the default settings.<br>The duration of the responsive spring animation depends on the **responsiveSpringMotion** parameters and the previous velocity, rather than the duration parameter in [animation](arkui-ts/ts-animatorproperty.md), [animateTo](arkui-ts/ts-explicit-animation.md), or [pageTransition](arkui-ts/ts-page-transition-animation.md). In addition, the interpolation cannot be obtained using the **interpolate** function of the curve.|
+| overlapDuration | number | No    | See **overlapDuration** in **springMotion**. When **overlapDuration** is set to **0**, the **response** parameter does not undergo a smooth transition. Instead, it immediately switches to the new response value.<br>Default value: **0.25**<br>Unit: s<br>Value range: [0, +∞)<br>**NOTE**<br>A value less than 0 evaluates to the default value **0.25**.<br>**ResponsiveSpringMotion** is a special case of **springMotion**, with the only difference in the default values. To apply custom settings for a spring animation, you are advised to use **springMotion**. When using **responsiveSpringMotion**, you are advised to retain the default settings.<br>The duration of the responsive spring animation depends on the **responsiveSpringMotion** parameters and the previous velocity, rather than the duration parameter in [animation](arkui-ts/ts-animatorproperty.md), [animateTo](arkui-ts/ts-explicit-animation.md), and [pageTransition](arkui-ts/ts-page-transition-animation.md). In addition, the interpolation cannot be obtained using the **interpolate** API of the curve. |
 
 **Return value**
 
@@ -350,7 +351,7 @@ init(curve?: Curve): string
 
 Implements initialization for the interpolation curve, which is used to create an interpolation curve based on the input parameter.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [curves.initCurve](#curvesinitcurve9) instead.
 
@@ -376,7 +377,7 @@ steps(count: number, end: boolean): string
 
 Constructs a step curve object, which divides the animation time into a specified number of intervals. The attribute value remains unchanged within each interval and changes at the interval boundaries.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [curves.stepsCurve](#curvesstepscurve9) instead.
 
@@ -393,7 +394,7 @@ Constructs a step curve object, which divides the animation time into a specifie
 
 | Type| Description|
 | -------- | -------- |
-| string | Steps curve object.|
+| string | Step curve object.|
 
 
 ## curves.cubicBezier<sup>(deprecated)</sup>
@@ -403,7 +404,7 @@ cubicBezier(x1: number, y1: number, x2: number, y2: number): string
 
 Creates a cubic Bézier curve object. The x-coordinates (x1 and x2) of the two control points of the curve must be from 0 to 1.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [curves.cubicBezierCurve](#curvescubicbeziercurve9) instead.
 
@@ -430,7 +431,7 @@ spring(velocity: number, mass: number, stiffness: number, damping: number): stri
 
 Creates a spring curve. The curve shape is subject to the spring parameters, and the animation duration is subject to the **duration** parameter in **animation** and **animateTo**. Compared with [interpolatingSpring](#curvesinterpolatingspring10), the two APIs have the same parameter signature but different behavior: **springCurve** is applicable to spring animation scenarios where the animation duration needs to be fixed. **interpolatingSpring** is applicable to physical spring animation scenarios where the animation duration is naturally determined by the spring parameters.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [curves.springCurve](#curvesspringcurve9) instead.
 

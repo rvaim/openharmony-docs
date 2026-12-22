@@ -6,7 +6,7 @@ doctype: faq
 status: active
 ---
 
-# 录屏常见问题
+# AVScreenCapture录屏常见问题(C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -83,7 +83,7 @@ OH_CAPTURE_FILE模式下生成的mp4文件可播放，但视频轨帧率远低�
 
 **处理手段**：在画面上出现/消失隐私窗口时，通过OH_AVScreenCapture_OnStateChange()回调通知应用。涂黑范围也可以通过OH_AVScreenCapture_StrategyForPrivacyMaskMode()接口配置。
 
-- 出现隐私窗口时回调SCREEN_CAPTURE_STATE_ENTER_PRIVATE_SCENE，消失时回调SCREEN_CAPTURE_STATE_EXIT_PRIVATE_SCENE，应用据此感知当前画面是否包含隐私窗口。
+- 出现隐私窗口时回调OH_SCREEN_CAPTURE_STATE_ENTER_PRIVATE_SCENE，消失时回调OH_SCREEN_CAPTURE_STATE_EXIT_PRIVATE_SCENE，应用据此感知当前画面是否包含隐私窗口。
 - 涂黑范围可通过OH_AVScreenCapture_StrategyForPrivacyMaskMode()接口配置：
   - 值为`0`：出现隐私窗口时，**整屏输出全黑**。
   - 值为`1`：出现隐私窗口时，**仅对隐私窗口区域涂黑**，其余区域正常录制。

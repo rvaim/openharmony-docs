@@ -66,7 +66,7 @@ The security level of development boards RK3568 and Hi3516 is SL1. The database 
 
 ## How to Develop
 
-When creating an RDB store, call the **OH_Rdb_SetSecurityLevel** API to specify the security level of the RDB store. The following example shows how to create an RDB store with security level of SL3.
+When creating an RDB store, call the **OH_Rdb_SetSecurityLevel** API to specify the security level of the RDB store. The following example shows how to create an RDB store with security level of S3.
 
 1. Add the following library to **CMakeLists.txt**.
 

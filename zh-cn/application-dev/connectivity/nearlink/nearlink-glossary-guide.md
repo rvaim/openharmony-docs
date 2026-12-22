@@ -24,7 +24,7 @@ status: active
 
 ### Client Property Configuration Descriptor (CPCD)；客户端属性值配置描述符
 
-属性描述符的一种，定义了特定客户端如何配置属性值。
+属性描述符的一种，定义了客户端如何配置属性值。
 
 ### Coordinated Devices Set Management (CDSM)；合作设备集合管理
 

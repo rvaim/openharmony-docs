@@ -46,9 +46,9 @@ ToolBarV2({toolBarList: ToolBarV2Item\[], activatedIndex?: number, dividerModifi
 **设备行为差异：** 该接口在Wearable设备上使用时，应用程序运行异常，异常信息中提示接口未定义，在其他设备中可正常调用。
 
 | 名称                   | 类型                                                               | 必填 | 装饰器类型               | 说明                                                           |
-| -------------------- | ---------------------------------------------------------------- | -- |---------------------|--------------------------------------------------------------|
+| -------------------- | ---------------------------------------------------------------- | -- | ------------------------ | -------------------------------------------------------------- |
 | toolBarList          | [ToolBarV2Item](#toolbarv2item)\[]                               | 是  | @Param<br/>@Require | 工具栏子项列表，最多显示5个子项，超过则收纳至"更多"子项中。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
-| activatedIndex    | number                                                           | 否  | @Param              | 被激活的子项索引。<br />默认值：-1，即无工具栏子项为激活态。<br />取值范围：[-1,4]。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
+| activatedIndex    | number                                                           | 否  | @Param              | 被激活的子项索引。<br />仅用于[ToolBarV2Item](#toolbarv2item)组成的普通工具栏，对子项为[AdvancedToolBarV2Item](#advancedtoolbarv2item)的高级工具栏无效。<br />默认值：-1，即无工具栏子项为激活态。<br />取值范围：[-1, 4]。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | dividerModifier | [DividerModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否  | @Param              | 工具栏头部分割线属性，可设置分割线高度、颜色等。设置后在工具栏顶部显示指定样式的分割线。<br />默认不生效。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | toolBarModifier | [ToolBarV2Modifier](#toolbarv2modifier)                          | 否  | @Param              | 工具栏属性，可设置工具栏高度、背景色、内边距（仅在工具栏子项数量小于5时生效）、是否显示按压态。设置后工具栏将按指定样式自定义外观。<br />默认不生效。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | advancedToolBarModifier | [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | 否 | @Param | 高级工具栏属性，将布局属性、样式配置和溢出菜单样式合并至单个modifier中，可设置工具栏主轴长度、交叉轴长度、布局方向。其中，主轴指沿布局方向的长度（水平布局时即宽度），交叉轴指垂直于布局方向的长度（水平布局时即高度）；溢出菜单指工具栏空间不足时收纳剩余子项的菜单；溢出菜单按钮由[AdvancedToolBarV2Item](#advancedtoolbarv2item)的isShowOverflowMenu为true的子项承载，菜单样式可通过[overflowMenuStyle](#overflowmenustyle)设置。设置后工具栏将按指定样式自定义外观，并可使用高级工具栏功能（如配置[AdvancedToolBarV2Item](#advancedtoolbarv2item)、溢出菜单、子项分组等）。<br />默认不生效。<br />**起始版本：** 26.1.0<br />**模型约束：** 此接口仅可在Stage模型下使用。<br />**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
@@ -520,7 +520,7 @@ stateEffect(stateEffect: boolean): ToolBarV2Modifier
 
 | 名称      | 值 | 说明                                                   |
 | --------- | - | ------------------------------------------------------ |
-| MAIN      | 0 | 中间区域（默认）。适用于主内容区域显示的主要工具栏操作。水平布局时对应中间区域，垂直布局时对应中间区域。 |
+| MAIN      | 0 | 中间区域（默认）。适用于主内容区域显示的主要工具栏操作。水平与垂直布局时均对应中间区域。 |
 | LEADING   | 1 | 前导半区。适用于在主内容之前放置的主要操作。水平布局时对应左侧区域，垂直布局时对应顶部区域。           |
 | TRAILING  | 2 | 尾随半区。适用于在主内容之后放置的次要或溢出操作。水平布局时对应右侧区域，垂直布局时对应底部区域。      |
 
@@ -562,7 +562,7 @@ stateEffect(stateEffect: boolean): ToolBarV2Modifier
 | 名称                     | 类型                                              | 只读 | 可选 | 说明                                                                                                                                                                                                                  |
 | :----------------------- | :------------------------------------------------ | :--- | :--- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | builder                  | [CustomBuilder](ts-types.md#custombuilder8)       | 否   | 是   | 工具栏子项的自定义内容构造器。设置后，文本和图标不生效。<br />默认值：undefined。<br />值为undefined时，不使用自定义构造器，文本和图标正常生效。<br />**装饰器类型：** @Trace                                                                                                          |
-| placement                | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 工具栏子项的放置位置。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />**装饰器类型：** @Trace                                                                                                                              |
+| placement                | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 工具栏子项的放置位置。不对分组中的项生效，分组位置由groupStyle.placement决定。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />**装饰器类型：** @Trace |
 | displayPriority          | number                                            | 否   | 是   | 工具栏子项在布局容器中的显示优先级。值越大优先级越高。工具栏空间不足时，显示优先级低的子项先被折叠至溢出菜单；值为0时该子项始终收纳至溢出菜单；值为负数或非有限值时按默认值处理。<br />取值范围：[0, +∞)。<br />默认值：1。<br />**装饰器类型：** @Trace                                                                                               |
 | activatedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 子项在激活态（[ACTIVATE](#toolbarv2itemstate)）下的背景色。当子项仅纯图标渲染时生效；当子项同时渲染图标与文本时该属性被忽略且不报错。未指定时默认透明，建议使用$r('sys.color.comp_background_emphasize')。<br />默认值：Color.Transparent。<br />**装饰器类型：** @Trace |
 | id                       | string                                            | 否   | 是   | 工具栏子项的唯一标识。<br />默认值：undefined。<br />值为undefined时，不设置唯一标识。<br />**装饰器类型：** @Trace                                                                                                                                                                        |
@@ -695,7 +695,7 @@ struct Index {
 | 名称                     | 类型                                              | 只读 | 可选 | 说明                                                                                                                                                                                                                  |
 | :----------------------- | :------------------------------------------------ | :--- | :--- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | builder                  | [CustomBuilder](ts-types.md#custombuilder8)       | 否   | 是   | 工具栏子项的自定义内容构造器。设置后，文本和图标不生效。<br />默认值：undefined。<br />值为undefined时，不使用自定义构造器，文本和图标正常生效。                                                                                                                                  |
-| placement                | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 工具栏子项的放置位置。<br />默认值：ToolBarV2ItemPlacement.MAIN。                                                                                                                                                     |
+| placement                | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 工具栏子项的放置位置。不对分组中的项生效，分组位置由groupStyle.placement决定。<br />默认值：ToolBarV2ItemPlacement.MAIN。 |
 | displayPriority          | number                                            | 否   | 是   | 工具栏子项在布局容器中的显示优先级。值越大优先级越高。工具栏空间不足时，显示优先级低的子项先被折叠至溢出菜单；值为0时该子项始终收纳至溢出菜单；值为负数或非有限值时按默认值处理。<br />取值范围：[0, +∞)。<br />默认值：1。                                                                                                                       |
 | activatedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 子项在激活态（[ACTIVATE](#toolbarv2itemstate)）下的背景色。当子项仅纯图标渲染时生效；当子项同时渲染图标与文本时该属性被忽略且不报错。未指定时默认透明，建议使用$r('sys.color.comp_background_emphasize')。<br />默认值：Color.Transparent。                                 |
 | id                       | string                                            | 否   | 是   | 工具栏子项的唯一标识。<br />默认值：undefined。<br />值为undefined时，不设置唯一标识。                                                                                                                                                                       |
@@ -791,7 +791,7 @@ ToolBarV2TitleConfigs的构造函数。
 
 | 名称      | 类型                                              | 只读 | 可选 | 说明                                                                        |
 | :-------- | :------------------------------------------------ | :--- | :--- | :-------------------------------------------------------------------------- |
-| content   | [ResourceStr](ts-types.md#resourcestr)            | 否   | 是   | 工具栏标题的文本内容。<br />默认值：空字符串。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不渲染标题。 |
+| content   | [ResourceStr](ts-types.md#resourcestr)            | 否   | 是   | 工具栏标题的文本内容。<br />默认值：undefined。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不渲染标题。 |
 | subTitleContent | [ResourceStr](ts-types.md#resourcestr) | 否   | 是   | 标题下方显示的副标题文本内容。<br />默认值：undefined。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不显示副标题，标题回落为单行布局。 |
 | placement | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 标题所在的区域。<br />默认值：ToolBarV2ItemPlacement.LEADING。                |
 | visible   | boolean                                           | 否   | 是   | 是否显示标题。true表示显示；false表示不显示，且不占用布局空间。<br />默认值：true。                                           |
@@ -892,11 +892,11 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称                 | 类型                                                                                   | 只读 | 可选 | 说明                                                                                                                                         |
 | :------------------- | :------------------------------------------------------------------------------------- | :--- | :--- | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| font                 | [Font](ts-types.md#font)                                                               | 否   | 是   | 溢出菜单的字体样式。<br />默认值：{ weight: FontWeight.Medium }。                                                                            |
-| fontColor            | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                            | 否   | 是   | 溢出菜单的字体颜色。<br />默认值：$r('sys.color.font_primary')。                                                                              |
-| radius               | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | 否   | 是   | 溢出菜单的圆角半径。<br />默认值：16vp。                                                                                                      |
-| menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项之间的分割线样式。<br />默认值：{ strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }。     |
-| menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项分组的分割线样式。设置该属性且存在带groupID的收纳项时，溢出菜单项按工具栏子项的groupID分组渲染（MenuItemGroup），该样式作用于每个分组的顶部和底部分割线；未设置或没有带groupID的收纳项时，菜单项平铺显示，不显示分组分割线。<br />默认值：不设置，不显示分组分割线。                                                                |
+| font                 | [Font](ts-types.md#font)                                                               | 否   | 是   | 溢出菜单的字体样式。<br />默认值：undefined。未设置时使用系统默认样式：{ weight: FontWeight.Medium }。                                                                            |
+| fontColor            | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                            | 否   | 是   | 溢出菜单的字体颜色。<br />默认值：undefined。未设置时使用系统默认颜色：$r('sys.color.font_primary')。                                                                              |
+| radius               | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | 否   | 是   | 溢出菜单的圆角半径。<br />默认值：undefined。未设置时使用系统默认圆角半径：16vp。                                                                                                      |
+| menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项之间的分割线样式。<br />默认值：undefined。未设置时使用系统默认分割线样式：{ strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }。     |
+| menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项分组的分割线样式。设置该属性且存在带groupID的收纳项时，溢出菜单项按工具栏子项的groupID分组渲染（MenuItemGroup），该样式作用于每个分组的顶部和底部分割线；未设置或没有带groupID的收纳项时，菜单项平铺显示，不显示分组分割线。<br />默认值：undefined。未设置时不显示分组分割线。                                                                |
 
 ## ToolBarV2ResizeMode
 
@@ -1211,7 +1211,7 @@ resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier
 
 | 名称             | 类型                                                            | 只读 | 可选 | 说明                                                                                                                       |
 | :--------------- | :-------------------------------------------------------------- | :--- | :--- | :------------------------------------------------------------------------------------------------------------------------- |
-| placement        | [ToolBarV2ItemPlacement](#toolbarv2itemplacement)              | 否   | 是   | 分组在工具栏中的放置位置。分组placement优先于分组内单个子项的placement。<br />默认值：ToolBarV2ItemPlacement.MAIN。          |
+| placement        | [ToolBarV2ItemPlacement](#toolbarv2itemplacement)              | 否   | 是   | 分组在工具栏中的放置位置，分组内子项统一按该位置放置，子项自身的placement不生效。<br />默认值：ToolBarV2ItemPlacement.MAIN。          |
 | space            | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组内子项之间的间距。<br />默认单位：vp。<br />默认值：0vp。                                                                                   |
 | backgroundColor  | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 分组容器的背景色。<br />默认值：$r('sys.color.comp_background_primary')。                                                   |
 | padding          | [ToolBarV2PaddingOptions](#toolbarv2paddingoptions)             | 否   | 是   | 分组容器的内边距。<br />默认值：undefined。<br />值为undefined时，默认为12vp。设置为负值时，默认为0vp。                                                                                 |
@@ -1250,7 +1250,7 @@ resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier
 
 | 名称             | 类型                                                            | 只读 | 可选 | 说明                                                                                                                       |
 | :--------------- | :-------------------------------------------------------------- | :--- | :--- | :------------------------------------------------------------------------------------------------------------------------- |
-| placement        | [ToolBarV2ItemPlacement](#toolbarv2itemplacement)              | 否   | 是   | 分组在工具栏中的放置位置。分组placement优先于分组内单个子项的placement。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />**装饰器类型：** @Trace |
+| placement        | [ToolBarV2ItemPlacement](#toolbarv2itemplacement)              | 否   | 是   | 分组在工具栏中的放置位置，分组内子项统一按该位置放置，子项自身的placement不生效。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />**装饰器类型：** @Trace |
 | space            | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组内子项之间的间距。<br />默认单位：vp。<br />默认值：0vp。<br />**装饰器类型：** @Trace                                                          |
 | backgroundColor  | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 分组容器的背景色。<br />默认值：$r('sys.color.comp_background_primary')。<br />**装饰器类型：** @Trace                          |
 | padding          | [ToolBarV2PaddingOptions](#toolbarv2paddingoptions)             | 否   | 是   | 分组容器的内边距。<br />默认值：undefined。<br />值为undefined时，默认为12vp。设置为负值时，默认为0vp。<br />**装饰器类型：** @Trace                                                        |

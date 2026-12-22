@@ -2,10 +2,10 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211@luodonghui0157-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1c43df1ef85762ef8c3e72af951abb72e0ea7c1d translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=194c26af9e519a753c291490afc7ab806cd346ed translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## When to Use
 

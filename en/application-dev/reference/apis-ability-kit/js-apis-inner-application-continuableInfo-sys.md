@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=ca2f887e08391e210e2049233bcc8498da06b5a5 translatedAt=2026-09-03T11:54:46.366Z pushedAt=2026-09-05T10:47:30.717Z -->
 
 When the callback for listening to the application task migration state is registered, the application task migration state and migration information are returned. For details about registration, see [distributedMissionManager.on('continueStateChange')](js-apis-distributedMissionManager-sys.md#distributedmissionmanageroncontinuestatechange10).

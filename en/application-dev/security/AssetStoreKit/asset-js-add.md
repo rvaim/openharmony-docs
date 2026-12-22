@@ -6,11 +6,11 @@
 <!--Designer: @skye_you-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=4406a1fcebfd3a8963726b8dfa66bed58dd98b9c translatedAt=2026-10-31T06:41:15.559Z pushedAt=2026-10-31T08:34:25.144Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:00:29.229Z pushedAt=2026-12-10T02:07:31.653Z nl=1 -->
 
 ## Available APIs
 
-You can use [add(attributes: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetadd), an asynchronous API, or [addSync(attributes: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetaddsync12), a synchronous API, to add an asset.
+You can refer to the API documentation for details about the APIs for adding an asset: [add()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetadd), an asynchronous API, and [addSync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetaddsync12), a synchronous API.
 
 The following table describes the attributes of **AssetMap** for adding an asset.
 

@@ -5,13 +5,13 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=01095da33483978f977f5e355d86dd060e5ba8c9 translatedAt=2026-11-18T08:59:41.189Z pushedAt=2026-11-20T01:41:24.839Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2b8b7ab1b8e5c397a7d936a258e74cf5d142fb57 translatedAt=2026-12-16T09:02:12.005Z pushedAt=2026-12-18T06:29:06.326Z nl=1 -->
 
 ## Overview
 
-Declares the APIs of **NativeRender**, which allows you to create and manage render nodes, set rendering attributes, customize drawing content, and configure masking, clipping, and blurring effects. These APIs are applicable to scenarios where you need to build and manage custom render node trees and extend custom drawing effects on the native side. For details, see [Building a Rendering Node](../../ui/ndk-embed-render-components.md).
+Declares the APIs of **NativeRender**, which allows you to create and manage render nodes, set render properties, customize drawing content, and configure masking, clipping, and blurring effects. These APIs are applicable to scenarios where you need to build and manage custom render node trees and extend custom drawing effects on the native side. For details, see [Building a Rendering Node](../../ui/ndk-embed-render-components.md).
 
-**File to include**: <arkui/native_render.h>
+**File to include**: \<arkui/native_render.h\>
 
 **Library**: libace_ndk.z.so
 
@@ -199,6 +199,7 @@ Declares the APIs of **NativeRender**, which allows you to create and manage ren
 | [ArkUI_RenderNodeClipOption* OH_ArkUI_RenderNodeUtils_CreateRenderNodeClipOptionFromOvalShape(ArkUI_RectShapeOption* shape)](#oh_arkui_rendernodeutils_createrendernodeclipoptionfromovalshape) | - | Creates a render node clip option from an oval shape.|
 | [ArkUI_RenderNodeClipOption* OH_ArkUI_RenderNodeUtils_CreateRenderNodeClipOptionFromCommandPath(ArkUI_CommandPathOption* path)](#oh_arkui_rendernodeutils_createrendernodeclipoptionfromcommandpath) | - | Creates a render node clip option from a custom drawing path.|
 | [void OH_ArkUI_RenderNodeUtils_DisposeRenderNodeClipOption(ArkUI_RenderNodeClipOption* option)](#oh_arkui_rendernodeutils_disposerendernodeclipoption) | - | Disposes of the render node clip option.|
+| [int32_t OH_ArkUI_RenderNodeUtils_GetRenderNode(ArkUI_NodeHandle node, ArkUI_RenderNodeHandle* renderNode)](#oh_arkui_rendernodeutils_getrendernode) | - | Obtains the RenderNode of the target node that has been accepted as a child node. If a RenderNode is obtained through this API, when the [disposeNode](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#disposenode) API of [ArkUI_NativeNodeAPI_1](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md) is invoked to destroy the FrameNode, the [OH_ArkUI_RenderNodeUtils_DisposeNode](#oh_arkui_rendernodeutils_disposenode) API needs to be invoked additionally to release the RenderNode.|
 | [void OH_ArkUI_RenderNodeUtils_SetRectShapeOptionValue(ArkUI_RectShapeOption* option, float x, float y, float width, float height)](#oh_arkui_rendernodeutils_setrectshapeoptionvalue) | - | Sets the border range for a rectangle shape option.|
 | [void OH_ArkUI_RenderNodeUtils_SetRoundRectShapeOptionValue(ArkUI_RoundRectShapeOption* option, float x, float y, float width, float height)](#oh_arkui_rendernodeutils_setroundrectshapeoptionvalue) | - | Sets the border range for a rounded rectangle shape option.|
 | [ArkUI_RenderBlurStyleOption* OH_ArkUI_RenderNodeUtils_CreateBlurStyleOption()](#oh_arkui_rendernodeutils_createblurstyleoption) | - | Creates a blur style object.|
@@ -2029,8 +2030,8 @@ After using the property, call [OH_ArkUI_RenderNodeUtils_DisposeVector2Property]
 **Parameters**
 | Name| Description|
 | -- | -- |
-| float x | X-coordinate of the property.|
-| float y | Y-coordinate of the property.|
+| float x | X-coordinate of the property, in px. |
+| float y | Y-coordinate of the property, in px. |
 
 **Return value**
 | Type| Description|
@@ -2052,8 +2053,8 @@ Sets the value of the 2D vector property.
 | Name| Description|
 | -- | -- |
 | [ArkUI_Vector2PropertyHandle](./capi-arkui-nativemodule-arkui-vector2propertyhandle.md) property | 2D vector property.|
-| float x | X-coordinate of the property.|
-| float y | Y-coordinate of the property.|
+| float x | X-coordinate of the property, in px. |
+| float y | Y-coordinate of the property, in px. |
 
 **Return value**
 | Type| Description|
@@ -2281,8 +2282,8 @@ This API is used to save the drawing parameters such as 2D coordinates and offse
 **Parameters**
 | Name| Description|
 | -- | -- |
-| float x | X-coordinate of the property.|
-| float y | Y-coordinate of the property.|
+| float x | X-coordinate of the property, in px. |
+| float y | Y-coordinate of the property, in px. |
 
 **Return value**
 | Type| Description|
@@ -2304,8 +2305,8 @@ Sets the value of the animatable 2D vector property.
 | Name| Description|
 | -- | -- |
 | [ArkUI_Vector2AnimatablePropertyHandle](./capi-arkui-nativemodule-arkui-vector2animatablepropertyhandle.md) property | Animatable 2D vector property.|
-| float x | X-coordinate of the property.|
-| float y | Y-coordinate of the property.|
+| float x | X-coordinate of the property, in px. |
+| float y | Y-coordinate of the property, in px. |
 
 **Return value**
 | Type| Description|
@@ -2928,7 +2929,7 @@ Sets the command values for the custom drawing path option.
 | Name| Description|
 | -- | -- |
 | [ArkUI_CommandPathOption](./capi-arkui-nativemodule-arkui-commandpathoption.md)* option | Pointer to the custom drawing path option.|
-| char* commands | Command values. The input parameter format is the \<path> shape label in [Basic Shapes](./arkui-ts/ts-basic-svg.md#basic-shapes) of SVG.|
+| char* commands | Pointer to the command value array. The input parameter format is the \<path\> shape label in [Basic Shapes](./arkui-ts/ts-basic-svg.md#basic-shapes) of SVG. |
 
 ### OH_ArkUI_RenderNodeUtils_CreateRenderNodeMaskOptionFromRectShape()
 
@@ -3282,8 +3283,8 @@ Sets the border range for a rectangle shape option.
 | Name| Description|
 | -- | -- |
 | [ArkUI_RectShapeOption](./capi-arkui-nativemodule-arkui-rectshapeoption.md)* option | Pointer to the rectangle shape option to be configured.|
-| float x | X coordinate of the upper left corner of the rectangle, which is used to determine the position of the left boundary.|
-| float y | Y coordinate of the upper left corner of the rectangle, which is used to determine the position of the upper boundary.|
+| float x | X coordinate of the upper left corner of the rectangle, which is used to determine the position of the left boundary. Unit: px. |
+| float y | Y coordinate of the upper left corner of the rectangle, which is used to determine the position of the upper boundary. Unit: px. |
 | float width | Width of the rectangle, which indicates the horizontal span starting from the X coordinate and is used to determine the position of the right boundary. That is, the X coordinate of the lower right corner of the rectangle is equal to **x** + **width**.|
 | float height | Height of the rectangle, which indicates the vertical span starting from the Y coordinate and is used to determine the position of the bottom boundary. That is, the Y coordinate of the lower right corner of the rectangle is equal to **y** + **height**.|
 
@@ -3302,8 +3303,8 @@ Sets the border range for a rounded rectangle shape option.
 | Name| Description|
 | -- | -- |
 | [ArkUI_RoundRectShapeOption](./capi-arkui-nativemodule-arkui-roundrectshapeoption.md)* option | Pointer to the rounded rectangle shape option to be configured.|
-| float x | X coordinate of the upper left corner of the rectangle, which is used to determine the position of the left boundary.|
-| float y | Y coordinate of the upper left corner of the rectangle, which is used to determine the position of the upper boundary.|
+| float x | X coordinate of the upper left corner of the rectangle, which is used to determine the position of the left boundary, in px. |
+| float y | Y coordinate of the upper left corner of the rectangle, which is used to determine the position of the upper boundary, in px. |
 | float width | Width of the rectangle, which indicates the horizontal span starting from the X coordinate and is used to determine the position of the right boundary. That is, the X coordinate of the lower right corner of the rectangle is equal to **x** + **width**.|
 | float height | Height of the rectangle, which indicates the vertical span starting from the Y coordinate and is used to determine the position of the bottom boundary. That is, the Y coordinate of the lower right corner of the rectangle is equal to **y** + **height**.|
 

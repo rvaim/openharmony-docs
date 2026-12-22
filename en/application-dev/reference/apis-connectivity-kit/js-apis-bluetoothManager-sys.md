@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=914287d6ce907b80d32c86472b37cdb848d2b801 translatedAt=2026-09-15T02:56:51.323Z pushedAt=2026-09-16T10:28:52.199Z -->
+<!-- md-trans-meta sourceCommit=d8ade8a1bf6997e046fa12b246312a0a6ac17ea5 translatedAt=2026-12-15T01:55:31.325Z pushedAt=2026-12-18T02:18:51.632Z nl=1 -->
 
 The **Bluetooth** module provides classic Bluetooth capabilities and Bluetooth Low Energy (BLE) scan and advertising.
 
@@ -33,7 +33,7 @@ Cancels a paired remote device.
 
 > **NOTE**
 >
-> This API is supported since API version 9 and deprecated since API version 10. You are advised to use [connection.cancelPairedDevice](js-apis-bluetooth-connection-sys.md#connectioncancelpaireddevice) instead.
+> This API is supported since API version 9 and deprecated since API version 10. It is recommended to use [connection.cancelPairedDevice](js-apis-bluetooth-connection.md#connectioncancelpaireddevice) instead.
 
 **System API**: This is a system API.
 
@@ -45,7 +45,7 @@ Cancels a paired remote device.
 
 | Name     | Type    | Mandatory  | Description                                   |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to be removed, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -66,7 +66,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    bluetoothManager.cancelPairedDevice("XX:XX:XX:XX:XX:XX");
+    bluetoothManager.cancelPairedDevice("11:22:33:44:55:66");
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -116,7 +116,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hidHostProfile: bluetoothManager.HidHostProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_HID_HOST) as bluetoothManager.HidHostProfile;
-    hidHostProfile.connect('XX:XX:XX:XX:XX:XX');
+    hidHostProfile.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -166,7 +166,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hidHostProfile: bluetoothManager.HidHostProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_HID_HOST) as bluetoothManager.HidHostProfile;
-    hidHostProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    hidHostProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -217,7 +217,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let panProfile: bluetoothManager.PanProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_PAN_NETWORK) as bluetoothManager.PanProfile;
-    panProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    panProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }

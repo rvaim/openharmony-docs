@@ -5,7 +5,7 @@
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=dae07bc72ee4ef27b045faec3285bdaeab66aab3 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9e2280a3f9b5c2b20c414da60f2338378e8242c4 translatedAt=2026-12-11T06:24:03.526Z nl=1 -->
 
 ## Overview
 
@@ -155,15 +155,15 @@ For details, see [JS hybrid stack frame](cppcrash-guidelines.md#common-faults).
 
 | Name| Type| Description|
 | -------- | -------- | -------- |
-| rss | number | Actual memory usage of the process, in KB. Corresponds to the Process Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| rss | number | Actual memory usage of the process, in KB. Corresponds to the Process Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
 | vss | number | Size of the virtual memory applied by a process from the system, in KB.|
 | pss | number | Size of the physical memory actually used by a process, in KB.|
-| sys_free_mem | number | Free memory size, in KB. Corresponds to the Free value of the Device Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
-| sys_avail_mem | number | Available memory size, in KB. Corresponds to the Available value of the Device Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
-| sys_total_mem | number | Total memory size, in KB. Corresponds to the Total value of the Device Memory(kB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
-| vm_heap_total_size | number | Total heap memory size of the main virtual machine, in KB. Corresponds to the Total value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
-| vm_heap_used_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in KB. Corresponds to the Used value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
-| vm_heap_shared_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in KB. Corresponds to the Used value of the SharedHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 26.0.0. |
+| sys_free_mem | number | Free memory size, in KB. Corresponds to the Free value of the Device Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| sys_avail_mem | number | Available memory size, in KB. Corresponds to the Available value of the Device Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| sys_total_mem | number | Total memory size, in KB. Corresponds to the Total value of the Device Memory(KB) field in [Appfreeze logs](appfreeze-guidelines.md#header-information). |
+| vm_heap_total_size | number | Total heap memory size of the main virtual machine, in bytes. Corresponds to the Total value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
+| vm_heap_used_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in bytes. Corresponds to the Used value of the MainHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 22. |
+| vm_heap_shared_size | number | Size of surviving objects continuously tracked during the lifecycle of the main virtual machine, in bytes. Corresponds to the Used value of the SharedHeap(bytes) field in [Appfreeze logs](appfreeze-guidelines.md#general-information-in-the-log-body).<br>Note: Supported since API version 26.0.0. |
 
 ### application_gc_info
 

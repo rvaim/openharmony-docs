@@ -1,4 +1,4 @@
-# @ohos.hilog (HiLog日志打印)
+# @ohos.hilog (hilog日志打印)
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
@@ -348,7 +348,7 @@ setLogLevel(level: LogLevel, prefer: PreferStrategy): void
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 1);
 hilog.setLogLevel(hilog.LogLevel.WARN, hilog.PreferStrategy.PREFER_OPEN_LOG);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 2);
-hilog.error(0x0001, 'testTag', 'this is an error level log, id: %{public}d', 3);
+hilog.error(0x0001, "testTag", 'this is an error level log, id: %{public}d', 3);
 hilog.setLogLevel(hilog.LogLevel.DEBUG, hilog.PreferStrategy.PREFER_CLOSE_LOG);
 hilog.debug(0x0001, "testTag", 'this is a debug level log, id: %{public}d', 4);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 5);
@@ -561,7 +561,7 @@ hilog.info(0x0001, "testTag", 'last output type:%{public}d', last);
 
 getOutputDir(): string
 
-返回hilog日志在沙箱中的路径，如果hilog的输出类型为DEFAULT，则返回空。
+返回hilog日志在沙箱中的路径，如果hilog的输出类型为DEFAULT，则返回空字符串。
 
 **起始版本**：26.0.0
 

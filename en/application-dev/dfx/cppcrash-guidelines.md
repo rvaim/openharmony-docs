@@ -5,11 +5,11 @@
 <!--Designer: @Maplestory91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=9bb9f275be5a40e90bc842b0112d1599ca226f0a translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=64e8c66b92099b8cca2a789a36b5919ea7846291 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Overview
 
-After a process crashes, the system detects the crash, captures crash information, generates crash logs, and reports crash events, providing detailed maintenance and debugging logs for you to locate faults. This topic describes the CppCrash detection methods provided by the system in terms of basic concepts, implementation principles, restrictions, log obtaining, and log specifications.  
+After a process crashes, the system detects the crash, collects crash information, generates crash logs, and reports crash events. These logs help you locate the fault. This topic covers eight areas of CppCrash detection: basic concepts, working principles, constraints, obtaining logs, log specifications, CppCrash clustering, differences by collection method, and FAQs. For help analyzing a crash, see [C++ Crash Issue Analysis](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-stability-app-crash-cpp-way).
 
 ## Basic Concepts
 
@@ -226,7 +226,7 @@ The following table describes the fields in a fault log.
 >
 > Since API version 20, <!--Del-->the **cpsr** register is added to the fault site registers of the ARM32 architecture, and the AArch64 architecture <!--DelEnd-->the **pstate** and **esr** registers are added to the fault site registers.
 
-The log specifications vary slightly according to different fault scenarios. The following lists log specifications of seven scenarios:
+Log specifications vary slightly by fault scenario. The following examples cover nine scenarios:
 
 - [Common Faults](cppcrash-guidelines.md#common-faults)
 
@@ -238,9 +238,13 @@ The log specifications vary slightly according to different fault scenarios. The
 
 - [Asynchronous Thread Stack Tracing Faults](#asynchronous-thread-stack-tracing-faults)
 
+- [Log Format for Faults in Nested Asynchronous Promise Calls](#log-format-for-faults-in-nested-asynchronous-promise-calls)
+
 - [Application Crash Log Configured by HiAppEvent](#application-crash-log-configured-by-hiappevent)
 
 - [Faults with Page Switching History](#faults-with-page-switching-history)
+
+- [Log Specification for Fault Scenarios with Additional Memory Information](#log-specification-for-fault-scenarios-with-additional-memory-information)
 
 > **NOTE**
 >

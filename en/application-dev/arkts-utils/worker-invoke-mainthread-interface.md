@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "Describes how a Worker synchronously calls a host thread interface: implement the interface in the host thread and register the call object, and the Worker thread initiates a synchronous call through callGlobalCallObjectMethod and obtains the return result. This applies to scenarios where a child thread reuses capabilities already implemented in the main thread."
+kits: ["ArkTS Kit"]
+description: "Describes how a Worker synchronously calls host thread interfaces: the interface is implemented on the host thread and a call object is registered, and the Worker thread initiates a synchronous call through callGlobalCallObjectMethod to obtain the return result. This is suitable for scenarios where a child thread reuses capabilities already implemented on the main thread."
 keywords: [synchronous call, callGlobalCallObjectMethod, host thread interface, Worker, object registration, interface reuse, cross-thread call]
 doctype: guide
 status: active
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:53:40.960Z pushedAt=2026-11-12T13:44:02.110Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T09:14:05.920Z pushedAt=2026-12-10T11:41:25.938Z nl=1 -->
 
 This topic describes the approach that Worker uses to call an interface that is already implemented in the host thread.
 

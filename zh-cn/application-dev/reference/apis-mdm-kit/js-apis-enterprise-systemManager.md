@@ -1728,9 +1728,9 @@ let wantTemp: Want = {
 };
 
 systemManager.isActivationLockDisabled(wantTemp).then(result => {
-  console.info(`Succeeded in getting activation lock status: ${JSON.stringify(result)}`);
+  console.info(`Succeeded in obtaining activation lock status: ${JSON.stringify(result)}`);
 }).catch((err: BusinessError) => {
-  console.error(`Failed to set activation lock status. Code: ${err.code}, message: ${err.message}`);
+  console.error(`Failed to obtain activation lock status. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 
@@ -2576,6 +2576,130 @@ try {
 }
 ```
 
+## systemManager.installFont
+
+installFont(path: string): Promise&lt;void&gt;
+
+将指定路径下的字体文件安装到设备管理应用所在用户的系统字体库中。使用Promise异步回调。
+
+> **说明：**
+> 
+> - 支持安装的字体文件个数最大数量为200。其中PC/2in1和Tablet支持安装的字体文件最大数量为800。
+> 
+> - 支持安装的字体文件大小最大1G。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：** 
+
+| 参数名   | 类型     | 必填   | 说明    |
+| ----- | ------ | ---- | ----- |
+| path | string | 是    | 待安装的字体文件路径，仅支持`.ttf`、`.ttc`和`.otf`格式的字体文件。字体文件路径为应用沙箱路径(应用沙箱路径和真实路径的对应关系可参见：[应用沙箱路径和真实物理路径的对应关系](../../file-management/app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系))。 |
+
+**返回值：**
+
+| 类型                    | 说明                     |
+| --------------------- | ---------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.|
+| 9201060  | Font file does not exist.|
+| 9201061  | Font not supported.|
+| 9201062  | Font already installed.|
+| 9201063  | Number of installed fonts exceeds the limit.|
+| 9201072  | Invalid path.|
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { systemManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let fontPath: string = 'font_path';
+systemManager.installFont(fontPath).then(() => {
+  console.info('Succeeded installFont.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
+});
+```
+
+## systemManager.uninstallFont
+
+uninstallFont(fullName: string): Promise&lt;void&gt;
+
+根据字体名称从设备管理应用所在用户的系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：** 
+
+| 参数名   | 类型     | 必填   | 说明    |
+| ----- | ------ | ---- | ----- |
+| fullName | string | 是    | 需要卸载的字体名称，可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取用户安装的字体列表数据。 |
+
+**返回值：**
+
+| 类型                    | 说明                     |
+| --------------------- | ---------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.|
+| 9201064  | Font to uninstall does not exist.|
+
+**示例：**
+
+```ts
+import { text } from '@kit.ArkGraphics2D';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { systemManager } from '@kit.MDMKit';
+
+text.getSystemFontFullNamesByType(text.SystemFontType.INSTALLED).then((fontFullNames: Array<string>) => {
+  if (fontFullNames.length > 0) {
+    let fontName: string = fontFullNames[0];
+    systemManager.uninstallFont(fontName).then(() => {
+      console.info('Succeeded uninstallFont.');
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
+    });
+  }
+}).catch((err: BusinessError) => {
+    console.error(`Failed to getSystemFontFullNamesByType. Code is ${err.code}, message is ${err.message}`);
+});
+```
+
 ## SystemUpdateInfo
 
 待更新的系统版本信息。
@@ -2775,6 +2899,27 @@ try {
 | BACK       | 3 | 导航键-回退。 |
 | HOME       | 4 | 导航键-主页。 |
 | RECENT       | 5 | 导航键-最近打开。 |
+| FN       | 6 | 修饰键。<br>**起始版本**：26.1.0 |
+| DPAD_UP       | 7 | 方向键-上。<br>**起始版本**：26.1.0 |
+| DPAD_DOWN       | 8 | 方向键-下。<br>**起始版本**：26.1.0 |
+| DPAD_LEFT       | 9 | 方向键-左。<br>**起始版本**：26.1.0 |
+| DPAD_RIGHT       | 10 | 方向键-右。<br>**起始版本**：26.1.0 |
+| DPAD_CENTER       | 11 | 方向键-确认。<br>**起始版本**：26.1.0 |
+| BRIGHTNESS_UP       | 12 | 亮度调节键-增加。<br>**起始版本**：26.1.0 |
+| BRIGHTNESS_DOWN       | 13 | 亮度调节键-减少。<br>**起始版本**：26.1.0 |
+| ESCAPE       | 14 | ESC键。<br>**起始版本**：26.1.0 |
+| F1       | 15 | 功能键-F1。<br>**起始版本**：26.1.0 |
+| F2       | 16 | 功能键-F2。<br>**起始版本**：26.1.0 |
+| F3       | 17 | 功能键-F3。<br>**起始版本**：26.1.0 |
+| F4       | 18 | 功能键-F4。<br>**起始版本**：26.1.0 |
+| F5       | 19 | 功能键-F5。<br>**起始版本**：26.1.0 |
+| F6       | 20 | 功能键-F6。<br>**起始版本**：26.1.0 |
+| F7       | 21 | 功能键-F7。<br>**起始版本**：26.1.0 |
+| F8       | 22 | 功能键-F8。<br>**起始版本**：26.1.0 |
+| F9       | 23 | 功能键-F9。<br>**起始版本**：26.1.0 |
+| F10       | 24 | 功能键-F10。<br>**起始版本**：26.1.0 |
+| F11       | 25 | 功能键-F11。<br>**起始版本**：26.1.0 |
+| F12       | 26 | 功能键-F12。<br>**起始版本**：26.1.0 |
 
 ## KeyPolicy<sup>23+</sup>
 

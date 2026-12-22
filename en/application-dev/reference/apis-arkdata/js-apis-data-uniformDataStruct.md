@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=1fae70b72575596c0efec66316113d81f9770910 translatedAt=2026-09-04T03:58:03.284Z pushedAt=2026-09-09T09:11:03.744Z -->
+<!-- md-trans-meta sourceCommit=d28de476d7eb5ff5fa780190bef1432970b6caba translatedAt=2026-12-10T11:54:47.698Z pushedAt=2026-12-11T06:33:24.034Z nl=1 -->
 
 As a part of the Unified Data Management Framework (UDMF), the **uniformDataStruct** module provides data structs corresponding to certain [UniformDataTypes](js-apis-data-uniformTypeDescriptor.md#uniformdatatype) for service scenarios of many-to-many data sharing across applications. It helps simplify data interaction and reduce the data type adaptation workload.
 
@@ -141,8 +141,8 @@ Represents the system-defined desktop icon typed data, which is used to share de
 | appName     | string | No  | No  | Name of the application, for which the icon is used.      |
 | appIconId   | string | No  | No  | Image ID of the icon.       |
 | appLabelId  | string | No  | No  | Label ID corresponding to the icon name.   |
-| bundleName  | string | No   | No   | Bundle name of the application corresponding to the icon. The format must comply with the application package name specification. |
-| abilityName | string | No   | No   | Ability name of the application corresponding to the icon. It is recommended that the name follow the Ability component naming convention: a string no longer than 127 bytes that starts with a letter and can contain letters, digits, underscores (_), or periods (.). Ensure that the name is unique within the entire application. The "package name.Ability name" format is recommended (for example, **"com.example.myapplication.MainAbility"**). |
+| bundleName  | string | No   | No   | Bundle name of the application corresponding to the icon. The format must comply with the application bundle name specification. |
+| abilityName | string | No   | No   | Ability name of the application corresponding to the icon. It is recommended that the name follow the Ability component naming convention: a string no longer than 127 bytes that starts with a letter and can contain letters, digits, underscores (_), or periods (.). Ensure that the name is unique within the entire application. The "bundle name.Ability name" format is recommended (for example, **"com.example.myapplication.MainAbility"**). |
 | details | Record<string, number \| string \| Uint8Array> | No   | Yes   | Dictionary type object. The key is of the string type, and the value can contain data of the number (numeric type), string (string type), or Uint8Array (binary byte array) type. This is an optional field, and the default value is an empty dictionary object.|
 
 
@@ -173,7 +173,7 @@ let record = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformD
 
 ## ContentForm<sup>14+</sup>
 
-Defines the content card typed data, which is used to share content card information across applications. Typical usage scenarios include sharing article cards in news applications, sharing product cards in e-commerce applications, and sharing content previews in social applications.
+Defines the content widget typed data, which is used to share content widget information across applications. Typical usage scenarios include sharing article widgets in news applications, sharing product widgets in e-commerce applications, and sharing content previews in social applications.
 
 **System capability**: SystemCapability.DistributedDataManager.UDMF.Core
 
@@ -181,11 +181,11 @@ Defines the content card typed data, which is used to share content card informa
 |------------| ------ | ---- |----|--------------------------------------------------------------------------------------------------------------------------------|
 | uniformDataType | 'general.content-form'| Yes  | No | Uniform data type, which has a fixed value of **general.content-form**.|
 | title      | string | No  | No | Title of the content widget.|
-| thumbData  | Uint8Array | No   | Yes  | Image data corresponding to the content card. The default value is empty.|
-| description| string | No   | Yes  | Description information in the content card. The default value is an empty string.|
-| appIcon    | Uint8Array | No   | Yes  | Application icon data in the content card. The default value is empty.|
-| appName    | string | No   | Yes  | Application name in the content card. The default value is an empty string.|
-| linkUri    | string | No   | Yes  | Redirect hyperlink corresponding to the content card, which must comply with the URI format specification. The default value is an empty string.|
+| thumbData  | Uint8Array | No   | Yes  | Image data corresponding to the content widget. The default value is empty.|
+| description| string | No   | Yes  | Description information in the content widget. The default value is an empty string.|
+| appIcon    | Uint8Array | No   | Yes  | Application icon data in the content widget. The default value is empty.|
+| appName    | string | No   | Yes  | Application name in the content widget. The default value is an empty string.|
+| linkUri    | string | No   | Yes  | Redirect hyperlink corresponding to the content widget, which must comply with the URI format specification. The default value is an empty string.|
 
 
 **Example**
@@ -210,7 +210,7 @@ let record = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformD
 
 ## Form<sup>15+</sup>
 
-Represents the system-defined card typed data, which is used to share card information across applications. Typical usage scenarios include card drag-and-drop sharing, cross-application transfer of card content, and data sharing of home screen widgets.
+Represents the system-defined widget typed data, which is used to share widget information across applications. Typical usage scenarios include widget drag-and-drop sharing, cross-application transfer of widget content, and data sharing of home screen widgets.
 
 **System capability**: SystemCapability.DistributedDataManager.UDMF.Core
 
@@ -219,8 +219,8 @@ Represents the system-defined card typed data, which is used to share card infor
 | uniformDataType | 'openharmony.form'| Yes  | No | Uniform data type, which has a fixed value of **openharmony.form**. For details, see [UniformDataType](js-apis-data-uniformTypeDescriptor.md#uniformdatatype).|
 | formId     | number | No  | No | Widget ID.|
 | formName   | string | No  | No | Widget name.|
-| bundleName | string | No | No | Bundle name of the card. The format must comply with the application package name specification. |
-| abilityName | string | No | No | Ability name corresponding to the card. It is recommended that the name follow the Ability component naming convention: a string no longer than 127 bytes, starting with a letter and containing letters, digits, underscores (_), or periods (.). Ensure that the name is unique within the entire application. The "package name.Ability name" format is recommended (for example, "com.example.myapplication.MainAbility"). |
+| bundleName | string | No | No | Bundle name of the widget. The format must comply with the application bundle name specification. |
+| abilityName | string | No | No | Ability name corresponding to the widget. It is recommended that the name follow the Ability component naming convention: a string no longer than 127 bytes, starting with a letter and containing letters, digits, underscores (_), or periods (.). Ensure that the name is unique within the entire application. The "bundle name.Ability name" format is recommended (for example, "com.example.myapplication.MainAbility"). |
 | module     | string | No  | No | Module to which the widget belongs.|
 | details | Record<string, number \| string \| Uint8Array> | No | Yes | Dictionary type object. The key is of the string type, and the value can contain data of the number (numeric type), string (string type), or Uint8Array (binary byte array) type. This is an optional field, and the default value is an empty dictionary object. |
 
@@ -249,6 +249,165 @@ console.info('form.uniformDataType: ' + form.uniformDataType);
 let record = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM, form);
 ```
 
+## VirtualBaseItem
+
+Defines the common metadata of a virtual file or directory.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| --- | --- | --- | --- | --- |
+| name | string | No | No | Node name, with a maximum of 255 bytes. It cannot be empty, `.`, or `..`, and cannot contain slashes, backslashes, or null characters. The names of child nodes under the same directory must not be duplicated. |
+| type | 'file' \| 'dir' | Yes | No | Node type. `file` indicates the file type, and `dir` indicates the directory type. |
+| modifyTime | number | No | No | Latest modification time, expressed as a Unix timestamp. The unit is ms. |
+
+## VirtualFileItem
+
+Defines the basic information of a virtual file. It is inherited from [VirtualBaseItem](#virtualbaseitem).
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| --- | --- | --- | --- | --- |
+| id | string | No | No | File identifier passed to the virtual file callback, with a maximum of 1024 bytes. Different files should use different IDs. |
+| type | 'file' | Yes | No | File node type. |
+| size | number | No | No | File size, in bytes. It must be a non-negative integer, and 0 indicates a real empty file. |
+
+## VirtualDirItem
+
+Defines a virtual directory and its optional child nodes. The directory is not required to provide a file size. Inherited from [VirtualBaseItem](#virtualbaseitem).
+
+A single virtual file tree contains a maximum of 4096 nodes, including the root node and all directory and file nodes. The depth of the root node is 0, the depth of a child node increases by 1 level by level, and the maximum depth is 64.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| --- | --- | --- | --- | --- |
+| type | 'dir' | Yes | No | Node type of the directory. |
+| subItems | Array&lt;[VirtualItemType](#virtualitemtype)&gt; | No | Yes | List of child files and child directories under the current directory. When it is not set or is an empty array, it indicates an empty directory. |
+
+## VirtualItemType
+
+type VirtualItemType = VirtualFileItem | VirtualDirItem
+
+Defines the metadata of a virtual file or directory.
+
+The value type is the union of the types in the following table. Each node can be a virtual file or a virtual directory.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [VirtualFileItem](#virtualfileitem) | Metadata of a virtual file. The value must meet the attribute constraints defined by this type, and type is fixed at 'file'. |
+| [VirtualDirItem](#virtualdiritem) | Metadata of a virtual directory. The value must meet the attribute constraints defined by this type, and type is fixed at 'dir'. |
+
+## VirtualFileOnStat
+
+type VirtualFileOnStat = (id: string) => Promise&lt;VirtualFileItem&gt;
+
+Returns the information of the corresponding virtual file, such as the file name, size, and modification time, based on the file ID. This API uses a Promise to return the result asynchronously.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| id | string | Yes | Identifier of the virtual file. |
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;[VirtualFileItem](#virtualfileitem)&gt; | Promise used to return the virtual file metadata, where size must be a non-negative integer. |
+
+## VirtualFileOnRead
+
+type VirtualFileOnRead = (id: string, offset: number, length: number) => Promise&lt;Uint8Array&gt;
+
+Reads at most length bytes from a virtual file. The maximum size of a single request is 5 MiB. This API uses a Promise for asynchronous callback.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| id | string | Yes | Identifier of the file to read. It must be non-empty and contain a maximum of 1024 bytes. |
+| offset | number | Yes | Start position of this read in the file, in bytes, starting from 0. |
+| length | number | Yes | Maximum number of bytes to provide for this read. In a normal callback, the value ranges from 1 to 5242880 (5 MiB) and does not exceed the remaining size of the file. The length of the returned data must not exceed this value. |
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;Uint8Array&gt; | Promise used to return the read file content on success. An empty array indicates the end of the file. On read failure, the Promise is rejected; a failure is not treated as a normal end of the file, and data that has been successfully read is not rolled back. |
+
+## VirtualFileOnCancel
+
+type VirtualFileOnCancel = (idList: Array&lt;string&gt;) => Promise&lt;void&gt;
+
+Cancels the pending tasks of the corresponding files based on the file identifier list.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| idList | Array&lt;string&gt; | Yes | List of virtual file identifiers whose pending tasks need to be canceled. The list can contain duplicate IDs. |
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;void&gt; | Promise that returns no result. It resolves when the application completes the cancellation and rejects on failure. This result does not change the session cleanup or read failure handling of UDMF. |
+
+## VirtualFileInfo
+
+Configures the root node information of a virtual file or directory, and the callbacks for obtaining file metadata, reading file content, and canceling pending tasks.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| --- | --- | --- | --- | --- |
+| itemInfo | [VirtualItemType](#virtualitemtype) | No | No | Virtual file or directory that serves as the root node. |
+| onStat | [VirtualFileOnStat](#virtualfileonstat) | No | Yes | Callback for file metadata. It cannot replace the mandatory file size. The default value is empty. |
+| onRead | [VirtualFileOnRead](#virtualfileonread) | No | No | Callback for reading file content. |
+| onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | No | Yes | Callback for canceling. The default value is empty. When it is empty, the cancel operation succeeds and no callback notification is sent to the provider. |
+
 ## FileUri<sup>15+</sup>
 
 Defines the file URI typed data, which is used to describe the URI address information of a file. After a FileUri object is created, it can be used in scenarios such as file drag-and-drop and file sharing, support controlling file access permissions through uriAuthorizationPolicies, and implement cross-application file data transfer and permission management.
@@ -258,10 +417,11 @@ Defines the file URI typed data, which is used to describe the URI address infor
 | Name        | Type  | Read-Only| Optional| Description                                                                                                                            |
 |------------| ------ | ---- |----|--------------------------------------------------------------------------------------------------------------------------------|
 | uniformDataType | 'general.file-uri'| Yes  | No | Uniform data type, which has a fixed value of **general.file-uri**. For details, see [UniformDataType](js-apis-data-uniformTypeDescriptor.md#uniformdatatype).|
-| oriUri     | string | No   | No  | Original URI path of the file. Supports local file absolute paths, the file:// protocol, and http/https network URL formats. The length limit is 4096 bytes. For example: `/data/local/tmp/test.txt`, `file:///data/local/tmp/test.txt`, or `http://example.com/file.txt`.|
+| oriUri     | string | No   | No  | Original URI path of the file. Supports local file absolute paths, the file:// protocol, and http/https network URL formats. The length is limited to 4096 bytes. For example: `/data/local/tmp/test.txt`, `file:///data/local/tmp/test.txt`, or `http://example.com/file.txt`. If `virtualEntry` is used, this attribute can be set to a non-empty placeholder file URI, and the corresponding real file is not required to exist. |
 | fileType   | string | No   | No  | The file type must be a standardized data type (that is, the UTD-ID corresponding to each type in the [UTD preset list](../../database/uniform-data-type-list.md) or a custom UTD-ID). The maximum length limit of fileType is 1024 bytes. An exception is thrown when the limit is exceeded.|
 | details | Record<string, number \| string \| Uint8Array> | No   | Yes   | Dictionary type object. The key is of the string type, and the value can contain data of the number (numeric type), string (string type), or Uint8Array (binary byte array) type. This is an optional field, and the default value is an empty dictionary object.|
 | uriAuthorizationPolicies | Array<number\> | No | Yes | URI authorization policy used in drag-and-drop scenarios. The default value is **READ+WRITE+PERSIST** (read + write + persistent authorization). It applies only to a single record and has the highest priority. For details about the policies, see [UriPermission](js-apis-data-unifiedDataChannel.md#uripermission).<br/>**Since:** 26.0.0|
+| virtualEntry | [VirtualFileInfo](#virtualfileinfo) | No | Yes | Virtual file information of the content.<br/>**Since:** 26.1.0 |
 
 
 **Example**

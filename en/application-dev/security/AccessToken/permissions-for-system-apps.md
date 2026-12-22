@@ -443,6 +443,20 @@ Allows an application to call the API for restoring factory settings.
 
 **Valid since**: 8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+Allows a system service or application to connect with embodied robotics kits (MechanicKit).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 Allows a system application to forcibly restore a device to its factory settings, which cannot be interrupted.
@@ -5850,6 +5864,20 @@ Allows a system ability to send the projection cable plug-in and plug-out events
 
 **Since**: 12
 
+## ohos.permission.CAMERA_CONTROL
+
+Allows a system application or SA to mute the camera persistently.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 12
+
 ## ohos.permission.ALLOW_SHOW_NON_SECURE_WINDOWS
 
 Allows a modal UIExtension to unhide non-secure windows.
@@ -7060,20 +7088,6 @@ Allows the private space application to mount public directories from the main s
 
 **Valid since**: 20
 
-## ohos.permission.MOUNT_HDCDEBUG_PATH
-
-Allows an application to mount hdc debugging paths.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Valid since**: 20
-
 ## ohos.permission.ACCESS_CAMERA_SCENARIOS_CARD
 
 Allows an application to access the remote photography card services.
@@ -7183,6 +7197,34 @@ Allows an application to simulate user operations.
 **Certificate-based authorization**: true
 
 **Supported devices**: general devices
+
+**Valid since**: 20
+
+## ohos.permission.CLOUD_ROM_UPDATE
+
+Allows a system application to call the upgrade methods to download, update, and uninstall the cloud ROM features.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 20
+
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+Allows Picker to read and write the database for playing security shield animation.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 20
 
@@ -7434,6 +7476,34 @@ With this permission, the system application can help users add the widgets to d
 
 **Valid since**: 20
 
+## ohos.permission.PARENT_CONTROL_UI
+
+Allows a system application to call the ExtensionAbility component of health devices.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
+
+**Since**: 20
+
+## ohos.permission.PARENT_CONTROL_SERVICE
+
+Allows a system application to call the service abilities of health devices.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets
+
+**Since**: 20
+
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
 Allows users to add WiseCard widgets of other apps.
@@ -7532,6 +7602,20 @@ Allows a system application to subscribe to the restore end event of the backup 
 
 **Since**: 23
 
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+Allows a system application to perform voice anti-fraud detection.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 23
+
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
 Allows an application to obtain the local account authorization.
@@ -7589,34 +7673,6 @@ Allows a system application to connect to the Agent.
 **Supported devices**: general devices
 
 **Valid since**: 24
-
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-Allows a system application to read application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-Allows a system application to modify application protection records.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 26.0.0
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
@@ -7929,20 +7985,6 @@ Allows an application to deliver, control, and query tasks through the asset cac
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 24
-
-## ohos.permission.DCAS_OTA_PERMISSION
-
-Allows an application and a service to access the device-side model deployment management.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
 
 **Valid since**: 24
 
@@ -8774,6 +8816,20 @@ Allows a system application to access the file cache path of the file transfer s
 
 **Valid since**: 26.0.0
 
+## ohos.permission.UPDATE_TIPS_STATUS
+
+Allows a system application to report feature usage status to Smart Reminders.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.CONTROL_IMAGEVIDEO_ANALYSIS
 
 Allows an application to trigger smart analysis for assets.
@@ -9056,7 +9112,7 @@ Allows an application to update widgets of other applications.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet | TV | Car
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | cars | wearables
 
 **Since**: 26.0.0
 
@@ -9143,6 +9199,62 @@ Allows an application to enable the VoIP recording stream while another applicat
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | tablets | TVs | PCs/2-in-1 devices | cars | wearables
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_MANAGER
+
+Allows an application to sleep or wake up a device via CLI commands.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+Allows a system application to set the power mode via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+ 	  
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+Allows a system application to obtain the battery capacity via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
+
+**Valid since**: 26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+Allows a system application to set the screen brightness via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | tablets
 
 **Valid since**: 26.0.0
 
@@ -9287,6 +9399,20 @@ Allows a system application to modify the delayed task parameters of specified a
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
 
 **Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+Allows a system file management application to obtain the sync root directory registered by the application via the cloud disk management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 21
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -9768,6 +9894,34 @@ Allows an application to subscribe to automotive cloud mobile service events.
 
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.CLUSTER_INFO_GET
+
+Allows an application to obtain cluster information from the vehicle.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.CLUSTER_INFO_SET
+
+Allows an application to send information to the vehicle cluster.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
 ## ohos.permission.vehicle.VEHICLE_POWER
 
 Allows a system application to subscribe to and query the vehicle cabin power status.
@@ -10024,6 +10178,20 @@ Allows an application to manage mouse cursor styles.
 
 **Since**: 26.1.0
 
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+Allows an application to use the ECG measurement subscription capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
+
+**Since**: 26.1.0
+
 ## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
 
 Allows a system application to promote the priority of a background process.
@@ -10124,4 +10292,132 @@ Allows a system application to report performance-sensitive scenario information
  
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
  
+**Valid since**: 26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+Allows a system application to control the access of WI-FI P2P group clients.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.1.0
+
+## ohos.permission.MOUNT_SANDBOX_SETTINGS
+ 
+Allows an application to mount a specified file directory to the Settings application sandbox directory.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_DATA_PROXY_SERVICE
+
+Allows an application to access and manage data update proxy service components.
+
+With this permission, the authorized application can obtain the corresponding data through the data update proxy service application.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+ 
+Allows a system application to use AI to proactively protect sensitive information.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+Allows an application to obtain system version information.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+Allows an application to push OTA update status and progress to update the HMI interface.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+Allows an application to control the upgrade and installation of the application-layer device.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+Allows a system application to delete model files of the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+Allows a system application to use model files managed by the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
 **Valid since**: 26.1.0

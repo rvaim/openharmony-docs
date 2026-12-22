@@ -43,7 +43,7 @@
 | 缓存大小控制 | 不支持 | `IReusableInfo.maxCount`提供按组件、按reuseId的缓存限制。 |
 | 预渲染 | 不支持 | `preRender`在首次使用前创建组件。 |
 | 内存管理 | 池生命周期与父实例绑定 | `shared`池持续存在直到所有拥有实例被销毁；`perInstance`池与单个实例绑定。 |
-| V1 与 V2 混合 | 不支持 | `poolAccepts`可同时包含@Reusable复用组件和@ReusableV2复用组件。 |
+| V1与V2混合 | 不支持 | `poolAccepts`可同时包含@Reusable复用组件和@ReusableV2复用组件。 |
 | 读取复用池状态 | 不支持 | [getReusableInfo](../../reference/apis-arkui/js-apis-stateManagement.md#getreusableinfo)可获取当前自定义组件的全局复用池的信息。 |
 
 ### @Reusable/@ReusableV2默认复用池的局限性

@@ -112,9 +112,9 @@ function notify(who: string, what: string) {
   notify('Jack', 'You look great today');
 ```
 
-在大多数情况下，函数`notify`会接受两个`string`类型的变量作为输入，产生一个新的字符串。但是，如果将一些特殊值作为输入，例如`notify(null, undefined)`，情况会怎么样呢？
+在大多数情况下，函数`notify()`会接受两个`string`类型的变量作为输入，产生一个新的字符串。但是，如果将一些特殊值作为输入，例如输入`notify(null, undefined)`，程序仍会正常运行，输出预期值：`Dear null, a message for you: undefined`。
 
-程序仍会正常运行，输出预期值：`Dear null, a message for you: undefined`。虽然系统表现一切正常，但值得注意的是，为了保障该场景下程序的正确性，引擎在运行时会持续进行类型检查，其实现机制类似于以下伪代码所示：
+为了保障该场景下程序的正确性，引擎在运行时会持续进行类型检查。其实现机制类似于以下伪代码所示：
 
 ```typescript
 function __internal_tostring(s: any): string {
@@ -128,9 +128,9 @@ function __internal_tostring(s: any): string {
 }
 ```
 
-试想一下，如果`notify`函数并非只是简单的日志打印，而是某些高负载场景下关键逻辑的一部分，那么在运行时频繁执行类似`__internal_tostring`的类型检查操作，势必会带来显著的性能开销。
+`notify()`函数可能不只是简单的日志打印，而是高负载场景下关键逻辑的一部分。此时在运行时频繁执行类似`__internal_tostring()`的类型检查操作，会带来显著的性能开销。
 
-如果可以保证在运行时，只有`string`类型的值（不会是其他类型的值，例如`null`或者`undefined`）可以被传入函数`notify`呢？在这种情况下，因为可以确保没有其他边界情况，像`__internal_tostring`的检查就是多余的了。在该场景下，这种机制被称为“null-safety”（空安全），其核心目的是确保`null`不能作为合法的字符串类型值。如果ArkTS支持这一特性，那么任何类型不匹配的代码都将在编译阶段被拦截，无法编译通过。
+如果运行时可以保证只有`string`类型的值（不会是`null`、`undefined`等其他类型的值）被传入函数`notify()`，就没有其他边界情况，像`__internal_tostring()`的检查就是多余的。在该场景下，这种机制被称为“null-safety”（空安全），其核心目的是确保`null`不能作为合法的字符串类型值。如果ArkTS支持这一特性，那么任何类型不匹配的代码都将在编译阶段被拦截，无法编译通过。
 
 ```typescript
 function notify(who: string, what: string) {

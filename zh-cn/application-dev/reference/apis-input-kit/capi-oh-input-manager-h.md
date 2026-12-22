@@ -61,6 +61,21 @@
 | [Input_TouchEventToolType](#input_toucheventtooltype) | Input_TouchEventToolType | 输入设备的触屏事件工具类型。 |
 | [OH_Input_EventType](#oh_input_eventtype) | OH_Input_EventType | 处理handler接收的输入事件类型。 |
 
+### 类型定义
+
+| 名称 | typedef关键字 | 描述 |
+| -- | -- | -- |
+| [OH_Input_EventTypeMask](#oh_input_eventtypemask) | uint64_t | 定义位掩码，用于指定handler要处理的输入事件类型集。 |
+
+### 宏定义
+
+| 名称 | 描述 |
+| -- | -- |
+| [OH_INPUT_EVENT_TYPE_MASK_KEY](#oh_input_event_type_mask_key) (1ULL << OH_INPUT_EVENT_KEY) | 按键事件的位掩码。<br>**起始版本：** 26.1.0 |
+| [OH_INPUT_EVENT_TYPE_MASK_MOUSE](#oh_input_event_type_mask_mouse) (1ULL << OH_INPUT_EVENT_MOUSE) | 鼠标事件的位掩码。<br>**起始版本：** 26.1.0 |
+| [OH_INPUT_EVENT_TYPE_MASK_TOUCH](#oh_input_event_type_mask_touch) (1ULL << OH_INPUT_EVENT_TOUCH) | 触摸事件的位掩码。<br>**起始版本：** 26.1.0 |
+| [OH_INPUT_EVENT_TYPE_MASK_AXIS](#oh_input_event_type_mask_axis) (1ULL << OH_INPUT_EVENT_AXIS) | 轴事件的位掩码。<br>**起始版本：** 26.1.0 |
+
 ### 函数
 
 | 名称 | typedef关键字 | 描述 |
@@ -514,6 +529,70 @@ enum OH_Input_EventType
 | OH_INPUT_EVENT_TOUCH = 2 | 触摸事件。 |
 | OH_INPUT_EVENT_AXIS = 3 | 轴事件。 |
 
+## 类型定义说明
+
+### OH_Input_EventTypeMask
+
+```c
+typedef uint64_t OH_Input_EventTypeMask
+```
+
+**描述**
+
+定义位掩码，用于指定handler要处理的输入事件类型集。
+
+**起始版本：** 26.1.0
+
+## 宏定义说明
+
+### OH_INPUT_EVENT_TYPE_MASK_KEY
+
+```c
+#define OH_INPUT_EVENT_TYPE_MASK_KEY (1ULL << OH_INPUT_EVENT_KEY)
+```
+
+**描述**
+
+按键事件的位掩码。
+
+**起始版本：** 26.1.0
+
+### OH_INPUT_EVENT_TYPE_MASK_MOUSE
+
+```c
+#define OH_INPUT_EVENT_TYPE_MASK_MOUSE (1ULL << OH_INPUT_EVENT_MOUSE)
+```
+
+**描述**
+
+鼠标事件的位掩码。
+
+**起始版本：** 26.1.0
+
+### OH_INPUT_EVENT_TYPE_MASK_TOUCH
+
+```c
+#define OH_INPUT_EVENT_TYPE_MASK_TOUCH (1ULL << OH_INPUT_EVENT_TOUCH)
+```
+
+**描述**
+
+触摸事件的位掩码。
+
+**起始版本：** 26.1.0
+
+### OH_INPUT_EVENT_TYPE_MASK_AXIS
+
+```c
+#define OH_INPUT_EVENT_TYPE_MASK_AXIS (1ULL << OH_INPUT_EVENT_AXIS)
+```
+
+**描述**
+
+轴事件的位掩码。
+
+**起始版本：** 26.1.0
+
 ## 函数说明
 
 ### Input_HotkeyCallback()
@@ -676,7 +755,7 @@ Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState)
 
 **描述**
 
-查询按键状态的结构体对象。
+查询按键状态的结构体对象。仅支持查询键值为2012-2015、2045-2049、2054-2055、2067-2077、2079-2083、2090-2102的按键状态，键值定义请参考[Input_KeyCode](capi-oh-key-code-h.md#input_keycode)；查询其他键值时返回参数错误。
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
@@ -693,7 +772,7 @@ Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState)
 
 | 类型 | 说明 |
 | -- | -- |
-| [Input_Result](#input_result) | 操作成功返回[INPUT_SUCCESS](#input_result)；参数校验失败返回[INPUT_PARAMETER_ERROR](#input_result)。 |
+| [Input_Result](#input_result) | 操作成功返回[INPUT_SUCCESS](#input_result)；查询的键值不在支持范围内或参数校验失败时返回[INPUT_PARAMETER_ERROR](#input_result)。 |
 
 ### OH_Input_CreateKeyState()
 
@@ -4443,9 +4522,9 @@ Input_Result OH_Input_AddKeyEventHook(Input_KeyEventCallback callback)
 
 **需要权限：** ohos.permission.HOOK_KEY_EVENT
 
-**设备行为差异**：该接口在Wearable设备上返回801错误码，在其他设备上可正常调用。
-
 **起始版本：** 21
+
+**设备行为差异**：该接口在PC/2in1和Tablet设备上生效，在其他设备上返回错误码。
 
 **参数：**
 
@@ -5230,6 +5309,8 @@ Input_Result OH_Input_BindInputDeviceToDisplay(int32_t inputDeviceId, int32_t di
 
 **起始版本：** 26.0.0
 
+**设备行为差异**：该接口仅在PC/2in1设备上生效，在其他设备上返回201错误码。
+
 
 **参数：**
 
@@ -5305,12 +5386,14 @@ Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask, OH_Input_
 
 **起始版本：** 26.1.0
 
+**设备行为差异**：该接口仅在PC/2in1设备上生效，在其他设备上返回801错误码。
+
 
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
-| OH_Input_EventTypeMask mask | 指定要观测的输入事件类型的位掩码。 |
+| [OH_Input_EventTypeMask](#oh_input_eventtypemask) mask | 指定要观测的输入事件类型的位掩码。 |
 | [OH_Input_EventHandler_OnEventFunc](#oh_input_eventhandler_oneventfunc) onEventFunc | 接收到观测事件时调用的函数。 |
 | [OH_Input_EventHandler_OnDisabledFunc](#oh_input_eventhandler_ondisabledfunc) onDisabledFunc | 当handler因超时而被禁用时调用的函数。 |
 | [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)** handler | 指向[OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象的指针。成功时，handler指向新创建的handler。 |
@@ -5357,6 +5440,8 @@ Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool e
 **需要权限：** ohos.permission.HOOK_INPUT_EVENT
 
 **起始版本：** 26.1.0
+
+**设备行为差异**：该接口仅在PC/2in1设备上生效，在其他设备上返回401错误码。
 
 
 **参数：**
@@ -5420,7 +5505,7 @@ Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler* handler,
 | 参数项 | 描述 |
 | -- | -- |
 | const [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象。 |
-| OH_Input_EventTypeMask* mask | 指向事件类型掩码的指针。成功时，其值为传入[OH_Input_EventHandler_Create](#oh_input_eventhandler_create)的值，参考OH_Input_EventTypeMask。 |
+| [OH_Input_EventTypeMask](#oh_input_eventtypemask)* mask | 指向事件类型掩码的指针。成功时，其值为传入[OH_Input_EventHandler_Create](#oh_input_eventhandler_create)的值，参考[OH_Input_EventTypeMask](#oh_input_eventtypemask)。 |
 
 **返回：**
 

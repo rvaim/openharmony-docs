@@ -139,7 +139,7 @@ Generally, the biometric authentication system comprises five execution units: s
 | ESL1 | Operations are performed in an execution environment with access control, such as Linux.|
 | ESL0 | Operations are performed in an execution environment without access control, such as a single-process lightweight system.|
 
-The ASL of the entire authentication system is equal to the lowest ESL among the five execution units of biometric authentication. For example, there is a facial authentication system where the feature storage and comparison are performed in aTEE (ESL=2), but the feature extraction algorithm runs in a common system environment (ESL=1), the ASL of the face authentication system is 1.
+The ASL of the entire authentication system is equal to the lowest ESL among the five execution units of biometric authentication. For example, there is a facial authentication system where the feature storage and comparison are performed in a TEE (ESL=2), but the feature extraction algorithm runs in a common system environment (ESL=1), the ASL of the face authentication system is 1.
 
 The following table lists the mappings between AuthTrustLevels and ACLs & ASLs.
 

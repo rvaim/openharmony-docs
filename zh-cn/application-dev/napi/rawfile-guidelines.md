@@ -11,7 +11,7 @@
 
 开发者可以通过本指导了解在OpenHarmony应用中，如何使用Native Rawfile接口操作Rawfile目录和文件。功能包括文件列表遍历、文件打开、搜索、读取和关闭Rawfile。  
 
-64后缀相关接口属于新增接口，新接口支持打开更大的rawfile文件(超过2G建议使用)，具体请参考：[Rawfile接口介绍](../reference/apis-localization-kit/capi-rawfile.md)。64相关的开发步骤和非64一致，将非64接口替换为64接口即可，例如：OH_ResourceManager_OpenRawFile替换为OH_ResourceManager_OpenRawFile64。
+64后缀相关接口属于新增接口，新接口支持打开更大的rawfile文件(超过2GB建议使用)，具体请参考：[Rawfile接口介绍](../reference/apis-localization-kit/capi-rawfile.md)。64相关的开发步骤和非64一致，将非64接口替换为64接口即可，例如：OH_ResourceManager_OpenRawFile替换为OH_ResourceManager_OpenRawFile64。
 
 ## 接口说明
 
@@ -27,6 +27,7 @@
 | void OH_ResourceManager_CloseRawFile(RawFile *rawFile)       | 释放rawfile文件相关资源。                |
 | void OH_ResourceManager_CloseRawDir(RawDir *rawDir)          | 释放rawfile目录相关资源。                |
 | bool OH_ResourceManager_GetRawFileDescriptorData(const RawFile *rawFile, RawFileDescriptor *descriptor) | 获取rawfile的fd。                        |
+| bool OH_ResourceManager_ReleaseRawFileDescriptorData(const RawFile *rawFile, RawFileDescriptor *descriptor) | 释放rawfile的fd。                    |
 | void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager *resMgr) | 释放native resource manager相关资源。    |
 | bool OH_ResourceManager_IsRawDir(const NativeResourceManager *mgr, const char *path) | 判断路径是否是rawfile下的目录。    |
 
@@ -59,6 +60,7 @@
     export const getFileList: (resMgr: resourceManager.ResourceManager, path: string) => Array<String>;
     export const getRawFileContent: (resMgr: resourceManager.ResourceManager, path: string) => Uint8Array;
     export const getRawFileDescriptor: (resMgr: resourceManager.ResourceManager, path: string) => resourceManager.RawFileDescriptor;
+    export const releaseRawFileDescriptor: (descriptor: resourceManager.RawFileDescriptor) => boolean;
     export const isRawDir: (resMgr: resourceManager.ResourceManager, path: string) => boolean;
     ```
 
@@ -76,6 +78,8 @@
             { "getFileList", nullptr, GetFileList, nullptr, nullptr, nullptr, napi_default, nullptr },
             { "getRawFileContent", nullptr, GetRawFileContent, nullptr, nullptr, nullptr, napi_default, nullptr },
             { "getRawFileDescriptor", nullptr, GetRawFileDescriptor, nullptr, nullptr, nullptr, napi_default, nullptr },
+            { "releaseRawFileDescriptor", nullptr, ReleaseRawFileDescriptor, nullptr, nullptr, nullptr, napi_default,
+                nullptr },
             { "isRawDir", nullptr, IsRawDir, nullptr, nullptr, nullptr, napi_default, nullptr }
         };
     
@@ -103,6 +107,7 @@
     napi_value GetFileList(napi_env env, napi_callback_info info);
     napi_value GetRawFileContent(napi_env env, napi_callback_info info);
     napi_value GetRawFileDescriptor(napi_env env, napi_callback_info info);
+    napi_value ReleaseRawFileDescriptor(napi_env env, napi_callback_info info);
     napi_value IsRawDir(napi_env env, napi_callback_info info);
     
     #endif // RAWFILE_HELLO_H
@@ -115,6 +120,7 @@
     
     ``` C++
     #include "hello.h"
+    #include <cstdint>
     #include "rawfile/raw_file_manager.h"
     #include "rawfile/raw_file.h"
     #include "rawfile/raw_dir.h"
@@ -250,7 +256,7 @@
     ``` C++
     // 示例三：获取rawfile文件描述符 GetRawFileDescriptor
     // 定义一个函数，将RawFileDescriptor转为js对象
-    napi_value createJsFileDescriptor(napi_env env, RawFileDescriptor& descriptor)
+    napi_value CreateJsFileDescriptor(napi_env env, RawFileDescriptor& descriptor)
     {
         // 创建js对象
         napi_value result;
@@ -316,11 +322,63 @@
         // 获取rawfile的描述符RawFileDescriptor {fd, offset, length}
         RawFileDescriptor descriptor;
         OH_ResourceManager_GetRawFileDescriptorData(rawFile, &descriptor);
+        // 转为js对象，descriptor 返回给 JS 侧使用，返回前不能释放 descriptor，否则 fd 可能失效。
+        napi_value result = CreateJsFileDescriptor(env, descriptor);
         // 关闭打开的指针对象
         OH_ResourceManager_CloseRawFile(rawFile);
         OH_ResourceManager_ReleaseNativeResourceManager(mNativeResMgr);
-        // 转为js对象
-        return createJsFileDescriptor(env, descriptor);
+        return result;
+    }
+    
+    // 释放 RawFileDescriptor，调用后其中的 fd 不可继续使用
+    napi_value ReleaseRawFileDescriptor(napi_env env, napi_callback_info info)
+    {
+        OH_LOG_Print(LOG_APP, LOG_INFO, GLOBAL_RESMGR, TAG, "ReleaseRawFileDescriptor Begin");
+        napi_value result = nullptr;
+        napi_get_boolean(env, false, &result);
+        size_t argc = 1;
+        napi_value argv[1] = { nullptr };
+        napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+        if (status != napi_ok || argc < 1) {
+            return result;
+        }
+    
+        RawFileDescriptor descriptor = {};
+        napi_value value = nullptr;
+        status = napi_get_named_property(env, argv[0], "fd", &value);
+        if (status != napi_ok) {
+            return result;
+        }
+        status = napi_get_value_int32(env, value, &descriptor.fd);
+        if (status != napi_ok) {
+            return result;
+        }
+    
+        status = napi_get_named_property(env, argv[0], "offset", &value);
+        if (status != napi_ok) {
+            return result;
+        }
+        int64_t offset = 0;
+        status = napi_get_value_int64(env, value, &offset);
+        if (status != napi_ok) {
+            return result;
+        }
+        descriptor.start = static_cast<long>(offset);
+    
+        status = napi_get_named_property(env, argv[0], "length", &value);
+        if (status != napi_ok) {
+            return result;
+        }
+        int64_t length = 0;
+        status = napi_get_value_int64(env, value, &length);
+        if (status != napi_ok) {
+            return result;
+        }
+        descriptor.length = static_cast<long>(length);
+    
+        bool succeed = OH_ResourceManager_ReleaseRawFileDescriptorData(&descriptor);
+        napi_get_boolean(env, succeed, &result);
+        return result;
     }
     ```
 
@@ -431,6 +489,9 @@
                   testNapi.getRawFileDescriptor(this.resMgr, 'rawfile1.txt');
                 this.rawfileDescriptorMsg = 'RawFileDescriptor.length = ' + rawfileDescriptor.length;
                 hilog.info(DOMAIN, TAG, this.rawfileDescriptorMsg);
+                // fd 使用完毕后释放，避免资源泄漏
+                let releaseResult: boolean = testNapi.releaseRawFileDescriptor(rawfileDescriptor);
+                hilog.info(DOMAIN, TAG, 'ReleaseRawFileDescriptor result: ' + releaseResult);
               })
             Text(this.rawfileListMsg).id('get_file_list').fontSize(30);
             Text(this.retMsg).id('is_raw_dir').fontSize(30);

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=121843b3f484dae74a46a77d358bc4eb99fa2eaf translatedAt=2026-11-09T08:52:17.294Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 JavaScript virtual machine (JSVM) is a standard JavaScript (JS) code execution engine that strictly complies with the ECMAScript specification. For details, see [JSVM](../reference/common/capi-jsvm.md).
 
@@ -282,7 +282,7 @@ static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm) {
     // The output data will be saved to /data/app/el2/100/base/com.example.helloworld/files/heap-snapshot-begin.heapsnapshot.
     ofstream heapSnapshot("/data/storage/el2/base/files/heap-snapshot-begin.heapsnapshot",
                           ios::out | ios::binary | ios::trunc);
-    // Task a heap snapshot before the JS code is executed.
+    // Take a heap snapshot before the JS code is executed.
     OH_JSVM_TakeHeapSnapshot(vm, OutputStream, &heapSnapshot);
     JSVM_CpuProfiler cpuProfiler;
     // Start the CPU Profiler.

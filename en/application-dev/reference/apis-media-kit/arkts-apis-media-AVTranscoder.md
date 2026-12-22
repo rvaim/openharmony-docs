@@ -5,11 +5,12 @@
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=d65290797715246ad1d1a3254ff99665efe356f7 translatedAt=2026-12-21T02:12:54.712Z pushedAt=2026-12-21T02:31:50.491Z nl=1 -->
 
 
 **AVTranscoder** provides transcoding management APIs to transcode videos. Before calling any API in AVTranscoder, you must use [createAVTranscoder()](arkts-apis-media-f.md#mediacreateavtranscoder12) to create an AVTranscoder instance.
 
-For details about the AVTranscoder demo, see [Using AVTranscoder for Transcoding](../../media/media/using-avtranscoder-for-transcodering.md).
+For a video transcoding demo, see [Video Transcoding Development Guide](../../media/media/using-avtranscoder-for-transcoding.md)
 
 > **NOTE**
 >

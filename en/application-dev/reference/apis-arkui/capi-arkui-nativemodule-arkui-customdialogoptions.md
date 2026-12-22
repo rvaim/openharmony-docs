@@ -1,12 +1,11 @@
 # ArkUI_CustomDialogOptions
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e98b791a1f57fab5012a75ce7d9ff0a0466dd410 translatedAt=2026-07-17T02:51:51.217Z pushedAt=2026-07-17T06:07:11.653Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:35:22.343Z pushedAt=2026-12-16T02:36:21.628Z nl=1 -->
 
 ```c
 typedef struct ArkUI_CustomDialogOptions ArkUI_CustomDialogOptions
@@ -21,3 +20,4 @@ Defines custom dialog box options. This object does not expose any member fields
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
 **Header file**: [native_dialog.h](capi-native-dialog-h.md)
+
