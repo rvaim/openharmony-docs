@@ -142,7 +142,10 @@ int32_t OH_Usb_GetConfigDescriptor(uint64_t deviceId, uint8_t configIndex, struc
 
 **描述**
 
-获取配置描述符。**注意**：请在描述符使用完后调用[OH_Usb_FreeConfigDescriptor](#oh_usb_freeconfigdescriptor)释放描述符，否则会造成内存泄漏。
+获取配置描述符。
+
+> **注意：**
+> 请在描述符使用完后调用[OH_Usb_FreeConfigDescriptor](#oh_usb_freeconfigdescriptor)释放描述符，否则会造成内存泄漏。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB
 
@@ -171,7 +174,10 @@ void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config)
 
 **描述**
 
-释放配置描述符。**注意**：使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
+释放配置描述符。
+
+> **注意：**
+> 使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
 
 **起始版本：** 10
 
@@ -190,7 +196,10 @@ int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_
 
 **描述**
 
-声明USB接口，申请USB接口的独占使用权。**注意**：声明接口后，接口使用完毕时必须调用[OH_Usb_ReleaseInterface](#oh_usb_releaseinterface)释放接口，否则会导致接口资源无法释放。
+声明USB接口，申请USB接口的独占使用权。
+
+> **注意：**
+> 声明接口后，接口使用完毕时必须调用[OH_Usb_ReleaseInterface](#oh_usb_releaseinterface)释放接口，否则会导致接口资源无法释放。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB
 
@@ -420,7 +429,10 @@ int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMa
 
 **描述**
 
-创建缓冲区。**注意**：请在缓冲区使用完后，调用[OH_Usb_DestroyDeviceMemMap](#oh_usb_destroydevicememmap)销毁缓冲区，否则会造成资源泄漏。
+创建缓冲区。
+
+> **注意：**
+> 请在缓冲区使用完后，调用[OH_Usb_DestroyDeviceMemMap](#oh_usb_destroydevicememmap)销毁缓冲区，否则会造成资源泄漏。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB
 
@@ -449,7 +461,10 @@ void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap)
 
 **描述**
 
-销毁缓冲区。**注意**：使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。
+销毁缓冲区。
+
+> **注意：**
+> 使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。
 
 **起始版本：** 10
 
@@ -468,7 +483,10 @@ int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices)
 
 **描述**
 
-获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。获取到的USB设备ID，已通过驱动配置信息中的vid进行筛选过滤。
+获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。获取到的USB设备ID，已通过驱动配置信息中的vid进行筛选过滤。
+
+> **注意：**
+> 在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB
 
@@ -525,7 +543,10 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub)
 
 **描述**
 
-查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
+查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。
+
+> **注意：**
+> 在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB
 
@@ -552,7 +573,10 @@ UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uin
  
 **描述**
 
-创建设备内存缓冲区。**注意**：为避免资源泄漏，请在缓冲区使用完成后调用[OH_Usb_DestroyDeviceMemBuffer](#oh_usb_destroydevicemembuffer)销毁缓冲区。
+创建设备内存缓冲区。
+
+> **注意：**
+> 为避免资源泄漏，请在缓冲区使用完成后调用[OH_Usb_DestroyDeviceMemBuffer](#oh_usb_destroydevicemembuffer)销毁缓冲区。
  
 **需要权限：** ohos.permission.ACCESS_DDK_USB
  
@@ -580,7 +604,10 @@ UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer)
  
 **描述**
 
-销毁通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建的设备内存缓冲区。**注意**：为防止资源泄漏，请在缓冲区使用完毕后及时销毁。
+销毁通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建的设备内存缓冲区。
+
+> **注意：**
+> 为防止资源泄漏，请在缓冲区使用完毕后及时销毁。
  
 **起始版本：** 26.1.0
  
