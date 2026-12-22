@@ -87,7 +87,7 @@ backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessi
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---- | ---- | ---- |
-| vibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 标题栏内文本和图标的提亮压暗模式。未设置该属性时，默认为VibrancyMode.DISABLED。该功能仅在设备算力为高或中时生效，低算力设备不生效，可通过uiMaterial.getGlobalMaterialLevel查询设备算力。<br/>**起始版本：** 26.1.0<br/>**系统接口：** 此接口为系统接口。 |
+| vibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 标题栏内文本和图标的提亮压暗模式。未设置该属性时，默认为VibrancyMode.DISABLED。该功能仅在设备算力为高或中时生效，低算力设备不生效，可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)查询设备算力。<br/>**起始版本：** 26.1.0<br/>**系统接口：** 此接口为系统接口。 |
 
 **示例：**
 
