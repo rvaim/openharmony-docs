@@ -31,7 +31,5 @@
     - [显示状态管理命令（ohos-displayManager）](cli-command-display-manager.md)
     <!--Del-->
     - [网络共享管理工具（ohos-networkShare）](cli-command-networkshare.md)
-    <!--DelEnd-->
-    <!--Del-->
     - [字体管理命令（ohos-fontManager）（仅对系统应用开放）](cli-command-font-manager-sys.md)
     <!--DelEnd-->
