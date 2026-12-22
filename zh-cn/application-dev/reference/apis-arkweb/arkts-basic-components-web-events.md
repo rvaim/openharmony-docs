@@ -2058,7 +2058,9 @@ struct Index {
 
 onPermissionRequest(callback: Callback\<OnPermissionRequestEvent\>)
 
-通知收到获取权限请求。需要权限：ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+通知收到获取权限请求。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+
+**需要权限：** ohos.permission.CAMERA 和 ohos.permission.MICROPHONE。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
