@@ -6,9 +6,9 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b675ee6f9df522a97fd104e0dc165775ccc2d1c4 translatedAt=2026-09-23T02:09:24.890Z pushedAt=2026-09-24T06:00:14.201Z -->
+<!-- md-trans-meta sourceCommit=3365c33bc633d63308b320b477b721d67050ab7b translatedAt=2026-12-15T12:06:48.963Z pushedAt=2026-12-16T07:52:36.383Z nl=1 -->
 
-The **netFirewall** module implements the network firewall functionality for applications. It allows applications to query the firewall interception records of the device.
+The **netFirewall** module implements the network firewall functionality for applications. It allows applications to set and query firewall rules of the device.
 
 
 > **NOTE**
@@ -159,7 +159,7 @@ Adds a firewall rule for the system user ID. The supported rule types are IP, Do
 >      - If **rule.action** is **RULE_ALLOW** and neither **rule.localIps** nor **rule.remoteIps** is configured, the rule takes effect as allowing all IP segments.
 >      - If **rule.action** is **RULE_DENY** and neither **rule.localIps** nor **rule.remoteIps** is configured, the rule takes effect as blocking all IP segments.
 >    - When **rule.type** of **addNetFirewallRule** is set to **RULE_DOMAIN**, if **rule.domains** is not configured, the rule does not take effect.
-> 3. Description of the upper limit for adding firewall rules:
+> 3. Description of the upper limit for adding firewall rules: 
 >    - The upper limit of firewall rules added for a single system user ID is 1000. If this limit is exceeded, error code 29400001 is reported.
 >    - The upper limit of the total number of firewall rules added for all system user IDs is 2000. If this limit is exceeded, error code 29400001 is reported.
 >    - The upper limit of the total number of wildcard domain rules added for all system user IDs is 100. If this limit is exceeded, error code 29400005 is reported.
@@ -277,13 +277,13 @@ let domainRule: netFirewall.NetFirewallRule = {
       domain: "*.example.cn"
     },{
       isWildcard: true,
-      domain: "*w.example.cn"  // Supported since API version 26.0.0.
+      domain: "*w.example.cn"  // supported since API version 26.0.1
     },{
       isWildcard: true,
-      domain: "www.example.*"  // Supported since API version 26.0.0.
+      domain: "www.example.*"  // supported since API version 26.0.1
     },{
       isWildcard: true,
-      domain: "www.example.c*"  // Supported since API version 26.0.0.
+      domain: "www.example.c*"  // supported since API version 26.0.1
     }],
   userId: 100,
   interface:"wlan0" // Supported since API version 26.0.0.
@@ -351,7 +351,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 2100003  | System internal error.                                                          |
 | 29400000 | The specified user does not exist.                                              |
 | 29400006 | The specified rule does not exist.                                              |
-
+  
 **Example**
 
 ```ts
@@ -405,7 +405,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 29400005 | The number of domain rules exceeds the maximum.                                 |
 | 29400006 | The specified rule does not exist.                                              |
 | 29400007 | The dns rule is duplication.                                                    |
-
+  
 **Example**
 
 ```ts
@@ -478,7 +478,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 2100002  | Operation failed. Cannot connect to service.                                    |
 | 2100003  | System internal error.                                                          |
 | 29400000 | The specified user does not exist.                                              |
-
+  
 **Example**
 
 ```ts
@@ -534,7 +534,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 2100003  | System internal error.                                                          |
 | 29400000 | The specified user does not exist.                                              |
 | 29400006 | The specified rule does not exist.                                              |
-
+  
 **Example**
 
 ```ts
@@ -546,6 +546,67 @@ netFirewall.getNetFirewallRule(100, 1).then((rule: netFirewall.NetFirewallRule) 
 }).catch((error : BusinessError) => {
   console.error(" get firewall rules failed: " + JSON.stringify(error));
 });
+```
+
+## netFirewall.setNetworkWaterMark
+
+setNetworkWaterMark(mark: number): void
+
+Sets the network watermark carried by outbound TCP packets.
+
+Injects the watermark into the reserved field of the TCP flags so that all outbound TCP packets of this device carry a unique flag, by which the peer security server can identify the packet source.
+
+> **NOTE**
+> 
+> 1. This interface is currently supported only on PC/2-in-1 devices. Calling this interface on other devices throws error code 801.
+> 2. After the watermark is enabled, TCP traffic forwarded or shared (hotspot/USB sharing, etc.) by this device is also marked with the network watermark of this device.
+> 3. When this interface is not called, packets carry no watermark by default, which is equivalent to the disabled state. Setting mark to 0 (watermark value 0) is different from the "not set" state, in which case the reserved field of the packet is injected with watermark 0. A mark value of 8 indicates that the watermark is disabled.
+> 4. The setting takes effect immediately after this interface is called and becomes invalid after a restart. If this interface is called multiple times, the last call overrides the previous one.
+
+**Since:** 26.1.0
+
+**Required permission**: ohos.permission.MANAGE_NET_FIREWALL
+
+**System capability**: SystemCapability.Communication.NetManager.NetFirewall
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type                                     | Mandatory | Description                                         |
+| ------ | ----------------------------------------| ---- | -------------------------------------------- |
+| mark   | number                                  | Yes   | Network watermark. Value range [0, 8]:<br/>-[0, 7]: valid watermark value carried by the TCP packet;<br/>-8: disable watermark;<br/>-other values return error code 2100001. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Network Connection Management Error Codes](errorcode-net-connection.md).
+
+| ID | Error Message                                            |
+| -------  | ----------------------------------------------------|
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 2100001  | Invalid parameter value.                            |
+| 2100002  | Failed to connect to the service.                   |
+| 2100003  | System internal error.                              |
+
+**Example**
+
+```ts
+import { netFirewall } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // Enable watermark: set the watermark value 1 carried by the TCP packet.
+  netFirewall.setNetworkWaterMark(1);
+  console.info('setNetworkWaterMark success: mark = 1');
+
+  // Disable watermark: the packet is restored to a state without watermark.
+  netFirewall.setNetworkWaterMark(8);
+  console.info('setNetworkWaterMark success: watermark disabled');
+} catch (error) {
+  let e: BusinessError = error as BusinessError;
+  console.error(`setNetworkWaterMark failed, code: ${e.code}, message: ${e.message}`);
+}
 ```
 
 ## NetFirewallRule
@@ -710,22 +771,22 @@ Defines domain name parameters of a firewall rule. Currently, Chinese domain nam
 | Name        | Type   | Read-Only| Optional|Description                                     |
 | ------------ | --------|------|-----|------------------------------------- |
 | isWildcard   | boolean | No | No|Whether to contain wildcards. The value **true** means to contain wildcards; and the value **false** means the opposite.                         |
-| domain       | string  | No  | No | When **isWildcard** is **false**, a complete domain is required, for example, "www.example.com"; when **isWildcard** is **true**, wildcard rules are supported. For details about the format, see the description below. |
+| domain       | string  | No  | No | When isWildcard is false, a complete domain name is required, for example, "www.example.com"; when isWildcard is true, wildcard rules are supported. For details about the format, see the description below. |
 
 When **isWildcard** is **true**, **domain** supports the wildcard character *"\*"*, which can appear at the beginning, the end, or both the beginning and the end of a domain name, indicating that it matches any character of any length (including zero). The following wildcard formats are supported:
 
 - `"*.xxx.xxx"`: prefix wildcard, matching xxx.xxx and all its subdomains. For example, "*.example.com" can match "example.com", "www.example.com", and "a.b.example.com". (Supported since API version 21)
-- `"*xx.xxx.xxx"`: prefix wildcard, matching domain names ending with "xx.xxx.xxx". For example, "*a.example.com" can match "a.example.com" and "www.a.example.com". (Supported since API version 26.0.0)
-- `"xxx.xxx.xxx.*"`: suffix wildcard, matching domain names starting with "xxx.xxx.xxx.". For example, "www.example.*" can match "www.example.com" and "www.example.cn". (Supported since API version 26.0.0)
-- `"xxx.xxx.xxx.xx*"`: suffix wildcard, matching domain names starting with "xxx.xxx.xxx.xx". For example, "www.example.co*" can match "www.example.com" and "www.example.com.cn". (Supported since API version 26.0.0)
+- `"*xx.xxx.xxx"`: prefix wildcard, matching domain names ending with "xx.xxx.xxx". For example, "*a.example.com" can match "a.example.com" and "www.a.example.com". (Supported since API version 26.0.1)
+- `"xxx.xxx.xxx.*"`: suffix wildcard, matching domain names starting with "xxx.xxx.xxx.". For example, "www.example.*" can match "www.example.com" and "www.example.cn". (Supported since API version 26.0.1)
+- `"xxx.xxx.xxx.xx*"`: suffix wildcard, matching domain names starting with "xxx.xxx.xxx.xx". For example, "www.example.co*" can match "www.example.com" and "www.example.com.cn". (Supported since API version 26.0.1)
 
 ## NetFirewallDnsParams
 
 Defines the DNS information of a firewall rule.
 
-> **NOTE**
->
->  This parameter cannot be empty when **rule.type** of [addNetFirewallRule](#netfirewalladdnetfirewallrule) is set to **RULE_DNS**.
+ > **NOTE**
+ >
+ >  This parameter cannot be empty when **rule.type** of [addNetFirewallRule](#netfirewalladdnetfirewallrule) is set to **RULE_DNS**.
 
 **System capability**: SystemCapability.Communication.NetManager.NetFirewall
 

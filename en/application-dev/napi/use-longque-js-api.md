@@ -207,7 +207,7 @@ JSVM API TEST: {"42":100,"x":1}
 
 ### Performance Test Example
 
-This example tests the performance before and after using the LongQue JS API.
+This example tests the performance before and after using the Longque JS API.
 
 C++ code:
 
@@ -241,7 +241,7 @@ static const char *STR_TASK = R"JS(
     return obj;
   }
 
-  // Code after using the LongQue JSVM API.
+  // Code after using the Longque JSVM API.
   function opt(underlying) {
     var delegate = __Longque__.createDelegate(
       underlying,
@@ -282,7 +282,7 @@ static const char *STR_TASK = R"JS(
     const n = 10000;
     // Test the running time of the original JS code.
     doTest('base', base, underlying, n);
-    // Test the running time after using the LongQue JSVM API.
+    // Test the running time after using the Longque JSVM API.
     doTest('opt', opt, underlying, n);
   }
 

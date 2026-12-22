@@ -938,7 +938,7 @@ try {
 
 ![en-us_image_0004](figures/showDialog-example02.gif)
 
-When the **showInSubWindow** attribute is set to **true**, the toast can be displayed outside the window.
+When the **showInSubWindow** attribute is set to **true**, the dialog box can be displayed outside the window.
 
 ```ts
 import { promptAction } from '@kit.ArkUI';

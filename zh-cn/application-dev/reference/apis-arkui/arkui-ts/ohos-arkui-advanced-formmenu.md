@@ -24,7 +24,9 @@
 >
 > 卡片具体开发指导请参考[卡片开发指南](../../../form/formkit-overview.md)。
 >
-> 从API version 18开始，建议使用[formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)接口。
+> *废弃版本：* 26.1.0
+>
+> *替代接口：* [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 
 ## 导入模块
@@ -41,9 +43,15 @@ import { AddFormMenuItem } from '@kit.ArkUI';
 ## 属性
 不支持[通用属性](ts-component-general-attributes.md)。
 
-## AddFormMenuItem 
+## AddFormMenuItem<sup>(deprecated)</sup>
 
 AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
+
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 **装饰器类型：**@Builder
 
@@ -57,9 +65,15 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 | -------------- | ------------------------------- | ---- | ---------------------------------------------------------------- |
 | want           | [Want](../../apis-ability-kit/js-apis-app-ability-want.md#want)                            | 是   | 待发布功能组件的want信息。                                         |
 | componentId    | string                          | 是   | 应用内功能组件ID，组件ID对应的界面与待添加的服务卡片界面相似。 |
-| options| [AddFormOptions](#addformoptions) | 否   | 添加卡片选项。                                                         |
+| options| [AddFormOptions](#addformoptionsdeprecated) | 否   | 添加卡片选项。                                                         |
 
-## AddFormOptions
+## AddFormOptions<sup>(deprecated)</sup>
+
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -70,10 +84,16 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 | --------------- | ---- | ---- | ---- | ---------------------------------------------------------------- |
 | formBindingData | [formBindingData.FormBindingData](../../apis-form-kit/js-apis-app-form-formBindingData.md#formbindingdata) | 否 | 是 | 卡片数据。 |
 | callback        | AsyncCallback\<string>                                                                                                | 否 | 是  | 返回添加卡片是否成功的结果回调。返回为0表示卡片添加成功，非0表示卡片添加失败，失败时请参考[卡片错误码信息](../../apis-form-kit/errorcode-form.md)进行排查。  |
-| style           | [FormMenuItemStyle](#formmenuitemstyle)                                                                              | 否| 是  | 菜单自定义样式信息。|
+| style           | [FormMenuItemStyle](#formmenuitemstyledeprecated)                                                                              | 否| 是  | 菜单自定义样式信息。|
 
 
-## FormMenuItemStyle
+## FormMenuItemStyle<sup>(deprecated)</sup>
+
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [formProvider.openFormManager](../../apis-form-kit/js-apis-app-form-formProvider.md#formprovideropenformmanager18)
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

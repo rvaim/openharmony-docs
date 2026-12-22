@@ -33,7 +33,7 @@ When developing complex UIs, rendering efficiency is a key consideration. For ex
 
 The \@Reusable decorator is only applicable to custom components [\@Component](./arkts-create-custom-components.md#component) and cannot be used together with [\@Builder](./arkts-builder.md).
 
-\@Reusable is not compatible with [\@ComponentV2](./arkts-create-custom-components.md#componentv2). For **\@ComponentV2** reuse, use the [\@ReusableV2decorator](./arkts-new-reusableV2.md) instead.
+\@Reusable is not compatible with [\@ComponentV2](./arkts-create-custom-components.md#componentv2). For **\@ComponentV2** reuse, use the [\@ReusableV2 decorator](./arkts-new-reusableV2.md) instead.
 
 <!-- @[reusable_for_custom_components](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ReusableComponent/entry/src/main/ets/pages/ReusableForCustomComponents.ets) -->
 

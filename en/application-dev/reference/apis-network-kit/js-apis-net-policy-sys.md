@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=3186fe26194e8e3bb50c26df22fad33d7d33dcfd translatedAt=2026-09-23T02:18:27.988Z pushedAt=2026-09-24T06:00:14.208Z -->
+<!-- md-trans-meta sourceCommit=2f87b9dfe2b0c8123e363983479a312814a874c2 translatedAt=2026-12-15T12:07:00.460Z pushedAt=2026-12-16T07:52:36.385Z nl=1 -->
 
 The **policy** module provides APIs for managing network policies, through which you can control and manage the data volume used.
 
@@ -1515,7 +1515,7 @@ policy.getPowerSaveTrustlist((error: BusinessError, data: number[]) => {
 
 getPowerSaveTrustlist(): Promise\<Array\<number>>
 
-Obtains the UID array contained in the sleep mode trustlist. This API uses a promise to return the result.
+Obtains the UID array contained in the power saving mode whitelist. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 

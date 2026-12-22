@@ -7,6 +7,7 @@
 <!--Adviser: @zhang_yixin13-->
 
 - ArkTS API<!--mdm-arkts-->
+  - [@ohos.enterprise.EnterpriseAdminExtensionAbility (企业设备管理扩展能力)](js-apis-EnterpriseAdminExtensionAbility.md)
   - [@ohos.enterprise.accountManager (账号管理)](js-apis-enterprise-accountManager.md)
   - [@ohos.enterprise.adminManager (admin权限管理)](js-apis-enterprise-adminManager.md)
   - [@ohos.enterprise.applicationManager (应用管理)](js-apis-enterprise-applicationManager.md)
@@ -22,10 +23,10 @@
   - [@ohos.enterprise.restrictions (限制类策略)](js-apis-enterprise-restrictions.md)
   - [@ohos.enterprise.securityManager (安全管理)](js-apis-enterprise-securityManager.md)
   - [@ohos.enterprise.systemManager (系统管理)](js-apis-enterprise-systemManager.md)
-  - [@ohos.enterprise.usbManager (USB管理)](js-apis-enterprise-usbManager.md)
-  - [@ohos.enterprise.wifiManager (Wi-Fi管理)](js-apis-enterprise-wifiManager.md)
-  - [@ohos.enterprise.EnterpriseAdminExtensionAbility (企业设备管理扩展能力)](js-apis-EnterpriseAdminExtensionAbility.md)
   - [@ohos.enterprise.telephonyManager (通话管理)](js-apis-enterprise-telephonyManager.md)
+  - [@ohos.enterprise.usbManager (USB管理)](js-apis-enterprise-usbManager.md)
+  - [@ohos.enterprise.virtualManager (虚拟服务管理)](js-apis-enterprise-virtualManager.md)
+  - [@ohos.enterprise.wifiManager (Wi-Fi管理)](js-apis-enterprise-wifiManager.md)
   <!--Del-->
   - [@ohos.enterprise.accountManager (账号管理)(系统接口)](js-apis-enterprise-accountManager-sys.md)
   - [@ohos.enterprise.adminManager (admin权限管理)(系统接口)](js-apis-enterprise-adminManager-sys.md)

@@ -5,7 +5,7 @@
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=9a550cac60c62f7ef8279ccce93f10acc8f62e7a translatedAt=2026-12-04T10:24:43.283Z pushedAt=2026-12-07T01:52:37.580Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8c75259d212592fcf009846edc623807b82243fd translatedAt=2026-12-15T02:07:38.553Z pushedAt=2026-12-16T01:30:37.541Z nl=1 -->
 
 The **vibrator** module is a device vibration control module in Sensor Service Kit. This module provides precise control over device vibration. It allows you to trigger vibration based on the specified duration, preset effect, custom configuration file, or custom vibration pattern, and to stop vibration in a specified pattern or all patterns. In addition, this module provides capabilities such as querying vibration effects, querying vibration information, and listening for vibrator status changes.
 
@@ -621,7 +621,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
    // Use try-catch to catch possible exceptions.
    try {
-     // Stop the motor vibration of all modes.
+     // Stop the vibration of all modes.
      vibrator.stopVibration((error: BusinessError) => {
        if (error) {
          console.error(`Failed to stop vibration. Code: ${error.code}, message: ${error.message}`);
@@ -671,7 +671,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
    // Use try-catch to catch possible exceptions.
    try {
-     // Stop the motor vibration of all modes.
+     // Stop the vibration of all modes.
      vibrator.stopVibration().then(() => {
        console.info('Succeed in stopping vibration');
      }, (error: BusinessError) => {
@@ -737,7 +737,7 @@ For details about the error codes, see [Vibrator Error Codes](errorcode-vibrator
 
     // Use try-catch to catch possible exceptions.
     try {
-      // Stop the motor vibration based on the actual business scenario.
+      // Stop the vibration based on the actual business scenario.
       vibrator.stopVibration({ deviceId: targetVibrator.deviceId, vibratorId: targetVibrator.vibratorId }).then(() => {
         console.info('Succeed in stopping vibration');
       }, (error: BusinessError) => {
@@ -781,7 +781,7 @@ For details about the error codes, see [Vibrator Error Codes](errorcode-vibrator
 
    // Use try-catch to catch possible exceptions.
    try {
-     // Stop motor vibration in any form.
+     // Stop vibration in any form.
      vibrator.stopVibrationSync();
      console.info('Succeed in stopping vibration');
    } catch (error) {
@@ -1075,7 +1075,7 @@ on(type: 'vibratorStateChange', callback: Callback&lt;VibratorStatusEvent&gt;): 
 
 Enables listening for vibrator status changes. The callback is triggered when a vibrator goes online or offline.
 
-Use this API when you need to detect vibrator status changes in real time. This API is used to dynamically obtain vibrator information in distributed multi-device scenarios, so that vibration can be triggered in a timely manner when a vibrator goes online or stopped when it goes offline. After the registration is successful, when a vibrator goes online or offline, the system calls back the **VibratorStatusEvent** object, which contains information such as the device ID, number of vibrators, and online/offline status. The device ID obtained in the callback can be used in APIs such as [startVibration](#vibratorstartvibration9) and [stopVibration](#vibratorstopvibration19) to specify the target device.
+Use this API when you need to detect vibrator status changes in real time. This API is used to dynamically obtain vibrator information in distributed multi-device scenarios, so that vibration can be triggered in a timely manner when a vibrator goes online or stopped when it goes offline. After the callback is successfully registered, when a vibrator goes online or offline, the system calls back the **VibratorStatusEvent** object, which contains information such as the device ID, number of vibrators, and online/offline status. The device ID obtained in the callback can be used in APIs such as [startVibration](#vibratorstartvibration9) and [stopVibration](#vibratorstopvibration19) to specify the target device.
 
 After the callback is registered, call [vibrator.off](#vibratoroff19) at a proper time to unregister the callback to avoid memory leaks. If the same callback is repeatedly registered for the same type, the callback will not be overwritten. You need to call **vibrator.off** first, and then **vibrator.on**.
 
@@ -1211,7 +1211,7 @@ Defines the preset effect. This object is returned through [vibrator.getEffectIn
 
 ## VibratorInfo<sup>19+</sup>
 
-Defines the vibrator information. This object is returned through[vibrator.getVibratorInfoSync](#vibratorgetvibratorinfosync19), which is to obtain the vibrator capabilities of the device and select a proper vibrator to trigger vibration.
+Defines the vibrator information. This object is returned through [vibrator.getVibratorInfoSync](#vibratorgetvibratorinfosync19), which is to obtain the vibrator capabilities of the device and select a proper vibrator to trigger vibration.
 
 **System capability**: SystemCapability.Sensors.MiscDevice
 
@@ -1399,7 +1399,7 @@ build(): VibratorPattern;
 
 Constructor used to create a **VibratorPattern** object, which determines the vibration sequence of short or long events.
 
-This method is applicable to scenarios where custom vibration events need to be combined into a vibration sequence and then vibration is triggered by calling [VibrateFromPattern](#vibratefrompattern18). You need to add vibration events by calling [addContinuousEvent](#addcontinuousevent18) or [addTransientEvent](#addtransientevent18) before calling this method to generate a **VibratorPattern** object. A **VibratorPattern** object is returned, which contains the start time of the vibration sequence and the array of vibration events. This object can be passed as the **pattern** parameter of the [startVibration](#vibratorstartvibration9) method to trigger vibration. You need to add at least one vibration event by calling [addContinuousEvent](#addcontinuousevent18) or [addTransientEvent](#addtransientevent18) before calling this method. Otherwise, the generated **VibratorPattern** object is an empty sequence.
+This method is applicable to scenarios where custom vibration events need to be combined into a vibration sequence and then vibration is triggered by calling [VibrateFromPattern](#vibratefrompattern18). You need to add vibration events by calling [addContinuousEvent](#addcontinuousevent18) or [addTransientEvent](#addtransientevent18) before calling this method to generate a **VibratorPattern** object. A **VibratorPattern** object is returned, which contains the start time of the vibration sequence and the array of vibration events. This object can be passed as the **pattern** parameter of **VibrateFromPattern** to [startVibration](#vibratorstartvibration9) to trigger vibration. You need to add at least one vibration event by calling [addContinuousEvent](#addcontinuousevent18) or [addTransientEvent](#addtransientevent18) before calling this method. Otherwise, the generated **VibratorPattern** object is an empty sequence.
 
 **System capability**: SystemCapability.Sensors.MiscDevice
 
@@ -1522,7 +1522,7 @@ Represents vibration of the specified duration. This API provides basic control 
 
 | Name     | Type   | Read-Only | Optional | Description                                                        |
 | -------- | ------ | ---- | ---- | ----------------------------------------------------------- |
-| type     | 'time' | No   | No   | The value is **time**, indicating vibration of the specified duration. The value is fixed and cannot be changed.                      |
+| type     | 'time' | No   | No   | The value is **'time'**, indicating vibration of the specified duration. The value is fixed and cannot be changed.                      |
 | duration | number | No   | No   | Continuous vibration duration of the vibrator, in ms. The value must be an integer within the range of (0,1800000]. The maximum vibration duration varies with devices due to different component protection design specifications of drivers provided by different vendors. It is recommended that a single vibration duration be less than or equal to 10,000 ms (10s) to maximize user experience. |
 
 ## VibratePreset<sup>9+</sup>
@@ -1533,7 +1533,7 @@ Represents the preset vibration effect. When [vibrator.startVibration<sup>9+</su
 
 | Name                    | Type     | Read-Only | Optional | Description                                                         |
 | ----------------------- | -------- | ---- | ---- | ------------------------------------------------------------ |
-| type                    | 'preset' | No   | No   | The value **preset** means that vibration is triggered based on the specified effect. The value is fixed and cannot be changed.                 |
+| type                    | 'preset' | No   | No   | The value **'preset'** means that vibration is triggered based on the specified effect. The value is fixed and cannot be changed.                 |
 | effectId                | string   | No   | No   | Preset vibration effect ID. The value can contain a maximum of 64 characters. If the length exceeds 64 characters, the first 64 characters are used. Use scenarios: The preset vibration effects may vary depending on the device. You are advised to use [vibrator.isSupportEffect](#vibratorissupporteffect10) or [vibrator.isSupportEffectSync](#vibratorissupporteffectsync12) to check whether the effect is supported. For details about the values, see [EffectId](#effectid) and [HapticFeedback](#hapticfeedback12).                             |
 | count                   | number   | No   | Yes   | Number of repeated vibrations. This parameter is optional. The default value is **1**, The value must be a positive integer. Use scenarios: This parameter is applicable to interaction feedback scenarios where the same vibration effect needs to be repeated for multiple times, for example, reminders for continuous tapping. If this parameter is not specified, the vibration is repeated once by default.                        |
 | intensity<sup>12+</sup> | number   | No   | Yes   | Vibration adjustment strength. This is an optional parameter. The value must be an integer within the range of (0,100]. The default value is **100**. Use scenarios: This parameter is applicable to interactive feedback scenarios where the vibration intensity needs to be adjusted. If this parameter is not specified, the maximum intensity is used by default. If vibration intensity adjustment is not supported, the default vibration intensity will be used. |
@@ -1548,12 +1548,12 @@ This mode is suitable for interactive feedback scenarios where precise vibration
 
 | Name     | Type                                                         | Read-Only | Optional | Description                                       |
 | -------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------ |
-| type     | 'file'                                                       | No   | No   | The value **file** means vibration according to a vibration configuration file. The value is fixed and cannot be changed. |
+| type     | 'file'                                                       | No   | No   | The value **'file'** means vibration according to a vibration configuration file. The value is fixed and cannot be changed. |
 | hapticFd | [HapticFileDescriptor](#hapticfiledescriptor10)<sup>10+</sup> | No   | No   | File descriptor (FD) of the vibration configuration file. Ensure that the file is available and in the correct format. For details about the storage format of the vibration sequence, see [Vibration Effect Description](../../device/sensor/vibrator-guidelines.md#vibration-effect-description).                     |
 
 ## HapticFileDescriptor<sup>10+</sup>
 
-Describes the FD of a custom vibration configuration file. Ensure that the file is available, and the parameters in it can be obtained from the sandbox path through the [fileIo.open](../apis-core-file-kit/js-apis-file-fs.md#fileioopen) API or from the HAP resource through the [getRawFd](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9) API. The application scenario is as follows: The vibration sequence is stored in a file and vibration needs to be triggered based on the offset and length. For details about the storage format of the vibration sequence, see [Vibration Effect Description](../../device/sensor/vibrator-guidelines.md#vibration-effect-description).
+Describes the FD of a custom vibration configuration file. Ensure that the file is available, and the parameters in it can be obtained from the sandbox path by calling [fileIo.open](../apis-core-file-kit/js-apis-file-fs.md#fileioopen) or from the HAP resource by calling [getRawFd](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9). The use case is as follows: The system triggers vibration according to the sequence set in a configuration file, based on the offset and length. For details about the storage format of the vibration sequence, see [Vibration Effect Description](../../device/sensor/vibrator-guidelines.md#vibration-effect-description).
 
 Pay attention to the following when using this method:
 - After the vibration ends, you are advised to close the file descriptor in a timely manner to prevent resource leaks. The file descriptor obtained using **getRawFd** must be closed using **closeRawFd**, and the file descriptor obtained using **fileIo.open** must be closed using **fileIo.close**.
@@ -1562,7 +1562,7 @@ Pay attention to the following when using this method:
 
 | Name   | Type   | Read-Only | Optional | Description                                                         |
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
-| fd     | number | No   | No   | FD of the custom vibration configuration file. It can be obtained from the sandbox path through the [fileIo.open](../apis-core-file-kit/js-apis-file-fs.md#fileioopen) API or from the HAP resource through the [getRawFd](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9) API.                                             |
+| fd     | number | No   | No   | FD of the custom vibration configuration file. It can be obtained from the sandbox path by calling [fileIo.open](../apis-core-file-kit/js-apis-file-fs.md#fileioopen) or from the HAP resource by calling [getRawFd](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9).                                             |
 | offset | number | No   | Yes   | Offset from the start position of the file, in bytes. The default value is **0**, indicating the start position of the file. The value cannot exceed the valid range of the file. Use scenarios: This parameter is applicable when the vibration configuration file contains multiple vibration effects and you need to specify the start position of the vibration. If this parameter is not specified, the vibration starts from the start position of the file by default. |
 | length | number | No   | Yes   | Resource length, in bytes. The default value is the length from the offset position to the end of the file. The value cannot exceed the valid range of the file. Use scenarios: This parameter is applicable when the vibration configuration file contains multiple vibration effects and you need to specify vibration of the specific duration. If this parameter is not specified, all content from the offset position to the end of the file is read by default. |
 
@@ -1585,7 +1585,7 @@ Defines the gain relative to the vibration intensity. This parameter is used in 
 
 | Name      | Type   | Read-Only | Optional | Description                                                         |
 | --------- | ------ | ---- | ---- | ------------------------------------------------------------ |
-| time      | number | No   | No   | Start time offset, in ms. Time position of the adjustment point in the vibration adjustment curve.                                               |
+| time      | number | No   | No   | Start time offset, in ms. This parameter indicates the time position of the adjustment point in the vibration adjustment curve.                                               |
 | intensity | number | No   | Yes   | Gain relative to the vibration intensity. This is an optional parameter. The value range is [0,1]. The default value is **1**, Use scenarios: This parameter is used for fine-tuning the vibration intensity in interactive feedback scenarios. A larger value indicates stronger vibration. If this parameter is not set, the maximum gain is used by default. |
 | frequency | number | No   | Yes   | Change relative to the vibration frequency. This is an optional parameter. The value must be an integer within the range of [-100,100]. The default value is **0**. Use scenarios: This parameter is used for fine-tuning the vibration frequency in interactive feedback scenarios. A positive value indicates an increase in frequency, while a negative value indicates a decrease. If this parameter is not specified, the frequency remains unchanged by default. |
 
@@ -1654,7 +1654,7 @@ Defines the custom vibration effect. This mode is suitable for interactive feedb
 
 ## VibrateAttribute<sup>9+</sup>
 
-Vibration attribute. This parameter is used as the **attribute** parameter in the [startVibration](#vibratorstartvibration9) API to specify the vibrator ID, device ID, and vibration use scenario.
+Describes the vibration attribute. This parameter is used as the **attribute** parameter in the [startVibration](#vibratorstartvibration9) API to specify the vibrator ID, device ID, and vibration use scenario.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1709,7 +1709,7 @@ Triggers vibration based on a specified duration. This API uses a promise to ret
 
 | Name   | Type   | Mandatory | Description                                                         |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
-| duration | number | Yes   | Vibrator vibration duration, in ms. The value must be an integer within the range of (0,1800000]. The maximum vibration duration varies with devices due to different component protection design specifications of drivers provided by different vendors. It is recommended that a single vibration duration be less than or equal to 10,000 ms (10s) to maximize user experience. |
+| duration | number | Yes   | Vibration duration, in ms. The value must be an integer within the range of (0,1800000]. The maximum vibration duration varies with devices due to different component protection design specifications of drivers provided by different vendors. It is recommended that a single vibration duration be less than or equal to 10,000 ms (10s) to maximize user experience. |
 
 **Return value** 
 
@@ -1748,7 +1748,7 @@ Triggers vibration based on a specified duration. This API uses a promise to ret
 
 | Name   | Type                      | Mandatory | Description                                                         |
 | -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| duration | number                    | Yes   | Vibrator vibration duration, in ms. The value must be an integer within the range of (0,1800000]. The maximum vibration duration varies with devices due to different component protection design specifications of drivers provided by different vendors. It is recommended that a single vibration duration be less than or equal to 10,000 ms (10s) to maximize user experience. |
+| duration | number                    | Yes   | Vibration duration, in ms. The value must be an integer within the range of (0,1800000]. The maximum vibration duration varies with devices due to different component protection design specifications of drivers provided by different vendors. It is recommended that a single vibration duration be less than or equal to 10,000 ms (10s) to maximize user experience. |
 | callback | AsyncCallback&lt;void&gt; | No   | Callback used to return the result. If the vibration starts, **err** is **undefined**; otherwise, **err** is an error object. Use scenarios: If this parameter is not specified, only the vibration is triggered and the callback result is not obtained.   |
 
 **Example**

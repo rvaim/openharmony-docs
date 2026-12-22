@@ -26,7 +26,7 @@ enum ArkUI_NodeAttributeType
 NODE_WIDTH = 0
 ```
 
-宽度属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+宽度属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12
@@ -49,7 +49,7 @@ NODE_WIDTH = 0
 NODE_HEIGHT = 1
 ```
 
-高度属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+高度属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12
@@ -72,7 +72,7 @@ NODE_HEIGHT = 1
 NODE_PADDING = 4
 ```
 
-内边距属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+内边距属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为4。<br>
 
@@ -112,7 +112,7 @@ NODE_PADDING = 4
 NODE_MARGIN = 7
 ```
 
-外边距属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+外边距属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为4。<br>
 
@@ -152,7 +152,7 @@ NODE_MARGIN = 7
 NODE_ALIGNMENT = 15
 ```
 
-设置组件内容在元素绘制区域内的对齐方式，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+设置组件内容在元素绘制区域内的对齐方式，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12
@@ -175,7 +175,7 @@ NODE_ALIGNMENT = 15
 NODE_BORDER_WIDTH = 17
 ```
 
-边框宽度属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+边框宽度属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为4。<br>
 
@@ -214,7 +214,7 @@ NODE_BORDER_WIDTH = 17
 NODE_BORDER_RADIUS = 18
 ```
 
-边框圆角属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+边框圆角属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为4。<br>
 
@@ -254,7 +254,7 @@ NODE_BORDER_RADIUS = 18
 NODE_BORDER_COLOR = 19
 ```
 
-边框颜色属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+边框颜色属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为4。<br>
 
@@ -294,7 +294,7 @@ NODE_BORDER_COLOR = 19
 NODE_BORDER_STYLE = 20
 ```
 
-边框线条样式属性，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+边框线条样式属性，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为4。<br>
 
@@ -334,7 +334,7 @@ NODE_BORDER_STYLE = 20
 NODE_POSITION = 27
 ```
 
-元素左上角相对于父容器左上角偏移位置，支持属性设置（通过[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
+元素左上角相对于父容器左上角偏移位置，支持属性设置（通过[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)）、属性重置（通过[resetAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#resetattribute)）和属性获取（通过[getAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)）接口。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)中size为无效值，实际返回的value数组长度恒为2。<br>
 

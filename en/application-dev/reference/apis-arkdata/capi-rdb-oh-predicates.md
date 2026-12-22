@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=035babdf3f51289660d863f607a1da5734433fd5 translatedAt=2026-09-04T03:02:53.276Z pushedAt=2026-09-09T09:11:03.674Z -->
+<!-- md-trans-meta sourceCommit=11e8b44c3c723edcb84a6d3f9752e72c01755a10 translatedAt=2026-12-15T12:37:55.432Z pushedAt=2026-12-16T07:52:36.455Z nl=1 -->
 
 ```c
-typedef struct {...} OH_Predicates
+typedef struct OH_Predicates {...} OH_Predicates
 ```
 
 ## Overview
@@ -85,6 +85,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### notEqualTo()
 
 ```c
@@ -111,6 +117,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### beginWrap()
 
 ```c
@@ -134,6 +146,10 @@ Pointer to the function used to add a left parenthesis to the predicates.<br>Thi
 | Type           | Description                  |
 | --------------- | ---------------------- |
 | OH_Predicates * | Predicates with a left parenthesis.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 ### endWrap()
 
@@ -159,6 +175,10 @@ Pointer to the function used to add a right parenthesis to the predicates.<br>Th
 | --------------- | ---------------------- |
 | OH_Predicates * | Predicates with a right parenthesis.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
 ### orOperate()
 
 ```c
@@ -183,6 +203,10 @@ Pointer to the function used to add the OR operator to the predicates.<br>This m
 | --------------- | ---------------------- |
 | OH_Predicates * | Predicates with the OR condition.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
 ### andOperate()
 
 ```c
@@ -206,6 +230,10 @@ Pointer to the function used to add the AND operator to the predicates.<br>This 
 | Type           | Description                  |
 | --------------- | ---------------------- |
 | OH_Predicates * | Predicates with the AND condition.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 ### isNull()
 
@@ -232,6 +260,10 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
 ### isNotNull()
 
 ```c
@@ -256,6 +288,10 @@ Pointer to the function used to create a predicates object to search for the fie
 | Type           | Description                      |
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 ### like()
 
@@ -282,6 +318,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | Type           | Description                      |
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 
 ### between()
@@ -310,6 +352,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### notBetween()
 
 ```c
@@ -335,6 +383,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | Type           | Description                      |
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 ### greaterThan()
 
@@ -362,6 +416,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### lessThan()
 
 ```c
@@ -387,6 +447,12 @@ Pointer to the function used to create a predicates object to search for the rec
 | Type           | Description                      |
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 ### greaterThanOrEqualTo()
 
@@ -414,6 +480,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### lessThanOrEqualTo()
 
 ```c
@@ -439,6 +511,12 @@ Pointer to the function used to create a predicates object to search for the rec
 | Type           | Description                      |
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 ### orderBy()
 
@@ -466,6 +544,12 @@ Pointer to the function used to create a predicates object to sort the values in
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_OrderType](capi-oh-predicates-h.md#oh_ordertype)
+
 ### distinct()
 
 ```c
@@ -489,6 +573,10 @@ Pointer to the function used to create a predicates object to filter out duplica
 | Type           | Description                          |
 | --------------- | ------------------------------ |
 | OH_Predicates * | Predicates that can filter out duplicate records.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 ### limit()
 
@@ -515,6 +603,10 @@ Pointer to the function used to create a predicates object to specify the maximu
 | --------------- | ------------------------------------ |
 | OH_Predicates * | Predicates that specify the maximum number of records.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
 ### offset()
 
 ```c
@@ -539,6 +631,10 @@ Pointer to the function used to create a predicates object to specify the start 
 | Type           | Description                                |
 | --------------- | ------------------------------------ |
 | OH_Predicates * | Predicates that specify the start position of the returned result.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 ### groupBy()
 
@@ -566,6 +662,10 @@ Pointer to the function used to create a predicates object to group the results 
 | --------------- | ---------------------- |
 | OH_Predicates * | Predicates that group rows with the same value.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
 ### in()
 
 ```c
@@ -591,6 +691,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | Type           | Description                      |
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 ### notIn()
 
@@ -618,6 +724,12 @@ Pointer to the function used to create a predicates object to search for the fie
 | --------------- | -------------------------- |
 | OH_Predicates * | Predicates that match the specified field.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
 ### clear()
 
 ```c
@@ -642,6 +754,10 @@ Pointer to the function used to clear a predicates instance.
 | --------------- | ------------------ |
 | OH_Predicates * | Cleared predicates.|
 
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
 ### destroy()
 
 ```c
@@ -665,6 +781,10 @@ Pointer to the function used to destroy an **OH_Predicates** object and reclaim 
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 
 

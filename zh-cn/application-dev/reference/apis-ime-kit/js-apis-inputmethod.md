@@ -27,13 +27,13 @@
 1. 通过`inputMethod.getController()`获取客户端控制器实例`InputMethodController`。
 2. 通过`InputMethodController.attach()`绑定输入法（对于自绘控件场景），或依赖系统原生编辑框自动绑定。
 3. 通过`InputMethodController.showTextInput()`拉起软键盘，进入文本编辑状态。
-4. 在编辑过程中，通过`updateCursor`、`changeSelection`、`updateAttribute`等接口向输入法同步编辑框状态。
+4. 在编辑过程中，通过[updateCursor()](#updatecursor10)、[changeSelection()](#changeselection10)、[updateAttribute()](#updateattribute10)等接口向输入法同步编辑框状态。
 5. 通过`InputMethodController.hideTextInput()`隐藏软键盘，退出编辑状态。
 6. 通过`InputMethodController.detach()`解除与输入法的绑定。
 
 配对约束：
-- `attach`与`detach`必须配对使用，未detach而直接退出可能导致资源泄漏。
-- `showTextInput`与`hideTextInput`必须配对使用，避免输入法状态不一致。
+- [attach()](#attach10)与[detach()](#detach10)必须配对使用，未[detach()](#detach10)而直接退出可能导致资源泄漏。
+- [showTextInput()](#showtextinput10)与[hideTextInput()](#hidetextinput10)必须配对使用，避免输入法状态不一致。
 
 本模块的核心开放能力由以下关键Interface承载：
 
@@ -101,7 +101,7 @@ inputMethod.switchInputMethod(targetProperty); // 切换到目标输入法
 ```
 > **说明：**
 >
-> 订阅输入法操作事件（如insertText、deleteLeft等）应在`attach`之前完成，避免事件遗漏。`attach`是编辑框应用使用输入法能力的前提，必须先绑定才能进行后续操作。
+> 订阅输入法操作事件（如insertText、deleteLeft等）应在[attach()](#attach10)之前完成，避免事件遗漏。[attach()](#attach10)是编辑框应用使用输入法能力的前提，必须先绑定才能进行后续操作。
 
 ## 导入模块
 
@@ -162,7 +162,7 @@ getController(): InputMethodController
 
 使用场景：当前台应用（如备忘录、聊天应用）需要控制输入法的显示/隐藏、绑定/解绑、同步编辑框信息时，必须先通过此接口获取InputMethodController实例。
 
-使用后效果：返回一个InputMethodController实例，后续可通过该实例调用attach、showTextInput、hideTextInput、detach等一系列接口与输入法交互。
+使用后效果：返回一个InputMethodController实例，后续可通过该实例调用[attach()](#attach10)、[showTextInput()](#showtextinput10)、[hideTextInput()](#hidetextinput10)、[detach()](#detach10)等一系列接口与输入法交互。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -254,7 +254,7 @@ getSetting(): InputMethodSetting
 
 使用场景：当应用需要查询已安装/已激活输入法列表、订阅输入法切换事件、或显示输入法选择对话框时，必须先通过此接口获取InputMethodSetting实例。
 
-使用后效果：返回一个InputMethodSetting实例，后续可通过该实例调用getInputMethods、listInputMethodSubtype、on('imeChange')等接口。
+使用后效果：返回一个InputMethodSetting实例，后续可通过该实例调用[getInputMethods()](#getinputmethods9)、[listInputMethodSubtype()](#listinputmethodsubtype9)、on('imeChange')等接口。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -708,7 +708,7 @@ getInputMethodController(): InputMethodController
 
 > **说明：** 
 >
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[getController](#inputmethodgetcontroller9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[getController()](#inputmethodgetcontroller9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -732,7 +732,7 @@ getInputMethodSetting(): InputMethodSetting
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[getSetting](#inputmethodgetsetting9)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[getSetting()](#inputmethodgetsetting9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -760,7 +760,7 @@ setSimpleKeyboardEnabled(enable: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| enable | boolean | 是 | 简单键盘是否使能标志，true标识简单键盘使能，false标识简单键盘去使能。<br/> 原生编辑框组件在下一次点击获焦时生效；自绘控件在下一次调用[attach](#attach10)绑定输入法时生效。 |
+| enable | boolean | 是 | 简单键盘是否使能标志，true标识简单键盘使能，false标识简单键盘去使能。<br/> 原生编辑框组件在下一次点击获焦时生效；自绘控件在下一次调用[attach()](#attach10)绑定输入法时生效。 |
 
 **示例：**
 
@@ -834,7 +834,7 @@ injectText(text: string): Promise&lt;void&gt;
 
 向前台应用当前获焦的编辑框插入文本。使用Promise异步回调。仅支持PC设备。
 
-需要在当前调用中同步取得请求发送结果时，请使用[injectTextSync](#inputmethodinjecttextsync)。
+需要在当前调用中同步取得请求发送结果时，请使用[injectTextSync()](#inputmethodinjecttextsync)。
 
 **起始版本：** 26.1.0
 
@@ -936,7 +936,7 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。使用Promise异步回调。仅支持PC设备。
 
-需要在当前调用中同步取得请求发送结果时，请使用[injectTextWithWindowIdSync](#inputmethodinjecttextwithwindowidsync)。
+需要在当前调用中同步取得请求发送结果时，请使用[injectTextWithWindowIdSync()](#inputmethodinjecttextwithwindowidsync)。
 
 > **说明：**
 >
@@ -954,7 +954,7 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID不合法时返回错误码401；窗口ID合法但窗口不存在时返回错误码12800030；窗口ID合法且存在但所在应用进程存在多个窗口时返回错误码12800031。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **返回值：**
@@ -969,14 +969,13 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息                             |
 | -------- | -------------------------------------- |
-| 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 801 | Capability not supported. |
-| 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
+| 201 | permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800016 | input method client is not editable. |
 | 12800030 | the specified window does not exist. |
-| 12800031 | the specified window does not support this operation. Possible cause: multiple windows exist in the same application process. |
+| 12800031 | the specified window does not support this operation. Possible cause: Multiple windows exist in the same application process. |
 
 **示例：**
 
@@ -1015,7 +1014,7 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。<br>窗口ID不合法时返回错误码401；窗口ID合法但窗口不存在时返回错误码12800030；窗口ID合法且存在但所在应用进程存在多个窗口时返回错误码12800031。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **错误码：**
@@ -1024,14 +1023,13 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 
 | 错误码ID | 错误信息                             |
 | -------- | -------------------------------------- |
-| 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 801 | Capability not supported. |
-| 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
+| 201 | permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800016 | input method client is not editable. |
 | 12800030 | the specified window does not exist. |
-| 12800031 | the specified window does not support this operation. Possible cause: multiple windows exist in the same application process. |
+| 12800031 | the specified window does not support this operation. Possible cause: Multiple windows exist in the same application process. |
 
 **示例：**
 
@@ -1151,9 +1149,9 @@ Enter键的功能类型。
 | -------- | -------- | -------- | -------- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | textInputType  | [TextInputType](#textinputtype10) | 否 | 否 | 文本输入类型。                                                                                                                                                                                                                   |
 | enterKeyType  | [EnterKeyType](#enterkeytype10) | 否 | 否 | Enter键功能类型。                                                                                                                                                                                                               |
-| placeholder<sup>20+</sup> | string | 否 | 是 | 编辑框设置的占位符信息。 <br/>- 编辑框设置占位符信息时，长度不超过255个字符（如果超出将会自动截断为255个字符），用于提示或引导用户输入临时性文本或符号。（例如：提示输入项为"必填"或"非必填"的输入结果反馈。）<br/>- 编辑框没有设置占位符信息时，默认为空字符串。<br/>- 该字段在调用[attach](#attach10)时提供给输入法应用。                                   |
-| abilityName<sup>20+</sup> | string | 否 | 是 | 编辑框设置的ability名称。<br/>- 编辑框设置ability名称时，长度不超过127个字符（如果超出将会自动截断为127个字符）。<br/>- 编辑框未设置ability名称时，默认为空字符串。<br/>- 该字段在调用绑定[attach](#attach10)时提供给输入法应用。                                                                        |
-| consumeKeyEvents | boolean | 否 | 是 | 编辑框是否具有完整处理字母、字符、功能等按键的能力。默认值为false。<br/>- 值为true，表示具备此能力。<br/>- 值为false，表示不具备此能力。<br/>- 该字段在调用[attach](#attach10) / [updateAttribute](#updateattribute10)时提供给输入法应用。  <br/>**起始版本：** 26.0.0<br/>**模型约束：** 该参数仅可在Stage模型下使用。 |
+| placeholder<sup>20+</sup> | string | 否 | 是 | 编辑框设置的占位符信息。 <br/>- 编辑框设置占位符信息时，长度不超过255个字符（如果超出将会自动截断为255个字符），用于提示或引导用户输入临时性文本或符号。（例如：提示输入项为"必填"或"非必填"的输入结果反馈。）<br/>- 编辑框没有设置占位符信息时，默认为空字符串。<br/>- 该字段在调用[attach()](#attach10)时提供给输入法应用。                                   |
+| abilityName<sup>20+</sup> | string | 否 | 是 | 编辑框设置的ability名称。<br/>- 编辑框设置ability名称时，长度不超过127个字符（如果超出将会自动截断为127个字符）。<br/>- 编辑框未设置ability名称时，默认为空字符串。<br/>- 该字段在调用绑定[attach()](#attach10)时提供给输入法应用。                                                                        |
+| consumeKeyEvents | boolean | 否 | 是 | 编辑框是否具有完整处理字母、字符、功能等按键的能力。默认值为false。<br/>- 值为true，表示具备此能力。<br/>- 值为false，表示不具备此能力。<br/>- 该字段在调用[attach()](#attach10) / [updateAttribute()](#updateattribute10)时提供给输入法应用。  <br/>**起始版本：** 26.0.0<br/>**模型约束：** 该参数仅可在Stage模型下使用。 |
 
 ## TextConfig<sup>10+</sup>
 
@@ -1304,11 +1302,11 @@ type SetPreviewTextWithStyleCallback = (text: string, range: Range, style: Previ
 
 > **说明：**
 >
-> 开发者可通过注册此对象来接收输入法应用发送的自定义通信数据，接收到自定义通信数据时会触发此对象中[onMessage](#onmessage15)回调函数。
+> 开发者可通过注册此对象来接收输入法应用发送的自定义通信数据，接收到自定义通信数据时会触发此对象中[onMessage()](#onmessage15)回调函数。
 >
-> 此对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated](#onterminated15)回调函数。
+> 此对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 若取消注册全局已注册的对象时，会触发被取消对象中[onTerminated](#onterminated15)回调函数。
+> 若取消注册全局已注册的对象时，会触发被取消对象中[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1357,9 +1355,9 @@ onTerminated(): void
 
 > **说明：**
 >
-> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用注册新的MessageHandler对象时，会触发上一个已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 当应用取消注册时，会触发当前已注册MessageHandler对象的OnTerminated回调函数。
+> 当应用取消注册时，会触发当前已注册MessageHandler对象的[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1421,20 +1419,20 @@ type SetPreviewTextCallback = (text: string, range: Range) => void
 
 ## InputMethodController
 
-下列API示例中都需使用[getController](#inputmethodgetcontroller9)获取到InputMethodController实例，再通过实例调用对应方法。
+下列API示例中都需使用[getController()](#inputmethodgetcontroller9)获取到InputMethodController实例，再通过实例调用对应方法。
 
 InputMethodController是输入法客户端控制器，面向前台应用提供与输入法交互的核心能力。通过`inputMethod.getController()`获取实例后，可进行以下操作：
 
-- 绑定管理：通过[attach](#attach10)建立与输入法的绑定，通过[detach](#detach10)解除绑定。attach和detach必须配对使用。
-- 键盘控制：通过[showTextInput](#showtextinput10)拉起软键盘进入编辑状态，通过[hideTextInput](#hidetextinput10)隐藏软键盘退出编辑状态。showTextInput和hideTextInput必须配对使用。
-- 编辑框状态同步：通过[updateCursor](#updatecursor10)、[changeSelection](#changeselection10)、[updateAttribute](#updateattribute10)等接口向输入法同步光标、选区、属性等编辑框状态信息。
+- 绑定管理：通过[attach()](#attach10)建立与输入法的绑定，通过[detach()](#detach10)解除绑定。[attach()](#attach10)和[detach()](#detach10)必须配对使用。
+- 键盘控制：通过[showTextInput()](#showtextinput10)拉起软键盘进入编辑状态，通过[hideTextInput()](#hidetextinput10)隐藏软键盘退出编辑状态。[showTextInput()](#showtextinput10)和[hideTextInput()](#hidetextinput10)必须配对使用。
+- 编辑框状态同步：通过[updateCursor()](#updatecursor10)、[changeSelection()](#changeselection10)、[updateAttribute()](#updateattribute10)等接口向输入法同步光标、选区、属性等编辑框状态信息。
 - 事件订阅：通过on('insertText')、on('deleteLeft')等接口订阅输入法应用发送的文本操作事件。
 
-典型调用序列：`getController()` → `attach()` → `showTextInput()`/`hideTextInput()` → `detach()`
+典型调用序列：[getController()](#inputmethodgetcontroller9) → [attach()](#attach10) → [showTextInput()](#showtextinput10)/[hideTextInput()](#hidetextinput10) → [detach()](#detach10)
 
 > **说明：**
 >
-> attach和detach必须配对使用，showTextInput和hideTextInput必须配对使用，否则可能导致资源泄漏或状态不一致。
+> [attach()](#attach10)和[detach()](#detach10)必须配对使用，[showTextInput()](#showtextinput10)和[hideTextInput()](#hidetextinput10)必须配对使用，否则可能导致资源泄漏或状态不一致。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1448,16 +1446,16 @@ attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback&lt
 
 使用场景：自绘控件（非系统原生编辑框）需要与输入法交互时，必须先调用此接口建立绑定。原生编辑框获焦时系统自动绑定，无需调用此接口。
 
-使用后效果：绑定成功后，自绘控件可调用showTextInput/hideTextInput控制键盘显隐、调用updateCursor/changeSelection同步编辑框状态、订阅输入法事件等。
+使用后效果：绑定成功后，自绘控件可调用[showTextInput()](#showtextinput10)/[hideTextInput()](#hidetextinput10)控制键盘显隐、调用[updateCursor()](#updatecursor10)/[changeSelection()](#changeselection10)同步编辑框状态、订阅输入法事件等。
 
 前提条件/前置操作：自绘控件所在窗口需处于获焦状态，否则绑定会失败。
 
-相关接口间的配合/制约关系：attach必须与detach配对使用。调用attach后才能调用showTextInput、hideTextInput、updateCursor等接口。
+相关接口间的配合/制约关系：[attach()](#attach10)必须与[detach()](#detach10)配对使用。调用[attach()](#attach10)后才能调用[showTextInput()](#showtextinput10)、[hideTextInput()](#hidetextinput10)、[updateCursor()](#updatecursor10)等接口。
 
 相似接口差异点及选取原则：
-- attach：不需要传入UIContext，适用于API version 10+的自绘控件绑定场景。
-- attachWithUIContext：需要传入UIContext，适用于API version 23+的Stage模型场景，支持更多绑定选项。
-- 选取原则：API version 23+的Stage模型应用优先使用attachWithUIContext，以获得更完整的绑定选项支持。
+- [attach()](#attach10)：不需要传入UIContext，适用于API version 10+的自绘控件绑定场景。
+- [attachWithUIContext()](#attachwithuicontext23)：需要传入UIContext，适用于API version 23+的Stage模型场景，支持更多绑定选项。
+- 选取原则：API version 23+的Stage模型应用优先使用[attachWithUIContext()](#attachwithuicontext23)，以获得更完整的绑定选项支持。
 
 > **说明：**
 >
@@ -1780,14 +1778,14 @@ showTextInput(callback: AsyncCallback&lt;void&gt;): void
 
 使用后效果：软键盘弹出，编辑框进入可输入的文本编辑状态。
 
-前提条件/前置操作：需先调用[attach](#attach10)完成绑定，否则会报12800009错误。
+前提条件/前置操作：需先调用[attach()](#attach10)完成绑定，否则会报12800009错误。
 
-相关接口间的配合/制约关系：showTextInput与hideTextInput必须配对使用。调用hideTextInput退出编辑状态后，需再次调用showTextInput才能重新进入编辑状态。
+相关接口间的配合/制约关系：[showTextInput()](#showtextinput10)与[hideTextInput()](#hidetextinput10)必须配对使用。调用[hideTextInput()](#hidetextinput10)退出编辑状态后，需再次调用[showTextInput()](#showtextinput10)才能重新进入编辑状态。
 
 相似接口差异点及选取原则：
-- showTextInput：面向自绘控件，需先attach绑定后调用。适用于自绘控件场景，是标准的键盘显示方式。
-- showSoftKeyboard：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY。适用于系统应用需要强制显示键盘的场景。
-- 选取原则：自绘控件优先使用showTextInput；系统应用且有特殊需求时使用showSoftKeyboard。
+- [showTextInput()](#showtextinput10)：面向自绘控件，需先[attach()](#attach10)绑定后调用。适用于自绘控件场景，是标准的键盘显示方式。
+- [showSoftKeyboard()](#showsoftkeyboard9)：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY。适用于系统应用需要强制显示键盘的场景。
+- 选取原则：自绘控件优先使用[showTextInput()](#showtextinput10)；系统应用且有特殊需求时使用[showSoftKeyboard()](#showsoftkeyboard9)。
 
 > **说明：**
 >
@@ -1923,22 +1921,22 @@ hideTextInput(callback: AsyncCallback&lt;void&gt;): void
 
 使用场景：自绘控件不再需要输入时调用，如用户点击了编辑框外的区域、切换到其他页面等。
 
-使用后效果：软键盘被隐藏，编辑框退出编辑状态。调用此接口不会解除与输入法的绑定，再次调用showTextInput可重新进入编辑状态。
+使用后效果：软键盘被隐藏，编辑框退出编辑状态。调用此接口不会解除与输入法的绑定，再次调用[showTextInput()](#showtextinput10)可重新进入编辑状态。
 
-前提条件/前置操作：需先调用[attach](#attach10)完成绑定，且已调用showTextInput进入编辑状态。
+前提条件/前置操作：需先调用[attach()](#attach10)完成绑定，且已调用[showTextInput()](#showtextinput10)进入编辑状态。
 
-相关接口间的配合/制约关系：hideTextInput与showTextInput必须配对使用。hideTextInput后如需再次输入，必须先调用showTextInput重新进入编辑状态，不能直接调用其他编辑操作。
+相关接口间的配合/制约关系：[hideTextInput()](#hidetextinput10)与[showTextInput()](#showtextinput10)必须配对使用。[hideTextInput()](#hidetextinput10)后如需再次输入，必须先调用[showTextInput()](#showtextinput10)重新进入编辑状态，不能直接调用其他编辑操作。
 
 相似接口差异点及选取原则：
-- hideTextInput：面向自绘控件，退出编辑状态但不解除绑定，可再次showTextInput重新进入。适用于自绘控件需要暂时隐藏键盘的场景。
-- hideSoftKeyboard：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY。仅隐藏键盘，不改变编辑状态。
-- 选取原则：自绘控件优先使用hideTextInput；系统应用且有特殊需求时使用hideSoftKeyboard。
+- [hideTextInput()](#hidetextinput10)：面向自绘控件，退出编辑状态但不解除绑定，可再次[showTextInput()](#showtextinput10)重新进入。适用于自绘控件需要暂时隐藏键盘的场景。
+- [hideSoftKeyboard()](#hidesoftkeyboard9)：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY。仅隐藏键盘，不改变编辑状态。
+- 选取原则：自绘控件优先使用[hideTextInput()](#hidetextinput10)；系统应用且有特殊需求时使用[hideSoftKeyboard()](#hidesoftkeyboard9)。
 
 > **说明：**
 >
 > 调用接口时，若软键盘处于显示状态，调用接口后软键盘会被隐藏。
 >
-> 调用该接口不会解除与输入法的绑定，再次调用[showTextInput](#showtextinput10)时，可重新进入文本编辑状态。
+> 调用该接口不会解除与输入法的绑定，再次调用[showTextInput()](#showtextinput10)时，可重新进入文本编辑状态。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -1982,7 +1980,7 @@ hideTextInput(): Promise&lt;void&gt;
 >
 > 调用接口时，若软键盘处于显示状态，调用接口后软键盘会被隐藏。
 >
-> 调用该接口不会解除与输入法的绑定，再次调用[showTextInput](#showtextinput10)时，可重新进入文本编辑状态。
+> 调用该接口不会解除与输入法的绑定，再次调用[showTextInput()](#showtextinput10)时，可重新进入文本编辑状态。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2024,9 +2022,9 @@ detach(callback: AsyncCallback&lt;void&gt;): void
 
 使用场景：自绘控件不再需要与输入法交互时调用（如页面切换、编辑框被销毁等）。
 
-使用后效果：解除绑定后，不能再调用showTextInput、hideTextInput、updateCursor等需要绑定状态的接口。输入法软键盘将被隐藏。
+使用后效果：解除绑定后，不能再调用[showTextInput()](#showtextinput10)、[hideTextInput()](#hidetextinput10)、[updateCursor()](#updatecursor10)等需要绑定状态的接口。输入法软键盘将被隐藏。
 
-相关接口间的配合/制约关系：detach必须与attach配对使用。建议在hideTextInput之后调用detach，完整流程为：attach → showTextInput → hideTextInput → detach。
+相关接口间的配合/制约关系：[detach()](#detach10)必须与[attach()](#attach10)配对使用。建议在[hideTextInput()](#hidetextinput10)之后调用[detach()](#detach10)，完整流程为：[attach()](#attach10) → [showTextInput()](#showtextinput10) → [hideTextInput()](#hidetextinput10) → [detach()](#detach10)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2071,7 +2069,7 @@ detach(): Promise&lt;void&gt;
 
 使用后效果：解除绑定后，不能再调用需要绑定状态的接口。输入法软键盘将被隐藏。
 
-相关接口间的配合/制约关系：detach必须与attach配对使用。
+相关接口间的配合/制约关系：[detach()](#detach10)必须与[attach()](#attach10)配对使用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2507,7 +2505,7 @@ stopInputSession(callback: AsyncCallback&lt;boolean&gt;): void
 
 前提条件/前置操作：编辑框与输入法绑定时才能调用，即点击编辑控件后。
 
-相关接口间的配合/制约关系：stopInputSession会隐藏软键盘并结束输入会话。如果使用自绘控件的attach/showTextInput/hideTextInput/detach流程，建议使用hideTextInput而非stopInputSession。
+相关接口间的配合/制约关系：[stopInputSession()](#stopinputsession9)会隐藏软键盘并结束输入会话。如果使用自绘控件的[attach()](#attach10)/[showTextInput()](#showtextinput10)/[hideTextInput()](#hidetextinput10)/[detach()](#detach10)流程，建议使用[hideTextInput()](#hidetextinput10)而非[stopInputSession()](#stopinputsession9)。
 
 > **说明：**
 >
@@ -2606,9 +2604,9 @@ showSoftKeyboard(callback: AsyncCallback&lt;void&gt;): void
 前提条件/前置操作：编辑框与输入法绑定时才能调用。
 
 相似接口差异点及选取原则：
-- showSoftKeyboard：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY，仅显示键盘不改变编辑状态。
-- showTextInput：面向自绘控件，需先attach绑定，拉起键盘并进入编辑状态。
-- 选取原则：自绘控件使用showTextInput；系统应用且有权限时使用showSoftKeyboard。
+- [showSoftKeyboard()](#showsoftkeyboard9)：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY，仅显示键盘不改变编辑状态。
+- [showTextInput()](#showtextinput10)：面向自绘控件，需先[attach()](#attach10)绑定，拉起键盘并进入编辑状态。
+- 选取原则：自绘控件使用[showTextInput()](#showtextinput10)；系统应用且有权限时使用[showSoftKeyboard()](#showsoftkeyboard9)。
 
 > **说明：**
 >
@@ -2705,9 +2703,9 @@ hideSoftKeyboard(callback: AsyncCallback&lt;void&gt;): void
 前提条件/前置操作：编辑框与输入法绑定时才能调用。
 
 相似接口差异点及选取原则：
-- hideSoftKeyboard：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY，仅隐藏键盘不退出编辑状态。
-- hideTextInput：面向自绘控件，隐藏键盘并退出编辑状态，可再次showTextInput重新进入。
-- 选取原则：自绘控件使用hideTextInput；系统应用且有权限时使用hideSoftKeyboard。
+- [hideSoftKeyboard()](#hidesoftkeyboard9)：面向系统应用，需权限ohos.permission.CONNECT_IME_ABILITY，仅隐藏键盘不退出编辑状态。
+- [hideTextInput()](#hidetextinput10)：面向自绘控件，隐藏键盘并退出编辑状态，可再次[showTextInput()](#showtextinput10)重新进入。
+- 选取原则：自绘控件使用[hideTextInput()](#hidetextinput10)；系统应用且有权限时使用[hideSoftKeyboard()](#hidesoftkeyboard9)。
 
 > **说明：**
 >
@@ -2852,9 +2850,9 @@ recvMessage(msgHandler?: MessageHandler): void
 
 > **说明：**
 >
-> [MessageHandler](#messagehandler15)对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated](#onterminated15)回调函数。
+> [MessageHandler](#messagehandler15)对象全局唯一，多次注册仅保留最后一次注册的对象及有效性，并触发上一个已注册对象的[onTerminated()](#onterminated15)回调函数。
 >
-> 未填写参数，则取消全局已注册的[MessageHandler](#messagehandler15)，并触发被取消注册对象中[onTerminated](#onterminated15)回调函数。
+> 未填写参数，则取消全局已注册的[MessageHandler](#messagehandler15)，并触发被取消注册对象中[onTerminated()](#onterminated15)回调函数。
 
 **系统能力：**  SystemCapability.MiscServices.InputMethodFramework
 
@@ -2862,7 +2860,7 @@ recvMessage(msgHandler?: MessageHandler): void
 
 | 参数名     | 类型                                | 必填 | 说明                                                         |
 | ---------- | ----------------------------------- | ---- | ------------------------------------------------------------ |
-| msgHandler | [MessageHandler](#messagehandler15) | 否   | 该对象通过[onMessage](#onmessage15)接收来自输入法应用所发送的自定义通信数据，并通过[onTerminated](#onterminated15)接收终止此对象订阅的消息。<br>若不填写此参数，则取消全局已注册的[MessageHandler](#messagehandler15)对象，同时触发其[onTerminated](#onterminated15)回调函数。 |
+| msgHandler | [MessageHandler](#messagehandler15) | 否   | 该对象通过[onMessage()](#onmessage15)接收来自输入法应用所发送的自定义通信数据，并通过[onTerminated()](#onterminated15)接收终止此对象订阅的消息。<br>若不填写此参数，则取消全局已注册的[MessageHandler](#messagehandler15)对象，同时触发其[onTerminated()](#onterminated15)回调函数。 |
 
 **错误码：**
 
@@ -2901,7 +2899,7 @@ stopInput(callback: AsyncCallback&lt;boolean&gt;): void
 > 
 > 该接口需要编辑框与输入法绑定时才能调用，即点击编辑控件后，才可调用该接口结束输入会话。
 > 
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[stopInputSession](#stopinputsession9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[stopInputSession()](#stopinputsession9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2939,7 +2937,7 @@ stopInput(): Promise&lt;boolean&gt;
 > 
 > 该接口需要编辑框与输入法绑定时才能调用，即点击编辑控件后，才可调用该接口结束输入会话。
 > 
-> 从API version 6开始支持，从API version 9开始废弃，建议使用[stopInputSession](#stopinputsession9)替代。
+> 从API version 6开始支持，从API version 9开始废弃，建议使用[stopInputSession()](#stopinputsession9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3717,7 +3715,7 @@ inputMethodController.off('getTextIndexAtCursor');
 
 onSetPreviewTextWithStyle(callback: SetPreviewTextWithStyleCallback): void
 
-订阅输入法设置带样式预上屏文本的事件。需在调用[attach](#attach10)前订阅，并和[on('finishTextPreview')](#onfinishtextpreview17)一起订阅。收到回调后，自绘编辑框负责根据文本、范围和样式更新内容并绘制下划线；仅记录回调不会产生可见样式。如果同时订阅了[on('setPreviewText')](#onsetpreviewtext17)，两种回调都会触发，请注意不要重复处理预上屏文本内容。
+订阅输入法设置带样式预上屏文本的事件。需在调用[attach()](#attach10)前订阅，并和[on('finishTextPreview')](#onfinishtextpreview17)一起订阅。收到回调后，自绘编辑框负责根据文本、范围和样式更新内容并绘制下划线；仅记录回调不会产生可见样式。如果同时订阅了[on('setPreviewText')](#onsetpreviewtext17)，两种回调都会触发，请注意不要重复处理预上屏文本内容。
 
 原有文本编辑及结束预上屏的处理仍须保留。
 
@@ -3791,7 +3789,7 @@ on(type: 'setPreviewText', callback: SetPreviewTextCallback): void
 
 > **说明：**
 > 
-> 使用预览文本功能，需在调用[attach](#attach10)前订阅此事件，并和[on('finishTextPreview')](#onfinishtextpreview17)一起订阅。
+> 使用预览文本功能，需在调用[attach()](#attach10)前订阅此事件，并和[on('finishTextPreview')](#onfinishtextpreview17)一起订阅。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3881,7 +3879,7 @@ on(type: 'finishTextPreview', callback: Callback&lt;void&gt;): void
 
 > **说明：**
 > 
-> 使用预览文本功能，需在调用[attach](#attach10)前订阅此事件，并和[on('setPreviewText')](#onsetpreviewtext17)一起订阅。
+> 使用预览文本功能，需在调用[attach()](#attach10)前订阅此事件，并和[on('setPreviewText')](#onsetpreviewtext17)一起订阅。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3970,13 +3968,13 @@ console.info(`All callbacks unsubscribed from finishTextPreview`);
 InputMethodSetting提供输入法配置与查询能力，面向前台应用提供以下功能：
 
 - 输入法变化订阅：通过[on('imeChange')](#onimechange9)订阅输入法及子类型变化事件，当用户切换输入法时收到通知。
-- 输入法列表查询：通过[getInputMethods](#getinputmethods9)查询已激活/未激活输入法列表，通过[getAllInputMethods](js-apis-inputmethod.md#getallinputmethods11)查询所有已安装输入法列表，通过[listInputMethodSubtype](#listinputmethodsubtype9)查询指定输入法的子类型列表。
-- 面板可见性查询：通过isPanelShown查询输入法面板是否显示。
-- 输入法选择对话框：通过showOptionalInputMethods显示输入法选择对话框（已废弃，建议使用InputMethodListDialog）。
+- 输入法列表查询：通过[getInputMethods()](#getinputmethods9)查询已激活/未激活输入法列表，通过[getAllInputMethods()](js-apis-inputmethod.md#getallinputmethods11)查询所有已安装输入法列表，通过[listInputMethodSubtype()](#listinputmethodsubtype9)查询指定输入法的子类型列表。
+- 面板可见性查询：通过isPanelShown()查询输入法面板是否显示。
+- 输入法选择对话框：通过[showOptionalInputMethods()](#showoptionalinputmethodsdeprecated)显示输入法选择对话框（已废弃，建议使用[InputMethodListDialog](js-apis-inputmethodlist.md#inputmethodlistdialog)）。
 
-需通过[getSetting](#inputmethodgetsetting9)获取InputMethodSetting实例后使用。
+需通过[getSetting()](#inputmethodgetsetting9)获取InputMethodSetting实例后使用。
 
-下列API均需使用[getSetting](#inputmethodgetsetting9)获取到InputMethodSetting实例后，通过实例调用。
+下列API均需使用[getSetting()](#inputmethodgetsetting9)获取到InputMethodSetting实例后，通过实例调用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4558,7 +4556,7 @@ listInputMethod(callback: AsyncCallback&lt;Array&lt;InputMethodProperty&gt;&gt;)
 
 > **说明：** 
 >
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[getInputMethods](#getinputmethods9)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[getInputMethods()](#getinputmethods9)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4590,7 +4588,7 @@ listInputMethod(): Promise&lt;Array&lt;InputMethodProperty&gt;&gt;
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[getInputMethods](#getinputmethods9-1)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[getInputMethods()](#getinputmethods9-1)替代。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4711,7 +4709,7 @@ inputMethod.getSetting().getInputMethodState().then((status: inputMethod.Enabled
 
 ## InputCapabilityType
 
-系统输入能力类型。用于[requestSystemInputCapability](#requestsysteminputcapability)指定请求的系统输入能力类型。
+系统输入能力类型。用于[requestSystemInputCapability()](#requestsysteminputcapability)指定请求的系统输入能力类型。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 

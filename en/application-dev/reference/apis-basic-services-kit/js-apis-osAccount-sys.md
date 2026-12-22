@@ -6,6 +6,7 @@
 <!--Designer: @JiDong-CS1-->
 <!--Tester: @pan9f-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=7f096dadfcfc5734e5239584f64ab1edb9230a35 translatedAt=2026-12-15T03:07:13.448Z pushedAt=2026-12-16T09:22:08.997Z nl=1 -->
 
 The **osAccount** module provides basic capabilities for managing OS accounts, including adding, deleting, querying, setting, subscribing to, and enabling an OS account.
 
@@ -47,15 +48,15 @@ Activates an OS account. This API uses an asynchronous callback to return the re
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
 | 12300008 | Restricted Account. |
-| 12300010 | Service busy. Possible causes: The target account is being operated. |
-| 12300016 | The number of logged in accounts reaches the upper limit. |
+| 12300009 | Account has been activated. <br>Applicable versions: 7-11 |
+| 12300010 | Service busy. Possible causes: The target account is being operated. <br>Applicable versions: 12+ |
+| 12300016 | The number of logged in accounts reaches the upper limit. <br>Applicable versions: 12+ |
 
 **Example**
 
@@ -108,15 +109,15 @@ Activates an OS account. This API uses a promise to return the result.
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
 | 12300008 | Restricted Account. |
-| 12300010 | Service busy. Possible causes: The target account is being operated. |
-| 12300016 | The number of logged in accounts reaches the upper limit. |
+| 12300009 | Account has been activated. <br>Applicable versions: 7-11 |
+| 12300010 | Service busy. Possible causes: The target account is being operated. <br>Applicable versions: 12+|
+| 12300016 | The number of logged in accounts reaches the upper limit. <br>Applicable versions: 12+|
 
 **Example**
 
@@ -172,9 +173,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 | 12300008 | Restricted Account. |
@@ -233,9 +234,8 @@ Deactivates an OS account. This API uses a promise to return the result.
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 | 12300008 | Restricted Account. |
@@ -290,9 +290,8 @@ Checks whether an OS account is activated. This API uses a promise to return the
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 
@@ -346,9 +345,8 @@ Checks whether a constraint is enabled for an OS account. This API uses a promis
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 
@@ -402,9 +400,8 @@ Checks whether an OS account has been unlocked. This API uses a promise to retur
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 
@@ -450,9 +447,9 @@ Removes an OS account. This API uses an asynchronous callback to return the resu
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted.<br>Applicable versions: 24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -511,9 +508,9 @@ Removes an OS account. This API uses a promise to return the result.
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted.<br>Applicable versions: 24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -573,8 +570,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or options.    |
@@ -626,16 +623,15 @@ Sets or removes constraints for an OS account. This API uses an asynchronous cal
 | ----------- | ------------------------- | ---- | ----------------------------------------------- |
 | localId     | number                    | Yes  | ID of the target OS account.              |
 | constraints | Array&lt;string&gt;       | Yes  | [Constraints](appendix-osAccount-constraints.md) to set or remove.       |
-| enable      | boolean                   | Yes  | Set or remove constraints. The value **true** means to set constraints, and **false** means to remove constraints.                         |
+| enable      | boolean                   | Yes   | Whether to enable (**true**) or disable (**false**).                          |
 | callback    | AsyncCallback&lt;void&gt; | Yes  | Callback used to return the result. If the operation is successful, **err** is **null**. Otherwise, **err** is an error object.|
 
 **Error codes**
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or constraints. |
 | 12300003 | Account not found. |
@@ -683,7 +679,7 @@ Sets or removes constraints for an OS account. This API uses a promise to return
 | ----------- | ------------------- | ---- | -------------------------------------------- |
 | localId     | number              | Yes  | ID of the target OS account.          |
 | constraints | Array&lt;string&gt; | Yes  | [Constraints](appendix-osAccount-constraints.md) to set or remove.   |
-| enable      | boolean             | Yes  | Set or remove constraints. The value **true** means to set constraints, and **false** means to remove constraints.                    |
+| enable      | boolean             | Yes   | Whether to enable (**true**) or disable (**false**).                     |
 
 **Return value**
 
@@ -695,9 +691,8 @@ Sets or removes constraints for an OS account. This API uses a promise to return
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or constraints.    |
 | 12300003 | Account not found. |
@@ -748,9 +743,8 @@ Sets the name of an OS account. This API uses an asynchronous callback to return
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or localName. |
 | 12300003 | Account not found. |
@@ -809,9 +803,8 @@ Sets the name of an OS account. This API uses a promise to return the result.
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or localName.    |
 | 12300003 | Account not found. |
@@ -871,8 +864,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                                                    |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied.                                           |
-| 202      | Not system application.                                      |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                                           |
+| 202      | Permission verification failed. A non-system application calls a system API.                                      |
 | 204      | Access denied due to user access control policy. Possible causes: 1. The operation is restricted by the OS-account constraint. 2. The required privilege for the operation has not been granted. |
 | 12300001 | The system service works abnormally.                         |
 | 12300002 | Invalid type or options.                                     |
@@ -924,8 +917,7 @@ Queries the maximum number of OS accounts that can be created. This API uses an 
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -968,7 +960,7 @@ Queries the maximum number of OS accounts that can be created. This API uses a p
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1009,7 +1001,7 @@ Queries the maximum number of OS accounts allowed to log in to the system. This 
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1058,9 +1050,8 @@ Obtains all the enabled constraints of an OS account. This API uses a promise to
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 
@@ -1107,9 +1098,8 @@ Queries information about all the OS accounts created. This API uses an asynchro
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1154,8 +1144,8 @@ Queries information about all the OS accounts created. This API uses a promise t
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1200,16 +1190,16 @@ Creates an OS account. This API uses an asynchronous callback to return the resu
 
 | ID | Error Message                  |
 | -------- | ------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. <br>Applicable versions: 24+|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localName or type. |
-| 12300004 | Local name already exists. |
+| 12300004 | Local name already exists.<br>Applicable versions: 12+ |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>Applicable versions: 24+|
 
 **Example**
 
@@ -1262,17 +1252,18 @@ Creates an OS account. This API uses a promise to return the result.
 
 | ID | Error Message                  |
 | -------- | ------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. <br>Applicable versions: 24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localName, type or options. |
-| 12300004 | Local name already exists. |
+| 12300004 | Local name already exists. <br>Applicable versions: 12+ |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300015 | The short name already exists. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300015 | The short name already exists. <br>Applicable versions: 12+ |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>Applicable versions: 24+|
+| 12300024 | The specified OS account ID already exists. Suggested solutions: Use a different ID, or remove the existing OS account with the same ID and try again.<br>Applicable versions: 26.1.0+ |
 
 **Example**
 
@@ -1322,17 +1313,17 @@ Creates an OS account and associates it with the specified domain account. This 
 
 | ID| Error Message                    |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. <br>Applicable versions: 24+ |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.<br>Applicable versions: 12+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type or domainInfo. |
 | 12300004 | Account already exists. |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>Applicable versions: 24+ |
 
 **Example**
 
@@ -1387,18 +1378,19 @@ Creates an OS account and associates it with the specified domain account. This 
 
 | ID| Error Message                    |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 204 | Access denied due to user access control policy. Possible causes: <br>1. The operation is restricted by the OS-account constraint. <br>2. The required privilege for the operation has not been granted. <br>Applicable versions: 24+ |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.<br>Applicable versions: 12+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type, domainInfo or options. |
 | 12300004 | Account already exists. |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300015 | The short name already exists. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300015 | The short name already exists. <br>Applicable versions: 12+ |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>Applicable versions: 24+ |
+| 12300024 | The specified OS account ID already exists. Suggested solutions: Use a different ID, or remove the existing OS account with the same ID and try again.<br>Applicable versions: 26.1.0+ |
 
 **Example**
 
@@ -1446,8 +1438,8 @@ Obtains information about the OS account to which the current process belongs. T
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1491,9 +1483,8 @@ Queries information about the OS account of the given ID. This API uses an async
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1549,9 +1540,8 @@ Queries information about the OS account of the given ID. This API uses a promis
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId. |
 | 12300003 | Account not found. |
@@ -1600,9 +1590,8 @@ Obtains the profile photo of an OS account. This API uses an asynchronous callba
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1658,9 +1647,8 @@ Obtains the profile photo of an OS account. This API uses a promise to return th
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1710,9 +1698,8 @@ Sets a profile photo for an OS account. This API uses an asynchronous callback t
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or photo.    |
 | 12300003 | Account not found. |
@@ -1774,9 +1761,8 @@ Sets a profile photo for an OS account. This API uses a promise to return the re
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or photo.    |
 | 12300003 | Account not found. |
@@ -1831,9 +1817,8 @@ Subscribes to the OS account activation states, including the states of the acco
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type or name. |
 
@@ -1880,9 +1865,8 @@ Unsubscribes from the OS account activation states, including the states of the 
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type or name. |
 
@@ -1930,8 +1914,8 @@ The ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS permission is supported since
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type. |
 
@@ -1979,8 +1963,8 @@ The ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS permission is supported since
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type. |
 
@@ -2023,8 +2007,8 @@ The ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS permission is supported since
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type. |
 
@@ -2072,8 +2056,8 @@ The ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS permission is supported since
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type. |
 
@@ -2114,7 +2098,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | One or more constraints are invalid. |
 
@@ -2158,7 +2142,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -2208,8 +2192,7 @@ Obtains the bundle ID based on the specified UID. This API uses an asynchronous 
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid uid. |
 
@@ -2261,8 +2244,7 @@ Obtains the bundle ID based on the specified UID. This API uses a promise to ret
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid uid. |
 
@@ -2311,8 +2293,7 @@ Obtains the bundle ID based on the specified UID. The API returns the result syn
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300002 | Invalid uid. |
 
 **Example**
@@ -2353,9 +2334,8 @@ Checks whether the current process belongs to the main OS account. This API uses
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -2400,8 +2380,8 @@ Checks whether the current process belongs to the main OS account. This API uses
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -2452,8 +2432,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300017 | The foreground OS account is not found. |
 
@@ -2506,8 +2486,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300017 | The foreground OS account is not found. |
 
@@ -2554,9 +2534,8 @@ Obtains the constraint source information of an OS account. This API uses an asy
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid name or constraint. |
 | 12300003 | Account not found. |
@@ -2611,9 +2590,8 @@ Obtains the constraint source information of an OS account. This API uses a prom
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid name or constraint. |
 | 12300003 | Account not found. |
@@ -2665,9 +2643,8 @@ Obtains the type of a specified OS account. This API uses a promise to return th
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 
@@ -2721,9 +2698,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domain account information. |
 | 12300003 | The OS account not found. |
@@ -2777,7 +2754,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API. | Applicable versions: 7-11 |
 
 **Example**
 
@@ -2828,8 +2805,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | --- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid privilege or options. |
 
@@ -2887,7 +2864,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | --- |
-| 202 | Not system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid privilege. |
 
@@ -2942,7 +2919,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | --- |
-| 202 | Not system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid privilege. |
 
@@ -2981,8 +2958,8 @@ Defines the options for acquiring the authorization.
 | --- | --- | --- | --- | --- |
 | challenge | Uint8Array | No| Yes| Random challenge value, which prevents replay attacks. The value contains a maximum of 32 bytes. The default value is **undefined**.|
 | isReuseNeeded | boolean | No| Yes| Whether to reuse the previous authorization. The default value is **true**.<br>If the value is **true** and the authorization result is valid, the result will be reused. Otherwise, a new authorization will be executed.|
-| isInteractionAllowed | boolean | No| Yes| Whether user interaction is allowed. The default value is **true**.<br>If the value is **true**, the authorization dialog box can be displayed in the interaction context. If the value is **false**, the authorization dialog box cannot be displayed.<br>Note: This option is valid only when the caller is in the foreground. If the caller is in the background, user interaction is not allowed.|
-| interactionContext | Context | No| Yes| User interaction context configuration. The default value is **undefined**.<br>- If no context is specified, the authorization dialog box is displayed in modal system mode.<br>- If [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) or [UIExtensionContext](../apis-ability-kit/js-apis-inner-application-uiExtensionContext.md) is specified, the authorization dialog box is displayed in modal application mode.<br> - If no valid context is provided, the authorization dialog box cannot be displayed.<br>Note: This parameter is valid only when **isInteractionAllowed** is set to **true**.|
+| isInteractionAllowed | boolean | No | Yes | Whether user interaction is allowed. The default value is **true**.<br>If the value is **true**, the authorization dialog box can be displayed in the interaction context. If the value is **false**, the authorization dialog box cannot be displayed.<br>**Note:** This option is valid only when the caller is in the foreground. If the caller is in the background, user interaction is not allowed. |
+| interactionContext | Context | No | Yes | User interaction context. The default value is **undefined**.<br>- If no context is specified, the authorization dialog box is displayed in modal system mode.<br>- If [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) or [UIExtensionContext](../apis-ability-kit/js-apis-inner-application-uiExtensionContext.md) is specified, the authorization dialog box is displayed in modal application mode.<br> - If no valid context is provided, the authorization dialog box cannot be displayed.<br>**Note:** This parameter is valid only when **isInteractionAllowed** is set to **true**. |
 ## AuthorizationResultCode<sup>24+</sup>
 
 Enumerates authorization result codes.
@@ -3045,7 +3022,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 
 **Example**
 
@@ -3090,7 +3067,7 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid event. |
 
@@ -3139,7 +3116,7 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 
 **Example**
@@ -3190,8 +3167,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300003 | The OS account not found. |
 | 12300008 | Restricted OS account. |
@@ -3254,8 +3231,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300010 | Service busy. Possible causes: The OS account or sub-profile is being operated. |
 | 12300401 | Sub-profile not found. |
@@ -3319,8 +3296,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300010 | Service busy. Possible causes: The OS account or sub-profile is being operated. |
 | 12300401 | Sub-profile not found. |
@@ -3375,7 +3352,7 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 202 | Not system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300401 | Sub-profile not found. |
 
@@ -3429,7 +3406,7 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 202 | Not system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300003 | OS account not found. |
 | 12300401 | The foreground sub-profile not found. |
@@ -3483,8 +3460,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 
 **Example**
@@ -3539,8 +3516,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300003 | OS account not found. |
 
@@ -3599,8 +3576,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300401 | Sub-profile not found. |
 
@@ -3660,8 +3637,8 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Not system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300401 | Sub-profile not found. |
 
@@ -3719,7 +3696,7 @@ For details about the error codes, see [Account Management Error Codes](./errorc
 
 | ID| Error Message|
 | -------- | -------- |
-| 202 | Not system application. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12300001 | System service exception. |
 | 12300401 | Sub-profile not found. |
 
@@ -3764,7 +3741,7 @@ A constructor used to create an instance for user authentication.
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 
 **Example**
 
@@ -3792,7 +3769,7 @@ Obtains this version number.
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 
 **Example**
 
@@ -3831,9 +3808,8 @@ Obtains the available status of the authentication capability corresponding to t
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType or authTrustLevel. |
 | 12300117 | PIN is expired. |
@@ -3878,12 +3854,12 @@ Obtains the executor property based on the request. This API uses an asynchronou
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid request. |
-| 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 
 **Example**
 
@@ -3942,12 +3918,12 @@ Obtains the executor property based on the request. This API uses a promise to r
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid request. |
-| 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 
 **Example**
 
@@ -4005,11 +3981,11 @@ Obtains the specified property information of the associated executor based on t
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid keys. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 | 12300102 | The credential does not exist. |
 
 **Example**
@@ -4074,9 +4050,8 @@ Sets the property for the initialization algorithm. This API uses an asynchronou
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid request. |
 
@@ -4133,9 +4108,8 @@ Sets the property for the initialization algorithm. This API uses a promise to r
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid request. |
 
@@ -4190,13 +4164,13 @@ Prepares for remote authentication. This API uses a promise to return the result
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid remoteNetworkId. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
-| 12300111 | Operation timeout. |
+| 12300090 | Cross-device capability not supported. <br>Applicable versions: 20+ |
+| 12300091 | Cross-device communication failed. <br>Applicable versions: 20+ |
+| 12300111 | Operation timeout. <br>Applicable versions: 20+ |
 
 **Example**
 
@@ -4227,7 +4201,7 @@ Prepares for remote authentication. This API uses a promise to return the result
 
 auth(challenge: Uint8Array, authType: AuthType, authTrustLevel: AuthTrustLevel, callback: IUserAuthCallback): Uint8Array
 
-Performs authentication of the current user. 
+Performs authentication of the current user.
 
 **System API**: This is a system API.
 
@@ -4254,14 +4228,14 @@ Performs authentication of the current user.
 
 | ID| Error Message         |
 | -------- | --------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid challenge, authType or authTrustLevel. |
-| 12300013 | Network exception. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300013 | Network exception. <br>Applicable versions: 12+ |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 20+ |
+| 12300090 | Cross-device capability not supported. <br>Applicable versions: 20+ |
+| 12300091 | Cross-device communication failed. <br>Applicable versions: 20+ |
 | 12300101 | The credential is incorrect. |
 | 12300102 | The credential does not exist. |
 | 12300105 | The trust level is not supported. |
@@ -4270,12 +4244,12 @@ Performs authentication of the current user.
 | 12300110 | The authentication is locked. |
 | 12300111 | The authentication time out. |
 | 12300112 | The authentication service is busy. |
-| 12300113 | The authentication service does not exist. |
-| 12300114 | The authentication service works abnormally. |
-| 12300117 | PIN is expired. |
-| 12300119 | Multi-factor authentication failed. |
-| 12300120 | The credentials are no longer valid. |
-| 12300211 | Server unreachable. |
+| 12300113 | The authentication service does not exist. <br>Applicable versions: 12+ |
+| 12300114 | The authentication service works abnormally. <br>Applicable versions: 12+ |
+| 12300117 | PIN is expired.  <br>Applicable versions: 12+|
+| 12300119 | Multi-factor authentication failed. <br>Applicable versions: 20+ |
+| 12300120 | The credentials are no longer valid. <br>Applicable versions: 23+ |
+| 12300211 | Server unreachable. <br>Applicable versions: 12+ |
 
 **Example**
 
@@ -4331,15 +4305,15 @@ Starts user authentication based on the specified challenge value, authenticatio
 
 | ID| Error Message         |
 | -------- | --------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid challenge, authType, authTrustLevel or options. |
 | 12300003 | Account not found. |
 | 12300013 | Network exception. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 20+ |
+| 12300090 | Cross-device capability not supported. <br>Applicable versions: 20+|
+| 12300091 | Cross-device communication failed. <br>Applicable versions: 20+ |
 | 12300101 | The credential is incorrect. |
 | 12300102 | The credential does not exist. |
 | 12300105 | The trust level is not supported. |
@@ -4351,8 +4325,8 @@ Starts user authentication based on the specified challenge value, authenticatio
 | 12300113 | The authentication service does not exist. |
 | 12300114 | The authentication service works abnormally. |
 | 12300117 | PIN is expired. |
-| 12300119 | Multi-factor authentication failed. |
-| 12300120 | The credentials are no longer valid. |
+| 12300119 | Multi-factor authentication failed. <br>Applicable versions: 20+ |
+| 12300120 | The credentials are no longer valid. <br>Applicable versions: 23+ |
 | 12300211 | Server unreachable. |
 
 **Example**
@@ -4412,15 +4386,15 @@ Authenticates a specified user. This API uses an asynchronous callback to return
 
 | ID| Error Message         |
 | -------- | --------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid challenge, authType or authTrustLevel. |
-| 12300003 | Account not found. |
-| 12300013 | Network exception. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
+| 12300013 | Network exception. <br>Applicable versions: 12+ |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 20+ |
+| 12300090 | Cross-device capability not supported. <br>Applicable versions: 20+ |
+| 12300091 | Cross-device communication failed. <br>Applicable versions: 20+ |
 | 12300101 | The credential is incorrect. |
 | 12300102 | The credential does not exist. |
 | 12300105 | The trust level is not supported. |
@@ -4429,12 +4403,12 @@ Authenticates a specified user. This API uses an asynchronous callback to return
 | 12300110 | The authentication is locked. |
 | 12300111 | The authentication time out. |
 | 12300112 | The authentication service is busy. |
-| 12300113 | The authentication service does not exist. |
-| 12300114 | The authentication service works abnormally. |
-| 12300117 | PIN is expired. |
-| 12300119 | Multi-factor authentication failed. |
-| 12300120 | The credentials are no longer valid. |
-| 12300211 | Server unreachable. |
+| 12300113 | The authentication service does not exist. <br>Applicable versions: 12+ |
+| 12300114 | The authentication service works abnormally. <br>Applicable versions: 12+ |
+| 12300117 | PIN is expired. <br>Applicable versions: 12+ |
+| 12300119 | Multi-factor authentication failed. <br>Applicable versions: 20+ |
+| 12300120 | The credentials are no longer valid. <br>Applicable versions: 23+ |
+| 12300211 | Server unreachable. <br>Applicable versions: 12+ |
 
 **Example**
 
@@ -4481,9 +4455,8 @@ Cancels an authentication.
 
 | ID| Error Message           |
 | -------- | ------------------ |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid contextId. |
 
@@ -4529,7 +4502,7 @@ Creates a PIN authentication instance.
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 
 **Example**
 
@@ -4559,9 +4532,8 @@ Registers a PIN inputer.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid inputer. |
 | 12300103 | The credential inputer already exists. |
@@ -4602,8 +4574,8 @@ Unregisters this PIN inputer.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 
 **Example**
 
@@ -4639,9 +4611,8 @@ Registers a credential inputer.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType or inputer. |
 | 12300103 | The credential inputer already exists. |
@@ -4689,9 +4660,8 @@ Unregisters a credential inputer.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300002  | Invalid authType. |
 
 **Example**
@@ -5236,10 +5206,9 @@ Registers a domain plug-in.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>Applicable versions: 18+ |
 | 12300201 | The domain plugin has been registered. |
 
 **Example**
@@ -5290,9 +5259,9 @@ Unregisters this domain plug-in.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. <br>Applicable versions: 18+ |
 
 **Example**
 
@@ -5332,10 +5301,9 @@ Authenticates a domain account.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domainAccountInfo or credential. |
 | 12300003 | Domain account does not exist. |
@@ -5399,9 +5367,9 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domainAccountInfo or credential. |
 | 12300003 | Domain account does not exist. |
@@ -5471,9 +5439,8 @@ API version 10: ohos.permission.ACCESS_USER_AUTH_INTERNAL
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | No domain account is bound. |
 | 12300013 | Network exception. |
@@ -5484,7 +5451,7 @@ API version 10: ohos.permission.ACCESS_USER_AUTH_INTERNAL
 | 12300112 | The authentication service is busy. |
 | 12300113 | The account authentication service does not exist. |
 | 12300114 | The account authentication service works abnormally. |
-| 12300211 | Server unreachable. |
+| 12300211 | Server unreachable. <br>Applicable versions: 11+ |
 
 **Example**
 
@@ -5531,9 +5498,8 @@ API version 10: ohos.permission.ACCESS_USER_AUTH_INTERNAL
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId. |
 | 12300003 | No domain account is bound. |
@@ -5545,7 +5511,7 @@ API version 10: ohos.permission.ACCESS_USER_AUTH_INTERNAL
 | 12300112 | The authentication service is busy. |
 | 12300113 | The account authentication service does not exist. |
 | 12300114 | The account authentication service works abnormally. |
-| 12300211 | Server unreachable. |
+| 12300211 | Server unreachable. <br>Applicable versions: 11+ |
 
 **Example**
 
@@ -5588,10 +5554,9 @@ Checks whether a domain account exists. This API uses an asynchronous callback t
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domainAccountInfo. |
 | 12300013 | Network exception. |
@@ -5651,10 +5616,9 @@ Checks whether a domain account exists. This API uses a promise to return the re
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domainAccountInfo. |
 | 12300013 | Network exception. |
@@ -5708,9 +5672,8 @@ Updates the token of a domain account. An empty token means an invalid token. Th
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid token. |
 | 12300003 | Account not found. |
@@ -5769,9 +5732,8 @@ Updates the token of a domain account. An empty token means an invalid token. Th
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid token. |
 | 12300003 | Account not found. |
@@ -5822,10 +5784,9 @@ Obtains information about a specified domain account. This API uses an asynchron
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 | 12300013 | Network exception. |
@@ -5886,10 +5847,9 @@ Obtains information about a specified domain account. This API uses a promise to
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 | 12300013 | Network exception. |
@@ -5941,9 +5901,8 @@ Obtains the business access token of a domain account. This API uses an asynchro
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid business parameters. |
 | 12300003 | Domain account not found. |
@@ -6003,9 +5962,8 @@ Obtains the business access token of a domain account. This API uses a promise t
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid business parameters. |
 | 12300003 | Domain account not found. |
@@ -6065,10 +6023,9 @@ Checks whether the authentication of a domain account has expired. This API uses
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Domain account not found. |
 
@@ -6111,7 +6068,7 @@ A **constructor()** used to create an instance for managing the user identity.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 202 | Not system application.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 
 **Example**
 
@@ -6141,9 +6098,8 @@ Opens a session to obtain the challenge value. This API uses an asynchronous cal
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -6194,12 +6150,11 @@ Opens a session. This API returns a challenge value, which can be used to determ
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
-| 12300003 | Account not found. |
-| 12300008 | Restricted account. |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
+| 12300008 | Restricted account. <br>Applicable versions: 12+ |
 
 **Example**
 
@@ -6243,21 +6198,21 @@ Adds credentials of specified types, including the credential type, subtype, and
 
 | ID| Error Message                    |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid credentialInfo, i.e. authType or authSubType. |
-| 12300003 | Account not found. |
-| 12300008 | Restricted account. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
+| 12300008 | Restricted account. <br>Applicable versions: 12+ |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+|
+| 12300090 | Cross-device capability not supported. <br>Applicable versions: 23+ |
+| 12300091 | Cross-device communication failed. <br>Applicable versions: 23+ |
 | 12300101 | The token is invalid. |
 | 12300106 | The authentication type is not supported. |
 | 12300109 | The authentication, enrollment, or update operation is canceled. |
 | 12300111 | The operation time out. |
 | 12300115 | The number of credentials reaches the upper limit. |
-| 12300116 | Credential complexity verification failed. |
+| 12300116 | Credential complexity verification failed. <br>Applicable versions: 12+ |
 
 **Example**
 
@@ -6316,18 +6271,18 @@ Updates credentials. This API uses an asynchronous callback to return the result
 
 | ID| Error Message                    |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid credentialInfo, i.e. authType or authSubType. |
-| 12300003 | Account not found. |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
 | 12300101 | The token is invalid. |
 | 12300102 | The credential does not exist. |
 | 12300106 | The authentication type is not supported. |
 | 12300109 | The authentication, enrollment, or update operation is canceled. |
 | 12300111 | The operation time out. |
-| 12300116 | Credential complexity verification failed. |
+| 12300116 | Credential complexity verification failed. <br>Applicable versions: 12+ |
+| 12300121 | The credential has been used recently and cannot be reused.<br>Applicable versions: 26.1.0+ |
 
 **Example**
 
@@ -6395,12 +6350,11 @@ Closes this session to terminate IDM.
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: Incorrect parameter types. |
-| 12300001 | The system service works abnormally. |
-| 12300003 | Account not found. |
-| 12300008 | Restricted account. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 12300001 | The system service works abnormally. <br>Applicable versions: 12+ |
+| 12300003 | Account not found. <br>Applicable versions: 12+ |
+| 12300008 | Restricted account. <br>Applicable versions: 12+ |
 
 **Example**
 
@@ -6432,9 +6386,8 @@ Cancels an entry based on the challenge value.
 
 | ID| Error Message           |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid challenge. |
 
@@ -6476,9 +6429,8 @@ Deletes a user with an authentication token. This API uses an asynchronous callb
 
 | ID| Error Message       |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300101 | The token is invalid. |
 
@@ -6526,9 +6478,8 @@ Deletes user credentials.
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid credentialId. |
 | 12300101 | The token is invalid. |
@@ -6577,10 +6528,10 @@ Obtains authentication information. This API uses an asynchronous callback to re
 
 | ID| Error Message              |
 | -------- | --------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 
 **Example**
 
@@ -6625,11 +6576,11 @@ Obtains authentication information of the specified type. This API uses an async
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 
 **Example**
 
@@ -6680,11 +6631,11 @@ Obtains authentication information. This API uses a promise to return the result
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 
 **Example**
 
@@ -6732,12 +6683,12 @@ Obtains authentication information. This API uses a promise to return the result
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid options. |
 | 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 
 **Example**
 
@@ -6790,12 +6741,12 @@ Obtains the ID of the enrolled credential based on the credential type and accou
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType. |
 | 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>Applicable versions: 23+ |
 | 12300102 | The credential does not exist. |
 | 12300106 | The authentication type is not supported. |
 
@@ -6844,8 +6795,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | One or more credential types are invalid. |
 | 12300106 | One or more credential types are not supported. |
@@ -6899,8 +6850,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -6964,8 +6915,7 @@ Called to notify the caller the data is set.
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300002 | Invalid pinSubType. |
 
 **Example**
@@ -7604,6 +7554,7 @@ Represents the optional parameter used to create an OS account.
 | disallowedPreinstalledBundles<sup>19+</sup> | Array&lt;string&gt; | No| Yes  | Forbidden list of the preinstalled applications, which cannot be installed on the device. The value is left empty by default.|
 | allowedPreinstalledBundles<sup>19+</sup> | Array&lt;string&gt; | No| Yes  | Trustlist of the preinstalled applications, which can be installed on the device. The default value is **std::nullopt**.|
 | token<sup>24+</sup> | Uint8Array | No  | Yes  | Token obtained from the authentication management API. The value is left empty by default.|
+| localId | number | No   | Yes   | ID of the OS account to be created. If this parameter is not specified, the system automatically assigns a value. The value must be an integer.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model. |
 
 ## CreateOsAccountForDomainOptions<sup>12+</sup>
 

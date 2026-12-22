@@ -899,7 +899,7 @@ sidebarWidth(value: Optional\<Length\>)
 
 minSidebarWidth(value: Optional\<Length\>)
 
-设置Tabs侧边页签栏在分割线拖拽场景中的最小宽度，不使用该接口设置时不限制最小宽度，此时最小宽度默认为0。分割线拖拽规格详见[sidebarDivider](#sidebardivider)属性说明。
+设置Tabs侧边页签栏在分割线拖拽场景中的最小宽度。未开启无级拖拽功能且不使用该接口设置时，不限制最小宽度，最小宽度默认为0。从API版本26.1.0开始，设置[sidebarResizable()](#sidebarresizable)属性开启无级拖拽功能时，最小宽度默认为96vp。分割线拖拽规格详见[sidebarDivider()](#sidebardivider)属性说明。
 
 **起始版本：** 26.0.1
 
@@ -913,7 +913,7 @@ minSidebarWidth(value: Optional\<Length\>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | -------- | ---- | ---------- |
-| value | Optional<[Length](ts-types.md#length)> | 是 | Tabs侧边页签栏的最小宽度。<br/>设置undefined或者异常值时，不限制最小宽度，最小宽度为0。 |
+| value | Optional<[Length](ts-types.md#length)> | 是 | Tabs侧边页签栏的最小宽度。<br/>未开启无级拖拽功能时，若设置undefined或者异常值，则不限制最小宽度，最小宽度为0。<br/>从API版本26.1.0开始，开启无级拖拽功能（即[sidebarResizable()](#sidebarresizable)设置为true）时，若设置undefined、异常值或小于等于96vp的值，则最小宽度均为96vp；仅当该参数设置为大于96vp的值时，才按设置的值生效。 |
 
 ### maxSidebarWidth
 
@@ -1015,11 +1015,11 @@ sidebarDivider(value: Optional\<DividerStyle\>)
 >
 > - sidebarDivider属性的优先级高于Tabs的[divider](#divider10)属性。
 > - 侧边页签栏不显示分割线时，不支持拖拽。
-> - [minSidebarWidth](#minsidebarwidth)，[maxSidebarWidth](#maxsidebarwidth)，[minContentWidth](#mincontentwidth)属性都不设置时，不支持拖拽。
+> - [minSidebarWidth()](#minsidebarwidth)，[maxSidebarWidth()](#maxsidebarwidth)，[minContentWidth()](#mincontentwidth)属性都不设置且未开启无级拖拽功能时，不支持拖拽。从API版本26.1.0开始，设置[sidebarResizable()](#sidebarresizable)属性开启无级拖拽功能时，无需设置上述属性即可拖拽分割线。
 > - 当minSidebarWidth >= maxSidebarWidth时属于异常场景，分割线无法拖拽。
 > - 当[barStyle](#barstyle)属性设置为TabBarStyle.SIDEBAR_ADAPTABLE，并且minSidebarWidth + minContentWidth > Tabs容器宽度时，因为宽度约束无法满足，会显示成TabBarDisplayMode.BOTTOM_TABBAR样式。
 
-可以拖拽的场景下，分割线的拖拽范围见下表。最大值均需再减去dividerWidth（[DividerStyle](#dividerstyle10对象说明)的strokeWidth，即分割线线宽）。
+可以拖拽的场景下，分割线的拖拽范围见下表。最大值均需再减去dividerWidth（[DividerStyle](#dividerstyle10对象说明)的strokeWidth，即分割线线宽）。从API版本26.1.0开始，开启无级拖拽功能时，下表中“不设置minSidebarWidth()属性”对应的拖拽最小值不适用，此时最小宽度默认为96vp（当minSidebarWidth()设置为大于96vp的值时，按设置的值生效），详见[sidebarResizable()](#sidebarresizable)属性说明。
 
 | 条件（设置有效值） | 分割线的拖拽最小值（分割线与容器起始边界的距离）|
 | ---- | ----------- |
@@ -1365,6 +1365,8 @@ sidebarResizable(value: Optional\<boolean>)
 > **说明：**
 >
 > - 开启无级拖拽功能时，需要同时设置[sidebarDivider](#sidebardivider)属性显示侧边页签栏分割线，否则无级拖拽功能不生效。
+>
+> - 开启无级拖拽功能后，拖拽分割线时，侧边页签栏的最小宽度默认为96vp。可通过[minSidebarWidth()](#minsidebarwidth)属性修改，但仅当minSidebarWidth()设置为大于96vp的值时，才按设置的值生效；设置为undefined、异常值或小于等于96vp的值时，最小宽度均为96vp。除最小宽度外，分割线的拖拽范围与[sidebarDivider()](#sidebardivider)属性说明中的分割线拖拽规格相同，[maxSidebarWidth()](#maxsidebarwidth)、[minContentWidth()](#mincontentwidth)属性同样会限制拖拽的最大宽度。
 >
 > - 开启无级拖拽功能后，若同时通过[showSidebarControlButton](#showsidebarcontrolbutton)设置了显示侧边页签栏的展开或收起按钮，则可以通过拖拽分割线将侧边页签栏切换至隐藏状态。
 

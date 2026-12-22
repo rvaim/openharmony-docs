@@ -4909,7 +4909,7 @@ flingSpeedLimit(speedLimit: number)
 
 ## visitedLinkPersistEnabled
 
-visitedLinkPersistEnabled(enabled: boolean): WebAttribute
+visitedLinkPersistEnabled(enabled: boolean)
 
 设置是否开启Web组件已访问链接的持久化保留。当属性没有显式调用时，默认不开启。
 
@@ -4938,12 +4938,6 @@ visitedLinkPersistEnabled(enabled: boolean): WebAttribute
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | enabled | boolean | 是 | 是否开启已访问链接持久化。`true`表示开启，`false`表示关闭。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| ---- | ---- |
-| WebAttribute | 当前Web组件的属性对象。 |
 
 **示例：**
 
@@ -4988,12 +4982,6 @@ adaptToHandedness(mode: WebHandednessFollowMode)
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | mode | [WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode) | 是 | 握持指向性适配模式。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| ---- | ---- |
-| WebAttribute | 当前Web组件的属性对象。 |
 
 **示例：**
 

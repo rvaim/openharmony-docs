@@ -5,13 +5,13 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=5132c4c17b0f557197a655ef79c7a05df0e0bea5 translatedAt=2026-09-04T03:05:36.185Z pushedAt=2026-09-09T09:11:03.682Z -->
+<!-- md-trans-meta sourceCommit=36d125c8e08131160b9c7143b74f124563b93fc8 translatedAt=2026-12-15T12:39:19.117Z pushedAt=2026-12-16T07:52:36.457Z nl=1 -->
 
 ## Overview
 
 The relational database (RDB) supports the persistence of various structured data on a single device, as well as sync and sharing between the device and cloud.<br>The relational database defines a series of data types and supports CRUD operations on data.
 
-**Since**: 11
+**Since**: 10
 
 ## Files
 

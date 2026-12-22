@@ -4767,6 +4767,7 @@ import { UIContext } from '@kit.ArkUI';
 struct Index {
   build() {
     Column() {
+      Button('Enable TouchPad Event')
         .onClick(() => {
           UIContext.enableTouchPadEvent(true);
         })
@@ -4991,7 +4992,8 @@ applyDefaultImmersiveStrategy(...types: ImmersiveStrategy[]): void
 
 ```ts
 // EntryAbility.ets
-import { UIContext } from '@kit.ArkUI';
+import { UIAbility } from '@kit.AbilityKit';
+import { UIContext, window } from '@kit.ArkUI';
 
 export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage) {

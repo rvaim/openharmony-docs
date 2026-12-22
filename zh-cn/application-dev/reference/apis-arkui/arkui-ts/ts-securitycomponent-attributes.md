@@ -11,7 +11,7 @@
 
 该模块主要用于以下场景：
 
-- 为[PasteButton](ts-security-components-pastebutton.md#pastebutton-1)、[SaveButton](ts-security-components-savebutton.md#savebutton-1)等安全控件统一设置布局、尺寸、文字、图标、颜色、边框和交互相关属性。
+- 为[PasteButton()](ts-security-components-pastebutton.md#pastebutton-1)、[SaveButton()](ts-security-components-savebutton.md#savebutton-1)等安全控件统一设置布局、尺寸、文字、图标、颜色、边框和交互相关属性。
 - 在满足安全控件规范的前提下，调整安全控件显示效果和交互体验。具体约束请参见[约束与限制](../../../security/AccessToken/security-component-overview.md#约束与限制)。
 - 通过链式调用方式复用安全控件通用属性能力。
 
@@ -154,7 +154,7 @@ fontSize(value: Dimension): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| value | [Dimension](ts-types.md#dimension10) | 是 | 安全控件上文字的尺寸。未显式指定单位时，单位为fp。<br/>默认值：$r('sys.float.ohos_id_text_size_button1')。<br/>该参数不支持百分比字符串。<br/>设置异常值时该属性不生效。<br/>**说明：** 安全控件文本未完全显示时，点击不授权。fontSize的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。 |
+| value | [Dimension](ts-types.md#dimension10) | 是 | 安全控件上文字的尺寸。未显式指定单位时，单位为fp。<br/>默认值：$r('sys.float.ohos_id_text_size_button1')。<br/>该参数不支持百分比字符串。<br/>设置异常值时该属性不生效。<br/>**说明：** 安全控件文本未完全显示时，点击不授权。fontSize()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。 |
 
 **返回值：**
 
@@ -198,7 +198,7 @@ fontWeight(value: number | FontWeight | string | Resource): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| value | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string \| [Resource](ts-types.md#resource)<sup>20+</sup> | 是 | 安全控件上文字粗细。<br/>number类型取值[100, 900]，取值间隔为100，取值越大，字体越粗。<br/>string类型支持使用数字字符串（如'400'），以及FontWeight中的枚举值对应的字符串（如'bold'、'bolder'、'lighter'、'regular'、'medium'）。<br/>从API version 20开始，支持Resource类型。Resource类型仅支持'integer'和'string'。类型为'integer'时，取值参考前述number类型；类型为'string'时，取值参考前述string类型。<br/>如果控件未设置fontWeight，文字粗细将默认设置为FontWeight.Medium。value入参为undefined、null，或number类型不在[100, 900]范围内，或string类型不符合FontWeight枚举值对应的字符串格式时，文字粗细将被设置为FontWeight.Normal。 |
+| value | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string \| [Resource](ts-types.md#resource)<sup>20+</sup> | 是 | 安全控件上文字粗细。<br/>number类型取值[100, 900]，取值间隔为100，取值越大，字体越粗。<br/>string类型支持使用数字字符串（如'400'），以及FontWeight中的枚举值对应的字符串（如'bold'、'bolder'、'lighter'、'regular'、'medium'）。<br/>从API version 20开始，支持Resource类型。Resource类型仅支持'integer'和'string'。类型为'integer'时，取值参考前述number类型；类型为'string'时，取值参考前述string类型。<br/>如果控件未设置fontWeight()，文字粗细将默认设置为FontWeight.Medium。value入参为undefined、null，或number类型不在[100, 900]范围内，或string类型不符合FontWeight枚举值对应的字符串格式时，文字粗细将被设置为FontWeight.Normal。 |
 
 **返回值：**
 
@@ -366,7 +366,7 @@ borderRadius(value: Dimension): T
 
 设置安全控件的边框圆角半径。
 
-borderRadius的设置效果受ButtonType影响。当按钮类型为Capsule或Circle时，borderRadius设置不生效，按钮圆角半径由按钮类型自动确定；当按钮类型为Normal或ROUNDED_RECTANGLE时，borderRadius设置生效。具体影响请参见[ButtonType](#buttontype)。
+borderRadius()的设置效果受ButtonType影响。当按钮类型为Capsule或Circle时，borderRadius()设置不生效，按钮圆角半径由按钮类型自动确定；当按钮类型为Normal或ROUNDED_RECTANGLE时，borderRadius()设置生效。具体影响请参见[ButtonType](#buttontype)。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -390,7 +390,7 @@ borderRadius(radius: Dimension | BorderRadiuses): T
 
 设置安全控件的边框圆角半径，支持分别设置四个圆角的半径。
 
-borderRadius的设置效果受ButtonType影响。当按钮类型为Capsule或Circle时，borderRadius设置不生效，按钮圆角半径由按钮类型自动确定；当按钮类型为Normal或ROUNDED_RECTANGLE时，borderRadius设置生效。具体影响请参见[ButtonType](#buttontype)。
+borderRadius()的设置效果受ButtonType影响。当按钮类型为Capsule或Circle时，borderRadius()设置不生效，按钮圆角半径由按钮类型自动确定；当按钮类型为Normal或ROUNDED_RECTANGLE时，borderRadius()设置生效。具体影响请参见[ButtonType](#buttontype)。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -444,7 +444,7 @@ align(alignType: Alignment): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| alignType | [Alignment](ts-appendix-enums.md#alignment) | 是 | 安全控件图标文本的对齐方式。图标文本作为整体在控件背景范围内进行对齐，显示效果受[padding](ts-securitycomponent-attributes.md#padding)影响，在padding生效的基础上按照alignType参数指定的对齐方式进行对齐。<br/>默认值：Alignment.Center。|
+| alignType | [Alignment](ts-appendix-enums.md#alignment) | 是 | 安全控件图标文本的对齐方式。图标文本作为整体在控件背景范围内进行对齐，显示效果受[padding()](ts-securitycomponent-attributes.md#padding)影响，在padding设置生效的基础上按照alignType参数指定的对齐方式进行对齐。<br/>默认值：Alignment.Center。|
 
 **返回值：**
 
@@ -478,7 +478,7 @@ textIconSpace(value: Dimension): T
 
 width(value: Length): T
 
-设置安全控件自身的宽度，缺省时将根据元素内容自适配宽度。配合自适应字号相关属性使用时，width的设置会影响文本是否能完整显示。
+设置安全控件自身的宽度，缺省时将根据元素内容自适配宽度。配合自适应字号相关属性使用时，width()的设置会影响文本是否能完整显示。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -488,7 +488,7 @@ width(value: Length): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| value | [Length](ts-types.md#length) | 是 | 安全控件自身的宽度，缺省时将根据元素内容自适配宽度。未显式指定单位时，单位为vp。<br/>配合[minFontSize](#minfontsize18)、[maxFontSize](#maxfontsize18)、[maxLines](#maxlines18)以及[heightAdaptivePolicy](#heightadaptivepolicy18)使用实现自适应字号时，安全控件文本未完全显示将导致点击不授权。设置异常值时该属性不生效。|
+| value | [Length](ts-types.md#length) | 是 | 安全控件自身的宽度，缺省时将根据元素内容自适配宽度。未显式指定单位时，单位为vp。<br/>配合[minFontSize()](#minfontsize18)、[maxFontSize()](#maxfontsize18)、[maxLines()](#maxlines18)以及[heightAdaptivePolicy()](#heightadaptivepolicy18)使用实现自适应字号时，安全控件文本未完全显示将导致点击不授权。设置异常值时该属性不生效。|
 
 **返回值：**
 
@@ -500,7 +500,7 @@ width(value: Length): T
 
 height(value: Length): T
 
-设置安全控件自身的高度，缺省时将根据元素内容自适配高度。配合自适应字号相关属性使用时，height的设置会影响文本是否能完整显示。
+设置安全控件自身的高度，缺省时将根据元素内容自适配高度。配合自适应字号相关属性使用时，height()的设置会影响文本是否能完整显示。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -510,7 +510,7 @@ height(value: Length): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| value | [Length](ts-types.md#length) | 是 | 安全控件自身的高度，缺省时将根据元素内容自适配高度。未显式指定单位时，单位为vp。<br/>配合[minFontSize](#minfontsize18)、[maxFontSize](#maxfontsize18)、[maxLines](#maxlines18)以及[heightAdaptivePolicy](#heightadaptivepolicy18)使用实现自适应字号时，安全控件文本未完全显示将导致点击不授权。设置异常值时该属性不生效。|
+| value | [Length](ts-types.md#length) | 是 | 安全控件自身的高度，缺省时将根据元素内容自适配高度。未显式指定单位时，单位为vp。<br/>配合[minFontSize()](#minfontsize18)、[maxFontSize()](#maxfontsize18)、[maxLines()](#maxlines18)以及[heightAdaptivePolicy()](#heightadaptivepolicy18)使用实现自适应字号时，安全控件文本未完全显示将导致点击不授权。设置异常值时该属性不生效。|
 
 **返回值：**
 
@@ -522,7 +522,7 @@ height(value: Length): T
 
 size(value: SizeOptions): T
 
-设置宽度和高度，缺省时将根据元素内容自适配宽高尺寸。size方法用于同时设置宽度和高度，如需单独设置宽度或高度，可使用[width](#width11)或[height](#height11)方法。
+设置宽度和高度，缺省时将根据元素内容自适配宽高尺寸。size()方法用于同时设置宽度和高度，如需单独设置宽度或高度，可使用[width()](#width11)或[height()](#height11)方法。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -532,7 +532,7 @@ size(value: SizeOptions): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| value | [SizeOptions](ts-types.md#sizeoptions) | 是 | 宽度和高度，缺省时将根据元素内容自适配宽高尺寸。未显式指定单位时，单位为vp。<br/>配合[minFontSize](#minfontsize18)、[maxFontSize](#maxfontsize18)、[maxLines](#maxlines18)以及[heightAdaptivePolicy](#heightadaptivepolicy18)使用实现自适应字号时，安全控件文本未完全显示将导致点击不授权。size的设置会影响文本是否能完整显示。|
+| value | [SizeOptions](ts-types.md#sizeoptions) | 是 | 宽度和高度，缺省时将根据元素内容自适配宽高尺寸。未显式指定单位时，单位为vp。<br/>配合[minFontSize()](#minfontsize18)、[maxFontSize()](#maxfontsize18)、[maxLines()](#maxlines18)以及[heightAdaptivePolicy()](#heightadaptivepolicy18)使用实现自适应字号时，安全控件文本未完全显示将导致点击不授权。size()的设置会影响文本是否能完整显示。|
 
 **返回值：**
 
@@ -554,7 +554,7 @@ constraintSize(value: ConstraintSizeOptions): T
 
 | 参数名 | 类型                   | 必填 | 说明                   |
 |------------|------|-------|---------|
-| value | [ConstraintSizeOptions](ts-types.md#constraintsizeoptions) | 是 | 约束尺寸，组件布局时进行尺寸范围限制。未显式指定单位时，单位为vp。<br/>constraintSize的优先级高于width和height。<br/>使用自适应字号相关属性时，安全控件文本未完全显示将导致点击不授权。constraintSize的设置会影响文本是否能完整显示。<br/>取值结果参考[constraintSize取值对width/height影响](ts-universal-attributes-size.md#constraintsize)。<br/>默认值：<br>{<br/>minWidth:&nbsp;0,<br/>maxWidth:&nbsp;Infinity,<br/>minHeight:&nbsp;0,<br/>maxHeight:&nbsp;Infinity<br/>}。|
+| value | [ConstraintSizeOptions](ts-types.md#constraintsizeoptions) | 是 | 约束尺寸，组件布局时进行尺寸范围限制。未显式指定单位时，单位为vp。<br/>constraintSize()的优先级高于width()和height()。<br/>使用自适应字号相关属性时，安全控件文本未完全显示将导致点击不授权。constraintSize()的设置会影响文本是否能完整显示。<br/>取值结果参考[constraintSize()取值对width()/height()影响](ts-universal-attributes-size.md#constraintsize)。<br/>默认值：<br>{<br/>minWidth:&nbsp;0,<br/>maxWidth:&nbsp;Infinity,<br/>minHeight:&nbsp;0,<br/>maxHeight:&nbsp;Infinity<br/>}。|
 
 **返回值：**
 
@@ -588,7 +588,7 @@ alignRules(alignRule: AlignRuleOption): T
 
 alignRules(alignRule: LocalizedAlignRuleOptions): T
 
-设置在相对容器中子组件的对齐规则，仅当父容器为[RelativeContainer](ts-container-relativecontainer.md)时生效。该方法水平方向上以start和end分别替代上述[alignRules](#alignrules15)的left和right，以便在RTL模式下能镜像显示，建议优先使用该方法。
+设置在相对容器中子组件的对齐规则，仅当父容器为[RelativeContainer](ts-container-relativecontainer.md)时生效。该方法水平方向上以start和end分别替代上述[alignRules()](#alignrules15)的left和right，以便在RTL模式下能镜像显示，建议优先使用该方法。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -657,7 +657,7 @@ minFontScale(scale: number | Resource): T
 
 设置文本最小的字体缩小倍数。调用后，当系统字体缩放使文本缩小时，文本缩小倍数不会低于设定的最小缩小倍数。
 
-与[maxFontScale](#maxfontscale18)可配合使用，minFontScale控制缩小倍数的下限，maxFontScale控制放大倍数的上限。两者可独立设置，也可同时设置以精确控制字体缩放范围。
+与[maxFontScale()](#maxfontscale18)可配合使用，minFontScale()控制缩小倍数的下限，maxFontScale()控制放大倍数的上限。两者可独立设置，也可同时设置以精确控制字体缩放范围。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -681,7 +681,7 @@ maxFontScale(scale: number | Resource): T
 
 设置文本最大的字体放大倍数。调用后，当系统字体缩放使文本放大时，文本放大倍数不会超过设定的最大放大倍数。
 
-与[minFontScale](#minfontscale18)可配合使用，maxFontScale控制放大倍数的上限，minFontScale控制缩小倍数的下限。两者可独立设置，也可同时设置以精确控制字体缩放范围。
+与[minFontScale()](#minfontscale18)可配合使用，maxFontScale()控制放大倍数的上限，minFontScale()控制缩小倍数的下限。两者可独立设置，也可同时设置以精确控制字体缩放范围。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -704,11 +704,11 @@ maxFontScale(scale: number | Resource): T
 minFontSize(minSize: number | string | Resource): T
 
 设置文本最小显示字号。
-- 配合[maxFontSize](#maxfontsize18)以及[maxLines](#maxlines18)或布局大小限制使用，可实现自适应字号，单独设置不生效。
-- minFontSize应小于maxFontSize，若设置值大于maxFontSize，将按maxFontSize处理。
-- minFontSize小于或等于0时，自适应字号不生效。
-- 自适应字号生效时，fontSize设置不生效。
-- 安全控件文本未完全显示时，点击不授权。minFontSize的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
+- 配合[maxFontSize()](#maxfontsize18)以及[maxLines()](#maxlines18)或布局大小限制使用，可实现自适应字号，单独设置不生效。
+- minFontSize()应小于maxFontSize()，若设置值大于maxFontSize()，将按maxFontSize()处理。
+- minFontSize()小于或等于0时，自适应字号不生效。
+- 自适应字号生效时，fontSize()设置不生效。
+- 安全控件文本未完全显示时，点击不授权。minFontSize()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -718,7 +718,7 @@ minFontSize(minSize: number | string | Resource): T
 
 | 参数名 | 类型                                                         | 必填 | 说明               |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| minSize  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 是   | 文本最小显示字号。未显式指定单位时，单位为fp。<br/>取值范围：(0, +∞)。minFontSize应小于maxFontSize，若设置值大于maxFontSize，将按maxFontSize处理；小于或等于0时，自适应字号不生效。 |
+| minSize  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 是   | 文本最小显示字号。未显式指定单位时，单位为fp。<br/>取值范围：(0, +∞)。minFontSize()应小于maxFontSize()，若设置值大于maxFontSize()，将按maxFontSize()处理；小于或等于0时，自适应字号不生效。 |
 
 **返回值：**
 
@@ -731,10 +731,10 @@ minFontSize(minSize: number | string | Resource): T
 maxFontSize(maxSize: number | string | Resource): T
 
 设置文本最大显示字号。
-- 配合[minFontSize](#minfontsize18)以及[maxLines](#maxlines18)或布局大小限制使用，可实现自适应字号，单独设置不生效。
-- maxFontSize应大于minFontSize，若maxFontSize小于minFontSize，minFontSize将按maxFontSize处理。
-- 当自适应字号生效时，设置的fontSize将不生效。
-- 安全控件文本未完全显示时，点击不授权。maxFontSize的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
+- 配合[minFontSize()](#minfontsize18)以及[maxLines()](#maxlines18)或布局大小限制使用，可实现自适应字号，单独设置不生效。
+- maxFontSize()应大于minFontSize()，若maxFontSize()小于minFontSize()，minFontSize()将按maxFontSize()处理。
+- 当自适应字号生效时，设置的fontSize()将不生效。
+- 安全控件文本未完全显示时，点击不授权。maxFontSize()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -756,7 +756,7 @@ maxFontSize(maxSize: number | string | Resource): T
 
 maxLines(line: number | Resource): T
 
-设置文本的最大行数。默认情况下，文本自动换行，指定此属性后，文本的最大显示行数不会超过指定值。可独立使用限制文本行数，也可配合[minFontSize](#minfontsize18)、[maxFontSize](#maxfontsize18)以及[heightAdaptivePolicy](#heightadaptivepolicy18)使用。配合自适应字号相关属性使用时，安全控件文本未完全显示将导致点击不授权。maxLines的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
+设置文本的最大行数。默认情况下，文本自动换行，指定此属性后，文本的最大显示行数不会超过指定值。可独立使用限制文本行数，也可配合[minFontSize()](#minfontsize18)、[maxFontSize()](#maxfontsize18)以及[heightAdaptivePolicy()](#heightadaptivepolicy18)使用。配合自适应字号相关属性使用时，安全控件文本未完全显示将导致点击不授权。maxLines()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -780,15 +780,15 @@ heightAdaptivePolicy(policy: TextHeightAdaptivePolicy): T
 
 设置文字自适应高度的方式。适用于安全控件在不同尺寸或不同语言环境下，需要动态调整文本显示以保证文本完整显示的场景。
 
-安全控件文本以[maxFontSize](#maxfontsize18)的值进行布局，如果可以完整显示文本，则无需进行自适应调节，该接口设置不生效，否则按指定文本自适应高度的方式进行调节，具体自适应调节规格如下：
+安全控件文本以[maxFontSize()](#maxfontsize18)的值进行布局，如果可以完整显示文本，则无需进行自适应调节，该接口设置不生效，否则按指定文本自适应高度的方式进行调节，具体自适应调节规格如下：
 
-当设置为TextHeightAdaptivePolicy.MAX_LINES_FIRST时，优先使用[maxLines](#maxlines18)属性来调整文本高度。如果使用maxLines属性的布局大小超过了布局约束，则尝试在[minFontSize](#minfontsize18)和[maxFontSize](#maxfontsize18)的范围内缩小字体以显示更多文本，如果此时仍不能完整显示文本信息，安全控件会自适应调整高度以使得文本完整显示。
+当设置为TextHeightAdaptivePolicy.MAX_LINES_FIRST时，优先使用[maxLines()](#maxlines18)属性来调整文本高度。如果使用maxLines()属性的布局大小超过了布局约束，则尝试在[minFontSize()](#minfontsize18)和[maxFontSize()](#maxfontsize18)的范围内缩小字体以显示更多文本，如果此时仍不能完整显示文本信息，安全控件会自适应调整高度以使得文本完整显示。
 
-当设置为TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST时，优先使用[minFontSize](#minfontsize18)属性来调整文本高度。如果使用minFontSize属性可以将文本布局在一行中，则尝试在minFontSize和[maxFontSize](#maxfontsize18)的范围内增大字体并使用最大可能的字体大小；如果使用minFontSize属性无法将文本布局在一行中，则尝试使用[maxLines](#maxlines18)属性进行布局，如果此时仍不能完整显示文本信息，安全控件会自适应调整高度以使得文本完整显示。
+当设置为TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST时，优先使用[minFontSize()](#minfontsize18)属性来调整文本高度。如果使用minFontSize()属性可以将文本布局在一行中，则尝试在minFontSize()和[maxFontSize()](#maxfontsize18)的范围内增大字体并使用最大可能的字体大小；如果使用minFontSize()属性无法将文本布局在一行中，则尝试使用[maxLines()](#maxlines18)属性进行布局，如果此时仍不能完整显示文本信息，安全控件会自适应调整高度以使得文本完整显示。
 
-当设置为TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST时，优先使用布局约束来调整文本高度。如果布局大小超过布局约束，则尝试在[minFontSize](#minfontsize18)和[maxFontSize](#maxfontsize18)的范围内缩小字体以满足布局约束。如果将字体大小缩小到minFontSize后，布局大小仍然超过布局约束，则删除超过布局约束的行；如果设置了[maxLines](#maxlines18)属性，布局后行数不超过maxLines值（可能存在横向截断）；如果未设置maxLines属性值，布局后的行数不限制。
+当设置为TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST时，优先使用布局约束来调整文本高度。如果布局大小超过布局约束，则尝试在[minFontSize()](#minfontsize18)和[maxFontSize()](#maxfontsize18)的范围内缩小字体以满足布局约束。如果将字体大小缩小到minFontSize()后，布局大小仍然超过布局约束，则删除超过布局约束的行；如果设置了[maxLines()](#maxlines18)属性，布局后行数不超过maxLines()值（可能存在横向截断）；如果未设置maxLines()属性值，布局后的行数不限制。
 
-安全控件文本未完全显示时，点击不授权。文本是否完全显示受heightAdaptivePolicy、minFontSize、maxFontSize、maxLines、width和height等属性影响。
+安全控件文本未完全显示时，点击不授权。文本是否完全显示受heightAdaptivePolicy()、minFontSize()、maxFontSize()、maxLines()、width()和height()等属性影响。
 
 具体效果请见[示例](#示例3)。
 
@@ -858,7 +858,7 @@ fallbackLineSpacing(enabled: boolean): T
 
 针对多行文字叠加，支持行高基于文字实际高度自适应。
 
-fallbackLineSpacing属性和[RichEditorTextStyle](ts-basic-components-richeditor.md#richeditortextstyle)的lineHeight属性强相关。当设置的 lineHeight 值小于文本在当前字号下的实际渲染高度时，将根据fallbackLineSpacing 属性值来确定行高是否要基于文字实际高度自适应。
+fallbackLineSpacing()属性和[RichEditorTextStyle](ts-basic-components-richeditor.md#richeditortextstyle)的lineHeight属性强相关。当设置的 lineHeight 值小于文本在当前字号下的实际渲染高度时，将根据fallbackLineSpacing() 属性值来确定行高是否要基于文字实际高度自适应。
 
 **起始版本：** 26.0.0
 
@@ -950,7 +950,7 @@ accessibilityNextFocusId(nextId: string): T
 
 | 参数名 | 类型   | 必填 | 说明                                                         |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
-| nextId | string | 是   | 下一个被指定聚焦组件的[唯一标识id](ts-universal-attributes-component-id.md#id)。若唯一标识id无对应组件，则设置无效。 |
+| nextId | string | 是   | 下一个被指定聚焦组件的唯一标识id，唯一标识id可通过接口[id()](ts-universal-attributes-component-id.md#id)设置。若唯一标识id无对应组件，则设置无效。 |
 
 **返回值：**
 
@@ -1002,15 +1002,15 @@ accessibilityDescription(description: string | Resource): T
 
 按钮类型。
 
-不同的按钮类型将影响属性[borderRadius（边框圆角半径）](ts-securitycomponent-attributes.md#borderradius)的设置效果。影响如下：
+不同的按钮类型将影响属性[borderRadius()（边框圆角半径）](ts-securitycomponent-attributes.md#borderradius)的设置效果。影响如下：
 
-- 当按钮类型为Capsule时，borderRadius设置不生效，按钮圆角半径始终为宽、高中较小值的一半。
-- 当按钮类型为Circle时，borderRadius设置不生效：
+- 当按钮类型为Capsule时，borderRadius()设置不生效，按钮圆角半径始终为宽、高中较小值的一半。
+- 当按钮类型为Circle时，borderRadius()设置不生效：
   - 若同时设置了宽和高，按钮圆角半径为宽高中较小值的一半；
   - 若只设置宽、高中的一个，按钮圆角半径为所设宽或所设高值的一半；
-  - 若未设置宽高或borderRadius的值为负数，按钮圆角半径将根据按钮的实际布局尺寸自动计算。适用于图标按钮，如音量控制、播放/暂停等场景。
-- 当按钮类型为Normal时，按钮圆角半径可通过borderRadius设置，圆角大小受组件尺寸限制，最小值为0，最大值为组件宽高中较小值的一半。适用于需要自定义圆角大小或保持直角的按钮场景。
-- 当按钮类型为ROUNDED_RECTANGLE时，若不设置borderRadius，圆角矩形按钮的圆角半径大小保持默认值20vp不变，不随按钮高度变化而变化。适用于需要统一圆角风格的按钮场景。
+  - 若未设置宽高或borderRadius()的值为负数，按钮圆角半径将根据按钮的实际布局尺寸自动计算。适用于图标按钮，如音量控制、播放/暂停等场景。
+- 当按钮类型为Normal时，按钮圆角半径可通过borderRadius()设置，圆角大小受组件尺寸限制，最小值为0，最大值为组件宽高中较小值的一半。适用于需要自定义圆角大小或保持直角的按钮场景。
+- 当按钮类型为ROUNDED_RECTANGLE时，若不设置borderRadius()，圆角矩形按钮的圆角半径大小保持默认值20vp不变，不随按钮高度变化而变化。适用于需要统一圆角风格的按钮场景。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 

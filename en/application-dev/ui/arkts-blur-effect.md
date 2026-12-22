@@ -180,7 +180,7 @@ struct BackDropBlurStyleDemo {
           // BlurStyle.Thin: Thin blur is applied.
           // ThemeColorMode.LIGHT: The light color mode is used.
           // AdaptiveColor.DEFAULT: Adaptive color mode is not used. The default color is used as the mask color.
-          // scale: blurredness of the background material. The default value is 1.
+          // scale: Intensity of the background material blur effect. The default value is 1.
           .backgroundBlurStyle(BlurStyle.Thin, {
             colorMode: ThemeColorMode.LIGHT,
             adaptiveColor: AdaptiveColor.DEFAULT,

@@ -6,6 +6,8 @@
 <!--Designer: @qq_43802146-->
 <!--Tester: @furryfurry123-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=69ecb1e5b083b21b84dc289d9e06c9792e865504 translatedAt=2026-12-15T02:38:27.984Z pushedAt=2026-12-18T02:55:10.256Z nl=2 -->
+
 This module provides Wi-Fi extension APIs for non-universal products.
 
 > **NOTE**
@@ -30,7 +32,7 @@ Enables the Wi-Fi hotspot.
 
 **Required permissions**: ohos.permission.MANAGE_WIFI_HOTSPOT_EXT
 
-**System capability**: SystemCapability.Communication.WiFi.AP.Extension
+**System capability**: SystemCapability.Communication.WiFi.AP.Extension 
 
 **Error codes**
 
@@ -244,17 +246,12 @@ For details about the error codes, see [Wi-Fi Error Codes](errorcode-wifi.md).
 
   wifiManagerExt.getPowerMode((err, data:wifiManagerExt.PowerMode) => {
       if (err) {
-          console.error("Failed to get linked information");
+          console.error("get power mode info failed");
           return;
       }
       console.info("get power mode info: " + JSON.stringify(data));
   });
 
-  wifiManagerExt.getPowerMode().then(data => {
-      console.info("get power mode info: " + JSON.stringify(data));
-  }).catch((error:number) => {
-      console.error("get power mode error");
-  });
 ```
 
 ## wifiManagerExt.setPowerMode<sup>(deprecated)</sup>

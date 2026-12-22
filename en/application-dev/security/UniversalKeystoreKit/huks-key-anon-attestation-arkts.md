@@ -14,7 +14,7 @@ Ensure network connection during the operation.
 
 1. Specify the key alias. For details about the naming rules, see [Key Generation Overview and Algorithm Specifications](huks-key-generation-overview.md).
 
-2. Initializes a parameter set.
+2. Initialize a parameter set.
 
    The parameters in the `properties` field of [HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions) must include the [HUKS_TAG_ATTESTATION_CHALLENGE](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag) property. Optional parameters include the [HUKS_TAG_ATTESTATION_ID_VERSION_INFO](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag) and [HUKS_TAG_ATTESTATION_ID_ALIAS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag) properties.
 

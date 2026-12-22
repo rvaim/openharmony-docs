@@ -39,7 +39,7 @@ For detailed API usage instructions (including parameter usage restrictions, spe
 
 The following describes how to develop event logging and reporting for the button click behavior.
 
-1. In the **entry/src/main/ets/ pages/Index.ets** file, add the **addprocessorTest** button with **onClick()** to add the data processor. **analytics_demo** is the data processor library preset in the device.<!--Del--> For details, see [HiAppEvent Data Processor Library](../../device-dev/subsystems/subsys-dfx-hiappevent-extend-so.md).<!--DelEnd--> The sample code is as follows:
+1. In the **entry/src/main/ets/pages/Index.ets** file, add the **addProcessorTest** button with **onClick()** to add the data processor. **analytics_demo** is the data processor library preset in the device.<!--Del--> For details, see [HiAppEvent Data Processor Library](../../device-dev/subsystems/subsys-dfx-hiappevent-extend-so.md).<!--DelEnd--> The sample code is as follows:
 
    <!-- @[EventEsc_Header_And_Add_Processor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventEsc/entry/src/main/ets/pages/Index.ets) -->    
 
@@ -64,7 +64,7 @@ The following describes how to develop event logging and reporting for the butto
              .width('50%')
              .height('5%')
              .onClick(() => {
-               // In Onclick(), add a data processor.
+               // In onClick(), add a data processor.
                let eventConfig: hiAppEvent.AppEventReportConfig = {
                  domain: 'button',
                  name: 'click',

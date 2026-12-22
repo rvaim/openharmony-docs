@@ -5,17 +5,17 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ca6a0558fe4a4842a57b328fcdeed29bf772cdd0 translatedAt=2026-12-14T03:20:31.964Z pushedAt=2026-12-14T06:43:53.993Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9f5795cccbab90a925863bdd263db4486dc734cf translatedAt=2026-12-16T08:40:16.818Z pushedAt=2026-12-17T01:57:56.799Z nl=1 -->
 
 The UIContext instance provides contextual capabilities associated with the current UI instance. It supports obtaining UI-related controllers, managing dialogs and animations, querying node and window information, and converting pixel units. This is suitable for scenarios where you need to manage pages, components, and interactions within a specified UI instance.
 
 > **NOTE**
 >
-> - The initial APIs of this module are supported since API version 10. Newly added APIs in later versions are marked with a superscript to indicate their earliest version.
+> - The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
 > - You can preview how this component looks on a real device, but not in DevEco Studio Previewer.
 >
-> - The following APIs must be called through a corresponding UIContext instance. There are three ways to obtain a **UIContext** instance: (1) using the [getUIContext()](arkts-apis-window-Window.md#getuicontext10) method from ohos.window; (2) using the built-in method [getUIContext()](arkui-ts/ts-custom-component-api.md#getuicontext) of a custom component; (3) using static methods of the UIContext class such as [getCallingScopeUIContext](#getcallingscopeuicontext22). In this document, the **UIContext** instance is represented by **uiContext**.
+> - The following APIs must be called through a corresponding UIContext instance. There are three ways to obtain a **UIContext** instance: (1) using the [getUIContext()](arkts-apis-window-Window.md#getuicontext10) method from ohos.window; (2) using the built-in method [getUIContext()](arkui-ts/ts-custom-component-api.md#getuicontext) of a custom component; (3) using static methods of the UIContext class such as [getCallingScopeUIContext()](#getcallingscopeuicontext22). In this document, the **UIContext** instance is represented by **uiContext**.
 
 **Example**
 
@@ -927,13 +927,13 @@ Adds transition animations for state changes in closure code.
 
 > **NOTE**
 > - Avoid using **animateTo** in **aboutToAppear** or **aboutToDisappear**.
-> - When **animateTo** is called in [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear), the component's build method is not executed yet, and internal components are not created. This means the animation has no initial values to work with and will not function as expected.
-> - During execution of [aboutToDisappear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear), the component is being destroyed, so animations should not be used.
-> - When a component appears or disappears, animation effects can be added through [component transition](../apis-arkui/arkui-ts/ts-transition-animation-component.md).
-> - For properties that component transitions do not support, refer to [Example 2: Enabling Component Disappearance After Animation Completion](./arkui-ts/ts-explicit-animation.md#example-2-enabling-component-disappearance-after-animation-completion), which uses **animateTo** to achieve the effect of the component disappearing after the animation finishes.
-> - In certain scenarios, using animateTo with [state management V2](../../ui/state-management/arkts-state-management-overview.md#state-management-v2) may produce unexpected results. For details, see [Using animateTo Failed in State Management V2](../../ui/state-management/arkts-new-local.md#using-animateto-failed-in-state-management-v2).
-> - When a UIAbility switches from the foreground to the background, any limited iteration animations that are currently running will end immediately, thereby triggering the [onFinish](arkui-ts/ts-explicit-animation.md#animateparam) callback.
-> - If transition animations are turned off in Developer options, animations end on the current frame, and the **onFinish** callback is executed immediately. Avoid placing timing-dependent functional logic inside this callback.
+> - When **animateTo** is called in [aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear), the component's build method is not executed yet, and internal components are not created. This means the animation has no initial values to work with and will not function as expected.
+> - During execution of [aboutToDisappear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear), the component is being destroyed, so animations should not be used.
+> - When a component appears or disappears, animation effects can be added through [in-component transition](../apis-arkui/arkui-ts/ts-transition-animation-component.md).
+> - For properties that in-component transitions do not support, refer to [Example 2: Enabling Component Disappearance After Animation Completion](./arkui-ts/ts-explicit-animation.md#example-2-enabling-component-disappearance-after-animation-completion), which uses **animateTo** to achieve the effect of the component disappearing after the animation finishes.
+> - In certain scenarios, using **animateTo** with [state management V2](../../ui/state-management/arkts-state-management-overview.md#state-management-v2) may produce unexpected effects. For details, see [Using animateTo Failed in State Management V2](../../ui/state-management/arkts-new-local.md#using-animateto-failed-in-state-management-v2).
+> - When a UIAbility switches from the foreground to the background, any limited iteration animations that are currently running will end immediately, thereby triggering the [onFinish()](arkui-ts/ts-explicit-animation.md#animateparam) callback.
+> - If transition animations are turned off in developer options, animations end on the current frame, and the **onFinish** callback is executed immediately. Avoid placing timing-dependent functional logic inside this callback.
 
 **Parameters**
 
@@ -1379,9 +1379,9 @@ showAlertDialog(options: AlertDialogParamWithConfirm | AlertDialogParamWithButto
 
 Shows an alert dialog box.
 
->  **NOTE**
+> **NOTE**
 >
->  The **showAlertDialog** with [showInSubWindow](arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam) set to **true** cannot be used in the input method window. For details, see the [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1) description.
+> The **showAlertDialog** with [showInSubWindow](arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam) set to **true** cannot be used in the input method window. For details, see the [createPanel()](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1) description.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1928,7 +1928,7 @@ struct Index {
 
 setKeyboardAvoidMode(value: KeyboardAvoidMode): void
 
-Sets the avoidance mode for the virtual keyboard.
+Sets the avoid mode for the virtual keyboard.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1940,7 +1940,7 @@ Sets the avoidance mode for the virtual keyboard.
 
 | Name     | Type        | Mandatory  | Description  |
 | -------- | ---------- | ---- | ---- |
-| value | [KeyboardAvoidMode](arkts-apis-uicontext-e.md#keyboardavoidmode11)| Yes   | Keyboard avoidance mode.<br>Default value: KeyboardAvoidMode.OFFSET|
+| value | [KeyboardAvoidMode](arkts-apis-uicontext-e.md#keyboardavoidmode11)| Yes    | Avoid mode of the page when the virtual keyboard is raised.<br>Default value: **KeyboardAvoidMode.OFFSET**, which means the default avoid mode is to move the page up when the keyboard is raised.<br>If an invalid value is passed to **setKeyboardAvoidMode**, this attribute setting does not take effect. |
 
 >  **NOTE**
 >
@@ -1948,7 +1948,7 @@ Sets the avoidance mode for the virtual keyboard.
 >
 >  With **KeyboardAvoidMode.NONE**, keyboard avoidance is disabled, and the page will be covered by the displayed keyboard.
 >
->  **setKeyboardAvoidMode** only affects page layouts. It does not apply to popup components, including the following: **Dialog**, **Popup**, **Menu**, **BindSheet**, **BindContentCover**, **Toast**, **OverlayManager**. For details about the avoidance mode of popup components, see [CustomDialogControllerOptions](./arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions).
+>  **setKeyboardAvoidMode** only affects page layouts. It does not apply to popup components, including the following: **Dialog**, **Popup**, **Menu**, **BindSheet**, **BindContentCover**, **Toast**, **OverlayManager**. For details about the avoid mode of popup components, see [CustomDialogControllerOptions](./arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions).
 
 **Example**
 
@@ -1974,7 +1974,7 @@ export default class EntryAbility extends UIAbility{
 
 getKeyboardAvoidMode(): KeyboardAvoidMode
 
-Obtains the avoidance mode for the virtual keyboard.
+Obtains the avoid mode for the virtual keyboard.
 
 > **NOTE**
 >
@@ -2080,7 +2080,7 @@ See the example for [DragController](./arkts-apis-uicontext-dragcontroller.md).
 
 keyframeAnimateTo(param: KeyframeAnimateParam, keyframes: Array&lt;KeyframeState&gt;): void
 
-Generates a keyframe animation. For details about how to use this API, see [keyframeAnimateTo](arkui-ts/ts-keyframeAnimateTo.md).
+Generates a keyframe animation. For details about how to use this API, see [keyframeAnimateTo()](arkui-ts/ts-keyframeAnimateTo.md).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -4123,7 +4123,7 @@ struct Index {
 
 setPixelRoundMode(mode: PixelRoundMode): void
 
-Sets the pixel rounding mode for this page.
+Sets the pixel rounding mode for this page, which affects the pixel rounding timing of the entire page. When component-level pixel rounding cannot resolve the pixel rounding issue, you can try the **PIXEL_ROUND_AFTER_MEASURE** mode.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -4135,7 +4135,7 @@ Sets the pixel rounding mode for this page.
 
 | Name     | Type        | Mandatory  | Description  |
 | -------- | ---------- | ---- | ---- |
-| mode | [PixelRoundMode](./arkui-ts/ts-appendix-enums.md#pixelroundmode18)| Yes   | Pixel rounding mode.<br>Default value: **PixelRoundMode.PIXEL_ROUND_ON_LAYOUT_FINISH**.|
+| mode | [PixelRoundMode](./arkui-ts/ts-appendix-enums.md#pixelroundmode18)| Yes    | Pixel rounding mode.<br />Default value: **PixelRoundMode.PIXEL_ROUND_ON_LAYOUT_FINISH**.<br />The value options are as follows:<br>- **PIXEL_ROUND_ON_LAYOUT_FINISH**: performs pixel rounding after layout is complete, which is suitable for most scenarios.<br>- **PIXEL_ROUND_AFTER_MEASURE**: performs pixel rounding after the component measurement is complete. It is suitable for scenarios where component-level pixel rounding cannot resolve the pixel rounding issue, but the final size may be 1 px larger than that in the **PIXEL_ROUND_ON_LAYOUT_FINISH** mode.<br>If an invalid value is set, the **PixelRoundMode.PIXEL_ROUND_ON_LAYOUT_FINISH** mode is used. |
 
 **Example**
 
@@ -4254,7 +4254,7 @@ setImageCacheCount(value: number): void
 
 Sets the maximum number of decoded images that can be cached in the memory to speed up the loading of images from the same sources. The default value is **0**, meaning no caching. The cache follows a least-recently-used (LRU) policy: when a new image is loaded and the cache limit is exceeded, the least recently used cached image is removed. It is recommended that you set an appropriate cache count based on the application's memory requirements to avoid excessive memory consumption.
 
-**setImageCacheCount** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by @Entry.
+**setImageCacheCount** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by **@Entry**.
 
 The **setImageCacheCount**, **setImageRawDataCacheSize**, and **setImageFileCacheSize** APIs are not flexible and will not be further evolved. For complex scenarios, it is recommended that you use [ImageKnife](https://gitcode.com/CPF-ApplicationTPC/ImageKnife).
 
@@ -4302,7 +4302,7 @@ setImageRawDataCacheSize(value: number): void
 
 Sets the maximum size (in bytes) of the image data cached in the memory before decoding to speed up the loading of images from the same sources. The default value is **0**, meaning no caching. The cache follows a least-recently-used (LRU) policy: when a new image is loaded and the cache limit is exceeded, the least recently used cached image is removed. It is recommended that you set an appropriate cache count based on the application's memory requirements to avoid excessive memory consumption.
 
-**setImageRawDataCacheSize** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by @Entry.
+**setImageRawDataCacheSize** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by **@Entry**.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -4370,9 +4370,9 @@ setCustomKeyboardContinueFeature(feature: CustomKeyboardContinueFeature): void
 
 Sets whether the custom keyboard remains persistent during input field switches.
 
-When enabled, the customer keyboard will remain displayed without being dismissed and re-launched during input field switches.
+When enabled, the custom keyboard will remain displayed without being dismissed and re-launched during input field switches.
 
-When disabled, the customer keyboard will dismiss and re-launch during input field switches.
+When disabled, the custom keyboard will dismiss and re-launch during input field switches.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -4740,6 +4740,10 @@ static enableTouchPadEvent(enabled: boolean): void
 
 Sets whether to report raw touchpad events at the application level. If this API is not called, raw touchpad events are not reported by default. After this feature is enabled, the application can receive raw touchpad events through [onTouchPadEvent](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent).
 
+> **NOTE**
+>
+> Disabling raw touchpad event reporting (**enabled** set to **false**) takes effect immediately. The normal sequence of touchpad events is **begin** -> **move** -> **end/cancel** (for the definition of event phases, see [TouchPadEventPhase](./arkui-ts/ts-appendix-enums.md#touchpadeventphase)). If reporting is disabled before the sequence ends (for example, **begin** and **move** events have been reported but the **end/cancel** event has not), the system will not send the **end/cancel** event later, and the closure of the event sequence is not guaranteed.
+
 **Since**: 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
@@ -4872,7 +4876,7 @@ Removes the local input event listener.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | ---- | ---- |
-| monitor | [InputEventMonitor](arkui-ts/ts-inputeventmonitor.md#inputeventmonitor) | Yes| Listener identifier object, which is returned by [addLocalInputEventMonitor](#addlocalinputeventmonitor).|
+| monitor | [InputEventMonitor](arkui-ts/ts-inputeventmonitor.md#inputeventmonitor) | Yes | Listener identifier object, which is returned by [addLocalInputEventMonitor()](#addlocalinputeventmonitor). |
 
 **Example**
 

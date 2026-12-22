@@ -23,7 +23,7 @@ Node-API provides APIs for converting data between C/C++ and ArkTS data types an
 
 Before using Node-API to operate ArkTS objects, you need to understand the following basic concepts:
 
-- Conversion between ArkTS and C/C primitives: You can use Node-API to convert ArkTS values to C/C++ data types, for example, convert an ArkTS value into a C/C++ integer and convert an ArkTS string into a C/C++ string array. You can also convert C/C++ data into an ArkTS value and return the ArkTS value to ArkTS.
+- Conversion between ArkTS and C/C++ primitives: You can use Node-API to convert ArkTS values to C/C++ data types, for example, convert an ArkTS value into a C/C++ integer and convert an ArkTS string into a C/C++ string array. You can also convert C/C++ data into an ArkTS value and return the ArkTS value to ArkTS.
 
 ## Available APIs
 
