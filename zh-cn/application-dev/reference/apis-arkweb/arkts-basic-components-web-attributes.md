@@ -2251,7 +2251,7 @@ bypassVsyncCondition(condition: WebBypassVsyncCondition)
           .onClick(() => {
             try {
               this.controller.scrollBy(0, 5);
-            } catch (error){
+            } catch (error) {
               console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
