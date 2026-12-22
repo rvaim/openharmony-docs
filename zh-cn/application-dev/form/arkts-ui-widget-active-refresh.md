@@ -397,8 +397,7 @@
              temporary: false,
            })
              .size({
-               width: 200,
-               height: 200,
+               width: 200, height: 200,
              })
              .borderColor(Color.Black)
              .borderRadius(10)
@@ -414,28 +413,20 @@
                hilog.error(DOMAIN_NUMBER, TAG, `onError: code: ${error?.errcode}, message: ${error?.msg}`)
              })
            // ...
-           Button($r('app.string.button_update'))
-             .onClick(() => {
-               hilog.info(DOMAIN_NUMBER, TAG, `click to check requestForm, formId: ${this.formId}`);
-               // formId需要为实际需要刷新的卡片ID
-               if (this.formId != null) {
-                 formHost.requestForm(this.formId).then(() => {
-                   hilog.info(DOMAIN_NUMBER, TAG, 'EntryFormAbility requestForm success.');
-                 }).catch((error: BusinessError) => {
-                   hilog.error(DOMAIN_NUMBER, TAG,
-                     `EntryFormAbility requestForm fail, code: ${error?.code}, message: ${error?.message}`);
-                   hilog.error(DOMAIN_NUMBER, TAG, `EntryFormAbility requestForm fail, code: ${this.formId}`);
-                 })
-               }
-             })
-             .margin(5)
-             .width('50%')
-         }
-         .width('100%')
-         .height('100%')
-       }
-       .width('100%')
-       .height('100%')
+           Button($r('app.string.button_update')).onClick(() => {
+             hilog.info(DOMAIN_NUMBER, TAG, `click to check requestForm, formId: ${this.formId}`);
+             // formId需要为实际需要刷新的卡片ID
+             if (this.formId != null) {
+               formHost.requestForm(this.formId).then(() => {
+                 hilog.info(DOMAIN_NUMBER, TAG, 'EntryFormAbility requestForm success.');
+               }).catch((error: BusinessError) => {
+                 hilog.error(DOMAIN_NUMBER, TAG,
+                   `EntryFormAbility requestForm fail, code: ${error?.code}, message: ${error?.message}, formId: ${this.formId}`);
+               })
+             }
+           }).margin(5).width('50%')
+         }.width('100%').height('100%')
+       }.width('100%').height('100%')
      }
    }
    ```
