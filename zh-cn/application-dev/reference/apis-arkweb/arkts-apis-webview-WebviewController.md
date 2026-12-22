@@ -7527,7 +7527,11 @@ startCamera(): void
 
 **需要权限：**ohos.permission.CAMERA
 
-使用摄像头功能前请在module.json5中添加上述权限，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+> **说明：**
+>
+> 使用摄像头功能前请在module.json5中添加上述权限。
+>
+> 具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
