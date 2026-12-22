@@ -6,7 +6,7 @@
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
 
-开发者经常需要在应用中显示一些图片，例如：按钮中的icon、网络图片、本地图片等。在应用中显示图片需要使用Image组件实现，Image支持多种图片格式，包括png、jpg、jpeg等格式，不支持apng和svga格式，具体支持格式和用法请参考[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)组件。
+应用中的按钮图标、网络图片和本地图片可以通过Image组件显示。Image支持png、jpg、jpeg等图片格式，不支持apng和svga格式，具体支持格式和用法请参考[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)组件。
 
 
 Image通过调用接口来创建，接口调用形式如下：
@@ -168,7 +168,7 @@ Image支持加载存档图、多媒体像素图和可绘制描述符三种类型
        }
      }
      ```
-    2. 从媒体库获取的url格式通常如下。
+    2. 从媒体库获取的url格式示例如下。
        <!-- @[fileLibrary_format](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/LoadingResources.ets) -->
   
        ``` TypeScript
@@ -209,27 +209,34 @@ struct HttpExample {
 
   // 使用createHttp接口将加载的网络图片返回的数据解码成PixelMap格式，再显示在Image组件上
   aboutToAppear(): void {
-    http.createHttp().request('xxx://xxx.xxx.xxx/example.png', // 需要替换为开发者所需的资源文件，资源文件中的value值请替换为真实路径
+    const httpRequest = http.createHttp();
+    httpRequest.request('xxx://xxx.xxx.xxx/example.png', // 需要替换为开发者所需的资源文件，资源文件中的value值请替换为真实路径
       (error: BusinessError, data: http.HttpResponse) => {
-        if (error) {
-          hilog.error(DOMAIN, TAG, `hello http request failed. Code: ${error.code}, message: ${error.message}`);
-          return;
-        };
-        this.outData = data;
-        // 将网络地址成功返回的数据，解码成PixelMap格式
-        if (http.ResponseCode.OK === this.outData.responseCode) {
-          let imageData: ArrayBuffer = this.outData.result as ArrayBuffer;
-          let imageSource: image.ImageSource = image.createImageSource(imageData);
-          let options: image.DecodingOptions = {
-            'desiredPixelFormat': image.PixelMapFormat.RGBA_8888,
-          };
-          imageSource.createPixelMap(options).then((pixelMap: PixelMap) => {
-            this.image = pixelMap;
-            imageSource.release();
-          }).catch((error: BusinessError) => {
-            hilog.error(DOMAIN, TAG, `Failed to create pixelMap: ${error.code}, ${error.message}`);
-          });
-        };
+        try {
+          if (error) {
+            hilog.error(DOMAIN, TAG, `hello http request failed. Code: ${error.code}, message: ${error.message}`);
+            return;
+          }
+          this.outData = data;
+          // 将网络地址成功返回的数据，解码成PixelMap格式
+          if (http.ResponseCode.OK === this.outData.responseCode) {
+            let imageData: ArrayBuffer = this.outData.result as ArrayBuffer;
+            let imageSource: image.ImageSource = image.createImageSource(imageData);
+            let options: image.DecodingOptions = {
+              'desiredPixelFormat': image.PixelMapFormat.RGBA_8888,
+            };
+            imageSource.createPixelMap(options).then((pixelMap: PixelMap) => {
+              this.image = pixelMap;
+              imageSource.release();
+            }).catch((error: BusinessError) => {
+              imageSource.release();
+              hilog.error(DOMAIN, TAG, `Failed to create pixelMap: ${error.code}, ${error.message}`);
+            });
+          }
+        } finally {
+          // 请求回调完成后释放HttpRequest对象
+          httpRequest.destroy();
+        }
       });
   };
 
@@ -430,7 +437,7 @@ SVG图源通过`<image>`标签的`xlink:href`属性指定本地位图路径，�
 
 ## 添加属性
 
-给Image组件设置属性可以使图片显示更灵活，达到一些自定义的效果。以下是几个常用属性的使用示例，完整属性信息详见[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)。
+给Image组件设置属性可以调整图片的显示效果。以下列出几个常用属性的使用示例，完整属性信息详见[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)。
 
 ### 设置图片缩放类型
 

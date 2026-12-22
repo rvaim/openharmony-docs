@@ -67,7 +67,7 @@ TextPicker(options?: TextPickerOptions)
 | 名称 | 类型                                                 | 只读 | 可选 | 说明                                                         |
 | ---- | ---------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
 | icon | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否   | 否   | 图片资源。当icon为string类型时，表示图片存放的路径，例如"/common/hello.png"；当icon为Resource类型时，表示资源引用。 |
-| text | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否   | 是   | 文本信息。<br>默认值：空字符串<br>**说明**：<br>1. 未设置该属性时，使用默认值。<br>2. 当文本长度大于列宽时，文本被截断。 |
+| text | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否   | 是   | 文本内容，不表示尺寸或长度单位。<br>默认值：空字符串<br>**说明**：<br>1. 未设置该属性时，使用默认值。<br>2. 当文本长度大于列宽时，文本被截断。 |
 
 ## TextCascadePickerRangeContent<sup>10+</sup>对象说明
 
@@ -81,7 +81,7 @@ TextPicker(options?: TextPickerOptions)
 
 | 名称 | 类型                                                 | 只读 | 可选 | 说明   |
 | ------ | -------------------------------------------------------- | ---- | ---------- | ---------- |
-| text   | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否  | 否  | 文本信息。<br>**说明**：当文本长度大于列宽时，文本被截断。 |
+| text   | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否  | 否  | 文本内容，不表示尺寸或长度单位。<br>**说明**：当文本长度大于列宽时，文本被截断。 |
 | children   | [TextCascadePickerRangeContent](#textcascadepickerrangecontent10对象说明)[] | 否  | 是  | 联动数据。表示当前数据项的子选项数组，用于构建多列联动数据选择器的层级结构。数组的每个元素为[TextCascadePickerRangeContent](#textcascadepickerrangecontent10对象说明)类型，包含text和children属性，支持多级嵌套。当选择器支持多级联动时传入此参数；不传入时表示该选项没有子级数据。 |
 ## DividerOptions<sup>12+</sup>对象说明
 
@@ -745,8 +745,8 @@ onCancel(callback: () => void)
 
 | 名称   | 类型                                     | 只读 | 可选 | 说明                      |
 | ----- | ---------------------------------------- | ---- | ---- | ------------------------- |
-| minFontSize | number \| string \| [Resource](ts-types.md#resource) | 否 | 是 | 设置文本最小显示字号，与maxFontSize配合使用。当需要限制文本的最小显示尺寸以避免文本过小或需要实现字号自适应时传入此参数。<br>**说明**：当设置minFontSize和maxFontSize时，font中的size将不生效。默认最大行数为1，自适应高度方式为MIN_FONT_SIZE_FIRST。详细规则请参考Text组件的[minFontSize](ts-basic-components-text.md#minfontsize)属性。 |
-| maxFontSize  | number \| string \| [Resource](ts-types.md#resource) | 否   | 是   | 设置文本最大显示字号，与minFontSize配合使用。当需要限制文本的最大显示尺寸以避免文本过大或需要实现字号自适应时传入此参数。<br>**说明**：当设置minFontSize和maxFontSize时，font中的size将不生效。详细规则请参考Text组件的[maxFontSize](ts-basic-components-text.md#maxfontsize)属性。                     |
+| minFontSize | number \| string \| [Resource](ts-types.md#resource) | 否 | 是 | 设置文本最小显示字号。number类型单位为fp；string类型支持number类型取值的字符串形式，可附带单位，例如"10"、"10fp"，不支持百分比字符串。与maxFontSize配合使用。当需要限制文本的最小显示字号或实现字号自适应时传入此参数。<br>**说明**：当设置minFontSize和maxFontSize时，font中的size将不生效。默认最大行数为1，自适应高度方式为MIN_FONT_SIZE_FIRST。详细规则请参考Text组件的[minFontSize](ts-basic-components-text.md#minfontsize)属性。 |
+| maxFontSize  | number \| string \| [Resource](ts-types.md#resource) | 否   | 是   | 设置文本最大显示字号。number类型单位为fp；string类型支持number类型取值的字符串形式，可附带单位，例如"10"、"10fp"，不支持百分比字符串。与minFontSize配合使用。当需要限制文本的最大显示字号或实现字号自适应时传入此参数。<br>**说明**：当设置minFontSize和maxFontSize时，font中的size将不生效。详细规则请参考Text组件的[maxFontSize](ts-basic-components-text.md#maxfontsize)属性。                     |
 | overflow | [TextOverflow](ts-appendix-enums.md#textoverflow) | 否 | 是 | 文本截断方式。当设置为MARQUEE时，该属性不生效。详细规则请参考Text组件的[textOverflow](ts-basic-components-text.md#textoverflow)属性。 |
 
 ## OnTextPickerChangeCallback<sup>18+</sup>
