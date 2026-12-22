@@ -1277,7 +1277,7 @@ type UserRecognitionResultCallback = (result: UserRecognitionResult) => void
 
 > **说明：**
 >
-> 每次调用getUserRecognitionMgr()返回新的UserRecognitionMgr实例。onUserRecognitionChange()和offUserRecognitionChange()需使用同一实例。
+> 每次调用[getUserRecognitionMgr()](#userauthgetuserrecognitionmgr)返回新的UserRecognitionMgr实例。[onUserRecognitionChange()](#onuserrecognitionchange)和[offUserRecognitionChange()](#offuserrecognitionchange)需使用同一实例。
 
 **起始版本：** 26.0.1
 

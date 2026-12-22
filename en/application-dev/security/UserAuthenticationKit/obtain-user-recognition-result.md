@@ -27,9 +27,9 @@ For details about parameters, return values, error codes, and other descriptions
 
    The permission is granted in system_grant mode. You only need to declare it in module.json5.
 
-2. Call [getUserRecognitionMgr()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#userauthgetuserrecognitionmgr) to obtain an instance.
+2. Call [getUserRecognitionMgr](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#userauthgetuserrecognitionmgr) to obtain an instance.
 
-3. Call [getUserRecognitionResult()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#getuserrecognitionresult) to obtain the latest recognition result, or call [onUserRecognitionChange()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#onuserrecognitionchange) to subscribe to change events.
+3. Call [getUserRecognitionResult](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#getuserrecognitionresult) to obtain the latest recognition result, or call [onUserRecognitionChange](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#onuserrecognitionchange) to subscribe to change events.
 
 <!-- @[user_recognition_result](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/UserAuthentication/entry/src/main/ets/pages/Index.ets) -->
 
