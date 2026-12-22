@@ -215,7 +215,7 @@ removePreferencesFromCache(context: Context, options: Options): Promise&lt;void&
 
 从缓存中移除指定的Preferences实例，使用Promise异步回调。
 
-应用首次调用[getPreferences()](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences()](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences将会重新读取持久化文件，生成新的Preferences实例。
+应用首次调用[getPreferences()](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences()](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences()将会重新读取持久化文件，生成新的Preferences实例。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -272,7 +272,7 @@ removePreferencesFromCacheSync(context: Context, options: Options):void
 
 从缓存中移除指定的Preferences实例，此为同步接口。
 
-应用首次调用[getPreferences()](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences()](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences将会重新读取持久化文件，生成新的Preferences实例。
+应用首次调用[getPreferences()](#sendablepreferencesgetpreferences)接口获取某个Preferences实例后，该实例会被缓存起来，后续调用[getPreferences()](#sendablepreferencesgetpreferences)时不会再次从持久化文件中读取，直接从缓存中获取Preferences实例。调用此接口移除缓存中的实例之后，再次getPreferences()将会重新读取持久化文件，生成新的Preferences实例。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
