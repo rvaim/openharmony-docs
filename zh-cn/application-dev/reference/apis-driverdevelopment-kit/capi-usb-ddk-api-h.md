@@ -615,7 +615,7 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
  
 | 参数项 | 描述 |
 | -- | -- |
-| const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | 用于传输数据的管道，其中端点的方向须为OUT（写）。 |
+| [struct UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | 用于传输数据的管道，其中端点的方向须为OUT（写）。 |
 | uint8_t *buffer | 数据缓冲区，即设备内存缓冲区，须通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建。 |
 | uint32_t bufferSize | 缓冲区大小，单位：Byte，须与创建缓冲区时指定的size一致。 |
 | uint32_t offset | 缓冲区中数据的起始位置，单位：Byte。offset与writeLength之和不大于bufferSize。 |
@@ -647,7 +647,7 @@ UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe *pipe, uint8_t *buffer
  
 | 参数项 | 描述 |
 | -- | -- |
-| const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | 用于传输数据的管道，其中端点的方向须为IN（读）。 |
+| [struct UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | 用于传输数据的管道，其中端点的方向须为IN（读）。 |
 | uint8_t *buffer | 数据缓冲区，即设备内存缓冲区，须通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建。 |
 | uint32_t bufferSize | 缓冲区大小，单位：Byte，须与创建缓冲区时指定的size一致。 |
 | uint32_t offset | 缓冲区中数据的起始位置，单位：Byte。offset与readLength之和不大于bufferSize。 |
