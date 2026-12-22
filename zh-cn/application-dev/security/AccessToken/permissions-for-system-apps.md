@@ -8314,8 +8314,6 @@
 
 **起始版本**：26.0.0
 
-**变更信息**：从API版本26.1.0开始，增加支持在设备类型Car上申请。
-
 ## ohos.permission.EXEC_CLI_TOOL
 
 允许系统应用执行CLI工具。
@@ -8329,8 +8327,6 @@
 **支持设备**：Phone | PC/2in1 | Tablet | Car
 
 **起始版本**：26.0.0
-
-**变更信息**：从API版本26.1.0开始，增加支持在设备类型Car上申请。
 
 ## ohos.permission.cli.GET_STORAGE_MANAGER
 
