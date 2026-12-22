@@ -201,7 +201,7 @@ libusb_ndk.z.so
     struct UsbControlRequestSetup strDescSetup;
     strDescSetup.bmRequestType = 0x21;
     strDescSetup.bRequest = 0x09;
-    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // Report Type和Report ID
+    strDescSetup.wValue = ((0x03 << BIT_EIGHT) | 0x02); // desc Index
     strDescSetup.wIndex = 0x0;
     strDescSetup.wLength = 0x02;
     uint8_t data[128] = {0x02, 0x02};
