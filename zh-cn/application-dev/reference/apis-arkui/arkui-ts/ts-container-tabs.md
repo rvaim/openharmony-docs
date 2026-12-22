@@ -5268,36 +5268,41 @@ struct TabsTopFloatingStyleExample {
 
 ```ts
 import { ComponentContent } from '@kit.ArkUI';
- 
+
+@Builder
+function miniBarBuilder() {
+  Row({ space: 8 }) {
+    Image($r('app.media.startIcon')).width(24).height(24)
+    Text('MiniBar')
+  }
+}
+
 @Entry
 @Component
 struct TabsMiniBarExample {
   private tabsController: TabsController = new TabsController();
- 
-  @Builder
-  miniBarBuilder() {
-    Row({ space: 8 }) {
-      Image($r('app.media.startIcon')).width(24).height(24)
-      Text('MiniBar')
-    }
-  }
- 
+
   build() {
     Column({ space: 12 }) {
       Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
         TabContent() {
           Text('Tab 1')
         }.tabBar('Tab 1')
- 
         TabContent() {
           Text('Tab 2')
         }.tabBar('Tab 2')
+        TabContent() {
+          Text('Tab 3')
+        }.tabBar('Tab 3')
+        TabContent() {
+          Text('Tab 4')
+        }.tabBar('Tab 4')
       }
       .width('100%')
       .height(400)
       .barFloatingStyle({
         minibar: {
-          builder: new ComponentContent(this.getUIContext(), wrapBuilder(this.miniBarBuilder)),
+          builder: new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder)),
           miniBarWidth: { smallBarWidth: 96, mediumBarWidth: 120, largeBarWidth: 144 },
           miniBarStyle: TabsMiniBarStyle.COLLAPSE,
           barLayoutMode: TabsMiniBarLayoutMode.HORIZONTAL,
@@ -5316,7 +5321,7 @@ struct TabsMiniBarExample {
           }
         }
       })
- 
+
       Button('切换迷你栏样式')
         .onClick(() => {
           this.tabsController.changeMiniBarStyle(TabsMiniBarStyle.EXPAND);
@@ -5327,3 +5332,5 @@ struct TabsMiniBarExample {
   }
 }
 ```
+
+![tabsMiniBar](figures/tabsMiniBar.png)
