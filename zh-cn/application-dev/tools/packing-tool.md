@@ -3066,34 +3066,39 @@ Add archive entry failed.
 
 **错误描述**
 
-向压缩包中添加文件或目录条目失败。
+打包工具遍历待打包目录失败，无法获取目录内容并向压缩包添加目录或文件条目。
 
 **可能原因**
 
-待打包文件夹为空。
+待打包目录无法遍历，`listFiles()`返回`null`。常见于目录无读取权限、路径异常、目录被占用或发生I/O错误。
+
+> 说明：合法的空目录不会触发该错误，打包工具会为目录写入空目录条目。
 
 **处理步骤**
 
-仅作告警提示，无需处理。
+1. 根据日志中“Error Message:”后的`listFiles null, directory name is <目录名>.`定位无法遍历的目录。
+2. 检查该目录是否存在、是否有读取权限、是否被占用或存在I/O异常。
+3. 修复后重新打包，确认该目录中的文件已包含在产物中。
 
-根据“Error Message:”信息获取待打包空文件目录，确认该空文件符合打包预期。
-
-### 10018005 打包libs目录异常
+### 10018005 多线程打包异常
 **错误信息**
 
 Packing with multiple threads exception.
 
 **错误描述**
 
-打包libs目录异常。
+开启native库压缩（`compressNativeLibs`为`true`）时，打包工具使用多线程压缩并写入模块目录，过程中发生异常。
 
 **可能原因**
 
-打包libs目录异常。
+1. 多线程压缩或写入条目时，工作线程抛出异常（`ExecutionException`），例如读取、压缩文件失败。
+2. 打包线程被中断（`InterruptedException`）。
 
 **处理步骤**
 
-根据日志中“Error Message:”，确认异常信息。
+1. 根据日志中“Error Message:”后的`Pack dir exist Exception (InterruptedException | ExecutionException): <异常信息>`定位异常类型和失败文件。
+2. 检查待打包目录（尤其是`libs`目录下的so文件）是否可读、被占用或权限异常，并检查输出目录写权限和磁盘空间。
+3. 清理构建产物后重试；若仍失败，保留完整日志进一步定位。
 
 ### 10018006 fastApp模式重打包HSP异常
 **错误信息**
@@ -3102,15 +3107,20 @@ Repack hsp exception.
 
 **错误描述**
 
-fastApp模式重打包HSP异常。
+fastApp模式下重新打包HSP失败。
 
 **可能原因**
 
-重打包HSP异常。
+1. 打开或创建输出HSP压缩包失败（输出目录无写权限、磁盘空间不足、目标文件被占用等）。
+2. 向压缩包中添加`pack.info`或解压后的HSP条目失败。
+3. 创建临时解压目录失败（临时目录无权限或可用空间不足）。
+4. 多线程复制或压缩源HSP条目时工作线程异常或被中断。
 
 **处理步骤**
 
-根据日志中“Error Message:”，确认异常信息。
+1. 根据日志中“Error Message:”后的具体信息定位失败环节，例如`Fast App repack HSP open zip failed.`、`Can't create directory: ...`、`Fast App repack HSP add file to zip failed.`或`Repack hsp exist Exception ...`。
+2. 检查源HSP是否完整可读，检查输出目录和临时目录的写权限、占用情况及剩余磁盘空间。
+3. 修复后重试；若为多线程执行异常，重新打包并保留完整日志。
 
 ### 10019001 增量打包HAP异常
 **错误信息**
