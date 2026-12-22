@@ -30,8 +30,8 @@ typedef struct {...} OH_WifiLinkedInfo
 | char bssid[WIFI_MAC_LEN] | BSSID（Basic Service Set Identifier，基本服务集标识符），即Wi-Fi接入点（路由器/AP）的MAC地址。如果应用已申请ohos.permission.GET_WIFI_PEERS_MAC权限，返回结果中的bssid为真实BSSID地址；否则为随机设备地址。<br>长度 WIFI_MAC_LEN = 18。|
 | int32_t rssi | 热点的信号强度(dBm)。RSSI（Received Signal Strength Indicator，接收信号强度指示）。|
 | int32_t band | 热点的Wi-Fi频段信息。1表示2.4GHz；2表示5GHz。|
-| int32_t linkSpeed | Wi-Fi热点的上行速度单位Mbps。|
-| int32_t rxLinkSpeed | Wi-Fi热点的下行速度单位Mbps。|
+| int32_t linkSpeed | Wi-Fi热点的上行速度，单位Mbps。|
+| int32_t rxLinkSpeed | Wi-Fi热点的下行速度，单位Mbps。|
 | int32_t maxSupportedTxLinkSpeed | 当前支持的最大上行速率单位Mbps。|
 | int32_t maxSupportedRxLinkSpeed | 当前支持的最大下行速率单位Mbps。|
 | int32_t frequency | 热点的频率，单位：MHz。|
