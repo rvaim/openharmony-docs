@@ -262,7 +262,7 @@ function get(): void {
       let node : Node | null = result.getNodeByPath("rootNode/Scene/");
       if (node) {
         // 获取children中下标为0的节点，若无则返回null。
-        let childNode : Node | null = result.root?.children.get(0);
+        let childNode : Node | null = result.root ? result.root.children.get(0) : null;
       }
     }
   }).catch((err: Error) => {
