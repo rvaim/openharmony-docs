@@ -218,24 +218,6 @@ type ItemClickedNotifyCallback = (itemInfo: ItemInfo, clickType: ClickType) => v
 | itemInfo    | [ItemInfo](#iteminfo) | 是    | 被点击的宫格类型。包括缩略图宫格和相机宫格。 |
 | clickType  | [ClickType](#clicktype) | 是 | 点击操作的类型。 |
 
-## ItemLongPressedCallback
- 
-type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void;
- 
-宫格界面长按照片事件的回调。
- 
-**模型约束：**  此接口仅可在Stage模型下使用。
- 
-**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
- 
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
- 
-**参数：**
- 
-| 参数名 | 类型                            | 必填 | 说明 |
-| ----- |-------------------------------| ----- |----------------------------------------------|
-| longPressedItemInfo    | [BaseItemInfo](#baseiteminfo) | 是    | 照片的基本信息。<br>**注意：**<br>返回信息只包含[BaseItemInfo](#baseiteminfo)中的URI。 |
-
 **示例：**
 
 ```ts
@@ -383,6 +365,24 @@ struct PickerPage {
   }
 }
 ```
+
+## ItemLongPressedCallback
+
+type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void;
+
+宫格界面长按照片事件的回调。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名 | 类型                            | 必填 | 说明 |
+| ----- |-------------------------------| ----- |----------------------------------------------|
+| longPressedItemInfo    | [BaseItemInfo](#baseiteminfo) | 是    | 照片的基本信息。<br>**注意：**<br>返回信息只包含[BaseItemInfo](#baseiteminfo)中的URI。 |
 
 ## ScrollStopAtEndCallback<sup>23+</sup>
 
