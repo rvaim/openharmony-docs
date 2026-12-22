@@ -550,7 +550,7 @@ OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(OH_AudioStreamBuild
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：<br>1. 参数builder或audioCapturer为nullptr。<br>2. builder不是录制流类型。<br>3. 创建OHAudioCapturer失败，例如缺少ohos.permission.MICROPHONE权限、音频服务异常或系统资源不足。<br>AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED：创建超低时延音频流时，应用缺少ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM权限。<br>适用版本：26.1.0+<br>AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY：当前硬件不支持超低时延。<br>适用版本：26.1.0+ |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：<br>1. 参数builder或audioCapturer为nullptr。<br>2. builder不是录制流类型。<br>3. 创建OHAudioCapturer失败，可能是权限不足（例如缺少麦克风权限）、音频服务异常或系统资源不足。<br>AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED：创建超低时延音频流时，应用缺少ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM权限。<br>适用版本：26.1.0+<br>AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY：当前硬件不支持超低时延。<br>适用版本：26.1.0+ |
 
 ### OH_AudioStreamBuilder_SetFrameSizeInCallback()
 

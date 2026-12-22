@@ -121,7 +121,7 @@ OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：音频采集器状态异常或启动失败，例如未获得ohos.permission.MICROPHONE权限、后台录音权限校验失败。 |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：音频采集器状态异常或启动失败，例如后台录音权限校验失败。 |
 
 ### OH_AudioCapturer_Pause()
 
