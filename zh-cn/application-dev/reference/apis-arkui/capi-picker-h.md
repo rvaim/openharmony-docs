@@ -206,7 +206,7 @@ void OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex(ArkUI_TextPickerRangeCo
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针，需先通过OH_ArkUI_TextPickerRangeContentArray_Create创建。 |
-| char* text | [入参] 指向以空字符结尾的文本字符串。 |
+| char* text | 文本内容。 |
 | int32_t index | 数组索引，取值范围为[0, 数组长度-1]，从0开始。超出范围时不生效。 |
 
 ### OH_ArkUI_TextPickerRangeContentArray_Destroy()
@@ -268,7 +268,7 @@ void OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex(ArkUI_TextCascad
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针，需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
-| char* text | [入参] 指向以空字符结尾的文本字符串。 |
+| char* text | 文本内容。 |
 | int32_t index | 数组索引，取值范围为[0, 数组长度-1]，从0开始。超出范围时不生效。 |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex()
@@ -349,7 +349,7 @@ void OH_ArkUI_PickerIndicatorStyle_Dispose(ArkUI_PickerIndicatorStyle* style)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)* style | [入参] 指向要销毁的[ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)实例。 |
+| [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)* style | 要销毁的[ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)实例。 |
 
 ### OH_ArkUI_PickerComponentTextStyle_Create()
 

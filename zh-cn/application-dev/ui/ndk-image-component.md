@@ -324,7 +324,7 @@ nativeNodeApi->setAttribute(image1, NODE_IMAGE_ORIENTATION, &orientationItem);
 
 ## 监听图片事件
 
-通过注册全局事件接收器接收节点事件，并在具体节点上通过[ArkUI_NodeEventType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)中的NODE_IMAGE_ON_COMPLETE、NODE_IMAGE_ON_ERROR和NODE_IMAGE_ON_SVG_PLAY_FINISH事件类型注册需要监听的图片事件。
+通过注册全局事件接收器接收所有节点事件，并在具体节点上通过[ArkUI_NodeEventType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)中的NODE_IMAGE_ON_COMPLETE，NODE_IMAGE_ON_ERROR，NODE_IMAGE_ON_SVG_PLAY_FINISH和NODE_IMAGE_ON_DOWNLOAD_PROGRESS接口来注册特定事件来实现图片事件的监听。
 
 ### 注册全局事件接收器
 

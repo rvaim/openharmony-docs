@@ -336,7 +336,7 @@ picker->SetSelectionIndicatorDivider(0xFF0000FF, 2.0f, 20.0f, 20.0f);
 
 ## 监听Picker事件
 
-通过[registerNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)在Picker节点上注册[ArkUI_NodeEventType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)中的事件，并为事件指定自定义事件ID。事件触发后，需通过[addNodeEventReceiver](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver)注册组件级回调，或通过[registerNodeEventReceiver](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeeventreceiver)注册全局回调进行处理；可通过[OH_ArkUI_NodeEvent_GetTargetId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeevent_gettargetid)获取自定义事件ID并分发事件。Picker组件支持的事件如下：
+本示例通过[registerNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)注册Picker组件的事件类型[ArkUI_NodeEventType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)，使用ArkUI_NodeEventItem结构体为每个事件指定独立的回调函数。开发者无需额外注册全局回调函数，每个事件项直接绑定回调函数。Picker组件支持的事件如下：
 
 | 枚举 | 说明 | 起始版本 |
 |------|------|---------|
@@ -345,7 +345,7 @@ picker->SetSelectionIndicatorDivider(0xFF0000FF, 2.0f, 20.0f, 20.0f);
 
 ### 监听选择变化事件
 
-通过[registerNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)在Picker节点上注册`NODE_PICKER_EVENT_ON_CHANGE`事件，并传入自定义事件ID。事件回调可根据事件类型和[自定义事件ID](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeevent_gettargetid)分发处理逻辑；事件数据包含选中项的索引值。
+通过[registerNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)注册`NODE_PICKER_EVENT_ON_CHANGE`事件，使用ArkUI_NodeEventItem结构体指定回调函数，可以监听Picker组件的选择变化。事件回调中会返回选中项的索引值。
 
 <!-- @[on_picker_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/native_type_sample/entry/src/main/cpp/ContainerPickerEventsMaker.cpp) -->
 
@@ -355,7 +355,7 @@ api->registerNodeEvent(picker, NODE_PICKER_EVENT_ON_CHANGE, K_ON_CHANGE_EVENT_ID
 
 ### 监听滚动停止事件
 
-通过[registerNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)在Picker节点上注册`NODE_PICKER_EVENT_ON_SCROLL_STOP`事件，并传入自定义事件ID。事件回调可根据事件类型和[自定义事件ID](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeevent_gettargetid)分发滚动停止时的选择变化处理逻辑。与`NODE_PICKER_EVENT_ON_CHANGE`事件相比，该事件只在滚动停止时触发，适合需要在滚动完成后再处理选择的场景。
+通过[registerNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)注册`NODE_PICKER_EVENT_ON_SCROLL_STOP`事件，使用ArkUI_NodeEventItem结构体指定回调函数，可以监听Picker组件滚动停止时的选择变化。与`NODE_PICKER_EVENT_ON_CHANGE`事件相比，该事件只在滚动停止时触发，适合需要在滚动完成后再处理选择的场景。
 
 <!-- @[on_scroll_stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/native_type_sample/entry/src/main/cpp/ContainerPickerEventsMaker.cpp) -->
 

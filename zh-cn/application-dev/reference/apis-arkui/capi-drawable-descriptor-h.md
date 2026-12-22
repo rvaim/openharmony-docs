@@ -372,8 +372,8 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationFrameDurations(ArkUI_DrawableDes
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md)* drawableDescriptor | DrawableDescriptor对象指针。 |
-| uint32_t* durations | [入参] 指向单帧播放时间数组的指针，时间单位为ms。数组大小必须与PixelMap图片数组大小相同，否则返回错误码ARKUI_ERROR_CODE_PARAM_INVALID。每帧播放时间取值范围：[0, +∞)。未设置该数组时，按总时长均匀分配各帧播放时间。该设置的优先级高于[OH_ArkUI_DrawableDescriptor_SetAnimationDuration](#oh_arkui_drawabledescriptor_setanimationduration)；同时设置时，OH_ArkUI_DrawableDescriptor_SetAnimationDuration不生效。 |
-| size_t size | 数组元素个数，必须与PixelMap图片数组大小相同，否则返回错误码ARKUI_ERROR_CODE_PARAM_INVALID。 |
+| uint32_t* durations | 动图中的单帧播放时间数组，单位ms。<br/>不设置则按照总时间播放。设置的优先级高于[OH_ArkUI_DrawableDescriptor_SetAnimationDuration](#oh_arkui_drawabledescriptor_setanimationduration)，即同时设置了OH_ArkUI_DrawableDescriptor_SetAnimationDuration和OH_ArkUI_DrawableDescriptor_SetAnimationFrameDurations时，OH_ArkUI_DrawableDescriptor_SetAnimationDuration不生效。<br/>数组大小必须与PixelMap图片数组大小相同。<br/>每帧播放时间取值范围：[0, +∞)。默认值：均匀分配总时长。 |
+| size_t size | 数组大小（元素个数），必须与PixelMap图片数组大小相同，否则返回错误码ARKUI_ERROR_CODE_PARAM_INVALID。 |
 
 **返回：**
 
@@ -398,8 +398,8 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationFrameDurations(ArkUI_DrawableDes
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md)* drawableDescriptor | DrawableDescriptor对象指针。 |
-| uint32_t* durations | [出参] 指向用于接收动图单帧播放时间数组的缓冲区，数组元素的单位为ms。 |
-| size_t* size | [出参] 指向数组元素个数的变量。 |
+| uint32_t* durations | 动图中的单帧播放时间数组。 |
+| size_t* size | 数组大小。 |
 
 **返回：**
 
@@ -450,7 +450,7 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationAutoPlay(ArkUI_DrawableDescripto
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md)* drawableDescriptor | DrawableDescriptor对象指针。 |
-| uint32_t* autoPlay | [出参] 指向自动播放状态的变量。取值为1表示自动播放，0表示不自动播放。 |
+| uint32_t* autoPlay | 是否自动播放。1表示自动播放，0表示不自动播放。 |
 
 **返回：**
 
@@ -500,7 +500,7 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationStopMode(const ArkUI_DrawableDes
 | 参数项 | 描述 |
 | -- | -- |
 | const [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md)* drawableDescriptor | [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md)对象指针。 |
-| [DrawableDescriptor_AnimationStopMode](#drawabledescriptor_animationstopmode)* mode | [出参] 指向动图停止模式的变量。取值含义请参考[DrawableDescriptor_AnimationStopMode](#drawabledescriptor_animationstopmode)。|
+| [DrawableDescriptor_AnimationStopMode](#drawabledescriptor_animationstopmode)* mode | 动图停止模式。 <br/>取值含义请参考[DrawableDescriptor_AnimationStopMode](#drawabledescriptor_animationstopmode)。|
 
 **返回：**
 
@@ -666,7 +666,7 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationStatus(ArkUI_DrawableDescriptor_
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_DrawableDescriptor_AnimationController](capi-arkui-nativemodule-arkui-drawabledescriptoranimationcontroller.md)* controller | DrawableDescriptor动图控制器对象指针。 |
-| [DrawableDescriptor_AnimationStatus](#drawabledescriptor_animationstatus)* status | [出参] 指向DrawableDescriptor动图播放状态的变量。 |
+| [DrawableDescriptor_AnimationStatus](#drawabledescriptor_animationstatus)* status | DrawableDescriptor动图的播放状态。 |
 
 **返回：**
 
