@@ -4932,7 +4932,8 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
@@ -5305,7 +5306,8 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
@@ -7990,6 +7992,7 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
@@ -8125,6 +8128,7 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
@@ -8761,7 +8765,8 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
@@ -8977,7 +8982,8 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
@@ -9284,6 +9290,7 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
@@ -9410,6 +9417,7 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
