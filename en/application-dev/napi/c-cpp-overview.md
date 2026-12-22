@@ -13,7 +13,7 @@ status: active
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=235c2cef2c01aded2d0dcd8f4c12337fcc18fc53 translatedAt=2026-11-09T08:52:17.285Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a6bd39db01a026c595712fa76234163c7a4fc63f translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 The OpenHarmony NDK provides industry standard libraries [musl libc](../reference/native-lib/musl.md) and [C++ Standard Library](../reference/native-lib/cpp.md). This topic describes the mechanisms of these libraries in OpenHarmony. Understanding these mechanisms helps you avoid pitfalls during NDK development.
 
@@ -43,9 +43,9 @@ The dynamic linker must be associated with a specific namespace when it loads th
 
 OpenHarmony has the following types of linker namespaces:
 
-- Default ns: default namespace created for locating the .so files in **/system/lib{abi}** and **/vendor/lib{abi}** when the dynamic linker stats.
+- Default ns: default namespace created for locating the .so files in **/system/lib{abi}** and **/vendor/lib{abi}** when the dynamic linker starts.
 
-- NDK ns: default namespace created for exposing the NDK interfaces in .so files in **/system/lib{abi}/ndk** when the dynamic linker stats.
+- NDK ns: default namespace created for exposing the NDK interfaces in .so files in **/system/lib{abi}/ndk** when the dynamic linker starts.
 
 - App ns: namespace created when an application is started. It directs to the application installation path (sandbox path), that is, the .so file used to load the application.
 
@@ -83,7 +83,7 @@ If the **fd** value passed in **FD_ISSET** is not within the value range [0, 102
 Since API version 12, **locale** in **newlocale()** and **setlocale()** can be set to **C**, **C.UTF-8**, **en_US**, **en_US.UTF-8**, **zh_CN**, or **zh_CN.UTF-8**. **strtod_l**, **wcstod_l**, and **localeconv** support the **locale** values **zh_CN** and **zh_CN.UTF-8**. Note that **strtod_l()** and **wcstod_l()** do not support conversion of hexadecimal numbers and hexadecimal floating-point numbers.
 
 ### fdsan
-File descriptor sanitizer ([fdsan](./fdsan.md)) helps detect the user-after-close and double-close issues of FDs.
+File descriptor sanitizer ([fdsan](./fdsan.md)) helps detect the use-after-close and double-close issues of FDs.
 
 ### Network Usage
 Using **RTM_GETLINK** (the core message type for network interface information) through the **send**, **sendto**, **sendmsg**, **getifaddrs**, and **if_nameindex** APIs on sockets of the route netlink type poses security risks and is therefore not recommended. You are advised to use the C library **ioctl** API and the corresponding **cmd** values to query network interface information.
@@ -132,3 +132,9 @@ The HarmonyOS internal signals are as follows.
 | 21   | SIGTTIN   |  Background terminal reading.      | 44   | MUSL_SIGNAL_MEMCHECK (SIGRTMIN + 9)         | System reserved.                 |
 | 22   | SIGTTOU   |  Background terminal writing.      | 45   | MUSL_SIGNAL_FDTRACK (SIGRTMIN + 10)         | System reserved.                 |
 | 23   | SIGURG    |  Socket has urgent data. |   -  |                          -                  |                 -        |
+
+## Thread-Specific Data
+
+Native C++ modules can use `pthread_key_create()` from musl libc to create a thread-specific data key. The same key can associate a separate counter, cache, or context with each thread.
+
+For per-thread state with a fixed purpose that the module manages itself, consider using C++ `thread_local` to reduce the number of keys your code explicitly allocates. For prerequisites, migration steps, and verification, see [Using thread_local to Manage Thread-Specific Data](./thread-private-data.md).

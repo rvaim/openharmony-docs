@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=b36a469f8f0d139f7af1523bde49d89648ea4527 translatedAt=2026-12-08T03:03:28.029Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cf8899e4dd47284af677834de5ce2e275f700a8a translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## C
 

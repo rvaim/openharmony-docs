@@ -13,13 +13,22 @@ status: active
 <!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8923bda514baa1452b967ea964ea779c7417bd8e translatedAt=2026-11-12T12:34:02.384Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
 ArkTS provides rich function features, including parameters, return values, type definitions, overloads, higher-order functions, and more.
 
 ## Declaring and Calling Functions
 
-A function is declared with the `function` keyword and consists of a function name, a parameter list, a return type, and a function body. It is called by using the function name followed by parentheses. Functions serve four purposes: encapsulating repeated logic to avoid code redundancy, encapsulating complex operations to provide clear interfaces, decomposing large tasks into smaller functions for easier management and testing, and hiding implementation details while exposing only the necessary interfaces. The resulting benefits are improved reusability (write once, call from multiple places), enhanced readability (function names intuitively convey their purpose), easier maintenance (a change in one place takes effect at all call sites), and easier testing (independent functions are simpler to test and debug in isolation).
+Declare a function with the `function` keyword, followed by its name, parameter list, return type, and body. Call it by appending parentheses to its name.
+
+Functions serve four purposes:
+
+- Encapsulate repeated logic to avoid duplicate code.
+- Encapsulate complex operations behind clear interfaces.
+- Divide large tasks into smaller functions for easier management and testing.
+- Hide implementation details and expose only the necessary interfaces.
+
+These provide better reuse (write once, call in multiple places), readability (names clearly express functionality), maintainability (a change in one place applies to all calls), and testability (standalone functions are easier to test and debug individually).
 
 ### Basic Syntax of Functions
 
@@ -69,10 +78,10 @@ Use camelCase verb phrases for function names (for example, `calculateTotal` and
 
 ``` TypeScript
 // Function name: a verb or verb phrase in camelCase.
-function calculateTotal() {}
-function validateInput() {}
-function processData() {}
-function fetchUserInfo() {}
+function calculateTotal(): number { return 0; }  // Calculate and return the total.
+function validateInput(): boolean { return true; }  // Validate input.
+function processData(): void { console.info('processing'); }  // Process data.
+function fetchUserInfo(): string { return 'Alice'; }  // Obtain user information.
 
 // Parameter name: a descriptive noun in camelCase.
 function greet(userName: string): string {
@@ -145,7 +154,7 @@ function processValidData(data: string): void {
 }
 ```
 
-The evaluation order of nested calls is from the inside out: in `double(double(5))`, `double(5)` is evaluated first to obtain 10, and then `double(10)` is evaluated to obtain 20. A nested call requires the return type of the inner function to match the parameter type of the outer function; a type mismatch is reported at compile time. A conditional call decouples "whether to call" from "what to call", and serves as the underlying pattern for the subsequent optional chaining call (`?.()`).
+Nested calls are evaluated from the inside out: `double(double(5))` first evaluates `double(5)` to 10, then `double(10)` to 20. The inner function's return type must match the outer function's parameter type; a mismatch causes a compilation error. Conditional calls decouple whether to call from what to call. Like optional chaining calls (`?.()`, described later), they may skip the call, but optional chaining depends on whether the object is nullish, whereas a conditional call depends on a condition expression.
 
 ## Function Parameters
 
@@ -193,7 +202,7 @@ function paramsGreet(name: string, title?: string): string {
 paramsGreet('Alice');           // "Hello, Alice"
 paramsGreet('Alice', 'Dr.');    // "Hello, Dr. Alice"
 
-// Optional parameters must come after required parameters.
+// Optional parameters must follow required parameters.
 function buildMessage(
   content: string,
   prefix?: string,
@@ -330,12 +339,12 @@ function log(message: string): void {
   console.info(`${message}`);
 }
 
-function notify(message: string): void {
-  alert(message);
-}
-
 function alert(message: string): void {
   console.info(`Alert: ${message}`);
+}
+
+function notify(message: string): void {
+  alert(message);
 }
 
 // A void function can return early.
@@ -591,7 +600,7 @@ console.info(`${fibonacci(10)}`);  // 55
 
 ### Tail Recursion
 
-Tail recursion means that the recursive call is the last operation in the function body. Its return value is used directly as the return value of the current function, with no further computation. In ordinary recursion (such as `n * factorial(n - 1)`), multiplication must still be performed after the recursive call returns, so the outer stack frames must be retained and the call stack grows with recursion depth. Tail recursion passes intermediate results to the next call through parameters, leaving no pending computation in the current call. Some languages and compilers support tail call optimization, which converts tail recursion into a loop to avoid stack overflows. When recursion depth is large, you can also rewrite the function as a loop directly.
+Tail recursion means that the recursive call is the last operation in the function body. Its return value is used directly as the return value of the current function, with no further computation. In ordinary recursion (such as `n * factorial(n - 1)`), multiplication must still be performed after the recursive call returns, so the outer stack frames must be retained and the call stack grows with recursion depth. Tail recursion passes intermediate results to the next call through parameters, leaving no pending computation in the current call. Some languages and compilers support tail call optimization, which converts tail recursion into a loop to avoid stack overflows. ArkTS/ArkCompiler currently does not support tail call optimization. Tail-recursive calls still push frames onto the call stack, whose depth grows with recursion and can overflow. For deep recursion, rewrite the function as a loop.
 
 <!-- @[tail_vs_normal_recursion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Functions.ets) -->
 
@@ -1090,10 +1099,10 @@ function compose<T, U, V>(
   return (x: T): V => f(g(x));
 }
 
-let functionsDouble2 = (n: number): number => n * 2;
-let addOne = (n: number): number => n + 1;
+let functionsDouble2: (n: number) => number = (n: number): number => n * 2;
+let addOne: (n: number) => number = (n: number): number => n + 1;
 
-let doubleThenAddOne = compose(addOne, functionsDouble2);
+let doubleThenAddOne: (x: number) => number = compose(addOne, functionsDouble2);
 doubleThenAddOne(5);  // 11
 ```
 
@@ -1209,11 +1218,11 @@ function customFind<T>(arr: T[], predicate: (item: T) => boolean): T | undefined
 
 ## Optional Chaining Call of Functions
 
-The optional chaining call (?.()) safely invokes a function that may be `undefined`, avoiding runtime errors.
+An optional chain call (`?.()`) safely invokes a function that may be `null` or `undefined`, avoiding a runtime error.
 
 ### Optional Call Syntax for Functions (func?.())
 
-`func?.()` performs the call only when `func` is not `undefined`; otherwise, it returns `undefined`.
+`func?.()` calls `func` only if it is neither `null` nor `undefined`. Otherwise, the expression returns `undefined`.
 
 <!-- @[ts_optional_chaining_function_call](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Functions.ts) -->
 
@@ -1315,12 +1324,12 @@ interface APIResponse {
 let response: APIResponse | null = null;
 
 response?.callback?.();  // Not executed.
-response?.data?.items?.forEach?.(item => console.info(`${item}`));
+response?.data?.items?.forEach(item => console.info(`${item}`));
 ```
 
 ## Assignment Compatibility of void Return Type
 
-A function type with a `void` return type has a special rule: a function type whose return value is `void` can accept a function implementation that returns any value. The return value is ignored. This design allows a function that returns a value (for example, `push` returns `number`) to be used in scenarios where a `void` callback is expected.
+A function type with a `void` return type also accepts implementations that return a value. The return value is ignored. For example, a callback that returns the `number` from `push()` can be used where a `void` callback is expected.
 
 <!-- @[void_return_compatibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Functions.ets) -->
 

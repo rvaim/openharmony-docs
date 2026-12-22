@@ -139,6 +139,11 @@ startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise\<v
 
 启动VPN扩展能力，可选择启用系统代理保活。使用Promise异步返回结果。
 
+> **说明：**
+>
+> 当启用系统代理保活且存在VPN连接时，VPN扩展能力不会随应用主进程退出而停止。<br>
+> 若要使用系统代理保活能力，请确保应用内存在用户可以主动关闭VPN连接的方式，否则可能出现用户无法关闭VPN连接的场景，影响用户上网体验。
+
 **起始版本：** 26.1.0
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
@@ -257,7 +262,7 @@ connectToVpnExtension(want: Want): Promise\<[VpnConnection](#vpnconnection)>
 
 **示例：**
 
-以下示例包含VPN扩展和主进程页面两部分。VPN扩展在[onCreate](../apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate)中建立一条VPN连接；主进程页面先以保活方式启动VPN扩展，应用主进程退出并重新启动后，调用connectToVpnExtension接口接管仍在运行的VPN扩展，并销毁已有VPN连接。
+以下示例包含VPN扩展和主进程页面两部分。VPN扩展在[onCreate()](../apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate)中建立一条VPN连接；主进程页面先以保活方式启动VPN扩展，应用主进程退出并重新启动后，调用connectToVpnExtension接口接管仍在运行的VPN扩展，并销毁已有VPN连接。
 
 VPN扩展示例：
 
@@ -468,13 +473,13 @@ let vpnObserver: vpnExtension.VpnObserver = vpnExtension.createVpnObserver();
 
 ## VpnObserver
 
-VPN观察者对象。用于监听VPN相关事件。在调用VpnObserver的方法前，需要先通过[vpnExtension.createVpnObserver](#vpnextensioncreatevpnobserver)创建VPN观察者对象。
+VPN观察者对象。用于监听VPN相关事件。在调用VpnObserver的方法前，需要先通过[vpnExtension.createVpnObserver()](#vpnextensioncreatevpnobserver)创建VPN观察者对象。
 
 ### onAuthorizationResult
 
 onAuthorizationResult(callback: Callback\<boolean\>): void
 
-注册用户授权结果监听器。授权结果在调用[startVpnExtensionAbility](#vpnextensionstartvpnextensionability)弹出授权弹窗，用户点击弹窗后通知，仅接收当前VPN的结果。在不需要监听授权结果时可以调用[offAuthorizationResult](#offauthorizationresult)接口取消注册。
+注册用户授权结果监听器。授权结果在调用[startVpnExtensionAbility()](#vpnextensionstartvpnextensionability)弹出授权弹窗，用户点击弹窗后通知，仅接收当前VPN的结果。在不需要监听授权结果时可以调用[offAuthorizationResult()](#offauthorizationresult)接口取消注册。
 
 >**注意**
 >
@@ -515,7 +520,7 @@ offAuthorizationResult(callback?: Callback\<boolean\>): void
 
 >**注意**
 >
->多次调用[onAuthorizationResult](#onauthorizationresult)注册监听时，若需取消授权结果监听，需要传最后一次调用时传入的callback，或者不传入参数。
+>多次调用[onAuthorizationResult()](#onauthorizationresult)注册监听时，若需取消授权结果监听，需要传最后一次调用时传入的callback，或者不传入参数。
 
 **起始版本：** 26.0.0
 
@@ -810,7 +815,7 @@ protect(socketFd: number): Promise\<void\>
 
 | 参数名   | 类型   | 必填 | 说明                                                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
-| socketFd | number | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd](js-apis-socket.md#getsocketfd10-1)获取。 |
+| socketFd | number | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd()](js-apis-socket.md#getsocketfd10-1)获取。 |
 
 **返回值：**
 
@@ -870,7 +875,7 @@ protectSync(socketFd: number): void
 
 > **说明：**
 > 
-> - 该接口为同步调用，会在当前线程完成服务校验等过程，不建议在UI主线程循环中对大量socketFd串行调用；批量场景可使用异步[protect](#protect)接口或分批处理。
+> - 该接口为同步调用，会在当前线程完成服务校验等过程，不建议在UI主线程循环中对大量socketFd串行调用；批量场景可使用异步[protect()](#protect)接口或分批处理。
 > - 本接口仅对传入的socketFD生效，需在socket连接建立后调用；由该socket派生的新连接需重新调用本接口。
 > - 接口抛2203004错误码时，表示fwmark（firewall mark，防火墙标记）设置失败，该socket的流量仍按VPN规则转发；请在确认socket有效后重试，或改用异步protect接口。
 
@@ -884,7 +889,7 @@ protectSync(socketFd: number): void
 
 | 参数名   | 类型   | 必填 | 说明                                                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
-| socketFd | number | 是   | 指定保护的socketfd，该文件描述符通过[getSocketFd](js-apis-socket.md#getsocketfd10-1)获取，取值必须为整数。 |
+| socketFd | number | 是   | 指定保护的socketfd，该文件描述符通过[getSocketFd()](js-apis-socket.md#getsocketfd10-1)获取，取值必须为整数。 |
 
 **错误码：**
 

@@ -11,7 +11,7 @@
 
 ## 三段式接口说明
 
-签名/验签操作通过HUKS的三段式接口实现，通过指定[HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)为[HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22)，表示指定密钥由密钥管理扩展管理。
+签名/验签操作通过HUKS的三段式接口实现。其中，需指定[HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)为[HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22)，表示该密钥由密钥管理扩展管理。
 
 具体使用可参考[签名验签示例](#签名验签示例)。
 
@@ -45,7 +45,7 @@
 
 ## 签名/验签示例
 
-以密钥算法为RSA、摘要算法为SHA256、填充模式为PSS的密钥为例，完成签名、验签：
+以密钥算法为RSA、摘要算法为SHA256、填充模式为PSS的密钥为例，完成签名、验签。
 
 ### 开发步骤
 
@@ -105,9 +105,13 @@
 
 4. 调用[OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[OH_Huks_UpdateSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession)更新密钥会话。
+5. 调用[OH_Huks_UpdateSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession)更新密钥会话，inData传入待验证数据。
 
 6. 调用[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，验证签名。
+
+> **说明：**
+>
+> 上述C++签名示例中，待签名数据通过[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)的inData一次性传入，未调用[OH_Huks_UpdateSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession)；执行验签时，需在[OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)和[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)之间调用[OH_Huks_UpdateSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession)传入待验证数据。
 
 ### 开发示例
 

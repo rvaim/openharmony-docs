@@ -21,7 +21,7 @@ To solve this problem, use either of the following methods:
 
 **Symptom**
 
-When **napi_call_function** is called to invoke an ArkTs function, a pending exception is captured.
+When **napi_call_function** is called to invoke an ArkTS function, a pending exception is captured.
 If security check is not performed upon a pending exception, an error will occur when **napi_call_function** is called next time and the error behavior is unpredictable.
 
 **Solution**

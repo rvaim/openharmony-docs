@@ -6,7 +6,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @zengxi_3007-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=eed264881e87c9eb505c3e875a4a5e5186a39a1c translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5c26a965fa168533ef9f9facca855d86df94ffe6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 - [About This Kit](media-kit-intro.md)
 - [Media Kit Samples](media-kit-samples.md)
@@ -38,13 +38,12 @@
   - Recording<!--media-recording-c-->
     - [Using AVRecorder to Record Audio (C/C++)](using-ndk-avrecorder-for-audio-recording.md)
     - [Using AVRecorder to Record Videos (C/C++)](using-ndk-avrecorder-for-video-recording.md)
-    - Using AVScreenCapture to Capture Screens and Obtain Streams (C/C++)<!--using-avscreencapture-for-buffer-->
-      - [Using AVScreenCapture in Basic Scenarios](avscreencapture-c-basic-process.md)
-      - [Using AVScreenCapture in Custom Scenarios](avscreencapture-c-custom-scenarios.md)
-      - [Screen Capture FAQs](avscreencapture-faqs.md)
-    - [Using AVScreenCapture to Capture Screens and Write Them to Files (C/C++)](using-avscreencapture-for-file.md)
-    - [Using AVScreenCapture to Capture Window-Level Screen (C/C++)](using-avscreencapture-for-file-with-window.md)<!--RP3--><!--RP3End-->
-    - [Capturing the Specified Area on a Screen](video-supports-rectangular-area-recording.md)
+  - Screen Recording<!--media-avscreencapture-c-->
+    - [Screen Capture Development Overview (C/C++)](avscreencapture-overview.md)
+    - [Basic AVScreenCapture Recording Workflow (C/C++)](avscreencapture-c-basic-process.md)
+    - [Using AVScreenCapture in Custom Scenarios (C/C++)](avscreencapture-c-custom-scenarios.md)
+    - [AVScreenCapture Recording and Dialog Modes (C/C++)](avscreencapture-c-recording-mode-and-popup.md)
+    - [AVScreenCapture FAQs (C/C++)](avscreencapture-faqs.md)
   - Media Information Query<!--media-info-c-->
     - [Using AVMetadataExtractor to Obtain Metadata (C/C++)](using-ndk-avmetadataextractor-for-media.md)
     - [Using AVImageGenerator to Obtain Video Frames (C/C++)](using-ndk-avimagegenerator-for-video.md)

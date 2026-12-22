@@ -4,7 +4,7 @@
 <!--Owner: @Lucky-M-->
 <!--Designer: @Lucky-M-->
 <!--Tester: @openharmony_ci-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=8daeb7b1665bdb6abe169e7157c1f05b9834aff4 translatedAt=2026-11-03T11:10:57.627Z pushedAt=2026-11-03T12:26:31.880Z nl=1 -->
 
 This module provides device awareness capabilities, including starting and stopping perception advertisement, high-frequency switching, starting and stopping awareness scan, and querying the discovered device list. System applications can wake up surrounding collaborative devices through custom data advertisement and discover surrounding awareness devices through scanning, which is suitable for low-power and efficient collaborative wakeup and discovery scenarios between near-field devices.

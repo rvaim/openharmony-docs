@@ -6,6 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=8b681e99164dad8c628cf747150cb98724f64f25 translatedAt=2026-12-15T01:36:44.865Z pushedAt=2026-12-18T02:08:35.450Z nl=1 -->
 
 The **connection** module provides APIs for operation and management of Bluetooth devices, such as pairing, unpairing, disconnection, device information query, device type management, out-of-band pairing, vehicle key maintenance and debugging, and cloud device management. This module is applicable to scenarios where the system app needs to manage Bluetooth device pairing, control connections, and maintain device information.
 
@@ -34,12 +35,14 @@ Pairs a trusted device whose address is obtained in a non-Bluetooth scan mode (s
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.|
-| transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | Yes   | Transport mode used for pairing with a remote device.<br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.<br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode based on the actual situation.|
+| deviceId | string | Yes | Address of the paired remote device, for example, **11:22:33:44:55:66**. |
+| transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | Yes   | Transport mode used for pairing with a remote device.<br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.<br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode.|
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
 **Error codes**
@@ -61,7 +64,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.pairCredibleDevice('68:13:24:79:4C:8C', connection.BluetoothTransport
+    connection.pairCredibleDevice('11:22:33:44:55:66', connection.BluetoothTransport
         .TRANSPORT_BR_EDR, (err: BusinessError) => {
         if (err) {
             console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -87,12 +90,14 @@ Pairs a trusted device whose address is obtained in a non-Bluetooth scan mode (s
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.|
-| transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | Yes   | Transport mode used for pairing with a remote device.<br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.<br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode based on the actual situation.|
+| deviceId | string | Yes | Address of the paired remote device, for example, **11:22:33:44:55:66**. |
+| transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | Yes   | Transport mode used for pairing with a remote device.<br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.<br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode.|
 
 **Return value**
 
@@ -119,210 +124,11 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.pairCredibleDevice('68:13:24:79:4C:8C', 0).then(() => {
+    connection.pairCredibleDevice('11:22:33:44:55:66', 0).then(() => {
         console.info('PairCredibleDevice');
     }, (err: BusinessError) => {
         console.error('PairCredibleDevice:errCode' + err.code + ', errMessage: ' + err.message);
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairedDevice
-
-cancelPairedDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
-
-Cancels a paired device. This API uses an asynchronous callback to return the result.
-
-**System API**: This is a system API.
-
-**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
-
-**System capability**: SystemCapability.Communication.Bluetooth.Core
-
-**Parameters**
-
-| Name     | Type    | Mandatory  | Description                                   |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
-| callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
-
-**Error codes**
-
-For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoothManager.md).
-
-| ID| Error Message|
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**Example**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-// callback
-try {
-    connection.cancelPairedDevice('11:22:33:44:55:66', (err: BusinessError) => {
-        console.info('cancelPairedDevice, device name err:' + JSON.stringify(err));
-    });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairedDevice
-
-cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
-
-Cancels a paired device. This API uses a promise to return the result.
-
-**System API**: This is a system API.
-
-**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
-
-**System capability**: SystemCapability.Communication.Bluetooth.Core
-
-**Parameters**
-
-| Name     | Type    | Mandatory  | Description                                   |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
-
-**Return value**
-
-| Type                 | Description           |
-| ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
-
-**Error codes**
-
-For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoothManager.md).
-
-| ID| Error Message|
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**Example**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-// promise
-try {
-    connection.cancelPairedDevice('11:22:33:44:55:66').then(() => {
-        console.info('cancelPairedDevice');
-    }, (error: BusinessError) => {
-        console.error('cancelPairedDevice: errCode:' + error.code + ',errMessage' + error.message);
-    })
-
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairingDevice
-
-cancelPairingDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
-
-Cancels the pairing of a device. Unlike **cancelPairedDevice** which is used to delete a paired device, this API is used to cancel an ongoing pairing process. This API uses an asynchronous callback to return the result.
-
-**System API**: This is a system API.
-
-**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
-
-**System capability**: SystemCapability.Communication.Bluetooth.Core
-
-**Parameters**
-
-| Name     | Type    | Mandatory  | Description                                   |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
-| callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
-
-**Error codes**
-
-For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoothManager.md).
-
-| ID| Error Message|
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**Example**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-try {
-    connection.cancelPairingDevice('XX:XX:XX:XX:XX:XX');
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairingDevice
-
-cancelPairingDevice(deviceId: string): Promise&lt;void&gt;
-
-Cancels the pairing of a device. Unlike **cancelPairedDevice** which is used to delete a paired device, this API is used to cancel an ongoing pairing process. This API uses a promise to return the result.
-
-**System API**: This is a system API.
-
-**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
-
-**System capability**: SystemCapability.Communication.Bluetooth.Core
-
-**Parameters**
-
-| Name     | Type    | Mandatory  | Description                                   |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
-
-**Return value**
-
-| Type                 | Description           |
-| ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
-
-**Error codes**
-
-For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoothManager.md).
-
-| ID| Error Message|
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**Example**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-try {
-    connection.cancelPairingDevice('XX:XX:XX:XX:XX:XX');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -340,6 +146,8 @@ Obtains the profile UUIDs of the local device. This API uses an asynchronous cal
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -386,6 +194,8 @@ Obtains the profile UUIDs of the local device. This API uses a promise to return
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -441,7 +251,7 @@ Disconnects all connected profiles for a remote device. This API uses an asynchr
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to disconnect, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to disconnect, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
 **Error codes**
@@ -463,68 +273,12 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.disconnectAllowedProfiles('68:13:24:79:4C:8C', (err: BusinessError) => {
+    connection.disconnectAllowedProfiles('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
             console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
             return;
         }
         console.info('disconnectAllowedProfiles, err: ' + JSON.stringify(err));
-    });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.disconnectAllowedProfiles<sup>11+</sup>
-
-disconnectAllowedProfiles(deviceId: string): Promise&lt;void&gt;
-
-Disconnects all connected profiles for a remote device. This API uses a promise to return the result.
-
-**System API**: This is a system API.
-
-**Required permissions**: ohos.permission.ACCESS_BLUETOOTH and ohos.permission.MANAGE_BLUETOOTH
-
-**System capability**: SystemCapability.Communication.Bluetooth.Core
-
-**Model restriction**: This API can be used only in the stage model.
-
-**Parameters**
-
-| Name     | Type    | Mandatory  | Description                                 |
-| -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to disconnect, for example, XX:XX:XX:XX:XX:XX.|
-
-**Return value**
-
-| Type                                             | Description               |
-| ------------------------------------------------- | ------------------- |
-| Promise&lt;void&gt; | Promise used to return the result. If the operation is successful, **true** is returned; otherwise, **false** is returned.|
-
-**Error codes**
-
-For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoothManager.md).
-
-| ID| Error Message|
-| -------- | ---------------------------- |
-|201     | Permission denied.                       |
-|202     | Non-system applications are not allowed to use system APIs.                       |
-|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                       |
-|801     | Capability not supported.                |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**Example**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-try {
-    connection.disconnectAllowedProfiles('68:13:24:79:4C:8C').then(() => {
-        console.info('disconnectAllowedProfiles');
-    }, (err: BusinessError) => {
-        console.error('disconnectAllowedProfiles:errCode' + err.code + ', errMessage: ' + err.message);
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -545,11 +299,13 @@ Obtains the product ID of a remote Bluetooth device.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name     | Type    | Mandatory  | Description                               |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -563,6 +319,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 
 | ID| Error Message|
 | -------- | ---------------------------- |
+|201 | Permission denied.<br>Applicable versions: 11-15 |
 |202 | Non-system applications are not allowed to use system APIs. |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
@@ -574,7 +331,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 
 ```js
 try {
-  let remoteDeviceProductId = connection.getRemoteProductId('XX:XX:XX:XX:XX:XX');
+  let remoteDeviceProductId = connection.getRemoteProductId('11:22:33:44:55:66');
 } catch (err) {
   console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
 }
@@ -592,18 +349,20 @@ Sets the custom type for a remote Bluetooth device. This API is applicable to sc
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name   | Type     | Mandatory  | Description                              |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes   | MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string  | Yes    | Remote device MAC address, for example, **11:22:33:44:55:66**. |
 | type   | [DeviceType](#devicetype12)  | Yes   | Device type to set.       |
 
 **Return value**
 
 | Type                 | Description           |
 | ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise used to return the device type set. If the operation fails, an error code is returned.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -644,17 +403,19 @@ Obtains the custom type of a remote Bluetooth device set by **setRemoteDeviceTyp
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name   | Type     | Mandatory  | Description                              |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes   | MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string  | Yes    | Remote device MAC address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
 | Type                 | Description        |
 | ------------------- | ------------- |
-| Promise&lt;[DeviceType](#devicetype12)&gt; | Promise used to return the device type obtained.|
+| Promise&lt;[DeviceType](#devicetype12)&gt; | Promise used to return the device type. |
 
 **Error codes**
 
@@ -662,7 +423,8 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 
 | ID| Error Message|
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs. |
+|201 | Permission denied. <br>Applicable versions: 12-17  |
+|202 | Non-system applications are not allowed to use system APIs. <br>Applicable versions: 18+ |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
@@ -693,6 +455,8 @@ Sends a control command to Bluetooth headsets during scanning. This API uses a p
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -726,7 +490,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let controlDeviceActionParams: connection.ControlDeviceActionParams = {
-        deviceId: '40:DC:A5:E5:75:C3',
+        deviceId: '11:22:33:44:55:66',
         type: connection.ControlType.PLAY,
         typeValue: connection.ControlTypeValue.ENABLE,
         controlObject: connection.ControlObject.LEFT_EAR
@@ -754,6 +518,8 @@ Updates cloud devices in Bluetooth settings. This API is applicable to device ch
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name   | Type     | Mandatory  | Description                              |
@@ -764,7 +530,7 @@ Updates cloud devices in Bluetooth settings. This API is applicable to device ch
 
 | Type                 | Description        |
 | ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise used to return the result. If the setting fails, an error code is returned.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -970,9 +736,9 @@ Notifies the Bluetooth module of the event that a vehicle key is used to add or 
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string  | Yes   | MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string  | Yes    | Remote device MAC address, for example, **11:22:33:44:55:66**. |
 | action | [CarKeyActionType](#carkeyactiontype)  | Yes   | Operation performed by the car key, for example, adding or deleting a card.|
-
+           
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
@@ -980,7 +746,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------- |
 |202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Failed to call the API when the short-range chip is not inserted on 2in1 device.          |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
@@ -1022,7 +788,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------- |
 |202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Failed to call the API when the short-range chip is not inserted on the 2in1 device.          |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
@@ -1037,11 +803,72 @@ try {
 ```
 
 
+## connection.getBleMacByBrMac
+
+getBleMacByBrMac(brMac: string): string
+
+Obtains the actual BLE address of a paired peer device based on its actual BR address.
+
+When the BR address and BLE address of a dual-mode device are different, the device is presented as two entries, BR and BLE, in the paired list. This API is used to identify whether the two entries belong to the same device. The parameter **brMac** is the actual BR address of a paired remote device, and the return value is the actual BLE address of the same remote device.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**Required permissions:** ohos.permission.ACCESS_BLUETOOTH
+
+**System capability:** SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| brMac | string | Yes | Actual BR address of the paired peer device, for example, **11:22:33:44:55:66**. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| string | Actual BLE address of the peer device, for example, **11:22:33:44:55:66**. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+
+| ID | Error Message |
+| -------- | -------- |
+|201 | Permission denied. |
+|202 | Non-system applications are not allowed to use system APIs. |
+|801 | Capability not supported. |
+|2900003 | Bluetooth disabled. |
+|2900016 | Device unpaired. |
+|2900017 | No BLE address is associated with the input BR address. |
+|2900099 | Operation failed. |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+    let bleMac: string = connection.getBleMacByBrMac('11:22:33:44:55:66'); // The input parameter is the actual BR address of the paired peer device.
+    console.info(`Succeeded in getting bleMac, bleMac is ${bleMac}`);
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to get bleMac by brMac. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+
 ## PinRequiredParam
 
 Represents the pairing request parameters.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction:** This API can be used only in the stage model.
 
 | Name      | Type  | Read-Only  | Optional  | Description         |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -1055,9 +882,11 @@ Defines the configuration parameters of the control command.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction:** This API can be used only in the stage model.
+
 | Name      | Type  | Read-Only  | Optional  | Description         |
 | -------- | ------ | ---- | ---- | ----------- |
-| deviceId | string | No   | No| Address of the device to be controlled, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | No    | No | Device address to be controlled, for example, **11:22:33:44:55:66**. |
 | type | [ControlType](#controltype15) | No   | No   | Control type.|
 | typeValue | [ControlTypeValue](#controltypevalue15) | No| No| Control action.|
 | controlObject | [ControlObject](#controlobject15) | No| No| Control object.|
@@ -1069,6 +898,8 @@ Enumerates the Bluetooth pairing types.
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction:** This API can be used only in the stage model.
 
 | Name                              | Value   | Description             |
 | -------------------------------- | ------ | --------------- |
@@ -1091,6 +922,8 @@ Enumerates the custom types of a remote Bluetooth device.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction:** This API can be used only in the stage model.
+
 | Name                              | Value   | Description             |
 | -------------------------------- | ------ | --------------- |
 | DEVICE_TYPE_DEFAULT | 0 | Default device type, which is the same as the original type.<br>This is a system API.|
@@ -1109,6 +942,8 @@ Represents the battery information.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction:** This API can be used only in the stage model.
+
 | Name      | Type  | Read-Only  | Optional  | Description         |
 | -------- | ------ | ---- | ---- | ----------- |
 | deviceId | string | No   | No   | MAC address of the remote device.<br>This is a system API.|
@@ -1121,6 +956,8 @@ Enumerates control types.
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction:** This API can be used only in the stage model.
 
 | Name                              | Value   | Description             |
 | -------------------------------- | ------ | --------------- |
@@ -1139,6 +976,8 @@ Enumerates control actions.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction:** This API can be used only in the stage model.
+
 | Name   | Value  | Description      |
 | ------- | ---- | ---------- |
 | DISABLE | 0    | Disable|
@@ -1153,6 +992,8 @@ Enumerates control objects.
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Model restriction:** This API can be used only in the stage model.
 
 | Name          | Value  | Description                |
 | -------------- | ---- | -------------------- |
@@ -1169,6 +1010,8 @@ Defines the cloud device list.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction:** This API can be used only in the stage model.
+
 | Name      | Type  | Read-Only  | Optional  | Description         |
 | -------- | ------ | ---- | ---- | ----------- |
 | trustedPairedDevices  | Array&lt;[TrustedPairedDevice](#trustedpaireddevice15)&gt; | No   | No   | Cloud device list.  |
@@ -1181,11 +1024,13 @@ Defines the cloud device information.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
+**Model restriction:** This API can be used only in the stage model.
+
 | Name      | Type  | Read-Only  | Optional  | Description         |
 | -------- | ------ | ---- | ---- | ----------- |
 | sn  | string | No   | No   | Device SN.  |
 | deviceType  | string | No   | No   | Device type to set.  |
-| modelId  | string | No   | No   | Charging state of the left earbud.  |
+| modelId  | string | No    | No    | Device ID.   |
 | manufactory  | string | No   | No   | Manufacturer information.  |
 | productId  | string | No   | No   | Product information.  |
 | hiLinkVersion  | string | No   | No   | HiLink version.  |
@@ -1221,7 +1066,7 @@ Represents the data object used for OOB pairing.
 
 ## DeviceRole<sup>23+</sup>
 
-Enumerates Bluetooth device roles during connection.
+Enumerates Bluetooth device [roles](../../connectivity/bluetooth/bluetooth-overview.md#device-roles) during connection.
 
 **System API**: This is a system API.
 

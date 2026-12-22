@@ -78,7 +78,7 @@ isAutoStartupSupported(): boolean
 
 > **说明：**
 >
->  建议在调用[autoStartupManager.getAutoStartupStatusForSelf](#autostartupmanagergetautostartupstatusforself) 之前，先调用该接口检查设备能力。如果返回false，则表明当前设备不支持开机自启动。
+>  建议在调用[autoStartupManager.getAutoStartupStatusForSelf()](#autostartupmanagergetautostartupstatusforself) 之前，先调用该接口检查设备能力。如果返回false，则表明当前设备不支持开机自启动。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

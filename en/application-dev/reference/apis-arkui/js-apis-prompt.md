@@ -1,11 +1,11 @@
 # @ohos.prompt (Prompt)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8e22c68cdd7ecb0668db21c4312cda839c2cdaa0 translatedAt=2026-09-01T03:25:19.266Z pushedAt=2026-09-02T03:22:49.963Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-18T11:46:35.117Z pushedAt=2026-12-21T08:26:28.062Z nl=1 -->
 
 The **Prompt** module provides APIs for creating and showing toasts, dialog boxes, and action menus.
 

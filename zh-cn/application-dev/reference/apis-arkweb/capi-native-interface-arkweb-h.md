@@ -670,7 +670,7 @@ void OH_ArkWebCookieManager_FetchCookieAsync(const char* url, bool incognito, bo
 | const char* url | 指定cookies所属的URL。建议填写完整的URL。 |
 | bool incognito | true表示获取隐私模式下webview的内存cookies，false表示获取非隐私模式下的cookies。 |
 | bool includeHttpOnly | 标记为HTTP-Only属性的cookies是否包含在cookieValue。true表示包含，false表示不包含。 |
-| bool includePartitionedCookies | 标记为Partitioned属性的cookies是否包含在cookieValue。true表示包含，false表示不包含。 |
+| bool includePartitionedCookies | cookieValue中是否包含第一方partitioned cookies。true表示包含，false表示不包含。 |
 | [OH_ArkWeb_OnCookieFetchCallback](#oh_arkweb_oncookiefetchcallback) callback | 获取cookies完成后执行该回调。 |
 
 ### OH_ArkWebCookieManager_FetchCookieSync()
@@ -692,11 +692,11 @@ ArkWeb_ErrorCode OH_ArkWebCookieManager_FetchCookieSync(const char* url, bool in
 | const char* url | 指定cookies所属的URL。建议填写完整的URL。 |
 | bool incognito | true表示获取隐私模式下webview的内存cookies，false表示获取非隐私模式下的cookies。 |
 | bool includeHttpOnly | 标记为HTTP-Only属性的cookies是否包含在cookieValue。true表示包含，false表示不包含。 |
-| bool includePartitionedCookies | 标记为Partitioned属性的cookies是否包含在cookieValue。true表示包含，false表示不包含。 |
+| bool includePartitionedCookies | cookieValue中是否包含第一方partitioned cookies。true表示包含，false表示不包含。 |
 | char** cookieValue | 获取与URL对应的cookies。函数将为cookieValue分配内存，开发者必须通过[OH_ArkWeb_ReleaseString](capi-arkweb-scheme-handler-h.md#oh_arkweb_releasestring)释放该字符串。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkWeb_ErrorCode](capi-arkweb-error-code-h.md#arkweb_errorcode) errorCode | 返回值错误码。<br> [ARKWEB_SUCCESS](capi-arkweb-error-code-h.md#arkweb_errorcode) 获取cookies成功。<br> [ARKWEB_INVALID_URL](capi-arkweb-error-code-h.md#arkweb_errorcode) 无效的URL。<br> [ARKWEB_INVALID_PARAM](capi-arkweb-error-code-h.md#arkweb_errorcode) 参数无效。<br> [ARKWEB_COOKIE_MANAGER_NOT_INITIALIZED](capi-arkweb-error-code-h.md#arkweb_errorcode) 在非UI线程中，不允许在不初始化CookieManager接口的情况下调用该接口。请先使用[OH_ArkWeb_GetNativeAPI](capi-arkweb-interface-h.md#oh_arkweb_getnativeapi)初始化CookieManager接口。<br> [ARKWEB_LIBRARY_OPEN_FAILURE](capi-arkweb-error-code-h.md#arkweb_errorcode) 打开动态链接库失败。<br> [ARKWEB_LIBRARY_SYMBOL_NOT_FOUND](capi-arkweb-error-code-h.md#arkweb_errorcode) 动态链接库中找不到所需的符号。 |
+| [ArkWeb_ErrorCode](capi-arkweb-error-code-h.md#arkweb_errorcode) | 返回值错误码。<br> [ARKWEB_SUCCESS](capi-arkweb-error-code-h.md#arkweb_errorcode) 获取cookies成功。<br> [ARKWEB_INVALID_URL](capi-arkweb-error-code-h.md#arkweb_errorcode) 无效的URL。<br> [ARKWEB_INVALID_PARAM](capi-arkweb-error-code-h.md#arkweb_errorcode) 参数无效。<br> [ARKWEB_COOKIE_MANAGER_NOT_INITIALIZED](capi-arkweb-error-code-h.md#arkweb_errorcode) 在非UI线程中，不允许在不初始化CookieManager接口的情况下调用该接口。请先使用[OH_ArkWeb_GetNativeAPI](capi-arkweb-interface-h.md#oh_arkweb_getnativeapi)初始化CookieManager接口。<br> [ARKWEB_LIBRARY_OPEN_FAILURE](capi-arkweb-error-code-h.md#arkweb_errorcode) 打开动态链接库失败。<br> [ARKWEB_LIBRARY_SYMBOL_NOT_FOUND](capi-arkweb-error-code-h.md#arkweb_errorcode) 动态链接库中找不到所需的符号。 |

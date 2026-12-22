@@ -34,7 +34,7 @@ import { AbilityLifecycleCallback } from '@kit.AbilityKit';
 
 onAbilityCreate(ability: UIAbility): void
 
-在UIAbility的[onCreate](js-apis-app-ability-uiAbility.md#oncreate)触发后回调。
+在UIAbility的[onCreate()](js-apis-app-ability-uiAbility.md#oncreate)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -54,7 +54,7 @@ onAbilityCreate(ability: UIAbility): void
 
 onWindowStageCreate(ability: UIAbility, windowStage: window.WindowStage): void
 
-在UIAbility的[onWindowStageCreate](js-apis-app-ability-uiAbility.md#onwindowstagecreate)触发后回调。
+在UIAbility的[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -117,7 +117,7 @@ onWindowStageInactive(ability: UIAbility, windowStage: window.WindowStage): void
 
 onWindowStageDestroy(ability: UIAbility, windowStage: window.WindowStage): void
 
-在UIAbility的[onWindowStageDestroy](js-apis-app-ability-uiAbility.md#onwindowstagedestroy)触发后回调。
+在UIAbility的[onWindowStageDestroy()](js-apis-app-ability-uiAbility.md#onwindowstagedestroy)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -138,7 +138,7 @@ onWindowStageDestroy(ability: UIAbility, windowStage: window.WindowStage): void
 
 onAbilityDestroy(ability: UIAbility): void
 
-在UIAbility的[onDestroy](js-apis-app-ability-uiAbility.md#ondestroy)触发后回调。
+在UIAbility的[onDestroy()](js-apis-app-ability-uiAbility.md#ondestroy)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -158,7 +158,7 @@ onAbilityDestroy(ability: UIAbility): void
 
 onAbilityForeground(ability: UIAbility): void
 
-在UIAbility的[onForeground](js-apis-app-ability-uiAbility.md#onforeground)触发后回调。
+在UIAbility的[onForeground()](js-apis-app-ability-uiAbility.md#onforeground)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -178,7 +178,7 @@ onAbilityForeground(ability: UIAbility): void
 
 onAbilityBackground(ability: UIAbility): void
 
-在UIAbility的[onBackground](js-apis-app-ability-uiAbility.md#onbackground)触发后回调。
+在UIAbility的[onBackground()](js-apis-app-ability-uiAbility.md#onbackground)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -198,7 +198,7 @@ onAbilityBackground(ability: UIAbility): void
 
 onAbilityContinue(ability: UIAbility): void
 
-在UIAbility的[onContinue](js-apis-app-ability-uiAbility.md#oncontinue)触发后回调。
+在UIAbility的[onContinue()](js-apis-app-ability-uiAbility.md#oncontinue)触发后回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -218,7 +218,7 @@ onAbilityContinue(ability: UIAbility): void
 
 onAbilityWillCreate?(ability: UIAbility): void
 
-在UIAbility的[onCreate](js-apis-app-ability-uiAbility.md#oncreate)触发前回调。
+在UIAbility的[onCreate()](js-apis-app-ability-uiAbility.md#oncreate)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -238,7 +238,7 @@ onAbilityWillCreate?(ability: UIAbility): void
 
 onWindowStageWillCreate?(ability: UIAbility, windowStage: window.WindowStage): void
 
-在UIAbility的[onWindowStageCreate](js-apis-app-ability-uiAbility.md#onwindowstagecreate)触发前回调。
+在UIAbility的[onWindowStageCreate()](js-apis-app-ability-uiAbility.md#onwindowstagecreate)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -259,7 +259,7 @@ onWindowStageWillCreate?(ability: UIAbility, windowStage: window.WindowStage): v
 
 onWindowStageWillDestroy?(ability: UIAbility, windowStage: window.WindowStage): void
 
-在UIAbility的[onWindowStageDestroy](js-apis-app-ability-uiAbility.md#onwindowstagedestroy)触发前回调。
+在UIAbility的[onWindowStageDestroy()](js-apis-app-ability-uiAbility.md#onwindowstagedestroy)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -280,7 +280,7 @@ onWindowStageWillDestroy?(ability: UIAbility, windowStage: window.WindowStage): 
 
 onAbilityWillForeground?(ability: UIAbility): void
 
-在UIAbility的[onForeground](js-apis-app-ability-uiAbility.md#onforeground)触发前回调。
+在UIAbility的[onForeground()](js-apis-app-ability-uiAbility.md#onforeground)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -300,7 +300,7 @@ onAbilityWillForeground?(ability: UIAbility): void
 
 onAbilityWillDestroy?(ability: UIAbility): void
 
-在UIAbility的[onDestroy](js-apis-app-ability-uiAbility.md#ondestroy)触发前回调。
+在UIAbility的[onDestroy()](js-apis-app-ability-uiAbility.md#ondestroy)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -320,7 +320,7 @@ onAbilityWillDestroy?(ability: UIAbility): void
 
 onAbilityWillBackground?(ability: UIAbility): void
 
-在UIAbility的[onBackground](js-apis-app-ability-uiAbility.md#onbackground)触发前回调。
+在UIAbility的[onBackground()](js-apis-app-ability-uiAbility.md#onbackground)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -340,7 +340,7 @@ onAbilityWillBackground?(ability: UIAbility): void
 
 onWillNewWant?(ability: UIAbility): void
 
-在UIAbility的[onNewWant](js-apis-app-ability-uiAbility.md#onnewwant)触发前回调。
+在UIAbility的[onNewWant()](js-apis-app-ability-uiAbility.md#onnewwant)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -360,7 +360,7 @@ onWillNewWant?(ability: UIAbility): void
 
 onNewWant?(ability: UIAbility): void
 
-在UIAbility的[onNewWant](js-apis-app-ability-uiAbility.md#onnewwant)触发后回调。
+在UIAbility的[onNewWant()](js-apis-app-ability-uiAbility.md#onnewwant)触发后回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -380,7 +380,7 @@ onNewWant?(ability: UIAbility): void
 
 onAbilityWillContinue?(ability: UIAbility): void
 
-在UIAbility的[onContinue](js-apis-app-ability-uiAbility.md#oncontinue)触发前回调。
+在UIAbility的[onContinue()](js-apis-app-ability-uiAbility.md#oncontinue)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -400,7 +400,7 @@ onAbilityWillContinue?(ability: UIAbility): void
 
 onWindowStageWillRestore?(ability: UIAbility, windowStage: window.WindowStage): void
 
-在UIAbility的[onWindowStageRestore](js-apis-app-ability-uiAbility.md#onwindowstagerestore)触发前回调。
+在UIAbility的[onWindowStageRestore()](js-apis-app-ability-uiAbility.md#onwindowstagerestore)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -421,7 +421,7 @@ onWindowStageWillRestore?(ability: UIAbility, windowStage: window.WindowStage): 
 
 onWindowStageRestore?(ability: UIAbility, windowStage: window.WindowStage): void
 
-在UIAbility的[onWindowStageRestore](js-apis-app-ability-uiAbility.md#onwindowstagerestore)触发后回调。
+在UIAbility的[onWindowStageRestore()](js-apis-app-ability-uiAbility.md#onwindowstagerestore)触发后回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -442,7 +442,7 @@ onWindowStageRestore?(ability: UIAbility, windowStage: window.WindowStage): void
 
 onAbilityWillSaveState?(ability: UIAbility): void
 
-在UIAbility的[onSaveState](js-apis-app-ability-uiAbility.md#onsavestate)触发前回调。
+在UIAbility的[onSaveState()](js-apis-app-ability-uiAbility.md#onsavestate)触发前回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -462,7 +462,7 @@ onAbilityWillSaveState?(ability: UIAbility): void
 
 onAbilitySaveState?(ability: UIAbility): void
 
-在UIAbility的[onSaveState](js-apis-app-ability-uiAbility.md#onsavestate)触发后回调。
+在UIAbility的[onSaveState()](js-apis-app-ability-uiAbility.md#onsavestate)触发后回调。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 

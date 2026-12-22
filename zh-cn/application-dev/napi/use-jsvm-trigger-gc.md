@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "介绍如何通过OH_JSVM_AddHandlerForGC在垃圾回收前后的Prologue与Epilogue阶段注册自定义回调，感知GC行为以执行性能监控与调优。"
+description: "介绍如何通过OH_JSVM_AddHandlerForGC()在垃圾回收前后的Prologue与Epilogue阶段注册自定义回调，感知GC行为以执行性能监控与调优。"
 keywords: [OH_JSVM_AddHandlerForGC, OH_JSVM_RemoveHandlerForGC, 垃圾回收, GC回调, 回调注册, Prologue, Epilogue, JSVM_CB_TRIGGER_BEFORE_GC, 性能监控]
 doctype: guide
 status: active
@@ -18,11 +18,13 @@ status: active
 
 JSVM-API提供了注册回调函数的能力，用于监测JavaScript虚拟机的内存GC。开发者可以在垃圾回收前后添加自定义逻辑，从而在垃圾回收时执行优化、调试或性能监控操作。
 
+从API版本18开始，支持通过[OH_JSVM_AddHandlerForGC()](../reference/common/capi-jsvm-h.md#oh_jsvm_addhandlerforgc)与[OH_JSVM_RemoveHandlerForGC()](../reference/common/capi-jsvm-h.md#oh_jsvm_removehandlerforgc)注册和移除在垃圾回收前后触发的自定义回调。
+
 ## 基本概念
 
 在JavaScript中，内存的垃圾回收是自动进行的，用户并不直接感知JavaScript虚拟机的GC行为。每次GC执行之前，JS引擎会先进入一个"Prologue"阶段。每次GC执行之后，JS引擎会进入一个"Epilogue"阶段。"Prologue"阶段是GC的初始阶段，主要目标是做一些准备工作，以确保垃圾回收能够顺利进行。"Epilogue"阶段则是垃圾回收的最终清理和整理，确保内存恢复到一个正常的状态，并为下一次分配做好准备。在这两个阶段，JS引擎会分别调用用户提前注册的函数。用户可以在"Prologue"阶段所执行的注册函数中暂停某些任务、记录内存使用情况、执行性能调优等。在"Epilogue"阶段所执行的注册函数中，也可以去记录GC后的内存状态、启动后续的任务等等。
 
-JSVM-API提供了OH_JSVM_AddHandlerForGC接口，可以在VM中注册回调函数。通过传入JSVM_CB_TRIGGER_BEFORE_GC来控制回调函数在"Prologue"阶段执行；通过传入JSVM_CB_TRIGGER_AFTER_GC来控制回调函数在"Epilogue"阶段执行。通过OH_JSVM_RemoveHandlerForGC，可以从VM中移除注册过的回调函数。
+JSVM-API提供了OH_JSVM_AddHandlerForGC()接口，可以在VM中注册回调函数。通过传入JSVM_CB_TRIGGER_BEFORE_GC来控制回调函数在"Prologue"阶段执行；通过传入JSVM_CB_TRIGGER_AFTER_GC来控制回调函数在"Epilogue"阶段执行。通过OH_JSVM_RemoveHandlerForGC()，可以从VM中移除注册过的回调函数。
 
 ## 接口说明
 
@@ -35,11 +37,11 @@ JSVM-API提供了OH_JSVM_AddHandlerForGC接口，可以在VM中注册回调函�
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-### OH_JSVM_AddHandlerForGC & OH_JSVM_RemoveHandlerForGC
+### OH_JSVM_AddHandlerForGC() & OH_JSVM_RemoveHandlerForGC()
 
-可以多次调用OH_JSVM_AddHandlerForGC向VM注册回调函数，所有注册的回调函数都会生效。注册时，以回调函数指针和native-data作为键。如果多次注册存在相同的键，则视为无效注册，并返回JSVM_INVALID_ARG错误码。在相同触发条件下，回调函数的回调顺序与注册顺序不严格一致。
+可以多次调用OH_JSVM_AddHandlerForGC()向VM注册回调函数，所有注册的回调函数都会生效。注册时，以回调函数指针和native-data作为键。如果多次注册存在相同的键，则视为无效注册，并返回JSVM_INVALID_ARG错误码。在相同触发条件下，回调函数的回调顺序与注册顺序不严格一致。
 
-通过OH_JSVM_RemoveHandlerForGC可以从VM中移除注册过的回调函数。重复移除具有相同key的回调函数，则会判定为无效移除，并返回JSVM_INVALID_ARG错误码。
+通过OH_JSVM_RemoveHandlerForGC()可以从VM中移除注册过的回调函数。重复移除具有相同key的回调函数，则会判定为无效移除，并返回JSVM_INVALID_ARG错误码。
 
 **cpp部分代码**
 

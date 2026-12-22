@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=50d876e44796b6bb97f6e1d94a887457f2fceccd translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
+<!-- md-trans-meta sourceCommit=eef502458e6ca966b02337958979f8fed42c2bad translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 26.0.0, the system provides audio snapshot (Audio Debugging Info) capability, which allows apps to obtain the runtime status of the audio subsystem in the current process. Audio Debugging Info captures a point-in-time snapshot of the audio subsystem, including key information such as audio stream parameters, routing status, volume information, audio focus state, and error records. It helps you inspect the internal state of the audio subsystem without affecting app behavior. You can use the captured snapshot to obtain diagnostic information for troubleshooting issues related to audio rendering, audio capture, audio loopback, and audio sessions, such as silent playback, abnormal volume levels, and audio focus loss.
 
@@ -26,8 +26,8 @@ Starting from API version 26.0.0, the system provides audio snapshot (Audio Debu
 | Module | API Type | Description | Typical Usage Scenario |
 | :--- | :--- | :--- | :--- |
 | App snapshot | C/C++, ArkTS | Contains snapshot information of all renderer, capturer, loopback, and session instances in the current app process (excluding AudioSuite snapshots). | Overall troubleshooting and system-level issue analysis |
-| Audio renderer snapshot | C/C++, ArkTS | Records playback stream parameters, path information, volume, focus state, error records, and more. | Silent playback, abnormal volume, and audio focus conflicts |
-| Audio capturer snapshot | C/C++, ArkTS | Records audio capture stream parameters, path information, capture timestamps, overflow count, error records, and more. | No capture data, capture stutter, and buffer overflow |
+| Audio renderer snapshot | C/C++, ArkTS | Records playback stream parameters, path information, volume, focus state, fault codes, and more. | Silent playback, abnormal volume, and audio focus conflicts |
+| Audio capturer snapshot | C/C++, ArkTS | Records audio capture stream parameters, path information, capture timestamps, overflow count, fault codes, and more. | No capture data, capture stutter, and buffer overflow |
 | Audio loopback snapshot | ArkTS | Records loopback status, device information, audio effect parameters, upstream and downstream stream status, and more. | No loopback audio, excessive loopback latency, and audio effect issues |
 | Audio session snapshot | C/C++, ArkTS | Records session status, concurrency policy, scenario type, associated stream information, and more. | Session activation failures and concurrency policy issues |
 | AudioSuite snapshot | C/C++ | Records engine status, pipeline running status, node connection relationships, audio effect parameters, and more. | No AudioSuite output, audio effects not taking effect, and pipeline connection issues |
@@ -282,7 +282,7 @@ The following table lists the information in audio capturer snapshots.
 
 | Category | Field | Description |
 | :--- | :--- | :--- |
-| Stream information | streamId, samplingRate, channels, format, encoding, sourceType, capturerFlag | Basic audio stream parameters. |
+| Stream information | streamId, samplingRate, channels, format, encoding, channelLayout, sourceType, capturerFlag | Basic audio stream parameters. |
 | Capture information | timestamp, bufferSize, overflowCount, muteWhenInterrupted, inputDeviceType | Capture running status. |
 | Path information | pipeRole, samplingRate, channels, format, encoding, channelLayout | Underlying path status. |
 | Focus information | focusState, focusHistory | Current focus state and focus change history. |
@@ -384,19 +384,21 @@ For API details, refer to [printLoopbackInfo](../../reference/apis-audio-kit/ark
 <!-- @[print_loopback_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioLoopbackDebugInfo.ets) -->
 
 ``` TypeScript
-// audioLoopback is the created AudioLoopback instance.
 // Obtain the debugging manager.
 let debugManager = audio.getAudioManager().getDebuggingManager();
 
 // Output to hilog logs.
+// audioLoopback is the created AudioLoopback instance.
 debugManager.printLoopbackInfo(audioLoopback, -1);
 
 // Output to a file.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let filePath = context.filesDir + '/audio_loopback_debug.txt';
-let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-debugManager.printLoopbackInfo(audioLoopback, file.fd);
-fs.closeSync(file);
+let filePath = getContext().filesDir + '/audio_loopback_debug.txt';
+let file = fileio.openSync(filePath, fileio.OpenMode.READ_WRITE | fileio.OpenMode.CREATE);
+try {
+  debugManager.printLoopbackInfo(audioLoopback, file.fd);
+} finally {
+  fileio.closeSync(file);
+}
 ```
 
 **Output example:**
@@ -435,7 +437,7 @@ The following table lists the information in audio session snapshots.
 
 | Category | Field | Description |
 | :--- | :--- | :--- |
-| Policy information | concurrencyMode | Session concurrency policy. |
+| Policy information | strategy | Session concurrency policy. |
 | Scenario information | audioSessionScene, defaultDeviceType | Session scenario and default device. |
 | State information | state, fakeFocusState | Session state. |
 | Process information | pid, uid | Process information associated with the audio session. |
@@ -627,3 +629,8 @@ Pipeline [ID: 1]                         // Unique identifier of the pipeline.
 - Before calling the session snapshot API, an audio session must be created and activated; otherwise, complete snapshot information cannot be obtained.
 - When the `pipeline` parameter is NULL, information about all pipelines under the engine is output.
 - The specific parameters for node attribute configuration vary by node type. For details, see the description of each node in [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md).
+
+## Related Resources
+
+- [Troubleshooting Silent Playback Issues](audio-playback-no-sound-troubleshooting.md)
+- [Troubleshooting Audio Playback Stuttering and Noise Issues](audio-playback-performance-troubleshooting.md)

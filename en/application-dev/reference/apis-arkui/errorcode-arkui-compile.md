@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=60cd60bc199b514f70b827b2d76dcdc9b730dfc6 translatedAt=2026-10-30T11:31:57.697Z pushedAt=2026-10-31T02:09:57.587Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5ac6b39f48118dd66b381f14d1bcd4688c361092 translatedAt=2026-12-18T11:34:49.579Z pushedAt=2026-12-21T07:41:56.400Z nl=1 -->
 
 > **NOTE**
 >
@@ -22,7 +22,7 @@ This error code is reported when the callback function for the @Watch decorator 
 The variable decorated with @Watch is defined in the struct, but the corresponding callback function is missing.
 
 **Solution**<br>
-Define a callback function with the same name in the struct to handle the watched variable.
+Define a callback function with the same name in the struct.
 
 ## 10905101 @BuilderParam Initialization Error
 **Error Message**<br>
@@ -94,7 +94,7 @@ Specify the type for the variable decorated with the decorator.
 \'@ObjectLink\' cannot be used with this type. Apply it only to classes decorated by \'@Observed\' or initialized using the return value of \'makeV1Observed\'.
 
 **Description**<br>
-This error code is reported when the type of a variable decorated with @ObjectLink is not a class or union type decorated with @Observed defined in an .ets file.
+This error code is reported when the type of the variable decorated with @ObjectLink is not a class decorated with @Observed or a class initialized through makeV1Observed.
 
 **Possible Causes**<br>
 The variable decorated with @ObjectLink is initialized using a class that is not decorated with @Observed or another incompatible type.
@@ -159,10 +159,10 @@ Ensure that the parameter of the @Watch decorator is a string.
 The inner decorator \'xxx\' cannot be used together with custom decorator.
 
 **Description**<br>
-This error code is reported when built-in component decorators such as @State are used together with custom decorators.
+This error code is reported when state variable decorators such as @State are used together with custom decorators.
 
 **Possible Causes**<br>
-A custom decorator is applied to a variable that already has a built-in component decorator, such as @State.
+A custom decorator is applied to a variable that already has a state variable decorator, such as @State.
 
 **Solution**<br>
 Avoid using both state variable decorators (such as @State) and custom decorators on the same variable.
@@ -468,7 +468,7 @@ Avoid using optional symbols when initializing variables decorated with @Param i
 
 ## 10905321 Failed to Verify the Initialization of @Prop and @BuilderParam Decorated Variables
 **Error Message**<br>
-\'@Required\' decorated \'xxx\' must be initialized through the component constructor.
+\'@Require\' decorated \'xxx\' must be initialized through the component constructor.
 
 **Description**<br>
 This error code is reported when the initialization of the @Prop and @BuilderParam decorated variables is incorrect.
@@ -523,7 +523,7 @@ Follow the usage guidelines of the specific decorators.
 In a struct decorated with \'@ComponentV2\', \'@Require\' can only be used with \'@Param\'.
 
 **Description**<br>
-This error code is reported when the @Require decorator is used with a decorator other than @Param in the V2 scenario.
+This error code is reported when the @Require decorator is used with the a decorator other than @Param in the V2 scenario.
 
 **Possible Causes**<br>
 The @Require decorator is used with a decorator other than @Param in the V2 scenario.
@@ -1001,7 +1001,7 @@ Use @Computed only to decorate getter methods.
 
 ## 10905117 Incorrect Mixed Use of Method Decorators
 **Error Message**<br>
-A function can only be decorated with one of the \'@AnimatedExtend\', \'@Builder\', \'@Extend\', \'@Styles\', \'@Concurrent\' and \'@Sendable\''.
+A function can only be decorated by one of the \'@AnimatedExtend\', \'@Builder\', \'@Extend\', \'@Styles\', \'@Concurrent\' and \'@Sendable\'.
 
 **Description**<br>
 This error code is reported when two different method decorators are defined on the same method.
@@ -1313,7 +1313,7 @@ Use the @Computed decorator only on a getter method.
 
 ## 10905131 Exception in Verifying the @Builder Decorator Usage Location
 **Error Message**<br>
-The \'@Builder\' decorator can only pass arguments when decorating a global function.
+Only global functions decorated with @Builder support parameter passing.
 
 **Description**<br>
 This error code is reported because the @Builder decorator with arguments only supports decorating global functions.
@@ -1326,7 +1326,7 @@ Use the @Builder decorator with arguments to decorate a global function, or remo
 
 ## 10905132 Exception in Verifying @Builder Decorator Arguments
 **Error Message**<br>
-The \'@Builder\' decorator only supports passing a single object literal.
+The @Builder decorator supports passing only object literals.
 
 **Description**<br>
 This error code is reported because the @Builder decorator only supports passing a single object literal as an argument.
@@ -1339,7 +1339,7 @@ Pass a single object literal as the argument to the global @Builder decorator.
 
 ## 10905133 Exception in Verifying isPlaceholder of @Builder
 **Error Message**<br>
-The \'isPlaceholder\' option of the \'@Builder\' decorator only supports passing true/false.
+The \'isPlaceholder\' option of the @Builder decorator only supports passing boolean literal.
 
 **Description**<br>
 This error code is reported because the **isPlaceholder** attribute in the @Builder decorator only supports the **true** or **false** value.
@@ -1352,7 +1352,7 @@ Change the value of **isPlaceholder** to an explicit boolean literal **true** or
 
 ## 10905134 Exception in Verifying Placeholder Builder Function Parameters
 **Error Message**<br>
-The \'@Builder\' function cannot have parameters when it serves as a placeholder.
+An @Builder function with placeholder capabilities does not support parameter passing.
 
 **Description**<br>
 This error code is reported because the @Builder function cannot declare parameters when it serves as a placeholder builder function.
@@ -1706,13 +1706,13 @@ Use the true or false keyword for the **enableWildcard** attribute.
 \'xxx\' is not a \'@Reusable\' or \'@ReusableV2\' component and cannot be added to poolAccepts.
 
 **Description**<br>
-This error code is reported when the **poolAccepts** attribute cannot accept a non-reuse component after global reuse is enabled.
+This error code is reported when the **poolAccepts** attribute cannot accept a non-reusable component after global reuse is enabled.
 
 **Possible Causes**<br>
 After global reuse is enabled, a non-reusable component is passed to the **poolAccepts** attribute.
 
 **Solution**<br>
-When global reuse is used, only reused components can be passed to **poolAccepts**.
+When global reuse is used, only reusable components can be passed to **poolAccepts**.
 
 ## 10905374 Component Itself Cannot Be Passed in poolAccepts After Global Reuse Is Enabled
 **Error Message**<br>

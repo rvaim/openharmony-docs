@@ -370,6 +370,19 @@ rawheap文件大小取决于快照中的对象、引用关系和字符串等内�
 
 **原因与处理**：该问题常见于设备系统升级后，仍使用旧版rawheap_translator工具转换该设备生成的`.rawheap`文件。设备系统版本与rawheap文件的格式版本是不同的版本信息。请将工具升级至最新版本，重新转换原始`.rawheap`文件，再导入新生成的`.heapsnapshot`文件，即可解决该问题。
 
+### 解析时内存不足
+
+**问题现象**：工具解析过程中异常退出，未生成`.heapsnapshot`文件，且没有`[ERROR]`日志。终端输出如下：
+
+```text
+libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+```
+
+**原因与处理**：工具解析时会将rawheap文件中的对象数据读入内存，并为每个对象及其引用关系构建节点和边。因此，解析时占用的内存通常是rawheap文件大小的数倍。当主机可用内存不足时，内存分配失败，工具异常退出。可采取以下处理措施：
+
+- 关闭其他占用内存的程序后重试。
+- 若主机内存仍不满足要求，更换到内存更大的主机上执行解析。
+
 [dump-js-rawheap]: ../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebugdumpjsrawheapdata18
 
 [hidumper]: ../dfx/hidumper.md#查询虚拟机堆内存

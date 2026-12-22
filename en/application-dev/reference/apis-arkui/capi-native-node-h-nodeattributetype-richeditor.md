@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6; @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=49817ad6d3bdeb32b10cdb1744df526125ae30ce translatedAt=2026-11-18T08:49:54.088Z pushedAt=2026-11-19T03:43:01.296Z nl=1 -->
+<!-- md-trans-meta sourceCommit=55a4d16df14fc2b5bd5f47cc33b93defeff14bbc translatedAt=2026-12-21T09:37:51.023Z pushedAt=2026-12-22T06:09:19.740Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -157,7 +157,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .object | Text entity detection configuration. After it is set, you can specify the text entity types to be recognized (such as phone numbers, email addresses, and URLs) and the interaction behavior after recognition. This parameter is passed only after the text entity recognition feature is enabled (**NODE_TEXT_EDITOR_ENABLE_DATA_DETECTOR** is set to **1**) to customize the recognition types. When not passed, the system default recognition configuration is used. The parameter type is [ArkUI_TextDataDetectorConfig](capi-arkui-nativemodule-oh-arkui-textdatadetectorconfig.md). |
+| .object | Text entity recognition configuration. After it is set, you can specify the text entity types to be recognized (such as phone numbers, email addresses, and URLs) and the interaction behavior after recognition. This parameter is passed only after the text entity recognition feature is enabled (**NODE_TEXT_EDITOR_ENABLE_DATA_DETECTOR** is set to **1**) to customize the recognition types. When not passed, the system default recognition configuration is used. The parameter type is [ArkUI_TextDataDetectorConfig](capi-arkui-nativemodule-oh-arkui-textdatadetectorconfig.md). |
 
 ## NODE_TEXT_EDITOR_EDIT_MENU_OPTIONS
 
@@ -842,7 +842,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name | Description |
 | -- | -- |
-| .string | Rules for generating passwords, which are transparently passed to the password vault to control new password generation when autofill is triggered. |
+| .string | Rules for generating passwords, which are transparently transmitted to Password Vault to control new password generation when autofill is triggered. |
 
 **Returns**
 
@@ -905,7 +905,7 @@ NODE_TEXT_EDITOR_UNDERLINE_COLOR = 22039
 ```
 
 Underline color, which can be set when the underline is enabled. This attribute can be set, reset, and obtained as required through APIs.<br>
-This attribute takes effect only after the **NODE_TEXT_EDITOR_SHOW_UNDERLINE** attribute is set to **1** to enable the underline.<br>
+This attribute takes effect only after the [NODE_TEXT_EDITOR_SHOW_UNDERLINE](#node_text_editor_show_underline) attribute is set to **1** to enable the underline.<br>
 The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
 
 **Since**: 26.1.0
@@ -1160,3 +1160,27 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | Type | Description |
 | -- | -- |
 | .string | String of the currently set input filter regular expression. |
+
+## NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS
+
+```c
+NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049
+```
+
+Whether to show the soft keyboard when the **TextEditor** component obtains focus. This attribute can be set, reset, and obtained as required through APIs.<br>
+The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
+
+**Since**: 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| .value[0].i32 | Whether to show the soft keyboard. Default value: **1**.<br>**1** to show; **0** otherwise. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| .value[0].i32 | Whether the soft keyboard is shown. The value **1** indicates the soft keyboard is shown, and **0** indicates the opposite. |

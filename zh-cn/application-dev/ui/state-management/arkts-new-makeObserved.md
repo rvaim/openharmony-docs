@@ -172,7 +172,7 @@ makeObserved可以在\@Trace无法标记的情况下使用。在阅读本文档�
 
 ### 观察变化
 
-- makeObserved传入内置类型或collections类型的实例时，可以观测其API带来的变化：
+- makeObserved传入内置类型（Array、Map、Set、Date）或collections类型的实例时，可以观测其API带来的变化：
 
   | 类型  | 可观测变化的API                                              |
   | ----- | ------------------------------------------------------------ |

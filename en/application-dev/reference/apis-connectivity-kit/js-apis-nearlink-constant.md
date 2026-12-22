@@ -5,13 +5,13 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T02:08:06.467Z pushedAt=2026-12-18T02:23:49.807Z nl=1 -->
 
 
 This module provides definitions of common constants for NearLink communication, including the device pairing status, device connection status, and device type.
 
 
 **Since:** 26.0.0
-
 
 ## Modules to Import
 
@@ -27,6 +27,8 @@ Enumerates the pairing states with a remote device.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -45,6 +47,8 @@ Enumerates the connection states with a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Value| Description|
@@ -62,6 +66,8 @@ Enumerates the device types.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -89,7 +95,7 @@ Enumerates the device types.
 | DEVICE_ECHO_WALL | 0x000602 | Echo device.|
 | DEVICE_AUDIO_CAPTURE | 0x000700 | Audio recorder.|
 | DEVICE_KARAOKE_MICROPHONE | 0x000701 | Karaoke microphone.|
-| DEVICE_LAPEL_MICROPHONE | 0x000702 | Wearable microphone.|
+| DEVICE_LAPEL_MICROPHONE | 0x000702 | Lapel microphone. |
 | DEVICE_WEARABLE_AUDIO | 0x000800 | Wearable audio device.|
 | DEVICE_IN_EAR_EARPHONE | 0x000801 | In-ear headphones.|
 | DEVICE_HEADSET | 0x000802 | Headset.|
@@ -98,7 +104,7 @@ Enumerates the device types.
 | DEVICE_PERSONAL_CARE | 0x000900 | Personal care.|
 | DEVICE_INTELLIGENT_TOOTHBRUSH | 0x000901 | Smart toothbrush.|
 | DEVICE_SMART_CUP | 0x000902 | Smart cup.|
-| DEVICE_INTELLIGENT_SHAVER | 0x000903 | Smart shaver.|
+| DEVICE_INTELLIGENT_SHAVER | 0x000903 | Smart shaver. |
 | DEVICE_HVAC | 0x000A00 | HVAC.|
 | DEVICE_AIR_PURIFIER | 0x000A01 | Air purifier.|
 | DEVICE_HUMIDIFIER | 0x000A02 | Humidifier.|
@@ -131,6 +137,8 @@ Enumerates the logical link connection states with a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Value| Description|
@@ -138,3 +146,20 @@ Enumerates the logical link connection states with a remote device.
 | DISCONNECTED | 0 | Disconnected.|
 | CONNECTED | 1 | Connected.|
 | ENCRYPTED | 2 | Connected, with link encrypted.|
+
+## FrameType
+
+Enumerates the NearLink radio frame types.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| FRAME_TYPE_1 | 1 | Basic frame. |
+| FRAME_TYPE_4 | 4 | Extended coverage frame. |

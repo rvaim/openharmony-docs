@@ -63,7 +63,7 @@ let audioRoutingManager = audioManager.getRoutingManager();
 Call [isSpatializationEnabledForCurrentDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSpatializationManager.md#isspatializationenabledforcurrentdevice18) to check whether spatial audio rendering is enabled for the current device.
 
 - If **true** is returned, spatial audio rendering is enabled for the current device. If **false** is returned, it is disabled.
-- Spatial audio rendering takes effect only when the current device support spatial audio rendering.
+- Spatial audio rendering takes effect only when the current device supports spatial audio rendering.
 
 <!-- @[check_isspacesoundon](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->
 

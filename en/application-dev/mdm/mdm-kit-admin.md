@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=81589b3242b5e7e14772612ab266596c738e5aab translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Introduction
 
@@ -50,7 +50,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
     // ...
   }
 
-  // Callback to be invoked when the device administrator application is disabled. This callback can be used to notify the enterprise administrator application that the device is no longer under management.
+  // Callback invoked when the device management app is deactivated. Use it to notify the administrator that the device is no longer managed.
   onAdminDisabled() {
     console.info('onAdminDisabled');
     // ...
@@ -100,4 +100,3 @@ In the [module.json5](../quick-start/module-configuration-file.md) file of the p
 The following sample is available for EnterpriseAdminExtensionAbility development:
 
 - [Enterprise Device Management Extension (ArkTS)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/EnterpriseAdminExtensionAbility/EnterpriseAdminExtensionAbility)
-

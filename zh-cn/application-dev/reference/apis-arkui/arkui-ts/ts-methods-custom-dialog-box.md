@@ -163,7 +163,7 @@ type PromptActionCommonState = import('../api/@ohos.promptAction').promptAction.
 | levelOrder<sup>18+</sup>       | [LevelOrder](../js-apis-promptAction.md#levelorder18) | 否   | 是  | 设置弹窗显示的顺序。<br />**说明：**<br />- 默认值：LevelOrder.clamp(0) <br />- 不支持动态刷新顺序。<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | focusable<sup>19+</sup>       | boolean | 否   | 是  | 设置弹窗是否获取焦点。值为true表示获取焦点，值为false表示不获取焦点。<br />默认值：true <br />**说明：**<br />只有弹出覆盖在当前窗口之上的弹窗才可以获取焦点。<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。|
 | systemMaterial  | [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) | 否 | 是 | 设置弹窗的系统材质。<br/>**说明：**<br/>- 默认值：[ImmersiveOptions](../arkts-apis-uimaterial.md#immersiveoptions)的style为ImmersiveStyle.ULTRA_THICK的[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial)对象。设置undefined时与默认值保持一致。<br/>- 不同的材质具有不同的效果，该接口影响背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、背景模糊[backgroundBlurStyle](ts-universal-attributes-background.md#backgroundblurstyle9)、背景效果[backgroundEffect](ts-universal-attributes-background.md#backgroundeffect11)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)，当设置系统材质时，上述接口不生效。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。|
-| adaptToHandedness | [HandednessFollowMode](../js-apis-dialog.md#handednessfollowmode) | 否 | 是 | 弹窗是否以及如何适配握持习惯。<br/>默认值：HandednessFollowMode.NONE<br/>**说明：**<br/>当[customStyle](#customdialogcontrolleroptions对象说明)为true，或者alignment不为DialogAlignment.Default，或者offset值不为0时，该接口不生效。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| adaptToHandedness | [HandednessFollowMode](../js-apis-dialog.md#handednessfollowmode) | 否 | 是 | 设置弹窗的跟手模式，决定弹窗弹出时是否以及如何向触发组件或握持手一侧偏移显示。<br/>默认值：HandednessFollowMode.NONE<br/>**说明：**<br/>当[customStyle](#customdialogcontrolleroptions对象说明)为true，或者alignment不为DialogAlignment.Default，或者offset值不为0时，该接口不生效。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | colorFilterEffect | [ColorFilter](ts-types.md#colorfilter9) | 否 | 是 | 为弹出框添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。<br>**说明：**<br>未设置或设置为undefined时，不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 > **说明：**
@@ -1376,9 +1376,9 @@ struct CustomDialogUser {
 
 ![设置系统材质后](figures/customdialogwithmaterial.gif)
 
-### 示例14（设置弹窗适配握持习惯）
+### 示例14（设置弹窗跟手）
 
-该示例通过[CustomDialogControllerOptions](#customdialogcontrolleroptions对象说明)中的adaptToHandedness属性设置弹窗适配握持习惯，使弹窗跟随触发它的组件的位置偏移。
+该示例通过[CustomDialogControllerOptions](#customdialogcontrolleroptions对象说明)中的adaptToHandedness属性设置弹窗跟手，使弹窗跟随触发它的组件的位置偏移。
 
 从API版本26.1.0开始，在[CustomDialogControllerOptions](#customdialogcontrolleroptions对象说明)中新增了adaptToHandedness属性。
 
@@ -1429,4 +1429,4 @@ struct CustomDialogUser {
 }
 ```
 
-![设置弹窗适配握持习惯](figures/customdialoghandedness.gif)
+![设置弹窗跟手](figures/customdialoghandedness.gif)

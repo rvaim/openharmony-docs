@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T02:46:14.007Z pushedAt=2026-09-24T06:00:14.230Z -->
+<!-- md-trans-meta sourceCommit=6b62ee8e002e75e7cc631a90fcd80ab95725d9d1 translatedAt=2026-12-15T12:17:24.180Z pushedAt=2026-12-16T07:52:36.405Z nl=1 -->
 
 Provides WebSocket clients and servers for third-party applications to implement bidirectional connections between the client and server.
 
@@ -212,7 +212,7 @@ Establishes a WebSocket connection to a given URL. This API uses a promise to re
 
 **System capability**: SystemCapability.Communication.NetStack
 
-> **NOTE**
+> **NOTE** 
 >
 >The URL cannot contain more than 1024 characters. Otherwise, the connection fails. Since API version 15, the maximum length of URLs is changed from 1024 characters to 2048 characters. Since API version 26, the maximum length of URLs is changed from 2048 characters to 8196 characters.
 
@@ -1570,12 +1570,13 @@ Defines the optional parameters carried in the request for establishing a WebSoc
 | caPath<sup>11+</sup> | string |  No |  Yes | Path of the CA certificate. If a path is set, the system uses the CA certificate in this path. If a path is not set, the system uses the system-preset CA certificate, namely, **/etc/ssl/certs/cacert.pem**. This path is the sandbox mapping path, which can be obtained by using capabilities provided by **UIAbilityContext**. Currently, only text certificates in PEM format are supported.|
 | clientCert<sup>11+</sup> | [ClientCert](#clientcert11) |   No |  Yes  | Client certificate.|
 | proxy<sup>12+</sup> | [ProxyConfiguration](#proxyconfiguration12) |  No | Yes| Proxy configuration. By default, the system network proxy is used.|
-| protocol<sup>12+</sup> | string |  No | Yes| Custom **Sec-WebSocket-Protocol** field. The default value is **""**.             |
+| protocol<sup>12+</sup> | string |  No  | Yes | Custom **Sec-WebSocket-Protocol** field. The default value is an empty string.              |
 | skipServerCertVerification<sup>20+</sup> | boolean | No| Yes| Whether to skip server certificate verification. The value **true** means to skip server certificate verification, and the value **false** means the opposite. Default value: **false**.|
 | pingInterval<sup>21+</sup> | number | No| Yes| Custom [heartbeat detection interval](../../network/websocket-connection.md). The default value is 30s. Heartbeat detection is initiated at the specified interval. If the value is set to **0**, heartbeat detection is disabled. The maximum value is 30000s, and the minimum value is 0s.|
 | pongTimeout<sup>21+</sup> | number | No| Yes| Custom timeout interval for disconnecting a connection after heartbeat detection is initiated. The default value is 30s. If no response is received during the specified interval, the connection is disconnected. The maximum value is 30000s, and the minimum value is 0s. **pongTimeout** must be less than or equal to **pingInterval**.|
 | minSupportTlsProtocol | [TlsProtocol](#tlsprotocol) | No | Yes | Custom minimum supported TLS protocol version. For example, if this parameter is set to **TLS_V_1_1**, the client can support TLS protocol versions TLS1.1, TLS1.2, and TLS1.3.<br/>**Since:** 26.0.0 <br/>**Model restriction:** This API can be used only in the stage model.|
 | supportOriginPort | boolean | No | Yes | Origin is an HTTP request header field in the WebSocket handshake request, used to identify the request source, based on which the server can perform source verification. This parameter controls whether the Origin field carries a custom port number. The default value is **false**. When set to **true**:<br/>- After the [connect](#connect) API is called, if the protocol specified in the first parameter **url** is **ws** and the explicitly specified port number is not 80, the Origin field carries the corresponding port; otherwise, no port number is carried.<br/>- After the [connect](#connect) API is called, if the protocol specified in the first parameter **url** is **wss** and the explicitly specified port number is not 443, the Origin field carries the corresponding port number; otherwise, no port number is carried.<br/>When set to **false**, the Origin field does not carry a port number.<br/>**Since Version:** 26.0.0<br/>**Model restriction:** This API can be used only in the stage model. |
+| serverName | string | No | Yes | SNI (Server Name Indication) service name used in the TLS handshake when establishing a WSS (WebSocket connection encrypted through TLS) connection. Only supports domain names. It is used to explicitly specify the SNI in IP direct connection scenarios for the server to select the corresponding certificate.<br/>- After this parameter is set, the TLS handshake uses it as the SNI, and the host name in the Host header of the handshake request also uses this domain name. The Host header follows the original port rule. The custom Host header in the header will be deleted, and other request headers are retained.<br/>- If this parameter is not set, both the SNI and the Host header use the host name in [url](#connect-2) (that is, the domain name or IP part, excluding the port).<br/>- This parameter is read and takes effect when [WebSocket.connect()](#connect-2) is called. Modifying this parameter after the connection is established does not affect the current connection. For the modification to take effect, close the current connection and call WebSocket.connect() again.<br/>- This parameter takes effect only for encrypted WSS connections and is ignored for plaintext WebSocket connections.<br/>- If the value is invalid (for example, an IP address, an invalid domain name, or a value exceeding 127 bytes), this parameter is ignored and processed as not set. The maximum length is 127 bytes. The default value is undefined.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can only be used in the Stage model. |
 
 ## ClientCert<sup>11+</sup>
 
@@ -1613,7 +1614,7 @@ Defines the optional parameters carried in the request for closing a WebSocket c
 | Name| Type  | Read Only|Optional| Description                                                        |
 | ------ | ------ | ---- | -----|------------------------------------------------------- |
 | code   | number | No  |Yes|Error code. Set this parameter based on the actual situation. The value must be a positive integer ranging from 1000 to 1015. If no error code is specified or the input value is not within the preceding range, the code will be set to the default value **1000**.|
-| reason | string | No  | Yes|Error cause. Set this parameter based on the actual situation. If no reason value is specified, the reason value is set to the default value **CLOSE_NORMAL**.|
+| reason | string | No  | Yes | Reason value. Optional parameter when closing the WebSocket connection. Set this parameter based on the actual situation. If no reason value is specified, the reason value will be set to the default value `CLOSE_NORMAL`. |
 
 ## CloseResult<sup>10+</sup>
 
@@ -1674,7 +1675,7 @@ Defines the WebSocketServer configuration.
 
 | Name| Type  | Read Only| Optional| Description                                                        |
 | ---------- | ------ | ---- | ---- | ----------------------------------------------------- |
-| serverIP   | string | No  | Yes  |  IP address of the WebSocketServer. The default value is **0.0.0.0**.|
+| serverIP   | string | No   | Yes   | IP address of the WebSocketServer. The default value is `0.0.0.0`. |
 | serverPort | number | No  | No  | Port of the WebSocketServer.                  |
 | serverCert | [ServerCert](#servercert19) | No | Yes  | Certificate information, which includes the paths of the WebSocketServer certificate file and private key file.|
 | protocol   | string | No  | Yes  | Custom protocol.|
@@ -1758,5 +1759,5 @@ Detailed information after a WebSocket connection is successfully established.
 | Name | Type   | Read Only | Optional | Description                                                         |
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
 | status | number | No | No | Status code returned by the server. For example, 101 indicates that the connection is successfully established and upgraded to the WebSocket protocol. |
-| message | string | No | No | Status information returned by the server. It corresponds to the **status** field. For example, when **status=101** is set, this field returns "Switching Protocols". |
+| message | string | No | No | Status information returned by the server. It corresponds to the **status** field. For example, when **status=101** is set, this field returns `Switching Protocols`. |
 | protocol | string | No | Yes | Negotiated protocol returned by the server. |

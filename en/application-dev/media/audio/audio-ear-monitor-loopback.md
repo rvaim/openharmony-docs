@@ -12,7 +12,7 @@ status: active
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ba1ccd24c18a5654f337023e8b4a85cd26b343c8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Low-latency audio loopback is supported since API version 20.
 
@@ -523,3 +523,6 @@ async function disable(updateCallback?: (msg: string, isError: boolean) => void)
 }
 ```
 
+## Related Resources
+
+- [Implementing Custom Audio Loopback](audio-ear-monitor.md)

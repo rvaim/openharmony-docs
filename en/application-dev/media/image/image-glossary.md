@@ -14,7 +14,7 @@ status: active
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 ## A
 

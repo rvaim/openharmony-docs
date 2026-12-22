@@ -19,16 +19,16 @@ CompletionHandler作为[StartOptions](js-apis-app-ability-startOptions.md#starto
 ## 约束限制
 
 当前支持使用该模块的接口包括：
-- [startAbility](js-apis-inner-application-uiAbilityContext.md#startability-2)
-- [startAbilityForResult](js-apis-inner-application-uiAbilityContext.md#startabilityforresult-2)
+- [startAbility()](js-apis-inner-application-uiAbilityContext.md#startability-2)
+- [startAbilityForResult()](js-apis-inner-application-uiAbilityContext.md#startabilityforresult-2)
 
 <!--Del-->
-- [startAbilityForResultWithAccount](js-apis-inner-application-uiAbilityContext-sys.md#startabilityforresultwithaccount-2)
-- [startAbilityWithAccount](js-apis-inner-application-uiAbilityContext-sys.md#startabilitywithaccount-2)
-- [startRecentAbility](js-apis-inner-application-uiAbilityContext-sys.md#startrecentability-2)
-- [startAbilityAsCaller](js-apis-inner-application-uiAbilityContext-sys.md#startabilityascaller10-2)
+- [startAbilityForResultWithAccount()](js-apis-inner-application-uiAbilityContext-sys.md#startabilityforresultwithaccount-2)
+- [startAbilityWithAccount()](js-apis-inner-application-uiAbilityContext-sys.md#startabilitywithaccount-2)
+- [startRecentAbility()](js-apis-inner-application-uiAbilityContext-sys.md#startrecentability-2)
+- [startAbilityAsCaller()](js-apis-inner-application-uiAbilityContext-sys.md#startabilityascaller10-2)
 <!--DelEnd-->
-- [openLink](js-apis-inner-application-uiAbilityContext.md#openlink12)
+- [openLink()](js-apis-inner-application-uiAbilityContext.md#openlink12)
 ## 导入模块
 
 ```ts
@@ -37,7 +37,7 @@ import { CompletionHandler } from '@kit.AbilityKit';
 
 ## CompletionHandler
 
-CompletionHandler提供了[onRequestSuccess](#onrequestsuccess)和[onRequestFailure](#onrequestfailure)两个回调函数，分别处理拉起应用成功和失败时的结果。
+CompletionHandler提供了[onRequestSuccess()](#onrequestsuccess)和[onRequestFailure()](#onrequestfailure)两个回调函数，分别处理拉起应用成功和失败时的结果。
 
 ### onRequestSuccess
 

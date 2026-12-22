@@ -61,6 +61,8 @@ type AccessibilityCallback = (isHover: boolean, event: AccessibilityHoverEvent) 
 
 ## AccessibilityHoverEvent对象说明
 
+无障碍悬浮事件对象，用于获取触发无障碍悬浮事件时的详细信息，包括无障碍悬浮动作类型（type）、手指相对于组件/窗口/屏幕的坐标（x、y、windowX、windowY、displayX、displayY、globalDisplayX、globalDisplayY）等属性。
+
 继承于[BaseEvent](ts-universal-events-click.md#baseevent8)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。

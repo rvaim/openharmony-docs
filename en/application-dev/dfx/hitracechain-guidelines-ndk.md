@@ -2,11 +2,11 @@
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
-<!--Owner: @yu_haoqiaida-->
+<!--Owner: @mcai_wu-->
 <!--Designer: @MontSaintMichel-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=b3d7dfbe2fa529bc73b95e1c96626be3db8049ef translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1aba03e5efcdd2ac4d6c887753fefcdf6422c262 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Available APIs
 
@@ -144,9 +144,9 @@ The APIs listed in the following table provide extended operations on **HiTraceI
        if (OH_HiTrace_IsIdValid(&hiTraceId)) {
            OH_LOG_INFO(LogType::LOG_APP, "HiTraceId is valid");
        }
-       // Enable the HITRACE_FLAG_INCLUDE_ASYNC flag, indicating that HiTraceId is automatically transferred in the asynchronous mechanism supported by the system.
+       // Enable HITRACE_FLAG_INCLUDE_ASYNC to propagate hiTraceId automatically across supported asynchronous operations.
        OH_HiTrace_EnableFlag(&hiTraceId, HiTrace_Flag::HITRACE_FLAG_INCLUDE_ASYNC);
-       // Check whether the HITRACE_FLAG_INCLUDE_ASYNC flag of HiTraceId is enabled. If yes, set the HiTraceId to the thread TLS.
+       // Check whether HITRACE_FLAG_INCLUDE_ASYNC is enabled for hiTraceId. If it is, set hiTraceId in the current thread's TLS.
        if (OH_HiTrace_IsFlagEnabled(&hiTraceId, HiTrace_Flag::HITRACE_FLAG_INCLUDE_ASYNC)) {
            OH_HiTrace_SetId(&hiTraceId);
            OH_LOG_INFO(LogType::LOG_APP, "HITRACE_FLAG_INCLUDE_ASYNC is enabled");

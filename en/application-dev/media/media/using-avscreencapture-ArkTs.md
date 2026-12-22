@@ -13,7 +13,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=7dbfd0f8325f34970389403762b33258e30ec2d7 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ad368c9fc292f7ce505c3aff9296c2d60acf5735 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Screen capture is mainly used to record the main screen.
 
@@ -267,7 +267,7 @@ export class AVScreenCaptureDemo {
   setConfig(context: Context): void {
     this.openFile(context);
     if (!this.captureFile) {
-      console.error(`Handle the exception.`)
+      console.error(`Handle the exception`)
       return;
     }
     let displayClass: display.Display | undefined = undefined;
@@ -303,49 +303,49 @@ export class AVScreenCaptureDemo {
     this.screenCapture?.on('stateChange', async (infoType: media.AVScreenCaptureStateCode) => {
       switch (infoType) {
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_STARTED:
-          console.info(`Callback received after screen recording starts successfully.`);
+          console.info(`Screen recording started`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_CANCELED:
           this.screenCapture?.release();
           this.screenCapture = undefined;
-          console.info(`Screen recording is not allowed.`);
+          console.info(`Screen recording is not allowed`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_STOPPED_BY_USER:
           this.screenCapture?.release();
           this.screenCapture = undefined;
-          console.info(`Screen recording ended via the screen recording capsule. The underlying recording will stop.`);
+          console.info(`Screen recording stopped from the recording indicator`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_INTERRUPTED_BY_OTHER:
-          console.info(`Screen recording stopped due to another interruption. The underlying recording will stop.`);
+          console.info(`Screen recording stopped due to another interruption`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_STOPPED_BY_CALL:
-          console.info(`Screen recording interrupted by an incoming call. The underlying recording will stop.`);
+          console.info(`Screen recording stopped due to a call`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_MIC_UNAVAILABLE:
-          console.info(`Screen recording microphone is unavailable.`);
+          console.info(`The recording microphone is unavailable`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_MIC_MUTED_BY_USER:
-          console.info(`Screen recording microphone muted by the user.`);
+          console.info(`The user muted the recording microphone`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_MIC_UNMUTED_BY_USER:
-          console.info(`Screen recording microphone unmuted by the user.`);
+          console.info(`The user unmuted the recording microphone`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_ENTER_PRIVATE_SCENE:
           // Currently, you can directly register a listener from the system to enter the privacy scenario.
-          console.info(`Screen recording enters a privacy scenario.`);
+          console.info(`Screen recording entered a privacy-sensitive scenario`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_EXIT_PRIVATE_SCENE:
-          console.info(`Screen recording exits the privacy scenario.`);
+          console.info(`Screen recording exited a privacy-sensitive scenario`);
           break;
         case media.AVScreenCaptureStateCode.SCREENCAPTURE_STATE_STOPPED_BY_USER_SWITCHES:
-          console.info(`User account switched. The underlying recording will stop.`);
+          console.info(`Screen recording stopped because the user account changed`);
           break;
         default:
           break;
       }
     })
     this.screenCapture?.on('error', (err) => {
-      console.error(`Handle exceptions, code is ${err.code}, message is ${err.message}.`);
+      console.error(`Handle the exception, code is ${err.code}, message is ${err.message}.`);
     })
   }
 
@@ -355,7 +355,7 @@ export class AVScreenCaptureDemo {
   }
 
   async startRecording(context: Context): Promise<void> {
-    this.createAVScreenCapture();
+    await this.createAVScreenCapture();
     if (!this.screenCapture) {
       return;
     }

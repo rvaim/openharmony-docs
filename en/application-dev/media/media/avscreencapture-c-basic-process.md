@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# Using AVScreenCapture in Basic Scenarios
+# Basic AVScreenCapture Recording Workflow (C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -14,9 +14,9 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=8e363dc40cc0572246fbc120d7fc9849eb9b46f8 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=494284c4ab6070cf0cba1992deb609796b93eb27 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
-Screen capture enables you to collect screen data for scenarios like screen recording, meeting sharing, and live streaming. By calling the C APIs of the [AVScreenCapture](media-kit-intro.md#avscreencapture) module, you can collect audio and video data from both internal and external sources. The AVScreenCapture module works with the Window and Graphics modules to complete video capture.
+Screen recording lets you capture screen data for recordings, meeting screen sharing, and live streaming. Use the [AVScreenCapture](media-kit-intro.md#avscreencapture) C APIs to capture video and audio from device and external sources. AVScreenCapture works with modules such as window management and graphics to capture video.
 
 Starting from API version 22, the following capabilities are introduced to screen capture on PCs/2-in-1 devices:
 - Capture while the screen is off but not locked: This requires the ohos.permission.TIMEOUT_SCREENOFF_DISABLE_LOCK permission. For details about the permission configuration, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md).
@@ -26,7 +26,7 @@ Starting from API version 22, the following capabilities are introduced to scree
 
 Basic screen capture involves creating an AVScreenCapture instance, configuring audio and video parameters, setting callbacks, starting and stopping capture, processing results, and releasing resources.
 
-On this basis, you can implement advanced configurations for specific scenarios like video recording or live streaming. For details, see [Using AVScreenCapture in Custom Scenarios](avscreencapture-c-custom-scenarios.md).
+For more advanced configuration for scenarios such as video recording or live streaming, see [Using AVScreenCapture in Custom Scenarios (C/C++)](avscreencapture-c-custom-scenarios.md).
 
 The following figure shows the basic workflow.
 
@@ -34,9 +34,15 @@ The following figure shows the basic workflow.
 
 The captured screen content can be output in the following forms:
 
-- As files: The captured content can be saved as a file, which can be played or shared.
+AVScreenCapture offers two sets of APIs: one writes captured data to a file and the other outputs raw streams.
 
-- As streams: The stream can be processed based on the scenario. For example, the stream can be transferred to other modules for desktop sharing or live video streaming.
+- **Recording to a file (OH_CAPTURE_FILE)**: A file is a persistent, structured container with defined boundaries, such as a header, data section, and trailer. The file system marks its start and end. The file is created, written, closed, and stored. The system encodes and packages the data and writes it to the file. Use this mode when you need to share screen content as a file.
+
+- **Capturing raw streams (OH_ORIGINAL_STREAM)**: A raw stream is a continuous sequence of binary packets without file boundaries or separate sections. It exists temporarily in memory or in transit, like a TCP stream or a live camera feed. The data is generated, consumed, and discarded in real time. The APIs deliver the raw audio and video through a callback. Use this mode for desktop sharing or live streaming.
+
+Use the [AVScreenCapture](media-kit-intro.md#avscreencapture) C APIs to capture screen video and audio from sources such as system playback and the microphone. AVScreenCapture works with the Window and Graphics modules to capture video. Create an AVScreenCapture instance, configure audio and video capture parameters, start and stop capture, and release resources. To capture microphone audio, request `ohos.permission.MICROPHONE` and a continuous task. See [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md) and [Requesting a Continuous Task](../../task-management/continuous-task.md).
+
+For the trade-offs and use cases of the two approaches, see [Output Methods](avscreencapture-overview.md#output-methods).
 
 ## Constraints
 
@@ -46,11 +52,189 @@ The captured screen content can be output in the following forms:
 
 - When the displayed content does not change, the system does not output new video frames.
 
+- Recording stops automatically if a call is already in progress when recording starts or if an incoming call occurs during recording. The system reports `OH_SCREEN_CAPTURE_STATE_STOPPED_BY_CALL`.
+
+- Recording stops automatically if the system user changes during recording. The system reports `OH_SCREEN_CAPTURE_STATE_STOPPED_BY_USER_SWITCHES`.
+
   Privacy protection pop-up:
 
   ![privacy-pop-up](figures/privacy-pop-up.png)
 
-## General Development Steps
+## Recording to a File
+
+Set the data type to `OH_CAPTURE_FILE`. The system encodes the data, packages it, and writes it to a file. Use this mode to share screen content as a file.
+
+### Working Principles
+
+When recording starts, the main steps are as follows:
+
+1. Call [OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create) to create an AVScreenCapture instance.
+2. Set the audio and video capture parameters, file parameters (`recorderInfo`), and data type (`dataType = OH_CAPTURE_FILE`). Configure the state and error callbacks.
+3. Call [OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to initialize the instance.
+4. Call [OH_AVScreenCapture_StartScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording) to start recording. The system encodes and packages the data and writes it to a file.
+5. After recording ends, retrieve the file from the path configured in `recorderInfo`.
+
+To stop, call [OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording), then call [OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release) to release resources.
+
+### Importing Dependencies
+
+Link the dynamic libraries in the CMake script.
+
+``` C
+target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runtime.so libnative_display_manager.so)
+```
+
+Add the header files.
+
+<!-- @[screenCapture_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/main.h) -->
+
+``` C
+#include "hilog/log.h"
+#include "napi/native_api.h"
+#include <window_manager/oh_display_info.h>
+#include <window_manager/oh_display_manager.h>
+#include <AbilityKit/ability_runtime/application_context.h>
+#include <multimedia/player_framework/native_avscreen_capture.h>
+#include <multimedia/player_framework/native_avscreen_capture_base.h>
+#include <multimedia/player_framework/native_avscreen_capture_errors.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <string>
+```
+
+### Creating an AVScreenCapture Instance
+
+Call [OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create) to create an [OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md) instance.
+
+<!-- @[screenCapture_create_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+g_avCapture = OH_AVScreenCapture_Create();
+```
+
+### Configuring Recording Parameters
+
+After creating the AVScreenCapture instance, configure the recording parameters. To record to a file, set `dataType` to `OH_CAPTURE_FILE` and configure `recorderInfo`. Internal audio capture parameters are required, and microphone capture parameters are optional. If you configure both, their parameters must match. Call [OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to apply the configuration to the [OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md) instance.
+
+> **NOTE**
+>
+> - Choose a capture mode for your use case. For details, see [Recording Modes](avscreencapture-c-recording-mode-and-popup.md#recording-modes).
+>
+> - On PCs and 2-in-1 devices, the dialog depends on the capture mode. For details, see [Dialog Modes](avscreencapture-c-recording-mode-and-popup.md#dialog-modes).
+
+<!-- @[screenCapture_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo)
+{
+    // Set the internal audio capture parameters when capturing either microphone or internal audio. If both are configured, their parameters must match.
+    OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
+
+    OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
+    // Configure audio output specifications for screen capture. audioBitrate ensures that the bit rate of the output file matches the expected bit rate and has no strong correlation with audioSampleRate.
+    // Use an audio bit rate of 128,000 bit/s for audio quality. For mostly speech with no music or game sounds, you can lower it to 96,000 bit/s or 48,000 bit/s.
+    OH_AudioEncInfo audioEncInfo = {
+        .audioBitrate = 128000,
+        .audioCodecformat = OH_AAC_LC
+    };
+
+    // Obtain screen information.
+    uint64_t displayId = 0;
+    NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
+
+    NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
+    ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
+    if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
+        return;
+    }
+    int32_t screenWidth = displayInfo->width;
+    int32_t screenHeight = displayInfo->height;
+    OH_NativeDisplayManager_DestroyDisplay(displayInfo);
+    displayInfo = nullptr;
+    OH_VideoCaptureInfo videoCapInfo = {
+        .videoFrameWidth = screenWidth,
+        .videoFrameHeight = screenHeight,
+        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+    };
+
+    OH_VideoEncInfo videoEncInfo = {
+        .videoCodec = OH_H264,
+        .videoBitrate = 2000000,
+        .videoFrameRate = 30
+    };
+
+    OH_AudioInfo audioInfo = {
+        .micCapInfo = micCapInfo,
+        .innerCapInfo = innerCapInfo,
+        .audioEncInfo = audioEncInfo
+    };
+
+    OH_VideoInfo videoInfo = {
+        .videoCapInfo = videoCapInfo,
+        .videoEncInfo = videoEncInfo
+    };
+
+    config = {
+        .captureMode = OH_CAPTURE_HOME_SCREEN,
+        .dataType = OH_CAPTURE_FILE, // Set the screen recording data type to file.
+        .audioInfo = audioInfo,
+        .videoInfo = videoInfo,
+        .recorderInfo = recorderInfo // Recording file information.
+    };
+    // Set the state, error, capture display ID, and other callbacks.
+    SetCallbackFile(g_avCapture);
+}
+```
+
+### Starting Screen Capture
+
+Call [OH_AVScreenCapture_StartScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording) to start recording. The system encodes and packages the data and writes it to the file.
+
+<!-- @[screenCapture_startScreenRecording_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+result = OH_AVScreenCapture_StartScreenRecording(g_avCapture);
+```
+
+### Processing Captured Data
+
+When `dataType` is `OH_CAPTURE_FILE`, the system encodes and packages the audio and video and writes them to the file. You do not need to handle buffer data manually. Use [OH_AVScreenCapture_SetStateCallback()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback) to monitor recording state changes, such as when recording starts, stops, or is interrupted by a call. After recording, retrieve the file from the path in `recorderInfo` to play or share it.
+
+### Stopping Screen Capture
+
+Call [OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording) to stop recording.
+
+<!-- @[screenCapture_stopScreenRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+result = OH_AVScreenCapture_StopScreenRecording(g_avCapture);
+```
+
+### Releasing Resources
+
+After stopping recording, call [OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release) to release the OH_AVScreenCapture instance.
+
+<!-- @[screenCapture_releaseScreenRecording_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+result = OH_AVScreenCapture_Release(g_avCapture);
+```
+
+## Capturing Raw Streams
+
+Set the data type to `OH_ORIGINAL_STREAM` to receive raw audio and video through callbacks. You can use Buffer or Surface mode. This approach is suitable for desktop sharing and live streaming.
+
+### Working Principles
+
+When recording starts, the main steps are as follows:
+
+1. Call [OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create) to create an AVScreenCapture instance.
+2. Set the audio and video capture parameters and the data type (`dataType = OH_ORIGINAL_STREAM`). Configure the [OH_AVScreenCapture_OnBufferAvailable()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) data callback, [OH_AVScreenCapture_OnStateChange()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange) state callback, [OH_AVScreenCapture_OnError()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onerror) error callback, and [OH_AVScreenCapture_OnDisplaySelected()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_ondisplayselected) display ID callback.
+3. Call [OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to initialize the instance.
+4. Start recording. In Buffer mode, call [OH_AVScreenCapture_StartScreenCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapture). In Surface mode, pass the OHNativeWindow obtained from the video encoder input surface to [OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface).
+5. Obtain and process the raw audio and video in the `OnBufferAvailable` callback. In Surface mode, video goes directly to the video encoder through the surface. Audio is still delivered through the [OH_AVScreenCapture_OnBufferAvailable()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) callback.
+
+To stop, call [OH_AVScreenCapture_StopScreenCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture), then call [OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release) to release resources.
 
 ### Importing Dependencies
 
@@ -62,7 +246,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libnative_buffe
 
 Add the header files.
 
-<!-- @[screenCapture_import_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/main.h) --> 
+<!-- @[screenCapture_import_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/main.h) -->
 
 ``` C
 #include "hilog/log.h"
@@ -81,121 +265,89 @@ Add the header files.
 
 Instantiate the object by creating an [OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md) instance by calling [OH_AVScreenCapture_Create](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create).
 
-<!-- @[screenCapture_create_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
+<!-- @[screenCapture_create_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 g_avCapture = OH_AVScreenCapture_Create();
 ```
 
-### Configuring Audio Capture Parameters
+### Configuring Recording Parameters
 
-After creating the AVScreenCapture instance, configure the required audio parameters [OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md), including internal audio information, microphone audio information [OH_AudioCaptureInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audiocaptureinfo.md), and output specifications [OH_AudioEncInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioencinfo.md).
-
-If microphone audio capture needs to be configured, do as follows:
-
-- Configure the ohos.permission.MICROPHONE permission. For details, see [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
-- Apply for a continuous task. For details, see [Continuous Task (ArkTS)](../../task-management/continuous-task.md).
-
-When you save the captured content to a file, only internal capture is enabled by default. The microphone can be dynamically enabled or disabled during capture. Once enabled, both internal and external (microphone) audio can be recorded simultaneously.
-
-Internal audio information must be configured. Microphone audio information can be set as needed based on the actual scenario.
-
-<!-- @[screenCapture_config_buffer_audio](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->    
-
-``` C++
-// Microphone capture information. If both internal and microphone audio are set, their parameters must be consistent.
-OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
-// Internal audio capture information, which is mandatory. If both internal and microphone audio are set, their parameters must be consistent.
-OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
-//Configure audio output specifications for screen capture. audioBitrate ensures that the bit rate of the output file matches the expected bit rate and has no strong correlation with audioSampleRate.
-// To ensure audio quality, the audio bitrate is set to 128000. If the screen recording content is primarily voice without music or game sound effects, the bitrate can be reduced to 96000 or 48000.
-OH_AudioEncInfo audioEncInfo = {
-    .audioBitrate = 128000,
-    .audioCodecformat = OH_AAC_LC
-};
-OH_AudioInfo audioInfo = {
-    .micCapInfo = micCapInfo,
-    .innerCapInfo = innerCapInfo,
-    .audioEncInfo = audioEncInfo
-};
-// You can set the microphone switch separately.
-bool isMic = true;
-OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
-```
-
-
-
-### Configuring Video Capture Parameters
-
-The video capture information [OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md) includes the input specifications [OH_VideoCaptureInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videocaptureinfo.md) and output specifications [OH_VideoEncInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoencinfo.md). When configuring the screen capture width and height, [set the correct video width and height](../avcodec/obtain-supported-codecs.md#setting-the-correct-video-width-and-height).
-
-<!-- @[screenCapture_config_buffer_video](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
-
-``` C++
-// Obtain screen information.
-uint64_t displayId = 0;
-NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
-
-NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
-ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
-if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
-    return;
-}
-int32_t screenWidth = displayInfo->width;
-int32_t screenHeight = displayInfo->height;
-OH_NativeDisplayManager_DestroyDisplay(displayInfo);
-displayInfo = nullptr;
-// Input specifications for screen capture.
-OH_VideoCaptureInfo videoCapInfo = {
-    .videoFrameWidth = screenWidth,
-    .videoFrameHeight = screenHeight,
-    .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
-};
-// Output specifications for screen capture.
-OH_VideoEncInfo videoEncInfo = {
-    .videoCodec = OH_H264,
-    .videoBitrate = 2000000,
-    .videoFrameRate = 30
-};
-
-OH_VideoInfo videoInfo = {
-    .videoCapInfo = videoCapInfo,
-    .videoEncInfo = videoEncInfo
-};
-```
-
-
-
-### Initializing the AVScreenCapture Instance Configuration
-
-The AVScreenCapture instance configuration [OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md) includes the capture data format [OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md), audio and video capture parameters [OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md), and screen capture mode [OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode), which can be **OH_CAPTURE_HOME_SCREEN**, **OH_CAPTURE_SPECIFIED_SCREEN**, or **OH_CAPTURE_SPECIFIED_WINDOW**.
-
-After configuration, call [OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to apply the settings to the [OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md) instance.
+After creating the AVScreenCapture instance, configure the recording parameters. To capture raw streams, set `dataType` to `OH_ORIGINAL_STREAM`. Call [OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to apply the configuration to the [OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md) instance.
 
 > **NOTE**
 >
-> Different screen capture modes can be selected based on the capture scenario. For details, see [Screen Capture Mode Description](#screen-capture-mode-description). On PCs/2-in-1 devices, different capture modes exhibit different popup behaviors. For details, see [Popup Mode Description](#popup-mode-description).
+> - Choose a capture mode for your use case. For details, see [Recording Modes](avscreencapture-c-recording-mode-and-popup.md#recording-modes).
+>
+> - On PCs and 2-in-1 devices, the dialog depends on the capture mode. For details, see [Dialog Modes](avscreencapture-c-recording-mode-and-popup.md#dialog-modes).
 
-<!-- @[screenCapture_config_buffer_init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
+<!-- @[screenCapture_config_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// Initialize the screen capture parameters and pass an OH_AVScreenCaptureConfig struct.
-config = {
-    .captureMode = OH_CAPTURE_HOME_SCREEN, // Set the screen capture mode.
-    .dataType = OH_ORIGINAL_STREAM, // Screen capture data type: original stream or file.
-    .audioInfo = audioInfo,
-    .videoInfo = videoInfo
-};
-// Call the OH_AVScreenCapture_Init method in the StartScreenCapture_01() function to apply the configuration to OH_AVScreenCapture.
+void SetConfig01(OH_AVScreenCaptureConfig &config)
+{
+    // Capture microphone audio during screen recording.
+    OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
+    // Capture internal audio during screen recording.
+    OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
+    // Configure audio output specifications for screen capture. audioBitrate ensures that the bit rate of the output file matches the expected bit rate and has no strong correlation with audioSampleRate.
+    // Use an audio bit rate of 128,000 bit/s for audio quality. For mostly speech with no music or game sounds, you can lower it to 96,000 bit/s or 48,000 bit/s.
+    OH_AudioEncInfo audioEncInfo = {
+        .audioBitrate = 128000,
+        .audioCodecformat = OH_AAC_LC
+    };
+    OH_AudioInfo audioInfo = {
+        .micCapInfo = micCapInfo,
+        .innerCapInfo = innerCapInfo,
+        .audioEncInfo = audioEncInfo
+    };
+    // You can set the microphone switch separately.
+    bool isMic = true;
+    OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
+    // Obtain screen information.
+    uint64_t displayId = 0;
+    NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
+
+    NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
+    ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
+    if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
+        return;
+    }
+    int32_t screenWidth = displayInfo->width;
+    int32_t screenHeight = displayInfo->height;
+    OH_NativeDisplayManager_DestroyDisplay(displayInfo);
+    displayInfo = nullptr;
+    // Input specifications for screen capture.
+    OH_VideoCaptureInfo videoCapInfo = {
+        .videoFrameWidth = screenWidth,
+        .videoFrameHeight = screenHeight,
+        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+    };
+    // Output specifications for screen capture.
+    OH_VideoEncInfo videoEncInfo = {
+        .videoCodec = OH_H264,
+        .videoBitrate = 2000000,
+        .videoFrameRate = 30
+    };
+
+    OH_VideoInfo videoInfo = {
+        .videoCapInfo = videoCapInfo,
+        .videoEncInfo = videoEncInfo
+    };
+    // Initialize the screen capture parameters and pass an OH_AVScreenCaptureConfig struct.
+    config = {
+        .captureMode = OH_CAPTURE_HOME_SCREEN, // Set the screen capture mode.
+        .dataType = OH_ORIGINAL_STREAM, // Set the screen recording data type to raw streams.
+        .audioInfo = audioInfo,
+        .videoInfo = videoInfo
+    };
+    // Call the OH_AVScreenCapture_Init method in the StartScreenCapture_01() function to apply the configuration to OH_AVScreenCapture.
+}
 ```
-
-
-
-### Setting Callbacks for Data Updates, State Changes, and Error Reporting
 
 Callback functions are primarily used to listen for events during screen capture, such as errors, audio/video stream generation, and capture state changes. For details, see the error callback [OH_AVScreenCaptureOnError](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencaptureonerror), state callback [OH_AVScreenCapture_SetStateCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback), and data callback [OH_AVScreenCapture_SetDataCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setdatacallback).
 
-<!-- @[screenCapture_config_buffer_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
+<!-- @[screenCapture_config_buffer_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 // Set callbacks.
@@ -281,13 +433,13 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
     OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable bufferType is %{public}d",
         bufferType);
     if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
-        // Handle the video buffer.
+        // Process the video buffer.
         HandleVideoBuffer(buffer);
     } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
-        // Handle the internal recording buffer.
+        // Process the internal audio buffer.
         HandleAudioBuffer(buffer, g_innerFile, "ScreenCapture OnBufferAvailable inner audio");
     } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC) {
-        // Handle the microphone buffer.
+        // Process the microphone audio buffer.
         HandleAudioBuffer(buffer, g_micFile, "ScreenCapture OnBufferAvailable mic audio");
     }
     return;
@@ -309,98 +461,223 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 }
 ```
 
-
-
 ### Starting Screen Capture
 
-After screen capture is started by calling [OH_AVScreenCapture_StartScreenCapture](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapture), the system begins capturing the raw stream. Use the [OH_AVScreenCapture_OnBufferAvailable](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) callback to listen for stream generation and the [OH_AVScreenCapture_OnStateChange](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange) callback to listen for state changes.
+Once recording starts, the system begins capturing streams. Use [OH_AVScreenCapture_OnBufferAvailable()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) to listen for available stream data and [OH_AVScreenCapture_OnStateChange()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange) to monitor changes in the recording startup state.
 
-Within the callbacks, you can call [OH_AVScreenCapture_AcquireAudioBuffer](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_acquireaudiobuffer) to obtain the audio stream and [OH_AVScreenCapture_AcquireVideoBuffer](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_acquirevideobuffer) to obtain the video stream.
+Two modes are available for capturing raw streams:
 
-<!-- @[screenCapture_startScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+- Buffer mode:
 
-``` C++
-result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
-```
+  <!-- @[screenCapture_startScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+  ``` C++
+  result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
+  ```
+
+- Surface mode:
+
+  In Surface mode, call [OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface) to start recording. Pass the OHNativeWindow from the encoder's input surface, which you can obtain by calling [OH_VideoEncoder_GetSurface()](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface).
+
+  <!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+  ``` C++
+  result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
+  ```
 
 ### Processing Captured Data
 
 Depending on the audio and video capture parameters, different data streams are generated, including video streams, internal audio streams, and microphone audio streams. You can process these according to your scenario, such as routing the streams to other modules for desktop sharing or live video streaming.
 
-<!-- @[screenCapture_config_buffer_OnBufferAvailable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
+- Buffer mode:
 
-``` C++
-// Obtain and process the original audio and video stream data in the OnBufferAvailable() callback function.
-void HandleVideoBuffer(OH_AVBuffer *buffer)
-{
-    OH_NativeBuffer *nativebuffer = OH_AVBuffer_GetNativeBuffer(buffer);
-    if (nativebuffer == nullptr) {
-        return;
-    }
-    int bufferLen = OH_AVBuffer_GetCapacity(buffer);
-    OH_AVCodecBufferAttr info;
-    int32_t ret = OH_AVBuffer_GetBufferAttr(buffer, &info);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture size %{public}d", info.size);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture bufferLen %{public}d", bufferLen);
+  <!-- @[screenCapture_config_buffer_OnBufferAvailable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
-    OH_NativeBuffer_Config config;
-    OH_NativeBuffer_GetConfig(nativebuffer, &config);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture height %{public}d width %{public}d",
-        config.height, config.width);
-    uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
-    if (buf == nullptr) {
-        return;
-    }
-    size_t written = fwrite(buf, 1, bufferLen, g_vFile);
-    if (written != bufferLen) {
-        OH_LOG_ERROR(LOG_APP, "fwrite failed");
-    }
-    OH_NativeBuffer_Unreference(nativebuffer);
-    buffer = nullptr;
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable Video");
-}
+  ``` C++
+  // Obtain and process the original audio and video stream data in the OnBufferAvailable() callback function.
+  void HandleVideoBuffer(OH_AVBuffer *buffer)
+  {
+      OH_NativeBuffer *nativebuffer = OH_AVBuffer_GetNativeBuffer(buffer);
+      if (nativebuffer == nullptr) {
+          return;
+      }
+      int bufferLen = OH_AVBuffer_GetCapacity(buffer);
+      OH_AVCodecBufferAttr info;
+      int32_t ret = OH_AVBuffer_GetBufferAttr(buffer, &info);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture size %{public}d", info.size);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture bufferLen %{public}d", bufferLen);
 
-void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
-{
-    int bufferLen = OH_AVBuffer_GetCapacity(buffer);
-    uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
-    if (buf == nullptr) {
-        return;
-    }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable inner audio");
-    size_t written = fwrite(buf, 1, bufferLen, g_innerFile);
-    if (written != bufferLen) {
-        OH_LOG_ERROR(LOG_APP, "fwrite failed");
-    }
-}
+      OH_NativeBuffer_Config config;
+      OH_NativeBuffer_GetConfig(nativebuffer, &config);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture height %{public}d width %{public}d",
+          config.height, config.width);
+      uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
+      if (buf == nullptr) {
+          return;
+      }
+      size_t written = fwrite(buf, 1, bufferLen, g_vFile);
+      if (written != bufferLen) {
+          OH_LOG_ERROR(LOG_APP, "fwrite failed");
+      }
+      OH_NativeBuffer_Unreference(nativebuffer);
+      buffer = nullptr;
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable Video");
+  }
 
-void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVScreenCaptureBufferType bufferType,
-                       int64_t timestamp, void *userData)
-{
-    if (!g_isRunning) {
-        return;
-    }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable bufferType is %{public}d",
-        bufferType);
-    if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
-        // Process the video buffer.
-        HandleVideoBuffer(buffer);
-    } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
-        // Process the internal recording buffer.
-        HandleAudioBuffer(buffer, g_innerFile, "ScreenCapture OnBufferAvailable inner audio");
-    } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC) {
-        // Process the microphone buffer.
-        HandleAudioBuffer(buffer, g_micFile, "ScreenCapture OnBufferAvailable mic audio");
-    }
-    return;
-}
-```
+  void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
+  {
+      int bufferLen = OH_AVBuffer_GetCapacity(buffer);
+      uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
+      if (buf == nullptr) {
+          return;
+      }
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable inner audio");
+      size_t written = fwrite(buf, 1, bufferLen, g_innerFile);
+      if (written != bufferLen) {
+          OH_LOG_ERROR(LOG_APP, "fwrite failed");
+      }
+  }
 
+  void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVScreenCaptureBufferType bufferType,
+                         int64_t timestamp, void *userData)
+  {
+      if (!g_isRunning) {
+          return;
+      }
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable bufferType is %{public}d",
+          bufferType);
+      if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
+          // Process the video buffer.
+          HandleVideoBuffer(buffer);
+      } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
+          // Process the internal audio buffer.
+          HandleAudioBuffer(buffer, g_innerFile, "ScreenCapture OnBufferAvailable inner audio");
+      } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC) {
+          // Process the microphone audio buffer.
+          HandleAudioBuffer(buffer, g_micFile, "ScreenCapture OnBufferAvailable mic audio");
+      }
+      return;
+  }
+  ```
 
+- Surface mode:
+
+  In Surface mode, the surface sends captured video directly to the video encoder. The app receives encoded stream buffers from the encoder's output callback and writes them to the muxer. The `OnBufferAvailable` callback still provides raw audio buffers.
+
+  The main steps for processing video are as follows:
+
+  Call `OH_VideoEncoder_Configure()` to configure the encoder parameters, such as width, height, frame rate, bit rate, and pixel format.
+
+  <!-- @[screenCapture_surface_SetFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+  ``` C++
+  int SetFormat()
+  {
+      OH_AVFormat *format = OH_AVFormat_Create();
+      // Configure the video frame rate.
+      double frameRate = 30.0;
+      // Configure the flag for the video YUV value range.
+      bool rangeFlag = false;
+      // Configure the video color primaries.
+      int32_t primary = static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT709);
+      // Configure the transfer characteristics.
+      int32_t transfer = static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
+      // Configure the maximum matrix coefficient.
+      int32_t matrix = static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_IDENTITY);
+      // Configure the encoding profile.
+      int32_t profile = static_cast<int32_t>(OH_AVCProfile::AVC_PROFILE_BASELINE);
+      // Configure the encoding bit rate mode.
+      int32_t rateMode = static_cast<int32_t>(OH_VideoEncodeBitrateMode::CBR);
+      // Configure the keyframe interval, in milliseconds (ms).
+      int32_t iFrameInterval = 23000;
+      // Configure the required encoding quality. This setting is supported only by encoders configured in constant quality mode.
+      int32_t quality = 0;
+      // Configure the bit rate.
+      int64_t bitRate = 2000000;
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
+      g_sampleInfo.videoWidth = DEFAULT_WIDTH;
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
+      g_sampleInfo.videoHeight = DEFAULT_HEIGHT;
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, DEFAULT_PIXELFORMAT);
+      OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, frameRate);
+      g_sampleInfo.frameRate = frameRate;
+      g_sampleInfo.videoCodecMime = g_sampleInfo.codecMime.data();
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, rangeFlag);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, primary);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, transfer);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, matrix);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, iFrameInterval);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, profile);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, rateMode);
+      OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitRate);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_QUALITY, quality);
+      int result = OH_VideoEncoder_Configure(g_videoEnc, format);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== OH_VideoEncoder_Configure ret=%{public}d", result);
+      OH_AVFormat_Destroy(format);
+      return result;
+  }
+  ```
+
+  Obtain the encoder input surface, register callbacks, and create and start the muxer and encoder. Then call `OH_AVScreenCapture_StartScreenCaptureWithSurface` to start recording.
+
+  <!-- @[screenCapture_surface_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+  ``` C++
+  int GetInputSurface()
+  {
+      // Obtain the input surface for encoding.
+      OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+      const char *name = OH_AVCapability_GetName(capability);
+      g_videoEnc = OH_VideoEncoder_CreateByName(name);
+      g_muxer = std::make_unique<Muxer>();
+      const std::string filePath = "data/storage/el2/base/files/";
+      g_surfaceOutputFd = open((filePath + "surface.mp4").c_str(), O_RDWR | O_CREAT,
+          FILE_PERMISSION_FULL_ACCESS);
+      g_muxer->Create(g_surfaceOutputFd);
+      g_encContext = new CodecUserData;
+      g_encContext->sampleInfo = &g_sampleInfo;
+      // Call OH_VideoEncoder_SetCallback to configure asynchronous callbacks.
+      OH_VideoEncoder_RegisterCallback(g_videoEnc,
+                                       {SampleCallback::OnError, SampleCallback::OnStreamChanged,
+                                       SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
+                                       g_encContext);
+      (void)SetFormat();
+      // Obtain the input surface from the video encoder.
+      OHNativeWindow *nativeWindow;
+      int result = OH_VideoEncoder_GetSurface(g_videoEnc, &nativeWindow);
+      if (result != AV_ERR_OK) {
+          OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started OH_VideoEncoder_GetSurface ret=%{public}d",
+              result);
+          return result;
+      }
+      result = OH_VideoEncoder_Prepare(g_videoEnc);
+      g_muxer->Config(g_sampleInfo);
+      g_muxer->Start();
+      // Start the encoder.
+      result = OH_VideoEncoder_Start(g_videoEnc);
+      g_isStarted.store(true);
+      g_scSurfaceIsRunning = true;
+      g_lastFrameTimestampPts = 0;
+      g_lastFrameEncodePts = 0;
+      g_inputVideoThread = std::make_unique<std::thread>(ThreadVideoRunMethod);
+      // Start recording the screen with the specified surface.
+      result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
+      if (result != AV_SCREEN_CAPTURE_ERR_OK) {
+          OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started failed %{public}d", result);
+          OH_AVScreenCapture_Release(g_avCapture);
+          g_avCapture = nullptr;
+          return result;
+      }
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started %{public}d", result);
+      return result;
+  }
+  ```
+
+  Audio is delivered as raw buffers through the `OnBufferAvailable` callback. Process it in the same way as in the Buffer mode example above. See [Screen Capture Sample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample) for the encoded stream handling in the encoder output callback, such as `ThreadVideoRunMethod`, and the complete resource cleanup code.
 
 ### Stopping Screen Capture
 
-Call [OH_AVScreenCapture_StopScreenCapture](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture) to stop screen capture or sharing and release the microphone.
+Call [OH_AVScreenCapture_StopScreenCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture) to stop recording.
 
 <!-- @[screenCapture_stopScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -422,231 +699,6 @@ if (result != AV_SCREEN_CAPTURE_ERR_BASE) {
 OH_LOG_INFO(LOG_APP, "OH_AVScreenCapture_Release success");
 g_avCapture = nullptr;
 ```
-
-## Screen Capture Mode Description
-
-The system provides three screen capture modes: [Capturing a Specified Screen](#capturing-a-specified-screen), [Capturing the Main Screen](#capturing-the-main-screen), and [Capturing a Specified Window](#capturing-a-specified-window). Different capture modes are set through [OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).
-
-The screen capture mode uses the screen ID (displayId) and window ID (missionIds). For acquisition methods, see [OH_NativeDisplayManager_CreateAllDisplays](../../reference/apis-arkui/capi-oh-display-manager-h.md#oh_nativedisplaymanager_createalldisplays) and [getWindowProperties](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9), respectively.
-
-### Capturing a Specified Screen
-
-This is the [OH_CAPTURE_SPECIFIED_SCREEN](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode) mode.
-
-In this mode, the screen capture app captures the content of a specified screen. The screen corresponding to the **videoCapInfo.displayId** parameter is selected by default. If the screen corresponding to the passed **displayId** does not exist, no selection is made.
-
-<!-- @[screenCapture_PCSpecifiedScreenConfigBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
-
-``` C++
-uint64_t displayId = 0;
-NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
-
-NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
-ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
-if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
-    return;
-}
-// Configure the screen capture width and height in config based on the device resolution.
-config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
-config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
-OH_NativeDisplayManager_DestroyDisplay(displayInfo);
-displayInfo = nullptr;
-// Set the screen capture mode to OH_CAPTURE_SPECIFIED_SCREEN and pass the screen ID.
-config.captureMode = OH_CAPTURE_SPECIFIED_SCREEN;
-config.videoInfo.videoCapInfo.displayId = 0;
-```
-
-
-
-<!--RP1--><!--RP1End-->
-
-### Capturing the Main Screen
-
-This is the [OH_CAPTURE_HOME_SCREEN](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode) mode.
-
-In this mode, the screen capture app captures the content of the device's home screen. After screen capture starts, the configured **videoCapInfo.displayId** parameter does not take effect, and the home screen's **displayId** is used by default.
-
-<!-- @[screenCapture_PCHomeScreenConfigBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
-
-``` C++
-uint64_t displayId = 0;
-NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
-
-NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
-ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
-if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
-    return;
-}
-// Configure the width and height for screen capture in config based on the device resolution.
-config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
-config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
-OH_NativeDisplayManager_DestroyDisplay(displayInfo);
-displayInfo = nullptr;
-// Set the screen capture mode to OH_CAPTURE_HOME_SCREEN.
-config.captureMode = OH_CAPTURE_HOME_SCREEN;
-```
-
-
-
-### Capturing a Specified Window
-
-This is the [OH_CAPTURE_SPECIFIED_WINDOW](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode) mode.
-
-Configure the screen capture height and width values based on the device resolution and pass the screen ID.
-
-To capture a specified window, set the target window ID. In this scenario, after screen capture starts, the system selects the specified window by default.
-
-<!-- @[SetPCSpecifiedWindowScreenConfigBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
-
-``` C++
-uint64_t displayId = 0;
-NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
-
-NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
-ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
-if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
-    return;
-}
-// Configure the screen capture width and height in config based on the device resolution.
-config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
-config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
-OH_NativeDisplayManager_DestroyDisplay(displayInfo);
-displayInfo = nullptr;
-// Set the screen capture mode to OH_CAPTURE_SPECIFIED_WINDOW and pass in the screen ID.
-config.captureMode = OH_CAPTURE_SPECIFIED_WINDOW;
-config.videoInfo.videoCapInfo.displayId = 0;
-
-// (Optional) If there is a desired window to capture, pass in a single window ID.
-g_missionIds = {61}; // Indicates that the Picker defaults to selecting window 61.
-config.videoInfo.videoCapInfo.missionIDs = g_missionIds.data();
-config.videoInfo.videoCapInfo.missionIDsLen = static_cast<int32_t>(g_missionIds.size());
-
-// Execute "g_missionIds.clear()" after the configuration parameters are set.
-```
-
-<!--RP2--><!--RP2End-->
-
-To capture multiple windows simultaneously, pass the list of window IDs to be captured.
-
-<!-- @[SetPCSpecifiedWindowScreenConfigBuffer2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
-
-``` C++
-uint64_t displayId = 0;
-NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
-
-NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
-ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
-if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
-    return;
-}
-// Configure the width and height of the screen recording in config based on the device resolution.
-config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
-config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
-OH_NativeDisplayManager_DestroyDisplay(displayInfo);
-displayInfo = nullptr;
-// Set the screen recording mode to OH_CAPTURE_SPECIFIED_WINDOW and pass in the screen ID.
-config.captureMode = OH_CAPTURE_SPECIFIED_WINDOW;
-config.videoInfo.videoCapInfo.displayId = 0;
-
-// Pass in multiple window IDs.
-g_missionIds2 = {60, 61}; // Indicates that windows 60 and 61 are expected to be recorded simultaneously.
-config.videoInfo.videoCapInfo.missionIDs = g_missionIds2.data();
-config.videoInfo.videoCapInfo.missionIDsLen = static_cast<int32_t>(g_missionIds2.size());
-
-// Execute "g_missionIds2.clear()" after the configuration parameters are complete.
-```
-
-### Capturing a Virtual Extended Screen
-
-Starting from API version 26.0.1, [OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN is supported to create a virtual extended screen and capture its content.
-
-In this mode, the system creates a virtual extended screen for the app to capture. For virtual and extended screen concepts, see [Display Management Terms](../../displaymanager/display-terminology.md).
-
-<!-- @[screenCapture_virtualExtendedScreen](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
-
-``` C++
-// Configure the width and height of the virtual extended screen to record in config.
-int32_t width = 1920;
-int32_t height = 1080;
-config.videoInfo.videoCapInfo.videoFrameWidth = width;
-config.videoInfo.videoCapInfo.videoFrameHeight = height;
-
-// Set the screen capture mode to virtual extended screen capture.
-config.captureMode = OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN;
-// Bind the created virtual extended screen to the screen with displayId 0.
-config.videoInfo.videoCapInfo.displayId = 0;
-```
-
-> **NOTE**
->
-> - The picker is not displayed in this mode, regardless of the value set through [OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup).
-> - The display mode of the extended screen is subject to system restrictions. Devices with a built-in screen support only one extended screen at a time. Devices without a built-in screen support up to two extended screens at a time.
-
-
-
-## Popup Mode Description
-
-Starting from API version 23, PCs/2-in-1 devices, phones, and tablet devices support controlling whether the shared content selection popup is uniformly displayed through [OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup).
-
-**OH_AVScreenCapture_StrategyForPickerPopUp is set to true**
-
-Indicates that the picker is uniformly displayed after screen capture starts on the device, without specifying a capture mode.
-
-<!-- @[screenCapture_buffer_strategy_pickerPopUp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
-``` C++
-// Create a CaptureStrategy object.
-OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
-
-// Configure whether to display the screen capture picker.
-// true: display the picker after screen capture starts.
-OH_AVScreenCapture_StrategyForPickerPopUp(strategy, true);
-
-// Apply the CaptureStrategy to the AVScreenCapture instance.
-OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
-
-// Release the CaptureStrategy object.
-OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
-```
-
-**OH_AVScreenCapture_StrategyForPickerPopUp is set to false**
-
-Indicates that the picker is not displayed after screen capture starts on the device. Only the privacy protection popup is displayed, without specifying a capture mode.
-
-<!-- @[screenCapture_buffer_strategy_pickerPopUpFalse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
-
-``` C++
-// Create a CaptureStrategy object.
-OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
-
-// Set whether to display the screen capture Picker.
-// The value false means the Picker is not displayed after screen recording starts.
-OH_AVScreenCapture_StrategyForPickerPopUp(strategy, false);
-
-// Set the CaptureStrategy to the AVScreenCapture instance.
-OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
-
-// Release the CaptureStrategy object.
-OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
-```
-
-
-
-**OH_AVScreenCapture_StrategyForPickerPopUp is set to the default value**
-
-For PCs/2-in-1 devices, phones, and tablet devices, the screen capture popup behavior differs.
-
-- On PCs/2-in-1 devices, different popup behaviors occur depending on the capture mode.
-
-  - **Capturing a Specified Screen (OH_CAPTURE_SPECIFIED_SCREEN)**: After screen capture starts, the shared content selection popup is displayed, and the screen corresponding to the **displayId** parameter is selected by default.
-  - **Capturing the Home Screen (OH_CAPTURE_HOME_SCREEN)**: After screen capture starts, the shared content selection popup is not displayed. Only the privacy protection popup is displayed. The **displayId** parameter does not take effect, and the home screen ID is used by default.
-  - **Capturing a Specified Window (OH_CAPTURE_SPECIFIED_WINDOW)**: When a single window ID is passed, the shared content selection popup is displayed and the specified window is selected by default. When multiple window IDs are passed, the shared content selection popup is not displayed, and only the privacy protection popup is displayed.
-
-- On phones and tablet devices, the picker is not displayed in any capture mode. Only the privacy protection popup is displayed.
-
-> **NOTE**
->
-> Starting from API version 26.0.1, when the capture mode is [OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN, the picker is not displayed regardless of the value of OH_AVScreenCapture_StrategyForPickerPopUp.
 
 ## Additional Resources
 

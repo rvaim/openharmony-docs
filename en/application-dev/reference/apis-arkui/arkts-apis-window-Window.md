@@ -5,7 +5,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=fc0bf882e2faac49cd3ccbda6f1c4ba298f12aff translatedAt=2026-11-02T13:26:35.875Z pushedAt=2026-11-05T03:11:39.223Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b7cee43d93dd105ece507a95d920296341cf2da7 translatedAt=2026-12-15T01:26:54.179Z pushedAt=2026-12-16T02:33:11.222Z nl=1 -->
 
 Represents a window instance, which is the basic unit managed by the window manager.
 
@@ -813,7 +813,7 @@ try {
 
 clientToGlobalDisplay(winX: number, winY: number): Position
 
-Converts relative coordinates (based on the top-left corner of the current window) into global coordinates (based on the top-left corner of the primary screen).
+Converts relative coordinates (based on the top-left corner of the current window) into global coordinates (based on the top-left corner of the primary display).
 
 This API is not supported in windows that are subject to display scaling, such as floating window of Multi-Window on phones or tablets not in freeform window mode.
 
@@ -859,7 +859,7 @@ try {
 
 globalDisplayToClient(globalDisplayX: number, globalDisplayY: number): Position
 
-Converts global coordinates (based on the top-left corner of the primary screen) into relative coordinates (based on the top-left corner of the current window).
+Converts global coordinates (based on the top-left corner of the primary display) into relative coordinates (based on the top-left corner of the current window).
 
 This API is not supported in windows that are subject to display scaling, such as floating window of Multi-Window on phones or tablets not in freeform window mode.
 
@@ -1464,6 +1464,46 @@ try {
 }
 ```
 
+## getAvoidAreaInsets
+
+getAvoidAreaInsets(): AvoidAreaInsets
+
+Obtains the avoid area insets of the current window.
+
+To obtain the avoid area of a specified type (such as the punch-hole area), use [getWindowAvoidArea()](#getwindowavoidarea9).
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+**Return value**
+
+| Type | Description |
+| ---------------------------------- | ----------------- |
+| [AvoidAreaInsets](arkts-apis-window-i.md#avoidareainsets) | Avoid area insets. |
+
+**Error codes**
+
+For details about the error codes, see [Window Error Codes](errorcode-window.md).
+
+| ID | Error Message |
+| ------- | ------------------------------ |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed. |
+| 1300003 | This window manager service works abnormally. Possible cause: The internal services of the window are not started normally. |
+
+**Example**
+
+```ts
+try {
+  // windowClass is the created/obtained Window instance.
+  let avoidAreaInsets = windowClass.getAvoidAreaInsets();
+} catch (exception) {
+  console.error(`Failed to obtain the avoid area insets. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
 ## setSystemAvoidAreaEnabled<sup>18+</sup>
 
 setSystemAvoidAreaEnabled(enabled: boolean): Promise&lt;void&gt;
@@ -1511,7 +1551,7 @@ export default class EntryAbility extends UIAbility {
     console.info('onWindowStageCreate');
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
-        console.error('Failed to load the content. Cause: %{public}s', JSON.stringify(err));
+        console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
       }
       console.info('Succeeded in loading the content.');
@@ -1589,7 +1629,7 @@ export default class EntryAbility extends UIAbility {
     console.info('onWindowStageCreate');
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
-        console.error('Failed to load the content. Cause: %{public}s', JSON.stringify(err));
+        console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
       }
       console.info('Succeeded in loading the content.');
@@ -3582,6 +3622,107 @@ try {
 }
 ```
 
+## onAvoidAreaInsetsChange
+
+onAvoidAreaInsetsChange(callback: Callback&lt;void&gt;): void
+
+Subscribes to the change event of the avoid area insets of a window.
+
+The callback is triggered when the avoid area of the window changes.
+
+If multiple avoid areas change at the same time, the callback is triggered only once after the related avoid area information is updated.
+
+To listen for each avoid area type separately and distinguish the source (such as the status bar, punch hole, and gesture area), use [on('avoidAreaChange')](#onavoidareachange9).
+
+> **NOTE**
+>
+> - You can call [getAvoidAreaInsets()](#getavoidareainsets) in the callback to obtain the latest avoid area insets of the window, or use [getWindowAvoidArea()](#getwindowavoidarea9) to obtain the avoid area of a specified type.
+>
+> - Changes in the avoid area of the [TYPE_KEYBOARD](arkts-apis-window-e.md#avoidareatype7) type do not trigger the callback.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+**Parameters**
+
+| Name     | Type                | Mandatory | Description                |
+| -------- | ------------------- | --------- | -------------------------- |
+| callback | Callback&lt;void&gt; | Yes       | Callback function.         |
+
+**Error codes:**
+
+For details about the error codes, see [Window Error Codes](errorcode-window.md).
+
+| ID | Error Message |
+| ------- | ------------------------------ |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed. |
+| 1300003 | This window manager service works abnormally. Possible cause: The internal services of the window are not started normally. |
+
+**Example:**
+
+```ts
+const callback = () => {
+  // windowClass is the created/obtained Window instance.
+  let avoidAreaInsets = windowClass.getAvoidAreaInsets();
+  console.info('onAvoidAreaInsetsChange triggered. top: ' + avoidAreaInsets.top +
+  ', left: ' + avoidAreaInsets.left + ', right: ' + avoidAreaInsets.right +
+  ', bottom: ' + avoidAreaInsets.bottom);
+}
+try {
+  windowClass.onAvoidAreaInsetsChange(callback);
+} catch (exception) {
+  console.error(`Failed to enable the listener for avoid area insets changes. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
+## offAvoidAreaInsetsChange
+
+offAvoidAreaInsetsChange(callback?: Callback&lt;void&gt;): void
+
+Unsubscribes from the change event of the avoid area insets of a window.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------------------- | ---- | ------------------------------------------------------------ |
+| callback | Callback&lt;void&gt; | No | Callback function. If a value is passed in, the corresponding listener is disabled. If no value is passed in, all listeners for the change event are disabled. The default value is **undefined**. |
+
+**Error codes**
+
+For details about the error codes, see [Window Error Codes](errorcode-window.md).
+
+| ID | Error Message |
+| ------- | ------------------------------ |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed. |
+| 1300003 | This window manager service works abnormally. Possible cause: The internal services of the window are not started normally. |
+
+**Example**
+
+```ts
+const callback = () => {
+  // ...
+}
+try {
+  // windowClass is the created/obtained Window instance.
+  windowClass.onAvoidAreaInsetsChange(callback);
+
+  windowClass.offAvoidAreaInsetsChange(callback);
+  // If multiple callbacks are enabled through onAvoidAreaInsetsChange for listening, close all listeners at the same time:
+  windowClass.offAvoidAreaInsetsChange();
+} catch (exception) {
+  console.error(`Failed to enable or disable the listener for avoid area insets changes. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
 ## on('keyboardHeightChange')<sup>7+</sup>
 
 on(type: 'keyboardHeightChange', callback: Callback&lt;number&gt;): void
@@ -4286,7 +4427,7 @@ try {
 
 on(type: 'dialogTargetTouch', callback: Callback&lt;void&gt;): void
 
-Subscribes to click or touch events on the masked area of a modal window. This API takes effect only when it is called by a modal window.
+Subscribes to the click or touch event on the mask area of a window of the **TYPE_DIALOG** type, a modal subwindow (that is, a subwindow whose modal attribute is enabled by using [setSubWindowModal](#setsubwindowmodal12)), or a modal main window (that is, a main window whose modal attribute is enabled by using [setWindowModal](arkts-apis-window-WindowStage.md#setwindowmodal14)). Calling this API on any other window does not take effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -4296,8 +4437,8 @@ Subscribes to click or touch events on the masked area of a modal window. This A
 
 | Name  | Type                | Mandatory| Description                                                         |
 | -------- | ------------------- | ---- | ------------------------------------------------------------ |
-| type     | string              | Yes  | Event type. The value is fixed at **'dialogTargetTouch'**, indicating the click or touch event on the masked area of a modal window.|
-| callback | Callback&lt;void&gt;| Yes  | Callback which is triggered when a click or touch event occurs on the masked area of a modal window.|
+| type     | string              | Yes   | Event type. The value is fixed at **'dialogTargetTouch'**, which indicates the click or touch event on the area masked by a window of the **TYPE_DIALOG** type, a modal subwindow, or a modal main window. |
+| callback | Callback&lt;void&gt;| Yes   | Callback invoked when a click or touch event occurs on the area masked by a window of the **TYPE_DIALOG** type, a modal subwindow, or a modal main window. |
 
 **Error codes**
 
@@ -4324,7 +4465,7 @@ try {
 
 off(type: 'dialogTargetTouch', callback?: Callback&lt;void&gt;): void
 
-Unsubscribes from the click or touch events on the masked area of a modal window.
+Unsubscribes from the click or touch event on the mask area of a window of the **TYPE_DIALOG** type, a modal subwindow (that is, a subwindow whose modal attribute is enabled by using [setSubWindowModal](#setsubwindowmodal12)), or a modal main window (that is, a main window whose modal attribute is enabled by using [setWindowModal](arkts-apis-window-WindowStage.md#setwindowmodal14)).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -4334,8 +4475,8 @@ Unsubscribes from the click or touch events on the masked area of a modal window
 
 | Name  | Type                   | Mandatory| Description                                                         |
 | -------- | ---------------------- | ---- | ------------------------------------------------------------ |
-| type     | string                 | Yes  | Event type. The value is fixed at **'dialogTargetTouch'**, indicating the click or touch event on the masked area of a modal window.|
-| callback | Callback&lt;void&gt;      | No  | Callback which is triggered when a click or touch event occurs on the masked area of a modal window. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled.|
+| type     | string                 | Yes   | Event type. The value is fixed at **'dialogTargetTouch'**, which indicates the click or touch event on the area masked by a window of the **TYPE_DIALOG** type, a modal subwindow, or a modal main window. |
+| callback | Callback&lt;void&gt;      | No   | Callback invoked when a click or touch event occurs on the masked area of a window of the **TYPE_DIALOG** type, a modal subwindow, or a modal main window. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled. |
 
 **Error codes**
 
@@ -6330,7 +6471,7 @@ try {
 
 setWindowBackgroundColor(color: string | ColorMetrics): void
 
-Sets the background color for this window.
+Sets the background color of the window content area.
 
 If this API is not called, the default background color of the window is `'#FFF0F0F0'` in light mode and `'#FF1A1A1A'` in dark mode.
 
@@ -6487,7 +6628,7 @@ It is not recommended to call this API consecutively or when the window moves to
 
 | Name| Type| Mandatory| Description                                       |
 | ---------- | ------------------------- | -- |-------------------------------------------|
-| brightness | number                    | Yes| Brightness to set. The value is a floating-point number in the range [0.0, 1.0] or is set to **-1.0**. The value **1.0** means the brightest, and **-1.0** means that the window brightness resets to the original brightness set through Control Panel.|
+| brightness | number | Yes | Brightness to set. The value is a floating-point number in the range [0.0, 1.0] or is set to **-1.0**. The value **0.0** means the darkest, **1.0** means the brightest, and the special value **-1.0** means that the window brightness resets to the original brightness set through Control Panel. |
 | callback   | AsyncCallback&lt;void&gt; | Yes| Callback used to return the result.                                    |
 
 **Error codes**
@@ -6573,7 +6714,7 @@ It is not recommended to call this API consecutively or when the window moves to
 
 | Name| Type| Mandatory| Description                                    |
 | ---------- | ------ | -- |----------------------------------------|
-| brightness | number | Yes| Brightness to set. The value is a floating-point number in the range [0.0, 1.0] or is set to **-1.0**. The value **1.0** means the brightest, and **-1.0** means that the window brightness resets to the original brightness set through Control Panel.|
+| brightness | number | Yes | Brightness to set. The value is a floating-point number in the range [0.0, 1.0] or is set to **-1.0**. The value **0.0** means the darkest, **1.0** means the brightest, and the special value **-1.0** means that the window brightness resets to the original brightness set through Control Panel. |
 
 **Return value**
 
@@ -8448,7 +8589,7 @@ try {
 
 setWindowLimits(windowLimits: WindowLimits, isForcible: boolean): Promise&lt;WindowLimits&gt;
 
-Sets the size limits for the current window. This API uses a promise to return the result.
+Sets the size limits of the current window. The parameter **isForcible** specifies whether the limits take effect forcibly. This API uses a promise to return the result.
 
 By default, system size limits are provided. They are determined by the product configuration and cannot be modified.
 
@@ -8733,7 +8874,7 @@ On PCs/2-in-1 devices and tablets in [desktop mode](../../windowmanager/window-t
 
 | Name      | Type                         | Mandatory| Description                          |
 | :----------- | :---------------------------- | :--- | :----------------------------- |
-| rects | Array&lt;[Rect](arkts-apis-window-i.md#rect7)&gt; | Yes  | Touchable areas. The maximum number of touchable areas cannot exceed 10, and each touchable area cannot exceed the window area. If the number of passed touchable areas exceed to maximum, error code 1300016 will be returned.|
+| rects | Array&lt;[Rect](arkts-apis-window-i.md#rect7)&gt; | Yes  | Touchable areas. The maximum number of touchable areas cannot exceed 10, and each touchable area cannot exceed the window area. If the number of passed touchable areas exceed the maximum, error code 1300016 will be returned.|
 
 **Return value**
 
@@ -9609,7 +9750,7 @@ Creates a child window. This API uses a promise to return the result.
 
 | Type                            | Description                                            |
 | -------------------------------- | ------------------------------------------------ |
-| Promise&lt;[Window](arkts-apis-window-Window.md)&gt; | Promise used to used to return the child window created.|
+| Promise&lt;[Window](arkts-apis-window-Window.md)&gt; | Promise used to return the child window created.|
 
 **Error codes**
 

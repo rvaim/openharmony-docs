@@ -4,8 +4,8 @@
 <!--Owner: @qxqxqxqxqx-->
 <!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=1cf8d115c7de6fdcd15a83e20db0f6251dd6dd61 translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=e6c435b5ffcc996df76a573fe119c0c28885e54e translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## C
 

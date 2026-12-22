@@ -13,15 +13,15 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=973a8429003e43b7d944f35a1c9926a543cfbd0b translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8da281715f55c834998a53859a48d477de514806 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 
 Starting from API version 10, you can use the C APIs provided by the `AVScreenCapture` module to implement window-level/screen capture and collect audio and video source data from microphones and devices.
 
 This guide uses specified-window capture as an example to describe how to use the `AVScreenCapture` C APIs to implement precise window capture. This solution focuses on capturing the content of a specific window, avoiding full-screen interference, and is suitable for scenarios such as teaching demonstrations, online courses, meeting recordings, and specific content capture.
 
-- Method 1 (recommended): Use the screen capture Picker dialog to select the window to be recorded. Use [OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup) to configure whether to display the screen capture Picker. Starting from API version 20, the screen capture Picker can be displayed on PCs/2-in-1 devices. Starting from API version 23, the screen capture Picker can be displayed on phones/tablets.
-- Method 2: To capture a specified window, set the window ID. In this scenario, a content sharing selection dialog box is displayed after screen capture starts. For detailed API declarations, see the `OH_CAPTURE_SPECIFIED_WINDOW` mode in [OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).
+- Method 1 (recommended): Use the screen capture Picker dialog to select the window to be recorded. Use [OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup) to configure whether to display the screen capture Picker. Starting from API version 20, the screen capture Picker can be displayed on PCs/2-in-1 devices. Starting from API version 23, the screen capture Picker can be displayed on phones/tablets.
+- Method 2: Set the window ID to capture a specific window. After screen capture starts, the system displays the screen capture picker or a privacy protection dialog, depending on the configured strategy. For details, see [Dialog Modes](avscreencapture-c-recording-mode-and-popup.md#dialog-modes).
 
 ## Required Permissions
 
@@ -56,7 +56,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
    #include <string>
    ```
 
-2. Call [OH_AVScreenCapture_Create](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create) to create an `AVScreenCapture` instance `g_avCapture`.
+2. Call [OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create) to create an `AVScreenCapture` instance `g_avCapture`.
 
    <!-- @[screenCapture_create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -64,21 +64,21 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
    g_avCapture = OH_AVScreenCapture_Create();
    ```
 
-3. Call [OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to configure screen capture parameters.
+3. Call [OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init) to configure screen capture parameters.
 
-   After creating the `AVScreenCapture` instance `capture`, you can set the parameters required for screen capture.
+   After creating the AVScreenCapture instance `g_avCapture`, you can set the screen capture parameters.
 
    <!-- @[screenCapture_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->   
    
    ``` C++
    void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo)
    {
-       // When capturing the screen with microphone or internal recording, the internal recording parameters are mandatory. If both are set, the internal recording and microphone parameter settings must be consistent.
+       // Set the internal audio capture parameters when capturing either microphone or internal audio. If both are configured, their parameters must match.
        OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
    
        OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
        // Configure the audio output specifications for screen capture. The audioBitrate ensures that the output file bitrate matches the configured expected bitrate and has no strong correlation with audioSampleRate.
-       // To ensure audio quality, set the audio bitrate to 128000. If the screen capture content is primarily voice without music, game sound effects, or similar, you can lower it to 96000 or 48000.
+       // Use an audio bit rate of 128,000 bit/s for audio quality. If the recording mainly contains speech and no music or game sounds, you can lower it to 96,000 bit/s or 48,000 bit/s.
        OH_AudioEncInfo audioEncInfo = {
            .audioBitrate = 128000,
            .audioCodecformat = OH_AAC_LC
@@ -148,6 +148,9 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
 
    Method 2: Pass the ID of the window to be captured for screen capture.
    
+   - **Obtaining a window in your app**: Call [getWindowProperties()](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9) to obtain the window ID. In a component, you can also call `this.getUIContext().getWindowId()` to obtain the current window ID.
+   - **Obtaining windows in other apps**: Call [getVisibleWindowInfo()](../../reference/apis-arkui/arkts-apis-window-f.md#windowgetvisiblewindowinfo18) to obtain the IDs of other foreground windows.
+
    <!-- @[screenCapture_withWindow_forID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
    
    ``` C++
@@ -164,7 +167,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
    OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
    ```
 
-4. Call [OH_AVScreenCapture_StartScreenRecording](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording) to start window-level screen capture.
+4. Call [OH_AVScreenCapture_StartScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording) to start window-level screen capture.
 
    <!-- @[screenCapture_startScreenRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -172,7 +175,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
    result = OH_AVScreenCapture_StartScreenRecording(g_avCapture);
    ```
 
-5. Call [OH_AVScreenCapture_StopScreenRecording](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording) to stop screen capture.
+5. Call [OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording) to stop screen capture.
 
    <!-- @[screenCapture_stopScreenRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -180,7 +183,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
    result = OH_AVScreenCapture_StopScreenRecording(g_avCapture);
    ```
 
-6. Call [OH_AVScreenCapture_Release](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release) to destroy the instance and release resources.
+6. Call [OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release) to destroy the instance and release resources.
 
    <!-- @[screenCapture_releaseScreenRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
    

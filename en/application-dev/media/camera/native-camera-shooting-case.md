@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ab9c99cc2ed426f286dcb92f7bd1c0e8ec0cf71c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c3fde5b07667b3ecfe102da83a6713c46ebf4933 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
@@ -127,7 +127,7 @@ After obtaining the output stream capabilities supported by the camera, create a
     Camera_ErrorCode NDKCamera::RegisterBufferCb(void* cb) {
         OH_LOG_INFO(LOG_APP, " RegisterBufferCb start");
         if (cb == nullptr) {
-            OH_LOG_INFO(LOG_APP, " RegisterBufferCb invalid error");
+            OH_LOG_ERROR(LOG_APP, " RegisterBufferCb invalid error");
             return CAMERA_INVALID_ARGUMENT;
         }
         bufferCb = cb;
@@ -487,19 +487,19 @@ After obtaining the output stream capabilities supported by the camera, create a
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_DeleteSupportedCameras. ok");
+            OH_LOG_INFO(LOG_APP, "OH_CameraManager_DeleteSupportedCameras. ok");
         }
         ret = OH_CameraManager_DeleteSupportedCameraOutputCapability(cameraManager, cameraOutputCapability);
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_DeleteSupportedCameraOutputCapability. ok");
+            OH_LOG_INFO(LOG_APP, "OH_CameraManager_DeleteSupportedCameraOutputCapability. ok");
         }
         ret = OH_Camera_DeleteCameraManager(cameraManager);
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_Camera_DeleteCameraManager. ok");
+            OH_LOG_INFO(LOG_APP, "OH_Camera_DeleteCameraManager. ok");
         }
     }
     ```

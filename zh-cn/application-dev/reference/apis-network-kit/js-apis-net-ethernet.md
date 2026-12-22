@@ -49,7 +49,7 @@ getIfaceConfig(iface: string, callback: AsyncCallback\<InterfaceConfiguration>):
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
+| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress()](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
 | callback | AsyncCallback\<[InterfaceConfiguration](#interfaceconfiguration)> | 是 | 回调函数。返回指定网络接口的配置信息。 |
 
 **错误码：**
@@ -102,7 +102,7 @@ getIfaceConfig(iface: string): Promise\<InterfaceConfiguration>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
+| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress()](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
 
 **返回值：**
 
@@ -270,7 +270,7 @@ ethernet.getMacAddress().then((data: Array<ethernet.MacAddressInfo>) => {
 
 | 名称   | 类型                                           | 只读 | 可选 |说明                    |
 | -------- | ---------------------------------------------- | ---- | --- | ---------------------- |
-| iface        | string                  |  否   | 否 | 以太网网卡名称，如"eth0"。可通过[getMacAddress](#ethernetgetmacaddress14)获取。                                        |
+| iface        | string                  |  否   | 否 | 以太网网卡名称，如"eth0"。可通过[getMacAddress()](#ethernetgetmacaddress14)获取。                                        |
 | macAddress       | string                |  否   | 否 | 以太网网卡MAC地址信息，格式为"XX:XX:XX:XX:XX:XX"。 |
 
 ## ethernet.getEthernetDeviceInfos

@@ -1,4 +1,4 @@
-# 设置浮层（OverlayManager）
+# 设置浮层 (OverlayManager)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @liyi0309-->

@@ -1,10 +1,11 @@
 # NavRouter
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @mayaolll-->
+<!--Owner: @huangxiaolinabc-->
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @Giacinta-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=330d410f6314705c06eee70c953cb3b691378aaf translatedAt=2026-12-07T12:00:24.538Z pushedAt=2026-12-08T08:37:05.275Z nl=1 -->
 
 The **NavRouter** component provides default processing logic for responding to clicks, eliminating the need for manual logic definition.
 
@@ -20,11 +21,10 @@ This component must contain two child components, the second of which must be [N
 
 > **NOTE**
 >
->  
+> If the number of child components is abnormal:
 > 1. If there is only one child component, the navigation to the **NavDestination** component does not work.
-> 2. If there is only the **NavDestination** child component, the navigation does not work.
-> 3. If there are more than two child components, the excess child components are not displayed.
-> 4. If the second child component is not **NavDestination**, the navigation does not work.
+> 2. If there are more than two child components, the excess child components are not displayed.
+> 3. If the second child component is not **NavDestination**, the navigation does not work.
 
 ## APIs
 
@@ -52,6 +52,8 @@ Provides route information so that clicking the **NavRouter** component redirect
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
@@ -76,9 +78,11 @@ Sets the route mode used for redirecting the user from the **NavRouter** compone
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name                          | Type                                    | Mandatory                                  | Description                                      |
 | ----------------------------- | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
@@ -90,6 +94,8 @@ Route information.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 | Name                | Type                                                    | Read-Only| Optional| Description                                                        |
@@ -99,13 +105,15 @@ Route information.
 
 ## NavRouteMode<sup>(deprecated)</sup>
 
-Defines the routing policy.
+Defines the route mode.
 
 > **NOTE**
 >
 > This API is supported since API version 10 and deprecated since API version 13. You are advised to use [NavPathStack](ts-basic-components-navigation.md#navpathstack10) and [navDestination](ts-basic-components-navigation.md#navdestination10) instead.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -131,7 +139,7 @@ Called when the component activation status changes. **onStateChange(true)** is 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name     | Type   | Mandatory| Description                                   |
 | ----------- | ------- | ---- | --------------------------------------- |

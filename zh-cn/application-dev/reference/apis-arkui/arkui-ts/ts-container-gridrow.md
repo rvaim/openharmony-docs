@@ -227,7 +227,7 @@ onBreakpointChange(callback: (breakpoints: string) => void)
 
 > **说明：**
 >
-> - 当[断点参照物](#breakpointsreference枚举说明)设置为BreakpointsReference.ComponentSize时，不要在onBreakpointChange回调中动态修改GridRow组件的[padding](ts-universal-attributes-size.md#padding)或[margin](ts-universal-attributes-size.md#margin)属性值，否则可能导致组件尺寸计算循环触发、布局抖动或渲染性能下降。
+> - 当[断点参照物](#breakpointsreference枚举说明)设置为BreakpointsReference.ComponentSize时，不要在onBreakpointChange回调中动态修改GridRow组件的[padding()](ts-universal-attributes-size.md#padding)或[margin()](ts-universal-attributes-size.md#margin)属性值，否则可能导致组件尺寸计算循环触发、布局抖动或渲染性能下降。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 

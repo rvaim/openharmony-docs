@@ -14,7 +14,7 @@ Kiosk模式是一种特殊的设备锁定模式，可以确保设备界面只服
 >
 > - 本模块首批接口从API version 20开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > - 本模块接口仅可在Stage模型下使用。
-> - 本模块接口仅适用于通过[applicationManager.setAllowedKioskApps](../apis-mdm-kit/js-apis-enterprise-applicationManager.md#applicationmanagersetallowedkioskapps20)配置的支持Kiosk模式的应用。
+> - 本模块接口仅适用于通过[applicationManager.setAllowedKioskApps()](../apis-mdm-kit/js-apis-enterprise-applicationManager.md#applicationmanagersetallowedkioskapps20)配置的支持Kiosk模式的应用。
 
 ## 导入模块
 
@@ -22,8 +22,8 @@ Kiosk模式是一种特殊的设备锁定模式，可以确保设备界面只服
 import { kioskManager } from '@kit.AbilityKit';
 ```
 
-## kioskManager.enterKioskMode
 
+## kioskManager.enterKioskMode
 enterKioskMode(context: UIAbilityContext): Promise&lt;void&gt;
 
 调用此接口进入Kiosk模式，采用Promise异步回调方式。若触发进入Kiosk模式的应用进程被终止，系统将自动退出该模式。
@@ -94,15 +94,13 @@ enterKioskModeWithExitPolicy(context: UIAbilityContext, exitPolicy: KioskExitPol
 
 进入Kiosk模式并指定退出策略。使用Promise异步回调。
 
-当exitPolicy为[DEFAULT](#kioskexitpolicy)时，行为与[enterKioskMode](#kioskmanagerenterkioskmode)一致，即任一触发进入Kiosk模式的应用进程被终止时系统将自动退出该模式。
+当exitPolicy为[DEFAULT](#kioskexitpolicy)时，行为与[enterKioskMode()](#kioskmanagerenterkioskmode)一致，即任一触发进入Kiosk模式的应用进程被终止时系统将自动退出该模式。
 
 当exitPolicy为[CALLER_ONLY](#kioskexitpolicy)时，仅当调用方进程（记录的pid）退出或崩溃时才退出Kiosk模式，同应用的其他进程退出不触发退出。
 
 **起始版本：** 26.1.0
 
 **系统能力**： SystemCapability.Ability.AbilityRuntime.Core
-
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **设备行为差异**：该接口仅在Phone、PC/2in1和Tablet设备中可正常调用，在其他设备中返回801错误码。
 
@@ -242,7 +240,7 @@ struct Index {
 
 | 名称 | 值 | 说明 |
 |------|----|------|
-| DEFAULT | 0 | 默认退出策略。同bundleName的任一进程退出时退出Kiosk模式，与[enterKioskMode](#kioskmanagerenterkioskmode)的行为一致。 |
+| DEFAULT | 0 | 默认退出策略。同bundleName的任一进程退出时退出Kiosk模式，与[enterKioskMode()](#kioskmanagerenterkioskmode)的行为一致。 |
 | CALLER_ONLY | 1 | 仅调用方退出策略。仅当调用方进程（记录的pid）退出或崩溃时才退出Kiosk模式，同应用的其他进程退出不触发退出。 |
 
 ## KioskStatus

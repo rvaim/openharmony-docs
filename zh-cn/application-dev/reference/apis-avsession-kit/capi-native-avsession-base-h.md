@@ -197,7 +197,7 @@ enum AVSession_AVCastCategory
 
 | 枚举项 | 描述 |
 | -- | -- |
-| CATEGORY_LOCAL = 0 | 默认投播类别是本地。默认投屏类型为本地。媒体本地路由支持内置扬声器、音频插孔、A2DP（Advanced Audio Distribution Profile）设备。 |
+| CATEGORY_LOCAL = 0 | 默认投播类别是本地。媒体本地路由支持内置扬声器、音频插孔、A2DP（Advanced Audio Distribution Profile）设备。 |
 | CATEGORY_REMOTE = 1 | 远程类别。表示媒体正在远程设备上展示，应用需要一个[OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)来控制远程播放。 |
 
 ### AVSession_DeviceType

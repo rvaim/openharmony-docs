@@ -6,7 +6,7 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=878a214020b090430fbfc011fb9e9d5b26ec4594 translatedAt=2026-10-31T06:47:01.926Z pushedAt=2026-10-31T08:44:06.925Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d48a4fb48920e1dd0a98e057bf5e579e8f033a99 translatedAt=2026-12-10T02:03:49.817Z pushedAt=2026-12-10T02:15:48.386Z nl=1 -->
 
 ## Adding Assets That Support Sync
 
@@ -59,7 +59,7 @@ To trigger the backup and restore of application data, see [Accessing Backup and
 
 ### Available APIs
 
-You can call [asset.querySyncResult](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysyncresult20) to query the sync result of assets. For more information, see the API reference.
+Starting from API version 20, the system provides the asynchronous API [asset.querySyncResult()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysyncresult20) for you to query the asset synchronization result.
 
 The following table describes the attributes of **AssetMap** for querying the sync result of assets.
 

@@ -1366,7 +1366,7 @@ class MyNodeController extends NodeController {
   // Destroy all custom nodes.
   disposeFrameNode(): void {
     if (this.rootNode !== null && this.builderNode !== null) {
-      hilog.info(0x0000, `${TEST_TAG} disposeFrameNode`, 'isCLicked');
+      hilog.info(0x0000, `${TEST_TAG} disposeFrameNode`, 'isClicked');
       this.rootNode.removeChild(this.builderNode.getFrameNode());
       this.builderNode.dispose();
 

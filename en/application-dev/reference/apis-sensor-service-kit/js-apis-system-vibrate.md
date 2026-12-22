@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:23:19.649Z pushedAt=2026-12-07T01:13:48.429Z nl=1 -->
 
 The **@system.vibrator** module provides the capability of controlling the vibration of a device. You can use this module to trigger the device to perform long or short vibration effects, providing tactile feedback for users. It is mainly used in interaction scenarios that require tactile feedback, such as alarm clock, power-off vibration, and incoming call vibration. It helps apps attract users' attention through vibration when key events occur.

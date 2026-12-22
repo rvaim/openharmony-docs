@@ -155,7 +155,7 @@ function sendMessageToNative() {
 **实现配置background.js**
 
 1. 使用chrome.runtime.connectNative连接
-   ``` ts
+   ```typescript
    let port = null;
    // 监听来自main.js的信息
    chrome.runtime.onMessage.addListener(
@@ -185,7 +185,7 @@ function sendMessageToNative() {
    ```
  
 2. 使用chrome.runtime.sendNativeMessage连接
-   ``` ts
+   ```typescript
    function sendNativeMessage() {
      let bundleName = 'com.example.app'; // 插件对应应用的bundleName
      let nativeMessage = 'ping'; // 插件要发给应用的内容
@@ -206,7 +206,7 @@ function sendMessageToNative() {
 
 2. 在MyWebNativeMessageExtAbility目录，右键选择“New &gt; ArkTS File”，新建一个文件并命名为MyWebNativeMessageExtAbility.ets。
 
-    其目录结构如下所示：
+   其目录结构如下所示：
 
    ```yml
     ├── ets

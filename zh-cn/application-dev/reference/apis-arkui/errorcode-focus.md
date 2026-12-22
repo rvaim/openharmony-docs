@@ -36,7 +36,7 @@ This component has an unfocusable ancestor.
 
 **错误描述**
 
-当前节点对应的祖先节点中存在无法获焦节点。该错误码为string类型。
+当前节点对应的祖先节点中存在无法获得焦点的节点。该错误码为string类型。
 
 **可能原因**
 

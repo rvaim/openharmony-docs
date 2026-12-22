@@ -7,7 +7,7 @@
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
 
-以AES128、RSA2048、SM2和DES64为例，完成加解密。具体的场景介绍及支持的算法规格，请参考[加解密支持的算法](huks-encryption-decryption-overview.md#支持的算法)。
+以AES128、RSA2048和SM2为例，完成加解密。具体的场景介绍及支持的算法规格，请参考[加解密支持的算法](huks-encryption-decryption-overview.md#支持的算法)。
 
 ## 开发步骤
 
@@ -217,7 +217,6 @@ async function encryptData() {
 async function decryptData() {
   /*
    * 模拟解密场景
-   * 1. 获取密钥别名
    */
   /*
    * 1. 获取解密算法参数配置
@@ -482,7 +481,7 @@ async function deleteKey() {
  */
 import { huks } from '@kit.UniversalKeystoreKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-import { BusinessError } from "@kit.BasicServicesKit";
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let aesKeyAlias = 'test_aesCcmKeyAlias';
 let handle: number;
@@ -492,7 +491,7 @@ let AAD = '1234567890123456';
 let NONCE = cryptoFramework.createRandom().generateRandomSync(12).data;
 let aeadTagLen = 14;
 
-function StringToUint8Array(str: string) {
+function stringToUint8Array(str: string) {
   let arr: number[] = new Array();
   for (let i = 0, j = str.length; i < j; ++i) {
     arr.push(str.charCodeAt(i));
@@ -500,7 +499,7 @@ function StringToUint8Array(str: string) {
   return new Uint8Array(arr);
 }
 
-function Uint8ArrayToString(fileData: Uint8Array) {
+function uint8ArrayToString(fileData: Uint8Array) {
   let dataString = '';
   for (let i = 0; i < fileData.length; i++) {
     dataString += String.fromCharCode(fileData[i]);
@@ -508,7 +507,7 @@ function Uint8ArrayToString(fileData: Uint8Array) {
   return dataString;
 }
 
-function GetAesGenerateProperties() {
+function getAesGenerateProperties() {
   let properties: Array<huks.HuksParam> = [{
     tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
     value: huks.HuksKeyAlg.HUKS_ALG_AES
@@ -523,7 +522,7 @@ function GetAesGenerateProperties() {
   return properties;
 }
 
-function GetAesCcmEncryptProperties() {
+function getAesCcmEncryptProperties() {
   let properties: Array<huks.HuksParam> = [{
     tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
     value: huks.HuksKeyAlg.HUKS_ALG_AES
@@ -544,7 +543,7 @@ function GetAesCcmEncryptProperties() {
     value: NONCE
   }, {
     tag: huks.HuksTag.HUKS_TAG_ASSOCIATED_DATA,
-    value: StringToUint8Array(AAD)
+    value: stringToUint8Array(AAD)
   }, {
     tag: huks.HuksTag.HUKS_TAG_AE_TAG_LEN,
     value: aeadTagLen
@@ -552,7 +551,7 @@ function GetAesCcmEncryptProperties() {
   return properties;
 }
 
-function GetAesCcmDecryptProperties(cipherData: Uint8Array) {
+function getAesCcmDecryptProperties(cipherData: Uint8Array) {
   let properties: Array<huks.HuksParam> = [{
     tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
     value: huks.HuksKeyAlg.HUKS_ALG_AES
@@ -573,7 +572,7 @@ function GetAesCcmDecryptProperties(cipherData: Uint8Array) {
     value: NONCE
   }, {
     tag: huks.HuksTag.HUKS_TAG_ASSOCIATED_DATA,
-    value: StringToUint8Array(AAD)
+    value: stringToUint8Array(AAD)
   }, {
     tag: huks.HuksTag.HUKS_TAG_AE_TAG,
     value: cipherData.slice(cipherData.length - aeadTagLen)
@@ -584,7 +583,7 @@ function GetAesCcmDecryptProperties(cipherData: Uint8Array) {
   return properties;
 }
 
-async function GenerateAesKey() {
+async function generateAesKey() {
   /*
    * 模拟生成密钥场景
    * 1. 确定密钥别名
@@ -592,7 +591,7 @@ async function GenerateAesKey() {
   /*
    * 2. 获取生成密钥算法参数配置
    */
-  let genProperties = GetAesGenerateProperties();
+  let genProperties = getAesGenerateProperties();
   let options: huks.HuksOptions = {
     properties: genProperties
   }
@@ -607,7 +606,7 @@ async function GenerateAesKey() {
     })
 }
 
-async function EncryptData() {
+async function encryptData() {
   /*
    * 模拟加密场景
    * 1. 获取密钥别名
@@ -618,10 +617,10 @@ async function EncryptData() {
   /*
    * 3. 获取加密算法参数配置
    */
-  let encryptProperties = GetAesCcmEncryptProperties();
+  let encryptProperties = getAesCcmEncryptProperties();
   let options: huks.HuksOptions = {
     properties: encryptProperties,
-    inData: StringToUint8Array(plainText)
+    inData: stringToUint8Array(plainText)
   }
   /*
    * 4. 调用initSession获取handle
@@ -637,14 +636,14 @@ async function EncryptData() {
    */
   await huks.finishSession(handle, options)
     .then((data) => {
-      console.info(`promise: encrypt data success, data is ` + Uint8ArrayToString(data.outData as Uint8Array));
+      console.info(`promise: encrypt data success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
       cipherData = data.outData as Uint8Array;
     }).catch((error: BusinessError) => {
       console.error(`promise: encrypt data failed, errCode : ${error.code}, errMsg : ${error.message}`);
     })
 }
 
-async function DecryptData() {
+async function decryptData() {
   /*
    * 模拟解密场景
    * 1. 获取密钥别名
@@ -655,7 +654,7 @@ async function DecryptData() {
   /*
    * 3. 获取解密算法参数配置
    */
-  let decryptOptions = GetAesCcmDecryptProperties(cipherData)
+  let decryptOptions = getAesCcmDecryptProperties(cipherData)
   let options: huks.HuksOptions = {
     properties: decryptOptions,
     inData: cipherData.slice(0, cipherData.length - aeadTagLen)
@@ -674,7 +673,7 @@ async function DecryptData() {
    */
   await huks.finishSession(handle, options)
     .then((data) => {
-      console.info(`promise: decrypt data success, data is ` + Uint8ArrayToString(data.outData as Uint8Array));
+      console.info(`promise: decrypt data success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
     }).catch((error: BusinessError) => {
       console.error(`promise: decrypt data failed, errCode : ${error.code}, errMsg : ${error.message}`);
     })
@@ -699,10 +698,10 @@ async function deleteKey() {
     })
 }
 
-async function TestEncryptDecrypt() {
-  await GenerateAesKey();
-  await EncryptData();
-  await DecryptData();
+async function testEncryptDecrypt() {
+  await generateAesKey();
+  await encryptData();
+  await decryptData();
   await deleteKey();
 }
 ```

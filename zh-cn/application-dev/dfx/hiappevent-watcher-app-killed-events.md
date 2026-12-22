@@ -13,7 +13,7 @@
 
 应用终止是指应用程序被系统强制退出的一种现象。与应用崩溃不同，终止并非源于应用自身业务代码的异常，而是主要归因于系统基于资源管控策略而对应用实施的终止行为。
 
-HiAppEvent提供接口用于订阅应用终止事件。
+本文面向开发者介绍应用终止事件各字段的含义和规格。如需了解如何使用HiAppEvent接口订阅应用终止事件，请参考以下文档。目前提供ArkTS和C/C++两种接口，按需选择。
 
 - [订阅应用终止事件（ArkTS）](hiappevent-watcher-app-killed-events-arkts.md)
 - [订阅应用终止事件（C/C++）](hiappevent-watcher-app-killed-events-ndk.md)
@@ -75,6 +75,8 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | signalExit                    | 应用进程通过exit()系统调用主动退出。<br>**说明**：从API版本26.0.1开始支持该参数。                    |
 | ThreadBlock6S                 | 应用主线程卡死超时。                       |
 | AppInputBlock                 | 用户输入响应超时。                        |
+| BusinessThreadBlock6S         | 应用业务线程卡死超时。<br>**说明**：从API版本26.0.1开始支持该参数。                      |
+| BusinessInputBlock            | 应用业务线程输入响应超时。<br>**说明**：从API版本26.0.1开始支持该参数。                     |
 | LifecycleTimeout              | 应用生命周期超时。                        |
 | JsError                       | js层程序崩溃。                        |
 | CppCrash                      | native层程序崩溃。                    |
@@ -83,7 +85,7 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | CPUHighloadUserRequest        | 应用后台CPU高负载，设置界面用户选择停止该应用。        |
 | IllegalAudioCapturerBySuspend | 应用录音未申请合理的后台任务，其退至后台后仍进行录音。        |
 | IOHighload                    | IO高负载。                          |
-| AppFreeze                     | 应用冻屏无响应。                        |
+| AppFreeze                     | 应用冻屏无响应。<br>适用版本：20-26.0.0                         |
 | MaliciousContinuousTaskActive | 恶意连续任务活跃。                        |
 | RsDataOverflow                | RS数据溢出。                          |
 | HighTemperature               | 温度超限。                           |
@@ -110,7 +112,7 @@ HiAppEvent提供接口用于订阅应用终止事件。
 | pid | string | 应用的进程ID。 |
 | process_name | string | 应用的进程名称。 |
 | process_state | string | 应用的进程状态。 |
-| pss | string | 进程实际使用的物理内存大小，单位KB。 |
-| rss | string | 进程实际占用内存大小，单位为KB。 |
+| pss | string | 进程实际使用的物理内存大小，单位KB。<br>**说明**：该字段的刷新时间一般为1-3分钟，存在信息不够及时的问题，只能用于大数据统计，不能用于具体问题定界。 |
+| rss | string | 进程实际占用内存大小，单位为KB。<br>**说明**：该字段的刷新时间一般为1-3分钟，存在信息不够及时的问题，只能用于大数据统计，不能用于具体问题定界。 |
 | timestamp | string | 故障发生时间戳。 |
 | uid | string | 应用的用户ID。 |

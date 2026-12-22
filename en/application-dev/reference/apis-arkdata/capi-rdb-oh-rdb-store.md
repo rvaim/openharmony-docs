@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7ef9b5061ca4cac695cf7b193861ba482e2c784a translatedAt=2026-09-04T03:01:56.281Z pushedAt=2026-09-09T09:11:03.670Z -->
+<!-- md-trans-meta sourceCommit=11e8b44c3c723edcb84a6d3f9752e72c01755a10 translatedAt=2026-12-15T12:38:14.483Z pushedAt=2026-12-16T07:52:36.452Z nl=1 -->
 
 ```c
-typedef struct {...} OH_Rdb_Store
+typedef struct OH_Rdb_Store {...} OH_Rdb_Store
 ```
 
 ## Overview

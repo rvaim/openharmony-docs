@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:34:38.917Z pushedAt=2026-11-23T08:04:11.367Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:55:34.373Z pushedAt=2026-12-10T03:37:51.575Z nl=1 -->
 
 For details about the corresponding algorithm specifications, see [PBKDF2](crypto-key-derivation-overview.md#pbkdf2).
 
@@ -24,9 +24,9 @@ For details about the corresponding algorithm specifications, see [PBKDF2](crypt
    - **iterations**: number of iterations. The value must be a positive integer.
    - **keySize**: length of the key to derive, in bytes. The value must be a positive integer.
 
-2. Call [cryptoFramework.createKdf](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter **'PBKDF2|SHA256'** to create a **Kdf** object. The key derivation algorithm is **PBKDF2**, and HMAC algorithm is **SHA256**.
+2. Call [cryptoFramework.createKdf()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11) with the string parameter **'PBKDF2|SHA256'** to create a **Kdf** object. The key derivation algorithm is **PBKDF2**, and HMAC algorithm is **SHA256**.
 
-3. Call [Kdf.generateSecret](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **PBKDF2Spec** object to generate a derived key.
+3. Call [Kdf.generateSecret()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11) with the **PBKDF2Spec** object to generate a derived key.
 
    The following table lists how **Kdf.generateSecret** delivers the return value.
 

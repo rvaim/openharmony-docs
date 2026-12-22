@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b71426355e60644e174f8bafebdb62c7e63195d6 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 The **AudioRenderer** is used to play Pulse Code Modulation (PCM) audio data. Unlike the [AVPlayer](../media/using-avplayer-for-playback.md), the **AudioRenderer** can perform data preprocessing before audio input. Therefore, it is more suitable if you have extensive audio development experience and want to implement more flexible playback features.
 
@@ -488,3 +488,8 @@ async function release(context: common.UIAbilityContext) {
 ```
 
 When audio streams with the same or higher priority need to use the output device, the current audio playback will be interrupted. The application can respond to and handle the interruption event. For details, see [Processing Audio Interruption Events](audio-playback-concurrency.md).
+
+## Related Resources
+
+- [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)
+- [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)

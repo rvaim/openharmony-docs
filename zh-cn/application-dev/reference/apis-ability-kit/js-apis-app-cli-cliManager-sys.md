@@ -40,13 +40,13 @@ import { cliManager } from '@kit.AbilityKit';
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | policy | string | 否 | 安全策略，参数格式为JSON字符串。该策略字符串由系统服务解析，用于对命令执行施加额外的安全约束。<br>**说明**：从API版本26.0.1开始支持。 |
-| taskId | string | 否 | 表示任务ID，用于将CLI工具调用归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的工具进程将纳入该任务管控；若使用ohos-arkTSScript技能命令，则根据技能形态将目标应用进程或脚本进程纳入管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用按原有流程执行。当CLI会话退出或关联进程终止后，相关进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**说明**：从API版本26.1.0开始支持。 |
+| taskId | string | 否 | 表示任务ID，用于将CLI工具调用归因至指定任务。取值为调用[startTask()](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的工具进程将纳入该任务管控；若使用ohos-arkTSScript技能命令，则根据技能形态将目标应用进程或脚本进程纳入管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用按原有流程执行。当CLI会话退出或关联进程终止后，相关进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**说明**：从API版本26.1.0开始支持。 |
 
 ## ExecCmdOptions
 
 执行CLI命令字符串或Shell命令的可选参数。在公开接口[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)的基础上，新增以下系统接口字段。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.0.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -61,7 +61,7 @@ import { cliManager } from '@kit.AbilityKit';
 | subjectId | string | 否 | Agent所代表实体的唯一标识符。默认值：空字符串。字符串长度不能超过8192字节，超出时抛出错误码401。<br>**起始版本：** 26.1.0 |
 | isShellCommand | boolean | 否 | 指示命令是否作为shell命令执行。默认值：true。 |
 | challenge | string | 否 | 从访问令牌管理器获取的唯一标识符。默认值：""。 |
-| taskId | string | 否 | 表示任务ID，用于将命令执行归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的命令进程将纳入该任务管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用仍按原有流程执行。当CLI会话退出或命令进程终止后，该进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**起始版本：** 26.1.0 |
+| taskId | string | 否 | 表示任务ID，用于将命令执行归因至指定任务。取值为调用[startTask()](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的命令进程将纳入该任务管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用仍按原有流程执行。当CLI会话退出或命令进程终止后，该进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**起始版本：** 26.1.0 |
 
 ## CancellationSignal
 
@@ -77,7 +77,7 @@ import { cliManager } from '@kit.AbilityKit';
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| SIGINT | 2 | 中断信号。当未指定信号时，[cancelSession](#climanagercancelsession)默认发送该信号。 |
+| SIGINT | 2 | 中断信号。当未指定信号时，[cancelSession()](#climanagercancelsession)默认发送该信号。 |
 | SIGTERM | 15 | 终止信号。 |
 
 ## cliManager.execTool
@@ -102,7 +102,7 @@ execTool(toolName: string, subCommand: string, args: Record\<string, Object\>, c
 | toolName | string | 是 | CLI工具名称。 |
 | subCommand | string | 是 | CLI工具子命令名称。如果没有子命令则填空串。 |
 | args | Record\<string, Object\> | 是 | 命令执行的参数。 |
-| challenge | string | 是 | 使用[requestToolPermissions](js-apis-abilityToolAccessCtrl-sys.md#abilitytoolaccessctrlrequesttoolpermissions)接口生成的[TicketInfo](js-apis-abilityToolAccessCtrl-sys.md#ticketinfo)中的ticket字符串。 |
+| challenge | string | 是 | 使用[requestToolPermissions()](js-apis-abilityToolAccessCtrl-sys.md#abilitytoolaccessctrlrequesttoolpermissions)接口生成的[TicketInfo](js-apis-abilityToolAccessCtrl-sys.md#ticketinfo)中的ticket字符串。 |
 | execOptions | [ExecOptions](#execoptions) | 否 | 执行命令的可选参数。默认值：详见[ExecOptions](#execoptions)的具体属性默认值。 |
 
 **返回值：**
@@ -120,7 +120,7 @@ execTool(toolName: string, subCommand: string, args: Record\<string, Object\>, c
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 35600030 | No tool with the specified name exists. |
-| 35600031 | Maximum number of processes has been reached. |
+| 35600031 | The maximum number of concurrent tool processes has been reached. |
 | 35600050  | System Error. 1. Connect to system service failed; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
@@ -175,13 +175,13 @@ cancelSession(sessionId: string, signal?: CancellationSignal): Promise\<void\>
 
 向运行中的CLI工具会话进程发送协作式取消信号。使用Promise异步回调。
 
-与强制结束进程的[clearSession](js-apis-app-cli-cliManager.md#climanagerclearsession)不同，本接口向工具进程发送指定信号（默认SIGINT），使工具有机会完成清理、落盘并回传部分结果后自行退出。
+与强制结束进程的[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)不同，本接口向工具进程发送指定信号（默认SIGINT），使工具有机会完成清理、落盘并回传部分结果后自行退出。
 
 > **说明：**
 >
 > 1. 会话仅限创建进程管理：只有创建该会话的进程可以调用本接口。
 > 2. 会话须处于RUNNING或SPAWNING状态，且对应工具（或其子命令）已在配置中声明cancelable，否则抛出错误码35600037。
-> 3. 本接口仅保证信号已投递：不等待工具退出，不改变会话状态与订阅关系。若工具收到取消信号后未退出，应调用[clearSession](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+> 3. 本接口仅保证信号已投递：不等待工具退出，不改变会话状态与订阅关系。若工具收到取消信号后未退出，应调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
 
 **起始版本：** 26.1.0
 
@@ -218,7 +218,7 @@ cancelSession(sessionId: string, signal?: CancellationSignal): Promise\<void\>
 | 35600037 | The tool does not support cancellation. |
 | 35600038 | Failed to send the signal to the tool process. |
 | 35600039 | The caller is not the session owner. |
-| 35600050 | System Error. 1. Connect to system service failed; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
 
@@ -258,7 +258,7 @@ CLI工具执行参数，用于拦截Hook。包含工具名称、子命令、参�
 | toolName    | string | 是 | 工具名称。 |
 | subCommand  | string | 是 | 子命令名称。 |
 | args        | Record\<string, Object\> | 是 | 工具执行参数。 |
-| challenge   | string | 是 | 使用[requestToolPermissions](js-apis-abilityToolAccessCtrl-sys.md#abilitytoolaccessctrlrequesttoolpermissions)接口生成的[TicketInfo](js-apis-abilityToolAccessCtrl-sys.md#ticketinfo)中的ticket字符串。 |
+| challenge   | string | 是 | 使用[requestToolPermissions()](js-apis-abilityToolAccessCtrl-sys.md#abilitytoolaccessctrlrequesttoolpermissions)接口生成的[TicketInfo](js-apis-abilityToolAccessCtrl-sys.md#ticketinfo)中的ticket字符串。 |
 | execOptions | [ExecOptions](#execoptions) | 否 | 执行选项。<br/>默认值：详见[ExecOptions](#execoptions)的具体属性默认值。 |
 
 ## ExecCmdParam

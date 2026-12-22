@@ -13,7 +13,7 @@ status: active
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=44007ac1b5cd06b64fa227aa7ccd83afe91fa357 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 The photoAccessHelper module provides APIs for managing system albums, including **Favorites**, **Videos**, and **Screenshots**.
 
@@ -84,9 +84,13 @@ Example: Favorite an image.
 2. Call **MediaAssetChangeRequest.setFavorite** to set **favoriteState** to **true**.
 3. Call **PhotoAccessHelper.applyChanges** to apply the changes.
 
-```ts
+<!-- @[set_favorite_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/setfavoriteobjectability/SetFavoriteObjectAbility.ets) -->
+
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
@@ -97,9 +101,12 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   };
 
   try {
-    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
-    let photoAsset: photoAccessHelper.PhotoAsset = await photoFetchResult.getFirstObject();
-    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await phAccessHelper.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset =
+      await photoFetchResult.getFirstObject();
+    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+      new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
     let favoriteState = true;
     assetChangeRequest.setFavorite(favoriteState);
     await phAccessHelper.applyChanges(assetChangeRequest);
@@ -187,28 +194,39 @@ Example: Unfavorite an image.
 2. Call **MediaAssetChangeRequest.setFavorite** to set **favoriteState** to **false**.
 3. Call **PhotoAccessHelper.applyChanges** to apply the changes.
 
+<!-- @[cancel_favorite_object_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/cancelfavoriteobjectability/CancelFavoriteObjectAbility.ets) -->
 
-```ts
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+// ...
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
+  let predicates: dataSharePredicates.DataSharePredicates =
+    new dataSharePredicates.DataSharePredicates();
   let fetchOptions: photoAccessHelper.FetchOptions = {
     fetchColumns: [],
     predicates: predicates
   };
 
   try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.FAVORITE);
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> =
+      await phAccessHelper.getAlbums(
+        photoAccessHelper.AlbumType.SYSTEM,
+        photoAccessHelper.AlbumSubtype.FAVORITE
+      );
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
     console.info('get favorite album successfully, albumUri: ' + album.albumUri);
 
-    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let photoAsset: photoAccessHelper.PhotoAsset = await photoFetchResult.getFirstObject();
-    console.info('favorite album getAssets successfully, photoAsset displayName: ' + photoAsset.displayName);
+    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await album.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset =
+      await photoFetchResult.getFirstObject();
+    console.info('favorite album getAssets successfully, photoAsset displayName: ' +
+      photoAsset.displayName);
 
-    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+      new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
     let favoriteState = false;
     assetChangeRequest.setFavorite(favoriteState);
     await phAccessHelper.applyChanges(assetChangeRequest);
@@ -333,12 +351,20 @@ Use [PhotoAccessHelper.getAlbums](../../reference/apis-media-library-kit/arkts-a
 1. Set the album type to **photoAccessHelper.AlbumType.SYSTEM** and the album subtype to **photoAccessHelper.AlbumSubtype.SCREENSHOT**.
 2. Use **PhotoAccessHelper.getAlbums** to obtain a Screenshots object.
 
-```ts
+<!-- @[get_screenshot_album_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotalbumobjects/GetScreenShotAlbumObjects.ets) -->
+
+``` TypeScript
+import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.SCREENSHOT);
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
+      photoAccessHelper.AlbumType.SYSTEM,
+      photoAccessHelper.AlbumSubtype.SCREENSHOT
+    );
     let album: photoAccessHelper.Album = await fetchResult.getFirstObject();
     console.info('get screenshot album successfully, albumUri: ' + album.albumUri);
     fetchResult.close();
@@ -366,23 +392,31 @@ Example: Obtain a media asset from **Screenshots**.
 3. Call **Album.getAssets** to obtain media assets.
 4. Call [FetchResult.getFirstObject](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-FetchResult.md#getfirstobject-1) to obtain the first media asset.
 
-```ts
+<!-- @[get_screenshot_media_assets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotmediaassets/GetScreenShotMediaAssets.ets) -->
+
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
+// ...
+
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+ let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
   let fetchOptions: photoAccessHelper.FetchOptions = {
     fetchColumns: [],
     predicates: predicates
   };
 
   try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.SCREENSHOT);
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
+      photoAccessHelper.AlbumType.SYSTEM,
+      photoAccessHelper.AlbumSubtype.SCREENSHOT
+    );
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
     console.info('get screenshot album successfully, albumUri: ' + album.albumUri);
 
-    let screenshotFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
+    let screenshotFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await album.getAssets(fetchOptions);
     let photoAsset: photoAccessHelper.PhotoAsset = await screenshotFetchResult.getFirstObject();
     console.info('screenshot album getAssets successfully, photoAsset displayName: ' + photoAsset.displayName);
     screenshotFetchResult.close();

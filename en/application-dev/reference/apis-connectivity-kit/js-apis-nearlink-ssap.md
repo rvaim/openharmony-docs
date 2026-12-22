@@ -5,9 +5,12 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=18d7d1fd16fa9f09d2f0b451128c71ce8c227513 translatedAt=2026-12-15T02:23:30.470Z pushedAt=2026-12-18T02:32:39.786Z nl=1 -->
 
 
 This module provides the SSAP (SparkLink Service Access Protocol) connection capability, including creating a connection between the client and service, connection management, service discovery, property reading and writing, notifications, and MTU negotiation.
+
+**Since**: 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
@@ -28,6 +31,8 @@ Enumerates the connection states with a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Type| Description|
@@ -41,21 +46,25 @@ createClient(address: string): Client
 
 Creates an SSAP client instance.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | address | string | Yes| Address of the remote server device. The address format is **11:22:33:AA:BB:FF**.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -67,13 +76,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -95,15 +104,19 @@ createServer(): Server
 
 Creates an SSAP server instance.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -115,12 +128,12 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -163,9 +176,11 @@ Initiate a connection request to the server. This API uses a promise to return t
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -177,11 +192,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -213,9 +228,11 @@ Initiates a disconnection request to the server to disconnect an existing connec
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -227,11 +244,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -268,6 +285,8 @@ Closes the client and disconnects from the remote server. To terminate the curre
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 **Error codes**
@@ -276,11 +295,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -308,9 +327,11 @@ Obtains the services supported by the server. This API uses a promise to return 
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -322,11 +343,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -366,15 +387,17 @@ Reads a property from the server. This API uses a promise to return the result.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | property | [Property](#property) | Yes| Property from the server.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -386,13 +409,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100043 | Invalid UUID in property. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -411,7 +434,7 @@ try {
   let propertyValue = new Uint8Array(valueBuffer);
   propertyValue[0] = 1;
   let property: ssap.Property = {
-    serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+    serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
     propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
     value: valueBuffer
   };
@@ -441,16 +464,18 @@ Writes a property to the server. This API uses a promise to return the result.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | property | [Property](#property) | Yes| Property from the server.|
 | writeType | [PropertyWriteType](#propertywritetype) | Yes| Write type. The server can respond with or without returning results.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -462,13 +487,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100043 | Invalid UUID in property. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -482,13 +507,13 @@ try {
   }).catch((err: BusinessError) => {
     console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
   });
-  // Create a property. During actual development, the property needs to be obtained from the server through the getServices API.
+  // Create property. During actual development, you need to use the getServices API to obtain it from the server.
   let valueBuffer = new ArrayBuffer(8);
   // Value of the property expected to be written.
   let propertyValue = new Uint8Array(valueBuffer);
   propertyValue[0] = 1;
   let property: ssap.Property = {
-    serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+    serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
     propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
     value: valueBuffer
   };
@@ -518,16 +543,18 @@ Sets a [Property](#property) change notification. This method can only be used a
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | property | [Property](#property) | Yes| Property from the server. This property must support the **NOTIFY** operation. That is, **operation** contains **NOTIFY**. For details, see [Operation](#operation).|
 | enable | boolean | Yes| Whether to enable notification. **true**: Enable notification. **false**: Disable notification.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -539,13 +566,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100043 | Invalid UUID in property. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -564,7 +591,7 @@ try {
   let propertyValue = new Uint8Array(valueBuffer);
   propertyValue[0] = 1;
   let property: ssap.Property = {
-    serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+    serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
     propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
     value: valueBuffer
   };
@@ -594,15 +621,17 @@ Initiates an MTU (Maximum Transmission Unit) negotiation request. This API uses 
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | mtu | number | Yes| MTU, in bytes. The value range is [22, 1024]. The default value is **251**.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -614,11 +643,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -656,15 +685,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[Property](#property)&gt; | Yes| Callback used to return the property from the server.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -693,15 +724,17 @@ Unsubscribes from the property change event. This API uses an asynchronous callb
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[Property](#property)&gt; | No| Callback used to return the property from the server.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -732,15 +765,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[ConnectionChangeState](#connectionchangestate)&gt; | Yes| Callback used to return the connection status reporting parameters.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -769,15 +804,17 @@ Unsubscribes from the connection status change event. This API uses an asynchron
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[ConnectionChangeState](#connectionchangestate)&gt; | No| Callback used to return the connection status reporting parameters.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -808,15 +845,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;number&gt; | Yes| Callback used to return the MTU after negotiation.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -845,15 +884,17 @@ Unsubscribes from the MTU change event. This API uses an asynchronous callback t
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;number&gt; | No| Callback used to return the MTU after negotiation.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -900,9 +941,11 @@ Adds a service to the server.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -914,55 +957,62 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100043 | Invalid UUID. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Construct a descriptor.
-let descriptorsArray: ssap.PropertyDescriptor[] = [];
-let arrayBuffer = new ArrayBuffer(8);
-let descValue = new Uint8Array(arrayBuffer);
-descValue[0] = 11;
-descValue[1] = 22;
-let descriptor: ssap.PropertyDescriptor = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+// Construct the descriptor of attribute 1.
+let descriptorsArray1: ssap.PropertyDescriptor[] = [];
+let descriptor1: ssap.PropertyDescriptor = {
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
   propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
-  value: arrayBuffer,
-  descriptorType: ssap.PropertyDescriptorType.PROPERTY,
+  value: new ArrayBuffer(2),
+  descriptorType: ssap.PropertyDescriptorType.CLIENT_PROPERTY_CONFIG,
   isWriteable: true
 };
-descriptorsArray[0] = descriptor;
+descriptorsArray1[0] = descriptor1;
+// Construct the descriptor of attribute 2.
+let descriptorsArray2: ssap.PropertyDescriptor[] = [];
+let descriptor2: ssap.PropertyDescriptor = {
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
+  propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000003421',
+  value: new ArrayBuffer(2),
+  descriptorType: ssap.PropertyDescriptorType.CLIENT_PROPERTY_CONFIG,
+  isWriteable: true
+};
+descriptorsArray2[0] = descriptor2;
 // Construct properties.
 let propertiesArray: ssap.Property[] = [];
-let arrayBufferProperty = new ArrayBuffer(8);
-let propertyValue = new Uint8Array(arrayBufferProperty);
+let valueBuffer = new ArrayBuffer(8);
+let propertyValue = new Uint8Array(valueBuffer);
 propertyValue[0] = 1;
 let property1: ssap.Property = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
   propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
-  value: arrayBufferProperty,
-  descriptors:descriptorsArray
+  value: valueBuffer,
+  descriptors: descriptorsArray1,
+  operation: ssap.Operation.READABLE | ssap.Operation.WRITE_NO_RESPONSE | ssap.Operation.NOTIFY
 };
 let property2: ssap.Property = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
   propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000003421',
-  value: arrayBufferProperty,
-  descriptors:descriptorsArray,
-  operation:12
+  value: valueBuffer,
+  descriptors: descriptorsArray2,
+  operation: ssap.Operation.WRITE_WITH_RESPONSE | ssap.Operation.NOTIFY
 };
 propertiesArray[0] = property1;
 propertiesArray[1] = property2;
 // Construct a service.
 let service: ssap.Service = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
-  properties:propertiesArray
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
+  properties: propertiesArray
 };
 let server: ssap.Server;
 try {
@@ -986,9 +1036,11 @@ Removes a service from the server.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -1000,13 +1052,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100043 | Invalid UUID. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1035,6 +1087,8 @@ Closes the server and unregisters the callback.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 **Error codes**
@@ -1043,11 +1097,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1074,16 +1128,18 @@ Notifies the client of property value updates. This API uses a promise to return
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | address | string | Yes| Client device address. The address format is **11:22:33:AA:BB:FF**.|
 | property | [Property](#property) | Yes| Property whose value changes.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -1095,41 +1151,37 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100043 | Invalid UUID in property. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // Construct a descriptor.
 let descriptorsArray: ssap.PropertyDescriptor[] = [];
-let arrayBuffer = new ArrayBuffer(8);
-let descValue = new Uint8Array(arrayBuffer);
-descValue[0] = 11;
-descValue[1] = 22;
 let descriptor: ssap.PropertyDescriptor = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
   propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
-  value: arrayBuffer,
-  descriptorType:ssap.PropertyDescriptorType.PROPERTY,
-  isWriteable:true
+  value: new ArrayBuffer(2),
+  descriptorType: ssap.PropertyDescriptorType.CLIENT_PROPERTY_CONFIG,
+  isWriteable: true
 };
 descriptorsArray[0] = descriptor;
 // Construct properties.
-let arrayBufferProperty = new ArrayBuffer(8);
-let propertyValue = new Uint8Array(arrayBufferProperty);
+let valueBuffer = new ArrayBuffer(8);
+let propertyValue = new Uint8Array(valueBuffer);
 propertyValue[0] = 123; // Value after the update
 let property: ssap.Property = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000004386',
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000004386',
   propertyUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
-  value: arrayBufferProperty,
-  descriptors:descriptorsArray
+  value: valueBuffer,
+  descriptors: descriptorsArray
 };
 let server: ssap.Server;
 try {
@@ -1150,7 +1202,7 @@ try {
 
 sendResponse(response: ServerResponse): void
 
-Responds to read or write requests from the client. After receiving a request reported by [ssap.onPropertyRead](#onpropertyread) or [ssap.onPropertyWrite](#onpropertywrite), call this API to send data to the corresponding client.
+Responds to read or write requests from the client. After receiving a request reported by [onPropertyRead](#onpropertyread) or [onPropertyWrite](#onpropertywrite), call this API to send data to the corresponding client.
 
 **Since:** 26.0.0
 
@@ -1158,9 +1210,11 @@ Responds to read or write requests from the client. After receiving a request re
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -1172,25 +1226,25 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // After receiving a read or write request, use this API to respond to the request.
-let arrayBuffer = new ArrayBuffer(8);
-let descValue = new Uint8Array(arrayBuffer);
+let valueBuffer = new ArrayBuffer(8);
+let descValue = new Uint8Array(valueBuffer);
 descValue[0] = 11;
 descValue[1] = 22;
 let resp: ssap.ServerResponse = {
   address: '00:11:22:33:AA:FF', // Address of a requester client.
   requestId: 1, // Request ID.
-  value: arrayBuffer // Response data.
+  value: valueBuffer // Reply data
 };
 let server: ssap.Server;
 try {
@@ -1215,15 +1269,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[ConnectionChangeState](#connectionchangestate)&gt; | Yes| Callback used to return the connection status reporting parameters.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1251,15 +1307,17 @@ Unsubscribes from the connection status change event. This API uses an asynchron
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[ConnectionChangeState](#connectionchangestate)&gt; | No| Callback used to return the connection status reporting parameters.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1289,15 +1347,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[PropertyReadRequest](#propertyreadrequest)&gt; | Yes| Callback used to return the property read request parameters of the client.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1325,15 +1385,17 @@ Unsubscribes from the client property read request event. This API uses an async
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[PropertyReadRequest](#propertyreadrequest)&gt; | No| Callback used to return the property read request parameters of the client.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1363,15 +1425,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[PropertyWriteRequest](#propertywriterequest)&gt; | Yes| Callback used to return the property write request parameters of the client.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1399,15 +1463,17 @@ Unsubscribes from the client property write request event. This API uses an asyn
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;[PropertyWriteRequest](#propertywriterequest)&gt; | No| Callback used to return the property write request parameters of the client.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1437,15 +1503,17 @@ The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive 
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;number&gt; | Yes| Callback used to return the MTU after negotiation.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1473,15 +1541,17 @@ Unsubscribes from the MTU change event. This API uses an asynchronous callback t
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | callback | Callback&lt;number&gt; | No| Callback used to return the MTU after negotiation.<br>If this parameter is specified, the current callback is unregistered. If this parameter is not specified, all callbacks corresponding to the event are unregistered.|
 
-**Example**
+**Example** 
 ```typescript
 import { ssap } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1507,6 +1577,8 @@ Refers the NearLink service.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -1522,6 +1594,8 @@ Represents a service property.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -1542,6 +1616,8 @@ Defines the descriptor of a property.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -1561,6 +1637,8 @@ Define a client property read request.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -1578,6 +1656,8 @@ Define a client property write request.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -1599,6 +1679,8 @@ Defines a response to a client request.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -1616,6 +1698,8 @@ Defines the connection status reporting parameters.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -1631,6 +1715,8 @@ Enumerates the property descriptor types.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -1651,6 +1737,8 @@ Enumerates the operation types supported by a property.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Value| Description|
@@ -1668,6 +1756,8 @@ Enumerates the write types supported by a property.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 

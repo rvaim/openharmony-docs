@@ -77,11 +77,11 @@ size_t RsaConvertHex(uint8_t* dest, size_t count, const char* src)
 
 struct RsaParams {
     Crypto_DataBlob nData;
-    Crypto_DataBlob eData;
-    Crypto_DataBlob dData;
+    Crypto_DataBlob pkData;
+    Crypto_DataBlob skData;
     uint8_t n[1024];
-    uint8_t e[20];
-    uint8_t d[1024];
+    uint8_t pk[20];
+    uint8_t sk[1024];
 };
 
 static void PrepareRsaParams(RsaParams *params)
@@ -92,8 +92,8 @@ static void PrepareRsaParams(RsaParams *params)
     "26e8932b65c5bd8c92049c210932b7afa7ac59c0e886ae5c1edb00d8ce2c57633db26bd6639bff73cee82be9275c402b4cf2a4"
     "388da8cf8c64eefe1c5a0f5ab8057c39fa5c0589c3e253f0960332300f94bea44877b588e1edbde97cf2360727a09b775262d"
     "7ee552b3319b9266f05a25";
-    std::string eStr = "010001";
-    std::string dStr = "6a7df2ca63ead4dda191d614b6b385e0d9056a3d6d5cfe07db1daabee022db08212d97613d3328e0267c"
+    std::string pkStr = "010001";
+    std::string skStr = "6a7df2ca63ead4dda191d614b6b385e0d9056a3d6d5cfe07db1daabee022db08212d97613d3328e0267c"
     "9dd23d787abde2afcb306aeb7dfce69246cc73f5c87fdf06030179a2114b767db1f083ff841c025d7dc00cd82435b9a90f6953"
     "69e94df23d2ce458bc3b3283ad8bba2b8fa1ba62e2dce9accff3799aae7c840016f3ba8e0048c0b6cc4339af7161003a5beb864"
     "a0164b2c1c9237b64bc87556994351b27506c33d4bcdfce0f9c491a7d6b0628c7c852be4f0a9c3132b2ed3a2c8881e9aab07e2"
@@ -101,12 +101,12 @@ static void PrepareRsaParams(RsaParams *params)
     "4f7cfce0c498147a9b1";
     
     size_t nLen = RsaConvertHex(params->n, nStr.size() / SPLIT_SIZE, nStr.c_str());
-    size_t eLen = RsaConvertHex(params->e, eStr.size() / SPLIT_SIZE, eStr.c_str());
-    size_t dLen = RsaConvertHex(params->d, dStr.size() / SPLIT_SIZE, dStr.c_str());
+    size_t pkLen = RsaConvertHex(params->pk, pkStr.size() / SPLIT_SIZE, pkStr.c_str());
+    size_t skLen = RsaConvertHex(params->sk, skStr.size() / SPLIT_SIZE, skStr.c_str());
     
     params->nData = {.data = params->n, .len = nLen};
-    params->eData = {.data = params->e, .len = eLen};
-    params->dData = {.data = params->d, .len = dLen};
+    params->pkData = {.data = params->pk, .len = pkLen};
+    params->skData = {.data = params->sk, .len = skLen};
 }
 
 static OH_Crypto_ErrCode CreateRsaKeySpec(RsaParams *params, OH_CryptoAsymKeySpec **keySpec)
@@ -116,13 +116,13 @@ static OH_Crypto_ErrCode CreateRsaKeySpec(RsaParams *params, OH_CryptoAsymKeySpe
         return ret;
     }
     
-    ret = OH_CryptoAsymKeySpec_SetParam(*keySpec, CRYPTO_RSA_E_DATABLOB, &params->eData);
+    ret = OH_CryptoAsymKeySpec_SetParam(*keySpec, CRYPTO_RSA_E_DATABLOB, &params->pkData);
     if (ret != CRYPTO_SUCCESS) {
         OH_CryptoAsymKeySpec_Destroy(*keySpec);
         return ret;
     }
     
-    ret = OH_CryptoAsymKeySpec_SetParam(*keySpec, CRYPTO_RSA_D_DATABLOB, &params->dData);
+    ret = OH_CryptoAsymKeySpec_SetParam(*keySpec, CRYPTO_RSA_D_DATABLOB, &params->skData);
     if (ret != CRYPTO_SUCCESS) {
         OH_CryptoAsymKeySpec_Destroy(*keySpec);
         return ret;

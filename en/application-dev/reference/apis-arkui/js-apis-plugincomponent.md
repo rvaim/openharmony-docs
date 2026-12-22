@@ -1,41 +1,17 @@
 # @ohos.pluginComponent (PluginComponentManager)
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @dutie123-->
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=c43314d48e5bb6db0c940e002f5fb3a101c7f656 translatedAt=2026-07-29T09:22:42.214Z pushedAt=2026-08-04T02:41:02.063Z -->
+<!-- md-trans-meta sourceCommit=aceb0ca3c7aa7982c91193c4b9999e2758e9e845 translatedAt=2026-12-21T09:48:57.634Z pushedAt=2026-12-22T07:50:39.781Z nl=1 -->
 
 The **PluginComponentManager** module provides APIs for the **PluginComponent** user to request components and data and send component templates and data.
 
 The communication process of the plug-in component is shown in the following figure.
 
-```mermaid
-sequenceDiagram
-    participant User as Component user
-    participant Provider as Component provider
-
-    rect rgb(235, 245, 255)
-        Note over User, Provider: Push communication (proactively pushed by the provider)
-        Provider->>User: push(PushParameters)
-        Note right of Provider: Carries **name**, **data**, and **extraData**
-        User->>User: Triggered by **on('push')**
-        Note left of User: Receives **template**, **data**, and **extraData**
-    end
-
-    rect rgb(255, 245, 235)
-        Note over User, Provider: Request communication (proactively requested by the user)
-        User->>Provider: request(RequestParameters)
-        Note left of User: Carries **name** and **data**
-        Provider->>Provider: Triggered by **on('request')**
-        Note right of Provider: Returns RequestEventResult (**template**, **data**, and **extraData**)
-        Provider-->>User: Returns the request result.
-        User->>User: Triggered by **request**
-        Note left of User: Receives **componentTemplate**, **data**, and **extraData**
-    end
-```
+![Plug-in component communication process](figures/plugincomponent-communication-flow.png)
 
 > **NOTE**
 >
@@ -57,7 +33,7 @@ Describes the **PluginComponent** template parameters.
 
 | Name   | Type  | Read-Only| Optional| Description                       |
 | ------- | ------ | ---- | ---- | --------------------------- |
-| source  | string | No| No| Component template name.               |
+| source  | string | No | No | Component template path.                |
 | ability | string | No| No| Bundle name of the provider ability.|
 
 ## pluginComponentManager
@@ -76,7 +52,8 @@ Stores information in the form of key-value pairs, conforming to the JSON format
 
 | Name   | Type  | Mandatory| Description                       |
 | ------- | ------ | ---- | --------------------------- |
-| [key: string] | number \| string \| boolean \| [] \| [KVObject](#kvobject) | No | Key-value pair.<br>**number**: numeric value type.<br> **string**: string value type. The value can be an empty string.<br> **boolean**: boolean value type.<br> **[]**: empty array value.<br>[KVObject](#kvobject): KVObject value type. |
+|  [key: string]  | number \| string \| boolean \| [] \| [KVObject](#kvobject)  | No   | Key-value pair.<br>**number**: numeric value type.<br> **string**: string value type. The value can be an empty string.<br> **boolean**: boolean value type.<br> **[]**: empty array value.<br>[KVObject](#kvobject): KVObject value type.            |
+
 
 ### PushParameters
 
@@ -121,7 +98,7 @@ Provides the result returned after the **pluginComponentManager.request** API is
 | ----------------- | ---------------------------------------- | ---- | ---- | ----- |
 | componentTemplate | [PluginComponentTemplate](#plugincomponenttemplate) | No| No   | Component template.|
 | data              | [KVObject](#kvobject)                    | No | No    | Component data stored in key-value pairs. The key and value types are defined by the service. |
-| extraData         | [KVObject](#kvobject)                    | No | No    | Extra data. This is an optional parameter. If not provided, it is not included in the returned result by default. |
+| extraData         | [KVObject](#kvobject)                    | No | No    | Extra data. |
 
 ### RequestEventResult
 
@@ -133,7 +110,7 @@ Provides the data type used to respond to a request event after the request list
 
 | Name      | Type                 | Read-Only| Optional | Description   |
 | --------- | --------------------- | ---- | ---- | ----- |
-| template  | string                | No | Yes    | Component template. This is an optional parameter. If not provided, it is not included in the return result by default. Set this parameter when the component template information needs to be returned; it can be omitted when the template is not required. |
+| template  | string                | No | Yes    | Component template path. This is an optional parameter. When not provided, it is not included in the return result by default. |
 | data      | [KVObject](#kvobject) | No | Yes    | Component data stored in key-value pairs, used to transfer service data when responding to a request. The key and value types are defined by the service. This is an optional parameter. If not provided, it is not included in the return result by default. |
 | extraData | [KVObject](#kvobject) | No | Yes    | Extra data passed in the request event. This is an optional parameter. If not provided, it is not included in the return result by default. |
 
@@ -171,6 +148,7 @@ const onPushListener = (source: Want, template: PluginComponentTemplate, data: p
 };
 ```
 
+
 ### OnRequestEventCallback
 
 type OnRequestEventCallback = (source: Want, name: string, data: KVObject) => RequestEventResult
@@ -207,7 +185,7 @@ const onRequestListener = (source: Want, name: string, data: pluginComponentMana
   console.info("onRequestListener name=" + name);
   console.info("onRequestListener data=" + JSON.stringify(data));
   // Build the return data for the Request event callback, specifying the component template path and carrying the request data back to the requester.
-  let returnData: Record<string, string | pluginComponentManager.KVObject> = {
+  const returnData: Record<string, string | pluginComponentManager.KVObject> = {
     "template": "ets/pages/plugin.js",
     "data": data,
   }
@@ -221,14 +199,13 @@ push(param: PushParameters , callback: AsyncCallback&lt;void&gt;): void
 
 Pushes the component and data to the component user. This API is applicable to scenarios where the provider needs to proactively notify the user to refresh the display after data is updated.
 
-Cooperation method: The user must first call [on('push', callback)](#plugincomponentmanageron) to register a push event listener before receiving the components and data pushed through this API. If the user does not register the listener, the pushed data cannot be received.
+Cooperation method: The user must first call [pluginComponentManager.on](#plugincomponentmanageron) to register a push event listener before receiving the components and data pushed through this API. If the user does not register the listener, the pushed data cannot be received.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
-
 | Name     | Type                               | Mandatory  | Description          |
 | -------- | --------------------------------- | ---- | ------------ |
 | param    | [PushParameters](#pushparameters) | Yes    | Detailed parameters for pushing the component.  |
@@ -271,11 +248,12 @@ request(param: RequestParameters, callback: AsyncCallback&lt;RequestCallbackPara
 
 Requests the component from the component provider. This API is applicable to scenarios where the user needs to obtain the provider's components and data on demand.
 
-Cooperation method: The provider must first call [on('request', callback)](#plugincomponentmanageron) to register a request event listener before receiving the request initiated by the user through this API and returning data. If the provider does not register the listener, the request cannot be responded to.
+Cooperation method: The provider must first call [pluginComponentManager.on](#plugincomponentmanageron) to register a request event listener before receiving the request initiated by the user through this API and returning data. If the provider does not register the listener, the request cannot be responded to.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
 
 **Parameters**
 
@@ -350,7 +328,7 @@ const onRequestListener = (source:Want, name:string, data:pluginComponentManager
   console.info("onRequestListener source=" + JSON.stringify(source));
   console.info("onRequestListener name=" + name);
   console.info("onRequestListener data=" + JSON.stringify(data));
-  let returnData: Record<string, string | pluginComponentManager.KVObject> = { "template": "ets/pages/plugin.js", "data": data };
+  const returnData: Record<string, string | pluginComponentManager.KVObject> = { "template": "ets/pages/plugin.js", "data": data };
   return returnData;
 }
 pluginComponentManager.on("push", onPushListener);

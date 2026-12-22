@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ab9c99cc2ed426f286dcb92f7bd1c0e8ec0cf71c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
+<!-- md-trans-meta sourceCommit=70c532d0cc717cf9149c03690ffba44034406b83 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Starting from API version 20, the camera framework supports monitoring of system pressure levels.
 

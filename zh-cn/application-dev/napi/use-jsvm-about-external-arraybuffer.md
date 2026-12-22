@@ -16,14 +16,14 @@ status: active
 
 ## 简介
 
-ArrayBuffer是JavaScript中的一种数据类型，用于表示通用的、固定长度的原始二进制数据缓冲区。提供了一种在JavaScript中有效地表示和操作原始二进制数据的方式。
+ArrayBuffer是JavaScript中的一种数据类型，用于表示通用的、固定长度的原始二进制数据缓冲区，提供了一种在JavaScript中有效地表示和操作原始二进制数据的方式。
 
-在某些场景下，如应用已有一块外部内存（如从文件映射、硬件缓冲区、或其他Native模块分配的内存），希望将其包装为JavaScript的ArrayBuffer对象，以便在JS层进行读写操作。从API版本26.0.0开始，JSVM-API提供了[OH_JSVM_CreateArrayBufferFromExternalMemory](../reference/common/capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口来满足这类场景。
+在某些场景下，如应用已有一块外部内存（如从文件映射、硬件缓冲区、或其他Native模块分配的内存），希望将其包装为JavaScript的ArrayBuffer对象，以便在JS层进行读写操作。从API版本26.0.0开始，JSVM-API提供了[OH_JSVM_CreateArrayBufferFromExternalMemory()](../reference/common/capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口来满足这类场景。
 
 ## 基本概念
 
 - **零拷贝与拷贝**：该接口**不保证零拷贝**。在某些JSVM实现或版本中，外部内存可能被拷贝到引擎内部缓冲区。输出参数`copied`显示当前是否发生了拷贝。**开发者不应依赖零拷贝行为**，因为`copied`的值可能随JSVM版本演进而发生变化。
-- **内存生命周期**：该接口接收可选的类型为[JSVM_FinalizeArrayBuffer](../reference/common/capi-jsvm-types-h.md#jsvm_finalizearraybuffer)的回调函数，回调函数中包含`bool copied`参数，指示数据是否被拷贝。当`copied`为false（零拷贝）时，ArrayBuffer直接引用外部内存，调用方**必须保证在finalizeCb被调用之前不释放该内存**（调用方可在回调函数中释放外部内存）；当`copied`为true时，调用方可在API返回后立即释放外部内存。
+- **内存生命周期**：该接口接收可选的类型为[JSVM_FinalizeArrayBuffer()](../reference/common/capi-jsvm-types-h.md#jsvm_finalizearraybuffer)的回调函数，回调函数中包含`bool copied`参数，指示数据是否被拷贝。当`copied`为false（零拷贝）时，ArrayBuffer直接引用外部内存，调用方**必须保证在finalizeCb被调用之前不释放该内存**（调用方可在回调函数中释放外部内存）；当`copied`为true时，调用方可在API返回后立即释放外部内存。
 
 ## 接口说明
 
@@ -47,7 +47,7 @@ ArrayBuffer是JavaScript中的一种数据类型，用于表示通用的、固�
 | bool* copied | 可选输出参数。为true表示数据被拷贝，为false表示零拷贝   |
 | [JSVM_Value](../reference/common/capi-jsvm-jsvm-value--8h.md) *result | 输出参数。创建的ArrayBuffer对象。 |
 
-### JSVM_FinalizeArrayBuffer回调类型
+### JSVM_FinalizeArrayBuffer()回调类型
 
 ```c
 typedef void (*JSVM_FinalizeArrayBuffer)(JSVM_Env env, void* finalizeData, void* finalizeHint, bool copied);
@@ -60,9 +60,9 @@ typedef void (*JSVM_FinalizeArrayBuffer)(JSVM_Env env, void* finalizeData, void*
 | finalizeHint  | 调用API时传入的finalizeHint指针。                                  |
 | copied        | 是否发生了拷贝。true表示引擎拷贝了数据，原始externalData内存不受引擎管理；false表示零拷贝，引擎直接引用了externalData内存。|
 
-`JSVM_FinalizeArrayBuffer`回调函数将会在关联的ArrayBuffer对象被回收时被调用，用以执行native的清理动作。使用`JSVM_FinalizeArrayBuffer`请遵循以下规则：
+`JSVM_FinalizeArrayBuffer()`回调函数将会在关联的ArrayBuffer对象被回收时被调用，用以执行native的清理动作。使用`JSVM_FinalizeArrayBuffer()`请遵循以下规则：
 
-- 由于`JSVM_FinalizeArrayBuffer`回调函数的调用时机具有不确定性（可能是GC期间，也可能是虚拟机销毁期间等），回调时JSVM环境可能已经销毁，因此`JSVM_FinalizeArrayBuffer`的`env`参数始终是NULL。
+- 由于`JSVM_FinalizeArrayBuffer()`回调函数的调用时机具有不确定性（可能是GC期间，也可能是虚拟机销毁期间等），回调时JSVM环境可能已经销毁，因此`JSVM_FinalizeArrayBuffer()`的`env`参数始终是NULL。
 
 - 回调函数仅做资源释放，不要执行复杂逻辑。回调函数中不能调用其他JSVM API。
 
@@ -77,7 +77,7 @@ typedef void (*JSVM_FinalizeArrayBuffer)(JSVM_Env env, void* finalizeData, void*
 
 ## 注意事项
 
-1. **需开启实验性宏**：在`#include "ark_runtime/jsvm.h"`和`#include "ark_runtime/jsvm_types.h"`前必须`#define JSVM_EXPERIMENTAL`，否则接口不可见。
+1. **需开启实验性宏**：必须在引入`ark_runtime/jsvm.h`或`ark_runtime/jsvm_types.h`之前`#define JSVM_EXPERIMENTAL`，否则接口及回调类型不可见（`ark_runtime/jsvm.h`已包含`ark_runtime/jsvm_types.h`，通常只需引入前者）。
 2. **不保证零拷贝**：`copied`输出参数的值取决于当前JSVM实现，可能随版本演进而变化。开发者**不应在业务逻辑中依赖零拷贝行为**，否则会产生未定义行为。
 3. **8字节对齐**：externalData必须8字节对齐，否则返回JSVM_INVALID_ARG。
 4. **利用`copied`参数管理内存**：

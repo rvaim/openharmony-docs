@@ -66,6 +66,8 @@ Allows an application to add, remove, and modify **Contacts**.
 
 **Authorization mode**: user_grant
 
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
 **Since**: 8
 
 ## ohos.permission.READ_AUDIO
@@ -1888,11 +1890,27 @@ Allows an application to access public functions.
 
 **Since**: 26.1.0
 
+## ohos.permission.MOUNT_HDCDEBUG_PATH
+
+Allows an application to mount hdc debugging paths.
+
+<!--RP133--><!--RP133End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Valid since**: 20
+
+**Changelog**: This permission is available to system applications in API versions 20 to 26.0.0, and available to normal applications since API version 26.0.1.
+
 ## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
 
 Allows an application to keep running in the background when the system is idle.
 
-<!--RP133--><!--RP133End-->
+<!--RP134--><!--RP134End-->
 
 **Permission level**: system_basic
 
@@ -1906,7 +1924,7 @@ Allows an application to keep running in the background when the system is idle.
 
 Allows an application to maintain a Bluetooth connection while running in the background.
 
-<!--RP134--><!--RP134End-->
+<!--RP135--><!--RP135End-->
 
 **Permission level**: system_basic
 

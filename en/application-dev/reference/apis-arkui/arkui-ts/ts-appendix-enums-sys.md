@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0e66af90c0c9cc1fa8bafd21199c3a732530faf8 translatedAt=2026-12-10T07:19:49.582Z pushedAt=2026-12-10T07:46:48.749Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0e66af90c0c9cc1fa8bafd21199c3a732530faf8 translatedAt=2026-12-10T07:19:49.582Z pushedAt=2026-12-11T06:35:29.762Z nl=1 -->
 
 >**NOTE**
 >

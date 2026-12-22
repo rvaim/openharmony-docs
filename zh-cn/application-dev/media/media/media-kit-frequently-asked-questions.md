@@ -12,11 +12,11 @@
 
 **问题现象**
 
-当AVPlayer播放RTSP（Real Time Streaming Protocol，实时流传输协议）视频流，并处于INITIALIZED状态时，修改播放地址并重建Surface导致画面黑屏。
+当AVPlayer播放RTSP（Real Time Streaming Protocol，实时流传输协议）视频流，并处于initialized状态时，修改播放地址并重建Surface导致画面黑屏。
 
 **可能原因**
 
-当AVPlayer已处于PLAYING状态时，切换页面不会重新进入INITIALIZED状态，页面B的surfaceId无法生效，导致视频渲染到无效Surface，出现黑屏现象。
+当AVPlayer已处于playing状态时，切换页面不会重新进入initialized状态，页面B的surfaceId无法生效，导致视频渲染到无效Surface，出现黑屏现象。
 
 **解决措施**
 

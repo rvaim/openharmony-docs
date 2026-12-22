@@ -865,13 +865,7 @@ try {
 
 // 设置电池供电场景下指定用户的电源策略，超时灭屏后自动进入睡眠，延迟时间为60000毫秒
 try {
-  let powerPolicyValue: string = JSON.stringify({
-    powerScene: 0,
-    powerPolicy: {
-      powerPolicyAction: 1,
-      delayTime: 60000
-    }
-  });
+  let powerPolicyValue: string = '{"powerScene":0,"powerPolicy":{"powerPolicyAction":1,"delayTime":60000}}';
   deviceSettings.setValueForAccount(deviceSettings.SettingsItem.POWER_POLICY_DC, accountId, powerPolicyValue);
   console.info('Succeeded in setting power policy for battery power supply scenario.');
 } catch (err) {
@@ -1279,6 +1273,71 @@ async function getQuickToggleList(): Promise<void> {
 }
 ```
 
+## deviceSettings.setScreenExtendPolicy
+
+setScreenExtendPolicy(screenId: number, extendPolicy: ExtendPolicy): void
+
+设置主屏与扩展屏之间的显示模式。调用成功后策略立即生效，设备重启后策略失效。支持扩展屏的设备需要设置扩展屏使用方式时，可调用该接口。
+
+> **说明：**
+>
+> 可调用[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9) 接口，通过[Display](../apis-arkui/js-apis-display.md#display)的sourceMode属性获取扩展屏显示模式。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| screenId | number | 是 | 屏幕ID。0表示策略应用于所有扩展屏；其他值表示指定扩展屏的ID。主屏ID不允许传入，若传入主屏ID或未连接扩展屏，返回错误码9201086。若指定屏幕不存在，返回错误码9201087。其中屏幕ID（screenId）可通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)接口获取。 |
+| extendPolicy | [ExtendPolicy](#extendpolicy) | 是 | 扩展屏的显示模式。仅支持[MIRROR](#extendpolicy)和[EXTEND](#extendpolicy)。若传入无效值，返回错误码9200012。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
+| 9201086 | Cannot set the extension policy on the main screen. |
+| 9201087 | Screen does not exist. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { deviceSettings } from '@kit.MDMKit';
+
+// 设置所有扩展屏为镜像模式
+try {
+  deviceSettings.setScreenExtendPolicy(0, deviceSettings.ExtendPolicy.MIRROR);
+  console.info('Succeeded in setting all extended screens to mirror mode.');
+} catch (err) {
+  console.error(`Failed to set extended screen policy. Code: ${err.code}, message: ${err.message}`);
+}
+
+// 设置指定扩展屏（ID为1）为扩展模式
+try {
+  deviceSettings.setScreenExtendPolicy(1, deviceSettings.ExtendPolicy.EXTEND);
+  console.info('Succeeded in setting extended screen 1 to extend mode.');
+} catch (err) {
+  console.error(`Failed to set extended screen policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## SettingsItem<sup>24+</sup>
 
 设置的策略类型。
@@ -1518,3 +1577,18 @@ async function getQuickToggleList(): Promise<void> {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | enterpriseName | string | 否 | 否 | 企业名称，其值为按语言分别配置的JSON文本。`{"default":"zh-Hans","zh-Hans":"企业","zh-Hant":"企業","en":"ExampleCorp","bo":"ExampleBo","ug":"ExampleUg"}`。<br>当前仅支持上述5种语言，default为必填字段，表示默认语言；zh-Hans表示简体中文，zh-Hant表示繁体中文，en表示英语，bo表示藏语，ug表示维吾尔语。<br>JSON文本最大长度为4096字符，设置的企业名称长度为1~30个字符。 |
+
+## ExtendPolicy
+
+扩展屏的扩展策略枚举。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 值 | 说明 |
+| ---- | ---- | ---- |
+| MIRROR | 0 | 镜像模式。扩展屏显示与主屏相同的内容。 |
+| EXTEND | 1 | 扩展模式。扩展屏作为主屏的扩展显示器工作。 |

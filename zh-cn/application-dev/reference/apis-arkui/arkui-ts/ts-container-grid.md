@@ -2,7 +2,7 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @rongShao-Z; @guozejun-->
+<!--Owner: @shengu_lancer; @guozejun-->
 <!--Designer: @guozejun-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -2499,7 +2499,7 @@ try {
   HOT_AREA_LENGTH =
     Math.round(display.getDefaultDisplaySync().densityDPI * 10 / 25.4 / display.getDefaultDisplaySync().densityPixels);
 } catch (error) {
-  console.info('Failed to get default display for HOT_AREA_LENGTH:', error);
+  console.error('Failed to get default display for HOT_AREA_LENGTH:', error);
 }
 // 滚动曲线: 贝塞尔曲线
 const SLIDE_SELECT_SPEED_CURVE = curves.cubicBezierCurve(0.33, 0, 0.67, 1);
@@ -2508,7 +2508,7 @@ let AUTO_SPEED_MAX: number = 0;
 try {
   AUTO_SPEED_MAX = Math.round(2400 / display.getDefaultDisplaySync().densityPixels);
 } catch (error) {
-  console.info('Failed to get default display for AUTO_SPEED_MAX:', error);
+  console.error('Failed to get default display for AUTO_SPEED_MAX:', error);
 }
 @Entry
 @Component
@@ -3478,6 +3478,7 @@ struct GridExample {
 
 从API版本26.0.0开始，该示例展示了Grid使用LazyForEach的[onMove](./ts-universal-attributes-drag-sorting.md#onmove)接口进行拖拽排序的效果，支持拖动到Grid边缘时触发Grid的自动滚动，同时Grid存在跨行跨列节点。
 
+<!--code_no_check-->
 ```ts
 // RectGridDataSource.ets
 export class Rects {
@@ -3546,6 +3547,7 @@ export class RectGridDataSource implements IDataSource {
 }
 ```
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import { RectGridDataSource, Rects } from './RectGridDataSource';

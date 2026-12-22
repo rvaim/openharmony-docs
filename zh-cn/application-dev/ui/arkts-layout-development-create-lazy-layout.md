@@ -54,11 +54,11 @@ ArkUI提供了[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)�
 
 3. 三种懒加载布局容器在不同父组件下的懒加载支持条件如下。
 
-   - 在List组件下，要求List组件布局方向必须是竖直方向（即[listDirection](../reference/apis-arkui/arkui-ts/ts-container-list.md#listdirection)属性设置为Axis.Vertical），在非竖直方向的List中使用懒加载布局容器会导致应用崩溃。当List设置了[lanes](../reference/apis-arkui/arkui-ts/ts-container-list.md#lanes9)、[chainAnimation](../reference/apis-arkui/arkui-ts/ts-container-list.md#chainanimation)、[scrollSnapAlign](../reference/apis-arkui/arkui-ts/ts-container-list.md#scrollsnapalign10)属性中的任意一个或多个时，懒加载布局容器的懒加载功能会失效。
+   - 在List组件下，要求List组件布局方向必须是垂直方向（即[listDirection](../reference/apis-arkui/arkui-ts/ts-container-list.md#listdirection)属性设置为Axis.Vertical），在非垂直方向的List中使用懒加载布局容器会导致应用崩溃。当List设置了[lanes](../reference/apis-arkui/arkui-ts/ts-container-list.md#lanes9)、[chainAnimation](../reference/apis-arkui/arkui-ts/ts-container-list.md#chainanimation)、[scrollSnapAlign](../reference/apis-arkui/arkui-ts/ts-container-list.md#scrollsnapalign10)属性中的任意一个或多个时，懒加载布局容器的懒加载功能会失效。
 
-   - 在Scroll组件下，要求Scroll组件布局方向必须是竖直方向（即[scrollable](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#scrollable)属性设置为ScrollDirection.Vertical），在非竖直方向的Scroll中使用懒加载布局容器会导致应用崩溃。
+   - 在Scroll组件下，要求Scroll组件布局方向必须是垂直方向（即[scrollable](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#scrollable)属性设置为ScrollDirection.Vertical），在非垂直方向的Scroll中使用懒加载布局容器会导致应用崩溃。
 
-   - 在WaterFlow组件下，要求WaterFlow组件布局方向必须是竖直方向（即[layoutDirection](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md#layoutdirection)属性设置为FlexDirection.Column），在非竖直方向的WaterFlow中使用LazyColumnLayout或LazyVWaterFlowLayout会导致应用崩溃，使用LazyVGridLayout不会导致应用崩溃，但懒加载功能会失效。当WaterFlow为多列模式或分段布局中的多列分段时，三种懒加载布局容器的懒加载功能均会失效。此外，在布局方向为FlexDirection.ColumnReverse的WaterFlow组件下使用懒加载布局容器会导致显示异常。
+   - 在WaterFlow组件下，要求WaterFlow组件布局方向必须是垂直方向（即[layoutDirection](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md#layoutdirection)属性设置为FlexDirection.Column），在非垂直方向的WaterFlow中使用LazyColumnLayout或LazyVWaterFlowLayout会导致应用崩溃，使用LazyVGridLayout不会导致应用崩溃，但懒加载功能会失效。当WaterFlow为多列模式或分段布局中的多列分段时，三种懒加载布局容器的懒加载功能均会失效。此外，在布局方向为FlexDirection.ColumnReverse的WaterFlow组件下使用懒加载布局容器会导致显示异常。
 
 ## 创建懒加载网格布局 (LazyVGridLayout)
 
@@ -193,7 +193,7 @@ LazyVWaterFlowLayout组件的columnsTemplate属性还支持设置为[ItemFillPol
 | auto-fit | `'repeat(auto-fit, 80vp)'` | 设置最小列宽，自动计算列数和实际列宽。仅支持一个有效列宽值。 |
 | auto-fill | `'repeat(auto-fill, 80vp)'` | 设置固定列宽，自动计算列数。支持一个或多个有效列宽，如`'repeat(auto-fill, 20 80px)'`。 |
 | auto-stretch | `'repeat(auto-stretch, 80vp)'` | 设置固定列宽，以[columnsGap](../reference/apis-arkui/arkui-ts/ts-container-lazyvwaterflowlayout.md#columnsgap)为最小列间距，自动计算列数和实际列间距。仅支持一个有效列宽值，不支持单位%。 |
-| 断点适配 | `ItemFillPolicy.BREAKPOINT_DEFAULT` | 根据组件宽度对应断点类型确定列数。 |
+| 断点适配 | `ItemFillPolicy.BREAKPOINT_DEFAULT` | 根据内容区宽度对应断点类型确定列数。 |
 
 ### 设置行列间距
 
@@ -368,7 +368,7 @@ List({ space: 10 }) {
 
 ## 混合布局
 
-- 直接组合多种懒加载布局容器
+- 直接组合多种懒加载布局容器。
 
 通过将多种懒加载布局容器组合在同一个可滚动父组件中使用，可以灵活实现混合布局。
 
@@ -557,7 +557,7 @@ export struct ListNestedLazyLayout {
 
 ![list-nested-lazy-layout.gif](figures/list-nested-lazy-layout.gif)
 
-- 通过LazyColumnLayout嵌套组合多种懒加载布局容器
+- 通过LazyColumnLayout嵌套组合多种懒加载布局容器。
 
 利用LazyColumnLayout的嵌套能力，可以进一步实现更复杂的混合布局。例如，在一个页面中同时包含线性列表、网格和瀑布流三种排列方式的内容区域。
 

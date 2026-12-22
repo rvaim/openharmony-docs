@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS"]
+kits: ["ArkTS Kit"]
 description: "Introduces the asynchronous concurrency capabilities of ArkTS: Promise manages asynchronous results through chained calls, and async/await simplifies asynchronous logic with synchronous-style syntax. They are suitable for scenarios such as single I/O tasks, avoiding time-consuming operations that block code execution and improving application responsiveness."
 keywords: [asynchronous concurrency, Promise, async/await, single I/O task, asynchronous programming, chained call, asynchronous function]
 doctype: guide
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f8431cb42cf0d545a37a384860003cd8449b0b43 translatedAt=2026-11-06T10:25:08.852Z pushedAt=2026-11-11T07:59:25.638Z nl=1 -->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:41:57.338Z pushedAt=2026-12-11T06:50:39.886Z nl=1 -->
 
 
 Promise and async/await are standard JS asynchronous syntax that provide asynchronous concurrency capabilities. When asynchronous code is executed, it is suspended and resumes execution after the asynchronous operation is complete, ensuring that only one piece of code is running at a time. The following are typical asynchronous concurrency usage scenarios:

@@ -272,7 +272,6 @@
 
 5. 在resources/base/profile下的main_pages.json文件中配置FunA.ets和FunB.ets页面。
    ```json
-   // src/main/resources/base/profile/main_pages.json
    {
        "src": [
          "pages/Index",
@@ -281,9 +280,8 @@
        ]
    }
    ```
-6. 资源文件如下，请开发者替换为实际使用的资源。
+6. 在src/main/resources/zh_CN/element/下的string.json文件中配置资源，请开发者替换为实际使用的资源。
    ```json5
-   // src/main/resources/zh_CN/element/string.json
    {
      "string": [
        // ...

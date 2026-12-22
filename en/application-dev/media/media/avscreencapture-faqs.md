@@ -6,7 +6,7 @@ doctype: faq
 status: active
 ---
 
-# Screen Capture FAQs
+# AVScreenCapture FAQs (C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=563177e70c5faa7f43aa0243ce6057063a58c45c translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b730fdda839147c9d9dc59d4dc84e9f128032cfd translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 ## Error Code AV_SCREEN_CAPTURE_ERR_OPERATE_NOT_PERMIT Is Reported When Starting Screen Capture
 

@@ -35,6 +35,8 @@ Ability Kit（程序框架服务）提供了应用程序开发和运行的应用
 - 提供多包机制、共享包、应用信息配置等能力，详见[应用程序包概述](../quick-start/application-package-overview.md)。
 - 提供应用快捷方式能力，详见[快捷方式](../quick-start/typical-scenario-configuration.md)。
 - 提供程序访问控制能力，详见[访问控制概述](../security/AccessToken/access-token-overview.md)。
+- 提供模块化对象能力，详见[模块化对象模型概述 (C/C++)](./modular-object-extension-overview.md)。
+- 提供开机自启动服务能力，详见[基于LaunchService的启动服务概述](./launch-service-overview.md)。
 <!--RP1-->
 <!--RP1End-->
 
@@ -48,7 +50,7 @@ Ability Kit（程序框架服务）提供了应用程序开发和运行的应用
 
 2. **支持应用组件级的跨端迁移和多端协同**
 
-   [Stage模型](ability-terminology.md#stage模型)实现了应用组件与UI解耦。
+   [Stage模型](ability-terminology.md#stage-modelstage模型)实现了应用组件与UI解耦。
    - 在跨端迁移场景下，系统在多设备的应用组件之间迁移数据/状态后，UI便可利用ArkUI的声明式特点，通过应用组件中保存的数据/状态恢复用户界面，便捷实现跨端迁移。
    - 在多端协同场景下，应用组件具备组件间通信的RPC调用能力，天然支持跨设备应用组件的交互。
 

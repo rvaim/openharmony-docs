@@ -2,10 +2,10 @@
 
 <!--Kit: Automatic Scene Configuration Kit-->
 <!--Subsystem: Customization-->
-<!--Owner: @weredust-->
-<!--Designer: @weredust-->
-<!--Tester: @weredust-->
-<!--Adviser: @weredust-->
+<!--Owner: @darren-der-->
+<!--Designer: @hjc1218-->
+<!--Tester: @JacobZhu-->
+<!--Adviser: @weredust;@wuyuling;@wang_juan-->
 
 从API version 26.0.1开始，Automatic Scene Configuration Kit（场景配置服务）为应用提供场景化的系统能力配置与管控能力，由系统在系统侧实施配置与管控，应用无需自行实现拦截逻辑，也无法绕过或自行解除限制。本Kit当前由评估管理（assessment）模块承载上述能力，面向线上考试、培训测评等需要保障过程公平的业务场景，管控全程需用户确认或可被用户感知。
 
@@ -27,10 +27,23 @@
 
 ## 约束与限制
 
-- 本Kit能力仅可在Stage模型下使用。
-- 本Kit不允许个人用户接入。
-- 支持设备：Phone | PC/2in1 | Tablet。
-- 调用本Kit能力需申请受限权限，权限信息、审批规则与模块级规格参见[评估管理开发指南](assessment-guide.md#约束与限制)。
+### 规格限制
+
+本Kit仅支持企业开发者接入，调用本Kit能力需申请受限权限，权限信息、审批规则与模块级规格参见[评估管理开发指南](assessment-guide.md#约束与限制)。
+
+### 支持的设备
+
+Phone、PC/2in1、Tablet
+
+### 支持的国家/地区
+
+请参见版本说明中[各设备支持的国家/地区](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/sdk-supported-regions)。
+
+## 模拟器限制
+
+本Kit支持模拟器。
+
+模拟器与真机存在通用差异，详情请参见[模拟器与真机的差异](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-emulator-specification)。
 
 ## 与相关Kit的关系
 
@@ -39,5 +52,5 @@
 
 ## 与开发指南的关系
 
-本文说明Automatic Scene Configuration Kit是什么、提供哪些模块与Kit级约束；[评估管理开发指南](assessment-guide.md)说明评估管理模块怎么做，含模块级约束与限制、开发流程、接口说明、示例代码、调测验证与常见问题；[Automatic Scene Configuration Kit术语](assessment-glossary.md)统一本文档集的名词定义；接口签名与错误码参见[@ohos.customization.assessment (评估管理)](../reference/apis-assessment-kit/js-apis-customization-assessment.md)与[评估管理错误码](../reference/apis-assessment-kit/errorcode-assessment.md)。
+本文说明Automatic Scene Configuration Kit是什么、提供哪些模块与Kit级约束；[评估管理开发指南](assessment-guide.md)说明评估管理模块怎么做，含模块级约束与限制、开发流程、接口说明、示例代码、调测验证与常见问题；[Automatic Scene Configuration Kit术语](assessment-glossary.md)统一本文档集的名词定义；接口签名与错误码参见[@ohos.customization.assessment (评估管理)](../reference/apis-assessment-kit/js-apis-customization-assessment.md)与[评估管理错误码](../reference/apis-assessment-kit/errorcode-automatic-scene-configuration-kit.md)。
 

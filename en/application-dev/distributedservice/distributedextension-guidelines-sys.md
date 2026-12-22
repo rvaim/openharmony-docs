@@ -5,7 +5,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=405ff88200c2ec4181f73862bbec8846cb359b2c translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
 
 ## Overview
@@ -26,7 +26,7 @@ During cross-device collaboration, when device A is running in the background an
 
 Before you get started, familiarize yourself with the following concepts:
 
-* **Distributed Message Service (DMS)**
+* **Distributed Management Service (DMS)**
 
   A framework that provides distributed component management capabilities.
 

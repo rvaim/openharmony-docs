@@ -153,7 +153,7 @@ PKCS#1标准定义了RSA密钥的格式，加密方案RSAES-OAEP和RSAES-PKCS1-v
 
 ### PKCS#5 Public-Key Cryptography Standards (PKCS) #5；公钥密码标准5
 
-PKCS#5是基于口令的加密标准，其中还定义了PKCS5填充算法，只支持8字节填充。
+PKCS#5是基于密码的加密标准，其中还定义了PKCS#5填充算法，只支持8字节填充。
 
 ### PKCS#7 Public-Key Cryptography Standards (PKCS) #7；公钥密码标准7
 

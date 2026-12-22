@@ -13,7 +13,7 @@ status: active
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75718d6d4615ed924225190540687266f813bcb8 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 You can use **MediaAssetManager** to copy a media asset to a sandbox directory. This topic walks you through on how to use **MediaAssetManager** to copy an image to the specified sandbox directory.
 
@@ -23,8 +23,10 @@ The procedure is as follows: 1. <br>Create a MediaAssetManager instance. 2.<br>S
 
 Add the dynamic library in the CMake script.
 
-```c
-target_link_libraries(sample PUBLIC libmedia_asset_manager.so)
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/RequestMediaAssetsCppSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
+target_link_libraries(entry PUBLIC libmedia_asset_manager.so)
 ```
 
 Include the [media_asset_manager_capi.h](../../reference/apis-media-library-kit/capi-media-asset-manager-capi-h.md) and [media_asset_base_capi.h](../../reference/apis-media-library-kit/capi-media-asset-base-capi-h.md) header files to use the APIs of MediaAssetManager.
@@ -52,7 +54,7 @@ For detailed API descriptions, refer to [MediaAssetManager API](../../reference/
 
 const char ERROR_REQUEST_ID[UUID_STR_MAX_LENGTH] = "00000000-0000-0000-0000-000000000000";
 
-// Callback to be invoked when the request image is ready.
+// Asset request callback.
 void OnDataPrepared(int32_t result, MediaLibrary_RequestId requestIdStruct)
 {
     printf("OnDataPrepared requestId: %s result: %d\n", requestIdStruct.requestId, result);
@@ -69,21 +71,21 @@ static napi_value RequestMediaAssets(napi_env env, napi_callback_info info)
         printf("Get MediaAssetManager failed.\n");
         // ...
     } else {
-        // Set the callback.
+        // Set the asset request callback.
         OH_MediaLibrary_OnDataPrepared callback = OnDataPrepared;
         
-        // Set the delivery mode.
+        // Set the asset request strategy.
         MediaLibrary_RequestOptions options;
         options.deliveryMode = MEDIA_LIBRARY_HIGH_QUALITY_MODE;
 
         // The URI format is: const char *srcUri = "file://media/Photo/[albumId]/[photoName].[ext]". In actual use, the URI must be obtained through the Media Library API.
-        // Preset the URI of the image with the default high quality. The URI used is an example only. You need to create or obtain the URI based on actual requirements.
+        // Set the image asset URI. The default is a high-quality image. The following URI is an example. Create or obtain the URI for your use case.
         const char *srcUri = "file://media/Photo/87/VID_1712195295_025/request_image_src.jpg";
 
-        // URI of the destination directory. The URI used is an example. You need to create or obtain the URI based on actual requirements.
+        // Provide the destination URI. The following URI is an example. Create or obtain the URI for your use case.
         const char *destUri = "file://media/Photo/9/IMG_1712195237_008/request_image_dest.jpg";
 
-        // Request the image and write it to the destination directory.
+        // Request the image asset at the destination path.
         MediaLibrary_RequestId requestIdStruct = OH_MediaAssetManager_RequestImageForPath(manager, srcUri,
             options, destUri, callback);
         if (strcmp(requestIdStruct.requestId, ERROR_REQUEST_ID) == 0) {
@@ -91,11 +93,11 @@ static napi_value RequestMediaAssets(napi_env env, napi_callback_info info)
             printf("Request image failed requestId:%s\n", requestIdStruct.requestId);
             // ...
         } else {
-            // Print the request ID if the request is successful.
+            // Print the request ID if the request succeeds.
             printf("Request image success, requestId: %s\n", requestIdStruct.requestId);
 
-            // Call CancelRequest() to cancel the request being processed.
-            // Note that OH_MediaAssetManager_CancelRequest is optional.
+            // Call CancelRequest to cancel a request that is still being processed.
+            // Calling OH_MediaAssetManager_CancelRequest is optional. Call it if you need to cancel an asset request before its callback returns.
             bool ret = OH_MediaAssetManager_CancelRequest(manager, requestIdStruct);
             // ...
         }

@@ -28,7 +28,7 @@
 
 - \@Local支持观测number、boolean、string等基本类型，Object、class等对象类型以及[Array](#装饰array类型变量)、[Set](#装饰set类型变量)、[Map](#装饰map类型变量)、[Date](#装饰date类型变量)等内置类型。
 
-- \@Local的观测能力仅限于被装饰的变量本身。当装饰简单类型时，能够观测到对变量的赋值；当装饰对象类型时，仅能观测到对对象整体的赋值；当装饰数组类型时，能观测到数组整体以及数组元素项的变化；当装饰Array、Set、Map、Date等内置类型时，可以观测到通过API调用带来的变化。详见[观察变化](#观察变化)。
+- \@Local的观测能力仅限于被装饰的变量本身。当装饰简单类型（string，number和boolean）时，能够观测到对变量的赋值；当装饰对象类型时，仅能观测到对对象整体的赋值；当装饰数组类型时，能观测到数组整体以及数组元素项的变化；当装饰Array、Set、Map、Date等内置类型时，可以观测到通过API调用带来的变化。详见[观察变化](#观察变化)。
 
 - \@Local支持null、undefined以及[联合类型](#联合类型)。
 
@@ -174,7 +174,7 @@ struct Index {
     }
     ```
 
-- 当装饰简单类型数组时，可以观察到数组整体或数组项的变化。
+- 当装饰简单类型（string，number和boolean）数组时，可以观察到数组整体或数组项的变化。
 
     <!-- @[Local_Observe_Changes_Array](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/local/LocalObserveChangesArray.ets) -->
     
@@ -276,7 +276,7 @@ struct Index {
   }
   ```
 
-- 当装饰内置类型时，可以观察到变量整体赋值及API调用带来的变化。
+- 当装饰内置类型（Array、Map、Set、Date）时，可以观察到变量整体赋值及API调用带来的变化。
 
   | 类型  | 可观察变化的API                                              |
   | ----- | ------------------------------------------------------------ |

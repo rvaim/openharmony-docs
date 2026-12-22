@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=59c43aed2026bf661a322032daecc86d61224e0f translatedAt=2026-09-01T03:30:07.808Z pushedAt=2026-09-02T06:55:20.847Z -->
+<!-- md-trans-meta sourceCommit=8418629a31099b4fbe082816aa720c5a374c0d98 translatedAt=2026-12-21T01:51:33.264Z pushedAt=2026-12-21T02:36:16.766Z nl=1 -->
 
 This module provides capabilities for application data storage, data persistence management, and UIAbility (application component that contains a UI) data storage. It also covers scenarios such as environment state, tool, and UI state synchronization, helping you simplify state management logic and improve application responsiveness and data consistency.
 
@@ -75,6 +75,17 @@ Stores key-value pair data in the application memory. If the given key already e
 | -------------------------------------- | ------------------------------------------------------------ |
 | T \| undefined | Returns data if the creation or data acquisition from AppStorageV2 is successful; returns **undefined** otherwise.|
 
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140104 | The data is not stored in AppStorageV2, and the constructor used to obtain the default value is not a valid function. |
+| 140107 | The default value type or the connected data type does not match the key. |
+| 140116 | The key is invalid; for example, the type name cannot be resolved to a valid key. |
+
 **Example**
 
 ```ts
@@ -115,6 +126,13 @@ Removes the specified key-value pair from [AppStorageV2](../../ui/state-manageme
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs](#typeconstructorwithargst)\<T\> | Yes  | Key to be removed. If a type is specified, the key to be removed is the name of that type.|
 
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140116 | The key is invalid: the actual type does not match the type or the string. |
 
 **Example**
 
@@ -180,7 +198,7 @@ Stores key-value pair data on the application disk. If the given key already exi
 >
 > 4. You are advised to use meaningful values for keys. The values can contain letters, digits, and underscores (_) and a maximum of 255 characters. Using invalid characters or empty characters will result in undefined behavior.
 >
-> 5. When associating an [\@Observed](../../ui/state-management/arkts-observed-and-objectlink.md) object, because the name property of this type is undefined, you need to specify a key or customize the name property.
+> 5. When associating an [\@Observed](../../ui/state-management/arkts-observed-and-objectlink.md) object, because the name attribute of this type is undefined, you need to specify a key or customize the name attribute.
 >
 > 6. The storage path for data is application-level. If different modules use the same key and the same encryption partition for **globalConnect**, only one copy of the data will be stored in the application.
 >
@@ -188,7 +206,7 @@ Stores key-value pair data on the application disk. If the given key already exi
 >
 > 8. Avoid using **connect** and **globalConnect** together because they have different data copy paths. If they must be used together, make sure the keys are unique to avoid application crashes.
 >
-> 9. To enable EL5 encryption, configure the **ohos.permission.PROTECT_SCREEN_LOCK_DATA** field in the **module.json** file. For details, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md).
+> 9. To enable EL5 encryption, configure the **ohos.permission.PROTECT_SCREEN_LOCK_DATA** field in the **module.json** file. For usage notes, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md).
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -205,6 +223,18 @@ Stores key-value pair data on the application disk. If the given key already exi
 |Type  |Description                |
 |----------|-----------------------------------|
 |T \| undefined    |Returns the data if creation or acquisition is successful; otherwise, returns **undefined**.   |
+
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **Example**:<br>This example is provided for you to understand the usage of **globalConnect**. You need to write your own **@Entry** component for complete usage.
 
@@ -255,7 +285,7 @@ static globalConnect\<T extends CollectionType<S\>, S extends object\>( <br>
   &nbsp;&nbsp;&nbsp;&nbsp;type: ConnectOptionsCollections\<T, S\> | ConnectOptions\<T\> <br>
 ): T | undefined
 
-Stores key-value pair data on the application disk. Supports the persistence of following collection types: [`Array`, `Map`, `Set`, `collections.Array`, `collections.Map`, and `collections.Set`](../../ui/state-management/arkts-new-persistencev2.md#types-supported-by-globalconnect). Note that when persisting data of the `Array<ClassA>` type, you need to call [`makeObserved`](#makeobserved) to make the returned object observable. Multi-level nested sets are not supported, for example, persisting `Array<Array<ClassA>>` is not supported.
+Stores key-value pair data on the application disk. It supports the persistence of [collection types](../../ui/state-management/arkts-new-persistencev2.md#collection-types-supported-by-globalconnect) (**Array**, **Map**, **Set**, **collections.Array**, **collections.Map**, and **collections.Set**) and the **Date** type. Note that when persisting data of the `Array<ClassA>` type, you need to call [makeObserved](#makeobserved) to make the returned object observable. Multiple nested collections are not supported; for example, the persistence of `Array<Array<ClassA>>` is not supported.
 
 > **NOTE**
 >
@@ -308,6 +338,18 @@ struct Page1 {
 |----------|-----------------------------------|
 |T \| undefined    |Returns the data if creation or acquisition is successful; otherwise, returns **undefined**.   |
 
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
+
 **Example**
 
 The following is the sample code for **globalConnect** to persist data of the Map type:
@@ -354,9 +396,13 @@ Persists the specified key-value pair data once.
 
 > **NOTE**
 >
-> Since changes to non-[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md) data do not trigger automatic persistence of [PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md), when non-\**@Trace** data changes and needs to be persisted, you can call this API to persist the data of the corresponding key.
+> Since data changes of non-[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md) do not trigger automatic persistence of [PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md), when non-\@Trace data changes and needs to be persisted, you can call this API to persist the data of the corresponding key.
 >
-> It is useless to manually persist the keys that are not in the **connect** state in the memory.
+> Manually persisting a key that is not in the **connect** state in the current memory is meaningless.
+>
+> If an error occurs during persistence (such as serialization failure or quota exceeded), and a callback has been registered through [notifyOnError](#notifyonerror), the error is reported through that callback. You are advised to register a callback to detect persistence failures; otherwise, persistence failures are reported by throwing an exception or outputting an error log, depending on the error type.
+>
+> When the input parameter is **null** or **undefined**, no exception is thrown; only a warning is reported, and this API does not take effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -367,6 +413,15 @@ Persists the specified key-value pair data once.
 | Name  | Type  | Mandatory| Description              |
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | Yes  | Key to be persisted. If a type is specified, the key for persistence is the name of the type.|
+
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **Example**
 
@@ -402,7 +457,7 @@ Registers a callback invoked when persistence fails.
 
 | Name  | Type  | Mandatory| Description              |
 | -------- | ------ | ---- | ---------------------- |
-| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | Yes   | Callback called when persistence fails. The callback parameters include **key** (the key that caused the error), **reason** (the type of error cause, which can be **'quota'**, **'serialization'**, or **'unknown'**), **message** (detailed error information), and **oldValue** (optional, indicating the old data returned when deserialization fails). |
+| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | Yes   | Callback invoked when persistence fails. The callback parameters include: **key** (the key where the error occurs), **reason** (the error cause type, which can be **'quota'**, **'serialization'**, or **'unknown'**), **message** (the detailed error information), and **oldValue** (the old data returned when deserialization fails, which is optional). If this API is not called (or **undefined** is passed in to unregister the callback), a persistence failure is reported to you by throwing an exception or outputting an error log based on the error type. You are advised to register the callback to detect persistence failures. |
 
 **Example**
 
@@ -426,7 +481,8 @@ Defines the parameter type for **globalConnect**.
 |type        | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst)   |No  |No  |Specified type.        |
 |key         | string   |No  |Yes  |Input key. If no value is passed in, the type name is used as the key.            |
 |defaultCreator   | [StorageDefaultCreator\<T\>](#storagedefaultcreatort)   |No  |Yes  |Default constructor. You are advised to pass this parameter. If **globalConnect** is connected to the key for the first time, an error is reported if this parameter is not passed in.|
-|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |No   |Yes    |Encryption level, ranging from EL1 to EL5 (corresponding to the value from 0 to 4). For details, see [Encryption Levels](../../application-models/application-context-stage.md#obtaining-and-modifying-encryption-levels). If no value is passed in, EL2 is used by default. Different encryption levels correspond to different encryption partitions, that is, different storage paths. If the passed encryption level value is not within the range of 0 to 4, a crash will occur during running. When the same key uses different encryption levels, the encryption level in the first **globalConnect** call is used. |
+|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |No   |Yes    |Encryption level, ranging from EL1 to EL5 (corresponding to the value from 0 to 4). For details, see [Encryption Levels](../../application-models/application-context-stage.md#obtaining-and-modifying-encryption-levels). If no value is passed in, EL2 is used by default. Different encryption levels correspond to different encryption partitions, that is, different storage paths. If the passed encryption level value is not within the range of 0 to 4, a **BusinessError** exception (140106) is thrown.<br>When the same key uses different encryption levels, the encryption level in the first **globalConnect** call is used. |
+|ignoreReadOnlyProperties      | boolean   |No   |Yes    |Whether to ignore read-only properties. When the value is **false**, an error is thrown when deserializing a class that contains read-only properties (for example, a getter function decorated by [@Computed](../../ui/state-management/arkts-new-computed.md)). When the value is **true**, read-only properties are ignored and no error is thrown. The default value is **false**.<br>**Since**: 26.1.0 <br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0. |
 
 ## ConnectOptionsCollections\<T, S\><sup>23+</sup>
 
@@ -723,8 +779,7 @@ Determines whether a data object can be observed and returns the observation res
 **Example**
 
 ``` ts
-import { UIUtils } from '@kit.ArkUI';
-import { DecoratorInfo, ElementInfo } from '@ohos.arkui.StateManagement';
+import { UIUtils, DecoratorInfo, ElementInfo } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const TAG = 'CanBeObserved';
@@ -1174,9 +1229,9 @@ Dynamically adds a listener to the state variable of state management V2. For de
 For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
 | ID| Error Message|
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|addMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|addMonitor failed because path must be string or Array of string.|
+|130002|addMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **Example**
 In the following example:
@@ -1247,9 +1302,9 @@ For details about the error codes, see [State Management Error Codes](./errorcod
 
 | ID| Error Message|
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|clearMonitor failed because path must be string or Array of string.|
+|130002|clearMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **Example**
 In the following example:
@@ -1277,7 +1332,7 @@ class ObservedClass {
 
   constructor() {
     // Add the listener callback this.onChange for the age attribute to the ObservedClass instance this.
-    UIUtils.addMonitor(this, 'age', this.onChange);
+    UIUtils.addMonitor(this, 'age', this.onChange, { isSynchronous: true });
   }
 }
 
@@ -1560,7 +1615,7 @@ struct ReusableChild {
 @ComponentV2({ 
   reusePool: 'shared', // Declare the shared global reuse pool.
   poolAccepts: [ReusableChild], // The global reuse pool accepts the child component type ReusableChild.
-  freezeWhenInactive: false // Disable the component freezing feature. This parameter must be provided when reusePools is declared. You can also enable the component freezing feature.
+  freezeWhenInactive: false // Disable the component freezing feature. This parameter must be provided when reusePool is declared. You can also enable the component freezing feature.
 })
 struct Index {
   @Local showChild: boolean = true;
@@ -1719,7 +1774,6 @@ Creates and returns an instance of the specified type T.
 import { PersistenceV2 } from '@kit.ArkUI';
 
 @ObservedV2
-  // TypeConstructorWithArgs refers to the SampleClass constructor.
 class SampleClass {
   @Trace id: number = 0;
   count: number = 1;
@@ -1731,6 +1785,7 @@ class FatherSampleClass {
 }
 
 // Persist the key-value pair with the key FatherSampleClass and the value as a new object of FatherSampleClass(), and assign it to source.
+// TypeConstructorWithArgs refers to FatherSampleClass.
 const source: FatherSampleClass | undefined = PersistenceV2.connect(FatherSampleClass, () => new FatherSampleClass());
 
 @Entry
@@ -1866,7 +1921,7 @@ struct Index {
 
 type TypeDecorator = \<T\>(type: TypeConstructor\<T\>) => PropertyDecorator
 
-Defines the attribute decorator, which is used to decorate attributes of the custom class in a nested class.
+Defines the property decorator, which is used to decorate properties of the custom class in a nested class.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2018,7 +2073,7 @@ function CustomButton(num1: MutableBinding<number>) {
   Row() {
     Button(`Custom Button: ${num1.value}`)
       .onClick(() => {
-        // MutableBinding supports mutability. You can change the value of num2.value
+        // MutableBinding supports mutability. You can change the value of num1.value
         num1.value += 1;
       })
   }
@@ -2175,7 +2230,7 @@ struct CompV2 {
 
 ## CustomComponentContext
 
-The **CustomComponentContext** class provides access to component-level services, including the reuse pool. You can obtain an instance through [UIUtils.getCustomComponentContext](#getcustomcomponentcontext).
+The `CustomComponentContext` class provides access to component-level services, including the reuse pool. You can obtain an instance through [UIUtils.getCustomComponentContext](#getcustomcomponentcontext). You must not implement or override this API on your own.
 
 **Since**: 26.0.0
 
@@ -2242,9 +2297,192 @@ struct PoolOwner {
 }
 ```
 
+### getDefaultReusePool
+
+getDefaultReusePool(): IDefaultReusePool | undefined
+
+Obtains the default reuse pool owned by this custom component. Unlike the global reuse pool returned by [getReusePool](#getreusepool), the default reuse pool is used to cache the direct child components recycled by this component, without requiring your configuration. If the component has a default reuse pool, the default reuse pool is returned. Otherwise, `undefined` is returned.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| [IDefaultReusePool](#idefaultreusepool) \| undefined | If the current component has a default reuse pool, the default reuse pool is returned. Otherwise, `undefined` is returned. |
+
+**Example**
+
+In the following example, clicking the **Recycle child** button recycles the custom component into the default reuse pool, and clicking the **Clear** button releases the components in the default reuse pool.
+
+```ts
+import { UIUtils } from '@kit.ArkUI';
+
+@ReusableV2
+@ComponentV2
+struct ReusableChild {
+  @Param label: string = '';
+  aboutToAppear() {
+    console.info(`ReusableChild [${this.label}] aboutToAppear`);
+  }
+  aboutToDisappear() {
+    console.info(`ReusableChild [${this.label}] aboutToDisappear`);
+  }
+  aboutToRecycle() {
+    console.info(`ReusableChild [${this.label}] aboutToRecycle`);
+  }
+  aboutToReuse() {
+    console.info(`ReusableChild [${this.label}] aboutToReuse`);
+  }
+
+  build() {
+    Text(`ReusableChild: ${this.label}`)
+  }
+}
+
+@Entry
+@ComponentV2
+struct Index {
+  @Local showChild: boolean = true;
+
+  clearDefaultPool() {
+    // Obtain the default reuse pool of the current component.
+    const pool = UIUtils.getCustomComponentContext(this).getDefaultReusePool();
+    if (!pool) {
+      console.info('No default reuse pool available.');
+      return;
+    }
+    // Clear all components in the default reuse pool.
+    pool.clearCache();
+    // You can also clear only the components whose reuseId is 'A'.
+    // pool.clearCache('A');
+  }
+
+  build() {
+    Column() {
+      if (this.showChild) {
+        ReusableChild({ label: 'A' })
+          .reuse({ reuseId: () => 'A' })
+      }
+      Button('Recycle child')
+        .onClick(() => {
+          // Switch the if branch to trigger child component recycling.
+          this.showChild = false;
+        })
+      Button('Clear')
+        .onClick(() => {
+          // Actively clear the reuse pool.
+          this.clearDefaultPool();
+        })
+    }
+  }
+}
+```
+
+### enableAsyncLoad
+
+enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
+
+Sets the current custom component to asynchronous loading. The component creation (instantiation) remains synchronous, while its content construction (execution of the [build](arkui-ts/ts-custom-component-lifecycle.md#build) function) is deferred by the framework to an asynchronous task, so that it no longer blocks the construction and rendering of the current frame.
+
+After a successful call, the custom component enters the asynchronous loading state managed by the component context.
+
+Before loading is complete, the registered placeholder component is displayed (the placeholder template registered through [PlaceholderRegister](./arkts-apis-placeholderregister.md), when configured and found) or no content is displayed. After loading is complete, the placeholder component is automatically replaced with the actual content, and the framework automatically triggers a rendering update.
+
+For details about the usage and restrictions, see Asynchronous Loading of Custom Components.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------- | ------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------- |
+| options | [CustomComponentAsyncLoadOptions](#customcomponentasyncloadoptions) | No | Asynchronous loading configuration. The default value `undefined` means that no placeholder component is displayed before loading is complete, and the default timeout threshold (1000 ms) is used. |
+
+**Example:**
+
+The following example calls **enableAsyncLoad** in the function decorated by **\@ComponentInit** to set the current component to asynchronous loading:
+
+```ts
+import { UIUtils, ComponentInit } from '@kit.ArkUI';
+
+@ComponentV2
+struct HeavyComponent {
+  @ComponentInit
+  init() {
+    // Call during component construction to enter asynchronous loading (timeout defaults to 1000 ms; no placeholder is displayed before loading completes).
+    UIUtils.getCustomComponentContext(this).enableAsyncLoad();
+  }
+
+  build() {
+    Text('Actual content')
+  }
+}
+```
+
+## CustomComponentAsyncLoadOptions
+
+Describes the configuration options for asynchronous loading of a custom component, which are used as the input parameters of [enableAsyncLoad](#enableasyncload).
+
+### Attributes
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name        | Type                                                                         | Read-Only | Optional | Description |
+| ----------- | ---------------------------------------------------------------------------- | ---- | ---- | ---- |
+| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | No   | Yes   | Placeholder component displayed during asynchronous loading. **id** points to the template registered through [getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister), and **size** indicates a layout suggestion of the [SizeOptions](arkui-ts/ts-types.md#sizeoptions) type. If configured, this size participates in measurement as the ideal size of the placeholder root node: numeric values are in vp, strings with a unit retain their unit, and the Resource type is treated as not set. If **size** is not configured, or if one of its dimensions is not set or is invalid, the placeholder component is laid out according to the settings of the placeholder template itself.<br/>If **placeholder** is not configured, or if its **id** is empty or not registered, no placeholder component is displayed before asynchronous loading completes.<br/>Default value: **undefined** |
+| timeout     | number                                                                       | No   | Yes   | Timeout threshold for asynchronous loading, in ms, counted from when asynchronous loading takes effect.<br/>The value can be any number: **NaN** is handled as the default value, positive/negative infinity is handled as a negative value, and a positive decimal is rounded up to a whole millisecond. If the component is not loaded within this threshold, the framework forcibly loads the component in a subsequent frame, and the number of components forcibly loaded in a single frame does not exceed the system-defined upper limit. A value of **0** means no waiting: the component is forcibly loaded in a subsequent frame. A negative value (including positive/negative infinity) means never timing out: the component keeps waiting until asynchronous loading completes.<br/>Default value: **1000** |
+
+**Example**
+
+The following example configures the placeholder component and the timeout threshold. The placeholder template is registered in the same way as the scrolling placeholder registration. For details, see [\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md).
+
+```ts
+import { UIUtils, ComponentInit } from '@kit.ArkUI';
+
+@ComponentV2
+struct HeavyComponent {
+  @ComponentInit
+  init() {
+    UIUtils.getCustomComponentContext(this).enableAsyncLoad({
+      placeholder: {
+        // id points to the placeholder template registered through PlaceholderRegister.
+        id: 'heavyPlaceholder',
+        // Suggested placeholder size, in vp.
+        size: { height: 120 }
+      },
+      // If loading is not completed within 3 seconds, the framework forces loading in subsequent frames.
+      timeout: 3000
+    });
+  }
+
+  build() {
+    Text('Actual content')
+  }
+}
+```
+
 ## IReusePool
 
-Provides the features related to the global reuse pool of a custom component, including querying the current count and upper limit of recycled components and pre-rendering reusable components into the reuse pool. It is suitable for scenarios where you need to manually manage and optimize component reuse efficiency.
+The `IReusePool` API provides features related to the global reuse pool on custom components, including querying the current number and upper limit of recycled components and pre-rendering reusable components into the reuse pool. It is suitable for scenarios where you need to manually manage and optimize component reuse efficiency. You can obtain an instance through [CustomComponentContext.getReusePool](#getreusepool). You must not implement or override this API on your own.
 
 **Since**: 26.0.0
 
@@ -2465,6 +2703,113 @@ struct CompA {
 }
 ```
 
+## IDefaultReusePool
+
+Provides features related to the default reuse pool on custom components, including clearing components in the reuse pool. You can obtain the instance through [CustomComponentContext.getDefaultReusePool](#getdefaultreusepool), but must not implement or override this API on your own.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+### clearCache
+
+clearCache(reuseId?: string): void
+
+Clears components from the reuse pool. If `reuseId` is specified, only the reusable custom components corresponding to the `reuseId` are cleared; if it is not specified, all components in the reuse pool are cleared.
+
+> **NOTE**
+>
+> 1. Components that have been taken out of the reuse pool and are currently being reused are not affected.
+> 2. If a nonexistent or empty-string `reuseId` is passed in, this call has no effect.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------ | ---- | -------- |
+| reuseId | string | No | Reuse ID of the reusable custom component in the reuse pool to be cleared.<br>Default value: **undefined**, which means all components in the reuse pool are cleared. |
+
+**Example**
+
+In the following example, clicking the **Recycle A** button or the **Recycle B** button recycles the custom components into the default reuse pool, clicking the **Clear All** button releases all components in the default reuse pool, and clicking the **Clear A** button releases the components whose reuseId is A in the default reuse pool.
+
+```ts
+import { UIUtils } from '@kit.ArkUI';
+
+@ReusableV2
+@ComponentV2
+struct ReusableChild {
+  @Param label: string = '';
+  aboutToAppear() {
+    console.info(`ReusableChild [${this.label}] aboutToAppear`);
+  }
+  aboutToDisappear() {
+    console.info(`ReusableChild [${this.label}] aboutToDisappear`);
+  }
+  aboutToRecycle() {
+    console.info(`ReusableChild [${this.label}] aboutToRecycle`);
+  }
+  aboutToReuse() {
+    console.info(`ReusableChild [${this.label}] aboutToReuse`);
+  }
+
+  build() {
+    Text(`ReusableChild: ${this.label}`)
+  }
+}
+
+@Entry
+@ComponentV2
+struct Index {
+  @Local showA: boolean = true;
+  @Local showB: boolean = true;
+
+  build() {
+    Column() {
+      if (this.showA) {
+        ReusableChild({ label: 'A' })
+          .reuse({ reuseId: () => 'A' })
+      }
+      if (this.showB) {
+        ReusableChild({ label: 'B' })
+          .reuse({ reuseId: () => 'B' })
+      }
+      Button('Recycle A')
+        .onClick(() => {
+          // Switch the if branch to trigger child component recycling.
+          this.showA = false;
+        })
+      Button('Recycle B')
+        .onClick(() => {
+          // Switch the if branch to trigger child component recycling.
+          this.showB = false;
+        })
+      Button('Clear All')
+        .onClick(() => {
+          // Clear all components in the default reuse pool.
+          UIUtils.getCustomComponentContext(this).getDefaultReusePool()?.clearCache();
+        })
+      Button('Clear A')
+        .onClick(() => {
+          // Clear only the components whose reuseId is 'A'.
+          UIUtils.getCustomComponentContext(this).getDefaultReusePool()?.clearCache('A');
+        })
+    }
+  }
+}
+```
+
 ## IReusableInfo
 
 The **IReusableInfo** API provides information about the current number and maximum number of reusable components managed by the reuse pool.
@@ -2577,3 +2922,289 @@ Function for initializing the reusable custom component.
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Model restriction**: This API can be used only in the stage model.
+
+## RecoverableStorage
+
+Provides the capability to automatically save and restore the declared state variables when an application is terminated by resource control or exits abnormally. After a variable is declared through [connect](#connect-1), its value is automatically saved at the save timing of the system recovery link and automatically restored upon the next recovery restart. For details about the UI usage, see [RecoverableStorage: Recoverable UI State Storage](../../ui/state-management/arkts-new-recoverablestorage.md).
+
+>**NOTE**
+>
+>Recoverable scenarios include:
+>
+>- Resource control termination (for example, low memory): restores the value saved when the application goes to the background. The prerequisite is that the application has called [setRestoreEnabled](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)(true) to enable the recovery capability.
+>
+>- **JS_ERROR** and **APP_FREEZE** abnormal exit: the value at the moment the exception occurs is saved and restored after the system automatically restarts. The prerequisites are that the application has called [enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery) in  **onCreate** of **AbilityStage** (the default parameters meet the requirements), called [restoreWindowStage](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage) in **onCreate** of **UIAbility**, set `recoverable` to **true** for the UIAbility in the [abilities](../../quick-start/module-configuration-file.md#abilities) tag of **module.json5**, and not registered an error observer.
+>
+>Only the startup initiated by the system with recovery and restart parameters performs recovery. A manual startup of the application by the user is always a cold start, and [connect](#connect-1) returns the default value.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+### connect
+
+static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object\>( <br>
+&nbsp;&nbsp;&nbsp;&nbsp;params:&nbsp;RecoverableConnectOptions\<T,&nbsp;S\> <br>
+):&nbsp;T
+
+Declares a recoverable state variable. If the variable already exists (in memory or in a snapshot), the stored value is returned; otherwise, the default value is constructed through [defaultCreator](#recoverableconnectoptionst-s) and returned.
+
+> **NOTE**
+>
+>1. Only object types are supported, and primitive types are not. Passing a primitive type such as number, string, or boolean throws an error code.
+>
+>2. When the same key of the same instance is connected repeatedly with the same type, the existing reference is returned; when the type does not match, an error code is thrown.
+>
+>3. During recovery and restart, the recovered value takes precedence over the default value; when recovery fails, the default value constructed through [defaultCreator](#recoverableconnectoptionst-s) is returned, and the error is reported through `notifyOnError`.
+>
+>4. The typical usage is to modify the attributes of the connected object (for example, `this.draft.text = 'new text'`). Conversely, reassigning the variable as a whole (for example, `this.draft = new Draft()`) invalidates the stored reference, and subsequent modifications are not tracked.
+>
+>5. Variables are isolated by the window-level instance ID obtained from the component input parameter, and variables belonging to different window instances do not affect each other.
+>
+>6. The maximum serialized data size that a single instance can store is 150 KB, and the recommended total data size does not exceed 100 KB. Data exceeding the limit is not saved, and the error is reported through `notifyOnError`.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+|--------|------| ---- | ---------------------- |
+| params | [RecoverableConnectOptions\<T, S\>](#recoverableconnectoptionst-s) | Yes | Connection options, used to configure the component instance (**component**), variable type (**type**), and default value constructor (**defaultCreator**) of the connection. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ------------------------------------------------------------ |
+| T | Recovered value or default value returned when the connection succeeds. |
+
+**Error code:**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 140124 | Unsupported type or parameters. |
+
+**Example:**
+
+```ts
+import { RecoverableStorage } from '@kit.ArkUI';
+
+// Type of the recoverable state variable.
+class Draft {
+  public text: string = '';
+  constructor(text: string = '') {
+    this.text = text;
+  }
+}
+
+@Entry
+@Component
+struct DraftPage {
+  // Connect the recoverable state variable.
+  @State draft: Draft = RecoverableStorage.connect({
+    component: this,   // Pass in the current component instance.
+    type: Draft,
+    defaultCreator: (): Draft => new Draft('')
+  });
+
+  build() {
+    Column() {
+      TextInput({ text: this.draft.text })
+        .onChange((v: string) => { this.draft.text = v; })
+    }
+  }
+}
+```
+
+### keys
+
+static&nbsp;keys(component:&nbsp;BaseCustomComponent):&nbsp;Array\<string\>
+
+Obtains the keys of all recoverable state variables registered by a specified component instance. Instances are distinguished by the window-level instance ID (the unique identifier of each window instance).
+
+> **NOTE**
+>
+> The order of keys in the returned array is unrelated to the registration order.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+|--------|------| ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | Yes | Custom component instance. When used in a custom component, pass **this** directly. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ------------------------------------------------------------ |
+| Array\<string\> | All keys registered for the current instance. An empty array is returned when no variable is registered. |
+
+**Example**
+
+```ts
+import { RecoverableStorage } from '@kit.ArkUI';
+
+// Type of the recoverable state variable.
+class Draft {
+  public text: string = '';
+}
+
+@Entry
+@Component
+struct MyPage {
+  // Connect the recoverable state variable.
+  @State draft: Draft = RecoverableStorage.connect({
+    component: this,   // Pass in the current component instance.
+    type: Draft,
+    defaultCreator: (): Draft => new Draft()
+  });
+  @State keys: string[] = [];   // Save the query result.
+
+  build() {
+    Column() {
+      // Query all keys registered for the current instance.
+      Button('keys').onClick(() => {
+        this.keys = RecoverableStorage.keys(this);
+      })
+      Text(this.keys.join(','))
+    }
+  }
+}
+```
+
+### remove
+
+static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs\<T\>):&nbsp;void
+
+Removes the recoverable state variable of the specified key in the specified component instance. Instances are distinguished by the window-level instance ID. After removal, the variable is no longer saved or restored, and the default value is returned when the key is connected again through [connect](#connect-1).
+
+>**NOTE**
+>
+>A warning is generated when removing a key that does not exist.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+|--------|------| ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | Yes | Custom component instance. When used in a custom component, pass **this** directly. |
+| keyOrType | string&nbsp;\|&nbsp;[TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | Yes | Key for removal. If a type is passed, the variable whose key is the type name is removed. |
+
+**Example**
+
+```ts
+import { RecoverableStorage } from '@kit.ArkUI';
+
+// Type of the recoverable state variable.
+class Draft {
+  public text: string = '';
+}
+
+@Entry
+@Component
+struct MyPage {
+  // Connect the recoverable state variable. If no key is specified, the type name is used as the key.
+  @State draft: Draft = RecoverableStorage.connect({
+    component: this,   // Pass in the current component instance.
+    type: Draft,
+    defaultCreator: (): Draft => new Draft()
+  });
+
+  build() {
+    Column() {
+      // Remove the recoverable state variable by key, where the key is the type name Draft.
+      Button('remove by key').onClick(() => {
+        RecoverableStorage.remove(this, 'Draft');
+      })
+      // Remove the recoverable state variable by type, which is equivalent to removing the variable whose key is the type name Draft.
+      Button('remove by type').onClick(() => {
+        RecoverableStorage.remove(this, Draft);
+      })
+    }
+  }
+}
+```
+
+## RecoverableConnectOptions\<T, S\>
+
+Defines the connection options of [RecoverableStorage.connect](#connect-1), which are used to specify the component instance (**component**), variable type (**type**), and default constructor (**defaultCreator**) for connection, with optional configuration of the key, container element constructor, and error callback.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+|--------|------| ---- | ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | No | No | Custom component instance. When used in a custom component, pass **this** directly. |
+| type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | No | No | Type of the recoverable state variable.<br>Only object types are supported. |
+| key | string | No | Yes | Key of the recoverable state variable.<br>If not specified, the type name is used as the key. |
+| defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | No | No | Default constructor.<br>It is used on the first connection and as a fallback when recovery fails. |
+| defaultSubCreator | StorageDefaultCreator\<S\> | No | Yes | Container element constructor, used to reconstruct nested objects in a container during recovery.<br>It is effective only for the top level of container types (**Array**/**Map**/**Set**). |
+| notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | No | Yes | Callback invoked when a serialization/deserialization error occurs, used to obtain the cause and the affected key when saving/recovery fails.<br>If not specified, errors are handled internally and do not cause the application to crash. |
+
+## RecoverableStorageError
+
+Defines the error information reported by [RecoverableStorage](#recoverablestorage) through the **notifyOnError** callback, including the error reason (**reason**), the list of affected keys (**keys**), and additional information (**message**), to help locate the cause of a save or recovery failure.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+|--------|------| ---- | ---- | ---------------------- |
+| reason | 'serialization' \| 'deserialization' | No | No | Error reason. **'serialization'** indicates a saving failure (for example, the data exceeds the upper limit or contains unsupported data), and **'deserialization'** indicates a recovery failure (for example, data corruption or type mismatch). Errors at the connect entry (unsupported type or invalid parameter) are thrown directly and are not reported through this callback. |
+| keys | Array\<string\> | No | No | List of keys of the recoverable state variables affected by the saving or recovery failure. |
+| message | string | No | No | Additional information about the error. |
+
+## NotifyOnErrorCallback
+
+type&nbsp;NotifyOnErrorCallback&nbsp;=&nbsp;(error:&nbsp;RecoverableStorageError)&nbsp;=>&nbsp;void
+
+Defines the callback type used to report serialization/deserialization errors of [RecoverableStorage](#recoverablestorage). It is set in the connection options (**notifyOnError**). The callback is executed on the UI thread and must not throw exceptions.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+|--------|------| ---- | ---------------------- |
+| error | [RecoverableStorageError](#recoverablestorageerror) | Yes | Error message. |

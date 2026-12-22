@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a08d450b4f575e3d4749ddeef9dd32275ec0a19e translatedAt=2026-08-26T04:44:21.363Z pushedAt=2026-08-28T08:39:20.507Z -->
+<!-- md-trans-meta sourceCommit=3a89f2f3b375d2223d7eaac9349e6b1624c63034 translatedAt=2026-12-11T06:54:38.897Z nl=2 -->
 
 You can create an ArkTS widget package in three ways. Choose a method based on the target API version.
 
