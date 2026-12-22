@@ -169,11 +169,7 @@ OH_AudioStreamBuilder_Destroy(builder);
 
    ``` C++
    OH_AudioCapturer* audioCapturer;
-   OH_AudioStream_Result result = OH_AudioStreamBuilder_GenerateCapturer(builder, &audioCapturer);
-   if (result != AUDIOSTREAM_SUCCESS) {
-       // 创建失败，排查构造器与录制参数，并确认已获得麦克风权限。
-       return;
-   }
+   OH_AudioStreamBuilder_GenerateCapturer(builder, &audioCapturer);
    ```
 
 5. 使用音频流。
