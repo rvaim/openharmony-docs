@@ -48,7 +48,7 @@ DataShareResultSet实例被关闭后，继续使用该实例调用getRow、getRo
 
 **处理步骤**
 
-重新通过[query](js-apis-data-dataShare.md#query)接口获取DataShareResultSet实例，再进行使用。
+重新通过query接口获取DataShareResultSet实例，再进行使用。
 
 ## 15600002 结果集为空或行索引越界
 
