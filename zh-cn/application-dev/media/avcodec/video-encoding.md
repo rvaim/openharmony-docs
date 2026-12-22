@@ -1193,13 +1193,13 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
 ## 注意事项
 
-1. Buffer模式不支持10bit的图像数据。
-2. 由于硬件编码器资源有限，每个编码器在使用完毕后都必须调用OH_VideoEncoder_Destroy()接口销毁实例，并释放资源。
-3. Flush，Reset，Stop，Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
-4. 一旦调用Flush，Reset，Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
-5. 在Buffer模式下，开发者通过输入回调函数OH_AVCodecOnNeedInputBuffer()获取到OH_AVBuffer的指针实例后，必须调用OH_VideoEncoder_PushInputBuffer()接口来通知系统该实例已被使用完毕。确保系统能够将该实例里面的数据进行编码。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取到OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
+- Buffer模式不支持10bit的图像数据。
+- 由于硬件编码器资源有限，每个编码器在使用完毕后都必须调用OH_VideoEncoder_Destroy()接口销毁实例，并释放资源。
+- Flush，Reset，Stop，Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
+- 一旦调用Flush，Reset，Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
+- 在Buffer模式下，开发者通过输入回调函数OH_AVCodecOnNeedInputBuffer()获取到OH_AVBuffer的指针实例后，必须调用OH_VideoEncoder_PushInputBuffer()接口来通知系统该实例已被使用完毕。确保系统能够将该实例里面的数据进行编码。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取到OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP14--><!--RP14End-->
-7. 编码输入图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-8。
+- 编码输入图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-8。
 
 ## 视频编码支持的能力
 

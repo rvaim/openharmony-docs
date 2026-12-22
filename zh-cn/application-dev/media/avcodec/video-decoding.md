@@ -1467,15 +1467,15 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 
 ## 注意事项
 
-1. 解码器执行Flush/Reset/Stop操作之后，再次调用OH_VideoDecoder_Start()接口重新开始解码时，必须重新向解码器发送SPS/PPS码流参数集。具体示例请参考[Surface模式](#surface模式)中的“步骤-14. 调用OH_VideoDecoder_Flush()刷新解码器”。
-2. Flush、Reset、Stop、Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
-3. 由于硬件解码器资源有限，每个解码器在使用完毕后都必须调用OH_VideoDecoder_Destroy()接口销毁实例，释放资源。
-4. 视频解码输入码流仅支持AnnexB格式，且同一帧的多个slice需一次送入解码器。
-5. 一旦调用Flush、Reset、Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
-6. DRM解密能力在Surface模式下既支持非安全视频通路，也支持安全视频通路。在Buffer模式下仅支持非安全视频通路。
-7. 在Buffer模式下，开发者通过输出回调函数OH_AVCodecOnNewOutputBuffer()获取到OH_AVBuffer后，必须调用OH_VideoDecoder_FreeOutputBuffer()接口释放，确保系统能够将后续解码的数据写入到相应的位置。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
+- 解码器执行Flush/Reset/Stop操作之后，再次调用OH_VideoDecoder_Start()接口重新开始解码时，必须重新向解码器发送SPS/PPS码流参数集。具体示例请参考[Surface模式](#surface模式)中的“步骤-14. 调用OH_VideoDecoder_Flush()刷新解码器”。
+- Flush、Reset、Stop、Destroy接口需在非回调线程中调用。接口执行时会阻塞等待所有已触发的回调执行完毕，再将执行结果返回给开发者。
+- 由于硬件解码器资源有限，每个解码器在使用完毕后都必须调用OH_VideoDecoder_Destroy()接口销毁实例，释放资源。
+- 视频解码输入码流仅支持AnnexB格式，且同一帧的多个slice需一次送入解码器。
+- 一旦调用Flush、Reset、Stop接口，会触发系统回收OH_AVBuffer，开发者不可对之前回调函数获取到的OH_AVBuffer继续进行操作。
+- DRM解密能力在Surface模式下既支持非安全视频通路，也支持安全视频通路。在Buffer模式下仅支持非安全视频通路。
+- 在Buffer模式下，开发者通过输出回调函数OH_AVCodecOnNewOutputBuffer()获取到OH_AVBuffer后，必须调用OH_VideoDecoder_FreeOutputBuffer()接口释放，确保系统能够将后续解码的数据写入到相应的位置。如果开发者通过调用OH_AVBuffer_GetNativeBuffer()接口获取OH_NativeBuffer指针实例，并且该实例的生命周期超过了当前的OH_AVBuffer指针实例，那么开发者需手动拷贝数据，并自行管理新生成的OH_NativeBuffer实例的生命周期，确保其正确使用和释放。
 <!--RP6--><!--RP6End-->
-9. 解码输出图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-12。
+- 解码输出图像必须按跨距对齐规则读取处理，否则容易出现画面花屏，详细处理步骤参考[Buffer模式](#buffer模式)步骤-12。
 <!--RP5--><!--RP5End-->
 
 ## 视频解码支持的能力
