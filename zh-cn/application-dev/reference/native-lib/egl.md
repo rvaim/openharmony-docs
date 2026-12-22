@@ -142,9 +142,9 @@ OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 
 从API version 12开始，支持使用EGL扩展接口eglPresentationTimeANDROID()设置帧的UI时间戳，单位为纳秒。
 
-要为当前帧设置时间戳，请在申请该帧的缓冲区之前调用eglPresentationTimeANDROID()。例如，在本帧首次调用eglQuerySurface()、glClear()或以glDraw开头的绘制接口（如glDrawArrays()）之前设置时间戳。缓冲区申请成功后再设置时间戳，不会改变该缓冲区的时间戳。
+在OpenHarmony中，该接口通过[OH_NativeWindow_NativeWindowHandleOpt()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)的[SET_UI_TIMESTAMP](../apis-arkgraphics2d/capi-external-window-h.md#nativewindowoperation)操作设置本地窗口的UI时间戳。时间戳先记录在本地窗口上，在通过[OH_NativeWindow_NativeWindowRequestBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowrequestbuffer)申请本帧缓冲区时固化到该缓冲区中，随后通过[OH_NativeWindow_NativeWindowFlushBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowflushbuffer)随缓冲区一并提交。
 
-eglPresentationTimeANDROID()通过[OH_NativeWindow_NativeWindowHandleOpt()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)的[SET_UI_TIMESTAMP](../apis-arkgraphics2d/capi-external-window-h.md#nativewindowoperation)操作将时间戳记录在本地窗口上。调用[OH_NativeWindow_NativeWindowRequestBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowrequestbuffer)申请缓冲区时，系统将本地窗口当前的时间戳写入该缓冲区。调用[OH_NativeWindow_NativeWindowFlushBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowflushbuffer)提交缓冲区时，系统一并提交该时间戳。
+因此，**必须在申请本帧缓冲区之前调用eglPresentationTimeANDROID()**，即在本帧首次调用eglQuerySurface()、glClear()或任意以glDraw开头的绘制接口之前调用。否则，设置的时间戳不会作用于本帧，最早从下一帧申请的缓冲区开始生效。
 
 ## 支持的接口说明
 
