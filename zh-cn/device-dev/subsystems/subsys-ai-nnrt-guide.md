@@ -406,7 +406,7 @@ rm -rf ./out
 2. 将测试用例push到RK3568设备的```/data/local/tmp/```目录下。
     ```shell
     # 将测试用例可执行文件推送到设备上，HatsHdfNnrtFunctionTest是测试用例可执行文件。
-    hdc_std file send out/rk3568/suites/hats/testcases/HartsHdfNnrtFunctionTest /data/local/tmp/
+    hdc_std file send out/rk3568/suites/hats/testcases/HatsHdfNnrtFunctionTest /data/local/tmp/
 
     # 给测试用例可执行文件加上权限。
     hdc_std shell "chmod +x /data/local/tmp/HatsHdfNnrtFunctionTest"
@@ -430,7 +430,7 @@ rm -rf ./out
 ### 开发实例
 完整Demo代码可以参考[社区实现](https://gitcode.com/openharmony/ai_neural_network_runtime/tree/master/example/drivers)。
 
-1. 进入OpenHarmony源码根目录，在```drivers/peripheral```路径下创建```nnrt```目录，拷贝NNRt源码路径```foundation/ai/neural_network_runtime```下的```example/driver/nnrt/v2_0```目录到```drivers/peripheral/nnrt```路径下。
+1. 进入OpenHarmony源码根目录，在```drivers/peripheral```路径下创建```nnrt```目录，拷贝NNRt源码路径```foundation/ai/neural_network_runtime```下的```example/drivers/nnrt/v2_0```目录到```drivers/peripheral/nnrt```路径下。
     ```shell
     cp -r example/drivers/nnrt/v2_0 drivers/peripheral/nnrt
     ```
