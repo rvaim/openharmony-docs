@@ -24,51 +24,10 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 
 | 接口名 | 描述 |
 | ------ | ---- |
-| declarePageInfo(info: [OnscreenPageInfo](#onscreenpageinfo)): Promise\<string\>; | 声明当前直播页面的信息，返回系统生成的页面信息唯一标识key。 |
-| updatePageInfo(infoList: [OnscreenPageInfoEntry](#onscreenpageinfoentry)[]): Promise\<void\>; | 更新已声明直播页面的信息。 |
+| declarePageInfo(info: OnscreenPageInfo): Promise\<string\>; | 声明当前直播页面的信息，返回系统生成的页面信息唯一标识key。 |
+| updatePageInfo(infoList: OnscreenPageInfoEntry[]): Promise\<void\>; | 更新已声明直播页面的信息。 |
 
-### 参数说明
-
-**OnscreenPageInfo**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| ------ | ---- | ---- | ---- |
-| appName | string | 是 | 应用名称。 |
-| bundleName | string | 是 | 应用Bundle名称，必须为调用方自身应用的包名。 |
-| items | [OnscreenPageItem](#onscreenpageitem)[] | 是 | 数据项信息，至少包含1个直播数据项，上限50个。 |
-| miniProgramId | string | 否 | 小程序ID，例如微信或支付宝的ID。未设置表示非小程序页面。 |
-| miniProgramName | string | 否 | 第三方小程序名称。未设置表示非小程序页面。 |
-| sessionId | number | 是 | 应用会话ID，为long类型整数。 |
-
-**OnscreenPageItem**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| ------ | ---- | ---- | ---- |
-| itemInfo | [OnscreenPageItemInfo](#onscreenpageiteminfo) | 是 | 数据项信息。 |
-
-**OnscreenPageItemInfo**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| ------ | ---- | ---- | ---- |
-| itemName | [OnscreenPageItemName](#onscreenpageitemname) | 是 | 数据项名称，当前仅支持LIVE。 |
-| itemType | [OnscreenPageItemType](#onscreenpageitemtype) | 是 | 数据项类型，当前仅支持ONSCREEN_SCENARIO。 |
-| liveStatus | [OnscreenLiveStatus](#onscreenlivestatus) | 是 | 直播状态。 |
-
-**OnscreenLiveStatus**
-
-| 值 | 说明 |
-| ---- | ---- |
-| 0 | 开始直播（START）。 |
-| 1 | 结束直播（STOP）。 |
-| 2 | 暂停直播（PAUSE）。 |
-| 3 | 恢复直播（RESUME）。 |
-
-**OnscreenPageInfoEntry**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| ------ | ---- | ---- | ---- |
-| key | string | 是 | declarePageInfo返回的页面信息唯一标识key。 |
-| info | [OnscreenPageInfo](#onscreenpageinfo) | 是 | 页面信息。 |
+具体API说明详见[@ohos.multimodalAwareness.onScreen (屏上感知)](../../reference/apis-multimodalawareness-kit/js-apis-awareness-onScreen.md)。
 
 ### 约束与限制
 
@@ -83,6 +42,8 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 
 1. 导入模块。
 
+   <!-- @[onscreen_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
+
    ``` TypeScript
    import { onScreen } from '@kit.MultimodalAwarenessKit';
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -91,6 +52,8 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 2. 声明直播页面信息。
 
    开始直播时调用declarePageInfo，保存返回的页面信息唯一标识key，供后续更新页面信息使用。
+
+   <!-- @[onscreen_declare_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
 
    ``` TypeScript
    const info: onScreen.OnscreenPageInfo = {
@@ -122,6 +85,8 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 3. 更新直播页面信息。
 
    直播状态变化时，使用declarePageInfo返回的key，调用updatePageInfo更新页面信息。
+
+   <!-- @[onscreen_update_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
 
    ``` TypeScript
    // key为declarePageInfo成功返回的页面信息唯一标识key
