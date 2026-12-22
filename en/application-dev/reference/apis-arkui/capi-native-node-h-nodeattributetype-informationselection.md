@@ -6,7 +6,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=99d5d62217fd41ea373fb23731dda68d62ff2608 translatedAt=2026-11-18T08:48:18.686Z pushedAt=2026-11-19T02:30:34.357Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8101f18a7197c4713c906ad32bb0dfa9b8e71d9a translatedAt=2026-12-21T09:42:54.279Z pushedAt=2026-12-22T06:08:50.900Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -41,7 +41,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to display the lunar calendar. The default value is **0**. The value **1** indicates to display, and **0** indicates the opposite. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -65,7 +65,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Date. The default value is **"1970-1-1"**. Format: *YYYY-MM-DD*, where **YYYY** supports 1 or 4 digits, and **MM** and **DD** are 1-2 digit numbers. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -89,7 +89,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Date. The default value is **"2100-12-31"**. Format: *YYYY-MM-DD*, where **YYYY** supports 1 or 4 digits, and **MM** and **DD** are 1-2 digit numbers. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -111,9 +111,9 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .string | Date. The default value is **"2024-01-22"**. When not set, the default value is used. Format: *YYYY-MM-DD*, where **YYYY** supports 1 or 4 digits, and **MM** and **DD** are 1-2 digit numbers. |
+| .string | Date. The default value is the current system date. When not set, the default value is used. Format: *YYYY-MM-DD*, where **YYYY** supports 1 or 4 digits, and **MM** and **DD** are 1-2 digit numbers. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -137,7 +137,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -161,11 +161,11 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
-| .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
+| .string | Five parameters of the string type, separated by semicolons (;).<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
 
 ## NODE_DATE_PICKER_SELECTED_TEXT_STYLE
 
@@ -185,7 +185,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -211,7 +211,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Type of the date column to be displayed. The parameter type is [ArkUI_DatePickerMode](capi-picker-h.md#arkui_datepickermode). Default value: the complete date columns (year, month, day). |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -235,7 +235,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to enable haptic feedback. The value **1** indicates to enable, and **0** indicates the opposite. After enabled, whether haptic feedback exists depends on the hardware support of the system. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -261,7 +261,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to enable looping. **1** to enable; **0** otherwise. The default value is **1**. If an invalid value is provided, the default value is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -283,9 +283,9 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .string | Time. The default value is current system time. Format: only hours and minutes are supported (for example, 23:59/23-59). Return format: hour,minute,second (for example, 23,59,0). |
+| .string | Time. The default value is the current system time. When set, only hours and minutes are supported, separated by : or - (for example, 23:59 or 23-59). |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -309,7 +309,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether the display time is in 24-hour format. The default value is **0**. **1**: The display time is in 24-hour format. **0**: The display time is in 12-hour format. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -333,7 +333,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -357,7 +357,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -381,7 +381,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -405,7 +405,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Time. The default value is **"0:0"**. When set, only hours and minutes are supported, separated by `:` or `-` (for example, 12:59 or 12-59). |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -429,7 +429,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Time. The default value is **"23:59"**. When set, only hours and minutes are supported, separated by `:` or `-` (for example, 23:59 or 23-59). |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -455,7 +455,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether the AM/PM indicator automatically switches based on the hour in 12-hour format. The default value is **0**. The value **1** means that the AM/PM indicator automatically switches based on the hour in 12-hour format, and **0** means the opposite. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -483,7 +483,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | ?.string | string input, whose format varies by picker type:<br>1: single-column picker. The input format is a group of strings separated by semicolons (;).<br>2: multi-column picker. Multiple pairs of plain text strings are supported. The pairs are separated by semicolons (;), and strings within each pair are separated by commas (,). If this parameter is not passed, the selection list is not set. |
 | ?.object | object input, whose format varies by picker type:<br>1: single-column picker with image support. The input struct is [ARKUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md).<br>2: multi-column cascading picker. The input struct is [ARKUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md). If this parameter is not passed, the selection list is not set. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -508,7 +508,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].u32 | Index of the default selected item in the picker option array. The value range is [0, length - 1]. An exception is thrown if the value is out of range. For a multi-column picker, if multiple index values exist, add them one by one. Default value: **0**. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -532,7 +532,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Value of the selected item. If multiple values exist, add them one by one, separated by semicolons (;). Default value: empty string. When not set, use the default value. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -556,11 +556,11 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
-| .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
+| .string | Five parameters of the string type, separated by semicolons (;).<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
 
 ## NODE_TEXT_PICKER_TEXT_STYLE
 
@@ -580,7 +580,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -604,11 +604,11 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. When not set, the system default style is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
-| .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size, in fp. The value is a number.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
+| .string | Five parameters of the string type, separated by semicolons (;):<br>Parameter 1: text color, in #ARGB format.<br>Parameter 2: font size. The value is a number, in fp.<br>Parameter 3: font weight. Available options are ("bold", "normal", "bolder", "lighter", "medium", "regular").<br>Parameter 4: fonts, separated by commas (,).<br>Parameter 5: font style. Available options are ("normal", "italic").<br>Example: **"#ff182431;14;normal;Arial,HarmonyOS Sans;normal"**. |
 
 ## NODE_TEXT_PICKER_SELECTED_INDEX
 
@@ -617,7 +617,7 @@ NODE_TEXT_PICKER_SELECTED_INDEX = 15006
 ```
 
 Index of the default selected item in the data selection range of the text picker. This attribute can be set, reset, and obtained as required through APIs. This attribute can be used only after the option list is set through [NODE_TEXT_PICKER_OPTION_RANGE](#node_text_picker_option_range). After the option list is set, if the index array is not set through this attribute, the first item of each column is selected by default.<br>
-The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute is as follows.<br>
+The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
 
 **Since**: 12
 
@@ -628,7 +628,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0...].i32 | Array of the indexes of the default selected items in the picker option array. When used for a multi-column picker, it indicates the index of the default selected item in each column. Default value: **0** for each column. Value range: the index of each column is in [0, Length of the corresponding column - 1]. An exception is thrown when the value is out of range. |
 
-**Returns**
+**Return value**
 
 | Type | Description |
 | -- | -- |
@@ -654,7 +654,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to enable looping. **1** to enable; **0** otherwise. Default value: 1. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -678,7 +678,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].f32 | Height of the currently set item, in vp. Default value: **40.0vp**. When not set, the default value is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -706,7 +706,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | ... | ... |
 | .value[n]?.f32 | Width of the (n+1)-th column, specified as a percentage of the total width. By default, all columns have equal widths.|
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -734,7 +734,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to enable haptic feedback. The value **1** indicates to enable, and **0** indicates the opposite. When enabled, whether haptic feedback exists depends on the hardware support of the system. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -757,20 +757,20 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | Name| Description|
 | -- | -- |
 | .value[0].u32 | Background color, in 0xARGB format. **A** indicates the opacity (0x00 fully transparent to 0xFF fully opaque), and **RGB** indicates the color value (0x000000 to 0xFFFFFF). Each byte ranges from 0x00 to 0xFF. For example, **0xFF1122FF** indicates a fully opaque blue. |
-| .value[1].f32 | Radius of the upper left corner, in vp.|
-| .value[2].f32 | Radius of the upper right corner, in vp.|
-| .value[3].f32 | Radius of the lower left corner, in vp.|
+| .value[1].f32 | Radius of the upper left corner, in vp. |
+| .value[2].f32 | Radius of the upper right corner, in vp. |
+| .value[3].f32 | Radius of the lower left corner, in vp. |
 | .value[4].f32 | Radius of the lower right corner, in vp.<br>Default background color: 0x0C182431; default corner radius: 24.0. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
 | .value[0].u32 | Background color, in 0xARGB format, for example, **0xFF1122FF**.|
-| .value[1].f32 | Radius of the upper left corner, in vp.|
-| .value[2].f32 | Radius of the upper right corner, in vp.|
-| .value[3].f32 | Radius of the lower left corner, in vp.|
-| .value[4].f32 | Radius of the lower right corner, in vp.|
+| .value[1].f32 | Radius of the upper left corner, in vp. |
+| .value[2].f32 | Radius of the upper right corner, in vp. |
+| .value[3].f32 | Radius of the lower left corner, in vp. |
+| .value[4].f32 | Radius of the lower right corner, in vp. |
 
 ## NODE_PICKER_OPTION_SELECTED_INDEX
 
@@ -790,7 +790,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].u32 | Index value. The default value is **0**.|
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -814,7 +814,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to enable haptic feedback. **1** indicates to enable, and **0** indicates opposite. Default value: **1**. When enabled, whether haptic feedback exists depends on the hardware support of the system. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -840,7 +840,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether the picker supports looping. **1** to support; **0** otherwise. The default value is **1**.<br>If the number of child components is less than 8, looping will not occur regardless of whether the value is **1** or **0**. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -864,7 +864,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .object | Picker indicator style. The parameter type is [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md). Default value:<br>{<br>type: PickerIndicatorType.BACKGROUND,<br>borderRadius: {<br>value:12,<br>unit:LengthUnit.vp<br>},<br>backgroundColor: 'sys.color.comp_background_tertiary'<br>}<br>When not set, the default value is used. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -888,11 +888,11 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Number of displayed items. The value is an integer within the range of [2, 9]. If a number with a decimal is passed, it is rounded down. If an even number is passed, it is rounded up to the nearest odd number (for example, 2 becomes 3 and 8 becomes 9). If a number is not within the range, the default value **7** is used.|
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
-| .value[0].i32 | Number of displayed items in the **Picker** container, which is an integer in the range [2, 9]. |
+| .value[0].i32 | Number of displayed items in the **Picker** container, which is an odd number in the range of [3, 9]. |
 
 ## NODE_PICKER_ITEM_HEIGHT
 
@@ -912,7 +912,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].f32 | Item height, in vp. The valid range is [40, 64]. If the value is less than 40 vp or greater than 64 vp, the default value **40** vp is used. The value cannot be in percentage.|
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -960,7 +960,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].f32 | Corner radius of the background of the selected state in the calendar picker. The default value is **16.0**, in vp, which indicates that the background is a circle. If the value is **0.0**, the background is a right-angled rectangle. If the value is within the (0.0, 16.0) range, the background is a rounded rectangle. If the value is a negative number or greater than **16.0**, the default value **16.0** is used, which means the background is a circle.|
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -986,7 +986,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[1].u32 | Selected month. Default value: the current system month. The default value is used when an invalid value is passed in. |
 | .value[2].u32 | Selected day. Default value: the current system date. The default value is used when an invalid value is passed in. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -1014,7 +1014,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[1]?.f32 | Offset of the picker relative to the entry component along the x-axis after alignment based on the specified alignment mode, in vp. Default value: **0**. |
 | .value[2]?.f32 | Offset of the picker relative to the entry component along the y-axis after alignment based on the specified alignment mode, in vp. Default value: **0**. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -1042,7 +1042,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[1]?.f32 | Font size of the entry area, in fp. When not set or after **resetAttribute** is executed, the value resolved by the system theme `calendar_picker_entry_font_size` is used (the specific value varies with the theme and can be obtained through **getAttribute**). |
 | .value[2]?.i32 | Font weight of the entry area. The parameter type is [ArkUI_FontWeight](capi-text-h.md#arkui_fontweight). When not set or after **resetAttribute** is executed, the default value is **ARKUI_FONT_WEIGHT_NORMAL**. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -1068,7 +1068,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Date. The value format is "YYYY-MM-DD", where **YYYY** supports 1 or 4 digits, and **MM** and **DD** are 1-2 digit numbers, for example, "1970-1-1" or "2024-05-20". Default value: **1970-1-1**. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -1092,7 +1092,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | Date. The value format is "YYYY-MM-DD", where **YYYY** supports 1 or 4 digits, and **MM** and **DD** are 1-2 digit numbers, for example, "2100-12-31" or "2025-1-25". Default value: **"2100-12-31"**. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -1116,7 +1116,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .string | String representing the disabled date ranges. The format is "start_date,end_date" for each range, with multiple ranges separated by commas (,).<br>Format of the disabled date range: "1910-01-01,1910-12-31,2020-01-01,2020-12-31". Default value: empty string, indicating that no disabled date range is set. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
@@ -1140,11 +1140,11 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | Whether to highlight the current system date in the calendar picker. **1** to highlight; **0** otherwise. |
 
-**Returns**
+**Return value**
 
 | Type| Description|
 | -- | -- |
-| .value[0].i32 | Whether the current system date is highlighted in the calendar picker.|
+| .value[0].i32 | Whether the current system date is highlighted in the calendar picker. **1** indicates the date is highlighted; **0** otherwise. |
 
 ## NODE_CALENDAR_PICKER_FIRST_DAY_OF_WEEK
 
@@ -1164,7 +1164,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | -- | -- |
 | .value[0].i32 | First day of a week for the calendar picker. Value range: [0, 7].<br>**0**: follows the system locale. **1**: Monday. **2**: Tuesday. **3**: Wednesday. **4**: Thursday. **5**: Friday. **6**: Saturday. **7**: Sunday. Default value: **0** (follows the system locale). |
 
-**Returns**
+**Return value**
 
 | Type | Description |
 | -- | -- |
