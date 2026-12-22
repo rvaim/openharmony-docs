@@ -1496,11 +1496,11 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle�
 | builder | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 是 | 迷你栏的自定义内容区。未设置时不显示迷你栏内容。 |
 | miniBarWidth | [TabsMiniBarWidth](#tabsminibarwidth对象说明) | 否 | 是 | 迷你栏展开时在不同断点下的宽度。不支持百分比，最大宽度不超过328vp。 |
 | miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 否 | 是 | 迷你栏的折叠或展开样式。<br>默认值：`TabsMiniBarStyle.COLLAPSE`。<br>当Tabs的宽度小于600vp时生效；当Tabs的宽度大于等于600vp时，迷你栏默认展开。 |
-| barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode枚举说明) | 否 | 是 | 迷你栏相对于页签栏的布局模式。<br>默认值：`TabsMiniBarLayoutMode.HORIZONTAL`（左右布局）。 |
-| onBarStyleChange | (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number, tabBarWidth: number, mode: [TabsMiniBarChangeMode](#tabsminibarchangemode枚举说明)) => void | 否 | 是 | 迷你栏或页签栏样式变化时触发。<br>`miniBarStyle`：变化后的迷你栏样式；`tabBarStyle`：与迷你栏样式互补的页签栏样式；`miniBarWidth`：变化后迷你栏的宽度，单位为vp；`tabBarWidth`：变化后页签栏的宽度，单位为vp；`mode`：触发样式变化的方式。 |
-| onMiniBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number) => void | 否 | 是 | 迷你栏折叠/展开动画开始时触发。<br>`barStyle`：迷你栏动画目标样式；`miniBarWidth`：迷你栏动画目标宽度，单位为vp。 |
+| barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode枚举说明) | 否 | 是 | 迷你栏相对于页签栏的布局模式，Tabs宽度大于等于600vp时，布局模式只会生效单行布局。<br>默认值：`TabsMiniBarLayoutMode.HORIZONTAL`（单行布局）。 |
+| onBarStyleChange | (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number, tabBarWidth: number, mode: [TabsMiniBarChangeMode](#tabsminibarchangemode枚举说明)) => void | 否 | 是 | 迷你栏或页签栏样式变化时触发。<br>`miniBarStyle`：变化后的迷你栏样式；`tabBarStyle`：变化后的页签栏样式；`miniBarWidth`：变化后迷你栏的宽度，单位为vp；`tabBarWidth`：变化后页签栏的宽度，单位为vp；`mode`：触发样式变化的方式。 |
+| onMiniBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number) => void | 否 | 是 | 迷你栏折叠或展开动画开始时触发。<br>`barStyle`：迷你栏动画目标样式；`miniBarWidth`：动画结束时迷你栏的宽度，单位为vp。 |
 | onMiniBarAnimationEnd | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明)) => void | 否 | 是 | 迷你栏折叠/展开动画结束时触发。<br>`barStyle`：动画结束时的迷你栏样式。 |
-| onTabBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarWidth: number) => void | 否 | 是 | 页签栏折叠/展开动画开始时触发。<br>`barStyle`：页签栏动画目标样式；`tabBarWidth`：页签栏动画目标宽度，单位为vp。 |
+| onTabBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarWidth: number) => void | 否 | 是 | 页签栏折叠或展开动画开始时触发。<br>`barStyle`：页签栏动画目标样式；`tabBarWidth`：动画结束时页签栏的宽度，单位为vp。 |
  
 ## TabsMiniBarWidth对象说明
 
@@ -1516,9 +1516,9 @@ TabsMiniBarWidth用于配置迷你栏展开时在不同断点下的宽度。各�
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| smallBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs容器宽度小于440vp时迷你栏的宽度。<br>单位：vp |
-| mediumBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs容器宽度在440vp至600vp之间，或在600vp至840vp之间且高宽比小于0.8时迷你栏的宽度。<br>单位：vp |
-| largeBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs容器宽度大于840vp，或在600vp至840vp之间且高宽比大于0.8时迷你栏的宽度。<br>单位：vp |
+| smallBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs宽度小于440vp时，迷你栏的宽度。<br>单位：vp |
+| mediumBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs宽度在440vp至600vp之间，或在600vp至840vp之间且高宽比小于0.8时，迷你栏的宽度。<br>单位：vp |
+| largeBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs宽度大于840vp，或在600vp至840vp之间且高宽比大于0.8时，迷你栏的宽度。<br>单位：vp |
  
 ## TabsMiniBarStyle枚举说明
 
@@ -1551,8 +1551,8 @@ TabsMiniBarWidth用于配置迷你栏展开时在不同断点下的宽度。各�
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| HORIZONTAL | 0 | 左右布局。迷你栏与页签栏在同一行水平排布。 |
-| VERTICAL | 1 | 上下布局。迷你栏与页签栏在两行垂直排布。 |
+| HORIZONTAL | 0 | 迷你栏位于页签栏左侧（单行布局）。 |
+| VERTICAL | 1 | 迷你栏位于页签栏上方（双行布局）。 |
  
 ## TabsMiniBarChangeMode枚举说明
 
@@ -1568,9 +1568,9 @@ TabsMiniBarWidth用于配置迷你栏展开时在不同断点下的宽度。各�
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| NORMAL | 0 | 系统触发，例如屏幕旋转、折叠屏开合。 |
-| USER_CLICK | 1 | 用户点击触发，通过点击折叠态的迷你栏或页签栏触发。 |
-| APP_TRIGGER | 2 | 应用触发，例如调用[changeMiniBarStyle](#changeminibarstyle)接口。 |
+| NORMAL | 0 | 普通模式。如屏幕尺寸更新触发迷你栏或页签栏样式的宽度更新。 |
+| USER_CLICK | 1 | 用户点击模式。用户通过点击折叠的迷你栏或页签栏触发样式和宽度更新。 |
+| APP_TRIGGER | 2 | 应用触发模式，调用[changeMiniBarStyle](#changeminibarstyle)接口触发样式更新。 |
 
 ## FloatingTabBarWidth
 
