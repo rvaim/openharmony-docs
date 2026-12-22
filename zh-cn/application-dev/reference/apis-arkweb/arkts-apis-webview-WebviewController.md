@@ -7874,7 +7874,7 @@ precompileJavaScript(url: string, script: string | Uint8Array, cacheOptions: Cac
        try {
          controller.precompileJavaScript(config.url, content, config.options)
            .then(errCode => {
-             console.error("precompile successfully! " + errCode);
+             console.info("precompile successfully! " + errCode);
            }).catch((errCode: number) => {
              console.error("precompile failed. " + errCode);
          });
@@ -11779,7 +11779,6 @@ setNavigationThrottle(throttle: NavigationThrottle): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
@@ -12279,14 +12278,6 @@ static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): v
 | ------ | ---- | ---- | ---- |
 | callback | [OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback) | 是 | 全局站点配置查询回调。传入**null**表示清除当前已注册的回调。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -12359,7 +12350,7 @@ getLastPostMessageUrl(): string
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 17100001 | Init error. The WebviewController must be associated with a Web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this method. |
 
 **示例：**
 
