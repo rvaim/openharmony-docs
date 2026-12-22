@@ -101,14 +101,14 @@ display，position，z-index，visibility，opacity，background-color，backgro
 - 支持默认将鼠标和触摸板左键事件（MousePress/MouseRelease/MouseMove）转换为触摸事件（TouchDown/TouchUp/TouchMove）上报。
 
 **同层标签的可见状态变化：**
-当同层标签可见状态变化时触发[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)回调，该接口从API 版本 12开始支持。
+当同层标签可见状态变化时触发[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)回调，该接口从API版本12开始支持。
 
 - 支持同层标签相对于视口的可见状态上报。
 
 - 默认不支持由于同层标签CSS样式或尺寸变化导致的可见状态变化上报，具体规格参考[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)。
 
 **同层渲染&lt;object&gt;标签内嵌param元素状态变化：**
-当同层渲染&lt;object&gt;内嵌标签param元素变化时触发[onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedobjectparamchange21)回调，该接口从API 版本 21开始支持。
+当同层渲染&lt;object&gt;内嵌标签param元素变化时触发[onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedobjectparamchange21)回调，该接口从API版本21开始支持。
 
 - 支持上报param元素的增加、修改、删除三种状态变化。
 
@@ -432,7 +432,7 @@ display，position，z-index，visibility，opacity，background-color，backgro
 
 7. 同层渲染鼠标事件。
 
-   开启该功能后，从API 版本 20开始，在同层渲染的区域进行下述动作时，ArkWeb内核会触发[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)注册的回调函数：
+   开启该功能后，从API版本20开始，在同层渲染的区域进行下述动作时，ArkWeb内核会触发[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)注册的回调函数：
 
    - 使用鼠标左键、中键、右键进行点击或长按。
    - 使用触摸板进行对应鼠标左键、中键、右键点击或长按的操作。
@@ -1405,7 +1405,7 @@ struct Page{
 
 ## 同层渲染纹理贴图对齐方式
 
-ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同层渲染后的&lt;embed&gt;和&lt;object&gt;标签中生效，从API 版本 23开始，增加属性`object-fit:stretch`（默认值，纹理按同层标签bounds尺寸拉伸对齐），`object-fit:none`（纹理不拉伸，左顶角对齐）两种配置，用于控制单个同层标签的纹理对齐方式以实现灵活展示效果，适用于同层标签宽高动态变化的场景，可解决标签宽高改变时出现的短暂纹理拉伸问题。
+ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同层渲染后的&lt;embed&gt;和&lt;object&gt;标签中生效，从API版本23开始，增加属性`object-fit:stretch`（默认值，纹理按同层标签bounds尺寸拉伸对齐），`object-fit:none`（纹理不拉伸，左顶角对齐）两种配置，用于控制单个同层标签的纹理对齐方式以实现灵活展示效果，适用于同层标签宽高动态变化的场景，可解决标签宽高改变时出现的短暂纹理拉伸问题。
 
 属性取值说明如下：
 
