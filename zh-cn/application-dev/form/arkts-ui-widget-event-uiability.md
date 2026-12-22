@@ -113,14 +113,16 @@
               hilog.error(DOMAIN_NUMBER, TAG, `updateForm failed, error code: ${err.code}, error message: ${err.message}`);
             });
           } catch (err) {
-            hilog.error(DOMAIN_NUMBER, TAG, `handleFormRouterEvent catch error, code: ${err.code}, message: ${err.message}`);
+            hilog.error(DOMAIN_NUMBER, TAG,
+              `handleFormRouterEvent catch error, code: ${(err as BusinessError).code}, message: ${(err as
+                BusinessError).message}`);
           }
         }
       }
     
       // 如果UIAbility已在后台运行，在收到Router事件后会触发onNewWant生命周期回调
       onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-        hilog.info(DOMAIN_NUMBER, TAG, 'onNewWant Want:', want.parameters?.params as string);
+        hilog.info(DOMAIN_NUMBER, TAG, 'onNewWant Want:');
         this.handleFormRouterEvent(want, 'onNewWant');
       }
     
@@ -128,9 +130,10 @@
     
         hilog.info(DOMAIN_NUMBER, TAG, '%{public}s', 'Ability onWindowStageCreate');
     
-        windowStage.loadContent('pages/Index', (err) => {
+        windowStage.loadContent('pages/Index', (err: BusinessError) => {
           if (err.code) {
-            hilog.error(DOMAIN_NUMBER, TAG, `Failed to load the content. error code: ${err.code}, error message: ${err.message}`);
+            hilog.error(DOMAIN_NUMBER, TAG,
+              `Failed to load the content. error code: ${err.code}, error message: ${err.message}`);
             return;
           }
           hilog.info(DOMAIN_NUMBER, TAG, 'Succeeded in loading the content.');
