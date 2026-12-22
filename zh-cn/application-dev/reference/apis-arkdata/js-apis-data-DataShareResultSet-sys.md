@@ -502,6 +502,10 @@ getRow(): ValuesBucket
 
 获取当前行所有列的值。
 
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
 **系统能力：** SystemCapability.DistributedDataManager.DataShare.Core
 
 **返回值：**
@@ -545,10 +549,10 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 **参数：**
 
-| **参数名** | **类型** | **必填** | 说明 |
-| ---------- | -------- | -------- | -------- |
-| maxCount | number | 是 | 正整数，指定需要获取的最大行数。传入小数时会向下取整。 |
-| position | number | 否 | 非负整数，指定获取数据的起始位置。不填时从当前行开始获取。传入小数时会向下取整。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| maxCount | number | 是 | 正整数，指定需要获取的最大行数。传入小数时会向下取整。。 |
+| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始，取值范围[0, rowCount-1]。不填时从当前行开始获取。传入小数时会向下取整。。 |
 
 **返回值：**
 
@@ -571,12 +575,15 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 **示例：**
 
 ```ts
+import { ValuesBucket } from '@kit.ArkData';
+import { BusinessError } from '@kit.BasicServicesKit';
+
 if (resultSet != undefined) {
   let goToFirstRow = (resultSet as DataShareResultSet).goToFirstRow();
   if (!goToFirstRow) {
     console.error("failed to go to first row");
   } else {
-    (resultSet as DataShareResultSet).getRows(2).then((rows: dataShare.ValuesBucket[]) => {
+    (resultSet as DataShareResultSet).getRows(2).then((rows: ValuesBucket[]) => {
       console.info('resultSet.getRows: ' + JSON.stringify(rows));
     }).catch((err: BusinessError) => {
       console.error(`Failed to getRows. Code: ${err.code}, message: ${err.message}`);

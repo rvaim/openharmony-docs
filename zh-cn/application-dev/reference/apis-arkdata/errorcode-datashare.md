@@ -10,6 +10,88 @@
 >
 > 以下仅介绍本模块特有错误码，通用错误码请参考[通用错误码说明文档](../errorcode-universal.md)。
 
+## 15600000 内部错误
+
+**错误信息**
+
+Internal error. Possible causes: System error.
+
+**错误描述**
+
+调用DataShareResultSet接口时，系统内部产生此错误码。
+
+**可能原因**
+
+1. 系统错误，如空指针、内存不足、数据服务异常重启、I/O错误、IPC异常、JS引擎异常等。
+2. 内部状态异常。
+
+**处理步骤**
+
+1. 优先查看错误日志，通过日志了解具体错误原因。
+2. 排查是否存在结果集关闭后再使用的情况。
+3. 排查是否按接口文档正确使用接口。
+4. 尝试重试，如果依然无法解决，可以提示用户重启应用、升级应用或升级设备版本。
+
+## 15600001 DataShareResultSet实例被关闭
+
+**错误信息**
+
+The DataShareResultSet instance is already closed.
+
+**错误描述**
+
+DataShareResultSet实例被关闭后，继续使用该实例调用getRow、getRows等接口时，系统会产生此错误码。
+
+**可能原因**
+
+调用close接口关闭了DataShareResultSet实例后，继续使用该实例。
+
+**处理步骤**
+
+重新通过[query](js-apis-data-dataShare-sys.md#query)接口获取DataShareResultSet实例，再进行使用。
+
+## 15600002 结果集为空或行索引越界
+
+**错误信息**
+
+The DataShareResultSet is empty or the row index is out of bounds.
+
+**错误描述**
+
+调用getRow、getRows等接口时，结果集为空，或当前行索引、position参数超出结果集有效行范围，系统会产生此错误码。
+
+**可能原因**
+
+1. 结果集为空（rowCount为0）时调用getRow或getRows接口。
+2. 调用getRow前未定位到有效行（例如未调用goToFirstRow，或goToFirstRow返回false）。
+3. getRows的position参数超出取值范围[0, rowCount-1]。
+
+**处理步骤**
+
+1. 调用rowCount属性确认结果集是否有数据。
+2. 调用getRow前，先调用[goToFirstRow](js-apis-data-DataShareResultSet-sys.md#gotofirstrow)并确认返回true。
+3. 检查getRows的position参数是否在[0, rowCount-1]范围内。
+
+## 15600003 参数错误
+
+**错误信息**
+
+Invalid arguments. Possible causes: The input arguments are out of the valid range.
+
+**错误描述**
+
+调用getRows接口时，传入的参数超出有效范围，系统会产生此错误码。
+
+**可能原因**
+
+1. maxCount参数传入0或负数。
+2. position参数传入负数。
+
+**处理步骤**
+
+1. 检查maxCount参数是否为正整数。
+2. 检查position参数是否为非负整数。
+
 ## 15700000 内部错误
 
 **错误信息**
