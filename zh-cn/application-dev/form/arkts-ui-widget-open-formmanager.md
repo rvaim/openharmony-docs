@@ -49,8 +49,8 @@
                  formProvider.openFormManager(want);
                } catch (error) {
                  promptAction.openToast({ message: (error as BusinessError).message });
-                 hilog.info(DOMAIN, 'testTag', 'catch error ', 'code:', (error as BusinessError).code, 'message:',
-                   (error as BusinessError).message);
+                 hilog.error(DOMAIN, 'testTag',
+                   `catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
                }
              })
              .margin({ top: 10, bottom: 10 })
