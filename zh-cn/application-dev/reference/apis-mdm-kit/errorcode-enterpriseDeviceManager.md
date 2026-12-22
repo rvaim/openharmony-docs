@@ -1992,8 +1992,7 @@ Failed to install the HAP due to target account constraints.
 
 **处理步骤**
 
-确认目标账号是否处于正常状态。
-<!--RP5--><!--RP5End-->
+<!--RP5-->检查目标账号是否处于维修模式。<!--RP5End-->
 
 ## 9201086 主屏幕无法设置扩展策略
 
