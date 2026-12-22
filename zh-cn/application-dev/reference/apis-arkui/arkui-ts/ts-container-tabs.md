@@ -1479,9 +1479,11 @@ Scrollable模式下的TabBar的布局样式对象。
 | margin | [Dimension](ts-types.md#dimension10)          | 否 | 是    | Scrollable模式下的TabBar的左右边距（不支持百分比设置）。<br/>默认值：0.0<br/>单位：vp<br/>取值范围：[0, +∞)。设置为小于0的值时，按默认值显示。|
 | nonScrollableLayoutStyle      | [LayoutStyle](#layoutstyle10枚举说明) | 否 | 是   | Scrollable模式下不滚动时的页签排布方式，仅水平模式下有效。<br/>默认值：LayoutStyle.ALWAYS_CENTER           |
 
-## TabsMiniBar对象说明
+## TabsMiniBar
 
-TabsMiniBar用于配置悬浮页签栏的迷你栏，通过`FloatingTabBarStyle`的`miniBar`属性设置。
+TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle的minibar属性设置。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -1494,42 +1496,80 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过`FloatingTabBarStyle`
 | builder | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 是 | 迷你栏的自定义内容区。未设置时不显示迷你栏内容。 |
 | miniBarWidth | [TabsMiniBarWidth](#tabsminibarwidth对象说明) | 否 | 是 | 迷你栏展开时在不同断点下的宽度。不支持百分比，最大宽度不超过328vp。 |
 | miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 否 | 是 | 迷你栏的折叠或展开样式。<br>默认值：`TabsMiniBarStyle.COLLAPSE`。<br>当Tabs的宽度小于600vp时生效；当Tabs的宽度大于等于600vp时，迷你栏默认展开。 |
-| barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode枚举说明) | 否 | 是 | 迷你栏相对于页签栏的布局模式。<br>默认值：`TabsMiniBarLayoutMode.VERTICAL`（上下布局）。 |
+| barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode枚举说明) | 否 | 是 | 迷你栏相对于页签栏的布局模式。<br>默认值：`TabsMiniBarLayoutMode.HORIZONTAL`（左右布局）。 |
 | onBarStyleChange | (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number, tabBarWidth: number, mode: [TabsMiniBarChangeMode](#tabsminibarchangemode枚举说明)) => void | 否 | 是 | 迷你栏或页签栏样式变化时触发。<br>`miniBarStyle`：变化后的迷你栏样式；`tabBarStyle`：与迷你栏样式互补的页签栏样式；`miniBarWidth`：变化后迷你栏的宽度，单位为vp；`tabBarWidth`：变化后页签栏的宽度，单位为vp；`mode`：触发样式变化的方式。 |
-| onMiniBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number) => void | 否 | 是 | 迷你栏折叠/展开动画开始时触发。<br>`barStyle`：迷你栏动画目标样式；`miniBarWidth`：动画开始时迷你栏的宽度，单位为vp。 |
+| onMiniBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number) => void | 否 | 是 | 迷你栏折叠/展开动画开始时触发。<br>`barStyle`：迷你栏动画目标样式；`miniBarWidth`：迷你栏动画目标宽度，单位为vp。 |
 | onMiniBarAnimationEnd | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明)) => void | 否 | 是 | 迷你栏折叠/展开动画结束时触发。<br>`barStyle`：动画结束时的迷你栏样式。 |
-| onTabBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarWidth: number) => void | 否 | 是 | 页签栏折叠/展开动画过程中触发，每帧回调一次。<br>`barStyle`：页签栏动画目标样式；`tabBarWidth`：当前帧页签栏的宽度，单位为vp。 |
+| onTabBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarWidth: number) => void | 否 | 是 | 页签栏折叠/展开动画开始时触发。<br>`barStyle`：页签栏动画目标样式；`tabBarWidth`：页签栏动画目标宽度，单位为vp。 |
  
 ## TabsMiniBarWidth对象说明
- 
+
 TabsMiniBarWidth用于配置迷你栏展开时在不同断点下的宽度。各属性均不支持百分比。
- 
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| smallBarWidth | [Length](ts-types.md#length) | 否 | 是 | 小尺寸设备下迷你栏的宽度。 |
-| mediumBarWidth | [Length](ts-types.md#length) | 否 | 是 | 中尺寸设备下迷你栏的宽度。 |
-| largeBarWidth | [Length](ts-types.md#length) | 否 | 是 | 大尺寸设备下迷你栏的宽度。 |
+| smallBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs容器宽度小于440vp时迷你栏的宽度。<br>单位：vp |
+| mediumBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs容器宽度在440vp至600vp之间，或在600vp至840vp之间且高宽比小于0.8时迷你栏的宽度。<br>单位：vp |
+| largeBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs容器宽度大于840vp，或在600vp至840vp之间且高宽比大于0.8时迷你栏的宽度。<br>单位：vp |
  
 ## TabsMiniBarStyle枚举说明
- 
+
+迷你栏的折叠或展开样式枚举。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| COLLAPSE | 0 | 折叠样式。 |
-| EXPAND | 1 | 展开样式。 |
+| COLLAPSE | 0 | 折叠样式。迷你栏以窄形式展示，显示最少内容。 |
+| EXPAND | 1 | 展开样式。迷你栏以宽形式展示，显示完整内容。 |
  
 ## TabsMiniBarLayoutMode枚举说明
- 
+
+迷你栏与页签栏的排布模式枚举。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| HORIZONTAL | 0 | 迷你栏位于页签栏左侧（左右布局）。 |
-| VERTICAL | 1 | 迷你栏位于页签栏上方（上下布局）。 |
+| HORIZONTAL | 0 | 左右布局。迷你栏与页签栏在同一行水平排布。 |
+| VERTICAL | 1 | 上下布局。迷你栏与页签栏在两行垂直排布。 |
  
 ## TabsMiniBarChangeMode枚举说明
- 
+
+迷你栏样式变化的触发方式枚举。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| NORMAL | 0 | 系统触发，例如断点切换。 |
-| USER_CLICK | 1 | 用户点击触发。 |
+| NORMAL | 0 | 系统触发，例如屏幕旋转、折叠屏开合。 |
+| USER_CLICK | 1 | 用户点击触发，通过点击折叠态的迷你栏或页签栏触发。 |
 | APP_TRIGGER | 2 | 应用触发，例如调用[changeMiniBarStyle](#changeminibarstyle)接口。 |
 
 ## FloatingTabBarWidth
@@ -1607,7 +1647,7 @@ TabBar悬浮样式。
 | maxWidth | [Length](ts-types.md#length) | 否 | 是 | TabBar的最大宽度。<br/>单位：vp<br/>取值范围：[0, +∞)<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | offset | [Position](ts-types.md#position) \| [Edges](ts-types.md#edges12) \| [LocalizedEdges](ts-types.md#localizededges12) | 否 | 是 | TabBar的偏移量。<br/>单位：vp<br/>默认值为{ x: 0, y: 0 }。<br/>x、y的取值范围：(-∞, +∞)<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | adaptiveTabItemLayout | boolean | 否 | 是 | 是否随断点变化自适应切换页签图标和文本的布局。<br/>true表示根据断点变化在上下布局和水平布局之间切换；false表示不进行切换。<br/>**说明：**<br/>断点判断条件为：Tabs宽度大于600vp且Tabs高宽比（高度/宽度）小于0.8。<br/>默认值：false<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
-| miniBar | [TabsMiniBar](#tabsminibar对象说明) | 否 | 是 | MiniBar的属性。<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| minibar | [TabsMiniBar](#tabsminibar) | 否 | 是 | 悬浮页签栏的迷你栏配置。设置后，迷你栏作为页签栏子节点挂载，渲染配置的builder内容并应用指定的宽度、样式和布局模式；未设置时不显示迷你栏。<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## TopFloatingTabBarStyle
 
@@ -2631,7 +2671,7 @@ getBarDisplayMode(): TabBarDisplayMode
  
 changeMiniBarStyle(style: TabsMiniBarStyle): void
  
-切换迷你栏的折叠/展开样式，并伴随折叠/展开动效。该接口由应用主动调用时，[onBarStyleChange](#tabsminibar对象说明)回调中的`mode`为`TabsMiniBarChangeMode.APP_TRIGGER`。
+切换迷你栏的折叠/展开样式，并伴随折叠/展开动效。该接口由应用主动调用时，[onBarStyleChange](#tabsminibar)回调中的`mode`为`TabsMiniBarChangeMode.APP_TRIGGER`。
 
 **起始版本：** 26.1.0
 
@@ -2646,12 +2686,6 @@ changeMiniBarStyle(style: TabsMiniBarStyle): void
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | style | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 是 | 迷你栏的目标样式。 |
- 
-**返回值：**
- 
-| 类型 | 说明 |
-| -------- | -------- |
-| void | 无返回值。 |
 
 ## 示例
 
@@ -5230,7 +5264,7 @@ struct TabsTopFloatingStyleExample {
 
 本示例展示了如何通过[barFloatingStyle](#barfloatingstyle)接口设置TabBar的迷你栏样式，包括迷你栏的自定义内容、宽度、折叠/展开样式及布局模式，并注册迷你栏和页签栏的样式变化及动画回调，同时通过[changeMiniBarStyle](#changeminibarstyle)接口切换迷你栏的折叠/展开样式。
 
-从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增miniBar属性，[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
+从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增minibar属性，[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
 
 ```ts
 import { ComponentContent } from '@kit.ArkUI';
@@ -5262,7 +5296,7 @@ struct TabsMiniBarExample {
       .width('100%')
       .height(400)
       .barFloatingStyle({
-        miniBar: {
+        minibar: {
           builder: new ComponentContent(this.getUIContext(), wrapBuilder(this.miniBarBuilder)),
           miniBarWidth: { smallBarWidth: 96, mediumBarWidth: 120, largeBarWidth: 144 },
           miniBarStyle: TabsMiniBarStyle.COLLAPSE,
