@@ -591,7 +591,7 @@ openFormManagerCrossBundle(want: Want): void
 | -------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.                          |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 801      | Capability not supported.                    |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error.                        |
 
 **示例：**
