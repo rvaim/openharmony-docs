@@ -401,7 +401,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let uint8Array = new collections.Uint8Array([100, 110, 120]);
 let resultString = uint8Array.toLocaleString();
 console.info(resultString); // 预期输出：100,110,120

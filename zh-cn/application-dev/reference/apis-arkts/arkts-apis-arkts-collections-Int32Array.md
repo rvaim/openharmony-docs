@@ -400,7 +400,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Int32Array([1000, 2000, 3000]);
 let stringArray = array.toLocaleString();
 console.info(stringArray); // 预期输出：1,000,2,000,3,000
