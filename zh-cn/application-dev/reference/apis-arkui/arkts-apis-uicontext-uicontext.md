@@ -388,8 +388,13 @@ struct Index {
   build() {
     Column() {
       Button('click').onClick(() => {
-        let resolvedUIContext = UIContext.resolveUIContext();
-        hilog.info(0x00, 'testTag', `UIContext id: ${resolvedUIContext.getId()}, strategy: ${resolvedUIContext.strategy}`);
+        const resolvedUIContext = UIContext.resolveUIContext();
+        if (!resolvedUIContext.isAvailable()) {
+          hilog.error(0x0000, 'testTag', 'resolved uicontext is invalid');
+          return;
+        }
+        hilog.info(0x0000, 'testTag', 'UIContext id: %{public}d, strategy: %{public}d',
+          resolvedUIContext.getId(), resolvedUIContext.strategy);
       })
     }
     .width(UIContext.resolveUIContext().px2vp(100))
@@ -2342,8 +2347,8 @@ struct ComponentPage {
           inspectorStr = uiContext.getFilteredInspectorTreeById('TEXT', 1, ["src"]);
           inspectorStr = JSON.stringify(JSON.parse(inspectorStr)['$children'][0]);
           console.info(`result3: ${inspectorStr}`);
-        } catch(e) {
-          console.error(`getFilteredInspectorTreeById error: ${e}`);
+        } catch (e) {
+          console.error(`getFilteredInspectorTreeById error: ${JSON.stringify(e)}`);
         }
       })
     }
@@ -3097,15 +3102,15 @@ postFrameCallback(frameCallback: FrameCallback): void
 import { FrameCallback } from '@kit.ArkUI';
 
 class MyFrameCallback extends FrameCallback {
-  private tag: string;
+  private callbackName: string;
 
-  constructor(tag: string) {
+  constructor(callbackName: string) {
     super();
-    this.tag = tag;
+    this.callbackName = callbackName;
   }
 
-  onFrame(frameTimeNanos: number) {
-    console.info('MyFrameCallback ' + this.tag + ' ' + frameTimeNanos.toString());
+  onFrame(frameTimeInNano: number): void {
+    console.info(`MyFrameCallback ${this.callbackName}, frameTime: ${frameTimeInNano}ns`);
   }
 }
 
@@ -3116,7 +3121,7 @@ struct Index {
     Row() {
       Button('点击触发postFrameCallback')
         .onClick(() => {
-          this.getUIContext().postFrameCallback(new MyFrameCallback('normTask'));
+          this.getUIContext().postFrameCallback(new MyFrameCallback('postFrameCallback'));
         })
     }
   }
@@ -3148,15 +3153,15 @@ postDelayedFrameCallback(frameCallback: FrameCallback, delayTime: number): void
 import { FrameCallback } from '@kit.ArkUI';
 
 class MyFrameCallback extends FrameCallback {
-  private tag: string;
+  private callbackName: string;
 
-  constructor(tag: string) {
+  constructor(callbackName: string) {
     super();
-    this.tag = tag;
+    this.callbackName = callbackName;
   }
 
-  onFrame(frameTimeNanos: number) {
-    console.info('MyFrameCallback ' + this.tag + ' ' + frameTimeNanos.toString());
+  onFrame(frameTimeNanos: number): void {
+    console.info(`MyFrameCallback ${this.callbackName}, frameTime: ${frameTimeNanos}ns`);
   }
 }
 
@@ -3167,7 +3172,7 @@ struct Index {
     Row() {
       Button('点击触发postDelayedFrameCallback')
         .onClick(() => {
-          this.getUIContext().postDelayedFrameCallback(new MyFrameCallback('delayTask'), 5);
+          this.getUIContext().postDelayedFrameCallback(new MyFrameCallback('postDelayedFrameCallback'), 5);
         })
     }
   }
