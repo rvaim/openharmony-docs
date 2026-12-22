@@ -585,7 +585,7 @@ try {
 | REUSE_AUTH_RESULT_FAILED<sup>20+</sup>| 12500017      | 复用认证结果失败。queryReusableAuthResult()系统接口错误码，表示查询可复用的身份认证结果失败，可能原因包括：不存在满足复用条件的认证结果、认证结果已失效或凭据已变更。|
 | AUTH_TOKEN_NOT_IN_WINDOW | 12500018 | 当前时间不在定时认证令牌声明的任何兑换窗口内。redeemScheduledAuthToken()系统接口错误码。<br>**起始版本：** 26.1.0|
 | AUTH_TOKEN_CREDENTIAL_INVALID | 12500019 | 定时认证令牌绑定的凭据已删除或变更。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码，表示令牌绑定的凭据与已录入的凭据不再匹配。<br>**起始版本：** 26.1.0|
-| AUTH_TOKEN_CALLER_MISMATCH | 12500020 | 兑换调用者与执行认证的调用者不一致。redeemScheduledAuthToken()系统接口错误码，表示兑换操作不是由发起认证获取定制认证令牌的应用触发的。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| AUTH_TOKEN_CALLER_MISMATCH | 12500020 | 兑换调用者与执行认证的调用者不一致。redeemScheduledAuthToken()系统接口错误码，表示兑换操作不是由发起认证获取定时认证令牌的应用触发的。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## WidgetParamCallback
 
