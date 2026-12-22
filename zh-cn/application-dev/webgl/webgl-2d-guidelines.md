@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使用GPU加速渲染2D和3D图形。本文介绍如何使用WebGL在canvas组件上绘制2D图形。更多信息请参考[WebGL™标准](https://registry.khronos.org/webgl/specs/latest/1.0/)。
+WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使用GPU加速渲染2D和3D图形。本文介绍如何使用WebGL在Canvas组件上绘制2D图形。更多信息请参考[WebGL™标准](https://registry.khronos.org/webgl/specs/latest/1.0/)。
 
 > **说明：**
 >
@@ -69,7 +69,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
 | 接口名                                                       | 描述                                                   |
 | ------------------------------------------------------------ | ------------------------------------------------------ |
-| canvas.getContext                                            | 获取canvas对象上下文。                                 |
+| canvas.getContext                                            | 获取Canvas对象的上下文。                                 |
 | webgl.createBuffer(): WebGLBuffer \| null                    | 创建与初始化WebGL数据缓冲区。                          |
 | webgl.bindBuffer(target: GLenum, buffer: WebGLBuffer \| null): void | 将WebGL数据缓冲区与目标进行绑定。                      |
 | webgl.bufferData(target: GLenum, data: BufferSource \| null, usage: GLenum): void | 创建并初始化WebGL的数据存储区。                        |
@@ -78,14 +78,14 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 | webgl.enableVertexAttribArray(index: GLuint): void           | 连接变量与分配给它的缓冲区对象。                       |
 | webgl.viewport(x: GLint, y: GLint, width: GLsizei, height: GLsizei): void | 设置视口的位置和大小。 |
 | webgl.clearColor(red: GLclampf, green: GLclampf, blue: GLclampf, alpha: GLclampf): void | 设置清空颜色缓冲区时使用的颜色。                         |
-| webgl.clear(mask: GLbitfield): void                          | 清空canvas。                                   |
+| webgl.clear(mask: GLbitfield): void                          | 清空Canvas。                                   |
 | webgl.drawArrays(mode: GLenum, first: GLint, count: GLsizei): void | 执行数据绘制。                                         |
 | webgl.flush(): void                                          | 提交待执行的绘制命令。                            |
 | webgl.createProgram(): WebGLProgram \| null                  | 创建着色器程序对象。                                   |
 
 ## 开发步骤
 
-下面以绘制彩色正方形为例。点击“绘制正方形”按钮后，画布中央会显示一个静态的渐变正方形。示例直接使用裁剪空间坐标，无需安装矩阵运算库。
+下面以绘制彩色正方形为例。点击“Draw Square”按钮后，画布中央会显示一个静态的渐变正方形。示例直接使用裁剪空间坐标，无需安装矩阵运算库。
 
 在FA模型的JS工程中，以默认页面`pages/index/index`为例，将以下代码分别写入`entry/src/main/js/default/pages/index/`目录下的三个同名页面文件。确保`entry/src/main/config.json`中对应JS组件的`pages`列表包含`pages/index/index`。
 
@@ -95,10 +95,10 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
    ```hml
    <div class="page">
-     <text class="title">WebGL 彩色正方形</text>
+     <text class="title">WebGL Gradient Square</text>
      <canvas ref="canvas1" class="canvas"></canvas>
      <text class="status">{{status}}</text>
-     <button class="draw" value="绘制正方形" onclick="main"></button>
+     <button class="draw" value="Draw Square" onclick="main"></button>
    </div>
    ```
 
@@ -193,14 +193,14 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
    function compile(gl, type, source) {
      const shader = gl.createShader(type);
      if (!shader) {
-       throw new Error('无法创建着色器');
+       throw new Error('Could not create the shader.');
      }
      gl.shaderSource(shader, source);
      gl.compileShader(shader);
      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
        const log = gl.getShaderInfoLog(shader);
        gl.deleteShader(shader);
-       throw new Error('着色器编译失败 ' + log);
+       throw new Error('Shader compilation failed: ' + log);
      }
      return shader;
    }
@@ -208,7 +208,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
    function drawSquare(gl) {
      const program = gl.createProgram();
      if (!program) {
-       throw new Error('无法创建着色器程序');
+       throw new Error('Could not create the shader program.');
      }
      let buffer;
      try {
@@ -222,15 +222,15 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
        }
        gl.linkProgram(program);
        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-         throw new Error('链接失败 ' + gl.getProgramInfoLog(program));
+         throw new Error('Program link failed: ' + gl.getProgramInfoLog(program));
        }
        gl.useProgram(program);
 
-       // 从左上、左下、右上、右下四个顶点组成两个三角形。
+       // Vertex order: top left, bottom left, top right, bottom right.
        const vertices = new Float32Array([-1, 1, -1, -1, 1, 1, 1, -1]);
        buffer = gl.createBuffer();
        if (!buffer) {
-         throw new Error('无法创建顶点缓冲区');
+         throw new Error('Could not create the vertex buffer.');
        }
        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
@@ -242,7 +242,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
        const height = gl.drawingBufferHeight;
        const size = Math.floor(Math.min(width, height) * 0.86);
        if (!size) {
-         throw new Error('画布尺寸无效');
+         throw new Error('Invalid Canvas size.');
        }
        gl.viewport(Math.floor((width - size) / 2), Math.floor((height - size) / 2), size, size);
        gl.clearColor(0, 0, 0, 1);
@@ -251,7 +251,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
        gl.flush();
        const error = gl.getError();
        if (error !== gl.NO_ERROR) {
-         throw new Error('WebGL 错误 ' + error);
+         throw new Error('WebGL error: ' + error);
        }
      } finally {
        if (buffer) {
@@ -264,16 +264,16 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
    export default {
      data: {
-       status: '点击按钮，在画布中绘制彩色正方形'
+       status: 'Tap Draw Square to start.'
      },
      main() {
        try {
          const gl = this.$refs.canvas1.getContext('webgl', { preserveDrawingBuffer: true });
          if (!gl) {
-           throw new Error('当前设备无法获取 WebGL 上下文');
+           throw new Error('Could not get the WebGL context.');
          }
          drawSquare(gl);
-         this.status = '已绘制 · 4 个顶点，2 个三角形';
+         this.status = 'Square drawn. 4 vertices, 2 triangles.';
          console.info('[WebGLSquare] ' + this.status);
        } catch (error) {
          this.status = String(error);
@@ -283,9 +283,9 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
    };
    ```
 
-4. 在支持WebGL的设备上运行示例，点击“绘制正方形”按钮。
+4. 在支持WebGL的设备上运行示例，点击“Draw Square”按钮。
 
-   绘制成功后，按钮上方显示“已绘制 · 4 个顶点，2 个三角形”。正方形的左上角、右上角、左下角和右下角分别为红色、白色、蓝色和绿色。若绘制失败，可查看页面上的错误信息，或在HiLog中搜索`WebGLSquare`。
+   绘制成功后，按钮上方显示“Square drawn. 4 vertices, 2 triangles.”。正方形的左上角、右上角、左下角和右下角分别为红色、白色、蓝色和绿色。若绘制失败，可查看页面上的错误信息，或在hilog中搜索`WebGLSquare`。
 
    画布效果如下图所示。
 
