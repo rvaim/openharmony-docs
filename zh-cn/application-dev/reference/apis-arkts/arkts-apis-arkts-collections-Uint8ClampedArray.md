@@ -197,7 +197,7 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 ```ts
 let uint8ClampedArray: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from([1, 2, 3, 4, 5, 6]);
 console.info(`byteLength: ${uint8ClampedArray.buffer.byteLength}`); // byteLength: 6
-// 从uint8ClampedArray对应buffer第1个字节开始，长度为5，uint8ClampedArray1和uint8ClampedArray共享内存
+// 从uint8ClampedArray对应buffer第2个字节开始，长度为5，uint8ClampedArray1和uint8ClampedArray共享内存
 let uint8ClampedArray1: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(uint8ClampedArray.buffer, 1, 5);
 console.info(`[${uint8ClampedArray1}]`); // [2, 3, 4, 5, 6]
 ```
@@ -756,7 +756,7 @@ array.indexOf(9, -2); // 2
 
 lastIndexOf(searchElement: number, fromIndex?: number): number
 
-返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果对象不包含，则为-1。
+返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -767,7 +767,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
 | searchElement | number | 是   | 待索引的值。                                                                            |
-| fromIndex     | number | 否   | 从后到前搜索的起始下标。默认值为ArkTS Uint8ClampedArray的长度减1。如果提供的下标值是负数，则被当做距离数组尾部的偏移。如果fromIndex的值导致搜索区间和数组范围没有重叠，则返回-1。 |
+| fromIndex     | number | 否   | 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Uint8ClampedArray长度减1（即从末尾开始）。如果索引大于等于ArkTS Uint8ClampedArray的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。 |
 
 **返回值：**
 

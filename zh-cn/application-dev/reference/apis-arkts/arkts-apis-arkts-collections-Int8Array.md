@@ -771,7 +771,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
-| searchElement | number | 是   | 待查找的元素值。                                                                    |
+| searchElement | number | 是   | 待索引的值。 |
 | fromIndex     | number | 否   | 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int8Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Int8Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。 |
 
 **返回值：**
