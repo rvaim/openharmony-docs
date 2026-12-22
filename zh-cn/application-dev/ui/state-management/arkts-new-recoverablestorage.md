@@ -54,7 +54,7 @@ this.context.setRestoreEnabled(true);
 
 在UIAbility的onCreate中调用[restoreWindowStage()](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)初始化页面内容存储，在AbilityStage的onCreate中调用[enableAppRecovery()](../../reference/apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足本场景，module.json5的srcEntry需指向该AbilityStage文件），并在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable()`为true（缺省为false）：
 
->**注意：**
+>**说明：**
 >
 >[enableAppRecovery()](../../reference/apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)必须在AbilityStage的onCreate（应用级入口）调用，否则异常退出场景不保存、不自动重启。
 >
