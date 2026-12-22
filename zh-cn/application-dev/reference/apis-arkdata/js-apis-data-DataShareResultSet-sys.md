@@ -545,14 +545,18 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 获取指定行中所有列的值，使用Promise异步回调。调用getRows后，结果集的当前行会自动移动到已获取的最后一行的下一行。
 
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
 **系统能力：** SystemCapability.DistributedDataManager.DataShare.Core
 
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| maxCount | number | 是 | 正整数，指定需要获取的最大行数。传入小数时会向下取整。。 |
-| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始，取值范围[0, rowCount-1]。不填时从当前行开始获取。传入小数时会向下取整。。 |
+| maxCount | number | 是 | 正整数，指定需要获取的最大行数。传入小数时会向下取整。 |
+| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始，取值范围[0, rowCount-1]。不填时从当前行开始获取。传入小数时会向下取整。 |
 
 **返回值：**
 
