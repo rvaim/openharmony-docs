@@ -566,4 +566,3 @@ void OH_Drawing_DestroyRunGlyphAdvances(OH_Drawing_Array* advances)
 | [OH_Drawing_Array](capi-drawing-oh-drawing-array.md)* advances | 指向渲染单元字形宽度数组[OH_Drawing_Array](capi-drawing-oh-drawing-array.md)对象的指针。 |
 
 
-

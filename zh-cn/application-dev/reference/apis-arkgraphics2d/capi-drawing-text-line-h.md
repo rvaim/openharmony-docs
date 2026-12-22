@@ -544,4 +544,3 @@ double OH_Drawing_TextLineGetAlignmentOffset(OH_Drawing_TextLine* line, double a
 | double | 计算得到的对齐所需偏移量，单位为物理像素px。 |
 
 
-

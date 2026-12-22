@@ -893,7 +893,7 @@ NativeDisplayManager_ErrorCode OH_NativeDisplayManager_RegisterDisplayAddListene
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeDisplayManager_DisplayAddCallback()](#oh_nativedisplaymanager_displayaddcallback) displayAddCallback | 屏幕连接后触发的回调函数，回调函数定义见[OH_NativeDisplayManager_DisplayAddCallback()](#oh_nativedisplaymanager_displayaddcallback)。 |
+| [OH_NativeDisplayManager_DisplayAddCallback](#oh_nativedisplaymanager_displayaddcallback) displayAddCallback | 屏幕连接后触发的回调函数，回调函数定义见[OH_NativeDisplayManager_DisplayAddCallback()](#oh_nativedisplaymanager_displayaddcallback)。 |
 | uint32_t *listenerIndex | 注册成功后返回的监听编号，<br>调用取消注册函数[OH_NativeDisplayManager_UnregisterDisplayAddListener()](#oh_nativedisplaymanager_unregisterdisplayaddlistener)时作为入参使用，此处作为出参返回。 |
 
 **返回：**
@@ -963,7 +963,7 @@ NativeDisplayManager_ErrorCode OH_NativeDisplayManager_RegisterDisplayRemoveList
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeDisplayManager_DisplayRemoveCallback()](#oh_nativedisplaymanager_displayremovecallback) displayRemoveCallback | 屏幕移除后触发的回调函数，回调函数定义见[OH_NativeDisplayManager_DisplayRemoveCallback()](#oh_nativedisplaymanager_displayremovecallback)。 |
+| [OH_NativeDisplayManager_DisplayRemoveCallback](#oh_nativedisplaymanager_displayremovecallback) displayRemoveCallback | 屏幕移除后触发的回调函数，回调函数定义见[OH_NativeDisplayManager_DisplayRemoveCallback()](#oh_nativedisplaymanager_displayremovecallback)。 |
 | uint32_t *listenerIndex | 注册成功后返回的监听编号，<br>调用取消注册函数[OH_NativeDisplayManager_UnregisterDisplayRemoveListener()](#oh_nativedisplaymanager_unregisterdisplayremovelistener)时作为入参使用，此处作为出参返回。 |
 
 **返回：**
@@ -1053,5 +1053,4 @@ NativeDisplayManager_ErrorCode OH_NativeDisplayManager_GetDisplayPosition(uint64
 | 类型 | 说明 |
 | -- | -- |
 | [NativeDisplayManager_ErrorCode](capi-oh-display-info-h.md#nativedisplaymanager_errorcode) | 返回DISPLAY_MANAGER_OK，表示操作成功。<br>返回DISPLAY_MANAGER_ERROR_ILLEGAL_PARAM，表示参数非法，如x或y为空指针、displayId无效，或屏幕显示模式非主屏和扩展模式。<br>返回DISPLAY_MANAGER_ERROR_SYSTEM_ABNORMAL，表示系统服务工作异常。 |
-
 

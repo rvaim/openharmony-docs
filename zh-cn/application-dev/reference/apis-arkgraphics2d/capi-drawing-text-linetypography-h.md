@@ -139,4 +139,3 @@ OH_Drawing_TextLine* OH_Drawing_LineTypographyCreateLine(OH_Drawing_LineTypograp
 | [OH_Drawing_TextLine](capi-drawing-oh-drawing-textline.md)* | 返回一个指向文本行对象[OH_Drawing_TextLine](capi-drawing-oh-drawing-textline.md)的指针。 |
 
 
-
