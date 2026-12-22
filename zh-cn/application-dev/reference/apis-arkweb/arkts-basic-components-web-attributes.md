@@ -4976,12 +4976,6 @@ adaptToHandedness(mode: WebHandednessFollowMode)
 | ------ | ---- | ---- | ---- |
 | mode | [WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode) | 是 | 握持指向性适配模式。 |
 
-**返回值：**
-
-| 类型 | 说明 |
-| ---- | ---- |
-| WebAttribute | 当前Web组件的属性对象。 |
-
 **示例：**
 
 ```ts
