@@ -74,7 +74,7 @@ OpenHarmony为开发者提供了用于创建VPN的API解决方案。当前提供
 import { common, Want } from '@kit.AbilityKit';
 import { vpnExtension } from '@kit.NetworkKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-// ···
+// ...
 
 const TITLE_FONT_SIZE = 35; // 标题字体大小
 const BUTTON_FONT_SIZE = 25; // 按钮字体大小
@@ -90,30 +90,30 @@ let want: Want = {
 @Component
 struct StartVpn {
   @State message: string = 'VPN';
-// ···
+  // ...
   build() {
     Row() {
       Column() {
-        // ···
+        // ...
         Text(this.message)
           .fontSize(TITLE_FONT_SIZE)
           .fontWeight(FontWeight.Bold)
-        // ···
+          // ...
           .onClick(() => {
-            hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Client');
+            hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Client');
           })
-        // ···
+        // ...
         Button($r('app.string.start_vpnExt'))
           .onClick(() => {
-            // ···
+            // ...
               vpnExtension.startVpnExtensionAbility(want)
-            // ···
+              // ...
           })
           .width('70%')
-        // ···
+          // ...
           .fontSize(BUTTON_FONT_SIZE)
           .margin(BUTTON_MARGIN)
-        // ···
+        // ...
       }.width('100%');
     }.height('100%');
 
@@ -168,7 +168,7 @@ struct StopVpn {
           .fontSize(TITLE_FONT_SIZE)
           .fontWeight(FontWeight.Bold)
           .onClick(() => {
-            hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Client');
+            hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Client');
           })
         // ...
         Button('Start Extension').onClick(() => {
@@ -182,7 +182,7 @@ struct StopVpn {
               // ...
             } catch (err) {
               // ...
-              hilog.error(0x0000, 'testTag', 'developTag', 'stop vpnExt Fail %{public}s', JSON.stringify(err) ?? '');
+              hilog.error(0x0000, 'testTag', 'stop vpnExt Fail %{public}s', JSON.stringify(err) ?? '');
             }
 
           })
@@ -205,13 +205,13 @@ private context = this.getUIContext().getHostContext() as common.VpnExtensionCon
 private vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection(this.context);
 
 Destroy() {
-  hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Destroy');
+  hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Destroy');
   // ...
   this.vpnConnection.destroy().then(() => {
-    hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Destroy Success');
+    hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Destroy Success');
     // ...
   }).catch((err: Error) => {
-     hilog.error(0x0000, 'testTag', 'developTag', 'vpn Destroy Failed: %{public}s', JSON.stringify(err) ?? '');
+     hilog.error(0x0000, 'testTag', 'vpn Destroy Failed: %{public}s', JSON.stringify(err) ?? '');
     // ...
   })
 }
