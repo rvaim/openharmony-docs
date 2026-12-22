@@ -2784,7 +2784,6 @@ Maximum connections from the same caller have been reached.
 
 调用方断开一些连接后重新发起连接。
 
-<!--Del-->
 ## 35600030 CLI工具不存在
 
 **错误信息**
@@ -2857,6 +2856,7 @@ write系统调用失败。
 
 缓冲区满或对端异常，尝试等待一段时间后重新写入。
 
+<!--Del-->
 ## 35600034 设备未处于开发者模式
 
 **错误信息**
@@ -2966,6 +2966,7 @@ The caller is not the session owner.
 **处理步骤**
 
 确认sessionId对应的会话是否由当前进程创建，需由会话创建进程调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)。
+<!--DelEnd-->
 
 ## 35600050 偶发性报错
 
@@ -2987,6 +2988,7 @@ System Error. 1. Failed to connect to the system service; 2. The system service 
 1. 退出应用后重新尝试。
 2. 重启设备后重新尝试。
 
+<!--Del-->
 ## 35600060 Function不存在
 
 **错误信息**
