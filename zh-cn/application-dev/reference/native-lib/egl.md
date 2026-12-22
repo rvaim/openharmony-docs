@@ -138,13 +138,13 @@ bool EGLCore::PrepareNativeBuffer() {
 OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 ```
 
-**eglPresentationTimeANDROID**
+**eglPresentationTimeANDROID()**
 
-eglPresentationTimeANDROID用于设置帧的期望上屏时间。该接口在OpenHarmony下的实现与Android原生实现存在差异，调用时机需要特别注意。
+从API version 12开始，支持使用EGL扩展接口eglPresentationTimeANDROID()设置帧的UI时间戳，单位为纳秒。
 
-Android原生实现中，该接口设置的期望上屏时间保存在EGL surface上，随下一次eglSwapBuffers提交的缓冲区一起上屏，因此在该帧绘制完成之后、eglSwapBuffers调用之前设置即可。
+要为当前帧设置时间戳，请在申请该帧的缓冲区之前调用eglPresentationTimeANDROID()。例如，在本帧首次调用eglQuerySurface()、glClear()或以glDraw开头的绘制接口（如glDrawArrays()）之前设置时间戳。缓冲区申请成功后再设置时间戳，不会改变该缓冲区的时间戳。
 
-OpenHarmony中，该接口通过[OH_NativeWindow_NativeWindowHandleOpt](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#oh_nativewindow_nativewindowhandleopt)设置本地窗口的缓冲区操作[SET_UI_TIMESTAMP](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#nativewindowoperation)。设置的时间戳先记录在本地窗口上，并在该帧缓冲区经[OH_NativeWindow_NativeWindowRequestBuffer](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#oh_nativewindow_nativewindowrequestbuffer)申请出来时固化到该缓冲区上，随后随[OH_NativeWindow_NativeWindowFlushBuffer](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/capi-external-window-h#oh_nativewindow_nativewindowflushbuffer)提交缓冲区一起上屏。因此本接口必须在本帧缓冲区被申请之前调用，即需要在该帧第一次调用eglQuerySurface、glClear以及任意glDraw开头的绘制接口之前调用本接口，否则设置的时间戳只会作用于下一帧的缓冲区。
+eglPresentationTimeANDROID()通过[OH_NativeWindow_NativeWindowHandleOpt()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)的[SET_UI_TIMESTAMP](../apis-arkgraphics2d/capi-external-window-h.md#nativewindowoperation)操作将时间戳记录在本地窗口上。调用[OH_NativeWindow_NativeWindowRequestBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowrequestbuffer)申请缓冲区时，系统将本地窗口当前的时间戳写入该缓冲区。调用[OH_NativeWindow_NativeWindowFlushBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowflushbuffer)提交缓冲区时，系统一并提交该时间戳。
 
 ## 支持的接口说明
 
