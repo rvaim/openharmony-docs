@@ -1414,6 +1414,56 @@ colorFilterEffect(filter: ColorFilter | undefined): T
 | -------- | -------- |
 | T | 返回当前组件，用于链式调用。 |
 
+**示例：**
+
+该示例通过[colorFilterEffect](#colorfiltereffect)为Navigation组件添加颜色滤镜，将蓝色分量降至原来的80%。点击“清除滤镜”按钮，将filter设为undefined，恢复原有颜色。点击“应用滤镜”按钮，重新应用滤镜。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct ColorFilterExample {
+  pageInfos: NavPathStack = new NavPathStack();
+  @State filter: ColorFilter | undefined = new ColorFilter(
+    [1, 0, 0, 0, 0,
+      0, 1, 0, 0, 0,
+      0, 0, 0.8, 0, 0,
+      0, 0, 0, 1, 0]);
+  @State useFilter: boolean = true;
+
+  build() {
+    Navigation(this.pageInfos) {
+      Column() {
+        Text('ColorFilterEffect 示例').fontSize(20).margin(20)
+        Button(this.useFilter ? '清除滤镜' : '应用滤镜')
+          .width('60%')
+          .height(40)
+          .margin(20)
+          .onClick(() => {
+            this.useFilter = !this.useFilter;
+            if (this.useFilter) {
+              this.filter = new ColorFilter(
+                [1, 0, 0, 0, 0,
+                  0, 1, 0, 0, 0,
+                  0, 0, 0.8, 0, 0,
+                  0, 0, 0, 1, 0]);
+            } else {
+              this.filter = undefined;
+            }
+          })
+        Column() {
+          Text('红色 RED').fontColor(Color.Red).fontSize(24).margin(10)
+          Text('绿色 GREEN').fontColor(Color.Green).fontSize(24).margin(10)
+          Text('蓝色 BLUE').fontColor(Color.Blue).fontSize(24).margin(10)
+          Text('黄色 YELLOW').fontColor(Color.Yellow).fontSize(24).margin(10)
+        }.margin(20)
+      }
+    }.title('ColorFilterIndex')
+    .colorFilterEffect(this.filter)
+  }
+}
+```
+
 ## 示例
 
 ### 示例1（设置图片不同属性效果）
