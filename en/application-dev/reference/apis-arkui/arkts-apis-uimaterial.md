@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ff8a796f6e3c9d9cc71e2c7cfb1c7898721d0c96 translatedAt=2026-12-16T08:41:45.265Z pushedAt=2026-12-17T02:45:18.830Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ff8a796f6e3c9d9cc71e2c7cfb1c7898721d0c96 translatedAt=2026-12-16T08:41:45.265Z pushedAt=2026-12-22T08:02:51.147Z nl=1 -->
 
 This module provides APIs for system materials. Different system materials correspond to different UI effects, including the [background color](arkui-ts/ts-universal-attributes-background.md#backgroundcolor), [border color](arkui-ts/ts-universal-attributes-border.md#bordercolor), [border width](arkui-ts/ts-universal-attributes-border.md#borderwidth), [shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow), and [material filter](arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23) effects. The system material currently provided is the immersive material type [ImmersiveMaterial](#immersivematerial). For its device compatibility and computing power performance, see the description of [ImmersiveMaterial](#immersivematerial).
 
@@ -474,7 +474,7 @@ ULTRA_THICK style:
 
 ### Example 2: Obtaining Material Configuration Information and Using an Empty Material to Disable the Immersive System Material
 
-This example shows how to use [uiMaterial.getMaterialInfo](#uimaterialgetmaterialinfo) to obtain the material configuration information of this application and use [empty](#empty) to disable the immersive system material effect for a specific component based on the set state.
+This example shows how to use [uiMaterial.getMaterialInfo()](#uimaterialgetmaterialinfo) to obtain the material configuration information of this application and use [empty](#empty) to disable the immersive system material effect for a specific component based on the set state.
 
 Since API version 26.0.0, the **uiMaterial.getMaterialInfo** and **empty** APIs are added.
 
@@ -692,7 +692,7 @@ On a low computing power device that supports immersive material:
 
 ### Example 5: Querying the Material Level and Whether Immersive Material Is Supported
 
-This example shows how to obtain the material level of the device through [uiMaterial.getGlobalMaterialLevel](#uimaterialgetglobalmateriallevel) and determine whether the device supports immersive material through [uiMaterial.isImmersiveMaterialSupported](#uimaterialisimmersivematerialsupported), and then decide whether to set immersive material for a component. With this adaptation approach, an application can reuse the same code on different devices that support and do not support immersive material. On devices that do not support immersive material, the application automatically degrades to the normal style, eliminating the need to write different code for different devices.
+This example shows how to obtain the material level of the device through [uiMaterial.getGlobalMaterialLevel()](#uimaterialgetglobalmateriallevel) and determine whether the device supports immersive material through [uiMaterial.isImmersiveMaterialSupported()](#uimaterialisimmersivematerialsupported), and then decide whether to set immersive material for a component. With this adaptation approach, an application can reuse the same code on different devices that support and do not support immersive material. On devices that do not support immersive material, the application automatically degrades to the normal style, eliminating the need to write different code for different devices.
 
 **getGlobalMaterialLevel** and **isImmersiveMaterialSupported** are added since API version 26.0.0.
 

@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-04T11:12:56.367Z pushedAt=2026-12-07T02:40:32.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a1413a93a78bae58223338409da989031bb35e6b translatedAt=2026-12-21T09:47:20.600Z pushedAt=2026-12-22T07:28:58.777Z nl=1 -->
 
 In the stage model, a window stage or window can use the [loadContent](arkts-apis-window-Window.md#loadcontent9) API to load pages, create a UI instance, and render page content to the associated window. Therefore, UI instances and windows are associated on a one-to-one basis. Some global UI APIs are executed in the context of certain UI instances. When calling these APIs, you must identify the UI context, and consequently UI instance, by tracing the call chain. If these APIs are called on a non-UI page or in some asynchronous callback not bound to the current UI context, the current UI context may fail to be identified, resulting in API execution errors.
 
@@ -454,7 +454,7 @@ Obtains the [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) col
 
 | Type                                             | Description                                                        |
 | ------------------------------------------------- | ------------------------------------------------------------ |
-| [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) | Background luminance color picker.|
+| [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) \| undefined | Background luminance sampler. **undefined** is returned if the sampler cannot be obtained. |
 
 **Example**
 
@@ -711,7 +711,7 @@ Collection of lifecycle callbacks for a modal UIExtension.
 | onRemoteReady | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[UIExtensionProxy](arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy)&gt; | No | Yes | Callback invoked after the UIExtensionAbility is connected. The callback parameter is a [UIExtensionProxy](arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy) instance, through which data can be sent to the launched ability. |
 | onReceive     | [ReceiveCallback](arkui-ts/ts-container-ui-extension-component-sys.md#receivecallback18) | No   | Yes   | Callback invoked when data sent by the launched ability is received.                  |
 | onError       | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | No   | Yes   | Callback invoked when an exception occurs during the running of the launched ability extension. The error information can be obtained through **code**, **name**, and **message** in the callback parameter. For details about the service error codes, see [UIExtension Error Codes](errorcode-uiextension.md). |
-| onTerminated  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[TerminationInfo](arkui-ts/ts-container-ui-extension-component-sys.md#terminationinfo12)&gt; | No | Yes | Callback invoked when the launched UIExtensionAbility exits normally by calling [terminateSelfWithResult](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult) or [terminateSelf](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself). |
+| onTerminated  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[TerminationInfo](arkui-ts/ts-container-ui-extension-component-sys.md#terminationinfo12)&gt; | No | Yes | Callback invoked when the launched UIExtensionAbility exits normally by calling [terminateSelfWithResult()](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult) or [terminateSelf()](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself). |
 | onDrawReady   | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;void&gt; | No   | Yes   | Callback invoked when the launched UIExtensionAbility draws the first frame.           |
 
 ## ComponentSnapshot<sup>12+</sup>

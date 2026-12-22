@@ -18,21 +18,21 @@ status: active
 
 [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)是UI类型的ExtensionAbility，常用于有进程隔离诉求的系统弹窗、状态栏、胶囊等模块化开发的场景。有嵌入式显示与系统弹窗两种形式。
 - 嵌入式显示启动需要与[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)一起配合使用，开发者可以在UIAbility的页面中通过UIExtensionComponent嵌入提供方应用的UIExtensionAbility提供的UI。UIExtensionAbility会在独立于UIAbility的进程中运行，完成其页面的布局和渲染。
-- 系统弹窗启动形式需要调用指定接口[ServiceExtensionContext.requestModalUIExtension](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11)或调用应用封装的指定接口启动UIExtensionAbility。
+- 系统弹窗启动形式需要调用指定接口[ServiceExtensionContext.requestModalUIExtension()](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11)或调用应用封装的指定接口启动UIExtensionAbility。
 
 ## 约束限制
 - 当前"sys/commonUI"、"sysDialog"和"sysPicker"类型的UIExtensionAbility仅支持系统应用使用，更详细的UIExtensionAbility类型介绍及对应权限管控可参见：[module.json5配置文件](../quick-start/module-configuration-file.md)。
 - UIExtensionAbility仅支持拥有前台窗口的应用拉起，处于后台运行的应用无法拉起UIExtensionAbility。
 
 ## 生命周期
-[UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)提供了[onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、[onSessionDestroy](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessiondestroy)、[onForeground](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onforeground)、[onBackground](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onbackground)和[onDestroy](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#ondestroy)生命周期回调，根据需要重写对应的回调方法。
+[UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)提供了[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、[onSessionDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessiondestroy)、[onForeground()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onforeground)、[onBackground()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onbackground)和[onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#ondestroy)生命周期回调，根据需要重写对应的回调方法。
 
-- **onCreate**：当UIExtensionAbility创建时回调，执行初始化业务逻辑操作。
-- **onSessionCreate**：当UIExtensionAbility界面内容对象创建后调用。
-- **onSessionDestroy**：当UIExtensionAbility界面内容对象销毁后调用。
-- **onForeground**：当UIExtensionAbility从后台转到前台时触发。
-- **onBackground**：当UIExtensionAbility从前台转到后台时触发。
-- **onDestroy**：当UIExtensionAbility销毁时回调，可以执行资源清理等操作。
+- **onCreate()**：当UIExtensionAbility创建时回调，执行初始化业务逻辑操作。
+- **onSessionCreate()**：当UIExtensionAbility界面内容对象创建后调用。
+- **onSessionDestroy()**：当UIExtensionAbility界面内容对象销毁后调用。
+- **onForeground()**：当UIExtensionAbility从后台转到前台时触发。
+- **onBackground()**：当UIExtensionAbility从前台转到后台时触发。
+- **onDestroy()**：当UIExtensionAbility销毁时回调，可以执行资源清理等操作。
 
 ## 选择合适的UIExtensionAbility进程模型
 [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)支持多实例，每个嵌入式显示对应一个UIExtensionAbility实例。多实例场景下默认是多进程，可配置多进程模型。
@@ -391,7 +391,7 @@ UIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-kit/js-ap
 
 ## 开发步骤
 
-为了便于表述，本例中将提供[UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)能力的一方称为提供方，将启动UIExtensionAbility的一方称为使用方，本例中使用方通过[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)容器启动UIExtensionAbility。系统弹框形式的使用方开发示例可参考文档：[requestModalUIExtension](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11)。
+为了便于表述，本例中将提供[UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)能力的一方称为提供方，将启动UIExtensionAbility的一方称为使用方，本例中使用方通过[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)容器启动UIExtensionAbility。系统弹框形式的使用方开发示例可参考文档：[requestModalUIExtension()](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11)。
 
 ### 开发UIExtensionAbility提供方
 
@@ -401,7 +401,7 @@ UIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-kit/js-ap
 
 2. 在uiextensionability目录，右键选择“New &gt; File”，新建一个.ets文件并命名为UIExtensionAbility.ets。
 
-3. 打开UIExtensionAbility.ets，导入UIExtensionAbility的依赖包，自定义类继承UIExtensionAbility并实现[onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、[onSessionDestroy](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessiondestroy)、[onForeground](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onforeground)、[onBackground](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onbackground)和[onDestroy](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#ondestroy)生命周期回调。
+3. 打开UIExtensionAbility.ets，导入UIExtensionAbility的依赖包，自定义类继承UIExtensionAbility并实现[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、[onSessionDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessiondestroy)、[onForeground()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onforeground)、[onBackground()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onbackground)和[onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#ondestroy)生命周期回调。
 
     ```ts
     import { Want, UIExtensionAbility, UIExtensionContentSession } from '@kit.AbilityKit';
@@ -438,7 +438,7 @@ UIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-kit/js-ap
     }
     ```
 
-4. [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)的[onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)中加载了入口页面文件pages/Extension.ets，并在entry\src\main\resources\base\profile\main_pages.json文件中添加"pages/Extension"声明，extension.ets内容如下。
+4. [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)的[onSessionCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)中加载了入口页面文件pages/Extension.ets，并在entry\src\main\resources\base\profile\main_pages.json文件中添加"pages/Extension"声明，extension.ets内容如下。
 
     ```ts
     import { UIExtensionContentSession } from '@kit.AbilityKit';

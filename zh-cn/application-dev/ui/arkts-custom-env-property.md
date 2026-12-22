@@ -56,7 +56,7 @@
 
 ## 限制条件
 - \@CustomEnv仅支持在\@Component和\@ComponentV2中使用，否则会有编译报错。
-```ts
+``` TypeScript
 
 const custom = CustomEnvKey.create<string>();
 // 错误用法，编译报错
@@ -79,7 +79,7 @@ struct Index {
 
 - \@CustomEnv的入参必须是通过[CustomEnvKey\<S\>](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenvkeys)的[create\<T\>](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#createt)方法创建的全局常量，且类型为开发者自定义的CustomEnvKey\<S\>，否则会编译报错，若开发者绕过编译检查，则会运行时报错。
 
-```ts
+``` TypeScript
 const custom = CustomEnvKey.create<string>();
 @Entry
 @Component
@@ -97,7 +97,7 @@ struct Index {
 ```
 
 - \@CustomEnv装饰的变量为只读特性，不允许开发者进行赋值操作，否则会有编译报错。
-```ts
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 
 const custom = CustomEnvKey.create<string>();
@@ -125,7 +125,7 @@ struct Index {
 ```
 
 - \@CustomEnv装饰的变量不能通过父组件传参进行初始化；若在组件实例化时以参数形式赋值，编译阶段会进行拦截并报错。
-```ts
+``` TypeScript
 
 const custom = CustomEnvKey.create<string>();
 
@@ -154,7 +154,7 @@ struct Child {
 ```
 
 - \@CustomEnv不会向上查找\@Component/\@ComponentV2中相同key的\@CustomEnv设置的值。
-```ts
+``` TypeScript
 
 const custom = CustomEnvKey.create<string>();
 
@@ -203,9 +203,8 @@ struct Child {
 
 新增的状态管理装饰器\@CustomEnv支持自定义key配置，并且可以指定变量的初始值。语法格式为：`@CustomEnv(custom) customVarName: string = 'hello world'`。其中`custom`为开发者自定义的环境变量key，类型为[CustomEnvKey\<S\>](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenvkeys)，`hello world`为该变量的初始值。
 
-<!-- @[CustomValue]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomValuePage.ets) -->
-```ts
+<!-- @[CustomValue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomValuePage.ets) -->
+``` TypeScript
 
 const customString = CustomEnvKey.create<string>();
 
@@ -232,7 +231,7 @@ struct CustomValue {
 \@CustomEnv支持简单类型和复杂类型的变量声明。简单类型包括string、number、boolean、enum等；复杂类型包括class、Object等对象类型。
 
 <!-- @[CustomEnvSupportClass](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvValueClassPage.ets) -->
-```ts
+``` TypeScript
 
 @ObservedV2
 class CustomVal {
@@ -273,7 +272,7 @@ struct ClassIndex {
 当子组件中使用\@CustomEnv装饰的变量向上查找环境变量值但未找到匹配的WithEnv组件时，该变量将使用声明时指定的初始值作为默认值。
 
 <!-- @[CustomEnvDefaultValue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvDefaultValPage.ets) -->
-```ts
+``` TypeScript
 
 const custom = CustomEnvKey.create<string>();
 
@@ -310,9 +309,8 @@ struct DefaultChild {
 
 以下示例中，Child组件中声明\@CustomEnv(custom)将被离它最近的内层WithEnv赋值，最终值为'the nearest WithEnv'。
 
-<!-- @[CustomEnvNearValue]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvNearPage.ets) -->
-```ts
+<!-- @[CustomEnvNearValue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvNearPage.ets) -->
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 
 const custom = CustomEnvKey.create<string>();
@@ -356,7 +354,7 @@ struct NearChild {
 当点击更新按钮导致\@Local装饰的变量值发生变化时，WithEnv组件中通过.customEnv()方法设置的值也会通知\@CustomEnv，此时子组件中\@CustomEnv装饰的变量将更新最新值并触发界面重新渲染，实现了完整的响应式更新链路。
 
 <!-- @[CustomEnvUpdateValue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvValUpdatePage.ets) -->
-```ts
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 
 const customMsge = CustomEnvKey.create<string>();
@@ -403,7 +401,7 @@ struct UpdateChild {
 在\@Component中，可通过[\@Watch](state-management/arkts-watch.md)监听\@CustomEnv装饰变量的变化。
 
 <!-- @[CustomEnvSupportWatch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportWatchPage.ets) -->
-```ts
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -460,9 +458,8 @@ struct WatchChild {
 
 当\@CustomEnv装饰的变量内部属性发生变化时，也会触发回调。
 
-<!-- @[CustomEnvDeepWatch]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportDeepWatchPage.ets) -->
-```ts
+<!-- @[CustomEnvDeepWatch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportDeepWatchPage.ets) -->
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -514,7 +511,7 @@ struct Child {
 在\@ComponentV2中，可通过\@Monitor监听\@CustomEnv装饰变量的变化。需要注意的是，仅当\@CustomEnv装饰的变量被整体赋值时才会触发\@Monitor监听回调，其内部属性的变化不会触发回调。
 
 <!-- @[CustomEnvSupportMonitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportMonitorPage.ets) -->
-```ts
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -578,7 +575,7 @@ struct MonitorChild {
 需要注意的是：在首次渲染的时候，Tab只会创建当前正在显示的TabContent，当切换所有TabContent后，TabContent才会被全部创建。
 
 <!-- @[CustomEnvSupportFreezed](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportComponentFreezePage.ets) -->
-```ts
+``` TypeScript
 import { WithEnv } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -652,9 +649,8 @@ struct FreezeChild {
 
 当装饰的对象是Array时，可以通过调用Array的接口`push`，`pop`，`shift`，`unshift`，`splice`，`copyWithin`，`fill`，`reverse`，`sort`更新Array中的数据。
 
-<!-- @[CustomEnvArray]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportArrayPage.ets) -->
-```ts
+<!-- @[CustomEnvArray](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportArrayPage.ets) -->
+``` TypeScript
 
 class Fruit {
   public name: string;
@@ -716,9 +712,8 @@ struct FruitPage {
 
 当装饰的对象是Date时，可通过调用Date的接口`setFullYear`，`setMonth`，`setDate`，`setHours`，`setMinutes`，`setSeconds`，`setMilliseconds`，`setTime`，`setUTCFullYear`，`setUTCMonth`，`setUTCDate`，`setUTCHours`，`setUTCMinutes`，`setUTCSeconds`，`setUTCMilliseconds`更新Date的属性。
 
-<!-- @[CustomEnvDate]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportDatePage.ets) -->
-```ts
+<!-- @[CustomEnvDate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportDatePage.ets) -->
+``` TypeScript
 
 const customDate = CustomEnvKey.create<Date>();
 
@@ -773,9 +768,8 @@ struct DatePickerExample {
 当装饰的对象是Map时，可以通过调用Map的接口`set`，`clear`，`delete`更新Map中的数据。
 
 
-<!-- @[CustomEnvMap]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportMapPage.ets) -->
-```ts
+<!-- @[CustomEnvMap](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportMapPage.ets) -->
+``` TypeScript
 
 const customMap = CustomEnvKey.create<Map<string, number>>();
 
@@ -836,9 +830,8 @@ struct MapSample {
 
 当装饰的对象是Set时，可以通过调用Set的接口`add`，`clear`，`delete`更新Set中的数据。
 
-<!-- @[CustomEnvSet]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportSetPage.ets) -->
-```ts
+<!-- @[CustomEnvSet](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportSetPage.ets) -->
+``` TypeScript
 
 const customSet = CustomEnvKey.create<Set<string>>();
 
@@ -896,9 +889,8 @@ struct SetSample {
 
 - \@CustomEnv装饰的变量传递给V1时，遵循V1状态变量装饰器不能接收\@ObservedV2装饰的class的规则。
 
-<!-- @[V2ToV1Mix]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvObservedV2MixV2ToV1Page.ets) -->
-```ts
+<!-- @[V2ToV1Mix](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvObservedV2MixV2ToV1Page.ets) -->
+``` TypeScript
 @ObservedV2
 class CustomDefaultValue {
   @Trace public defaultVal: string = 'hello';
@@ -945,9 +937,8 @@ struct PageTwoChild {
 
 - \@CustomEnv装饰的变量传递给V2时，遵循V2只有\@Param可以接收外部变量的规则。
 
-<!-- @[V1ToV2MixParam]
-(https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvMixParamV1ToV2Page.ets) -->
-```ts
+<!-- @[V1ToV2MixParam](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvMixParamV1ToV2Page.ets) -->
+``` TypeScript
 @ObservedV2
 class CustomStrValue {
   @Trace public defaultVal: string = 'hello';
@@ -995,7 +986,7 @@ struct PageOneChild {
 - \@CustomEnv提供状态管理V2的观察能力，当\@CustomEnv装饰的变量的类型被\@Observed装饰时，需要调用[enableV2Compatibility](../reference/apis-arkui/js-apis-stateManagement.md#enablev2compatibility19)使其具有观察类属性的能力，否则将无法观察类属性的变化。
 
 <!-- @[CustomEnvWithenableV2Compatibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvObservedMixV2ToV1WithenableV2CompatibilityPage.ets) -->
-```ts
+``` TypeScript
 import { UIUtils } from '@kit.ArkUI';
 
 @Observed

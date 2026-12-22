@@ -1646,8 +1646,6 @@ setNetworkInterfaceState(interfaceName: string, interfaceState: common.NetworkIn
 
 设置指定网络接口的状态。适用于企业网络管理场景，例如启用或禁用特定网络接口、实现网络访问控制、优化网络资源分配，帮助企业集中管理网络连接，确保网络访问符合企业安全策略。设置后立即生效，可通过[getNetworkInterfaceState](#networkmanagergetnetworkinterfacestate)查询网络接口最新状态。使用Promise异步回调。
 
-> **说明：**
-
 **起始版本：** 26.1.0
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
@@ -1660,8 +1658,8 @@ setNetworkInterfaceState(interfaceName: string, interfaceState: common.NetworkIn
 
 | 参数名 | 类型   | 必填 | 说明                                       |
 | ------ | ------ | ---- | ------------------------------------------ |
-| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。用ifconfig/ipconfig获取 |
-| interfaceState | [common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate) | 是   | 要设置的网络接口状态。[NetworkInterfaceState.UP/NetworkInterfaceState.DOWN] |
+| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。使用ipconfig/ifconfig获取网卡信息。 |
+| interfaceState | [common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate) | 是   | 要设置的网络接口状态。 |
 
 **返回值：**
 
@@ -1723,13 +1721,13 @@ getNetworkInterfaceState(interfaceName: string): Promise&lt;common.NetworkInterf
 
 | 参数名 | 类型   | 必填 | 说明                                       |
 | ------ | ------ | ---- | ------------------------------------------ |
-| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。用ifconfig/ipconfig获取 |
+| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。使用ipconfig/ifconfig获取网卡信息。 |
 
 **返回值：**
 
 | 类型                                                         | 说明                                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Promise&lt;[common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate)&gt; | Promise对象。返回指定网络接口的状态，[NetworkInterfaceState.UP/NetworkInterfaceState.DOWN] |
+| Promise&lt;[common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate)&gt; | Promise对象，返回指定网络接口的状态。 |
 
 **错误码**：
 

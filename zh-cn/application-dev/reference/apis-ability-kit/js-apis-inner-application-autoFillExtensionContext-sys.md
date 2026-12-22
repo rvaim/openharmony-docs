@@ -204,7 +204,7 @@ ServiceExtensionAbility是一类由系统提供的特殊[ExtensionAbility](../..
 | 16000011 | The context does not exist. |
 | 16000012 | The application is controlled. |
 | 16000013 | The application is controlled by EDM. |
-| 16000050 | Internal error. |
+| 16000050 | Internal error. Possible causes: 1.Connect to system service failed. 2.System service failed to communicate with dependency module. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
 | 16000070 | The extension cannot start the service. |
@@ -284,7 +284,7 @@ disconnectServiceExtensionAbility(connection: number): Promise\<void>
 | ------- | -------------------------------- |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 16000011 | The context does not exist. |
-| 16000050 | Internal error. |
+| 16000050 | Internal error. Possible causes: 1.Connect to system service failed. 2.System service failed to communicate with dependency module. |
 
 **示例：**
 

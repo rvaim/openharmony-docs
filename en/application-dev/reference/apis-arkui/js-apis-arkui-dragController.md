@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0bd31f970e01071c145da3999973e5a7342949bd translatedAt=2026-11-18T09:33:07.141Z pushedAt=2026-11-20T07:44:51.846Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b03d5a11c24734eef2aca5eaa725d0d70bd81ee3 translatedAt=2026-12-18T11:40:31.092Z pushedAt=2026-12-21T08:01:20.070Z nl=1 -->
 
 This module provides APIs for initiating drag actions. When receiving a gesture event, such as a touch or long-press event, an application can initiate a drag action and carry drag information therein. It is suitable for scenarios where the application needs to independently control the timing of drag initiation, drag preview effects, and drag data transfer, implementing more flexible custom drag interactions.
 
@@ -79,7 +79,7 @@ struct DragControllerPage {
   @State text: string = ''
 
   @Builder
-  draggingBuilder() {
+  DraggingBuilder() {
     Column() {
       Text('DraggingBuilder')
         .fontColor(Color.White)
@@ -1163,7 +1163,7 @@ Applies a foreground color animation to the drag preview. It does not take effec
 | Name  | Type                            | Mandatory| Description                              |
 | -------- | -------------------------------- | ---- | -----------------------------------|
 | options  | [AnimationOptions](#animationoptions11)                | Yes   | Animation options for the foreground color change, which are used to set the animation duration, animation curve, and other effects. |
-| handler  | () => void                         | Yes  | Callback used to change attributes such as the background mask color. |
+| handler  | () => void                         | Yes  | Callback used to change attributes such as the foreground color. |
 
 **Example**
 

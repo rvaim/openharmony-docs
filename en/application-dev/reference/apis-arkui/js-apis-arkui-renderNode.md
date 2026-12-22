@@ -1,12 +1,11 @@
 # RenderNode
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @sunbees-->
 <!--Designer: @sunbees-->
 <!--Tester: @khq-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3941aef1b3f2e81ba6f36ef0d30f9e1a4994e8fa translatedAt=2026-07-29T09:17:58.023Z pushedAt=2026-08-03T11:03:20.752Z -->
+<!-- md-trans-meta sourceCommit=b10c92fb503e0e193b0a75761af92398ab1083b1 translatedAt=2026-12-21T09:45:48.252Z pushedAt=2026-12-22T07:24:10.563Z nl=1 -->
 
 The **RenderNode** module provides APIs for creating a RenderNode in custom drawing settings with C APIs. **RenderNode** also supports capabilities such as render node tree management (adding, removing, and querying child nodes), visual attribute settings like background color and opacity, transformations (scaling, rotation, translation, and transformation matrices), shadows, borders, masks and clipping, and blur effects. It is suitable for custom rendering and node tree management scenarios in the stage model.
 
@@ -266,7 +265,6 @@ Deletes the specified child node from this RenderNode.
 | node   | [RenderNode](#rendernode-1) | Yes  | Child node to delete.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -322,7 +320,6 @@ struct Index {
   }
 }
 ```
-
 ### clearChildren
 
 clearChildren(): void
@@ -566,7 +563,6 @@ Obtains the next sibling node of this RenderNode.
 | [RenderNode](#rendernode-1) \| null | Next sibling node of the current RenderNode. If the RenderNode does not have the next sibling node, null is returned.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -618,7 +614,7 @@ struct Index {
         .height(350)
       Button('getNextSibling')
         .onClick(() => {
-          const child = renderNode.getChild(1);
+          const child = renderNode.getChild(1); 
           if (child === null) {
             console.error(`the child is null`);
           } else {
@@ -653,7 +649,6 @@ Obtains the previous sibling node of this RenderNode.
 | [RenderNode](#rendernode-1) \| null | Previous sibling node of the current RenderNode. If the RenderNode does not have the previous sibling node, null is returned.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -754,7 +749,6 @@ Obtains the background color of this RenderNode.
 | number | Background color of the current RenderNode. The default value is **0X00000000**.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -824,7 +818,6 @@ Obtains whether this RenderNode needs to be clipped.
 | boolean | Whether the current RenderNode needs to be clipped. The default value is **true**.<br>The value **true** means the RenderNode needs to be clipped, and **false** means the opposite. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -901,7 +894,6 @@ Obtains the opacity of this RenderNode.
 | number | Opacity of the current RenderNode. The default value is **1**, which means opaque.<br>Value range: [0, 1]. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -973,7 +965,6 @@ Obtains the size of this RenderNode.
 | [Size](./js-apis-arkui-graphics.md#size) | Size of the current RenderNode. The default value is **{ width: 0, height: 0 }**. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1044,7 +1035,6 @@ Obtains the position of this RenderNode.
 | [Position](./js-apis-arkui-graphics.md#position) | Position of the current RenderNode. The default value is **{ x: 0, y: 0 }**.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1116,7 +1106,6 @@ Obtains the size and position of this RenderNode.
 | [Frame](./js-apis-arkui-graphics.md#frame) | Size and position of the current RenderNode. The default value is **{ x: 0, y: 0, width: 0, height: 0 }**. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1187,7 +1176,6 @@ Obtains the pivot of this RenderNode.
 | [Pivot](./js-apis-arkui-graphics.md#pivot) | Pivot of the current RenderNode. The default value is **{ x: 0.5, y: 0.5}**.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1261,7 +1249,6 @@ Obtains the scale factor of the current RenderNode.
 | [Scale](./js-apis-arkui-graphics.md#scale) | Scale factor of the current RenderNode. The default value is **{ x: 1, y: 1 }**. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1333,7 +1320,6 @@ Obtains the translation amount of this RenderNode.
 | [Translation](./js-apis-arkui-graphics.md#translation) | Translation amount of the current RenderNode. The default value is **{ x: 0, y: 0 }**.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1405,7 +1391,6 @@ Obtains the rotation angle of this RenderNode.
 | [Rotation](./js-apis-arkui-graphics.md#rotation) | Rotation angle of the current RenderNode. The default value is **{ x: 0, y: 0, z: 0}**.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1465,7 +1450,6 @@ Sets the transformation matrix for this RenderNode.
 get transform(): Matrix4
 
 Obtains the transformation matrix of this RenderNode. The default value is as follows:
-
 ```ts
 [
   1, 0, 0, 0,
@@ -1486,7 +1470,6 @@ Obtains the transformation matrix of this RenderNode. The default value is as fo
 | [Matrix4](./js-apis-arkui-graphics.md#matrix4) | Transformation matrix of the current RenderNode. The default value is the identity matrix. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1563,7 +1546,6 @@ Obtains the shadow color of this RenderNode.
 | number | Shadow color of the current RenderNode, in ARGB format. The default value is **0X00000000**.|
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -1751,7 +1733,6 @@ struct Index {
   }
 }
 ```
-
 ### shadowAlpha
 
 set shadowAlpha(alpha: number)
@@ -1931,7 +1912,7 @@ Obtains the shadow blur radius of this RenderNode.
 
 | Type  | Description                                     |
 | ------ | ----------------------------------------- |
-| number | Shadow blur radius of the current RenderNode. The default value is **0**.<br> Value range: [0, +∞). |
+| number | Shadow blur radius of the current RenderNode, in vp. The default value is **0**.<br> Value range: [0, +∞). |
 
 **Example**
 
@@ -2279,7 +2260,6 @@ Obtains the border style of this RenderNode.
 | [Edges](./js-apis-arkui-graphics.md#edgest12)\<[BorderStyle](./arkui-ts/ts-appendix-enums.md#borderstyle)> | Border style of the RenderNode. The default style for all borders is **BorderStyle.Solid**. |
 
 **Example**
-
 ```ts
 import { RenderNode, FrameNode, NodeController } from '@kit.ArkUI';
 
@@ -2489,6 +2469,7 @@ Sets the border corner radius for this RenderNode.
 | Name| Type                                                        | Mandatory| Description                  |
 | ------ | ------------------------------------------------------------ | ---- | ---------------------- |
 | radius | [BorderRadiuses](./js-apis-arkui-graphics.md#borderradiuses12) | Yes  | Border corner radius of the RenderNode, in vp.|
+
 
 get borderRadius(): BorderRadiuses
 
@@ -3017,7 +2998,7 @@ Queries whether the current RenderNode object has released its reference to the 
 
 | Type   | Description              |
 | ------- | ------------------ |
-| boolean | Whether the reference to the backend node is released. The value **true** indicates that the reference to the backend node is released, and **false** indicates the opposite. |
+| boolean | Whether the reference to the backend entity node is released. The value **true** indicates that the reference to the backend entity node is released, and **false** indicates the opposite. |
 
 **Example**
 

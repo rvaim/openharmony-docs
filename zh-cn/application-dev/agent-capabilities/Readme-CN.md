@@ -17,7 +17,6 @@
     - [Ability管理工具（ohos-aa）](cli-command-aa.md)
     - [查询应用信息命令（public-dump）](cli-public-dump.md)
     - [剪贴板命令（ohos-pasteboard）](cli-command-pasteboard.md)
-    - [字体管理命令（ohos-fontManager）](cli-command-font-manager.md)
     - [窗口管理命令（ohos-window）](cli-command-window.md)
     - [输入法框架命令（ohos-imf）](cli-command-imf.md)
     - [USB管理命令（ohos-usbManager）](cli-command-usb-manager.md)
@@ -32,4 +31,5 @@
     - [显示状态管理命令（ohos-displayManager）](cli-command-display-manager.md)
     <!--Del-->
     - [网络共享管理工具（ohos-networkShare）](cli-command-networkshare.md)
+    - [字体管理命令（ohos-fontManager）（仅对系统应用开放）](cli-command-font-manager-sys.md)
     <!--DelEnd-->

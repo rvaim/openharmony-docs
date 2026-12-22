@@ -26,7 +26,7 @@ import { systemConfiguration } from '@kit.AbilityKit';
 
 ## UpdatedCallback
 
-UpdatedCallback是监听系统环境变化的回调函数，开发者可通过[ApplicationContext.onSystemConfigurationUpdated](js-apis-inner-application-applicationContext.md#applicationcontextonsystemconfigurationupdated24)方法注册自定义的UpdatedCallback，来监听系统环境变化。
+UpdatedCallback是监听系统环境变化的回调函数，开发者可通过[ApplicationContext.onSystemConfigurationUpdated()](js-apis-inner-application-applicationContext.md#applicationcontextonsystemconfigurationupdated24)方法注册自定义的UpdatedCallback，来监听系统环境变化。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 

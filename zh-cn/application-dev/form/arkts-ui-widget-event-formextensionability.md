@@ -74,7 +74,7 @@
     }
     ```
 
-- 在EntryFormAbility.ets中，导入相关模块
+- 在EntryFormAbility.ts中，导入相关模块
 
     ```TypeScript
     // entry/src/main/ets/entryformability/EntryFormAbility.ts

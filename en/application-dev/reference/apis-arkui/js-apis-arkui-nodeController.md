@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=a5a9b13e76430cfff45e4873767cacc1b9c0082b translatedAt=2026-08-29T09:36:36.056Z pushedAt=2026-08-31T11:55:31.023Z -->
+<!-- md-trans-meta sourceCommit=27399daffad9cc618af8a7ae1576a7b6ebf3b163 translatedAt=2026-12-21T09:44:49.327Z pushedAt=2026-12-22T07:23:47.395Z nl=1 -->
 
 The **NodeController** module provides APIs for managing custom nodes, such as creating, showing, and updating custom nodes, and APIs for mounting custom nodes to a [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). It is suitable for scenarios where custom nodes need to be dynamically created, updated, and reused on a page.
 
@@ -41,7 +41,7 @@ Alternatively, the callback can be triggered through the **rebuild()** API of **
 
 > **NOTE**
 >
-> [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) does not support cross-instance reuse. If [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) is reused across instances and [NodeController](#nodecontroller-1) passed to [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) triggers the [makeNode](#makenode) callback, the [UIContext](./arkts-apis-uicontext-uicontext.md) object in the input parameter may be **undefined**. In this case, you need to check whether the object is **undefined** to prevent [invalid UIContext](../../ui/arkts-wrong-uicontext-debug.md#identifying-uicontext-errors) when the input parameter is used.
+> [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) does not support cross-instance reuse. If [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) is reused across instances and [NodeController](#nodecontroller-1) passed to [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) triggers the [makeNode()](#makenode) callback, the [UIContext](./arkts-apis-uicontext-uicontext.md) object in the input parameter may be **undefined**. In this case, you need to check whether the object is **undefined** to prevent [invalid UIContext](../../ui/arkts-wrong-uicontext-debug.md#identifying-uicontext-errors) when the input parameter is used.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -91,11 +91,11 @@ Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) b
 
 onAttach?(): void
 
-Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) bound to this **NodeController** instance is attached to the main node tree. It is triggered at the same time as [aboutToAppear](#abouttoappear) (both when the **NodeContainer** is attached to the main node tree). The difference is that **onAttach** is a synchronous callback while **aboutToAppear** is an asynchronous callback, so **onAttach** is executed before **aboutToAppear**.
+Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) bound to this **NodeController** instance is attached to the main node tree. It is triggered at the same time as [aboutToAppear()](#abouttoappear) (both when the **NodeContainer** is attached to the main node tree). The difference is that **onAttach** is a synchronous callback while **aboutToAppear** is an asynchronous callback, so **onAttach** is executed before **aboutToAppear**.
 
 > **NOTE**
 >
-> For details about the callback timing, see [onAttach](arkui-ts/ts-universal-events-show-hide.md#onattach12).
+> For details about the callback timing, see [onAttach()](arkui-ts/ts-universal-events-show-hide.md#onattach12).
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -105,11 +105,11 @@ Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) b
 
 onDetach?(): void
 
-Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) bound to this **NodeController** instance is detached from the main node tree. It is triggered at the same time as [aboutToDisappear](#abouttodisappear) (both when the **NodeContainer** is detached from the main node tree). Both are synchronous callbacks. During the detachment process, the framework triggers **onDetach** first and then **aboutToDisappear**, so **onDetach** is executed before **aboutToDisappear**.
+Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) bound to this **NodeController** instance is detached from the main node tree. It is triggered at the same time as [aboutToDisappear()](#abouttodisappear) (both when the **NodeContainer** is detached from the main node tree). Both are synchronous callbacks. During the detachment process, the framework triggers **onDetach** first and then **aboutToDisappear**, so **onDetach** is executed before **aboutToDisappear**.
 
 > **NOTE**
 >
-> For details about the callback timing, see [onDetach](arkui-ts/ts-universal-events-show-hide.md#ondetach12).
+> For details about the callback timing, see [onDetach()](arkui-ts/ts-universal-events-show-hide.md#ondetach12).
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -119,7 +119,7 @@ Called when the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) b
 
 onWillBind?(containerId: number): void
 
-Called when **NodeController** is about to be bound to [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered before [onBind](#onbind18). Both are optional callbacks, and the corresponding logic can be executed before or after binding as needed.
+Called when **NodeController** is about to be bound to [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered before [onBind()](#onbind18). Both are optional callbacks, and the corresponding logic can be executed before or after binding as needed.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -135,7 +135,7 @@ Called when **NodeController** is about to be bound to [NodeContainer](arkui-ts/
 
 onWillUnbind?(containerId: number): void
 
-Called when **NodeController** is about to be unbound from [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered before [onUnbind](#onunbind18). Both are optional callbacks, and the corresponding logic can be executed before or after unbinding as needed.
+Called when **NodeController** is about to be unbound from [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered before [onUnbind()](#onunbind18). Both are optional callbacks, and the corresponding logic can be executed before or after unbinding as needed.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -151,7 +151,7 @@ Called when **NodeController** is about to be unbound from [NodeContainer](arkui
 
 onBind?(containerId: number): void
 
-Called after **NodeController** is bound to [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered after [onWillBind](#onwillbind18). Both are optional callbacks, and the corresponding logic can be executed before or after binding as needed.
+Called after **NodeController** is bound to [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered after [onWillBind()](#onwillbind18). Both are optional callbacks, and the corresponding logic can be executed before or after binding as needed.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -167,7 +167,7 @@ Called after **NodeController** is bound to [NodeContainer](arkui-ts/ts-basic-co
 
 onUnbind?(containerId: number): void
 
-Called after **NodeController** is unbound from [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered after [onWillUnbind](#onwillunbind18). Both are optional callbacks, and the corresponding logic can be executed before or after unbinding as needed.
+Called after **NodeController** is unbound from [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md). This callback is triggered after [onWillUnbind()](#onwillunbind18). Both are optional callbacks, and the corresponding logic can be executed before or after unbinding as needed.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -215,7 +215,7 @@ Called when [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) bound
 
 rebuild(): void
 
-Notifies the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) component to call the [makeNode](#makenode) API again to change the child node. For example, when the content data displayed by **NodeContainer** changes and the displayed child node needs to be updated, this API can be called to trigger a rebuild.
+Notifies the [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) component to call the [makeNode()](#makenode) callback again to change the child node. For example, when the content data displayed by **NodeContainer** changes and the displayed child node needs to be updated, this API can be called to trigger a rebuild.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -235,7 +235,7 @@ This example demonstrates how to implement lifecycle callbacks of the **NodeCont
 
 It implements lifecycle callbacks for the **NodeContainer** node attachment to the main node tree and detachment from the main node tree through **aboutToAppear** and **aboutToDisappear**.
 
-It also shows how to mount a BuilderNode using **NodeController**.
+It also shows how to attach a BuilderNode using **NodeController**.
 
 ```ts
 import { NodeController, BuilderNode, Size, FrameNode, UIContext } from '@kit.ArkUI';

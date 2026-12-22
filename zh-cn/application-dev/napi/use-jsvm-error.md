@@ -286,7 +286,7 @@ static JSVM_Value JsVmThrowSyntaxError(JSVM_Env env, JSVM_CallbackInfo info)
     // 通过OH_JSVM_RunScript接口运行JS代码
     JSVM_Status status = OH_JSVM_RunScript(env, script, &scriptResult);
     if (status != JSVM_OK) {
-        // 如果JSVM_RunScript接口返回状态不为JSVM_OK，则抛出一个SyntaxError
+        // 如果OH_JSVM_RunScript接口返回状态不为JSVM_OK，则抛出一个SyntaxError
         OH_JSVM_ThrowSyntaxError(env, "JsVmThrowSyntaxError", "throw syntax error");
         GetLastErrorAndClean(env);
         return nullptr;

@@ -44,7 +44,7 @@ import { insightIntentDriver } from '@kit.AbilityKit';
 | insightIntentParam | Record\<string, Object> | 否 | 否 | 意图调用参数。 |
 | executeMode | [insightIntent.ExecuteMode](js-apis-app-ability-insightIntent.md#executemode) | 否 | 否 | 意图调用执行模式。 如果通过[@InsightIntentLink](js-apis-app-ability-InsightIntentDecorator.md#insightintentlink)装饰器定义的意图来实现应用跳转，此字段需填写（可填ExecuteMode枚举类型中的任意值），但不会影响应用跳转的实际执行逻辑。 |
 | displayId<sup>12+</sup> | number | 否 | 是 | 意图调用时指定的物理屏幕id，该参数应为整数，仅在executeMode为UI_ABILITY_FOREGROUND时生效。 |
-| uris<sup>18+</sup> | Array&lt;string&gt; | 否 | 是 | 意图调用时，意图调用方给意图执行方授权的URI列表。 如果通过[@InsightIntentLink](js-apis-app-ability-InsightIntentDecorator.md#insightintentlink)装饰器定义的意图来实现应用跳转，此字段必选，仅读取数组第一个元素作为[openLink](js-apis-inner-application-uiAbilityContext.md#openlink12)的URI。 |
+| uris<sup>18+</sup> | Array&lt;string&gt; | 否 | 是 | 意图调用时，意图调用方给意图执行方授权的URI列表。 如果通过[@InsightIntentLink](js-apis-app-ability-InsightIntentDecorator.md#insightintentlink)装饰器定义的意图来实现应用跳转，此字段必选，仅读取数组第一个元素作为[openLink()](js-apis-inner-application-uiAbilityContext.md#openlink12)的URI。 |
 | flags<sup>18+</sup> | number | 否 | 是 | 意图调用时，意图调用方给意图执行方授权的uris的[flags](js-apis-app-ability-wantConstant.md#flags)。 <br>**说明：**<br>该参数仅支持FLAG_AUTH_READ_URI_PERMISSION、FLAG_AUTH_WRITE_URI_PERMISSION、FLAG_AUTH_READ_URI_PERMISSION\|FLAG_AUTH_WRITE_URI_PERMISSION。|
 | userId<sup>23+</sup> | number | 否 | 是 | 目标意图所属的用户ID。<br>**说明：**<br>如果调用方应用的用户ID与目标意图所属的用户ID不同，则需要申请权限`ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS`。    |
 | deviceId | string | 否 | 是 | 连接的目标设备ID。<br>**说明：**<br>如果调用方应用的设备ID与目标意图所属的设备ID不同，则需要申请权限`ohos.permission.EXECUTE_DISTRIBUTED_INTENT`。<br>**起始版本：** 26.0.0    |
@@ -54,7 +54,7 @@ import { insightIntentDriver } from '@kit.AbilityKit';
 
 ## CancellationSignal
 
-用于主动终止在途意图的取消信号。创建实例后，通过[ExecuteParam.cancellationSignal](#executeparam)传入[insightIntentDriver.execute](#insightintentdriverexecute)，即可调用cancel()取消对应执行。仅当意图定义中的cancellable为true时该信号才生效；若对未声明可取消能力的意图传入信号，框架将在提交时直接拦截并抛出401错误。cancel()具备幂等性（仅首次生效），返回void且不抛异常；若绑定任务不存在或已结束，则静默忽略（no-op）。所有执行结果均通过execute()返回的Promise收敛（取消成功后Promise将以错误码16000139拒绝）。单个CancellationSignal实例仅限绑定一次任务，不可重复用于后续的execute()调用。
+用于主动终止在途意图的取消信号。创建实例后，通过[ExecuteParam.cancellationSignal](#executeparam)传入[insightIntentDriver.execute()](#insightintentdriverexecute)，即可调用cancel()取消对应执行。仅当意图定义中的cancellable为true时该信号才生效；若对未声明可取消能力的意图传入信号，框架将在提交时直接拦截并抛出401错误。cancel()具备幂等性（仅首次生效），返回void且不抛异常；若绑定任务不存在或已结束，则静默忽略（no-op）。所有执行结果均通过execute()返回的Promise收敛（取消成功后Promise将以错误码16000139拒绝）。单个CancellationSignal实例仅限绑定一次任务，不可重复用于后续的execute()调用。
 
 **起始版本**：26.1.0
 
@@ -155,7 +155,7 @@ isCancelled(): boolean
 | userId      | number | 否   | 是   | 目标意图所属的用户ID。<br/>**说明：**<br/>如果调用方应用的用户ID与目标意图所属的用户ID不同，则需要申请权限`ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS`。   |
 ## InsightIntentType<sup>20+</sup>
 
-表示通过意图装饰器定义的意图类型，可通过[getAllInsightIntentInfo](#insightintentdrivergetallinsightintentinfo20)等方法返回的[LinkIntentInfo](#linkintentinfo20)获取。
+表示通过意图装饰器定义的意图类型，可通过[getAllInsightIntentInfo()](#insightintentdrivergetallinsightintentinfo20)等方法返回的[LinkIntentInfo](#linkintentinfo20)获取。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -383,7 +383,7 @@ EntityInfo继承自[IntentEntityDecoratorInfo](./js-apis-app-ability-InsightInte
 
 ## GetInsightIntentFlag<sup>20+</sup>
 
-意图信息（[InsightIntentInfo](#insightintentinfo20)）的标识，用于[getAllInsightIntentInfo](#insightintentdrivergetallinsightintentinfo20)、[getInsightIntentInfoByBundleName](#insightintentdrivergetinsightintentinfobybundlename20)和[getInsightIntentInfoByIntentName](#insightintentdrivergetinsightintentinfobyintentname20)接口查询意图信息。
+意图信息（[InsightIntentInfo](#insightintentinfo20)）的标识，用于[getAllInsightIntentInfo()](#insightintentdrivergetallinsightintentinfo20)、[getInsightIntentInfoByBundleName()](#insightintentdrivergetinsightintentinfobybundlename20)和[getInsightIntentInfoByIntentName()](#insightintentdrivergetinsightintentinfobyintentname20)接口查询意图信息。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

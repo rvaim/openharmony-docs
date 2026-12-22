@@ -233,7 +233,6 @@ static JSVM_Value WasmDemo(JSVM_Env env, JSVM_CallbackInfo info)
 
     JSVM_Value result;
     OH_JSVM_GetBoolean(env, true, &result);
-    OH_LOG_INFO(LOG_APP, "JSVM resultInt: %{public}d", result);
     return result;
 }
 

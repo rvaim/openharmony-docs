@@ -1247,7 +1247,7 @@ try {
 | status         | [UserRecognitionStatus](#userrecognitionstatus) | 否   | 否   | 识别状态。                        |
 | userId         | number                                  | 否   | 否   | 识别的系统用户ID，为非负整数。                              |
 | userInfo       | string                                  | 否   | 否   | 识别用户的信息。                                           |
-| authTrustLevel | [AuthTrustLevel](#authtrustlevel8)      | 否   | 是   | 认证信任等级。仅在status为MATCH时有效。                    |
+| authTrustLevel | [AuthTrustLevel](#authtrustlevel8)      | 否   | 是   | 认证可信等级。仅在status为MATCH时有效。                    |
 
 ## UserRecognitionResultCallback
 
@@ -1277,7 +1277,7 @@ type UserRecognitionResultCallback = (result: UserRecognitionResult) => void
 
 > **说明：**
 >
-> 每次调用getUserRecognitionMgr()返回新的UserRecognitionMgr实例。onUserRecognitionChange()和offUserRecognitionChange()需使用同一实例。
+> 每次调用[getUserRecognitionMgr()](#userauthgetuserrecognitionmgr)返回新的UserRecognitionMgr实例。[onUserRecognitionChange()](#onuserrecognitionchange)和[offUserRecognitionChange()](#offuserrecognitionchange)需使用同一实例。
 
 **起始版本：** 26.0.1
 
@@ -1323,7 +1323,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   mgr.getUserRecognitionResult()
     .then((result: userAuth.UserRecognitionResult) => {
@@ -1372,7 +1372,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   let callback: userAuth.UserRecognitionResultCallback = (result: userAuth.UserRecognitionResult) => {
     console.info(`status: ${result.status}, userId: ${result.userId}`);
@@ -1401,7 +1401,7 @@ offUserRecognitionChange(callback?: UserRecognitionResultCallback): void
 
 | 参数名   | 类型                                                         | 必填 | 说明                           |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------ |
-| callback | [UserRecognitionResultCallback()](#userrecognitionresultcallback) | 否   | 要取消的回调。仅可取消通过本实例[onUserRecognitionChange()](#onuserrecognitionchange)订阅的回调；不指定则取消本实例下所有已注册的回调。 |
+| callback | [UserRecognitionResultCallback](#userrecognitionresultcallback) | 否   | 要取消的回调。仅可取消通过本实例[onUserRecognitionChange()](#onuserrecognitionchange)订阅的回调；不指定则取消本实例下所有已注册的回调。 |
 
 **错误码：**
 
@@ -1418,7 +1418,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   let callback: userAuth.UserRecognitionResultCallback = (result: userAuth.UserRecognitionResult) => {
     console.info(`status: ${result.status}, userId: ${result.userId}`);
@@ -1470,7 +1470,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   console.info(`get user recognition mgr: ${mgr}`);
 }
