@@ -1018,7 +1018,7 @@ httpRequest.off("headerReceive");
 
 on(type: "headersReceive", callback: Callback\<Object\>): void
 
-订阅HTTP Response Header 事件。
+订阅HTTP Response Header事件。使用callback异步回调。该回调在收到服务端返回的完整HTTP响应头时触发，触发时机在请求发送之后、响应体数据接收之前。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1029,7 +1029,7 @@ on(type: "headersReceive", callback: Callback\<Object\>): void
 | 参数名   | 类型               | 必填 | 说明                        |
 | -------- | ------------------ | ---- |---------------------------|
 | type     | string             | 是   | 订阅的事件类型：'headersReceive'。 |
-| callback | Callback\<Object\> | 是   | 回调函数，返回HTTP响应头对象。         |
+| callback | Callback\<Object\> | 是   | 回调函数，返回HTTP响应头对象。在收到HTTP响应头时触发。         |
 
 **示例：**
 
@@ -2430,6 +2430,8 @@ addChain(chain: HttpInterceptor[]): boolean
 > **说明：**
 >
 > 拦截器链中不能包含相同类型的拦截器实例。如果传入相同类型的拦截器，会抛出错误码2300802（Duplicated interceptor type in the chain）。
+>
+> 拦截器链中的拦截器实例总数（链中已有的实例数与本次传入的实例数之和）不能超过100。超过时抛出错误码2300802（Chain size exceeds maximum limit），并返回false。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -2455,7 +2457,7 @@ HTTP错误码映射关系：2300000 + curl错误码。更多常用错误码可�
 | 错误码ID    | 错误信息                                               |
 | ------      | --------------------------------------                |
 | 2300801 | Parameter type not supported by the interceptor.          |
-| 2300802 | Duplicated interceptor type in the chain.                 |
+| 2300802 | Duplicated interceptor type in the chain.<br>Chain size exceeds maximum limit. |
 | 2300999 | Internal error.                                           |
 
 **示例：**

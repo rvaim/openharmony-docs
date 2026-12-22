@@ -638,6 +638,46 @@ The specified identity verification field does not match that on the server.
 
 Check whether the specified identity verification field matches that on the server.
 
+## 2300801 Parameter Type Not Supported by the Interceptor
+
+**Error Message**
+
+Parameter type not supported by the interceptor.
+
+**Description**
+
+The parameter type or number of parameters is invalid when `addChain` or `apply` is called.
+
+**Possible Causes**
+
+1. When `addChain` is called, `chain` is not passed, the number of parameters is not 1, or `chain` is not an array or is an empty array.
+2. When `apply` is called, `httpRequest` is not passed, the number of parameters is not 1, or `httpRequest` is not an object.
+
+**Solution**
+
+1. Check the number of parameters when calling `addChain` or `apply`, and pass only one parameter.
+2. Make sure that a non-empty array of `HttpInterceptor` is passed to `addChain`, and a valid `HttpRequest` object is passed to `apply`.
+
+## 2300802 Duplicated Interceptor Type or Interceptor Limit Exceeded
+
+**Error Message**
+
+Duplicated interceptor type in the chain.<br>Chain size exceeds maximum limit.
+
+**Description**
+
+When an interceptor is added to the chain, the interceptor type is duplicated, or the total number of interceptor instances in the chain exceeds the upper limit.
+
+**Possible Causes**
+
+1. The passed `chain` or the existing interceptors in the chain contain an interceptor of the same type.
+2. The sum of the number of interceptor instances already in the chain and the number of instances passed in this call is greater than 100.
+
+**Solution**
+
+1. Check the interceptor types and add each type only once.
+2. Ensure that the total number of interceptor instances in the chain does not exceed 100.
+
 ## 2300996 Request Intercepted by the Global HTTP Interceptor
  
 **Error Message**

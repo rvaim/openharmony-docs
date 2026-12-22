@@ -637,6 +637,46 @@ Authentication error.
 
 排查传入的校验身份的字段是否与服务器匹配。
 
+## 2300801 拦截器不支持的参数类型
+
+**错误信息**
+
+Parameter type not supported by the interceptor.
+
+**错误描述**
+
+调用`addChain`或`apply`时，传入的参数类型或参数个数不符合接口要求。
+
+**可能原因**
+
+1. 调用`addChain`时未传入`chain`、传入的参数个数不为1、`chain`不是数组或为空数组。
+2. 调用`apply`时未传入`httpRequest`、传入的参数个数不为1或`httpRequest`不是对象。
+
+**处理步骤**
+
+1. 检查调用`addChain`或`apply`时的参数个数，确保只传入一个参数。
+2. 确认`addChain`传入的是非空的`HttpInterceptor`类型数组，`apply`传入的是有效的`HttpRequest`对象。
+
+## 2300802 拦截器类型重复或拦截器数量超限
+
+**错误信息**
+
+Duplicated interceptor type in the chain.<br>Chain size exceeds maximum limit.
+
+**错误描述**
+
+向拦截器链添加拦截器时，拦截器类型重复，或拦截器链中的拦截器实例总数超过上限。
+
+**可能原因**
+
+1. 传入的`chain`中，或`chain`与链中已有的拦截器之间存在相同类型的拦截器实例。
+2. 链中已有的拦截器实例数与本次传入的实例数之和大于100。
+
+**处理步骤**
+
+1. 检查传入的拦截器类型，同类型拦截器只添加一次。
+2. 控制拦截器链中的拦截器实例总数不超过100。
+
 ## 2300996 请求被全局HTTP拦截器拦截
  
 **错误信息**

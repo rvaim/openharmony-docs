@@ -925,7 +925,7 @@ ws.off('dataEnd');
 
 on(type: 'headerReceive', callback: Callback\<ResponseHeaders\>): void
 
-订阅HTTP Response Header事件。使用callback异步回调。
+订阅HTTP Response Header事件。使用callback异步回调。该回调在WebSocket握手过程中收到服务端返回的HTTP响应头时触发，早于open事件。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -934,7 +934,7 @@ on(type: 'headerReceive', callback: Callback\<ResponseHeaders\>): void
 | 参数名   |        类型       | 必填 |                说明                    |
 | -------- | ---------------- | ---- | -------------------------------------- |
 | type     | string           | 是   | 订阅的事件类型。'headerReceive'：WebSocket的headerReceive事件。|
-| callback | Callback\<[ResponseHeaders](#responseheaders12)\> | 是   | 回调函数，返回订阅事件。                             |
+| callback | Callback\<[ResponseHeaders](#responseheaders12)\> | 是   | 回调函数，返回订阅事件。在收到服务端返回的HTTP响应头时触发。                             |
 
 **示例：**
 

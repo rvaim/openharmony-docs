@@ -1011,7 +1011,7 @@ httpRequest.off("headerReceive");
 
 on(type: "headersReceive", callback: Callback\<Object\>): void
 
-Registers an observer for HTTP Response Header events.
+Registers an observer for HTTP Response Header events. This API uses an asynchronous callback to return the result. The callback is invoked when the complete HTTP response header is received, after the request is sent and before the response body data is received.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1022,7 +1022,7 @@ Registers an observer for HTTP Response Header events.
 | Name  | Type              | Mandatory| Description                       |
 | -------- | ------------------ | ---- |---------------------------|
 | type     | string             | Yes  | Event type. The value is **headersReceive**.|
-| callback | Callback\<Object\> | Yes  | Callback used to return the HTTP response header.        |
+| callback | Callback\<Object\> | Yes  | Callback used to return the HTTP response header. Invoked when the HTTP response header is received.        |
 
 **Example**
 
@@ -2423,6 +2423,8 @@ Adds an interceptor to the HTTP client.
 > **NOTE**
 >
 > An interceptor chain cannot contain interceptor instances of the same type. If interceptors of the same type are passed in, the error code **2300802** (Duplicated interceptor type in the chain) is reported.
+>
+> The total number of interceptor instances in the chain (existing instances plus instances passed in this call) cannot exceed 100. If the total exceeds 100, the error code **2300802** (Chain size exceeds maximum limit) is reported and **false** is returned.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -2448,7 +2450,7 @@ The HTTP error code mapping is in the format of 2300000 + Curl error code. For m
 | ID   | Error Message                                              |
 | ------      | --------------------------------------                |
 | 2300801 | Parameter type not supported by the interceptor.          |
-| 2300802 | Duplicated interceptor type in the chain.                 |
+| 2300802 | Duplicated interceptor type in the chain.<br>Chain size exceeds maximum limit. |
 | 2300999 | Internal error.                                           |
 
 **Example**
