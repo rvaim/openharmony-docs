@@ -48,9 +48,9 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 | userId<sup>18+</sup> | number | 否   | 是   | 待认证的目标用户ID，用于指定需要认证的用户。当需要认证特定用户而非当前登录用户时传入此参数；若不传入则默认使用当前登录用户的ID。取值为非负整数。|
 | credentialIdList<sup>23+</sup> | Uint8Array[] | 否 | 是 | 凭据ID列表，用于指定需要认证的凭据。当需要只认证特定凭据而非用户的所有凭据时传入此参数；若不传入或传入空数组，则默认认证该用户的所有凭据。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | authIntent | [AuthIntent](#authintent) | 否 | 是 | 认证意图，默认为undefined。<br>**起始版本：** 26.1.0|
-| remoteAuthOptions | [RemoteAuthOptions](#remoteauthoptions) | 否 | 是 | 远程认证选项，默认为undefined。不能与scheduledAuthTokenOptions同时指定。该参数仅系统认证支持（例如[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)）；在[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)中指定会导致参数错误。<br>**起始版本：** 26.1.0|
+| remoteAuthOptions | [RemoteAuthOptions](#remoteauthoptions) | 否 | 是 | 远程认证选项，默认为undefined。不能与tokenRedemptionSchedules同时指定。该参数仅系统认证支持（例如[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)）；在[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)中指定会导致参数错误。<br>**起始版本：** 26.1.0|
 | additionalInfo | string | 否 | 是 | 身份认证的附加信息，默认为undefined。最大长度为10000字符。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
-| scheduledAuthTokenOptions | [TokenRedemptionSchedule](#tokenredemptionschedule)[] | 否 | 是 | 签发定时认证令牌的选项，默认为undefined。不指定时签发普通认证令牌。不能与remoteAuthOptions同时指定。该参数仅系统认证支持（例如[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)）；在[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)中指定会导致参数错误。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| tokenRedemptionSchedules | [RedemptionSchedule](#redemptionschedule)[] | 否 | 是 | 待签发定时认证令牌的兑换计划列表。指定时须包含1至5个计划，省略时签发实时认证令牌。不能与remoteAuthOptions同时指定。该参数仅系统认证支持（例如[getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)）；在[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)中指定会导致参数错误。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## WindowModeType<sup>10+</sup>
 
@@ -221,7 +221,7 @@ off(type: 'command', callback?: IAuthWidgetCallback): void
 | 参数名   | 类型                                          | 必填 | 说明                                                         |
 | -------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
 | type     | 'command'                                     | 是   | 订阅事件类型。值为'command'，表明取消订阅用户认证框架向身份认证控件发送命令的事件。 |
-| callback | [IAuthWidgetCallback](#iauthwidgetcallback10) | 否   | 回调函数。指定取消注册的回调函数，需与on方法注册时传入的回调一致；若不传入此参数，则取消所有已注册的回调。使用前需确保已通过[on('command')](#oncommand10)方法注册过相应回调。 |
+| callback | [IAuthWidgetCallback](#iauthwidgetcallback10) | 否   | 回调函数。指定取消注册的回调函数，需与on('command')方法注册时传入的回调一致；若不传入此参数，则取消所有已注册的回调。使用前需确保已通过[on('command')](#oncommand10)方法注册过相应回调。 |
 
 **错误码：**
 
@@ -405,7 +405,7 @@ try {
 
 ## AuthIntent
 
-表示认证意图枚举。认证意图标识认证执行的业务场景，便于系统应用对应的认证策略。
+表示认证意图枚举。认证意图标识认证执行的业务场景，便于系统采用对应的认证策略。
 
 **起始版本：** 26.1.0
 
@@ -437,25 +437,13 @@ try {
 | collectorNetworkId | string | 否 | 是 | 凭据采集方的网络ID，默认为空字符串。最大长度为64字符。 |
 | collectorTokenId | number | 否 | 是 | 凭据采集方的令牌ID，默认为undefined。取值限定为整数。 |
 
-## TokenRedemptionSchedule
+## RedemptionSchedule
 
-表示定时认证令牌的兑换计划。整体有效期为[S, E)，其中S为validStartTime的值，E为validEndTime的值。不指定validStartTime时，计划从令牌签发时刻开始；不指定validEndTime时，计划无时间限制。不指定windowConfig时，整个[S, E)为一个可兑换窗口；指定windowConfig时，令牌仅在起点为S + n * windowConfig.repeatInterval（n为非负整数）、长度为windowConfig.windowDuration的窗口内可兑换，每个窗口在E处截断。
+表示定时认证令牌的可兑换时间段。每个兑换窗口包含开始时刻，不包含结束时刻。
 
-**起始版本：** 26.1.0
+startTime和recurrence.endTime表示设备本地墙钟时间。计算这两个值时，将Unix时间戳与设备所在时区的UTC偏移量相加，两者均以毫秒为单位。
 
-**系统能力：** SystemCapability.UserIAM.UserAuth.Core
-
-**系统接口：** 此接口为系统接口。
-
-| 名称 | 类型 | 只读 | 可选 | 说明 |
-| ---- | ---- | ---- | ---- | ---- |
-| validStartTime | number | 否 | 是 | 整体有效期的开始时间，epoch毫秒，long（64位）类型，同时是第一个兑换窗口的锚点。默认为undefined，表示计划从令牌签发时刻开始。 |
-| validEndTime | number | 否 | 是 | 整体有效期的结束时间，epoch毫秒，long（64位）类型，不含该时间点。取值必须大于validStartTime。默认为undefined，表示计划无时间限制。 |
-| windowConfig | [RedemptionWindow](#redemptionwindow) | 否 | 是 | 周期性兑换窗口的配置，默认为undefined。不指定时，整个[validStartTime, validEndTime)为一个兑换窗口。 |
-
-## RedemptionWindow
-
-表示定时认证令牌可兑换的周期性窗口。[TokenRedemptionSchedule](#tokenredemptionschedule)的validStartTime为第一个窗口的锚点，每个窗口在validEndTime处截断。
+系统根据设备当前的本地墙钟时间判断兑换窗口是否开放。更改设备时区或调整系统时间可能改变兑换窗口的开放状态。
 
 **起始版本：** 26.1.0
 
@@ -463,10 +451,30 @@ try {
 
 **系统接口：** 此接口为系统接口。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| repeatInterval | number | 否 | 否 | 相邻两个窗口起点之间的间隔，单位：ms。取值必须大于0，且不小于windowDuration，也不小于1小时（3600000毫秒）。 |
-| windowDuration | number | 否 | 否 | 每个兑换窗口的时长，单位：ms。取值必须大于0，且不大于repeatInterval。 |
+| startTime | number | 否 | 是 | 首个兑换窗口的开始时刻，采用设备本地墙钟时间，单位为毫秒。省略时取令牌签发时刻。 |
+| windowDuration | number | 否 | 否 | 每个兑换窗口的持续时间，单位为毫秒。未指定recurrence时，取值范围为1至600000（10分钟），含两端。指定recurrence时，取值范围为1至600000（10分钟）和recurrence.interval的15%的最小值，含两端。 |
+| recurrence | [RedemptionRecurrence](#redemptionrecurrence) | 否 | 是 | 兑换窗口的重复规则。省略时，窗口只开放一次。 |
+
+## RedemptionRecurrence
+
+兑换窗口的重复规则。每个后续窗口在上一窗口开始后经过一个interval时开放。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.UserIAM.UserAuth.Core
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| interval | number | 否 | 否 | 相邻两个窗口开始时刻之间的间隔，单位为毫秒，最小值为3600000（1小时）。指定endTime时，该间隔不能超过endTime与实际开始时间之差。 |
+| endTime | number | 否 | 是 | 兑换截止时刻（不含该时刻），采用设备本地墙钟时间，单位为毫秒。到达该时刻时，系统关闭当前开放的兑换窗口，此后不再开放新窗口。省略时，兑换窗口无限期重复。 |
 
 ## UserAuthResult<sup>10+</sup>
 
@@ -572,12 +580,12 @@ try {
 
 | 名称                    |   值   | 说明                 |
 | ----------------------- | ------ | -------------------- |
-| AUTH_TOKEN_CHECK_FAILED<sup>18+</sup> | 12500015      | AuthToken校验失败。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌完整性校验失败，令牌可能被篡改或损坏。|
-| AUTH_TOKEN_EXPIRED<sup>18+</sup>      | 12500016      | AuthToken已过期。verifyAuthToken和redeemScheduledAuthToken系统接口错误码。对于verifyAuthToken，AuthToken的签发时间至发起验证时的时间间隔超过传入的最大有效时长（allowableDuration），或当前时间不在定时认证令牌声明的整体有效期内；对于redeemScheduledAuthToken，当前时间不在令牌声明的整体有效期内。|
-| REUSE_AUTH_RESULT_FAILED<sup>20+</sup>| 12500017      | 复用认证结果失败。queryReusableAuthResult系统接口错误码，表示查询可复用的身份认证结果失败，可能原因包括：不存在满足复用条件的认证结果、认证结果已失效或凭据已变更。|
-| AUTH_TOKEN_NOT_IN_WINDOW | 12500018 | 当前时间不在定时认证令牌的兑换窗口内。redeemScheduledAuthToken系统接口错误码，表示兑换操作发生在令牌声明的兑换窗口之外。<br>**起始版本：** 26.1.0|
-| AUTH_TOKEN_CREDENTIAL_INVALID | 12500019 | 定时认证令牌绑定的凭据已删除或变更。verifyAuthToken和redeemScheduledAuthToken系统接口错误码，表示令牌绑定的凭据与已录入的凭据不再匹配。<br>**起始版本：** 26.1.0|
-| AUTH_TOKEN_CALLER_MISMATCH | 12500020 | 兑换调用者与执行认证的调用者不一致。redeemScheduledAuthToken系统接口错误码，表示兑换操作不是由发起认证获取定时认证令牌的应用触发的。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| AUTH_TOKEN_CHECK_FAILED<sup>18+</sup> | 12500015      | AuthToken校验失败。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码，表示令牌完整性校验失败，令牌可能被篡改或损坏。|
+| AUTH_TOKEN_EXPIRED<sup>18+</sup>      | 12500016      | AuthToken已过期。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码。对于verifyAuthToken()，令牌从签发到验证的时长超过allowableDuration时也会返回此错误。|
+| REUSE_AUTH_RESULT_FAILED<sup>20+</sup>| 12500017      | 复用认证结果失败。queryReusableAuthResult()系统接口错误码，表示查询可复用的身份认证结果失败，可能原因包括：不存在满足复用条件的认证结果、认证结果已失效或凭据已变更。|
+| AUTH_TOKEN_NOT_IN_WINDOW | 12500018 | 当前时间不在定时认证令牌声明的任何兑换窗口内。redeemScheduledAuthToken()系统接口错误码。<br>**起始版本：** 26.1.0|
+| AUTH_TOKEN_CREDENTIAL_INVALID | 12500019 | 定时认证令牌绑定的凭据已删除或变更。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码，表示令牌绑定的凭据与已录入的凭据不再匹配。<br>**起始版本：** 26.1.0|
+| AUTH_TOKEN_CALLER_MISMATCH | 12500020 | 兑换调用者与执行认证的调用者不一致。redeemScheduledAuthToken()系统接口错误码，表示兑换操作不是由发起认证获取定时认证令牌的应用触发的。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## WidgetParamCallback
 

@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "介绍如何使用OH_JSVM_CreateInt32、OH_JSVM_CreateDouble等JSVM-API接口在C/C++的int32、uint32、int64、double与JavaScript number之间完成数值的创建与获取，适用于Native与JS跨语言数值传递场景，并需注意数据范围与符号类型的匹配。"
+description: "介绍如何使用OH_JSVM_CreateInt32()、OH_JSVM_CreateDouble()等JSVM-API接口在C/C++的int32、uint32、int64、double与JavaScript number之间完成数值的创建与获取，适用于Native与JS跨语言数值传递场景，并需注意数据范围与符号类型的匹配。"
 keywords: [OH_JSVM_CreateInt32, OH_JSVM_CreateUint32, OH_JSVM_CreateInt64, OH_JSVM_CreateDouble, OH_JSVM_GetValueInt32, OH_JSVM_GetValueUint32, OH_JSVM_GetValueDouble, 数值类型, 数据类型转换]
 doctype: guide
 status: active
@@ -43,7 +43,7 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-### OH_JSVM_GetValueUint32
+### OH_JSVM_GetValueUint32()
 
 将JavaScript value转为JSVM模块中的uint32_t类型数据。
 
@@ -98,7 +98,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueUint32(123))JS";
 JSVM GetValueUint32 success: 123
 ```
 
-### OH_JSVM_GetValueInt32
+### OH_JSVM_GetValueInt32()
 
 将JavaScript value转为JSVM模块中的int32_t类型数据。
 
@@ -152,7 +152,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueInt32(-123))JS";
 JSVM GetValueInt32 success: -123
 ```
 
-### OH_JSVM_GetValueInt64
+### OH_JSVM_GetValueInt64()
 
 将JavaScript value转为JSVM模块中的int64_t类型数据。
 
@@ -205,7 +205,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueInt64(-123))JS";
 JSVM GetValueInt64 success: -123
 ```
 
-### OH_JSVM_GetValueDouble
+### OH_JSVM_GetValueDouble()
 
 将JavaScript value转为JSVM模块中的double类型数据。
 
@@ -256,7 +256,7 @@ const char* SRC_CALL_NATIVE = R"JS(getDouble(-110.0456))JS";
 JSVM GetDouble success: -110.045600
 ```
 
-### OH_JSVM_CreateInt32
+### OH_JSVM_CreateInt32()
 
 根据int32_t数据创建JavaScript number对象。
 
@@ -308,7 +308,7 @@ const char* SRC_CALL_NATIVE = R"JS(createInt32())JS";
 JSVM CreateInt32 success: -20
 ```
 
-### OH_JSVM_CreateUint32
+### OH_JSVM_CreateUint32()
 
 根据uint32_t数据创建JavaScript number对象。
 
@@ -364,7 +364,7 @@ const char* SRC_CALL_NATIVE = R"JS(createUint32())JS";
 JSVM CreateUint32 success: 26
 ```
 
-### OH_JSVM_CreateInt64
+### OH_JSVM_CreateInt64()
 
 根据int64_t数据创建JavaScript number对象。如果需要表示JS超大数，建议使用BigInt接口。
 
@@ -418,7 +418,7 @@ const char* SRC_CALL_NATIVE = R"JS(createInt64())JS";
 JSVM CreateInt64 success: 2147483648
 ```
 
-### OH_JSVM_CreateDouble
+### OH_JSVM_CreateDouble()
 
 根据double数据创建JavaScript number对象。
 

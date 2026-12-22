@@ -10008,6 +10008,7 @@ setErrorPageEnabled(enable: boolean): void
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct WebComponent {
@@ -10016,11 +10017,13 @@ struct WebComponent {
     Column() {
       Web({ src: 'www.example.com', controller: this.controller })
        .onControllerAttached(() => {
-            this.controller.setErrorPageEnabled(true);
-            if (!this.controller.getErrorPageEnabled()) {
-                this.controller.setErrorPageEnabled(true);
-            }
-        })
+        try {
+          this.controller.setErrorPageEnabled(true);
+          console.info('errorPageEnabled: ' + this.controller.getErrorPageEnabled());
+        } catch (error) {
+          console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+        }
+      })
     }
   }
 }
@@ -10053,6 +10056,7 @@ getErrorPageEnabled(): boolean
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct WebComponent {
@@ -10061,11 +10065,13 @@ struct WebComponent {
     Column() {
       Web({ src: 'www.example.com', controller: this.controller })
        .onControllerAttached(() => {
-            this.controller.setErrorPageEnabled(true);
-            if (!this.controller.getErrorPageEnabled()) {
-                this.controller.setErrorPageEnabled(true);
-            }
-        })
+        try {
+          let enabled: boolean = this.controller.getErrorPageEnabled();
+          console.info('errorPageEnabled: ' + enabled);
+        } catch (error) {
+          console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+        }
+      })
     }
   }
 }
@@ -11215,9 +11221,6 @@ struct WebComponent {
         .onControllerAttached(() => {
           try {
             this.userAgent = this.controller.getUserAgent();
-            let metaData: webview.UserAgentMetadata = new webview.UserAgentMetadata();
-            metaData.setPlatform("OpenHarmony");
-            this.controller.setCustomUserAgent(this.userAgent);
             let enabled: boolean = webview.WebviewController.getUserAgentClientHintsEnabled();
             console.info("isUserAgentClientHintsEnabled:", enabled);
             webview.WebviewController.setUserAgentClientHintsEnabled(true);
