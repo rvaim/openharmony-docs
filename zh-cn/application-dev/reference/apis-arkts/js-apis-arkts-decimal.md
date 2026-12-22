@@ -598,14 +598,6 @@ exp(): Decimal
 | ------------------- | ------------------------------------- |
 | [Decimal](#decimal) | 返回自然指数运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。
-
-| 错误码ID | 错误信息                  |
-| -------- | ------------------------- |
-| 10200060 | Precision limit exceeded. |
-
 **示例：**
 
 ```ts
@@ -700,6 +692,14 @@ cos(): Decimal
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回计算余弦值的Decimal对象实例。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。
+
+| 错误码ID | 错误信息                  |
+| -------- | ------------------------- |
+| 10200060 | Precision limit exceeded. |
+
 **示例：**
 
 ```ts
@@ -723,6 +723,14 @@ sin(): Decimal
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回计算正弦值的Decimal对象实例。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。
+
+| 错误码ID | 错误信息                  |
+| -------- | ------------------------- |
+| 10200060 | Precision limit exceeded. |
+
 **示例：**
 
 ```ts
@@ -745,6 +753,14 @@ tan(): Decimal
 | 类型                | 说明                              |
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回计算正切值的Decimal对象实例。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。
+
+| 错误码ID | 错误信息                  |
+| -------- | ------------------------- |
+| 10200060 | Precision limit exceeded. |
 
 **示例：**
 
@@ -3170,7 +3186,6 @@ static exp(n: Value): Decimal
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-| 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
 
@@ -3366,6 +3381,7 @@ static cos(n: Value): Decimal
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
+| 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
 
@@ -3404,6 +3420,7 @@ static sin(n: Value): Decimal
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
+| 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
 
@@ -3442,6 +3459,7 @@ static tan(n: Value): Decimal
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
+| 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
 
@@ -4009,6 +4027,7 @@ static random(significantDigits: number): Decimal
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
+| 10200001 | The value of \`significantDigits\` is out of range.          |
 | 10200061 | Crypto unavailable.                                          |
 
 **示例：**

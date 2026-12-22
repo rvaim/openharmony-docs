@@ -789,7 +789,7 @@ readableStream.pipe(writableStream);
 
 unpipe(destination?: Writable): Readable
 
-从可写流中移除所有或指定的已连接的可读流。
+从当前可读流中移除指定的已连接的可写流。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -799,7 +799,7 @@ unpipe(destination?: Writable): Readable
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| destination | [Writable](#writable) | 否 | 从当前可写流中移除指定的这个可读流。默认为undefined。|
+| destination | [Writable](#writable) | 否 | 从当前可读流中移除指定的这个可写流。默认为undefined。|
 
 **返回值：**
 
@@ -1002,7 +1002,8 @@ push(chunk: Uint8Array | string | undefined | null, encoding?: string): boolean
 
 | 参数名    | 类型     | 必填     | 说明 |
 | -------- | -------- | -------- | -------- |
-| chunk | Uint8Array \| string  \| undefined \| null | 是 | 读取的数据。 <br> API version22开始发生兼容性变更，在API version21及之前的版本其类型为：`Uint8Array \| string  \| null`。 |
+| chunk<sup>12-22</sup> | Uint8Array \| string \| null | 是 | 读取的数据。 |
+| chunk<sup>23+</sup> | Uint8Array \| string \| undefined \| null | 是 | 读取的数据。 <br> API version22开始发生兼容性变更，在API version21及之前的版本其类型为：`Uint8Array \| string \| null`。 |
 | encoding | string | 否 | 数据的字符编码类型。默认值是'utf8'，当前版本支持'utf8'、'gb18030'、'gbk'以及'gb2312'。|
 
 **返回值：**
