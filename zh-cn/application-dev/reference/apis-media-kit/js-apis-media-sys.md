@@ -326,7 +326,7 @@ media.createParallelSoundPool(5, audioRendererInfo).then((soundpool_: media.Soun
 
 | 名称     | 类型   |  只读   |   可选    |  说明                   |
 | -------- | ------ |   ------| ------ | ---------------------- |
-| gltf_offset  | string |  否   |  是   | 媒体文件中GLTF 3D模型的偏移值。不支持AVRecorder设置该属性。如果媒体文件中没有GLTF 3D模型，该值为undefined。<br/>**系统接口：** 此接口为系统接口。      |
+| gltf_offset  | string |  否   |  是   | GLTF 3D模型在媒体文件中的偏移。不支持AVRecorder设置该属性。如果媒体文件没有GLTF 3D模型，则gltf_offset是undefined。<br/>**系统接口：** 此接口为系统接口。      |
 
 ## PixelMapParams<sup>11+</sup>
 
