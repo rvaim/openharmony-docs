@@ -510,7 +510,7 @@ isFontSupported(fontURL: string | Resource): boolean
 
 | 参数名 | 类型 | 必填 | 说明 |
 | - | - | - | - |
-| fontURL  | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要检查的字体文件的路径，应为 "file:// + 字体文件绝对路径" 或 $rawfile('字体文件路径')。 |
+| fontURL  | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要检查的字体文件的路径，应为 "file:// + 字体文件绝对路径" 或 $rawfile('工程中resources/rawfile目录下的文件名称')。 |
 
 **返回值：**
 
@@ -1109,7 +1109,7 @@ let fontCollection = text.FontCollection.getLocalInstance();
 
 loadFontSync(name: string, path: string | Resource): void
 
-同步接口，加载自定义字体。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果。支持的字体文件格式包含：ttf、otf、ttc。
+同步接口，加载自定义字体。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果。支持的字体文件格式包含：ttf、otf、ttc。该接口无index参数，加载ttc文件时固定加载第0个face；需要指定face时，请使用[loadFontSyncWithCheck()](#loadfontsyncwithcheck23)的index参数。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -1122,7 +1122,7 @@ loadFontSync(name: string, path: string | Resource): void
 | 参数名 | 类型               | 必填 | 说明                              |
 | ----- | ------------------ | ---- | --------------------------------------------------------------------------------- |
 | name  | string             | 是   | 加载字体后，调用该字体所使用的名称。                                                |
-| path  | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要导入的字体文件的路径，应为 "file:// + 字体文件绝对路径" 或 $rawfile('字体文件路径')。 |
+| path  | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要导入的字体文件的路径，应为 "file:// + 字体文件绝对路径" 或 $rawfile('工程中resources/rawfile目录下的文件名称')。 |
 
 **示例：**
 
@@ -1164,7 +1164,7 @@ struct RenderTest {
 
 loadFont(name: string, path: string | Resource): Promise\<void>
 
-加载自定义字体。使用Promise异步回调。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果，支持的字体文件格式包含：ttf、otf、ttc。
+加载自定义字体。使用Promise异步回调。其中参数name对应的值需要在[TextStyle](#textstyle)中的fontFamilies属性配置，才能显示自定义字体效果，支持的字体文件格式包含：ttf、otf、ttc。该接口无index参数，加载ttc文件时固定加载第0个face；需要指定face时，请使用[loadFontWithCheck()](#loadfontwithcheck23)的index参数。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -1177,7 +1177,7 @@ loadFont(name: string, path: string | Resource): Promise\<void>
 |   参数名 | 类型               | 必填 | 说明                              |
 |   -----  | ------------------ | ---- | --------------------------------------------------------------------------------- |
 |   name   | string             | 是   | 加载字体后，调用该字体所使用的别名，可填写任意字符串，可使用该别名指定并使用该字体。 |
-|   path   | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要加载的字体文件的路径，支持两种格式： "file:// + 字体文件绝对路径" 或 $rawfile('字体文件路径')。 |
+|   path   | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要加载的字体文件的路径，支持两种格式： "file:// + 字体文件绝对路径" 或 $rawfile('工程中resources/rawfile目录下的文件名称')。 |
 
 **返回值：**
 
@@ -1237,7 +1237,7 @@ loadFontSyncWithCheck(name: string, path: string | Resource, index?: number): vo
 | 参数名 | 类型               | 必填 | 说明                              |
 | ----- | ------------------ | ---- | --------------------------------------------------------------------------------- |
 | name  | string             | 是   | 加载字体成功后，该字体对应的名称，可填写任意字符串，可使用该名称指定并使用该字体。 |
-| path  | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要加载的字体文件的路径，支持两种格式： "file:// + 字体文件绝对路径" 或 $rawfile('字体文件路径')。 |
+| path  | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要加载的字体文件的路径，支持两种格式： "file:// + 字体文件绝对路径" 或 $rawfile('工程中resources/rawfile目录下的文件名称')。 |
 |   index  | number | 否   | 字体文件格式为ttc时，指定加载的字体索引。默认为0：表示加载ttc的第一个字体。<br>非ttc格式文件索引值无意义，若指定索引，只能为0。 |
 
 **错误码：**
@@ -1311,7 +1311,7 @@ loadFontWithCheck(name: string, path: string | Resource, index?: number): Promis
 |   参数名 | 类型               | 必填 | 说明                              |
 |   -----  | ------------------ | ---- | --------------------------------------------------------------------------------- |
 |   name   | string             | 是   | 加载字体成功后，该字体对应的名称，可填写任意字符串，可使用该名称指定并使用该字体。 |
-|   path   | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要加载的字体文件的路径，支持两种格式： "file:// + 字体文件绝对路径" 或 $rawfile('字体文件路径')。 |
+|   path   | string \| [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) | 是   | 需要加载的字体文件的路径，支持两种格式： "file:// + 字体文件绝对路径" 或 $rawfile('工程中resources/rawfile目录下的文件名称')。 |
 |   index  | number | 否   | 字体文件格式为ttc时，指定加载的字体索引。默认为0：表示加载ttc的第一个字体。<br>非ttc格式文件索引值无意义，若指定索引，只能为0。 |
 
 **返回值：**
