@@ -1504,7 +1504,13 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle�
  
 ## TabsMiniBarWidth对象说明
 
-TabsMiniBarWidth用于配置迷你栏展开时在不同断点下的宽度。各属性均不支持百分比。
+不同Tabs宽度下迷你栏非圆形折叠态时的宽度。各属性均不支持百分比。
+
+>  **说明：**
+>
+>  - 迷你栏侧边距（margin）是指迷你栏和侧边栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth计算规则 = Tabs宽度 - 2 * margin - TabBar高度 - space。
+>
+>  - 迷你栏宽度默认计算规则如下表。子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
 
 **起始版本：** 26.1.0
 
@@ -5273,7 +5279,6 @@ import { ComponentContent } from '@kit.ArkUI';
 function miniBarBuilder() {
   Row({ space: 8 }) {
     Image($r('app.media.startIcon')).width(24).height(24)
-    Text('MiniBar')
   }
 }
 
@@ -5287,23 +5292,23 @@ struct TabsMiniBarExample {
       Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
         TabContent() {
           Text('Tab 1')
-        }.tabBar('Tab 1')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 1')).backgroundColor(Color.Pink)
         TabContent() {
           Text('Tab 2')
-        }.tabBar('Tab 2')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 2'))
         TabContent() {
           Text('Tab 3')
-        }.tabBar('Tab 3')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 3'))
         TabContent() {
           Text('Tab 4')
-        }.tabBar('Tab 4')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 4'))
       }
-      .width('100%')
-      .height(400)
+      .width(400)
+      .height(200)
+      .barOverlap(true)
       .barFloatingStyle({
-        minibar: {
+        miniBar: {
           builder: new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder)),
-          miniBarWidth: { smallBarWidth: 96, mediumBarWidth: 120, largeBarWidth: 144 },
           miniBarStyle: TabsMiniBarStyle.COLLAPSE,
           barLayoutMode: TabsMiniBarLayoutMode.HORIZONTAL,
           onBarStyleChange: (miniBarStyle: TabsMiniBarStyle, tabBarStyle: TabsMiniBarStyle,
