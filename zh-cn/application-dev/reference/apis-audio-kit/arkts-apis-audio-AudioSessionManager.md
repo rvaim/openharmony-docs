@@ -969,7 +969,7 @@ setCapturerMuteHint(mute: boolean): Promise&lt;void&gt;
 >
 > - 该接口用于向系统音频模块上报当前音频会话内录音流的静音状态，不会改变录音流的实际静音状态。
 > - 该接口仅在当前音频会话存在运行中的录音流时允许调用，否则返回错误码6800103。
-> - 若某条录音流同时调用了流级接口[AudioCapturer.setMuteHint](arkts-apis-audio-AudioCapturer.md#setmutehint24)和本接口，流级接口设置优先级更高，以流级接口设置值为准。
+> - 若某条录音流同时调用了流级接口[AudioCapturer.setMuteHint()](arkts-apis-audio-AudioCapturer.md#setmutehint24)和本接口，流级接口设置优先级更高，以流级接口设置值为准。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
