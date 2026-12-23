@@ -4896,13 +4896,15 @@ JS示例：
 
 下述样例以对称算法为AES128，分组模式为GCM为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="Aes128Test">Aes128加解密异步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -4961,7 +4963,7 @@ function aes128Test() {
       let aesKeyData = new Uint8Array([0x53, 0xD9, 0xE7, 0x4C, 0x1C, 0x71, 0x17, 0xDB, 0xFA, 0x47, 0xD1, 0xD2, 0xCD, 0x61, 0x20, 0x9F]);
       let symKey = cryptoFramework.createSymKeyGenerator('AES128').convertKeySync({data: aesKeyData});
       let iv = cryptoFramework.createRandom().generateRandomSync(12);
-      let aeadParams = genGcmAeadParamsSpec(iv.data, new Uint8Array(0), 16);
+      let aeadParams = genGcmAeadParamsSpec(iv, new Uint8Array(0), 16);
       
       let cipher = cryptoFramework.createCipher('AES128|GCM|NoPadding');
       cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, aeadParams, function (err) {
@@ -5270,13 +5272,15 @@ JS示例：
 
 下述样例以对称算法为AES128，分组模式为GCM为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="Aes128TestSync">Aes128加解密同步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -5333,7 +5337,7 @@ function aes128TestSync() {
       let aesKeyData = new Uint8Array([0x53, 0xD9, 0xE7, 0x4C, 0x1C, 0x71, 0x17, 0xDB, 0xFA, 0x47, 0xD1, 0xD2, 0xCD, 0x61, 0x20, 0x9F]);
       let symKey = cryptoFramework.createSymKeyGenerator('AES128').convertKeySync({data: aesKeyData});
       let iv = cryptoFramework.createRandom().generateRandomSync(12);
-      let aeadParams = genGcmAeadParamsSpec(iv.data, new Uint8Array(0), 16);
+      let aeadParams = genGcmAeadParamsSpec(iv, new Uint8Array(0), 16);
       let cipher = cryptoFramework.createCipher('AES128|GCM|NoPadding');
       let inData = stringToUint8Array('This is a test');
       cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, aeadParams);
@@ -7440,7 +7444,7 @@ createKeyAgreement(algName: string): KeyAgreement
 
 | 参数名  | 类型   | 必填 | 说明                                                         |
 | ------- | ------ | ---- | ------------------------------------------------------------ |
-| algName | string | 是   | 指定密钥协商算法：目前支持ECC（如"ECC256"），从API版本11开始，增加支持X25519和DH。<br>支持的规格详见[密钥协商规格](../../security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。 |
+| algName | string | 是   | 指定密钥协商算法：支持ECDH密钥协商（字符串参数如"ECC256"等），自API版本11起还支持基于Curve25519的X25519密钥协商（字符串参数"X25519"）以及DH密钥协商（字符串参数如"DH_modp1536"、"DH"等）。<br>支持的规格详见[密钥协商规格](../../security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。 |
 
 **返回值**：
 
@@ -7955,6 +7959,7 @@ async function mdByPromise() {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -7962,6 +7967,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -8091,6 +8097,7 @@ function mdBySync() {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -8098,6 +8105,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -8729,13 +8737,15 @@ JS示例：
 
 下述样例以摘要算法为SHA256，对称算法为HMAC为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="HmacTest">Hmac异步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -8946,13 +8956,15 @@ JS示例：
 
 下述样例以摘要算法为SHA256，对称算法为HMAC为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="HmacTestSync">Hmac同步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -9253,6 +9265,7 @@ promiseGenerateRand.then(randData => {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -9260,6 +9273,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -9380,6 +9394,7 @@ try {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -9387,6 +9402,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
