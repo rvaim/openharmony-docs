@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，首批接口包括基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的写特征值方法。适用于需要与低功耗蓝牙设备进行GATT数据写入交互的场景，帮助应用在完成特征值写入后获取server端响应信息，提升数据传输的可靠性与可追溯性。
+本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#bluetooth-low-energy-ble低功耗蓝牙)）技术的蓝牙能力，首批接口包括基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#generic-attribute-profile-gatt通用属性协议)）的写特征值方法。适用于需要与低功耗蓝牙设备进行GATT数据写入交互的场景，帮助应用在完成特征值写入后获取server端响应信息，提升数据传输的可靠性与可追溯性。
 
 > **说明：**
 >

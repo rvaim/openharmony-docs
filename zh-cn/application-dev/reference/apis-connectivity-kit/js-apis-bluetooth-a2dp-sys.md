@@ -24,10 +24,10 @@ import { a2dp } from '@kit.ConnectivityKit';
 
 ## A2dpSourceProfile
 
-该实例表示蓝牙媒体音频中的[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)角色。
+该实例表示蓝牙媒体音频中的[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端)角色。
 - 该类继承于[BaseProfile](js-apis-bluetooth-a2dp.md#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createA2dpSrcProfile](js-apis-bluetooth-a2dp.md#a2dpcreatea2dpsrcprofile)接口构造该类的实例。
-- 和该实例角色相对应的是[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)角色。
+- 和该实例角色相对应的是[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)角色。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -844,10 +844,10 @@ try {
 
 ## A2dpSinkProfile
 
-该实例表示蓝牙媒体音频中的[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)角色。
+该实例表示蓝牙媒体音频中的[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)角色。
 - 该类继承于[BaseProfile](js-apis-bluetooth-a2dp.md#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createA2dpSnkProfile](js-apis-bluetooth-a2dp.md#a2dpcreatea2dpsnkprofile)接口构造该类的实例。
-- 和该实例角色相对应的是[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)角色。
+- 和该实例角色相对应的是[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端)角色。
 
 **起始版本**： 26.0.1
 
