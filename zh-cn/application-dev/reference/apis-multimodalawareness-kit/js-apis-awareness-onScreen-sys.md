@@ -11,7 +11,7 @@
 > **说明：**
 >
 > 1. 本模块首批接口从API version 20开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
-> 2. 当前页面仅包含本模块的系统接口，其他公开接口参见[js-apis-awareness-onScreen.md](./js-apis-awareness-onScreen.md)。
+> 2. 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.multimodalAwareness.onScreen (屏上感知)](./js-apis-awareness-onScreen.md)。
 
 ## 导入模块
 
