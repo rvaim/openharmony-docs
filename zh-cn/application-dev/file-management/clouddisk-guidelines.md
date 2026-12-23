@@ -1313,20 +1313,22 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
    >
    > 此分支仅为应用侧回调函数内部的处理逻辑，不修改系统回调表本身，无需取消注册再重新注册——开发者在实现回调函数时同时处理FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE三种回调类型即可。
 
+   <!-- @[dehydrate_callback_branch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
+
    ``` C++
-   if (reqHead.callbackType == OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE && reqContext.dehydrateData) {
-       // DEHYDRATE：脱水授权
-       g_lastDehydratePathStr =
-           std::string(reqContext.dehydrateData->filePath.value, reqContext.dehydrateData->filePath.length);
-       g_lastDehydrateInfo.filePath.value = const_cast<char *>(g_lastDehydratePathStr.c_str());
-       g_lastDehydrateInfo.filePath.length = g_lastDehydratePathStr.length();
-       // 在此判断是否可以执行脱水（例如目标文件存在未上传的本地修改时应返回false）
-       reqContext.dehydrateData->allow = CheckUploadState(reqContext.dehydrateData->filePath);
-       g_lastDehydrateInfo.allow = reqContext.dehydrateData->allow;
-       copiedContext.dehydrateData = &g_lastDehydrateInfo;
-       LOGI("  DEHYDRATE: filePath=%{public}s, allow=%{public}d.",
-           g_lastDehydratePathStr.c_str(), static_cast<int>(reqContext.dehydrateData->allow));
-   }
+       } else if (reqHead.callbackType == OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE && reqContext.dehydrateData) {
+           // DEHYDRATE：脱水授权
+           g_lastDehydratePathStr =
+               std::string(reqContext.dehydrateData->filePath.value, reqContext.dehydrateData->filePath.length);
+           g_lastDehydrateInfo.filePath.value = const_cast<char *>(g_lastDehydratePathStr.c_str());
+           g_lastDehydrateInfo.filePath.length = g_lastDehydratePathStr.length();
+           // 在此判断是否可以执行脱水（例如目标文件存在未上传的本地修改时应返回false）
+           reqContext.dehydrateData->allow = CheckUploadState(reqContext.dehydrateData->filePath);
+           g_lastDehydrateInfo.allow = reqContext.dehydrateData->allow;
+           copiedContext.dehydrateData = &g_lastDehydrateInfo;
+           LOGI("  DEHYDRATE: filePath=%{public}s, allow=%{public}d.",
+               g_lastDehydratePathStr.c_str(), static_cast<int>(reqContext.dehydrateData->allow));
+       }
    ```
 
 **取消注册回调表**
