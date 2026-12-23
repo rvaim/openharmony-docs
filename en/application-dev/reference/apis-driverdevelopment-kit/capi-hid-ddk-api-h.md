@@ -4,7 +4,8 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiang1-->
+<!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=f1b33dc80a5212c7a5909752208b5b9d49d526a9 translatedAt=2026-12-22T07:45:29.758Z pushedAt=2026-12-22T08:26:27.827Z nl=1 -->
 
 ## Overview
 
@@ -26,13 +27,13 @@ Declares the HID DDK functions for accessing an input device from the host. DDK 
 
 | Name| Description|
 | -- | -- |
-| [int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEventProperties)](#oh_hid_createdevice) | Creates a device. This function is applicable to scenarios where virtual HID input devices need to be simulated, such as simulating input devices like keyboards and mouse devices for automated testing. This function must be used in pairs with [OH_Hid_DestroyDevice](#oh_hid_destroydevice).|
-| [int32_t OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t length)](#oh_hid_emitevent) | Sends an event list to a device. Events are injected into the system through the virtual device created by [OH_Hid_CreateDevice](#oh_hid_createdevice), and the system processes them as real input events. This function is applicable to scenarios where user input events are simulated, such as simulating key presses, mouse movements, and clicks for automated testing or remote control.|
-| [int32_t OH_Hid_DestroyDevice(int32_t deviceId)](#oh_hid_destroydevice) | Destroys a device. This function must be used in pairs with [OH_Hid_CreateDevice](#oh_hid_createdevice). Only the device created by the current caller can be destroyed.|
-| [int32_t OH_Hid_Init(void)](#oh_hid_init) | Initializes an HID DDK. This method must be called before all other HID DDK methods. When no HID DDK function is used, you must call [OH_Hid_Release](#oh_hid_release) to release resources.|
-| [int32_t OH_Hid_Release(void)](#oh_hid_release) | Releases an HID DDK. This function must be used in pairs with [OH_Hid_Init](#oh_hid_init).|
-| [int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle **dev)](#oh_hid_open) | Opens the device specified by **deviceId** and **interfaceIndex**. After using the device, call [OH_Hid_Close](#oh_hid_close) to release the device resources.|
-| [int32_t OH_Hid_Close(Hid_DeviceHandle **dev)](#oh_hid_close) | Closes a device. This function must be used in pairs with [OH_Hid_Open](#oh_hid_open). It can be used to release device resources when the communication with the HID device is no longer required.|
+| [int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEventProperties)](#oh_hid_createdevice) | Creates a device. This function is applicable to scenarios where virtual HID input devices need to be simulated, such as simulating input devices like keyboards and mouse devices for automated testing. This function must be used in pairs with [OH_Hid_DestroyDevice()](#oh_hid_destroydevice).|
+| [int32_t OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t length)](#oh_hid_emitevent) | Sends an event list to a device. Events are injected into the system through the virtual device created by [OH_Hid_CreateDevice()](#oh_hid_createdevice), and the system processes them as real input events. This function is applicable to scenarios where user input events are simulated, such as simulating key presses, mouse movements, and clicks for automated testing or remote control.|
+| [int32_t OH_Hid_DestroyDevice(int32_t deviceId)](#oh_hid_destroydevice) | Destroys a device. This function must be used in pairs with [OH_Hid_CreateDevice()](#oh_hid_createdevice). Only the device created by the current caller can be destroyed.|
+| [int32_t OH_Hid_Init(void)](#oh_hid_init) | Initializes an HID DDK. This method must be called before all other HID DDK methods. When no HID DDK function is used, you must call [OH_Hid_Release()](#oh_hid_release) to release resources.|
+| [int32_t OH_Hid_Release(void)](#oh_hid_release) | Releases an HID DDK. This function must be used in pairs with [OH_Hid_Init()](#oh_hid_init).|
+| [int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle **dev)](#oh_hid_open) | Opens the device specified by **deviceId** and **interfaceIndex**. After use or if the API call fails and the **dev** output parameter has been assigned with a value, call [OH_Hid_Close()](#oh_hid_close) to release device resources and avoid memory leaks. |
+| [int32_t OH_Hid_Close(Hid_DeviceHandle **dev)](#oh_hid_close) | Closes a device. This function must be used in pairs with [OH_Hid_Open()](#oh_hid_open). It can be used to release device resources when the communication with the HID device is no longer required.|
 | [int32_t OH_Hid_Write(Hid_DeviceHandle *dev, uint8_t *data, uint32_t length, uint32_t *bytesWritten)](#oh_hid_write) | Writes an HID report to the device.|
 | [int32_t OH_Hid_ReadTimeout(Hid_DeviceHandle *dev, uint8_t *data, uint32_t bufSize, int timeout, uint32_t *bytesRead)](#oh_hid_readtimeout) | Reads a report from the device within the specified timeout interval.|
 | [int32_t OH_Hid_Read(Hid_DeviceHandle *dev, uint8_t *data, uint32_t bufSize, uint32_t *bytesRead)](#oh_hid_read) | Reads a report from the device. The blocking mode (that is, blocking remains active until data can be read) is used by default. You can call [OH_Hid_SetNonBlocking](capi-hid-ddk-api-h.md#oh_hid_setnonblocking) to change the mode.|
@@ -550,3 +551,5 @@ Obtains the report descriptor of the device.
 | Type| Description|
 | -- | -- |
 | int32_t | [HID_DDK_SUCCESS](capi-hid-ddk-types-h.md#hid_ddkerrcode): The operation is successful.<br>         [HID_DDK_NO_PERM](capi-hid-ddk-types-h.md#hid_ddkerrcode): The permission verification fails. Ensure that you have declared the **ohos.permission.ACCESS_DDK_HID** permission.<br>         [HID_DDK_INVALID_PARAMETER](capi-hid-ddk-types-h.md#hid_ddkerrcode): The parameter check fails. Possible causes: 1. **dev** is null.<br>             2. **buf** is null. 3. The value of **bufSize** is **0**. 4. The value of **bufSize** exceeds [HID_MAX_REPORT_BUFFER_SIZE](capi-hid-ddk-types-h.md#macros).<br>             5. **bytesRead** is null.<br>         [HID_DDK_INIT_ERROR](capi-hid-ddk-types-h.md#hid_ddkerrcode): DDK is not initialized. Ensure that you have called [OH_Hid_Init](#oh_hid_init) to complete the initialization.<br>         [HID_DDK_SERVICE_ERROR](capi-hid-ddk-types-h.md#hid_ddkerrcode): Communication with the DDK server fails. Possible cause: An internal service error occurs. Check the current operation and device status.<br>         [HID_DDK_MEMORY_ERROR](capi-hid-ddk-types-h.md#hid_ddkerrcode): The memory data copy fails.<br>         [HID_DDK_IO_ERROR](capi-hid-ddk-types-h.md#hid_ddkerrcode): The I/O operation fails. Possible causes: The device status is abnormal or a data transmission error occurs. Check the device status and parameters.<br>         [HID_DDK_INVALID_OPERATION](capi-hid-ddk-types-h.md#hid_ddkerrcode): This operation is not supported.|
+
+
