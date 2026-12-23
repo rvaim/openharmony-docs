@@ -662,9 +662,8 @@ status: active
 
 - [媒体会话——提供方（ArkTS）（Full SDK）（API10）](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/AVSession/MediaProvider)
 
-## 相关主题推荐
+## 相关资源
 
 - [媒体会话提供方(C/C++)](using-ohavsession-developer.md)
 - [本地媒体会话概述](local-avsession-overview.md)
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)
