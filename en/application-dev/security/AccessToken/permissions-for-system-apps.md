@@ -10417,3 +10417,17 @@ Allows a system application to use model files managed by the model management s
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_ADMIN_PROVISIONING
+
+Allows a system application to launch the device management service agreement.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
