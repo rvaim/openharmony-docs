@@ -3117,7 +3117,7 @@ fastApp模式下重新打包HSP失败。
 **处理步骤**
 
 1. 根据日志中“Error Message:”后的具体信息定位失败环节，例如`Fast App repack HSP open zip failed.`、`Can't create directory: ...`、`Fast App repack HSP add file to zip failed.`或`Repack hsp exist Exception ...`。
-2. 检查源HSP是否完整可读，检查输出目录和临时目录的写权限、占用情况及剩余磁盘空间。
+2. 检查源HSP是否完整可读，检查输出目录和临时目录的写权限、占用情况及剩余磁盘空间是否充足。
 3. 修复后重试；若为多线程执行异常，重新打包并保留完整日志。
 
 ### 10019001 增量打包HAP异常
