@@ -11,6 +11,9 @@
     - [模块描述](arkts-apis-avsession.md)
     - [Functions](arkts-apis-avsession-f.md)
     - [Class (AVCastPickerHelper)](arkts-apis-avsession-AVCastPickerHelper.md)
+  <!--Del-->
+    - [Class (AVCastPickerHelper)(系统接口)](arkts-apis-avsession-AVCastPickerHelper-sys.md)
+  <!--DelEnd-->
     - [Interface (AVCastController)](arkts-apis-avsession-AVCastController.md)
     - [Interface (AVSession)](arkts-apis-avsession-AVSession.md)
     - [Interface (AVSessionController)](arkts-apis-avsession-AVSessionController.md)
