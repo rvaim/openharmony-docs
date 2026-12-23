@@ -6787,6 +6787,7 @@ registerInAppProxyIme(options?: RegisterOptions): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | --- | --- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800027 | The caller is not a focused application. |
 | 12800028 | The input method extension is not allowed. |
 
@@ -6822,6 +6823,14 @@ unregisterInAppProxyIme(): Promise&lt;void&gt;
 | 类型 | 说明 |
 | --- | --- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
