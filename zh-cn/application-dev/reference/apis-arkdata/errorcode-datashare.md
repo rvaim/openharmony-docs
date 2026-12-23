@@ -18,7 +18,7 @@ Internal error. Possible causes: System error.
 
 **错误描述**
 
-调用DataShareResultSet接口时，系统内部产生此错误码。
+调用DataShareResultSet对象的getRow()、getRows()接口时，系统内部产生此错误码。
 
 **可能原因**
 
@@ -30,7 +30,7 @@ Internal error. Possible causes: System error.
 1. 查看错误日志，确认是否为空指针、内存不足、I/O错误、IPC异常、JS引擎异常等系统错误。若为数据服务异常重启，尝试重试；如果依然无法解决，可以提示用户重启应用、升级应用或升级设备版本。
 2. 排查是否按接口文档正确使用接口（如是否存在结果集关闭后再使用、参数传入是否符合规范等），修正使用方式后重试。
 
-## 15600001 DataShareResultSet实例被关闭
+## 15600001 DataShareResultSet对象被关闭
 
 **错误信息**
 
@@ -38,15 +38,15 @@ The DataShareResultSet instance is already closed.
 
 **错误描述**
 
-DataShareResultSet实例被关闭后，继续使用该实例调用getRow()、getRows()等接口时，系统会产生此错误码。
+DataShareResultSet对象被关闭后，继续使用该对象调用getRow()、getRows()接口时，系统会产生此错误码。
 
 **可能原因**
 
-调用close()接口关闭了DataShareResultSet实例后，继续使用该实例。
+调用close()接口关闭了DataShareResultSet对象后，继续使用该对象。
 
 **处理步骤**
 
-重新通过query()接口获取DataShareResultSet实例，再进行使用。
+重新通过query()接口获取DataShareResultSet对象，再进行使用。
 
 ## 15600002 结果集为空或行索引越界
 
