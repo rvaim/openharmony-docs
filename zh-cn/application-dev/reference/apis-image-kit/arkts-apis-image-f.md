@@ -523,10 +523,6 @@ function createPixelMapSync() {
   };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapSync(color, opts);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -577,10 +573,6 @@ function createPixelMapSync() {
   let opts: image.InitializationOptions = { editable: true, pixelFormat: image.PixelMapFormat.RGBA_1010102, size: { height: 4, width: 6 } };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapSync(opts);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -695,10 +687,6 @@ function createPixelMapUsingAllocatorSync() {
   };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapUsingAllocatorSync(color, opts, image.AllocatorType.DMA);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -750,10 +738,6 @@ function createPixelMapUsingAllocatorSync() {
   let opts: image.InitializationOptions = { editable: true, pixelFormat: image.PixelMapFormat.BGRA_8888, size: { height: 4, width: 6 } };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapUsingAllocatorSync(opts, image.AllocatorType.DMA);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;

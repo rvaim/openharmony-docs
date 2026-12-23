@@ -2453,10 +2453,6 @@ import { BusinessError } from '@kit.BasicServicesKit';
 function createAlphaPixelmapSync(pixelMap: image.PixelMap) {
   try {
     let alphaPixelMap: image.PixelMap = pixelMap.createAlphaPixelmapSync();
-    if (alphaPixelMap == undefined) {
-      console.error(`Failed to create alpha PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating alpha PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
