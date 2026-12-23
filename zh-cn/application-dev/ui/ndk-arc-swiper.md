@@ -82,7 +82,7 @@ nodeApi->setAttribute(arcSwiper, NODE_ARC_SWIPER_INDICATOR, &indicatorItem);
 
 ## 设置弧形导航点指示器
 
-本示例通过设置NODE_ARC_SWIPER_INDICATOR属性控制弧形导航点指示器的显示状态、方向、未选中颜色、选中颜色和长按后的背景颜色。其中，导航点方向使用OH_ArkUI_ArcDirection枚举，支持3点钟、6点钟和9点钟方向。
+从API版本26.0.1开始，支持设置弧形导航点指示器。本示例通过设置NODE_ARC_SWIPER_INDICATOR属性控制弧形导航点指示器的显示状态、方向、未选中颜色、选中颜色和长按后的背景颜色。其中，导航点方向使用OH_ArkUI_ArcDirection枚举，支持3点钟、6点钟和9点钟方向。
 
 | 枚举项 | 描述 |
 |---------|----------|
