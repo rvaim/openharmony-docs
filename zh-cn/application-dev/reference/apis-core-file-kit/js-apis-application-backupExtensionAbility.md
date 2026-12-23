@@ -85,7 +85,7 @@ onBackupEx返回值不能为空字符串，若onBackupEx返回值为空字符串
 
 | 类型                            | 说明    |
 | ----------------------------- | :---- |
-| string \| Promise&lt;string&gt; | 同步返回自定义备份结果的JSON格式字符串，异步返回Promise&lt;string&gt;。<br>**返回值示例**<br><code>{<br>&nbsp;&nbsp;"resultInfo": [<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"type": "ErrorInfo",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"errorCode": 0,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"errorInfo": ""<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;]<br>}</code><br>**字段说明**<br>`resultInfo`（数组）：每个元素表示一个结果项，框架根据`type`（string）识别结果类型，取值区分大小写。<br>`ErrorInfo`：用于上报应用的业务处理结果。`type`取值为`"ErrorInfo"`，`errorCode`（number）为业务码，`errorInfo`（string）为错误描述。示例中，0和空字符串表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。<br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。返回空字符串`''`时，框架会尝试调用onBackup。 |
+| string \| Promise&lt;string&gt; | 同步返回自定义备份结果的JSON格式字符串，异步返回Promise&lt;string&gt;。<br>**返回值示例**<br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`<br>**字段说明**<br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：<br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。<br>`errorCode`（number）：业务码。<br>`errorInfo`（string）：错误描述。<br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。<br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。返回空字符串`''`时，框架会尝试调用onBackup。 |
 
 > **说明：**
 >
@@ -236,7 +236,7 @@ onRestoreEx的返回值为JSON格式，使用方法见示例代码。
 
 | 类型                            | 说明    |
 | ----------------------------- | :---- |
-| string \| Promise&lt;string&gt; | 同步返回自定义恢复结果的JSON格式字符串，异步返回Promise&lt;string&gt;。<br>**返回值示例**<br><code>{<br>&nbsp;&nbsp;"resultInfo": [<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"type": "ErrorInfo",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"errorCode": 0,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"errorInfo": ""<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;]<br>}</code><br>**字段说明**<br>`resultInfo`（数组）：每个元素表示一个结果项，框架根据`type`（string）识别结果类型，取值区分大小写。<br>`ErrorInfo`：用于上报应用的业务处理结果。`type`取值为`"ErrorInfo"`，`errorCode`（number）为业务码，`errorInfo`（string）为错误描述。示例中，0和空字符串表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。<br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。返回空字符串`''`时，框架会尝试调用onRestore。 |
+| string \| Promise&lt;string&gt; | 同步返回自定义恢复结果的JSON格式字符串，异步返回Promise&lt;string&gt;。<br>**返回值示例**<br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`<br>**字段说明**<br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：<br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。<br>`errorCode`（number）：业务码。<br>`errorInfo`（string）：错误描述。<br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。<br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。返回空字符串`''`时，框架会尝试调用onRestore。 |
 
 > **说明：**
 >
