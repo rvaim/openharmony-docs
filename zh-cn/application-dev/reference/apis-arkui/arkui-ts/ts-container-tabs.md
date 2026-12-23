@@ -1582,7 +1582,7 @@ struct TabsMiniBarExample {
 
 >  **说明：**
 >
->  - 迷你栏侧边距（margin）是指迷你栏和页签栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth计算规则 = Tabs宽度 - 2 * margin - TabBar高度 - space。
+>  - 迷你栏侧边距（margin）是指迷你栏和页签栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth = Tabs宽度 - 2 * margin - TabBar高度 - space。
 >
 >  - 迷你栏宽度默认计算规则如下表。子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
 
