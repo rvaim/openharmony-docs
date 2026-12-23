@@ -4026,7 +4026,6 @@ static random(significantDigits: number): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200001 | The value of \`significantDigits\` is out of range.          |
 | 10200061 | Crypto unavailable.                                          |
 
