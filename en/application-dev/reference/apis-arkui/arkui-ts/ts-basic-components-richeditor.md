@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @mateng_Holtens-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-07T12:12:11.386Z pushedAt=2026-12-10T01:59:54.175Z nl=1 -->
+<!-- md-trans-meta sourceCommit=67e764129906f383a49f4c09567aa9185416dac8 translatedAt=2026-12-23T03:13:56.221Z pushedAt=2026-12-23T08:02:24.446Z nl=1 -->
 
 **RichEditor** is a component that supports interactive text editing and mixture of text and imagery.
 
@@ -578,7 +578,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 Sets whether to add spacing to the first and last lines to avoid text truncation. This API is applicable to scenarios where text is clipped or compactly arranged due to a small line height of a custom font. If this attribute is not set, no spacing is added by default.
 
-Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. Applications that do not configure metadata retain their original behavior. The configuration is as follows:
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application has completed the configuration and the system language is a minority language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -610,7 +610,7 @@ This API is applicable to scenarios where text of different font sizes needs to 
 
 This API depends on the **lineHeight** property of [RichEditorTextStyle](#richeditortextstyle). When the value of **lineHeight** is less than the actual height of the text rendered under the current font size, the **fallbackLineSpacing** attribute takes effect.
 
-Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. Applications that do not configure metadata retain their original behavior. The configuration is as follows:
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application has completed the configuration and the system language is a minority language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -4713,7 +4713,7 @@ struct Index {
 
   private deleteChipBuilder(builderId?: string) {
     if (builderId == null || builderId == "") {
-      console.info(TAG, "delete chipBuilder error");
+      console.error(TAG, "delete chipBuilder error");
       return
     }
     let deleteRange: number[] = this.getTargetBuilderSpanRange(builderId);
@@ -7651,5 +7651,3 @@ struct RichEditorBuilderSpanPage {
 ```
 
 ![builderSpanInfoDemo](figures/richeditor-builderspan-info.gif)
-
-<!--no_check-->

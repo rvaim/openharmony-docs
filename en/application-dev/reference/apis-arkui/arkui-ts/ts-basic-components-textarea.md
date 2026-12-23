@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:19:03.558Z pushedAt=2026-12-10T09:05:04.756Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d5632188e14fbfbf46c3452026949aa975697989 translatedAt=2026-12-23T03:17:37.639Z pushedAt=2026-12-23T08:25:57.707Z nl=1 -->
 
 The **TextArea** component provides multi-line text input and automatically wraps text to ensure that no line extends beyond the component's width. It is suitable for scenarios that require multi-line text input, such as comment input, feedback forms, and content editing.
 
@@ -872,7 +872,7 @@ minFontSize(value: number | string | Resource)
 
 Sets the minimum font size. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
 
-For the setting to take effect, this attribute must be used together with [maxFontSize](#maxfontsize12) and [maxLines](#maxlines10), or layout constraint settings.
+For the setting to take effect, this attribute must be used together with [maxFontSize](#maxfontsize12) and [maxLines](#maxlines10), or layout size constraint settings.
 
 When the adaptive font size is used, the **fontSize** settings do not take effect.
 
@@ -896,7 +896,7 @@ maxFontSize(value: number | string | Resource)
 
 Sets the maximum font size. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
 
-For the setting to take effect, this attribute must be used together with [minFontSize](#minfontsize12) and [maxLines](#maxlines10), or layout constraint settings.
+For the setting to take effect, this attribute must be used together with [minFontSize](#minfontsize12) and [maxLines](#maxlines10), or layout size constraint settings.
 
 When the adaptive font size is used, the **fontSize** settings do not take effect.
 
@@ -920,13 +920,13 @@ heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
 Sets how the adaptive height is determined for the text. If this API is not used, the default text height adaptation mode is **TextHeightAdaptivePolicy.MAX_LINES_FIRST**.
 
-When this attribute is set to **TextHeightAdaptivePolicy.MAX_LINES_FIRST**, the [maxLines](#maxlines10) attribute takes precedence for adjusting the text height. If the **maxLines** setting results in a layout beyond the layout constraints, the text will shrink to a font size between [minFontSize](#minfontsize12) and [maxFontSize](#maxfontsize12) to allow for more content to be shown.
+When this attribute is set to **TextHeightAdaptivePolicy.MAX_LINES_FIRST**, the [maxLines](#maxlines10) attribute takes precedence for adjusting the text height. If the **maxLines** setting results in a layout beyond the layout size constraints, the text will shrink to a font size between [minFontSize](#minfontsize12) and [maxFontSize](#maxfontsize12) to allow for more content to be shown.
 
 If the text box is in inline input style, the font size in the editing state may be different from that in the non-editing state.
 
 If this attribute is set to **TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST**, the **minFontSize** attribute takes precedence for adjusting the text height. If the text can fit in one line with the **minFontSize** setting, the text will enlarge to the largest possible font size between **minFontSize** and **maxFontSize**.
 
-If this attribute is set to **TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST**, the layout constraints take precedence for adjusting the text height. If the resultant layout is beyond the layout constraints, the text will shrink to a font size between **minFontSize** and **maxFontSize** to respect the layout constraints.
+If this attribute is set to **TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST**, the layout size constraints take precedence for adjusting the text height. If the resultant layout is beyond the layout size constraints, the text will shrink to a font size between **minFontSize** and **maxFontSize** to respect the layout size constraints.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -938,7 +938,7 @@ If this attribute is set to **TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST**
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10) | Yes  | How the adaptive height is determined for the text.<br>**MAX_LINES_FIRST**: The height is adjusted based on the value of **maxLines** first. If the height exceeds the layout constraints, the font size is reduced within the range specified by **minFontSize** and **maxFontSize**. **MIN_FONT_SIZE_FIRST**: The height is adjusted based on the value of **minFontSize** first. **LAYOUT_CONSTRAINT_FIRST**: The height is adjusted based on the layout constraints first. If the height exceeds the layout constraints, the font size is reduced.|
+| value  | [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10) | Yes  | How the adaptive height is determined for the text.<br>**MAX_LINES_FIRST**: The height is adjusted based on the value of **maxLines** first. If the height exceeds the layout size constraints, the font size is reduced within the range specified by **minFontSize** and **maxFontSize**. **MIN_FONT_SIZE_FIRST**: The height is adjusted based on the value of **minFontSize** first. **LAYOUT_CONSTRAINT_FIRST**: The height is adjusted based on the layout size constraints first. If the height exceeds the layout size constraints, the font size is reduced.|
 
 ### lineSpacing<sup>12+</sup>
 
@@ -1071,7 +1071,7 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 autoCapitalizationMode(mode: AutoCapitalizationMode)
 
-Sets the auto-capitalization text mode. This API provides the capability, but actual implementation depends on the input method app. If this API is not used, the auto-capitalization effect is not generated by default. Actual implementation depends on the input method application.
+Sets the auto-capitalization text mode. This API provides the capability, but actual implementation depends on the input method application. If this API is not used, the auto-capitalization effect is not generated by default. Actual implementation depends on the input method application.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -1383,7 +1383,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 Sets whether to add spacing to the first and last lines to avoid text truncation. If this API is not used, spacing is not added by default.
 
-Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application has completed the configuration and the system language is a minority language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -1411,7 +1411,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 Adapts the line height to the actual text height for overlapped multi-line text. This API takes effect only when the line height is less than the actual text height. If this API is not used, the line height does not adapt to the actual text height by default.
 
-Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application has completed the configuration and the system language is a minority language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -2928,7 +2928,7 @@ struct TextAreaExample {
   }
 }
 ```
-| System font scale factor: 2x| System font scale factor: 3.2x|
+| System Font Scale Factor: 2x| System Font Scale Factor: 3.2x|
 | ---------------------------------- | ------------------------------------ |
 | ![](figures/TextArea_font_scale1.png)  | ![](figures/TextArea_font_scale2.png)  |
 
@@ -3635,4 +3635,3 @@ The display effect may vary depending on the device sizes and is for reference o
 
 ![textAreaOrphanCharOptimization](figures/textAreaOrphanCharOptimization.png)
 
-<!--no_check-->
