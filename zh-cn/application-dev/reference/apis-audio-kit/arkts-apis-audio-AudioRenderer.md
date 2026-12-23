@@ -1996,7 +1996,7 @@ audioRenderer.off('markReach');
 
 // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
 let markReachCallback = (position: number) => {
-  console.info('markReach off triggered');
+  console.info(`markReach callback triggered, position: ${position}`);
 };
 
 audioRenderer.on('markReach', 1000, markReachCallback);
@@ -2053,7 +2053,7 @@ audioRenderer.off('periodReach');
 
 // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
 let periodReachCallback = (position: number) => {
-  console.info('periodReach off triggered');
+  console.info(`periodReach callback triggered, position: ${position}`);
 };
 
 audioRenderer.on('periodReach', 1000, periodReachCallback);
