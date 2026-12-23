@@ -134,11 +134,11 @@ XComponent(value: {id: string, type: string, libraryname?: string, controller?: 
   >
   > 不支持foregroundColor、obscured和pixelStretchEffect属性。API version 17及之前，type为SURFACE类型时也不支持动态属性设置、自定义绘制、背景设置（backgroundColor除外）、图像效果（shadow除外）、maskShape和foregroundEffect属性。从API version 18开始，type为SURFACE类型时，不支持的动态属性包含：background、foregroundColor、animation、gesture、priorityGesture、parallelGesture、useEffect、renderGroup、flexGrow、direction、align、useSizeType、clip、geometryTransition、bindPopup、bindMenu、bindContextMenu、bindContentCover、bindSheet、stateStyles、restoreId、onVisibleAreaChange、accessibilityGroup、obscured、reuseId、accessibilityVirtualNode。
   >
-  > 对于TEXTURE和SURFACE类型的XComponent组件，当不设置[renderFit](./ts-universal-attributes-renderfit.md#renderfit)属性时，取默认值为RenderFit.RESIZE_FILL。
+  > 对于TEXTURE和SURFACE类型的XComponent组件，当不设置[renderFit()](./ts-universal-attributes-renderfit.md#renderfit)属性时，取默认值为RenderFit.RESIZE_FILL。
   > 
-  > 对于SURFACE类型的XComponent组件，其背景色默认为不透明的纯黑色。在API version 18之前，该组件的[renderFit](./ts-universal-attributes-renderfit.md#renderfit18)通用属性仅支持设置为RenderFit.RESIZE_FILL；在API version 18及之后，支持所有的RenderFit枚举值。
+  > 对于SURFACE类型的XComponent组件，其背景色默认为不透明的纯黑色。在API version 18之前，该组件的[renderFit()](./ts-universal-attributes-renderfit.md#renderfit18)通用属性仅支持设置为RenderFit.RESIZE_FILL；在API version 18及之后，支持所有的RenderFit枚举值。
   > 
-  > 对于使用[ArkUI NDK接口](../../../ui/ndk-access-the-arkts-page.md)创建的XComponent组件，不支持使用属性获取函数[getAttribute](../capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)获取其renderFit属性值。
+  > 对于使用[ArkUI NDK接口](../../../ui/ndk-access-the-arkts-page.md)创建的XComponent组件，不支持使用属性获取函数[getAttribute()](../capi-arkui-nativemodule-arkui-nativenodeapi-1.md#getattribute)获取其renderFit属性值。
   
 ### enableAnalyzer<sup>12+</sup>
 
@@ -146,9 +146,9 @@ enableAnalyzer(enable: boolean)
 
 设置组件支持AI分析，当前支持主体识别、文字识别和对象查找等功能。
 
-本功能需要搭配XComponentController的[startImageAnalyzer](#startimageanalyzer12)和[stopImageAnalyzer](#stopimageanalyzer12)一起使用。
+本功能需要搭配XComponentController的[startImageAnalyzer()](#startimageanalyzer12)和[stopImageAnalyzer()](#stopimageanalyzer12)一起使用。
 
-不能和[overlay](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时overlay中[CustomBuilder](ts-types.md#custombuilder8)属性将失效。AI分析功能依赖设备能力。
+不能和[overlay()](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时overlay中[CustomBuilder](ts-types.md#custombuilder8)属性将失效。AI分析功能依赖设备能力。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -281,7 +281,7 @@ enableSurfaceVisibilityLifecycle(isVisibilityLifecycle: Optional\<boolean\>)
 
 为XComponent启用Surface可见性生命周期。未通过该接口设置时，默认禁用Surface可见性生命周期。
 
-默认情况下，XComponent持有的Surface生命周期回调跟随组件的挂载与卸载触发。启用后，Surface生命周期回调跟随组件的可见性变化触发：组件不可见时触发[onSurfaceDestroyed](#onsurfacedestroyed12)回调，组件重新可见时触发[onSurfaceCreated](#onsurfacecreated12)回调。开发者可在组件不显示时释放Surface资源，降低内存占用。
+默认情况下，XComponent持有的Surface生命周期回调跟随组件的挂载与卸载触发。启用后，Surface生命周期回调跟随组件的可见性变化触发：组件不可见时触发[onSurfaceDestroyed()](#onsurfacedestroyed12)回调，组件重新可见时触发[onSurfaceCreated()](#onsurfacecreated12)回调。开发者可在组件不显示时释放Surface资源，降低内存占用。
 
 > **说明：** 
 >
@@ -351,7 +351,7 @@ Native加载完成时回调事件。
 
 > **说明：**
 >
-> 仅当XComponent设置了libraryname参数时，会触发该回调；当未设置libraryname参数时，请使用[onSurfaceCreated](#onsurfacecreated12)等相关回调。
+> 仅当XComponent设置了libraryname参数时，会触发该回调；当未设置libraryname参数时，请使用[onSurfaceCreated()](#onsurfacecreated12)等相关回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -367,7 +367,7 @@ Native加载完成时回调事件。
 
 onDestroy(event: VoidCallback)
 
-Native卸载完成时回调事件。与[onSurfaceDestroyed](#onsurfacedestroyed12)的区别：onDestroy适用于设置libraryname参数的场景，回调无参数；onSurfaceDestroyed适用于未设置libraryname参数的场景，回调参数为surfaceId。
+Native卸载完成时回调事件。与[onSurfaceDestroyed()](#onsurfacedestroyed12)的区别：onDestroy适用于设置libraryname参数的场景，回调无参数；onSurfaceDestroyed适用于未设置libraryname参数的场景，回调参数为surfaceId。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -383,7 +383,7 @@ Native卸载完成时回调事件。与[onSurfaceDestroyed](#onsurfacedestroyed1
 
 type OnNativeLoadCallback = (event?: object) =\> void
 
-XComponent的Native加载完成后回调事件，用于向开发者传递XComponent实例对象的context。与[onSurfaceCreated](#onsurfacecreated12)的区别：onLoad回调参数为context对象，适用于设置libraryname参数的场景；onSurfaceCreated回调参数为surfaceId，适用于未设置libraryname参数的场景。onLoad触发时机早于onSurfaceCreated。
+XComponent的Native加载完成后回调事件，用于向开发者传递XComponent实例对象的context。与[onSurfaceCreated()](#onsurfacecreated12)的区别：onLoad回调参数为context对象，适用于设置libraryname参数的场景；onSurfaceCreated回调参数为surfaceId，适用于未设置libraryname参数的场景。onLoad触发时机早于onSurfaceCreated。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -439,7 +439,7 @@ getXComponentSurfaceId(): string
 
 > **说明：**
 > 
-> 使用自定义组件节点创建XComponent组件时，因为onLoad回调触发时机早于[onSurfaceCreated](#onsurfacecreated12)，所以在onLoad回调中调用[getXComponentSurfaceId](#getxcomponentsurfaceid9)获取surfaceId会失败，建议在[onSurfaceCreated](#onsurfacecreated12)回调中获取。
+> 使用自定义组件节点创建XComponent组件时，因为onLoad回调触发时机早于[onSurfaceCreated()](#onsurfacecreated12)，所以在onLoad回调中调用[getXComponentSurfaceId()](#getxcomponentsurfaceid9)获取surfaceId会失败，建议在[onSurfaceCreated()](#onsurfacecreated12)回调中获取。
 
 **示例：**
 
@@ -476,7 +476,7 @@ setXComponentSurfaceSize(value: {surfaceWidth: number, surfaceHeight: number}): 
 
 > **说明：**
 >
-> 从 API version 9开始支持，从API version 12开始废弃。建议使用[setXComponentSurfaceRect](#setxcomponentsurfacerect12)替代。
+> 从 API version 9开始支持，从API version 12开始废弃。建议使用[setXComponentSurfaceRect()](#setxcomponentsurfacerect12)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -528,7 +528,7 @@ setXComponentSurfaceRect(rect: SurfaceRect): void
 >
 > rect参数中的surfaceWidth和surfaceHeight存在0、负数或其他异常值时，调用该接口设置显示区域不生效。未调用该接口主动设置Surface显示区域时，surfaceWidth默认与组件宽度一致，surfaceHeight默认与组件高度一致。
 >
-> 该方法优先级高于[border](ts-universal-attributes-border.md#border)、[padding](ts-universal-attributes-size.md#padding)等可以改变内容偏移和大小的属性。
+> 该方法优先级高于[border()](ts-universal-attributes-border.md#border)、[padding()](ts-universal-attributes-size.md#padding)等可以改变内容偏移和大小的属性。
 
 ### getXComponentSurfaceRect<sup>12+</sup>
 
@@ -619,7 +619,7 @@ onSurfaceDestroyed(surfaceId: string): void
 
 startImageAnalyzer(config: ImageAnalyzerConfig): Promise\<void>
 
-配置AI分析并启动AI分析功能，使用前需先启用图像AI分析能力[enableAnalyzer](#enableanalyzer12)，仅XComponent类型为SURFACE或TEXTURE时有效。使用Promise异步回调。<br>该方法调用时，将截取调用时刻的画面帧进行分析，使用时需注意启动分析的时机，避免出现画面和分析内容不一致的情况。<br>若该方法尚未执行完毕，此时重复调用，则会触发错误回调。
+配置AI分析并启动AI分析功能，使用前需先启用图像AI分析能力[enableAnalyzer()](#enableanalyzer12)，仅XComponent类型为SURFACE或TEXTURE时有效。使用Promise异步回调。<br>该方法调用时，将截取调用时刻的画面帧进行分析，使用时需注意启动分析的时机，避免出现画面和分析内容不一致的情况。<br>若该方法尚未执行完毕，此时重复调用，则会触发错误回调。
 
 > **说明：**
 > 
@@ -658,7 +658,7 @@ startImageAnalyzer(config: ImageAnalyzerConfig): Promise\<void>
 
 stopImageAnalyzer(): void
 
-停止AI分析功能，仅XComponent类型为SURFACE或TEXTURE时有效，须先调用[enableAnalyzer](#enableanalyzer12)和[startImageAnalyzer](#startimageanalyzer12)启用AI分析能力。调用后AI分析展示的内容将被销毁。
+停止AI分析功能，仅XComponent类型为SURFACE或TEXTURE时有效，须先调用[enableAnalyzer()](#enableanalyzer12)和[startImageAnalyzer()](#startimageanalyzer12)启用AI分析能力。调用后AI分析展示的内容将被销毁。
 
 > **说明：**
 > 
@@ -738,15 +738,15 @@ lockCanvas(): DrawingCanvas | null
 >
 > 如果当前XComponent状态无法获取画布对象则将返回null。原因通常为：
 >
-> 1. XComponent持有的Surface未创建完成（可通过设置[onLoad](#onload)/[onSurfaceCreated](#onsurfacecreated12)回调来确定，此回调触发时，Surface已创建完成）。
+> 1. XComponent持有的Surface未创建完成（可通过设置[onLoad()](#onload)/[onSurfaceCreated()](#onsurfacecreated12)回调来确定，此回调触发时，Surface已创建完成）。
 >
-> 2. 之前已经调用过lockCanvas来获取过画布对象，且该画布对象未调用[unlockCanvasAndPost](#unlockcanvasandpost20)去释放。
+> 2. 之前已经调用过lockCanvas来获取过画布对象，且该画布对象未调用[unlockCanvasAndPost()](#unlockcanvasandpost20)去释放。
 >
 > 只支持TEXTURE和SURFACE模式。
 >
 > 使用此接口后，同时在NDK侧获取NativeWindow并调用NDK绘制接口进行绘制，可能出现缓冲区竞争和上下文冲突而发生绘制画面错误等异常，因此不允许使用。
 >
-> 此接口需要和[unlockCanvasAndPost](#unlockcanvasandpost20)接口配对使用，具体参考示例3[使用画布对象在XComponent上绘制内容](#示例3使用画布对象在xcomponent上绘制内容)。
+> 此接口需要和[unlockCanvasAndPost()](#unlockcanvasandpost20)接口配对使用，具体参考示例3[使用画布对象在XComponent上绘制内容](#示例3使用画布对象在xcomponent上绘制内容)。
 
 ### unlockCanvasAndPost<sup>20+</sup>
 
@@ -773,7 +773,7 @@ unlockCanvasAndPost(canvas: DrawingCanvas): void
 >
 > 3. 使用此接口后，同时在NDK侧获取NativeWindow并调用相关接口进行绘制，可能出现缓冲区竞争和上下文冲突而发生绘制画面错误等异常，因此不允许使用。
 >
-> 4. 此接口需要和[lockCanvas](#lockcanvas20)接口配对使用，具体参考示例3[使用画布对象在XComponent上绘制内容](#示例3使用画布对象在xcomponent上绘制内容)。
+> 4. 此接口需要和[lockCanvas()](#lockcanvas20)接口配对使用，具体参考示例3[使用画布对象在XComponent上绘制内容](#示例3使用画布对象在xcomponent上绘制内容)。
 
 ### setXComponentSurfaceConfig<sup>22+</sup>
 
@@ -829,11 +829,11 @@ setXComponentSurfaceConfig(config: SurfaceConfig): void
 
 > **说明：**
 >
-> surfaceWidth和surfaceHeight属性在未调用[setXComponentSurfaceRect](#setxcomponentsurfacerect12)也未设置[border](ts-universal-attributes-border.md#border)和[padding](ts-universal-attributes-size.md#padding)等属性时，其取值大小为XComponent组件的大小。
+> surfaceWidth和surfaceHeight属性在未调用[setXComponentSurfaceRect()](#setxcomponentsurfacerect12)也未设置[border()](ts-universal-attributes-border.md#border)和[padding()](ts-universal-attributes-size.md#padding)等属性时，其取值大小为XComponent组件的大小。
 > 
 > surfaceWidth和surfaceHeight属性的取值都不可超过8192px，否则会导致渲染异常。
 >
-> 沉浸式场景下，默认布局的SurfaceRect不包括安全区，需调用[setXComponentSurfaceRect](#setxcomponentsurfacerect12)接口主动设置Surface显示区域达到沉浸式效果。
+> 沉浸式场景下，默认布局的SurfaceRect不包括安全区，需调用[setXComponentSurfaceRect()](#setxcomponentsurfacerect12)接口主动设置Surface显示区域达到沉浸式效果。
 
 ## SurfaceConfig<sup>22+</sup>对象说明
 
@@ -1051,7 +1051,7 @@ struct Index {
 
 ### 示例3（使用画布对象在XComponent上绘制内容）
 
-从API version 20开始，该示例通过调用[lockCanvas](#lockcanvas20)返回画布对象，通过画布对象调用对应的绘制接口，再调用[unlockCanvasAndPost](#unlockcanvasandpost20)在XComponent上绘制内容。
+从API version 20开始，该示例通过调用[lockCanvas()](#lockcanvas20)返回画布对象，通过画布对象调用对应的绘制接口，再调用[unlockCanvasAndPost()](#unlockcanvasandpost20)在XComponent上绘制内容。
 
 ```ts
 // xxx.ets
@@ -1150,7 +1150,7 @@ struct Index {
 
 ### 示例5（设置XComponent持有Surface在渲染时是否需要被视为不透明）
 
-从API version 22开始，该示例通过调用[setXComponentSurfaceConfig](#setxcomponentsurfaceconfig22)接口设置XComponent持有的Surface在渲染时是否需要被视为不透明。
+从API version 22开始，该示例通过调用[setXComponentSurfaceConfig()](#setxcomponentsurfaceconfig22)接口设置XComponent持有的Surface在渲染时是否需要被视为不透明。
 
 > **说明：**
 >

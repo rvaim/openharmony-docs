@@ -12,7 +12,7 @@
 >
 >  - 从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
->  - 自定义组件无获焦能力，当设置[focusable](#focusable)、[enabled](ts-universal-attributes-enable.md#enabled)等属性为false，或者设置[visibility](ts-universal-attributes-visibility.md#visibility)属性为Hidden、None时，也不影响其子组件的获焦。
+>  - 自定义组件无获焦能力，当设置[focusable()](#focusable)、[enabled()](ts-universal-attributes-enable.md#enabled)等属性为false，或者设置[visibility()](ts-universal-attributes-visibility.md#visibility)属性为Hidden、None时，也不影响其子组件的获焦。
 >
 >  - 组件主动获取焦点不受窗口焦点的控制。
 >
@@ -48,7 +48,7 @@ tabIndex(index: number): T
 
 >  **说明：**
 >
->  - tabIndex只能够自定义Tab键走焦，若想同时自定义方向键等走焦能力，建议使用[nextFocus](#nextfocus18)。
+>  - tabIndex只能够自定义Tab键走焦，若想同时自定义方向键等走焦能力，建议使用[nextFocus()](#nextfocus18)。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -71,7 +71,7 @@ tabIndex(index: number): T
 
 defaultFocus(value: boolean): T
 
-设置当前组件是否为当前[层级页面](../../../ui/arkts-common-events-focus-event.md#基础概念)上的默认焦点。当未设置defaultFocus时，组件默认不为当前层级页面的默认焦点。与[groupDefaultFocus](#groupdefaultfocus9)的区别：defaultFocus作用于层级页面范围，groupDefaultFocus作用于容器获焦范围；两者可同时使用但生效范围不同。
+设置当前组件是否为当前[层级页面](../../../ui/arkts-common-events-focus-event.md#基础概念)上的默认焦点。当未设置defaultFocus时，组件默认不为当前层级页面的默认焦点。与[groupDefaultFocus()](#groupdefaultfocus9)的区别：defaultFocus作用于层级页面范围，groupDefaultFocus作用于容器获焦范围；两者可同时使用但生效范围不同。
 
 >  **说明：**
 >
@@ -109,7 +109,7 @@ groupDefaultFocus(value: boolean): T
 <!--Table: 10%; 10%; 10%; 70%-->
 | 参数名 | 类型    | 必填 | 说明                                                         |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| value  | boolean | 是   | 设置当前组件是否为当前组件所在容器获焦时的默认焦点，仅在初次创建容器节点第一次获焦时生效。true表示当前组件为所在容器获焦时的默认焦点，false表示当前组件不是所在容器获焦时的默认焦点。<br>**说明：** <br>必须与[tabIndex](#tabindex9)联合使用，单独设置groupDefaultFocus时不会生效。当某个容器设置了tabIndex，且容器内某子组件或容器自身设置了groupDefaultFocus(true)，当该容器首次Tab键获焦时，会自动将焦点转移至该指定的组件上。若容器内（包含容器本身）有多个组件设置了groupDefaultFocus(true)，则以组件树深度遍历找到的第一个组件为最终结果。 |
+| value  | boolean | 是   | 设置当前组件是否为当前组件所在容器获焦时的默认焦点，仅在初次创建容器节点第一次获焦时生效。true表示当前组件为所在容器获焦时的默认焦点，false表示当前组件不是所在容器获焦时的默认焦点。<br>**说明：** <br>必须与[tabIndex()](#tabindex9)联合使用，单独设置groupDefaultFocus时不会生效。当某个容器设置了tabIndex，且容器内某子组件或容器自身设置了groupDefaultFocus(true)，当该容器首次Tab键获焦时，会自动将焦点转移至该指定的组件上。若容器内（包含容器本身）有多个组件设置了groupDefaultFocus(true)，则以组件树深度遍历找到的第一个组件为最终结果。 |
 
 **返回值：**
 
@@ -169,7 +169,7 @@ focusBox(style: FocusBoxStyle): T
 
 > **说明：**
 >
-> 直接使用focusControl可能导致[UI上下文不明确](../../../ui/arkts-global-interface.md#ui上下文不明确)的问题，建议使用getUIContext()获取[UIContext](../arkts-apis-uicontext-uicontext.md)实例，并使用[getFocusController](../arkts-apis-uicontext-uicontext.md#getfocuscontroller12)获取绑定实例的focusControl。
+> 直接使用focusControl可能导致[UI上下文不明确](../../../ui/arkts-global-interface.md#ui上下文不明确)的问题，建议使用getUIContext()获取[UIContext](../arkts-apis-uicontext-uicontext.md)实例，并使用[getFocusController()](../arkts-apis-uicontext-uicontext.md#getfocuscontroller12)获取绑定实例的focusControl。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -181,7 +181,7 @@ requestFocus(value: string): boolean
 
 全局接口，使焦点在下一帧渲染时转移至参数指定的组件上。
 
-如果需要指定组件立刻获焦，推荐使用FocusController中的焦点同步转移接口[requestFocus](../arkts-apis-uicontext-focuscontroller.md#requestfocus12)。
+如果需要指定组件立刻获焦，推荐使用FocusController中的焦点同步转移接口[requestFocus()](../arkts-apis-uicontext-focuscontroller.md#requestfocus12)。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -223,7 +223,7 @@ requestFocus(value: string): boolean
 
 focusScopePriority(scopeId: string, priority?: FocusPriority): T
 
-设置当前组件在指定容器内获焦的优先级。需要配合[focusScopeId](#focusscopeid12)一起使用。
+设置当前组件在指定容器内获焦的优先级。需要配合[focusScopeId()](#focusscopeid12)一起使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -343,7 +343,7 @@ tabStop(isTabStop: boolean): T
 <!--Table: auto; 10%; 10%; auto-->
 | 参数名 | 类型    | 必填 | 说明                                                         |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| isTabStop  | boolean | 是   | 设置当前容器组件是否为走焦可停留容器。true表示当前容器组件为走焦可停留容器，false表示当前容器组件不是走焦可停留容器。<br>**说明：** <br>1.配置tabStop需要确保是容器组件且有可获焦的子组件，默认容器组件不能直接获焦。<br> 2.通过[requestFocus](../arkts-apis-uicontext-focuscontroller.md#requestfocus12)请求焦点，如果是容器组件且配置tabStop，焦点能够停留在容器组件，如果目标容器组件未配置tabStop，即使整条焦点链上有配置了tabStop的组件，目标组件依然能获取到焦点。<br>3.配置tabStop的容器不允许嵌套超过2层。<br>tabStop走焦规则：<br>1.通过tab键和方向键走焦，焦点会停留在配置了tabStop的组件上，如果焦点停留在配置了tabStop的容器内部时，可以走焦到容器内部的下一个可获焦组件，如果焦点停留在配置了tabStop的容器外部时，可以走焦到容器外的下一个可获焦组件。<br>2.当焦点停留在tabStop上时，按Enter键可以走焦到内部第一个可获焦组件，按ESC能够将焦点退回到不超过当前[层级页面](../../../ui/arkts-common-events-focus-event.md#基础概念)根容器的上一个配置了tabStop的组件，按空格键可以响应该容器的onClick事件。<br>3.不建议根容器配置tabStop。如果根容器配置了tabStop，通过[clearFocus](../arkts-apis-uicontext-focuscontroller.md#clearfocus12)将焦点清理到根容器，再按Enter键会重新走回内部上一次获焦组件，通过ESC键将焦点清理到根容器，再按Enter键会走焦到内部第一个可获焦组件。|
+| isTabStop  | boolean | 是   | 设置当前容器组件是否为走焦可停留容器。true表示当前容器组件为走焦可停留容器，false表示当前容器组件不是走焦可停留容器。<br>**说明：** <br>1.配置tabStop需要确保是容器组件且有可获焦的子组件，默认容器组件不能直接获焦。<br> 2.通过[requestFocus()](../arkts-apis-uicontext-focuscontroller.md#requestfocus12)请求焦点，如果是容器组件且配置tabStop，焦点能够停留在容器组件，如果目标容器组件未配置tabStop，即使整条焦点链上有配置了tabStop的组件，目标组件依然能获取到焦点。<br>3.配置tabStop的容器不允许嵌套超过2层。<br>tabStop走焦规则：<br>1.通过tab键和方向键走焦，焦点会停留在配置了tabStop的组件上，如果焦点停留在配置了tabStop的容器内部时，可以走焦到容器内部的下一个可获焦组件，如果焦点停留在配置了tabStop的容器外部时，可以走焦到容器外的下一个可获焦组件。<br>2.当焦点停留在tabStop上时，按Enter键可以走焦到内部第一个可获焦组件，按ESC能够将焦点退回到不超过当前[层级页面](../../../ui/arkts-common-events-focus-event.md#基础概念)根容器的上一个配置了tabStop的组件，按空格键可以响应该容器的onClick事件。<br>3.不建议根容器配置tabStop。如果根容器配置了tabStop，通过[clearFocus()](../arkts-apis-uicontext-focuscontroller.md#clearfocus12)将焦点清理到根容器，再按Enter键会重新走回内部上一次获焦组件，通过ESC键将焦点清理到根容器，再按Enter键会走焦到内部第一个可获焦组件。|
 
 **返回值：**
 
@@ -393,7 +393,7 @@ nextFocus(nextStep: Optional\<FocusMovement>): T
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| forward  | string | 否 | 是 | 通过Tab键走焦到组件的[id](ts-universal-attributes-component-id.md#id)。<br>默认值为重置forward为空。 |
+| forward  | string | 否 | 是 | 通过Tab键走焦到组件的[id()](ts-universal-attributes-component-id.md#id)。<br>默认值为重置forward为空。 |
 | backward  | string | 否 | 是 | 通过Shift+Tab键走焦到组件的id。<br>默认值为重置backward为空。 |
 | up  | string | 否 | 是 | 通过方向键上键走焦到组件的id。<br>默认值为重置up为空。 |
 | down  | string | 否 | 是 | 通过方向键下键走焦到组件的id。<br>默认值为重置down为空。 |
@@ -404,7 +404,7 @@ nextFocus(nextStep: Optional\<FocusMovement>): T
 
 ### 示例1（设置组件获焦和走焦的效果）
 
-该示例通过配置[defaultFocus](#defaultfocus9)可以使绑定的组件成为[层级页面](../../../ui/arkts-common-events-focus-event.md#基础概念)创建后首次获焦的焦点，配置[groupDefaultFocus](#groupdefaultfocus9)可以使绑定的组件成为tabIndex容器创建后首次获焦的焦点，配置[focusOnTouch](#focusontouch9)可以使绑定的组件点击后立即获焦。
+该示例通过配置[defaultFocus()](#defaultfocus9)可以使绑定的组件成为[层级页面](../../../ui/arkts-common-events-focus-event.md#基础概念)创建后首次获焦的焦点，配置[groupDefaultFocus()](#groupdefaultfocus9)可以使绑定的组件成为tabIndex容器创建后首次获焦的焦点，配置[focusOnTouch()](#focusontouch9)可以使绑定的组件点击后立即获焦。
 
 ```ts
 // focusTest.ets
@@ -560,7 +560,7 @@ struct FocusableExample {
 
 ### 示例2（设置指定组件获焦）
 
-该示例通过配置[focusControl.requestFocus](#requestfocus9)使指定组件获取焦点。
+该示例通过配置[focusControl.requestFocus()](#requestfocus9)使指定组件获取焦点。
 
 ```ts
 // requestFocus.ets
@@ -649,7 +649,7 @@ struct RequestFocusExample {
 
 ### 示例3（设置焦点框样式）
 
-该示例通过配置[focusBox](#focusbox12)修改组件的焦点框样式。
+该示例通过配置[focusBox()](#focusbox12)修改组件的焦点框样式。
 
 ```ts
 import { ColorMetrics, LengthMetrics } from '@kit.ArkUI';
@@ -682,7 +682,7 @@ struct FocusBoxExample {
 
 ### 示例4（设置焦点组走焦）
 
-该示例通过配置[focusScopePriority](#focusscopepriority12)，可以使绑定的组件在所属容器首次获焦时成为焦点，配置[focusScopeId](#focusscopeid12)，可以使绑定的容器组件成为焦点组。
+该示例通过配置[focusScopePriority()](#focusscopepriority12)，可以使绑定的组件在所属容器首次获焦时成为焦点，配置[focusScopeId()](#focusscopeid12)，可以使绑定的容器组件成为焦点组。
 
 ```ts
 // focusTest.ets
@@ -836,7 +836,7 @@ struct FocusableExample {
 
 ### 示例5（设置Tab走焦停留）
 
-该示例通过配置[tabStop](#tabstop14)实现使用Tab走焦停留在组件上。
+该示例通过配置[tabStop()](#tabstop14)实现使用Tab走焦停留在组件上。
 
 ```ts
 import { ColorMetrics, LengthMetrics } from '@kit.ArkUI';
@@ -925,9 +925,9 @@ struct TabStop {
 
 ### 示例6（设置自定义走焦）
 
-从API version 18开始，该示例通过配置[nextFocus](#nextfocus18)实现自定义走焦规则。
+从API version 18开始，该示例通过配置[nextFocus()](#nextfocus18)实现自定义走焦规则。
 
-如果不配置[nextFocus](#nextfocus18)，默认的按下Tab键的走焦顺序为：M->A->B->C->D->E->F；配置了[nextFocus](#nextfocus18)以后，Tab键前几次的走焦顺序变更为：M->D->F->B->C；焦点到达C后，C按照默认走焦规则继续移动。
+如果不配置[nextFocus()](#nextfocus18)，默认的按下Tab键的走焦顺序为：M->A->B->C->D->E->F；配置了[nextFocus()](#nextfocus18)以后，Tab键前几次的走焦顺序变更为：M->D->F->B->C；焦点到达C后，C按照默认走焦规则继续移动。
 
 ```ts
 class MyButtonModifier implements AttributeModifier<ButtonAttribute> {

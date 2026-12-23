@@ -16,7 +16,7 @@
 >
 > - 事件分发可参考[事件交互流程](../../../ui/arkts-interaction-basic-principles.md#事件交互流程)，手势事件处理流程可参考[多层级手势事件](../../../ui/arkts-gesture-events-multi-level-gesture.md)。
 >
-> - 当该点击事件由键盘或者手柄触发时，不会触发[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)，[onGestureRecognizerJudgeBegin](./ts-gesture-blocking-enhancement.md#ongesturerecognizerjudgebegin)和[willClick](../arkts-apis-uicontext-uiobserver.md#onwillclick12)的回调。
+> - 当该点击事件由键盘或者手柄触发时，不会触发[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)，[onGestureRecognizerJudgeBegin()](./ts-gesture-blocking-enhancement.md#ongesturerecognizerjudgebegin)和[willClick](../arkts-apis-uicontext-uiobserver.md#onwillclick12)的回调。
 
 ## onClick<sup>12+</sup>
 
@@ -28,7 +28,7 @@ onClick(event: Callback\<ClickEvent>, distanceThreshold: number): T
 
 新增distanceThreshold参数，设置点击手势移动阈值。手指移动超出阈值时，点击手势识别失败。
 
-对于无手指移动距离限制的点击场景，建议使用[onClick](#onclick)接口。若需限制点击时手指移动范围，建议使用该接口。
+对于无手指移动距离限制的点击场景，建议使用[onClick()](#onclick)接口。若需限制点击时手指移动范围，建议使用该接口。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -38,7 +38,7 @@ onClick(event: Callback\<ClickEvent>, distanceThreshold: number): T
 >    1. 如果手指按下的持续时间超过800ms，不能触发点击事件。
 >    2. 如果手指按下后移动位移超过20px，不能触发点击事件。
 >
->  - 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+>  - 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -67,7 +67,7 @@ onClick(event: Callback\<ClickEvent>, distanceThreshold: number): T
 
 onClick(event: (event: ClickEvent) => void): T
 
-点击动作触发该回调。对于无手指移动距离限制的点击场景，建议使用该接口；若需限制点击时手指移动范围，建议使用[onClick](#onclick12)接口。
+点击动作触发该回调。对于无手指移动距离限制的点击场景，建议使用该接口；若需限制点击时手指移动范围，建议使用[onClick()](#onclick12)接口。
 
 触发点击事件的设备类型为键盘或手柄时，事件的SourceTool值为Unknown；事件的[SourceType](ts-gesture-settings.md#sourcetype枚举说明8)值在键盘触发时为KEY，在手柄触发时为JOYSTICK。
 
@@ -219,7 +219,7 @@ getModifierKeyState?(keys: Array\<string>): boolean
 | 名称   | 类型                    | 只读 | 可选 | 说明         |
 | ---- | ------------------------- |-----|------| ---------- |
 | area | [Area](ts-types.md#area8) | 否 | 否 | 目标元素的区域信息。<br>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| id<sup>15+</sup> | string | 否 | 是 | 开发者设置的节点[id](ts-universal-attributes-component-id.md#id)。默认值：undefined <br>**卡片能力：** 从API version 15开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| id<sup>15+</sup> | string | 否 | 是 | 开发者设置的节点[id()](ts-universal-attributes-component-id.md#id)。默认值：undefined <br>**卡片能力：** 从API version 15开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## 示例
 
@@ -263,7 +263,7 @@ struct ClickExample {
 
 ### 示例2（获取组件实时位置）
 
-该示例通过[getCurrentLocalPosition](#getcurrentlocalposition)方法获取当前组件基于其实时位置的左上角坐标。
+该示例通过[getCurrentLocalPosition()](#getcurrentlocalposition)方法获取当前组件基于其实时位置的左上角坐标。
 
 从API版本26.0.0开始，新增支持getCurrentLocalPosition接口。
 

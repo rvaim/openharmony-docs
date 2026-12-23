@@ -4737,7 +4737,7 @@ struct Index {
 
 static enableTouchPadEvent(enabled: boolean): void
 
-设置应用级是否上报原始触控板事件。未通过该接口设置时，默认不上报原始触控板事件。启用后，应用可通过[onTouchPadEvent](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent)接收触控板原始事件。
+设置应用级是否上报原始触控板事件。未通过该接口设置时，默认不上报原始触控板事件。启用后，应用可通过[onTouchPadEvent()](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent)接收触控板原始事件。
 
 > **说明：**
 >
@@ -4860,7 +4860,7 @@ removeLocalInputEventMonitor(monitor: InputEventMonitor): void
 
 > **说明：**
 >
-> - 只能移除通过[addLocalInputEventMonitor](#addlocalinputeventmonitor)返回的InputEventMonitor对象。
+> - 只能移除通过[addLocalInputEventMonitor()](#addlocalinputeventmonitor)返回的InputEventMonitor对象。
 > - 无法通过手动构造对象来注销监听器。
 > - 如果传入无效对象，系统会静默忽略。
 
@@ -5247,4 +5247,4 @@ static unregisterApplicationShortcut(registrationId: number): void
 
 **示例：**
 
-完整示例请参考[registerApplicationShortcut](#registerapplicationshortcut)的示例。
+完整示例请参考[registerApplicationShortcut()](#registerapplicationshortcut)的示例。
