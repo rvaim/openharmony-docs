@@ -229,7 +229,7 @@ struct OnWillDismiss_Dismiss {
 ```ts
 onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
   if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    dismissSheetAction.dismiss();// 注册dismiss行为
+    dismissSheetAction.dismiss();// 调用dismiss关闭半模态
   }
 }),
 ```
@@ -243,7 +243,7 @@ onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
 ```ts
 onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
   if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    dismissSheetAction.dismiss();// 注册dismiss行为
+    dismissSheetAction.dismiss();// 调用dismiss关闭半模态
   }
 }),
 
