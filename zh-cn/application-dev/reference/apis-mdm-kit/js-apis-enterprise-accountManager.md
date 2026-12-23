@@ -44,7 +44,7 @@ disallowOsAccountAddition(admin: Want, disallow: boolean, accountId?: number): v
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                       |
 | disallow  | boolean                                                 | 是   | 是否禁止创建账号，true表示禁止创建，false表示允许创建。  |
-| accountId | number                                                  | 否   | 用户ID，指定具体用户。当不传入此参数时，表示禁止所有用户添加账号；当传入此参数时，表示禁止指定用户添加账号。取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                  | 否   | 用户ID，指定具体用户。当不传入此参数时，表示禁止所有用户添加账号；当传入此参数时，表示禁止指定用户添加账号。取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
 
@@ -84,7 +84,7 @@ isOsAccountAdditionDisallowed(admin: Want, accountId?: number): boolean
 
 查询是否禁止用户添加账号。适用于企业审计和合规检查场景，帮助管理员确认账号策略执行情况。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[accountManager.isOsAccountAdditionDisallowed](#accountmanagerisosaccountadditiondisallowed-1)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[accountManager.isOsAccountAdditionDisallowed()](#accountmanagerisosaccountadditiondisallowed-1)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
 
@@ -98,7 +98,7 @@ isOsAccountAdditionDisallowed(admin: Want, accountId?: number): boolean
 | 参数名    | 类型                                                    | 必填 | 说明                                                         |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                         |
-| accountId | number                                                  | 否   | 用户ID，指定具体用户。当不传入此参数时，表示查询所有用户是否禁止添加账号；当传入此参数时，表示查询指定用户是否禁止添加账号。取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                  | 否   | 用户ID，指定具体用户。当不传入此参数时，表示查询所有用户是否禁止添加账号；当传入此参数时，表示查询指定用户是否禁止添加账号。取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **返回值：**
 
@@ -158,7 +158,7 @@ isOsAccountAdditionDisallowed(admin: Want | null, accountId?: number): boolean
 | 参数名    | 类型                                                    | 必填 | 说明                                                         |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。<br>当设备存在多个MDM应用时，传入Want时查询对应企业设备管理应用设置的策略，传入null时查询实际生效的策略。                          |
-| accountId | number                                                  | 否   | 用户ID，指定具体用户。当不传入此参数时，表示查询所有用户是否禁止添加账号；当传入此参数时，表示查询指定用户是否禁止添加账号。取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                  | 否   | 用户ID，指定具体用户。当不传入此参数时，表示查询所有用户是否禁止添加账号；当传入此参数时，表示查询指定用户是否禁止添加账号。取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **返回值：**
 
@@ -527,7 +527,7 @@ accountManager.createNormalOsAccount(wantTemp, "TestAccountName").then((accountI
 
 removeOsAccount(admin: Want, accountId: number): Promise&lt;void&gt;
 
-移除系统账号。使用Promise异步回调。当前仅支持手机、平板设备使用，可以移除使用[createNormalOsAccount](#accountmanagercreatenormalosaccount)创建的普通系统账号（normal类型）和[addOsAccountAsync](#accountmanageraddosaccountasync)创建的系统账号（admin、normal、guest类型），不可移除默认系统账号（ID为100）。
+移除系统账号。使用Promise异步回调。当前仅支持手机、平板设备使用，可以移除使用[createNormalOsAccount()](#accountmanagercreatenormalosaccount)创建的普通系统账号（normal类型）和[addOsAccountAsync()](#accountmanageraddosaccountasync)创建的系统账号（admin、normal、guest类型），不可移除默认系统账号（ID为100）。
 
 **起始版本：** 26.0.0
 
@@ -595,7 +595,7 @@ accountManager.createNormalOsAccount(wantTemp, "TestAccountName").then((accountI
 
 activateOsAccount(admin: Want, accountId: number): Promise&lt;void&gt;
 
-切换系统账号。使用Promise异步回调。当前仅支持手机、平板设备使用，只能在[createNormalOsAccount](#accountmanagercreatenormalosaccount)创建的普通系统账号和默认系统账号 (ID为100) 之间切换。
+切换系统账号。使用Promise异步回调。当前仅支持手机、平板设备使用，只能在[createNormalOsAccount()](#accountmanagercreatenormalosaccount)创建的普通系统账号和默认系统账号 (ID为100) 之间切换。
 
 **起始版本：** 26.0.0
 
@@ -610,7 +610,7 @@ activateOsAccount(admin: Want, accountId: number): Promise&lt;void&gt;
 | 参数名 | 类型                                                         | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md)      | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                      |
-| accountId   | number                                                  | 是   | 系统账号ID。切换不存在的系统账号，会报错误码9200012。切换受限制的系统账号，例如使用[addOsAccountAsync](#accountmanageraddosaccountasync)创建的系统账号，会报错误码9201041。 |
+| accountId   | number                                                  | 是   | 系统账号ID。切换不存在的系统账号，会报错误码9200012。切换受限制的系统账号，例如使用[addOsAccountAsync()](#accountmanageraddosaccountasync)创建的系统账号，会报错误码9201041。 |
 
 **返回值：**
 
@@ -681,7 +681,7 @@ connectAppServiceExtensionAbilityByOsAccount(want: Want, callback: ConnectCallba
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | want      | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 连接AppServiceExtensionAbility的Want信息。                    |
 | callback  | [ConnectCallback](#connectcallback)                     | 是   | 用于接收连接状态变化的回调。                                 |
-| accountId | number                                                  | 是   | 用户账号ID。<br>取值范围：大于等于0。传入设备上不存在的账号ID时，返回错误码9200006。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                  | 是   | 用户账号ID。<br>取值范围：大于等于0。传入设备上不存在的账号ID时，返回错误码9200006。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **返回值：**
 
@@ -784,7 +784,7 @@ disconnectAppServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
 | 参数名       | 类型   | 必填 | 说明                                                         |
 | ------------ | ------ | ---- | ------------------------------------------------------------ |
-| connectionId | number | 是   | 连接ID，由[connectAppServiceExtensionAbilityByOsAccount](#accountmanagerconnectappserviceextensionabilitybyosaccount)接口返回。 |
+| connectionId | number | 是   | 连接ID，由[connectAppServiceExtensionAbilityByOsAccount()](#accountmanagerconnectappserviceextensionabilitybyosaccount)接口返回。 |
 
 **返回值：**
 

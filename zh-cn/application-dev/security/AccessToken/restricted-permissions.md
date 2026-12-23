@@ -1168,7 +1168,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **授权方式**: 系统授权（system_grant）
 
-**支持设备**: Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**: Phone | PC/2in1 | Tablet | TV | Wearable | Car
 
 **起始版本**: 23
 

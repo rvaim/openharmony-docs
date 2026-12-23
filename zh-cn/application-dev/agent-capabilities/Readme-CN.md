@@ -25,6 +25,7 @@
     - [WiFi管理工具（ohos-wifiManager）](cli-command-wifimanager.md)
     - [通知管理命令（ohos-notificationManager）](cli-command-notification-manager.md)
     - [打印工具（ohos-print）](cli-command-print.md)
+    - [系统账号管理工具（ohos-acm）](cli-command-acm.md)
     - [振动器控制工具（ohos-vibratorControl）](cli-command-vibrator.md)
     - [电源管理命令（ohos-powerManager）](cli-command-power-manager.md)
     - [电池管理命令（ohos-batteryManager）](cli-command-battery-manager.md)

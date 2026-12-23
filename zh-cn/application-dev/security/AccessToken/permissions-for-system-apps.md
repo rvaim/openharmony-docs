@@ -2463,6 +2463,20 @@
 
 **起始版本**：14
 
+## ohos.permission.ENABLE_PROFILER
+
+允许应用导出目标进程的堆内存分配和释放信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
+**起始版本**：12
+
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
 
 允许应用发布系统公共事件。

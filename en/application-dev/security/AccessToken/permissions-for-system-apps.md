@@ -2463,6 +2463,20 @@ Allows a system application to subscribe to the policy events published by the E
 
 **Valid since**: 14
 
+## ohos.permission.ENABLE_PROFILER
+
+Allows an application to export heap memory allocation and deallocation information of a target process.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
+**Valid since**: 12
+
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
 
 Allows an application to publish system common events.

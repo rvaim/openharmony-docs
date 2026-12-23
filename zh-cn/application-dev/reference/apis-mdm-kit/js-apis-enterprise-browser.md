@@ -91,9 +91,9 @@ try {
 
 getPoliciesSync(admin: Want, appId: string): string
 
-通过appId获取指定浏览器通过[browser.setPolicySync](#browsersetpolicysync)设置的策略，适用于查询当前浏览器策略配置的场景，例如在企业设备管理应用中展示策略详情、验证策略是否生效等。
+通过appId获取指定浏览器通过[browser.setPolicySync()](#browsersetpolicysync)设置的策略，适用于查询当前浏览器策略配置的场景，例如在企业设备管理应用中展示策略详情、验证策略是否生效等。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[browser.getPoliciesSync](#browsergetpoliciessync-1)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[browser.getPoliciesSync()](#browsergetpoliciessync-1)接口。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -149,7 +149,7 @@ try {
 
 getPoliciesSync(admin: Want | null, appId: string): string
 
-通过appId获取指定浏览器通过[browser.setPolicySync](#browsersetpolicysync)设置的策略，适用于查询当前浏览器策略配置的场景，例如在企业设备管理应用中展示策略详情、验证策略是否生效等。
+通过appId获取指定浏览器通过[browser.setPolicySync()](#browsersetpolicysync)设置的策略，适用于查询当前浏览器策略配置的场景，例如在企业设备管理应用中展示策略详情、验证策略是否生效等。
 
 **起始版本：** 26.0.0
 
@@ -203,7 +203,7 @@ setManagedBrowserPolicy(admin: Want, bundleName: string, policyName: string, pol
 
 > **说明：**
 >
-> 通过本接口设置的浏览器策略需要浏览器进行适配。对应的浏览器需要监听[COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed)公共事件，并调用[browser.getSelfManagedBrowserPolicyVersion](#browsergetselfmanagedbrowserpolicyversion15)接口查询浏览器策略版本是否变化，若版本发生变化，再调用[browser.getSelfManagedBrowserPolicy](#browsergetselfmanagedbrowserpolicy15)接口获取最新的浏览器策略，由浏览器自身更新浏览器策略配置。
+> 通过本接口设置的浏览器策略需要浏览器进行适配。对应的浏览器需要监听[COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed)公共事件，并调用[browser.getSelfManagedBrowserPolicyVersion()](#browsergetselfmanagedbrowserpolicyversion15)接口查询浏览器策略版本是否变化，若版本发生变化，再调用[browser.getSelfManagedBrowserPolicy()](#browsergetselfmanagedbrowserpolicy15)接口获取最新的浏览器策略，由浏览器自身更新浏览器策略配置。
 >
 > 在多MDM应用场景下，针对同一浏览器的同一策略，一旦被首个Admin配置并生效，其他Admin将无法配置。
 >
@@ -268,14 +268,14 @@ setManagedBrowserPolicy(bundleName: string, policyName: string, policyValue: str
 
 为指定的浏览器设置浏览器策略，适用于企业统一管理员工浏览器行为的场景，例如配置浏览器安全策略等。成功后会发布系统公共事件[COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed)。
 
-本接口与[browser.setManagedBrowserPolicy<sup>15+</sup>](#browsersetmanagedbrowserpolicy15)的区别在于：本接口支持强制覆盖其他MDM应用通过[browser.setManagedBrowserPolicy<sup>15+</sup>](#browsersetmanagedbrowserpolicy15)接口或[browser.setManagedBrowserPolicy](#browsersetmanagedbrowserpolicy)接口所配置的策略。该覆盖操作会导致其他MDM应用已配置的策略失效。对于非业务诉求的场景，不建议开启强制覆盖。
+本接口与[browser.setManagedBrowserPolicy<sup>15+</sup>()](#browsersetmanagedbrowserpolicy15)的区别在于：本接口支持强制覆盖其他MDM应用通过[browser.setManagedBrowserPolicy<sup>15+</sup>()](#browsersetmanagedbrowserpolicy15)接口或[browser.setManagedBrowserPolicy()](#browsersetmanagedbrowserpolicy)接口所配置的策略。该覆盖操作会导致其他MDM应用已配置的策略失效。对于非业务诉求的场景，不建议开启强制覆盖。
 
 > **说明：**
 >
-> 通过本接口设置的浏览器策略需要浏览器进行适配。对应的浏览器需要监听[COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed)公共事件，并调用[browser.getSelfManagedBrowserPolicyVersion](#browsergetselfmanagedbrowserpolicyversion15)接口查询浏览器策略版本是否变化，若版本发生变化，再调用[browser.getSelfManagedBrowserPolicy](#browsergetselfmanagedbrowserpolicy15)接口获取最新的浏览器策略，由浏览器自身更新浏览器策略配置。
+> 通过本接口设置的浏览器策略需要浏览器进行适配。对应的浏览器需要监听[COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed)公共事件，并调用[browser.getSelfManagedBrowserPolicyVersion()](#browsergetselfmanagedbrowserpolicyversion15)接口查询浏览器策略版本是否变化，若版本发生变化，再调用[browser.getSelfManagedBrowserPolicy()](#browsergetselfmanagedbrowserpolicy15)接口获取最新的浏览器策略，由浏览器自身更新浏览器策略配置。
 >
 > 在多个MDM应用场景下，同一个浏览器应用的同一个策略默认是[独占](../../mdm/mdm-kit-multi-mdm.md#规则2独占)，将forceOverride设置为true可强制覆盖；不同浏览器、同一浏览器的不同策略[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)。
-> 在多个MDM应用场景下，强制覆盖会导致其他MDM配置失效，并且其他MDM应用也必须通过强制覆盖才能修改配置。建议在使用强制覆盖前，先调用[browser.getManagedBrowserPolicy<sup>15+</sup>](#browsergetmanagedbrowserpolicy15)接口查询是否已有配置信息；若已存在配置，不建议直接覆盖。
+> 在多个MDM应用场景下，强制覆盖会导致其他MDM配置失效，并且其他MDM应用也必须通过强制覆盖才能修改配置。建议在使用强制覆盖前，先调用[browser.getManagedBrowserPolicy<sup>15+</sup>()](#browsergetmanagedbrowserpolicy15)接口查询是否已有配置信息；若已存在配置，不建议直接覆盖。
 
 **起始版本：** 26.1.0
 
@@ -349,7 +349,7 @@ try {
 
 getManagedBrowserPolicy(admin: Want, bundleName: string): ArrayBuffer
 
-通过应用包名获取指定浏览器通过[browser.setManagedBrowserPolicy](#browsersetmanagedbrowserpolicy15)设置的浏览器策略，适用于查询当前浏览器策略配置的场景，例如在企业设备管理应用中展示策略详情、验证策略是否生效等。
+通过应用包名获取指定浏览器通过[browser.setManagedBrowserPolicy()](#browsersetmanagedbrowserpolicy15)设置的浏览器策略，适用于查询当前浏览器策略配置的场景，例如在企业设备管理应用中展示策略详情、验证策略是否生效等。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -407,7 +407,7 @@ try {
 
 getSelfManagedBrowserPolicyVersion(): string
 
-获取当前设备浏览器策略版本。适用于浏览器查询策略版本是否发生变化，配合[browser.getSelfManagedBrowserPolicy](#browsergetselfmanagedbrowserpolicy15)接口更新浏览器策略配置。
+获取当前设备浏览器策略版本。适用于浏览器查询策略版本是否发生变化，配合[browser.getSelfManagedBrowserPolicy()](#browsergetselfmanagedbrowserpolicy15)接口更新浏览器策略配置。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -436,7 +436,7 @@ try {
 
 getSelfManagedBrowserPolicy(): ArrayBuffer
 
-获取当前设备浏览器策略。适用于浏览器查询通过[browser.setManagedBrowserPolicy](#browsersetmanagedbrowserpolicy15)设置的浏览器策略，浏览器可根据查询结果更新自身浏览器策略配置。
+获取当前设备浏览器策略。适用于浏览器查询通过[browser.setManagedBrowserPolicy()](#browsersetmanagedbrowserpolicy15)设置的浏览器策略，浏览器可根据查询结果更新自身浏览器策略配置。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
