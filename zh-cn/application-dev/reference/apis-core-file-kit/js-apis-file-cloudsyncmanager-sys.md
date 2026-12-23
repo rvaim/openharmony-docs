@@ -1164,7 +1164,7 @@ try {
 
 ## cloudSyncManager.offCheckTrigger
 
-offCheckTrigger(): void
+offCheckTrigger(callback?: Callback&lt;CheckTriggerInfo&gt;): void
 
 取消订阅云盘校验完成事件。
 
@@ -1177,6 +1177,12 @@ offCheckTrigger(): void
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.DistributedFileService.CloudSyncManager
+
+**参数：**
+
+| 参数名   | 类型                                                  | 必填 | 说明                                                         |
+| -------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| callback | Callback&lt;[CheckTriggerInfo](#checktriggerinfo)&gt; | 否   | 回调函数。传入时取消订阅该回调；不传入时取消订阅所有已注册回调。 |
 
 **错误码：**
 
@@ -1193,7 +1199,13 @@ offCheckTrigger(): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
+let callback = (info: cloudSyncManager.CheckTriggerInfo) => {
+  console.info(`Cloud check finished. bundleName: ${info.bundleName}, triggerBundleName: ${info.triggerBundleName}, reason: ${info.reason}`);
+};
 try {
+  // 传入callback时，取消订阅该回调。
+  cloudSyncManager.offCheckTrigger(callback);
+  // 不传入callback时，取消订阅所有已注册的回调。
   cloudSyncManager.offCheckTrigger();
 } catch (err) {
   let e = err as BusinessError;
