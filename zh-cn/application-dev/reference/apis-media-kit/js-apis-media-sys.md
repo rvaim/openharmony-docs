@@ -326,7 +326,7 @@ media.createParallelSoundPool(5, audioRendererInfo).then((soundpool_: media.Soun
 
 | 名称     | 类型   |  只读   |   可选    |  说明                   |
 | -------- | ------ |   ------| ------ | ---------------------- |
-| gltf_offset  | string |  否   |  是   | GLTF 3D模型在媒体文件中的偏移。不支持AVRecorder设置该属性。如果媒体文件没有GLTF 3D模型，则gltf_offset是undefined。<br/>**系统接口：** 此接口为系统接口。      |
+| gltf_offset<sup>21+</sup>  | string |  否   |  是   | GLTF 3D模型在媒体文件中的偏移。不支持AVRecorder设置该属性。<br>如果媒体文件没有GLTF 3D模型，则gltf_offset是undefined。<br>**系统接口：** 此接口为系统接口。      |
 
 ## PixelMapParams<sup>11+</sup>
 
@@ -337,7 +337,7 @@ media.createParallelSoundPool(5, audioRendererInfo).then((soundpool_: media.Soun
 | 名称     | 类型   |  只读   |   可选    |  说明                   |
 | -------- | ------ |   ------| ------ | ---------------------- |
 | colorFormat  | [PixelFormat](#pixelformat11) |  否   |  是   | 输出的缩略图颜色格式。<br/>**系统接口：** 此接口为系统接口。      |
-| autoFlip  | boolean |  否   |  是   | 当视频具有镜像属性（垂直翻转或水平翻转）时，自动翻转缩略图。如果该值为false，则返回的缩略图将不会翻转。<br/>**系统接口：** 此接口为系统接口。      |
+| autoFlip<sup>21+</sup>  | boolean |  否   |  是   | 是否在视频具有镜像属性（垂直翻转或水平翻转）时自动翻转缩略图。<br>true表示自动翻转缩略图；false表示不翻转缩略图。<br>**系统接口：** 此接口为系统接口。      |
 
 ## PixelFormat<sup>11+</sup>
 
