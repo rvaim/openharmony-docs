@@ -5,7 +5,7 @@ keywords: [静态快捷方式, shortcuts, 桌面快捷方式, metadata, module.j
 doctype: guide
 status: active
 ---
-# 创建应用静态快捷方式
+# 创建应用快捷方式
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
