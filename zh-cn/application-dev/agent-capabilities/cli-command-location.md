@@ -23,19 +23,13 @@ ohos-location <command> --help
 
 ### 约束限制
 
-- **开放对象限制**：本工具面向系统侧/系统 CLI 使用，不支持非系统权限的第三方应用发起定位请求；开放对象以实际白名单配置为准。
-- **设备与权限要求**：设备需支持位置服务能力，且位置服务正常运行。
-- **权限（来自 `config.json`）**：
-  - 工具整体声明：`ohos.permission.MANAGE_SECURE_SETTINGS`、`ohos.permission.CONTROL_LOCATION_SWITCH`、`ohos.permission.APPROXIMATELY_LOCATION`、`ohos.permission.LOCATION`；
-  - `enable` / `disable`：`ohos.permission.cli.CONTROL_LOCATION_SWITCH`；
-  - 获取位置类命令：粗略位置 `ohos.permission.APPROXIMATELY_LOCATION`，精确位置 `ohos.permission.LOCATION`。
-- **数据约束**：位置开关状态仅针对当前用户（`enable`/`disable` 可通过 `--userId` 指定用户）。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。
 
 ### 参数说明
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| command | string | 否 | 子命令名称。缺省时显示总帮助；填写时显示该子命令的详细帮助。取值：list-added-printers、start-print-job。 |
+| command | string | 否 | 子命令名称。缺省时显示总帮助；填写时显示该子命令的详细帮助。|
 
 ### 错误码
 
@@ -63,11 +57,6 @@ ohos-location get-current-approximate-location --help
 ```bash
 ohos-location is-enabled
 ```
-
-### 约束限制
-
-- 仅返回当前用户下的位置开关状态，不支持指定 `--userId`。
-- 需要位置服务正常运行。
 
 ### 参数说明
 
@@ -113,15 +102,13 @@ ohos-location enable [--userId <id>]
 
 ### 约束限制
 
-- 需要 `ohos.permission.cli.CONTROL_LOCATION_SWITCH` 权限。
-- `--userId` 取值 `-1` 或 `0`~`999`；`-1`（默认）表示当前用户，大于 `999` 返回参数错误。
-- 需要位置服务正常运行。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.cli.CONTROL_LOCATION_SWITCH`权限。
 
 ### 参数说明
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 目标用户 ID，范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。 |
+| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | --help | flag | 否 | 显示 `enable` 子命令帮助信息。 |
 
 ### 返回字段说明
@@ -134,7 +121,7 @@ ohos-location enable [--userId <id>]
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 使用 `-1` 或 `0`~`999` 之间的用户 ID |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | `100`~`999` 之间的用户 ID |
 | ERR_LOC_ENABLE_FAIL | 开启位置开关失败 | 检查位置服务是否正常、权限是否满足 |
 
 ### 示例代码
@@ -169,15 +156,13 @@ ohos-location disable [--userId <id>]
 
 ### 约束限制
 
-- 需要 `ohos.permission.cli.CONTROL_LOCATION_SWITCH` 权限。
-- `--userId` 取值 `-1` 或 `0`~`999`；`-1`（默认）表示当前用户，大于 `999` 返回参数错误。
-- 需要位置服务正常运行。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.cli.CONTROL_LOCATION_SWITCH`权限。
 
 ### 参数说明
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 目标用户 ID，范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。 |
+| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | --help | flag | 否 | 显示 `disable` 子命令帮助信息。 |
 
 ### 返回字段说明
@@ -190,7 +175,7 @@ ohos-location disable [--userId <id>]
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 使用 `-1` 或 `0`~`999` 之间的用户 ID |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号)  |
 | ERR_LOC_DISABLE_FAIL | 关闭位置开关失败 | 检查位置服务是否正常、权限是否满足 |
 
 ### 示例代码
@@ -215,7 +200,7 @@ ohos-location disable --userId 100
 
 ### 场景介绍
 
-用于获取系统最后一次缓存的大致位置，不触发新的定位。
+用于获取系统最后一次缓存的大致位置。
 
 ### 命令格式
 
@@ -225,9 +210,7 @@ ohos-location get-last-approximate-location
 
 ### 约束限制
 
-- 需要 `ohos.permission.APPROXIMATELY_LOCATION` 权限。
-- 依赖位置开关已开启；返回的是缓存结果，可能较旧或为空。
-- 不启动实时定位。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.APPROXIMATELY_LOCATION`权限。
 
 ### 参数说明
 
@@ -278,7 +261,7 @@ ohos-location get-last-approximate-location
 
 ### 场景介绍
 
-用于获取系统最后一次缓存的精确位置，不触发新的定位。
+用于获取系统最后一次缓存的精确位置。
 
 ### 命令格式
 
@@ -288,9 +271,7 @@ ohos-location get-last-precise-location
 
 ### 约束限制
 
-- 需要 `ohos.permission.LOCATION` 权限。
-- 依赖位置开关已开启；返回的是缓存结果，可能较旧或为空。
-- 不启动实时定位。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.LOCATION`权限。
 
 ### 参数说明
 
@@ -326,7 +307,7 @@ ohos-location get-last-precise-location
 
 ### 场景介绍
 
-发起一次实时定位请求，并在超时时间内等待结果；若未拿到实时结果，会回退读取一次缓存位置。
+发起一次实时定位请求，并在超时时间内等待结果。
 
 ### 命令格式
 
@@ -336,11 +317,7 @@ ohos-location get-current-approximate-location [--priority <accuracy|speed>] [--
 
 ### 约束限制
 
-- 需要 `ohos.permission.APPROXIMATELY_LOCATION` 权限。
-- 依赖位置开关已开启。
-- `--timeout` 合法范围 `1000`~`10000` 毫秒，默认 `2000`（以代码实现为准）。
-- 每次只请求一次定位结果（`fixNumber = 1`，`timeInterval = 1000`）。
-- 当前实现中 `get-current-approximate-location` 与 `get-current-precise-location` 使用同一处理逻辑，精度差异由系统按调用方权限决定。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.APPROXIMATELY_LOCATION`权限。
 
 ### 参数说明
 
@@ -363,8 +340,6 @@ ohos-location get-current-approximate-location [--priority <accuracy|speed>] [--
 | ERR_ARG_INVALID | `--timeout` 超出 `1000`~`10000` 范围 | 调整 `--timeout` 取值 |
 | ERR_LOC_GET_CURRENT_LOCATION_FAIL | 启动定位失败 | 确认位置开关已开启、权限已授予、位置服务正常 |
 | ERR_INVALID_ARGUMENTS | 入参异常 | 检查命令参数 |
-
-> 等待超时或定位过程上报错误时，命令不返回失败，而是回退到缓存位置；若缓存也为空，`data` 为空。
 
 ### 示例代码
 
@@ -391,7 +366,7 @@ ohos-location get-current-approximate-location --priority speed --timeout 3000
 
 ### 场景介绍
 
-发起一次实时定位请求，并在超时时间内等待结果；若未拿到实时结果，会回退读取一次缓存位置。
+发起一次实时定位请求，并在超时时间内等待结果。
 
 ### 命令格式
 
@@ -401,10 +376,7 @@ ohos-location get-current-precise-location [--priority <accuracy|speed>] [--time
 
 ### 约束限制
 
-- 需要 `ohos.permission.LOCATION` 权限。
-- 依赖位置开关已开启。
-- `--timeout` 合法范围 `1000`~`10000` 毫秒，默认 `2000`（以代码实现为准）。
-- 当前实现中与 `get-current-approximate-location` 使用同一处理逻辑，精度差异由系统按调用方权限决定。
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.LOCATION`权限。
 
 ### 参数说明
 
@@ -416,11 +388,17 @@ ohos-location get-current-precise-location [--priority <accuracy|speed>] [--time
 
 ### 返回字段说明
 
-同 `get-current-approximate-location`。
+| 返回字段 | 说明 |
+| -------- | -------- |
+| data | 定位结果，字段同“获取缓存粗略位置”；若等待超时且无缓存结果，`data` 可能为空。 |
 
 ### 错误码
 
-同 `get-current-approximate-location`。
+| 错误码 | 说明 | 处理建议 |
+| -------- | -------- | -------- |
+| ERR_ARG_INVALID | `--timeout` 超出 `1000`~`10000` 范围 | 调整 `--timeout` 取值 |
+| ERR_LOC_GET_CURRENT_LOCATION_FAIL | 启动定位失败 | 确认位置开关已开启、权限已授予、位置服务正常 |
+| ERR_INVALID_ARGUMENTS | 入参异常 | 检查命令参数 |
 
 ### 示例代码
 
