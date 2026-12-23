@@ -27,10 +27,8 @@ Internal error. Possible causes: System error.
 
 **处理步骤**
 
-1. 优先查看错误日志，通过日志了解具体错误原因。
-2. 排查是否存在结果集关闭后再使用的情况。
-3. 排查是否按接口文档正确使用接口。
-4. 尝试重试，如果依然无法解决，可以提示用户重启应用、升级应用或升级设备版本。
+1. 查看错误日志，确认是否为空指针、内存不足、I/O错误、IPC异常、JS引擎异常等系统错误。若为数据服务异常重启，尝试重试；如果依然无法解决，可以提示用户重启应用、升级应用或升级设备版本。
+2. 排查是否按接口文档正确使用接口（如是否存在结果集关闭后再使用、参数传入是否符合规范等），修正使用方式后重试。
 
 ## 15600001 DataShareResultSet实例被关闭
 
@@ -40,15 +38,15 @@ The DataShareResultSet instance is already closed.
 
 **错误描述**
 
-DataShareResultSet实例被关闭后，继续使用该实例调用getRow、getRows等接口时，系统会产生此错误码。
+DataShareResultSet实例被关闭后，继续使用该实例调用getRow()、getRows()等接口时，系统会产生此错误码。
 
 **可能原因**
 
-调用close接口关闭了DataShareResultSet实例后，继续使用该实例。
+调用close()接口关闭了DataShareResultSet实例后，继续使用该实例。
 
 **处理步骤**
 
-重新通过query接口获取DataShareResultSet实例，再进行使用。
+重新通过query()接口获取DataShareResultSet实例，再进行使用。
 
 ## 15600002 结果集为空或行索引越界
 
@@ -58,19 +56,19 @@ The DataShareResultSet is empty or the row index is out of bounds.
 
 **错误描述**
 
-调用getRow、getRows等接口时，结果集为空，或当前行索引、position参数超出结果集有效行范围，系统会产生此错误码。
+调用getRow()、getRows()等接口时，结果集为空，或当前行索引、position参数超出结果集有效行范围，系统会产生此错误码。
 
 **可能原因**
 
-1. 结果集为空（rowCount为0）时调用getRow或getRows接口。
-2. 调用getRow前未定位到有效行（例如未调用goToFirstRow，或goToFirstRow返回false）。
-3. getRows的position参数超出取值范围[0, rowCount-1]。
+1. 结果集为空（rowCount为0）时调用getRow()或getRows()接口。
+2. 调用getRow()前未定位到有效行（例如未调用goToFirstRow()，或goToFirstRow()返回false）。
+3. getRows()的position参数超出取值范围[0, rowCount-1]。
 
 **处理步骤**
 
 1. 调用rowCount属性确认结果集是否有数据。
-2. 调用getRow前，先调用goToFirstRow并确认返回true。
-3. 检查getRows的position参数是否在[0, rowCount-1]范围内。
+2. 调用getRow()前，先调用goToFirstRow()并确认返回true。
+3. 检查getRows()的position参数是否在[0, rowCount-1]范围内。
 
 ## 15600003 参数错误
 
@@ -80,7 +78,7 @@ Invalid arguments. Possible causes: The input arguments are out of the valid ran
 
 **错误描述**
 
-调用getRows接口时，传入的参数超出有效范围，系统会产生此错误码。
+调用getRows()接口时，传入的参数超出有效范围，系统会产生此错误码。
 
 **可能原因**
 

@@ -506,6 +506,8 @@ getRow(): ValuesBucket
 
 **系统接口：** 此接口为系统接口。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.DistributedDataManager.DataShare.Core
 
 **返回值：**
@@ -520,7 +522,7 @@ getRow(): ValuesBucket
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | Permission verification failed. A non-system application calls a system API. |
+| 202 | Not System Application. |
 | 15600000 | Internal error. Possible causes: System error. |
 | 15600001 | The DataShareResultSet instance is already closed. |
 | 15600002 | The DataShareResultSet is empty or the row index is out of bounds. |
@@ -549,6 +551,8 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 **系统接口：** 此接口为系统接口。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.DistributedDataManager.DataShare.Core
 
 **参数：**
@@ -570,7 +574,7 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | Permission verification failed. A non-system application calls a system API. |
+| 202 | Not System Application. |
 | 15600000 | Internal error. Possible causes: System error. |
 | 15600001 | The DataShareResultSet instance is already closed. |
 | 15600002 | The DataShareResultSet is empty or the row index is out of bounds. |
