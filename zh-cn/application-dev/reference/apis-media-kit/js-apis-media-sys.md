@@ -320,7 +320,7 @@ media.createParallelSoundPool(5, audioRendererInfo).then((soundpool_: media.Soun
 
 ## AVMetadata<sup>11+</sup>
 
-音视频元数据，包含各个元数据字段。公开属性请参见[AVMetadata](arkts-apis-media-i.md#avmetadata11)，此处仅列出系统接口属性。
+音视频元数据，包含各个元数据字段。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVMetadataExtractor
 
