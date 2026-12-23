@@ -64,7 +64,7 @@ Enumerates the preferences storage types.
 
 | Enum                     | Description                                                        |
 | --------------------------- | ------------------------------------------------------------ |
-| PREFERENCES_STORAGE_XML = 0 | XML. In this type is used, data operations are performed in the memory and data is persisted after [OH_Preferences_Close](capi-oh-preferences-h.md#oh_preferences_close) is called. This type does not multi-processes operations.|
+| PREFERENCES_STORAGE_XML = 0 | XML. If this type is used, data operations are performed in the memory and data is persisted after [OH_Preferences_Close](capi-oh-preferences-h.md#oh_preferences_close) is called. This type does not support multi-process operations.|
 | PREFERENCES_STORAGE_GSKV    | GSKV storage mode, where data operations are persisted to disk in real time and multi-process is supported.             |
 
 ## Function Description
@@ -185,7 +185,7 @@ Sets the storage type for a **Preferences** instance.
 
 | Name                                                      | Description                              |
 | ------------------------------------------------------------ | ---------------------------------- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the configuration whose storage type is to set.|
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the configuration whose storage type is to be set.|
 | [Preferences_StorageType](#preferences_storagetype) type     | Storage type to set.              |
 
 **Returns**

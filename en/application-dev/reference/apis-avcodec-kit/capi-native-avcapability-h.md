@@ -1,16 +1,15 @@
 # native_avcapability.h
-
 <!--Kit: AVCodec Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @yang-xiaoyu5-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e8c5c20c2e613f3213142be6ac06f0d49df96fa7 translatedAt=2026-08-01T07:20:25.165Z pushedAt=2026-08-01T08:00:26.632Z -->
+<!-- md-trans-meta sourceCommit=14fc7928476c62d4e6c09991369c7cbb1e7ce54b translatedAt=2026-12-23T09:08:38.999Z pushedAt=2026-12-23T09:35:59.066Z nl=1 -->
 
 ## Overview
 
-The file declares the native APIs used to query the codec capability.
+Declares the native APIs for querying codec capabilities.
 
 **File to include**: <multimedia/player_framework/native_avcapability.h>
 
@@ -47,8 +46,8 @@ The file declares the native APIs used to query the codec capability.
 | [OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category)](#oh_avcodec_getcapabilitybycategory) | Obtains the codec capability by category, which can be a hardware codec or software codec.|
 | [OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t *count)](#oh_avcodec_getcapabilitylist) | Obtains the list of capabilities for the specified codec type. This function retrieves all matching codec capabilities supported by the system based on the provided codec type.|
 | [bool OH_AVCapability_IsHardware(OH_AVCapability *capability)](#oh_avcapability_ishardware) | Checks whether a codec capability instance describes a hardware codec.|
-| [bool OH_AVCapability_IsSecure(OH_AVCapability *capability)](#oh_avcapability_issecure) | Checks whether the capability instance describes a DRM decoder.|
-| [const char *OH_AVCapability_GetName(OH_AVCapability *capability)](#oh_avcapability_getname) | Obtains the corresponding codec name. |
+| [bool OH_AVCapability_IsSecure(OH_AVCapability *capability)](#oh_avcapability_issecure) | Checks whether the capability instance describes a Digital Rights Management (DRM) decoder. |
+| [const char *OH_AVCapability_GetName(OH_AVCapability *capability)](#oh_avcapability_getname) | Obtains the codec name. |
 | [const char *OH_AVCapability_GetMimeType(OH_AVCapability *capability)](#oh_avcapability_getmimetype) | Obtains the MIME type of the codec.|
 | [bool OH_AVCapability_CheckMimeType(OH_AVCapability *capability, const char *mimeType)](#oh_avcapability_checkmimetype) | Checks whether the MIME type of the codec matches the specified MIME type.|
 | [int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability)](#oh_avcapability_getmaxsupportedinstances) | Obtains the maximum number of codec instances supported by a codec.|
@@ -140,6 +139,8 @@ Enumerates the optional features that can be used in specific codec scenarios.
 | VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8 | Decoding-order frame output feature, which is available only in video decoding scenarios.<br>**Since**: 26.0.0|
 | VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9 | Downsampling feature before video encoding, which is available only for video encoders.<br>This capability can be enabled only when the encoder is created through the [OH_VideoEncoder_CreatePrimaryWithPreproc](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createprimarywithpreproc) or [OH_VideoEncoder_CreateSecondaryFromPrimary](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createsecondaryfromprimary) API.<br>**Since**: 26.0.0|
 | VIDEO_ENCODER_PREPROC_CROP = 10 | Cropping feature before video encoding, which is available only for video encoders.<br>This capability can be enabled only when the encoder is created through the [OH_VideoEncoder_CreatePrimaryWithPreproc](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createprimarywithpreproc) or [OH_VideoEncoder_CreateSecondaryFromPrimary](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createsecondaryfromprimary) API.<br>**Since**: 26.0.0|
+| VIDEO_ENCODER_OPEN_GOP = 11 | The codec supports the Open Group of Pictures (Open GOP) encoding feature. This applies only to video encoders.<br>**Since:** 26.1.0 |
+
 
 ## Function Description
 
@@ -208,7 +209,7 @@ OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_
 
 Obtains the list of capabilities for the specified codec type. This function retrieves all matching codec capabilities supported by the system based on the provided codec type.
 
->**NOTE**
+>**NOTE** 
 > 
 >The memory for the codec capability list is globally maintained by the underlying system. Callers do not need to manage its lifecycle and must not manually allocate or free this memory.
 
@@ -251,7 +252,7 @@ Checks whether a codec capability instance describes a hardware codec.
 
 | Type| Description|
 | -- | -- |
-| bool | Check result for whether the codec capability instance describes a hardware codec. **true** if it describes a hardware codec, **false** otherwise.|
+| bool | Whether the capability instance describes a hardware codec. The value **true** indicates that the capability instance describes a hardware codec, and the value **false** indicates that the capability instance describes a software codec. |
 
 ### OH_AVCapability_IsSecure()
 
@@ -285,7 +286,7 @@ const char *OH_AVCapability_GetName(OH_AVCapability *capability)
 
 **Description**
 
-Obtains the corresponding codec name.
+Obtains the codec name.
 
 **System capability**: SystemCapability.Multimedia.Media.CodecBase
 
@@ -1040,3 +1041,5 @@ Obtains the properties of a feature. You must manually release the OH_AVFormat i
 | Type| Description|
 | -- | -- |
 | [OH_AVFormat](capi-core-oh-avformat.md) * | Pointer to an OH_AVFormat instance.|
+
+

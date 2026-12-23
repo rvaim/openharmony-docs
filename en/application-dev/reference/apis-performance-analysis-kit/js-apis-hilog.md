@@ -52,7 +52,7 @@ Checks whether logs are printable based on the specified service domain, log tag
 
 | Type   | Description                                                        |
 | ------- | ------------------------------------------------------------ |
-| boolean | Returns **true** logs are printable based on the specified service domain, log tag, and log level; returns **false** otherwise.|
+| boolean | Returns **true** if logs are printable based on the specified service domain, log tag, and log level; returns **false** otherwise.|
 
 **Example**
 
