@@ -274,7 +274,7 @@ onOverrideErrorPage的回调函数，网页加载失败时触发。
 
 type MouseInfoCallback = (event: NativeEmbedMouseInfo) => void
 
-当鼠标/触摸板单击或长按同层标签时触发此回调。
+当鼠标/触摸板单击到同层标签时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
