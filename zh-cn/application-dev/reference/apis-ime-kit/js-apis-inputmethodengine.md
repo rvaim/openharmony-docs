@@ -1124,8 +1124,8 @@ class InputMethodExt extends InputMethodExtensionAbility {
           .then((panel: inputMethodEngine.Panel) => {
             console.info('Succeed in creating panel.');
             // 创建成功后再销毁
-            if (inputPanel) {
-                inputMethodEngine.getInputMethodAbility().destroyPanel(inputPanel, (err: BusinessError) => {
+            if (panel) {
+                inputMethodEngine.getInputMethodAbility().destroyPanel(panel, (err: BusinessError) => {
                 if (err) {
                   console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
                   return;
