@@ -163,7 +163,7 @@ OH_AudioStreamBuilder_Destroy(builder);
 
    检查[OH_AudioStreamBuilder_GenerateCapturer](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer)的返回值。仅当返回AUDIOSTREAM_SUCCESS时，才可使用创建的音频采集器。
 
-   如果返回AUDIOSTREAM_ERROR_INVALID_PARAM，除检查构造器和录制参数外，还需确认应用是否已获得麦克风权限。
+   如果创建失败，除检查构造器和录制参数外，还需确认应用已获得麦克风权限。
 
    <!-- @[GenerateCapturer_Capture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
 
@@ -178,11 +178,11 @@ OH_AudioStreamBuilder_Destroy(builder);
 
    | 阶段 | 接口 | 权限要求 |
    | -- | -- | -- |
-   | 创建 | [OH_AudioStreamBuilder_GenerateCapturer](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer) | 创建前获得ohos.permission.MICROPHONE权限。缺少该权限导致创建失败时，返回AUDIOSTREAM_ERROR_INVALID_PARAM。 |
-   | 启动或恢复 | [OH_AudioCapturer_Start](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_start) | 首次启动、暂停后恢复和停止后重新启动，均需满足麦克风录音的权限要求。启动时还会按录音场景校验后台录音权限，校验失败时返回AUDIOSTREAM_ERROR_ILLEGAL_STATE。 |
-   | 暂停 | [OH_AudioCapturer_Pause](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_pause) | 从API版本26.1.0开始无需ohos.permission.MICROPHONE权限。API版本10至26.0.1需要该权限。 |
-   | 停止 | [OH_AudioCapturer_Stop](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_stop) | 从API版本26.1.0开始无需ohos.permission.MICROPHONE权限。API版本10至26.0.1需要该权限。 |
-   | 释放 | [OH_AudioCapturer_Release](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_release) | 从API版本26.1.0开始无需ohos.permission.MICROPHONE权限。API版本10至26.0.1需要该权限。 |
+   | 创建 | [OH_AudioStreamBuilder_GenerateCapturer](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer) | 创建前获得ohos.permission.MICROPHONE权限。缺少该权限会导致创建失败。 |
+   | 启动或恢复 | [OH_AudioCapturer_Start](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_start) | 首次启动、暂停后恢复和停止后重新启动，均需满足麦克风录音的权限要求。启动时还会按录音场景校验后台录音权限，校验失败时启动失败。 |
+   | 暂停 | [OH_AudioCapturer_Pause](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_pause) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
+   | 停止 | [OH_AudioCapturer_Stop](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_stop) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
+   | 释放 | [OH_AudioCapturer_Release](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_release) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
 
    暂停、停止和释放操作仍需满足对应接口的实例及状态要求。后台录音还需满足[后台录音](background-recording.md)中的使用要求。
 
