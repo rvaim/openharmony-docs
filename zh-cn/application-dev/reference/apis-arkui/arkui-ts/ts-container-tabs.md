@@ -1563,7 +1563,7 @@ struct TabsMiniBarExample {
         }
       })
 
-      Button('切换迷你栏样式')
+      Button('change miniBar style')
         .onClick(() => {
           this.tabsController.changeMiniBarStyle(TabsMiniBarStyle.EXPAND);
         })
@@ -1580,11 +1580,11 @@ struct TabsMiniBarExample {
 
 不同Tabs宽度下迷你栏非圆形折叠态时的宽度。各属性均不支持百分比。
 
->  **说明：**
+> **说明：**
 >
->  - 迷你栏侧边距（margin）是指迷你栏和页签栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth = Tabs宽度 - 2 * margin - TabBar高度 - space。
+> - 迷你栏侧边距（margin）是指迷你栏和页签栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth = Tabs宽度 - 2 * margin - TabBar高度 - space。
 >
->  - 子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
+> - 子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
 
 **起始版本：** 26.1.0
 
@@ -1654,7 +1654,7 @@ struct TabsMiniBarExample {
 
 ## BarStyleChangeCallback
 
-type BarStyleChangeCallback = (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyle), tabBarStyle: [TabsMiniBarStyle](#tabsminibarstyle), miniBarWidth: number, tabBarWidth: number, mode: [TabsMiniBarChangeMode](#tabsminibarchangemode)) => void
+type BarStyleChangeCallback = (miniBarStyle: TabsMiniBarStyle, tabBarStyle: TabsMiniBarStyle, miniBarWidth: number, tabBarWidth: number, mode: TabsMiniBarChangeMode) => void
 
 迷你栏或页签栏样式变化时触发的回调函数。
 
@@ -1672,13 +1672,13 @@ type BarStyleChangeCallback = (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyl
 | -------- | -------- | -------- | -------- |
 | miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 变化后的迷你栏样式。 |
 | tabBarStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 变化后的页签栏样式。 |
-| miniBarWidth | number | 是 | 变化后迷你栏的宽度，单位为vp。 |
-| tabBarWidth | number | 是 | 变化后页签栏的宽度，单位为vp。 |
+| miniBarWidth | number | 是 | 变化后迷你栏的宽度，单位为vp。<br>取值范围：[0, +∞) |
+| tabBarWidth | number | 是 | 变化后页签栏的宽度，单位为vp。<br>取值范围：[0, +∞) |
 | mode | [TabsMiniBarChangeMode](#tabsminibarchangemode) | 是 | 触发样式变化的模式。 |
 
 ## MiniBarAnimationStartCallback
 
-type MiniBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarstyle), miniBarWidth: number) => void
+type MiniBarAnimationStartCallback = (barStyle: TabsMiniBarStyle, miniBarWidth: number) => void
 
 迷你栏折叠或展开动画开始时触发的回调函数。
 
@@ -1695,11 +1695,11 @@ type MiniBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibars
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | barStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 迷你栏动画目标样式。 |
-| miniBarWidth | number | 是 | 动画结束时迷你栏的宽度，单位为vp。 |
+| miniBarWidth | number | 是 | 动画结束时迷你栏的宽度，单位为vp。<br>取值范围：[0, +∞) |
 
 ## TabBarAnimationStartCallback
 
-type TabBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarstyle), tabBarWidth: number) => void
+type TabBarAnimationStartCallback = (barStyle: TabsMiniBarStyle, tabBarWidth: number) => void
 
 页签栏折叠或展开动画开始时触发的回调函数。
 
@@ -1716,7 +1716,7 @@ type TabBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarst
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | barStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 页签栏动画目标样式。 |
-| tabBarWidth | number | 是 | 动画结束时页签栏的宽度，单位为vp。 |
+| tabBarWidth | number | 是 | 动画结束时页签栏的宽度，单位为vp。<br>取值范围：[0, +∞) |
 
 ## FloatingTabBarWidth
 
