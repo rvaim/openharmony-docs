@@ -72,11 +72,6 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 
 调用本接口无需ohos.permission.MICROPHONE权限。释放成功后，音频采集器实例不能再使用。
 
-**需要权限：** 
-
-- API版本26.1.0+：N/A
-- API版本10-26.0.1：ohos.permission.MICROPHONE
-
 **起始版本：** 10
 
 
