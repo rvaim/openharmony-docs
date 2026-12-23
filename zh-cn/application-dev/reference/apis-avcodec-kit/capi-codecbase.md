@@ -253,7 +253,7 @@ CodecBase模块提供用于音视频封装、解封装、编解码基础功能�
 | OH_MD_KEY_CODEC_MIME                | 编解码器[MIME](#媒体编解码格式)类型的键，值类型为char *。该键是可选的。         |
 | OH_MD_KEY_VIDEO_SAR                  | 样本长宽比的键，值类型为double。 |
 | OH_MD_KEY_CREATION_TIME          | 媒体文件创建时间的元数据，值类型为char *。 |
-| OH_MD_KEY_REFERENCE_TRACK_IDS          | 媒体文件轨道间参考、被参考关系，值类型为int32_t。 |
+| OH_MD_KEY_REFERENCE_TRACK_IDS          | 媒体文件轨道间参考、被参考关系，值类型为int32_t\*。 |
 | OH_MD_KEY_TRACK_REFERENCE_TYPE         | 媒体文件辅助轨类型，值类型为char *。 |
 | OH_MD_KEY_TRACK_DESCRIPTION         | 媒体文件辅助轨描述信息，值类型为char *。 |
 | OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO | OH_AVBuffer中携带的键，仅解封装支持。在解封装输出音频的起始、末尾帧可能携带此键。<br>此键对应一个10字节的uint8_t[]类型的数组，记录的是音频文件元数据中解码后需跳过的音频采样点数。<br>具体结构如下：<br>1. 数组0~3，这4个字节表示从当前帧第一个采样点开始往后跳过的采样点数，以小端序存储uint32_t值。<br>2. 数组4~7，这4个字节表示从当前帧最后一个采样点开始往前跳过的采样点数（不大于1帧采样点数），以小端序存储uint32_t值。<br>3. 数组8~9，这2个字节表示保留位，默认输出为0。<br>该键从API version 23开始支持。 |
