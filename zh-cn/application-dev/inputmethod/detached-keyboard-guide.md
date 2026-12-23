@@ -84,7 +84,7 @@ public switchToDetachedPanel(): void {
     this.mPanel.updatePanelRectSync(inputMethodEngine.PanelFlag.FLAG_DETACHED, panelRect);
     this.mPanelWidth = dis.width;
     this.mPanelHeight = dis.width > dis.height ? landHeight : detachedHeight;
-    this.addLog(`switchToDetachedPanel success, width = ${dis.width}, height = ${detachedHeight}`);
+    this.addLog(`switchToDetachedPanel success, width = ${this.mPanelWidth}, height = ${this.mPanelHeight}`);
   } catch (err) {
     let error = err as BusinessError;
     this.addLog(`switchToDetachedPanel catch error: ${error.code} ${error.message}`);
@@ -363,6 +363,20 @@ public startMovingPanel(): void {
     let error = err as BusinessError;
     this.addLog(`startMovingPanel catch error: ${error.code} ${error.message}`);
   }
+}
+
+// 移动键盘位置后刷新热区
+public movePanelByComponentPos(componentX: number, componentY: number): void {
+  if (this.mPanel === undefined) {
+    this.addLog('movePanelByComponentPos panel is undefined');
+    return;
+  }
+  this.mPanel.moveTo(componentX, componentY).then(() => {
+    // 移动后按当前面板尺寸刷新热区，否则移动后键盘点击不生效
+    this.refreshSplitHotZone(this.mPanelWidth, this.mPanelHeight);
+  }).catch((err: BusinessError) => {
+    this.addLog(`movePanelByComponentPos catch error: ${err.code} ${err.message}`);
+  });
 }
 ```
 
