@@ -2934,10 +2934,10 @@ For details about the error codes, see [Accessibility Error Codes](errorcode-acc
 **Example**
 
 ```ts
-import { accessibility, UIAccessibilityElement } from '@kit.AccessibilityKit';
+import { accessibility } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-accessibility.getFocusedUIAccessibilityElement().then((data: UIAccessibilityElement | undefined) => {
+accessibility.getFocusedUIAccessibilityElement().then((data: UIAccessibilityElement) => {
   console.info(`succeeded in getting focused accessibility elementInfo, ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to call getFocusedUIAccessibilityElement. Code: ${err.code}, message: ${err.message}`);
