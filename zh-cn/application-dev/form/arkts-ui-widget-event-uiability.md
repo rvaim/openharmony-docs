@@ -122,7 +122,7 @@
     
       // 如果UIAbility已在后台运行，在收到Router事件后会触发onNewWant生命周期回调
       onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-        hilog.info(DOMAIN_NUMBER, TAG, 'onNewWant Want:');
+        hilog.info(DOMAIN_NUMBER, TAG, 'onNewWant');
         this.handleFormRouterEvent(want, 'onNewWant');
       }
     
