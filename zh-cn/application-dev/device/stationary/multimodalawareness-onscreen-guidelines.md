@@ -53,45 +53,66 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
    开始直播时调用declarePageInfo，保存返回的页面信息唯一标识key，供后续更新页面信息使用。
 
    <!-- @[onscreen_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
-
+   
    ``` TypeScript
-     private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
-       const sessionId: number = Number(this.sessionId);
-       if (this.sessionId.trim() === '' || Number.isNaN(sessionId)) {
-         this.resultMsg = 'sessionId 必须为数字';
-         return undefined;
-       }
-       const info: onScreen.OnscreenPageInfo = {
-         bundleName: OWN_BUNDLE_NAME, // 必填
-         appName: this.appName, // 必填
-         sessionId: sessionId, // 必填
-         items: [
-           {
-             itemInfo: {
-               itemName: onScreen.OnscreenPageItemName.LIVE,
-               itemType: onScreen.OnscreenPageItemType.ONSCREEN_SCENARIO,
-               liveStatus: liveStatus // 可选
-             }
+   private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
+     const sessionId: number = Number(this.sessionId);
+     if (this.sessionId.trim() === '' || Number.isNaN(sessionId)) {
+       this.resultMsg = 'sessionId 必须为数字';
+       return undefined;
+     }
+     const info: onScreen.OnscreenPageInfo = {
+       bundleName: OWN_BUNDLE_NAME, // 必填
+       appName: this.appName, // 必填
+       sessionId: sessionId, // 必填
+       items: [
+         {
+           itemInfo: {
+             itemName: onScreen.OnscreenPageItemName.LIVE,
+             itemType: onScreen.OnscreenPageItemType.ONSCREEN_SCENARIO,
+             liveStatus: liveStatus // 可选
            }
-         ]
-       };
-       return info;
-     }
-
-     private async doDeclare(): Promise<void> {
-       try {
-         const info: onScreen.OnscreenPageInfo | undefined =
-           this.buildPageInfo(onScreen.OnscreenLiveStatus.START);
-         if (info === undefined) {
-           return;
          }
-         const key: string = await onScreen.declarePageInfo(info);
-         this.pageKey = key;
-         this.resultMsg = `declare success, key: ${key}`;
-       } catch (err) {
-         this.resultMsg = `declare failed, ${JSON.stringify(err)}`;
+       ]
+     };
+     return info;
+   }
+   
+   private async doDeclare(): Promise<void> {
+     try {
+       const info: onScreen.OnscreenPageInfo | undefined =
+         this.buildPageInfo(onScreen.OnscreenLiveStatus.START);
+       if (info === undefined) {
+         return;
        }
+       const key: string = await onScreen.declarePageInfo(info);
+       this.pageKey = key;
+       this.resultMsg = `declare success, key: ${key}`;
+     } catch (err) {
+       this.resultMsg = `declare failed, ${JSON.stringify(err)}`;
      }
+   }
+   
+   private async doUpdate(liveStatus: onScreen.OnscreenLiveStatus): Promise<void> {
+     if (this.pageKey === '') {
+       this.resultMsg = '请先 declare 获取 key';
+       return;
+     }
+     const info: onScreen.OnscreenPageInfo | undefined = this.buildPageInfo(liveStatus);
+     if (info === undefined) {
+       return;
+     }
+     const entry: onScreen.OnscreenPageInfoEntry = {
+       key: this.pageKey,
+       info: info
+     };
+     try {
+       await onScreen.updatePageInfo([entry]);
+       this.resultMsg = `update success, liveStatus: ${liveStatus}`;
+     } catch (err) {
+       this.resultMsg = `update failed, ${JSON.stringify(err)}`;
+     }
+   }
    ```
 
 3. 更新直播页面信息。
@@ -99,49 +120,64 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
    直播状态变化时，使用declarePageInfo返回的key，调用updatePageInfo更新页面信息。
 
    <!-- @[onscreen_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
-
+   
    ``` TypeScript
-     private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
-       const sessionId: number = Number(this.sessionId);
-       if (this.sessionId.trim() === '' || Number.isNaN(sessionId)) {
-         this.resultMsg = 'sessionId 必须为数字';
-         return undefined;
-       }
-       const info: onScreen.OnscreenPageInfo = {
-         bundleName: OWN_BUNDLE_NAME, // 必填
-         appName: this.appName, // 必填
-         sessionId: sessionId, // 必填
-         items: [
-           {
-             itemInfo: {
-               itemName: onScreen.OnscreenPageItemName.LIVE,
-               itemType: onScreen.OnscreenPageItemType.ONSCREEN_SCENARIO,
-               liveStatus: liveStatus // 可选
-             }
-           }
-         ]
-       };
-       return info;
+   private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
+     const sessionId: number = Number(this.sessionId);
+     if (this.sessionId.trim() === '' || Number.isNaN(sessionId)) {
+       this.resultMsg = 'sessionId 必须为数字';
+       return undefined;
      }
-
-     private async doUpdate(liveStatus: onScreen.OnscreenLiveStatus): Promise<void> {
-       if (this.pageKey === '') {
-         this.resultMsg = '请先 declare 获取 key';
-         return;
-       }
-       const info: onScreen.OnscreenPageInfo | undefined = this.buildPageInfo(liveStatus);
+     const info: onScreen.OnscreenPageInfo = {
+       bundleName: OWN_BUNDLE_NAME, // 必填
+       appName: this.appName, // 必填
+       sessionId: sessionId, // 必填
+       items: [
+         {
+           itemInfo: {
+             itemName: onScreen.OnscreenPageItemName.LIVE,
+             itemType: onScreen.OnscreenPageItemType.ONSCREEN_SCENARIO,
+             liveStatus: liveStatus // 可选
+           }
+         }
+       ]
+     };
+     return info;
+   }
+   
+   private async doDeclare(): Promise<void> {
+     try {
+       const info: onScreen.OnscreenPageInfo | undefined =
+         this.buildPageInfo(onScreen.OnscreenLiveStatus.START);
        if (info === undefined) {
          return;
        }
-       const entry: onScreen.OnscreenPageInfoEntry = {
-         key: this.pageKey,
-         info: info
-       };
-       try {
-         await onScreen.updatePageInfo([entry]);
-         this.resultMsg = `update success, liveStatus: ${liveStatus}`;
-       } catch (err) {
-         this.resultMsg = `update failed, ${JSON.stringify(err)}`;
-       }
+       const key: string = await onScreen.declarePageInfo(info);
+       this.pageKey = key;
+       this.resultMsg = `declare success, key: ${key}`;
+     } catch (err) {
+       this.resultMsg = `declare failed, ${JSON.stringify(err)}`;
      }
+   }
+   
+   private async doUpdate(liveStatus: onScreen.OnscreenLiveStatus): Promise<void> {
+     if (this.pageKey === '') {
+       this.resultMsg = '请先 declare 获取 key';
+       return;
+     }
+     const info: onScreen.OnscreenPageInfo | undefined = this.buildPageInfo(liveStatus);
+     if (info === undefined) {
+       return;
+     }
+     const entry: onScreen.OnscreenPageInfoEntry = {
+       key: this.pageKey,
+       info: info
+     };
+     try {
+       await onScreen.updatePageInfo([entry]);
+       this.resultMsg = `update success, liveStatus: ${liveStatus}`;
+     } catch (err) {
+       this.resultMsg = `update failed, ${JSON.stringify(err)}`;
+     }
+   }
    ```
