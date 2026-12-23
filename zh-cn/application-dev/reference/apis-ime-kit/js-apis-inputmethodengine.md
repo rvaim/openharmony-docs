@@ -1178,6 +1178,8 @@ destroyPanel(panel: Panel): Promise&lt;void&gt;
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
+import { inputMethodEngine, InputMethodExtensionAbility } from '@kit.IMEKit';
+import { Want } from '@kit.AbilityKit';
 
 // 创建面板信息，设置面板类型为软键盘，状态为固定态
 let panelInfo: inputMethodEngine.PanelInfo = {
@@ -1185,23 +1187,27 @@ let panelInfo: inputMethodEngine.PanelInfo = {
   flag: inputMethodEngine.PanelFlag.FLG_FIXED
 }
 
-let inputPanel: inputMethodEngine.Panel | undefined = undefined;
-// context为InputMethodExtensionAbility类提供的上下文对象，无需额外获取
-if (this.context) {
-  inputMethodEngine.getInputMethodAbility()
-    .createPanel(this.context, panelInfo, (err: BusinessError, panel: inputMethodEngine.Panel) => {
-      if (err) {
-        console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
-        return;
-      }
-      inputPanel = panel;
-      console.info('Succeed in creating panel.');
-      inputMethodEngine.getInputMethodAbility().destroyPanel(inputPanel).then(() => {
-        console.info('Succeed in destroying panel.');
-      }).catch((err: BusinessError) => {
-        console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
-      });
-    })
+class InputMethodExt extends InputMethodExtensionAbility {
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
+    if (this.context) {
+      inputMethodEngine.getInputMethodAbility()
+        .createPanel(this.context, panelInfo, (err: BusinessError, panel: inputMethodEngine.Panel) => {
+          if (err) {
+            console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
+            return;
+          }
+          console.info('Succeed in creating panel.');
+          if (panel) {
+            inputMethodEngine.getInputMethodAbility().destroyPanel(panel).then(() => {
+              console.info('Succeed in destroying panel.');
+            }).catch((err: BusinessError) => {
+              console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
+            });
+          }
+        })
+    }
+  }
 }
 ```
 
