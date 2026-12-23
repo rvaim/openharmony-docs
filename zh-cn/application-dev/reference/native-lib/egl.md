@@ -146,6 +146,33 @@ OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 
 因此，**必须在申请本帧缓冲区之前调用eglPresentationTimeANDROID()**，即在本帧首次调用eglQuerySurface()、glClear()或任意以glDraw开头的绘制接口之前调用。否则，设置的时间戳不会作用于本帧，最早从下一帧申请的缓冲区开始生效。
 
+以下伪代码以绘制一帧为例，展示设置时间戳、按需查询窗口尺寸、绘制和提交的调用顺序。假设已完成EGL初始化，已将上下文和窗口表面绑定到当前线程，并已配置着色器程序和顶点数据。首次绘制或窗口尺寸变化时，将`updateViewport`设为`true`。
+
+```c++
+EGLBoolean RenderFrame(EGLDisplay display, EGLSurface surface, EGLnsecsANDROID timestamp, bool updateViewport)
+{
+    // Set the timestamp before requesting a buffer for this frame.
+    if (!eglPresentationTimeANDROID(display, surface, timestamp)) {
+        return EGL_FALSE;
+    }
+
+    // Query the surface size only when the viewport needs an update.
+    if (updateViewport) {
+        EGLint width = 0;
+        EGLint height = 0;
+        if (!eglQuerySurface(display, surface, EGL_WIDTH, &width) ||
+            !eglQuerySurface(display, surface, EGL_HEIGHT, &height)) {
+            return EGL_FALSE;
+        }
+        glViewport(0, 0, width, height);
+    }
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    return eglSwapBuffers(display, surface);
+}
+```
+
 ## 支持的接口说明
 
 OpenHarmony目前支持EGL部分接口，支持的接口会随着版本演进，持续更新。

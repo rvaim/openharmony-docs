@@ -13,7 +13,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
 > **说明：**
 >
-> 本示例使用FA模型和兼容JS的类Web开发范式。
+> 目前该功能仅支持使用兼容JS的类Web开发范式开发。
 
 ## 基本概念
 
@@ -84,7 +84,7 @@ WebGL（Web Graphics Library）是一种基于OpenGL ES的图形API，可以使�
 
 ## 开发步骤
 
-下面以绘制彩色正方形为例。点击“Draw Square”按钮后，画布中央会显示一个静态的渐变正方形。示例直接使用裁剪空间坐标，无需安装矩阵运算库。
+下面以绘制彩色正方形为例。点击“Draw Square”按钮后，画布中央会显示一个静态的渐变正方形。
 
 在FA模型的JS工程中，以默认页面`pages/index/index`为例，将以下代码分别写入`entry/src/main/js/default/pages/index/`目录下的三个同名页面文件。确保`entry/src/main/config.json`中对应JS组件的`pages`列表包含`pages/index/index`。
 
