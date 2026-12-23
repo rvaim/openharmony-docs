@@ -341,6 +341,7 @@ USB设备接口信息。
 | X_KEY | 7 | X键。          |
 | SYSTEM_ROLLBACK | 8 | 系统回退。          |
 | SUPER_PRIVACY | 9 | 超级隐私模式。          |
+| ADVANCED_MESSAGE | 10 | 增强信息能力。短信业务的升级，面向用户提供增强的信息服务，能够为用户提供文本、图片、音频、视频、位置、联系人（vCard）等媒体内容的发送和接收。 <br>**起始版本：** 26.1.0        |
 
 ## common.isFeatureSupported
 

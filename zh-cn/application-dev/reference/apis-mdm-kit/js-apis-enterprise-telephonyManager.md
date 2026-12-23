@@ -1137,6 +1137,7 @@ getSmsMessages(queryConfig: TelephonyQueryConfig): Promise\<Array\<SmsMessageInf
 
 ```ts
 import { telephonyManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let queryConfig: telephonyManager.TelephonyQueryConfig = {
   startTime: Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60, // 查询最近7天的短信（秒级时间戳）
@@ -1146,7 +1147,7 @@ let queryConfig: telephonyManager.TelephonyQueryConfig = {
 
 telephonyManager.getSmsMessages(queryConfig).then((result) => {
   console.info(`Succeeded in getting SMS messages, result:${JSON.stringify(result)}`);
-}).catch((err) => {
+}).catch((err: BusinessError) => {
   console.error(`Failed to get SMS messages. Code: ${err.code}, message: ${err.message}`);
 });
 ```
@@ -1559,6 +1560,7 @@ try {
 | --------------- | ------- | ---- | ---- | ----------------------------------------------------------- |
 | time            | number  | 否   | 否   | 短信接收/发送时间（时间戳，单位：秒）。                           |
 | isSender        | boolean | 否   | 否   | 短信方向：**true**表示发送，**false**表示接收。             |
+| slotId          | number  | 否   | 否   | 卡槽ID。0表示卡槽1，1表示卡槽2。                                  |
 | telephoneNumber | string  | 否   | 否   | 对方电话号码。                                              |
 | content         | string  | 否   | 否   | 短信内容。单条短信长度无限制、查询总短信容量不超过128M。                |
 
