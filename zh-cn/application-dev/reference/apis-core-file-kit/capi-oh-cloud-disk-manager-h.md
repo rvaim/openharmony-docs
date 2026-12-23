@@ -417,7 +417,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPat
 | -- | -- |
 | const CloudDisk_SyncFolderPath syncFolderPath | 待查询的同步根路径，参考：[CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md)。 |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) paths[] | 待查询的文件路径数组。 |
-| size_t bufferLength | 待查询同步状态的数组的长度，取值范围：[1, 100]。 |
+| size_t bufferLength | 待查询的文件路径数组的长度，取值范围：[1, 100]。 |
 | [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md) **resultLists | 输出参数。返回一个查询到的文件同步操作结果，详情可参考：[CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md)。查询结果数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，再delete[]释放数组本身；结果数量为0时返回nullptr。 |
 | size_t *resultCount | 输出参数。返回查询结果的数量。 |
 
