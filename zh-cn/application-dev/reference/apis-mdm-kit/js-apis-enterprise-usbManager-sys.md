@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.usbManager](js-apis-enterprise-usbManager.md)。
 
@@ -32,7 +32,7 @@ setUsbPolicy(admin: Want, usbPolicy: UsbPolicy, callback: AsyncCallback\<void>):
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setUsbStorageDeviceAccessPolicy](./js-apis-enterprise-usbManager.md#usbmanagersetusbstoragedeviceaccesspolicy)
+**替代接口：** [setUsbStorageDeviceAccessPolicy()](./js-apis-enterprise-usbManager.md#usbmanagersetusbstoragedeviceaccesspolicy)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
 
@@ -92,7 +92,7 @@ setUsbPolicy(admin: Want, usbPolicy: UsbPolicy): Promise\<void>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setUsbStorageDeviceAccessPolicy](./js-apis-enterprise-usbManager.md#usbmanagersetusbstoragedeviceaccesspolicy)
+**替代接口：** [setUsbStorageDeviceAccessPolicy()](./js-apis-enterprise-usbManager.md#usbmanagersetusbstoragedeviceaccesspolicy)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
 
@@ -156,7 +156,7 @@ disableUsb(admin: Want, disable: boolean): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)
+**替代接口：** [setDisallowedPolicy()](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
 
@@ -213,7 +213,7 @@ isUsbDisabled(admin: Want): boolean
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)
+**替代接口：** [getDisallowedPolicy()](./js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
 

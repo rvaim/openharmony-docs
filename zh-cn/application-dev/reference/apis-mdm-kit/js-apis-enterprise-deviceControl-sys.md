@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.deviceControl](js-apis-enterprise-deviceControl.md)。
 
@@ -32,7 +32,7 @@ resetFactory(admin: Want, callback: AsyncCallback\<void>): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [operateDevice](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
+**替代接口：** [operateDevice()](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
 
 **需要权限：** ohos.permission.ENTERPRISE_RESET_DEVICE
 
@@ -90,7 +90,7 @@ resetFactory(admin: Want): Promise\<void>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [operateDevice](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
+**替代接口：** [operateDevice()](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
 
 **需要权限：** ohos.permission.ENTERPRISE_RESET_DEVICE
 
@@ -151,7 +151,7 @@ shutdown(admin: Want): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [operateDevice](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
+**替代接口：** [operateDevice()](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
 
 **需要权限：** ohos.permission.ENTERPRISE_REBOOT
 
@@ -206,7 +206,7 @@ reboot(admin: Want): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [operateDevice](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
+**替代接口：** [operateDevice()](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
 
 **需要权限：** ohos.permission.ENTERPRISE_REBOOT
 
@@ -261,7 +261,7 @@ lockScreen(admin: Want): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [operateDevice](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
+**替代接口：** [operateDevice()](./js-apis-enterprise-deviceControl.md#devicecontroloperatedevice)
 
 **需要权限：** ohos.permission.ENTERPRISE_LOCK_DEVICE
 

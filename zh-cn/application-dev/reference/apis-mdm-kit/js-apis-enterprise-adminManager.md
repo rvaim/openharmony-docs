@@ -250,7 +250,7 @@ setDelegatedPolicies(admin: Want, bundleName: string, policies: Array&lt;string&
 | 参数名        | 类型                                                    | 必填 | 说明               |
 | ------------- | ------------------------------------------------------- | ---- | ------------------ |
 | admin         | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| bundleName | string                   | 是   | 被委托应用包名。被委托应用的分发类型需为enterprise_normal和enterprise_mdm，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。 |
+| bundleName | string                   | 是   | 被委托应用包名。被委托应用的分发类型需为enterprise_normal和enterprise_mdm，可以通过[getBundleInfoForSelf()](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。 |
 | policies |  Array&lt;string&gt;                   | 是   | [委托策略列表](../../mdm/mdm-kit-appendix.md#可委托策略列表)。 |
 
 **错误码**：
@@ -305,7 +305,7 @@ getDelegatedPolicies(admin: Want, bundleName: string): Array&lt;string&gt;
 | 参数名     | 类型                                                    | 必填 | 说明                                                         |
 | ---------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin      | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                       |
-| bundleName | string                                                  | 是   | 被委托应用包名。被委托应用的分发类型需为enterprise_normal和enterprise_mdm，可以通过[getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。 |
+| bundleName | string                                                  | 是   | 被委托应用包名。被委托应用的分发类型需为enterprise_normal和enterprise_mdm，可以通过[getBundleInfoForSelf()](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的[BundleInfo](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md)，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。 |
 
 
 **返回值：**
@@ -724,7 +724,7 @@ try {
 
 subscribeSmsEvent(): void
 
-订阅监听短信事件。调用成功后，当设备收到短信时，已订阅的设备管理应用将通过[EnterpriseAdminExtensionAbility.onSmsReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onsmsreceived)回调接收到短信内容。可通过[unsubscribeSmsEvent](#adminmanagerunsubscribesmsevent)取消订阅。
+订阅监听短信事件。调用成功后，当设备收到短信时，已订阅的设备管理应用将通过[EnterpriseAdminExtensionAbility.onSmsReceived()](./js-apis-EnterpriseAdminExtensionAbility.md#onsmsreceived)回调接收到短信内容。可通过[unsubscribeSmsEvent()](#adminmanagerunsubscribesmsevent)取消订阅。
 
 > **说明：**
 >
@@ -775,7 +775,7 @@ try {
 
 unsubscribeSmsEvent(): void
 
-取消订阅监听短信事件。调用成功后，设备管理应用将不再收到短信接收事件通知。可通过[subscribeSmsEvent](#adminmanagersubscribesmsevent)订阅短信事件。
+取消订阅监听短信事件。调用成功后，设备管理应用将不再收到短信接收事件通知。可通过[subscribeSmsEvent()](#adminmanagersubscribesmsevent)订阅短信事件。
 
 **起始版本：** 26.1.0
 
@@ -816,7 +816,7 @@ try {
 
 subscribeNotificationEvent(): void
 
-订阅通知到达事件。调用成功后，当通知到达时，已订阅的设备管理应用将通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调接收到通知信息。可通过[unsubscribeNotificationEvent](#adminmanagerunsubscribenotificationevent)取消订阅。
+订阅通知到达事件。调用成功后，当通知到达时，已订阅的设备管理应用将通过[EnterpriseAdminExtensionAbility.onNotificationReceived()](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调接收到通知信息。可通过[unsubscribeNotificationEvent()](#adminmanagerunsubscribenotificationevent)取消订阅。
 
 > **说明：**
 >
@@ -920,7 +920,7 @@ try {
 | MANAGED_EVENT_BOOT_COMPLETED<sup>24+</sup>  | 9    | 设备启动完成事件。<br>**模型约束**：此接口仅可在Stage模型下使用。 |
 | MANAGED_EVENT_BUNDLE_UPDATED                | 10    | 应用更新事件。<br>**起始版本**：26.0.0<br>**模型约束**：此接口仅可在Stage模型下使用。 |
 | MANAGED_EVENT_POLICIES_CHANGED                | 11    | 策略变更事件。仅支持超级设备管理应用订阅该事件，其他类型设备管理应用订阅该事件时返回9200002错误码。<br>**起始版本**：26.0.0<br>**模型约束**：此接口仅可在Stage模型下使用。 |
-| MANAGED_EVENT_INTERFACE_STATE_CHANGE          | 12    | 网络接口状态变更事件。当网络接口状态发生变更（如启动或关闭）时触发，触发后通过[onNetworkInterfaceStateChange](./js-apis-EnterpriseAdminExtensionAbility.md#onnetworkinterfacestatechange)回调上报。<br>**起始版本**：26.1.0<br>**模型约束**：此接口仅可在Stage模型下使用。 |
+| MANAGED_EVENT_INTERFACE_STATE_CHANGE          | 12    | 网络接口状态变更事件。当网络接口状态发生变更（如启动或关闭）时触发，触发后通过[onNetworkInterfaceStateChange()](./js-apis-EnterpriseAdminExtensionAbility.md#onnetworkinterfacestatechange)回调上报。<br>**起始版本**：26.1.0<br>**模型约束**：此接口仅可在Stage模型下使用。 |
 | MANAGED_EVENT_PASSWORD_FAILED                 | 13    | 锁屏密码认证失败事件。<br>**起始版本**：26.1.0<br>**模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## AdminType<sup>15+</sup>
