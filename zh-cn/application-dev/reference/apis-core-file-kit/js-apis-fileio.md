@@ -33,7 +33,7 @@ stat(path: string): Promise&lt;Stat&gt;
 
 > **说明**：
 >
-> 从API version 9开始废弃，请使用[fileIo.stat](js-apis-file-fs.md#fileiostat)替代。
+> 从API version 9开始废弃，请使用[fileIo.stat()](js-apis-file-fs.md#fileiostat)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -70,7 +70,7 @@ stat(path: string, callback: AsyncCallback&lt;Stat&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.stat](js-apis-file-fs.md#fileiostat-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.stat()](js-apis-file-fs.md#fileiostat-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -99,7 +99,7 @@ statSync(path: string): Stat
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.statSync](js-apis-file-fs.md#fileiostatsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.statSync()](js-apis-file-fs.md#fileiostatsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -132,7 +132,7 @@ opendir(path: string): Promise&lt;Dir&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -169,7 +169,7 @@ opendir(path: string, callback: AsyncCallback&lt;Dir&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -199,7 +199,7 @@ opendirSync(path: string): Dir
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFileSync](js-apis-file-fs.md#fileiolistfilesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFileSync()](js-apis-file-fs.md#fileiolistfilesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -232,7 +232,7 @@ access(path: string, mode?: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.access](js-apis-file-fs.md#fileioaccess)替代。
+> 从API version 9开始废弃，请使用[fileIo.access()](js-apis-file-fs.md#fileioaccess)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -270,7 +270,7 @@ access(path: string, mode?: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.access](js-apis-file-fs.md#fileioaccess-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.access()](js-apis-file-fs.md#fileioaccess-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -301,7 +301,7 @@ accessSync(path: string, mode?: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync)替代。
+> 从API version 9开始废弃，请使用[fileIo.accessSync()](js-apis-file-fs.md#fileioaccesssync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -334,7 +334,7 @@ close(fd: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.close](js-apis-file-fs.md#fileioclose)替代。
+> 从API version 9开始废弃，请使用[fileIo.close()](js-apis-file-fs.md#fileioclose)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -372,7 +372,7 @@ close(fd: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.close](js-apis-file-fs.md#fileioclose-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.close()](js-apis-file-fs.md#fileioclose-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -403,7 +403,7 @@ closeSync(fd: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.closeSync](js-apis-file-fs.md#fileioclosesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.closeSync()](js-apis-file-fs.md#fileioclosesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -430,7 +430,7 @@ copyFile(src: string|number, dest: string|number, mode?: number): Promise&lt;voi
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.copyFile](js-apis-file-fs.md#fileiocopyfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.copyFile()](js-apis-file-fs.md#fileiocopyfile)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -470,7 +470,7 @@ copyFile(src: string|number, dest: string|number, mode: number, callback: AsyncC
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.copyFile](js-apis-file-fs.md#fileiocopyfile-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.copyFile()](js-apis-file-fs.md#fileiocopyfile-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -503,7 +503,7 @@ copyFileSync(src: string|number, dest: string|number, mode?: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.copyFileSync](js-apis-file-fs.md#fileiocopyfilesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.copyFileSync()](js-apis-file-fs.md#fileiocopyfilesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -532,7 +532,7 @@ mkdir(path: string, mode?: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.mkdir](js-apis-file-fs.md#fileiomkdir)替代。
+> 从API version 9开始废弃，请使用[fileIo.mkdir()](js-apis-file-fs.md#fileiomkdir)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -570,7 +570,7 @@ mkdir(path: string, mode: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.mkdir](js-apis-file-fs.md#fileiomkdir-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.mkdir()](js-apis-file-fs.md#fileiomkdir-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -601,7 +601,7 @@ mkdirSync(path: string, mode?: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.mkdirSync](js-apis-file-fs.md#fileiomkdirsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.mkdirSync()](js-apis-file-fs.md#fileiomkdirsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -628,7 +628,7 @@ open(path: string, flags?: number, mode?: number): Promise&lt;number&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.open](js-apis-file-fs.md#fileioopen)替代。
+> 从API version 9开始废弃，请使用[fileIo.open()](js-apis-file-fs.md#fileioopen)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -667,7 +667,7 @@ open(path: string, flags: number, mode: number, callback: AsyncCallback&lt;numbe
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.open](js-apis-file-fs.md#fileioopen-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.open()](js-apis-file-fs.md#fileioopen-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -699,7 +699,7 @@ openSync(path: string, flags?: number, mode?: number): number
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.openSync](js-apis-file-fs.md#fileioopensync)替代。
+> 从API version 9开始废弃，请使用[fileIo.openSync()](js-apis-file-fs.md#fileioopensync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -726,7 +726,7 @@ read(fd: number, buffer: ArrayBuffer, options?: { offset?: number; length?: numb
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.read](js-apis-file-fs.md#fileioread)替代。
+> 从API version 9开始废弃，请使用[fileIo.read()](js-apis-file-fs.md#fileioread)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -753,7 +753,7 @@ read(fd: number, buffer: ArrayBuffer, options: { offset?: number; length?: numbe
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.read](js-apis-file-fs.md#fileioread-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.read()](js-apis-file-fs.md#fileioread-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -775,7 +775,7 @@ readSync(fd: number, buffer: ArrayBuffer, options?: { offset?: number; length?: 
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.readSync](js-apis-file-fs.md#fileioreadsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.readSync()](js-apis-file-fs.md#fileioreadsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -811,7 +811,7 @@ rmdir(path: string): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.rmdir](js-apis-file-fs.md#fileiormdir)替代。
+> 从API version 9开始废弃，请使用[fileIo.rmdir()](js-apis-file-fs.md#fileiormdir)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -848,7 +848,7 @@ rmdir(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.rmdir](js-apis-file-fs.md#fileiormdir-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.rmdir()](js-apis-file-fs.md#fileiormdir-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -879,7 +879,7 @@ rmdirSync(path: string): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.rmdirSync](js-apis-file-fs.md#fileiormdirsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.rmdirSync()](js-apis-file-fs.md#fileiormdirsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -905,7 +905,7 @@ unlink(path: string): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.unlink](js-apis-file-fs.md#fileiounlink)替代。
+> 从API version 9开始废弃，请使用[fileIo.unlink()](js-apis-file-fs.md#fileiounlink)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -942,7 +942,7 @@ unlink(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.unlink](js-apis-file-fs.md#fileiounlink-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.unlink()](js-apis-file-fs.md#fileiounlink-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -972,7 +972,7 @@ unlinkSync(path: string): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.unlinkSync](js-apis-file-fs.md#fileiounlinksync)替代。
+> 从API version 9开始废弃，请使用[fileIo.unlinkSync()](js-apis-file-fs.md#fileiounlinksync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -998,7 +998,7 @@ write(fd: number, buffer: ArrayBuffer|string, options?: { offset?: number; lengt
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.write](js-apis-file-fs.md#fileiowrite)替代。
+> 从API version 9开始废弃，请使用[fileIo.write()](js-apis-file-fs.md#fileiowrite)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1038,7 +1038,7 @@ write(fd: number, buffer: ArrayBuffer|string, options: { offset?: number; length
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.write](js-apis-file-fs.md#fileiowrite-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.write()](js-apis-file-fs.md#fileiowrite-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1073,7 +1073,7 @@ writeSync(fd: number, buffer: ArrayBuffer|string, options?: { offset?: number; l
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.writeSync](js-apis-file-fs.md#fileiowritesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.writeSync()](js-apis-file-fs.md#fileiowritesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1108,7 +1108,7 @@ hash(path: string, algorithm: string): Promise&lt;string&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[hash.hash](js-apis-file-hash.md#hashhash)替代。
+> 从API version 9开始废弃，请使用[hash.hash()](js-apis-file-hash.md#hashhash)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1146,7 +1146,7 @@ hash(path: string, algorithm: string, callback: AsyncCallback&lt;string&gt;): vo
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[hash.hash](js-apis-file-hash.md#hashhash-1)替代。
+> 从API version 9开始废弃，请使用[hash.hash()](js-apis-file-hash.md#hashhash-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1275,7 +1275,7 @@ fstat(fd: number): Promise&lt;Stat&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.stat](js-apis-file-fs.md#fileiostat)替代。
+> 从API version 9开始废弃，请使用[fileIo.stat()](js-apis-file-fs.md#fileiostat)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1313,7 +1313,7 @@ fstat(fd: number, callback: AsyncCallback&lt;Stat&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.stat](js-apis-file-fs.md#fileiostat-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.stat()](js-apis-file-fs.md#fileiostat-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1344,7 +1344,7 @@ fstatSync(fd: number): Stat
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.statSync](js-apis-file-fs.md#fileiostatsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.statSync()](js-apis-file-fs.md#fileiostatsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1377,7 +1377,7 @@ ftruncate(fd: number, len?: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.truncate](js-apis-file-fs.md#fileiotruncate)替代。
+> 从API version 9开始废弃，请使用[fileIo.truncate()](js-apis-file-fs.md#fileiotruncate)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1416,7 +1416,7 @@ ftruncate(fd: number, len?: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.truncate](js-apis-file-fs.md#fileiotruncate-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.truncate()](js-apis-file-fs.md#fileiotruncate-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1449,7 +1449,7 @@ ftruncateSync(fd: number, len?: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.truncateSync](js-apis-file-fs.md#fileiotruncatesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.truncateSync()](js-apis-file-fs.md#fileiotruncatesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1478,7 +1478,7 @@ truncate(path: string, len?: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.truncate](js-apis-file-fs.md#fileiotruncate)替代。
+> 从API version 9开始废弃，请使用[fileIo.truncate()](js-apis-file-fs.md#fileiotruncate)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1517,7 +1517,7 @@ truncate(path: string, len?: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.truncate](js-apis-file-fs.md#fileiotruncate-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.truncate()](js-apis-file-fs.md#fileiotruncate-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1549,7 +1549,7 @@ truncateSync(path: string, len?: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.truncateSync](js-apis-file-fs.md#fileiotruncatesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.truncateSync()](js-apis-file-fs.md#fileiotruncatesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1577,7 +1577,7 @@ readText(filePath: string, options?: { position?: number; length?: number; encod
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.readText](js-apis-file-fs.md#fileioreadtext)替代。
+> 从API version 9开始废弃，请使用[fileIo.readText()](js-apis-file-fs.md#fileioreadtext)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1615,7 +1615,7 @@ readText(filePath: string, options: { position?: number; length?: number; encodi
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.readText](js-apis-file-fs.md#fileioreadtext-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.readText()](js-apis-file-fs.md#fileioreadtext-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1654,7 +1654,7 @@ readTextSync(filePath: string, options?: { position?: number; length?: number; e
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.readTextSync](js-apis-file-fs.md#fileioreadtextsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.readTextSync()](js-apis-file-fs.md#fileioreadtextsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1695,7 +1695,7 @@ lstat(path: string): Promise&lt;Stat&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.lstat](js-apis-file-fs.md#fileiolstat)替代。
+> 从API version 9开始废弃，请使用[fileIo.lstat()](js-apis-file-fs.md#fileiolstat)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1732,7 +1732,7 @@ lstat(path: string, callback: AsyncCallback&lt;Stat&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.lstat](js-apis-file-fs.md#fileiolstat-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.lstat()](js-apis-file-fs.md#fileiolstat-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1762,7 +1762,7 @@ lstatSync(path: string): Stat
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.lstatSync](js-apis-file-fs.md#fileiolstatsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.lstatSync()](js-apis-file-fs.md#fileiolstatsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1794,7 +1794,7 @@ rename(oldPath: string, newPath: string): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.rename](js-apis-file-fs.md#fileiorename)替代。
+> 从API version 9开始废弃，请使用[fileIo.rename()](js-apis-file-fs.md#fileiorename)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1833,7 +1833,7 @@ rename(oldPath: string, newPath: string, callback: AsyncCallback&lt;void&gt;): v
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.rename](js-apis-file-fs.md#fileiorename-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.rename()](js-apis-file-fs.md#fileiorename-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1863,7 +1863,7 @@ renameSync(oldPath: string, newPath: string): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.renameSync](js-apis-file-fs.md#fileiorenamesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.renameSync()](js-apis-file-fs.md#fileiorenamesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1891,7 +1891,7 @@ fsync(fd: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fsync](js-apis-file-fs.md#fileiofsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.fsync()](js-apis-file-fs.md#fileiofsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1929,7 +1929,7 @@ fsync(fd: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fsync](js-apis-file-fs.md#fileiofsync-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.fsync()](js-apis-file-fs.md#fileiofsync-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1960,7 +1960,7 @@ fsyncSync(fd: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fsyncSync](js-apis-file-fs.md#fileiofsyncsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.fsyncSync()](js-apis-file-fs.md#fileiofsyncsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -1987,7 +1987,7 @@ fdatasync(fd: number): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fdatasync](js-apis-file-fs.md#fileiofdatasync)替代。
+> 从API version 9开始废弃，请使用[fileIo.fdatasync()](js-apis-file-fs.md#fileiofdatasync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2025,7 +2025,7 @@ fdatasync(fd: number, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fdatasync](js-apis-file-fs.md#fileiofdatasync-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.fdatasync()](js-apis-file-fs.md#fileiofdatasync-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2056,7 +2056,7 @@ fdatasyncSync(fd: number): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fdatasyncSync](js-apis-file-fs.md#fileiofdatasyncsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.fdatasyncSync()](js-apis-file-fs.md#fileiofdatasyncsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2083,7 +2083,7 @@ symlink(target: string, srcPath: string): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.symlink](js-apis-file-fs.md#fileiosymlink)替代。
+> 从API version 9开始废弃，请使用[fileIo.symlink()](js-apis-file-fs.md#fileiosymlink)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2122,7 +2122,7 @@ symlink(target: string, srcPath: string, callback: AsyncCallback&lt;void&gt;): v
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.symlink](js-apis-file-fs.md#fileiosymlink-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.symlink()](js-apis-file-fs.md#fileiosymlink-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2154,7 +2154,7 @@ symlinkSync(target: string, srcPath: string): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.symlinkSync](js-apis-file-fs.md#fileiosymlinksync)替代。
+> 从API version 9开始废弃，请使用[fileIo.symlinkSync()](js-apis-file-fs.md#fileiosymlinksync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2283,7 +2283,7 @@ mkdtemp(prefix: string): Promise&lt;string&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.mkdtemp](js-apis-file-fs.md#fileiomkdtemp)替代。
+> 从API version 9开始废弃，请使用[fileIo.mkdtemp()](js-apis-file-fs.md#fileiomkdtemp)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2319,7 +2319,7 @@ mkdtemp(prefix: string, callback: AsyncCallback&lt;string&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.mkdtemp](js-apis-file-fs.md#fileiomkdtemp-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.mkdtemp()](js-apis-file-fs.md#fileiomkdtemp-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2348,7 +2348,7 @@ mkdtempSync(prefix: string): string
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.mkdtempSync](js-apis-file-fs.md#fileiomkdtempsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.mkdtempSync()](js-apis-file-fs.md#fileiomkdtempsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2481,7 +2481,7 @@ createStream(path: string, mode: string): Promise&lt;Stream&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.createStream](js-apis-file-fs.md#fileiocreatestream)替代。
+> 从API version 9开始废弃，请使用[fileIo.createStream()](js-apis-file-fs.md#fileiocreatestream)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2519,7 +2519,7 @@ createStream(path: string, mode: string, callback: AsyncCallback&lt;Stream&gt;):
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.createStream](js-apis-file-fs.md#fileiocreatestream-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.createStream()](js-apis-file-fs.md#fileiocreatestream-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2550,7 +2550,7 @@ createStreamSync(path: string, mode: string): Stream
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.createStreamSync](js-apis-file-fs.md#fileiocreatestreamsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.createStreamSync()](js-apis-file-fs.md#fileiocreatestreamsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2583,7 +2583,7 @@ fdopenStream(fd: number, mode: string): Promise&lt;Stream&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fdopenStream](js-apis-file-fs.md#fileiofdopenstream)替代。
+> 从API version 9开始废弃，请使用[fileIo.fdopenStream()](js-apis-file-fs.md#fileiofdopenstream)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2622,7 +2622,7 @@ fdopenStream(fd: number, mode: string, callback: AsyncCallback&lt;Stream&gt;): v
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fdopenStream](js-apis-file-fs.md#fileiofdopenstream-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.fdopenStream()](js-apis-file-fs.md#fileiofdopenstream-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2654,7 +2654,7 @@ fdopenStreamSync(fd: number, mode: string): Stream
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.fdopenStreamSync](js-apis-file-fs.md#fileiofdopenstreamsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.fdopenStreamSync()](js-apis-file-fs.md#fileiofdopenstreamsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -2976,7 +2976,7 @@ isBlockDevice(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isBlockDevice](js-apis-file-fs.md#isblockdevice)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isBlockDevice()](js-apis-file-fs.md#isblockdevice)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3002,7 +3002,7 @@ isCharacterDevice(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isCharacterDevice](js-apis-file-fs.md#ischaracterdevice)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isCharacterDevice()](js-apis-file-fs.md#ischaracterdevice)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3028,7 +3028,7 @@ isDirectory(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isDirectory](js-apis-file-fs.md#isdirectory)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isDirectory()](js-apis-file-fs.md#isdirectory)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3054,7 +3054,7 @@ isFIFO(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isFIFO](js-apis-file-fs.md#isfifo)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isFIFO()](js-apis-file-fs.md#isfifo)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3080,7 +3080,7 @@ isFile(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isFile](js-apis-file-fs.md#isfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isFile()](js-apis-file-fs.md#isfile)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3106,7 +3106,7 @@ isSocket(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isSocket](js-apis-file-fs.md#issocket)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isSocket()](js-apis-file-fs.md#issocket)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3132,7 +3132,7 @@ isSymbolicLink(): boolean
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stat.isSymbolicLink](js-apis-file-fs.md#issymboliclink)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stat.isSymbolicLink()](js-apis-file-fs.md#issymboliclink)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3230,7 +3230,7 @@ close(): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.close](js-apis-file-fs.md#close)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.close()](js-apis-file-fs.md#close)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3262,7 +3262,7 @@ close(callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.close](js-apis-file-fs.md#close-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.close()](js-apis-file-fs.md#close-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3292,7 +3292,7 @@ closeSync(): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.closeSync](js-apis-file-fs.md#closesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.closeSync()](js-apis-file-fs.md#closesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3313,7 +3313,7 @@ flush(): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.flush](js-apis-file-fs.md#flush)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.flush()](js-apis-file-fs.md#flush)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3345,7 +3345,7 @@ flush(callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.flush](js-apis-file-fs.md#flush-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.flush()](js-apis-file-fs.md#flush-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3375,7 +3375,7 @@ flushSync(): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.flushSync](js-apis-file-fs.md#flushsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.flushSync()](js-apis-file-fs.md#flushsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3396,7 +3396,7 @@ write(buffer: ArrayBuffer|string, options?: { offset?: number; length?: number; 
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.write](js-apis-file-fs.md#write)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.write()](js-apis-file-fs.md#write)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3445,7 +3445,7 @@ write(buffer: ArrayBuffer|string, options: { offset?: number; length?: number; p
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.write](js-apis-file-fs.md#write-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.write()](js-apis-file-fs.md#write-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3490,7 +3490,7 @@ writeSync(buffer: ArrayBuffer|string, options?: { offset?: number; length?: numb
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.writeSync](js-apis-file-fs.md#writesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.writeSync()](js-apis-file-fs.md#writesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3534,7 +3534,7 @@ read(buffer: ArrayBuffer, options?: { position?: number; offset?: number; length
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.read](js-apis-file-fs.md#read)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.read()](js-apis-file-fs.md#read)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3586,7 +3586,7 @@ read(buffer: ArrayBuffer, options: { position?: number; offset?: number; length?
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.read](js-apis-file-fs.md#read-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.read()](js-apis-file-fs.md#read-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3633,7 +3633,7 @@ readSync(buffer: ArrayBuffer, options?: { position?: number; offset?: number; le
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.Stream.readSync](js-apis-file-fs.md#readsync)替代。
+> 从API version 9开始废弃，请使用[fileIo.Stream.readSync()](js-apis-file-fs.md#readsync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3675,7 +3675,7 @@ readSync(buffer: ArrayBuffer, options?: { position?: number; offset?: number; le
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile)替代。
 
 ### read
 
@@ -3685,7 +3685,7 @@ read(): Promise&lt;Dirent&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3715,7 +3715,7 @@ read(callback: AsyncCallback&lt;Dirent&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3746,7 +3746,7 @@ readSync(): Dirent
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFileSync](js-apis-file-fs.md#fileiolistfilesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFileSync()](js-apis-file-fs.md#fileiolistfilesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3771,7 +3771,7 @@ close(): Promise&lt;void&gt;
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3793,7 +3793,7 @@ close(callback: AsyncCallback&lt;void&gt;): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile-1)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile-1)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3815,7 +3815,7 @@ closeSync(): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFileSync](js-apis-file-fs.md#fileiolistfilesync)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFileSync()](js-apis-file-fs.md#fileiolistfilesync)替代。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -3832,7 +3832,7 @@ closeSync(): void
 
 > **说明**： 
 >
-> 从API version 9开始废弃，请使用[fileIo.listFile](js-apis-file-fs.md#fileiolistfile)替代。
+> 从API version 9开始废弃，请使用[fileIo.listFile()](js-apis-file-fs.md#fileiolistfile)替代。
 
 **系统能力**：以下各项对应的系统能力均为SystemCapability.FileManagement.File.FileIO。
 

@@ -1055,7 +1055,7 @@ dup(fd: number): File
 
 connectDfs(networkId: string, listeners: DfsListeners): Promise&lt;void&gt;
 
-业务调用connectDfs接口，触发建链。如果对端设备出现异常，业务执行回调DfsListeners内[onStatus](#onstatus12)通知应用。可参考[跨设备文件共享和访问](../../file-management/file-access-across-devices.md)文档进行开发。
+业务调用connectDfs接口，触发建链。如果对端设备出现异常，业务执行回调DfsListeners内[onStatus()](#onstatus12)通知应用。可参考[跨设备文件共享和访问](../../file-management/file-access-across-devices.md)文档进行开发。
 
 **需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
 
@@ -4184,9 +4184,9 @@ mmap(file: number | File, mode: MappingMode, offset: number, size: number): Prom
 
 > **说明：**
 >
-> 1. 仅支持对常规文件（regular file）进行内存映射，不支持管道、socket、设备文件等非常规文件类型。可通过[statSync](#fileiostatsync)获取文件属性后调用[Stat.isFile()](#isfile)判断文件是否为常规文件。
+> 1. 仅支持对常规文件（regular file）进行内存映射，不支持管道、socket、设备文件等非常规文件类型。可通过[statSync()](#fileiostatsync)获取文件属性后调用[Stat.isFile()](#isfile)判断文件是否为常规文件。
 > 2. 若映射范围超过原始文件大小且文件具有写权限，将自动扩展映射文件大小。
-> 3. 对于外部存储或网络文件等，由于底层文件系统的差异，映射的建立及对映射内存的访问行为不做保证，可能导致应用异常终止。建议此类场景优先使用[read](#fileioread)、[write](#fileiowrite)或[Stream](#stream)等其他文件访问接口。
+> 3. 对于外部存储或网络文件等，由于底层文件系统的差异，映射的建立及对映射内存的访问行为不做保证，可能导致应用异常终止。建议此类场景优先使用[read()](#fileioread)、[write()](#fileiowrite)或[Stream](#stream)等其他文件访问接口。
 
 **起始版本**：26.0.0
 
@@ -4238,9 +4238,9 @@ mmapSync(file: number | File, mode: MappingMode, offset: number, size: number): 
 
 > **说明：**
 >
-> 1. 仅支持对常规文件（regular file）进行内存映射，不支持管道、socket、设备文件等非常规文件类型。可通过[statSync](#fileiostatsync)获取文件属性后调用[Stat.isFile()](#isfile)判断文件是否为常规文件。
+> 1. 仅支持对常规文件（regular file）进行内存映射，不支持管道、socket、设备文件等非常规文件类型。可通过[statSync()](#fileiostatsync)获取文件属性后调用[Stat.isFile()](#isfile)判断文件是否为常规文件。
 > 2. 若映射范围超过原始文件大小且文件具有写权限，将自动扩展映射文件大小。
-> 3. 对于外部存储或网络文件等，由于底层文件系统的差异，映射的建立及对映射内存的访问行为不做保证，可能导致应用异常终止。建议此类场景优先使用[read](#fileioread)、[write](#fileiowrite)或[Stream](#stream)等其他文件访问接口。
+> 3. 对于外部存储或网络文件等，由于底层文件系统的差异，映射的建立及对映射内存的访问行为不做保证，可能导致应用异常终止。建议此类场景优先使用[read()](#fileioread)、[write()](#fileiowrite)或[Stream](#stream)等其他文件访问接口。
 
 **起始版本**：26.0.0
 
@@ -5536,7 +5536,7 @@ isSymbolicLink(): boolean
 
 ## Stream
 
-文件流，提供流式读写文件数据的能力，使用完毕后需调用close关闭。在调用Stream的方法前，需要先通过[fileIo.createStream](#fileiocreatestream)方法或者[fileIo.fdopenStream](#fileiofdopenstream)（同步或异步）来构建一个Stream实例。
+文件流，提供流式读写文件数据的能力，使用完毕后需调用close关闭。在调用Stream的方法前，需要先通过[fileIo.createStream()](#fileiocreatestream)方法或者[fileIo.fdopenStream()](#fileiofdopenstream)（同步或异步）来构建一个Stream实例。
 
 ### close
 
@@ -6412,7 +6412,7 @@ setLimit(limit: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| limit | number | 是 | 要设置的可读写区域上界值，单位为Byte。<br>取值需大于等于0，且小于等于当前[capacity](#capacity)。若所设值小于文件映射区的当前位置，则当前位置将自动调整至该值。 |
+| limit | number | 是 | 要设置的可读写区域上界值，单位为Byte。<br>取值需大于等于0，且小于等于当前[capacity()](#capacity)。若所设值小于文件映射区的当前位置，则当前位置将自动调整至该值。 |
 
 **错误码：**
 
@@ -6988,7 +6988,7 @@ fileIo.closeSync(file);
 
 onStatus(networkId: string, status: number): void;
 
-事件回调类。参数由[connectDfs](#fileioconnectdfs12)传入。
+事件回调类。参数由[connectDfs()](#fileioconnectdfs12)传入。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -7556,7 +7556,7 @@ open接口flags参数常量，用于指定文件打开模式（如只读、只�
 
 filter(name: string): boolean
 
-用于[listFileExt](#fileiolistfileext)或[listFileExtSync](#fileiolistfileextsync)接口的文件过滤，判断指定文件名是否应包含在返回的文件列表中。
+用于[listFileExt()](#fileiolistfileext)或[listFileExtSync()](#fileiolistfileextsync)接口的文件过滤，判断指定文件名是否应包含在返回的文件列表中。
 
 > **说明**：
 >
@@ -7749,7 +7749,7 @@ filter(name: string): boolean
 
 ## ReadStream<sup>12+</sup>
 
-文件可读流，需要先通过[fileIo.createReadStream](#fileiocreatereadstream12)方法来构建一个ReadStream实例。ReadStream继承自数据流基类[stream.Readable](../apis-arkts/js-apis-stream.md#readable)。
+文件可读流，需要先通过[fileIo.createReadStream()](#fileiocreatereadstream12)方法来构建一个ReadStream实例。ReadStream继承自数据流基类[stream.Readable](../apis-arkts/js-apis-stream.md#readable)。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -7817,7 +7817,7 @@ close(): void
 
 ## WriteStream<sup>12+</sup>
 
-文件可写流，需要先通过[fileIo.createWriteStream](#fileiocreatewritestream12)方法来构建一个WriteStream实例。WriteStream继承自数据流基类[stream.Writable](../apis-arkts/js-apis-stream.md#writable)。
+文件可写流，需要先通过[fileIo.createWriteStream()](#fileiocreatewritestream12)方法来构建一个WriteStream实例。WriteStream继承自数据流基类[stream.Writable](../apis-arkts/js-apis-stream.md#writable)。
 
 ### 属性
 
