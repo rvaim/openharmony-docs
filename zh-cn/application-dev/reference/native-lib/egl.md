@@ -146,7 +146,7 @@ OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 
 因此，**必须在申请本帧缓冲区之前调用eglPresentationTimeANDROID()**，即在本帧首次调用eglQuerySurface()、glClear()或任意以glDraw开头的绘制接口之前调用。否则，设置的时间戳不会作用于本帧，最早从下一帧申请的缓冲区开始生效。
 
-以下伪代码以绘制一帧为例，展示设置时间戳、按需查询窗口尺寸、绘制和提交的调用顺序。假设已完成EGL初始化，已将上下文和窗口表面绑定到当前线程，并已配置着色器程序和顶点数据。首次绘制或窗口尺寸变化时，将`updateViewport`设为`true`。
+具体使用方法请参考如下示例代码：
 
 ```c++
 EGLBoolean RenderFrame(EGLDisplay display, EGLSurface surface, EGLnsecsANDROID timestamp, bool updateViewport)
