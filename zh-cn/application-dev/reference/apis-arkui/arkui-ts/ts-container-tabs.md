@@ -1501,7 +1501,81 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle�
 | onMiniBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number) => void | 否 | 是 | 迷你栏折叠或展开动画开始时触发。<br>`barStyle`：迷你栏动画目标样式；`miniBarWidth`：动画结束时迷你栏的宽度，单位为vp。 |
 | onMiniBarAnimationEnd | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明)) => void | 否 | 是 | 迷你栏折叠/展开动画结束时触发。<br>`barStyle`：动画结束时的迷你栏样式。 |
 | onTabBarAnimationStart | (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarWidth: number) => void | 否 | 是 | 页签栏折叠或展开动画开始时触发。<br>`barStyle`：页签栏动画目标样式；`tabBarWidth`：动画结束时页签栏的宽度，单位为vp。 |
- 
+
+**示例：**
+
+本示例展示了如何通过[barFloatingStyle](#barfloatingstyle)接口设置TabBar的迷你栏样式，包括通过[TabsMiniBar](#tabsminibar)对象配置迷你栏的自定义内容、宽度、折叠/展开样式及布局模式，并注册迷你栏和页签栏的样式变化及动画回调，同时通过[changeMiniBarStyle](#changeminibarstyle)接口切换迷你栏的折叠/展开样式。
+
+从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增miniBar属性（类型为[TabsMiniBar](#tabsminibar)），[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
+
+```ts
+import { ComponentContent } from '@kit.ArkUI';
+
+@Builder
+function miniBarBuilder() {
+  Row({ space: 8 }) {
+    Image($r('app.media.startIcon')).width(24).height(24)
+  }
+}
+
+@Entry
+@Component
+struct TabsMiniBarExample {
+  private tabsController: TabsController = new TabsController();
+
+  build() {
+    Column({ space: 12 }) {
+      Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
+        TabContent() {
+          Text('Tab 1')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 1')).backgroundColor(Color.Pink)
+        TabContent() {
+          Text('Tab 2')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 2'))
+        TabContent() {
+          Text('Tab 3')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 3'))
+        TabContent() {
+          Text('Tab 4')
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 4'))
+      }
+      .width(400)
+      .height(200)
+      .barOverlap(true)
+      .barFloatingStyle({
+        miniBar: {
+          builder: new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder)),
+          miniBarStyle: TabsMiniBarStyle.COLLAPSE,
+          barLayoutMode: TabsMiniBarLayoutMode.HORIZONTAL,
+          onBarStyleChange: (miniBarStyle: TabsMiniBarStyle, tabBarStyle: TabsMiniBarStyle,
+            miniBarWidth: number, tabBarWidth: number, mode: TabsMiniBarChangeMode) => {
+            console.info(`style changed: ${miniBarStyle}, mode: ${mode}`);
+          },
+          onMiniBarAnimationStart: (barStyle: TabsMiniBarStyle, width: number) => {
+            console.info(`MiniBar animation start: ${barStyle}, width: ${width}`);
+          },
+          onMiniBarAnimationEnd: (barStyle: TabsMiniBarStyle) => {
+            console.info(`MiniBar animation end: ${barStyle}`);
+          },
+          onTabBarAnimationStart: (barStyle: TabsMiniBarStyle, width: number) => {
+            console.info(`TabBar animation: ${barStyle}, width: ${width}`);
+          }
+        }
+      })
+
+      Button('切换迷你栏样式')
+        .onClick(() => {
+          this.tabsController.changeMiniBarStyle(TabsMiniBarStyle.EXPAND);
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![tabsMiniBar](figures/tabsMiniBar.png)
+
 ## TabsMiniBarWidth对象说明
 
 不同Tabs宽度下迷你栏非圆形折叠态时的宽度。各属性均不支持百分比。
@@ -5265,77 +5339,3 @@ struct TabsTopFloatingStyleExample {
 ```
 
 ![tabsTopFloatingStyle](figures/tabsTopBar.PNG)
-
-### 示例31（设置TabBar迷你栏样式）
-
-本示例展示了如何通过[barFloatingStyle](#barfloatingstyle)接口设置TabBar的迷你栏样式，包括迷你栏的自定义内容、宽度、折叠/展开样式及布局模式，并注册迷你栏和页签栏的样式变化及动画回调，同时通过[changeMiniBarStyle](#changeminibarstyle)接口切换迷你栏的折叠/展开样式。
-
-从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增miniBar属性，[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
-
-```ts
-import { ComponentContent } from '@kit.ArkUI';
-
-@Builder
-function miniBarBuilder() {
-  Row({ space: 8 }) {
-    Image($r('app.media.startIcon')).width(24).height(24)
-  }
-}
-
-@Entry
-@Component
-struct TabsMiniBarExample {
-  private tabsController: TabsController = new TabsController();
-
-  build() {
-    Column({ space: 12 }) {
-      Tabs({ barPosition: BarPosition.End, controller: this.tabsController }) {
-        TabContent() {
-          Text('Tab 1')
-        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 1')).backgroundColor(Color.Pink)
-        TabContent() {
-          Text('Tab 2')
-        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 2'))
-        TabContent() {
-          Text('Tab 3')
-        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 3'))
-        TabContent() {
-          Text('Tab 4')
-        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Tab 4'))
-      }
-      .width(400)
-      .height(200)
-      .barOverlap(true)
-      .barFloatingStyle({
-        miniBar: {
-          builder: new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder)),
-          miniBarStyle: TabsMiniBarStyle.COLLAPSE,
-          barLayoutMode: TabsMiniBarLayoutMode.HORIZONTAL,
-          onBarStyleChange: (miniBarStyle: TabsMiniBarStyle, tabBarStyle: TabsMiniBarStyle,
-            miniBarWidth: number, tabBarWidth: number, mode: TabsMiniBarChangeMode) => {
-            console.info(`style changed: ${miniBarStyle}, mode: ${mode}`);
-          },
-          onMiniBarAnimationStart: (barStyle: TabsMiniBarStyle, width: number) => {
-            console.info(`MiniBar animation start: ${barStyle}, width: ${width}`);
-          },
-          onMiniBarAnimationEnd: (barStyle: TabsMiniBarStyle) => {
-            console.info(`MiniBar animation end: ${barStyle}`);
-          },
-          onTabBarAnimationStart: (barStyle: TabsMiniBarStyle, width: number) => {
-            console.info(`TabBar animation: ${barStyle}, width: ${width}`);
-          }
-        }
-      })
-
-      Button('切换迷你栏样式')
-        .onClick(() => {
-          this.tabsController.changeMiniBarStyle(TabsMiniBarStyle.EXPAND);
-        })
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-![tabsMiniBar](figures/tabsMiniBar.png)
