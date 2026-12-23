@@ -3095,7 +3095,7 @@ Packing with multiple threads exception.
 **处理步骤**
 
 1. 根据日志中“Error Message:”后的`Pack dir exist Exception (InterruptedException | ExecutionException): <异常信息>`定位异常类型和失败文件。
-2. 检查待打包目录（尤其是libs目录下的so文件）是否可读、被占用或权限异常，并检查输出目录写权限和磁盘空间。
+2. 检查待打包目录（尤其是libs目录下的so文件）是否可读、是否被占用或存在权限异常，并确认输出目录可写且磁盘空间充足。
 3. 清理构建产物后重试；若仍失败，保留完整日志进一步定位。
 
 ### 10018006 fastApp模式重打包HSP异常
