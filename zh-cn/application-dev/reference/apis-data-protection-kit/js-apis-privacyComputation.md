@@ -9,21 +9,21 @@
 
 本模块提供隐私保护的计算能力，包括隐私目标生成、隐私搜索、搜索结果检索等，可用于在不向对方透露原始数据与数据集内容的前提下完成数据比对与检索。
 
-一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到匹配结果及响应端的原始附加值。本功能建议用于即时场景，不建议生成隐私目标和解密结果密文之间存在过长的时间间隔。
+一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到匹配结果；使用PIR协议且匹配成功时，还可得到响应端的原始附加值。本功能面向即时场景，建议在同一次业务流程内完成上述三个步骤，不建议将隐私目标或结果密文长时间保存或延迟使用。
 
 **起始版本**：26.0.1
 
 ## 使用限制
 
-使用隐私计算的软件实现时，系统优先使用发起端应用的appIdentifier作为密钥派生材料；仅当appIdentifier为空时，使用appId作为兜底材料。
+使用隐私计算功能时，系统优先使用发起端应用的appIdentifier作为密钥派生材料（以下简称派生材料）；仅当appIdentifier为空时，使用appId作为备用派生材料。
 
-从调用genPrivacyTarget()生成隐私目标，到调用getSearchResult()解密搜索结果，发起端必须保持为同一设备、同一用户下的同一应用实例，且实际使用的应用标识值必须保持不变。不支持以下场景：
+从调用genPrivacyTarget()生成隐私目标，到调用getSearchResult()解密搜索结果，发起端必须始终为同一设备、同一用户下的同一应用实例，且实际用于密钥派生的应用标识（appIdentifier或appId）必须保持不变。不支持以下场景：
 
-- 生成隐私目标时appIdentifier为空，使用appId派生密钥；解密搜索结果时appIdentifier变为非空，派生材料切换为appIdentifier。
+- 生成隐私目标时appIdentifier为空，系统使用appId派生密钥；解密搜索结果时appIdentifier变为非空，派生材料切换为appIdentifier。
 - 生成隐私目标时appIdentifier非空；解密搜索结果时appIdentifier变为空，派生材料切换为appId。
-- 生成隐私目标与解密搜索结果之间，实际使用的appIdentifier发生变化，或在appIdentifier持续为空的情况下appId发生变化。
+- 在生成隐私目标与解密搜索结果之间，实际用于密钥派生的appIdentifier发生变化；或appIdentifier持续为空时，实际用于密钥派生的appId发生变化。
 
-上述变化将导致无法恢复原密钥，不能保证搜索结果正确。发生变化后，应重新调用genPrivacyTarget()生成隐私目标，由响应端重新执行privacySearch()，再调用getSearchResult()获取结果，不应继续使用变化前生成的隐私目标及其搜索结果。appIdentifier持续非空且值不变时，仅appId发生变化不影响此项密钥派生。
+出现上述任一情况，将无法恢复原密钥，不能保证搜索结果正确。发生变化后，应重新调用genPrivacyTarget()生成隐私目标，由响应端重新执行privacySearch()，再调用getSearchResult()获取结果。不应继续使用变化前生成的隐私目标及其搜索结果。如果appIdentifier持续非空且保持不变，仅appId发生变化不影响密钥派生。
 
 ## 导入模块
 
@@ -33,7 +33,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 ## HashAlg
 
-定义用于隐私计算的哈希算法枚举。用于对目标元素或数据集元素计算哈希值。
+定义用于隐私计算的哈希算法枚举。用于对目标元素或数据集元素计算哈希值。发起端目标元素与响应端数据集元素需使用相同的哈希算法，否则无法匹配。
 
 **起始版本**：26.0.1
 
@@ -110,7 +110,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | elemData | Uint8Array | 否 | 否 | 要搜索的目标元素的原始数据。长度必须不大于1KB。 |
-| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对目标元素计算的哈希算法。未显式指定哈希算法时，默认为NONE。 |
+| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对目标元素计算哈希值的哈希算法。未显式指定哈希算法时，默认为NONE。需与响应端数据集元素的哈希算法保持一致，否则无法匹配。 |
 ## Element
 
 定义隐私搜索使用的数据集元素。每个元素包含一个用于匹配的键、可选的哈希算法，以及用于PIR协议检索的可选附加值。
@@ -124,7 +124,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | elemKey | Uint8Array | 否 | 否 | 数据集元素的键，用于与隐私目标进行匹配。长度必须不大于1KB。 |
-| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对元素键计算的哈希算法。未显式指定哈希算法时，默认为NONE。 |
+| hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对元素键计算哈希值的哈希算法。未显式指定哈希算法时，默认为NONE。需与发起端目标元素的哈希算法保持一致，否则无法匹配。 |
 | elemValue | Uint8Array | 否 | 是 | 与元素键关联的附加值。<br>**说明：** <br>仅在PIR协议中使用，当找到匹配项时检索该附加值。<br>未指定时元素只支持键匹配，不支持值检索。 |
 
 ## PrivacySearchResult
@@ -140,11 +140,11 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult()](#privacycomputationgetsearchresult)进行解密。 |
-| valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的附加值密文数组。这些密文包含与匹配元素相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
+| valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的附加值密文数组。这些密文包含与匹配项相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
 
 ## SearchResult
 
-定义解密后的最终搜索结果，指示是否找到匹配项以及与匹配元素关联的可选附加值。
+定义解密后的最终搜索结果，指示是否找到匹配项，以及该项关联的可选附加值。
 
 **起始版本**：26.0.1
 
@@ -155,7 +155,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | matchedResult | boolean | 否 | 否 | 指示是否在数据集中找到隐私目标。true表示找到匹配项；false表示未匹配。 |
-| attachedValues | Uint8Array[] | 否 | 是 | 与匹配元素关联的附加值。仅当使用PIR协议且找到匹配项时返回；否则为undefined。 |
+| attachedValues | Uint8Array[] | 否 | 是 | 与匹配项关联的附加值。仅当使用PIR协议且匹配成功时返回；否则为undefined。 |
 
 ## privacyComputation.genPrivacyTarget
 
@@ -163,7 +163,7 @@ genPrivacyTarget(targetElement: TargetElement, privacyProtocol: PrivacyProtocol)
 
 为给定元素生成隐私目标。隐私目标是搜索元素的加密表示，可用于隐私搜索而不泄露原始数据。使用Promise异步回调。
 
-生成隐私目标与解密搜索结果期间，发起端的应用身份必须满足[使用限制](#使用限制)。
+从生成隐私目标到解密搜索结果期间，发起端的设备、用户及应用身份需满足[使用限制](#使用限制)。
 
 <!--PR1><!--PR1End-->
 
@@ -178,7 +178,7 @@ genPrivacyTarget(targetElement: TargetElement, privacyProtocol: PrivacyProtocol)
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | targetElement | [TargetElement](#targetelement) | 是 | 要搜索的目标元素，包括原始数据与可选的哈希算法。 |
-| privacyProtocol | [PrivacyProtocol](#privacyprotocol) | 是 | 隐私协议配置，包括数据集大小与协议类型。 |
+| privacyProtocol | [PrivacyProtocol](#privacyprotocol) | 是 | 隐私协议配置，包括数据集大小与协议类型。后续调用privacySearch()和getSearchResult()时传入的隐私协议配置需与此处保持一致，否则可能导致隐私搜索或结果解密失败。 |
 
 **返回值**：
 
@@ -292,7 +292,7 @@ getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: Priva
 
 根据隐私搜索结果获取最终搜索结果。解密[privacySearch()](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
 
-解密时应使用生成隐私目标时的应用身份，具体要求参见[使用限制](#使用限制)。
+解密时应使用与生成隐私目标时相同的设备、用户及应用身份，具体要求参见[使用限制](#使用限制)。建议在生成隐私目标后尽快完成隐私搜索与结果解密，避免隐私目标或结果密文长时间保存或延迟使用。
 
 <!--PR1><!--PR1End-->
 

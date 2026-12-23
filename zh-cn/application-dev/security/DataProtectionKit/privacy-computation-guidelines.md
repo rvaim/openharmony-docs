@@ -19,21 +19,21 @@
 
 1. 发起端调用[genPrivacyTarget()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget)生成隐私目标（目标元素的加密表示）。
 2. 响应端调用[privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch)，根据隐私目标在数据集上执行隐私搜索，返回结果密文。
-3. 发起端调用[getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中及匹配项的附加值。
+3. 发起端调用[getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中；使用PIR协议且命中时，还可得到匹配项的附加值。
 
-本功能建议用于即时场景，不建议生成隐私目标和解密结果密文之间存在过长的时间间隔。具体的协议开发步骤，参见[使用PSI协议进行隐私集合求交](privacy-computation-psi.md)和[使用PIR协议进行隐私信息检索](privacy-computation-pir.md)。
+本功能面向即时场景，建议在同一次业务流程内完成上述三个步骤，不建议将隐私目标或结果密文长时间保存或延迟使用。具体的协议开发步骤，参见[使用PSI协议进行隐私集合求交](privacy-computation-psi.md)和[使用PIR协议进行隐私信息检索](privacy-computation-pir.md)。
 
 ## 使用限制
 
-使用隐私计算的软件实现时，系统优先使用发起端应用的appIdentifier作为密钥派生材料；仅当appIdentifier为空时，使用appId作为兜底材料。
+使用隐私计算功能时，系统优先使用发起端应用的appIdentifier作为密钥派生材料（以下简称派生材料）；仅当appIdentifier为空时，使用appId作为备用派生材料。
 
-从调用genPrivacyTarget()生成隐私目标，到调用getSearchResult()解密搜索结果，发起端必须保持为同一设备、同一用户下的同一应用实例，且实际使用的应用标识值必须保持不变。不支持以下场景：
+从调用genPrivacyTarget()生成隐私目标，到调用getSearchResult()解密搜索结果，发起端必须始终为同一设备、同一用户下的同一应用实例，且实际用于密钥派生的应用标识（appIdentifier或appId）必须保持不变。不支持以下场景：
 
-- 生成隐私目标时appIdentifier为空，使用appId派生密钥；解密搜索结果时appIdentifier变为非空，派生材料切换为appIdentifier。
+- 生成隐私目标时appIdentifier为空，系统使用appId派生密钥；解密搜索结果时appIdentifier变为非空，派生材料切换为appIdentifier。
 - 生成隐私目标时appIdentifier非空；解密搜索结果时appIdentifier变为空，派生材料切换为appId。
-- 生成隐私目标与解密搜索结果之间，实际使用的appIdentifier发生变化，或在appIdentifier持续为空的情况下appId发生变化。
+- 在生成隐私目标与解密搜索结果之间，实际用于密钥派生的appIdentifier发生变化；或appIdentifier持续为空时，实际用于密钥派生的appId发生变化。
 
-上述变化将导致无法恢复原密钥，不能保证搜索结果正确。发生变化后，应重新调用genPrivacyTarget()生成隐私目标，由响应端重新执行privacySearch()，再调用getSearchResult()获取结果，不应继续使用变化前生成的隐私目标及其搜索结果。appIdentifier持续非空且值不变时，仅appId发生变化不影响此项密钥派生。
+出现上述任一情况，将无法恢复原密钥，不能保证搜索结果正确。发生变化后，应重新调用genPrivacyTarget()生成隐私目标，由响应端重新执行privacySearch()，再调用getSearchResult()获取结果。不应继续使用变化前生成的隐私目标及其搜索结果。如果appIdentifier持续非空且保持不变，仅appId发生变化不影响密钥派生。
 
 ## 基本概念
 
