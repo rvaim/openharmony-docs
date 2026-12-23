@@ -106,12 +106,13 @@ ArkTS卡片提供卡片页面编辑能力，支持实现用户自定义卡片内
    ```
 
    - 半模态二级编辑页Ability的实现。
-   <!-- @[FormEditDemo_FormEditSecPageAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormEditDemo/entry/src/main/ets/entryformeditability/FormEditSecPageAbility.ets) --> 
+   <!-- @[FormEditDemo_FormEditSecPageAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormEditDemo/entry/src/main/ets/entryformeditability/FormEditSecPageAbility.ets) -->
    
    ``` TypeScript
    // entry/src/main/ets/entryformeditability/FormEditSecPageAbility.ets
    import { FormEditExtensionAbility } from '@kit.FormKit';
    import { UIExtensionContentSession, Want } from '@kit.AbilityKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { ExtensionEvent } from '../model/ExtensionEvent';
    
    const TAG: string = 'FormEditSecPageAbility';
@@ -143,8 +144,10 @@ ArkTS卡片提供卡片页面编辑能力，支持实现用户自定义卡片内
        try {
          session.loadContent('pages/FormEditSecPage', this.storage);
          console.info(TAG, 'loadContent second edit page success');
-       } catch (e) {
-         console.error(TAG, `FormEditSecPageAbility loadContent err, want: ${e?.message}`);
+       } catch (error) {
+         console.error(TAG,
+           `FormEditSecPageAbility loadContent error, code: ${(error as BusinessError).code}, message: ${(error as
+             BusinessError).message}`);
        }
      }
    
