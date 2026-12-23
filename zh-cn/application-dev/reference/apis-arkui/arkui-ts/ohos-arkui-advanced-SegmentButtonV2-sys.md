@@ -10,13 +10,13 @@
 
 > **说明：**
 >
-> - 该组件从API version 18开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> - 该组件从API version 18开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 当前页面仅包含本模块的系统接口，其他公开接口参见[SegmentButtonV2](ohos-arkui-advanced-SegmentButtonV2.md)。
 
 ## TabSegmentButtonV2
 
-TabSegmentButtonV2页签类分段按钮。
+TabSegmentButtonV2页签类分段按钮，适用于页签切换场景。
 
 **装饰器类型：** @ComponentV2
 
@@ -26,11 +26,11 @@ TabSegmentButtonV2页签类分段按钮。
 
 | 名称 | 类型 | 必填 | 装饰器类型 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| selectedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | @Param | 设置选中态的提亮压暗模式。设置后选中态背板和前景设计元素（图标/文本）做提亮或压暗，以提升通透材质背景下可读性。<br>仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级。<br>默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。<br>该成员只读，不支持更改。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
+| selectedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | @Param | 设置选中态的提亮压暗模式。设置后，选中态背板和前景设计元素（图标/文本/Symbol）会被提亮或压暗，以提升通透材质（半透明的系统背景材质）背景下的可读性。<br>该效果在高算力和中算力设备上生效，低算力设备上不生效。可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级，高算力和中算力设备分别对应[MaterialLevel](../arkts-apis-uimaterial.md#materiallevel)的EXQUISITE和GENTLE。<br>默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。<br>该成员只读，不支持更改。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
 
 ## CapsuleSegmentButtonV2
 
-CapsuleSegmentButtonV2胶囊类分段按钮。
+CapsuleSegmentButtonV2胶囊类分段按钮，适用于单选切换场景。
 
 **装饰器类型：** @ComponentV2
 
@@ -40,11 +40,11 @@ CapsuleSegmentButtonV2胶囊类分段按钮。
 
 | 名称 | 类型 | 必填 | 装饰器类型 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| selectedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | @Param | 设置选中态的提亮压暗模式。设置后选中态背板和前景设计元素（图标/文本）做提亮或压暗，以提升通透材质背景下可读性。<br>仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级。<br>默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。<br>该成员只读，不支持更改。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
+| selectedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | @Param | 设置选中态的提亮压暗模式。设置后，选中态背板和前景设计元素（图标/文本/Symbol）会被提亮或压暗，以提升通透材质（半透明的系统背景材质）背景下的可读性。<br>该效果在高算力和中算力设备上生效，低算力设备上不生效。可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级，高算力和中算力设备分别对应[MaterialLevel](../arkts-apis-uimaterial.md#materiallevel)的EXQUISITE和GENTLE。<br>默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。<br>该成员只读，不支持更改。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
 
 ## MultiCapsuleSegmentButtonV2
 
-MultiCapsuleSegmentButtonV2胶囊类多选分段按钮。
+MultiCapsuleSegmentButtonV2胶囊类多选分段按钮，适用于多选筛选场景。
 
 **装饰器类型：** @ComponentV2
 
@@ -54,4 +54,4 @@ MultiCapsuleSegmentButtonV2胶囊类多选分段按钮。
 
 | 名称 | 类型 | 必填 | 装饰器类型 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| selectedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | @Param | 设置选中态的提亮压暗模式。设置后选中态背板和前景设计元素（图标/文本）做提亮或压暗，以提升通透材质背景下可读性。<br>仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级。<br>默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。<br>该成员只读，不支持更改。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
+| selectedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | @Param | 设置选中态的提亮压暗模式。设置后，选中态背板和前景设计元素（图标/文本/Symbol）会被提亮或压暗，以提升通透材质（半透明的系统背景材质）背景下的可读性。<br>该效果在高算力和中算力设备上生效，低算力设备上不生效。可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级，高算力和中算力设备分别对应[MaterialLevel](../arkts-apis-uimaterial.md#materiallevel)的EXQUISITE和GENTLE。<br>默认值：VibrancyMode.DISABLED。当值未配置、undefined或无效时使用默认值。<br>该成员只读，不支持更改。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
