@@ -370,7 +370,7 @@ struct PickerPage {
 
 type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void
 
-宫格界面长按照片事件的回调。
+在宫格界面长按照片事件的回调。
 
 **起始版本：** 26.1.0
 
@@ -384,7 +384,7 @@ type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void
 
 | 参数名 | 类型                            | 必填 | 说明 |
 | ----- |-------------------------------| ----- |----------------------------------------------|
-| longPressedItemInfo    | [BaseItemInfo](#baseiteminfo) | 是    | 照片的基本信息。<br>**注意：**<br>返回信息只包含[BaseItemInfo](#baseiteminfo)中的URI。 |
+| longPressedItemInfo    | [BaseItemInfo](#baseiteminfo) | 是    | 照片的基本信息。<br>**注意：**<br>返回信息只包含[BaseItemInfo](#baseiteminfo)中的uri。 |
 
 ## ScrollStopAtEndCallback<sup>23+</sup>
 
