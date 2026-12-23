@@ -4212,7 +4212,7 @@ Unsubscribes from account information changes.
 
 | Name     | Type                              | Mandatory  | Description          |
 | -------- | -------------------------------- | ---- | ------------ |
-| type     | 'change'                         | Yes   | Event type to subscribe to. The value is **'change'**. An event will be reported when the account information changes.   |
+| type     | 'change'                         | Yes   | Event type to unsubscribe from. The value is **'change'**. An event will be reported when the account information changes.   |
 | callback | Callback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | No   | Callback to unregister. By default, no value is passed, which means to unregister all callbacks for the specified event.|
 
 **Example**
