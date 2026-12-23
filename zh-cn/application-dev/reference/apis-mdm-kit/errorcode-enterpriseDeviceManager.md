@@ -409,6 +409,24 @@ Cross-user configuration is not supported.
 
 检查传入的策略项是否支持跨用户设置。
 
+## 9200027 卸载设备管理应用失败
+
+**错误信息**
+
+Failed to uninstall the device management application.
+
+**错误描述**
+
+当设备管理应用卸载失败时，会产生此错误码。
+
+**可能原因**
+
+内部运行程序异常。
+
+**处理步骤**
+
+<!--RP8-->进行重试操作。<!--RP8End-->
+
 ## 9201001 管理证书失败
 
 **错误信息**
