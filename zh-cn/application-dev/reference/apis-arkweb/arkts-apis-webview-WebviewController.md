@@ -12652,7 +12652,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **错误码：**
@@ -12712,7 +12712,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: W
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时抛出17100011。 |
 | device | [WebDeviceIdentifier](./arkts-apis-webview-i.md#webdeviceidentifier) | 是 | 被撤销权限的设备标识。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
@@ -12780,7 +12780,7 @@ setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
 | policy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 是 | 防护策略。指定origin时可取ASK、BLOCK或DEFAULT；未指定origin（即设置全局策略）时仅可取ASK或BLOCK，取DEFAULT时按ASK处理。 |
-| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时设置全局策略，非法或超长时抛出17100011。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512个字符；未指定时设置全局策略，非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **错误码：**
@@ -12863,7 +12863,7 @@ getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?:
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时查询全局策略，非法或超长时抛出17100011。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512个字符；未指定时查询全局策略，非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **返回值：**
