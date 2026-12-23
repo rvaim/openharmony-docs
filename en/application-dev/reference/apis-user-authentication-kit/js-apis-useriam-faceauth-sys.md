@@ -6,6 +6,7 @@
 <!--Designer: @lichangting518-->
 <!--Tester: @jane_lz-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=78ca9bfbf077e423e885a33c492805bdeed496c2 translatedAt=2026-12-17T06:17:10.905Z pushedAt=2026-12-23T01:42:53.009Z nl=1 -->
 
 The **faceAuth** module is an important part of the OpenHarmony user identity and access management (UserIAM) and is used to manage face enrollment. This module provides core APIs for face authentication management, allowing developers to enroll and manage face information within the application.
 
@@ -13,6 +14,7 @@ This module applies to the following scenarios:
 - Applications that need to implement the face enrollment function.
 - Scenarios where the system-level identity authentication service needs to be integrated.
 - Applications that need to customize the face preview page.
+
 
 > **NOTE**
 >
@@ -59,7 +61,7 @@ import { faceAuth } from '@kit.UserAuthenticationKit';
 
 ## FaceAuthManager
 
-Provides APIs for facial authentication management. It provides management features during face enrollment, including setting the **SurfaceId** of the face preview page.
+Provides APIs for face authentication manager. It provides management features during face enrollment, including setting the **SurfaceId** of the face preview page.
 
 ### constructor
 
@@ -89,7 +91,7 @@ let faceAuthManager = new faceAuth.FaceAuthManager();
 
 setSurfaceId(surfaceId: string): void
 
-Sets the **SurfaceId** of the face preview page during face enrollment. This API must be used together with [addCredential](../apis-basic-services-kit/js-apis-osAccount-sys.md#addcredential8). Use the [getXComponentSurfaceId](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9) method to obtain the **SurfaceId** of the **XComponent** component to display the face preview page.
+Sets the surface ID of the face preview page during face enrollment. This API must be used together with [addCredential()](../apis-basic-services-kit/js-apis-osAccount-sys.md#addcredential8) to display the face preview through the surface ID of the **XComponent** component obtained by the [getXComponentSurfaceId()](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9) method.
 
 **System capability**: SystemCapability.UserIAM.UserAuth.FaceAuth
 
@@ -101,7 +103,7 @@ Sets the **SurfaceId** of the face preview page during face enrollment. This API
 
 | Name        | Type                              | Mandatory| Description                      |
 | -------------- | ---------------------------------- | ---- | -------------------------- |
-| surfaceId       | string     | Yes   | ID of the surface held by [XComponent](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md). This ID is used to display the face preview page during face enrollment.<br>**Note:** A valid **surfaceId** must be obtained through the [getXComponentSurfaceId](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9) method after **XComponent** initialization. An invalid **surfaceId** may cause the preview page to fail to display or the API call to fail. |
+| surfaceId       | string     | Yes   | ID of the [XComponent](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md) that holds the Surface. It is used to display the face preview during face enrollment.<br>**Note:** After the **XComponent** is initialized, obtain a valid surfaceId through the [getXComponentSurfaceId()](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9) method. If an invalid **surfaceId** is passed in, the preview may fail to display properly or the API call may fail. |
 
 **Error codes**
 
