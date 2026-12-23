@@ -86,7 +86,7 @@ Enumerates the camera statuses.
 
 ## FoldStatus<sup>12+</sup>
 
-Enumerates the fold states available for a fordable device.
+Enumerates the fold states available for a foldable device.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 

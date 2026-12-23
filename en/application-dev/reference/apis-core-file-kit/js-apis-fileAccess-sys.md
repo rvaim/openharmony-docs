@@ -446,7 +446,7 @@ Provides APIs for managing the device's root attribute information.
 
 listFile(filter?: Filter) : FileIterator
 
-Obtains a **FileIterator** object that lists the first-level files or directories matching the specified conditions from the device root directory. This API returns the result synchronously. [FileInfo](#fileinfo) is return by [next](#next). Currently, only built-in storage devices support the file filter.
+Obtains a **FileIterator** object that lists the first-level files or directories matching the specified conditions from the device root directory. This API returns the result synchronously. [FileInfo](#fileinfo) is returned by [next](#next). Currently, only built-in storage devices support the file filter.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -2328,7 +2328,7 @@ async function UnregisterObserver03() {
 }
 ```
 
-Example 4: Unregistger the device online/offline status.
+Example 4: Unregister the device online/offline status.
 
 ```ts
 import { BusinessError } from '@ohos.base';

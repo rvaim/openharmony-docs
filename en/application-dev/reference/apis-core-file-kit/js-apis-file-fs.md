@@ -3523,7 +3523,7 @@ You can configure the **recursion** parameter in **options** to recursively list
 
 | Type| Description|
 | ---- | ---- |
-| Promise&lt;string[]&gt; | Promise used to return the files names listed.|
+| Promise&lt;string[]&gt; | Promise used to return the file names listed.|
 
 **Error codes**
 
@@ -5118,7 +5118,7 @@ Creates a **Watcher** object to listen for file or directory changes such as cre
 
 | Name| Type| Mandatory| Description|
 | ---- | ---- | ---- | ---- |
-| path | string | Yes| Application sandbox path of the file or director.|
+| path | string | Yes| Application sandbox path of the file or directory.|
 | events | number | Yes| Events to observe. Multiple events can be separated by vertical bars (\|).<br>- **0x1: IN_ACCESS**: A file is accessed.<br>- **0x2: IN_MODIFY**: The file content is modified.<br>- **0x4: IN_ATTRIB**: The file metadata is modified.<br>- **0x8: IN_CLOSE_WRITE**: A file is opened, written with data, and then closed.<br>- **0x10: IN_CLOSE_NOWRITE**: A file or directory is opened and then closed without data written.<br>- **0x20: IN_OPEN**: A file or directory is opened.<br>- **0x40: IN_MOVED_FROM**: A file in the observed directory is moved.<br>- **0x80: IN_MOVED_TO**: A file is moved to the observed directory.<br>- **0x100: IN_CREATE**: A file or directory is created in the observed directory.<br>- **0x200: IN_DELETE**: A file or directory is deleted from the observed directory.<br>- **0x400: IN_DELETE_SELF**: The observed directory is deleted. After the directory is deleted, the listening stops.<br>- **0x800: IN_MOVE_SELF**: The observed file or directory is moved. After the file or directory is moved, the listening continues.<br>- **0xfff: IN_ALL_EVENTS**: All events.|
 | listener | [WatchEventListener](#watcheventlistener10) | Yes| Callback invoked when an observed event occurs. The callback will be invoked each time an observed event occurs.|
 
