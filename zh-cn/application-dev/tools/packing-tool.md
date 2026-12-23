@@ -3085,7 +3085,7 @@ Packing with multiple threads exception.
 
 **错误描述**
 
-开启native库压缩时，打包工具使用多线程压缩模块目录并写入HAP或HSP包，过程中发生异常。
+当native库压缩功能开启时，打包工具会多线程压缩native库目录，并将其打包为HAP或HSP。在上述压缩打包过程中，可能出现异常。
 
 **可能原因**
 
