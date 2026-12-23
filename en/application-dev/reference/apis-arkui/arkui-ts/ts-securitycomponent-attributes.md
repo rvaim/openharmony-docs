@@ -37,6 +37,8 @@ iconSize(value: Dimension): T
 
 Sets the size of the security control icon.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -58,6 +60,8 @@ Sets the size of the security control icon.
 layoutDirection(value: SecurityComponentLayoutDirection): T
 
 Sets the direction in which the icon and text are distributed on the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -81,6 +85,8 @@ position(value: Position): T
 
 Sets the absolute position, that is, the offset of the upper left corner of the security control relative to the upper left corner of the parent container.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -102,6 +108,8 @@ Sets the absolute position, that is, the offset of the upper left corner of the 
 markAnchor(value: Position): T
 
 Sets the anchor of the security control during position locating, with the upper left corner of the control as the reference point for offsetting.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -125,6 +133,8 @@ offset(value: Position | Edges | LocalizedEdges): T
 
 Sets the coordinate offset of the security control relative to its own layout position.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -146,6 +156,8 @@ Sets the coordinate offset of the security control relative to its own layout po
 fontSize(value: Dimension): T
 
 Sets the size of the security control text.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -169,6 +181,8 @@ fontStyle(value: FontStyle): T
 
 Sets the style of the text on the security control.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -190,6 +204,8 @@ Sets the style of the text on the security control.
 fontWeight(value: number | FontWeight | string | Resource): T
 
 Sets the font weight of the security control text.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -213,6 +229,8 @@ fontFamily(value: string | Resource): T
 
 Sets the font of the security control text.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -234,6 +252,8 @@ Sets the font of the security control text.
 fontColor(value: ResourceColor): T
 
 Sets the color of the text on the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -257,6 +277,8 @@ iconColor(value: ResourceColor): T
 
 Sets the color of the security control icon.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -278,6 +300,8 @@ Sets the color of the security control icon.
 backgroundColor(value: ResourceColor): T
 
 Sets the background color of the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -301,6 +325,8 @@ borderStyle(value: BorderStyle): T
 
 Sets the style of the security control border.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -323,6 +349,8 @@ borderWidth(value: Dimension): T
 
 Sets the border width of the security control.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -344,6 +372,8 @@ Sets the border width of the security control.
 borderColor(value: ResourceColor): T
 
 Sets the border color of the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -369,6 +399,8 @@ Sets the border corner radius of the security control.
 
 The effect of borderRadius is affected by ButtonType. When the button type is Capsule or Circle, the borderRadius setting does not take effect, and the button corner radius is automatically determined by the button type. When the button type is Normal or ROUNDED_RECTANGLE, the borderRadius setting takes effect. For details, see [ButtonType](#buttontype).
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -393,6 +425,8 @@ Sets the border corner radius of the security control. The radius of each of the
 
 The effect of borderRadius is affected by ButtonType. When the button type is Capsule or Circle, the borderRadius setting does not take effect, and the button corner radius is automatically determined by the button type. When the button type is Normal or ROUNDED_RECTANGLE, the borderRadius setting takes effect. For details, see [ButtonType](#buttontype).
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -414,6 +448,8 @@ The effect of borderRadius is affected by ButtonType. When the button type is Ca
 padding(value: Padding | Dimension): T
 
 Sets the padding of the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -437,6 +473,8 @@ align(alignType: Alignment): T
 
 Sets the alignment of the icon and text of the security control.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -458,6 +496,8 @@ Sets the alignment of the icon and text of the security control.
 textIconSpace(value: Dimension): T
 
 Sets the spacing between the icon and text in a security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -481,6 +521,8 @@ width(value: Length): T
 
 Sets the width of the security control. If this attribute is not set, the width is adapted based on the element content. When used together with adaptive font size attributes, the width setting affects whether the text can be fully displayed.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -502,6 +544,8 @@ Sets the width of the security control. If this attribute is not set, the width 
 height(value: Length): T
 
 Sets the height of the security control. If this attribute is not set, the height is adapted based on the element content. When used together with adaptive font size attributes, the height setting affects whether the text can be fully displayed.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -525,6 +569,8 @@ size(value: SizeOptions): T
 
 Sets the width and height. If they are not set, the width and height are adapted based on the element content. The size method is used to set the width and height at the same time. To set the width or height separately, use the [width](#width11) or [height](#height11) method.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -546,6 +592,8 @@ Sets the width and height. If they are not set, the width and height are adapted
 constraintSize(value: ConstraintSizeOptions): T
 
 Sets the constraint size to limit the size range during component layout.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -569,6 +617,8 @@ alignRules(alignRule: AlignRuleOption): T
 
 Sets the alignment rules of a child component in a relative container. This attribute takes effect only when the parent container is [RelativeContainer](ts-container-relativecontainer.md).
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -590,6 +640,8 @@ Sets the alignment rules of a child component in a relative container. This attr
 alignRules(alignRule: LocalizedAlignRuleOptions): T
 
 Sets the alignment rules of a child component in a relative container. This method takes effect only when the parent container is [RelativeContainer](ts-container-relativecontainer.md). Horizontally, this method uses start and end to replace left and right in [alignRules](#alignrules15), so that the layout can be mirrored in RTL mode. It is recommended to use this method preferentially.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -613,6 +665,8 @@ id(id: string): T
 
 Unique identifier of the component. The uniqueness is guaranteed by the user.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -634,6 +688,8 @@ Unique identifier of the component. The uniqueness is guaranteed by the user.
 chainMode(direction: Axis, style: ChainStyle): T
 
 Sets the parameters (including the direction and style of the chain) of the chain layout formed with this component as the chain head. This attribute takes effect only when the parent container is [RelativeContainer](ts-container-relativecontainer.md).
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -660,6 +716,8 @@ Sets the minimum font scale-down factor for the text. After this API is called, 
 
 It can be used together with [maxFontScale](#maxfontscale18). minFontScale controls the lower limit of the scale-down factor, and maxFontScale controls the upper limit of the scale-up factor. The two can be set independently or simultaneously to precisely control the font scaling range.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -683,6 +741,8 @@ maxFontScale(scale: number | Resource): T
 Sets the maximum font scale factor for text. After this API is called, when the system font scaling enlarges the text, the text scale factor will not exceed the set maximum scale factor.
 
 It can be used together with [minFontScale](#minfontscale18). maxFontScale controls the upper limit of the scale factor, and minFontScale controls the lower limit of the scale factor. They can be set independently or simultaneously to precisely control the font scaling range.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -711,6 +771,8 @@ Sets the minimum font size for the text.
 - When adaptive font size takes effect, the fontSize setting does not take effect.
 - When the text of a security control is not fully displayed, tapping it does not grant authorization. The minFontSize setting affects whether the text can be fully displayed, which in turn affects the authorization behavior of the security control.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -737,6 +799,8 @@ Sets the maximum font size for the text.
 - When adaptive font size takes effect, the configured fontSize does not take effect.
 - When the security control text is not fully displayed, tapping does not grant authorization. The setting of maxFontSize affects whether the text can be fully displayed, which in turn affects the authorization behavior of the security control.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -758,6 +822,8 @@ Sets the maximum font size for the text.
 maxLines(line: number | Resource): T
 
 Sets the maximum number of lines for the text. By default, the text wraps automatically. After this attribute is specified, the maximum number of displayed lines of the text does not exceed the specified value. It can be used independently to limit the number of text lines, or together with [minFontSize](#minfontsize18), [maxFontSize](#maxfontsize18), and [heightAdaptivePolicy](#heightadaptivepolicy18). When used together with the adaptive font size attributes, if the security control text is not fully displayed, a tap does not grant authorization. The setting of maxLines affects whether the text can be fully displayed, which in turn affects the authorization behavior of the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -793,6 +859,8 @@ When the security control text is not fully displayed, tapping does not grant au
 
 For details about the effect, see [Example](#example-3).
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -815,6 +883,8 @@ enabled(respond: boolean): T
 
 Sets whether the security control is interactive.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -836,6 +906,8 @@ Sets whether the security control is interactive.
 focusBox(style: FocusBoxStyle): T
 
 Sets the system focus box style of the security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -989,6 +1061,8 @@ This attribute is used to provide an accessibility description for the control. 
 ## SecurityComponentLayoutDirection
 
 Enumerates the layout direction of the icon and text on a security control.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1469,7 +1543,7 @@ struct Index {
             Column() {
               Column({ space: 10 }) {
                 Row() {
-                  Text(`Maxlines is insufficient \n the text is truncated`)
+                  Text(`maxLines is insufficient \n the text is truncated`)
                 }.width('90%')
 
                 // If the current layout cannot fully display the text, reduce fontSize first. If the text still cannot be fully displayed after the reduction, the text is truncated because height can display only one line.
