@@ -674,7 +674,7 @@ createMediaSourceWithFd(fdSrc: AVFileDescriptor): MediaSource | undefined
 import { common } from '@kit.AbilityKit';
 
 async test() {
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  let context = this.getUIContext().getHostContext() as common.UIAbilityContext; // 请在组件内获取context
   let fdSrc = await context.resourceManager.getRawFd('xxx.mp4');
   let mediaSource : media.MediaSource | undefined = media.createMediaSourceWithFd(fdSrc);
 }
@@ -713,7 +713,7 @@ import { common } from '@kit.AbilityKit';
 import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
 
 async test() {
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  let context = this.getUIContext().getHostContext() as common.UIAbilityContext; // 请在组件内获取context
   let fileDescriptor = await context.resourceManager.getRawFd('xxx.mp4');
   let file = fs.openSync("xxx.mp4");
   let dataSrc: media.AVDataSrcDescriptor = {
