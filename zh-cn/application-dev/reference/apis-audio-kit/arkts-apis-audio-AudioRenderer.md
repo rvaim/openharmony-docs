@@ -1968,7 +1968,7 @@ on(type: 'markReach', frame: number, callback: Callback&lt;number&gt;): void
 
 ```ts
 audioRenderer.on('markReach', 1000, (position: number) => {
-  console.info(`markReach on triggered, position: ${position}`);
+  console.info(`markReach callback triggered, position: ${position}`);
 });
 ```
 
@@ -2026,7 +2026,7 @@ on(type: 'periodReach', frame: number, callback: Callback&lt;number&gt;): void
 
 ```ts
 audioRenderer.on('periodReach', 1000, (position: number) => {
-  console.info(`periodReach on triggered, position: ${position}`);
+  console.info(`periodReach callback triggered, position: ${position}`);
 });
 ```
 
