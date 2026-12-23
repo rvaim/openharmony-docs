@@ -6,7 +6,7 @@
 <!--Designer: @lichangting518-->
 <!--Tester: @jane_lz-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=205e81949ee5802cd4e2aaf12eb529f52f065a5e translatedAt=2026-10-19T10:23:13.869Z pushedAt=2026-10-19T11:36:36.144Z nl=1 -->
+<!-- md-trans-meta sourceCommit=78ca9bfbf077e423e885a33c492805bdeed496c2 translatedAt=2026-12-17T06:20:45.424Z pushedAt=2026-12-23T01:42:53.017Z nl=1 -->
 
 The **userAccessCtrl** module is a core component of the OpenHarmony user identity and access management (UserIAM) system. It is dedicated to the verification and management of authentication tokens. This module provides APIs for verifying authentication tokens (**AuthToken**). It can parse and verify user authentication results and return detailed authentication information.
 
@@ -26,11 +26,12 @@ This module applies to the following scenarios:
 
 ### Key Enums
 
-- [AuthTokenType](#authtokentype): Enumerates the authentication token types, including local authentication, reuse authentication, and collaborative authentication.
+- **[AuthTokenType](#authtokentype)**: Enumerates the authentication token types, including local authentication, reuse authentication, collaborative authentication, and scheduled authentication.
 
 ### Key Functions
 
-- [verifyAuthToken](#useraccessctrlverifyauthtoken): Verifies the authentication token and returns the parsed authentication information. This is the core verification function of the **UserAccessCtrl** module.
+- **[verifyAuthToken()](#useraccessctrlverifyauthtoken)**: Verifies the authentication token and returns the parsed authentication information. This is the core verification function of the **userAccessCtrl** module.
+- **[redeemScheduledAuthToken()](#useraccessctrlredeemscheduledauthtoken)**: Exchanges a scheduled authentication token to obtain a real-time authentication token.
 
 ### Key APIs
 
@@ -79,6 +80,7 @@ Enumerates the authentication token types. They are used to identify the source 
 | TOKEN_TYPE_LOCAL_AUTH    | 0    | Local authentication token. It is an authentication token issued based on the local authentication result, indicating that the user has been authenticated on the local device.|
 | TOKEN_TYPE_LOCAL_RESIGN  | 1    | Local resigning token. It is an authentication token signed based on the reused authentication result, indicating that the current authentication result is reused from a previous authentication result.|
 | TOKEN_TYPE_COAUTH        | 2    | Collaborative authentication token. It is an authentication token issued based on multiple device collaboration authentication results, indicating that the user has completed authentication through multi-device collaboration.|
+| TOKEN_TYPE_SCHEDULED_AUTH | 3   | Scheduled authentication token. It can be exchanged for a real-time authentication token within the declared exchange schedule window.<br>**Since:** 26.1.0<br>**Model restriction:** This API can be used only in the stage model. |
 
 ## AuthToken
 
@@ -99,6 +101,7 @@ Defines the authentication token data. It indicates the parsed **AuthToken** dat
 | secureUid | bigint    | No | Yes | Secure user ID. It indicates the security ID of a user, which is used internally by the system and returned only in specific authentication scenarios.|
 | enrolledId | bigint   | No | Yes | Credential enrollment ID. It indicates the original value of **credentialDigest** in **enrolledState**, which reflects the credential change.|
 | credentialId | bigint | No | Yes | Credential ID. It indicates the ID of the credential that is successfully matched in the current authentication. It is used to associate with the specific authentication credential.|
+| schedules | [userAuth.TokenRedemptionSchedule](js-apis-useriam-userauth-sys.md#tokenredemptionschedule)[] | No  | Yes  | Redemption schedule declared by the scheduled authentication token.<br>**Since:** 26.1.0<br>**Model restriction:** This API can be used only in the stage model.|
 
 
 ## userAccessCtrl.verifyAuthToken
@@ -134,12 +137,14 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                               |
 | -------- | --------------------------------------- |
-| 201      | Permission denied.        |
-| 202      | Permission denied. Called by non-system application. |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.    |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.    |
 | 12500002 | General operation error.                |
+| 12500008 | The parameter is out of range.          |
 | 12500015 | AuthToken integrity check failed.     |
 | 12500016 | AuthToken has expired.                |
+| 12500019 | The credential bound to the token is deleted. |
 
 **Example**
 
@@ -207,5 +212,84 @@ try {
 } catch (error) {
   const err: BusinessError = error as BusinessError;
   console.error(`Failed to auth. Code: ${err?.code}, message: ${err?.message}`);
+}
+```
+
+## userAccessCtrl.redeemScheduledAuthToken
+
+redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array): Promise&lt;Uint8Array>
+
+Exchanges a scheduled authentication token to obtain a real-time authentication token. This API uses a promise to return the result.
+
+The exchange succeeds only when the integrity check on the scheduled authentication token passes, the current time is within the redemption window, and the credential bound to the token is still valid.
+
+The validity period of the authentication token obtained through the exchange is determined by the system policy and does not exceed schedule.validEndTime of the scheduled authentication token. This API can be called multiple times within a redemption window. The token returned by each exchange has a different issue time and takes effect independently.
+
+The token obtained through the exchange can be verified by [verifyAuthToken()](#useraccessctrlverifyauthtoken).
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**Required permissions**: ohos.permission.USE_USER_ACCESS_MANAGER
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| challenge | Uint8Array | Yes | Challenge value bound to the token obtained through the exchange. The value cannot be empty and contains a maximum of 32 bytes. |
+| scheduledAuthToken | Uint8Array | Yes | Scheduled authentication token to be exchanged. The value contains a maximum of 1024 bytes and is returned after the user is authenticated. The token contains the credentials information for user authentication, which is used for subsequent security operation verification. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Promise&lt;Uint8Array> | Promise used to return the authentication token obtained through the exchange. The token can be passed in to [verifyAuthToken()](#useraccessctrlverifyauthtoken) to perform verification. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 12500002 | General operation error. |
+| 12500008 | The parameter is out of range. |
+| 12500015 | AuthToken integrity check failed. |
+| 12500016 | AuthToken has expired. |
+| 12500018 | Current time is not within any schedule window. |
+| 12500019 | The credential bound to the token is deleted. |
+| 12500020 | The caller of the redemption is different from the caller that performed the token authentication. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAccessCtrl } from '@kit.UserAuthenticationKit';
+
+// The challenge is generated by the service to prevent replay attacks. scheduledAuthToken is the scheduled authentication token returned after the authentication passes (tokenType is TOKEN_TYPE_SCHEDULED_AUTH).
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  const challenge: Uint8Array = rand?.generateRandomSync(len)?.data;
+  const scheduledAuthToken: Uint8Array = new Uint8Array(1024);
+
+  userAccessCtrl.redeemScheduledAuthToken(challenge, scheduledAuthToken)
+    .then((authToken: Uint8Array) => {
+      console.info('redeem scheduled auth token successfully.');
+      // The real-time authentication token obtained through exchange can be verified by verifyAuthToken.
+    })
+    .catch((error: BusinessError) => {
+      console.error(`Failed to redeem scheduled auth token. Code: ${error.code}, message: ${error.message}`);
+    });
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to redeem scheduled auth token. Code: ${err.code}, message: ${err.message}`);
 }
 ```
