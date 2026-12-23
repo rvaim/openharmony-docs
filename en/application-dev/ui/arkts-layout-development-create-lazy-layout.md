@@ -1,4 +1,4 @@
-# Creating Lazy Layouts (LazyDynamicLayout)
+# Creating Lazy Layouts (LazyColumnLayout/LazyVGridLayout/LazyVWaterFlowLayout)
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
