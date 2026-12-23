@@ -11999,7 +11999,6 @@ static setDataDirectorySuffix(suffix: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ------------------------------------------------------------ |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. The suffix only supports letters and digits with length 1 to 128. |
 | 17100025 | Engine already initialized. The suffix must be set before the web engine is initialized. |
 | 17100026 | Data directory suffix has already been set. Only one suffix can be set per process. |
 
