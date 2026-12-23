@@ -208,4 +208,4 @@ java -jar app_check_tool.jar --input ./test.app --out-path ./test --stat-suffix 
 | -------- | ------ | ------------------------------------------------------------------- |
 | file     | String | 文件路径。                                                          |
 | size     | int    | 文件的大小，单位为Byte。                                                        |
-| compress | String | 是否是压缩文件（仅so类型文件展示）。<br>"true"：是压缩文件。<br>"false"：不是压缩文件。 |
+| compress | String | 是否是压缩文件（仅so类型文件展示）。<br>true：是压缩文件。<br>false：不是压缩文件。 |

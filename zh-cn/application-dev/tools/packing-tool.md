@@ -3085,17 +3085,17 @@ Packing with multiple threads exception.
 
 **错误描述**
 
-开启native库压缩（`compressNativeLibs`为`true`）时，打包工具使用多线程压缩并写入模块目录，过程中发生异常。
+开启native库压缩（[compressNativeLibs()](../quick-start/module-configuration-file.md#配置文件标签)为true）时，打包工具使用多线程压缩模块目录并写入HAP或HSP包，过程中发生异常。
 
 **可能原因**
 
-1. 多线程压缩或写入条目时，工作线程抛出异常（`ExecutionException`），例如读取、压缩文件失败。
-2. 打包线程被中断（`InterruptedException`）。
+1. 多线程压缩或写入条目时，工作线程抛出ExecutionException，例如读取、压缩文件失败。
+2. 打包线程被中断，抛出InterruptedException。
 
 **处理步骤**
 
 1. 根据日志中“Error Message:”后的`Pack dir exist Exception (InterruptedException | ExecutionException): <异常信息>`定位异常类型和失败文件。
-2. 检查待打包目录（尤其是`libs`目录下的so文件）是否可读、被占用或权限异常，并检查输出目录写权限和磁盘空间。
+2. 检查待打包目录（尤其是libs目录下的so文件）是否可读、被占用或权限异常，并检查输出目录写权限和磁盘空间。
 3. 清理构建产物后重试；若仍失败，保留完整日志进一步定位。
 
 ### 10018006 fastApp模式重打包HSP异常
@@ -3110,7 +3110,7 @@ fastApp模式下重新打包HSP失败。
 **可能原因**
 
 1. 打开或创建输出HSP压缩包失败（输出目录无写权限、磁盘空间不足、目标文件被占用等）。
-2. 向压缩包中添加`pack.info`或解压后的HSP条目失败。
+2. 向压缩包中添加pack.info或解压后的HSP条目失败。
 3. 创建临时解压目录失败（临时目录无权限或可用空间不足）。
 4. 多线程复制或压缩源HSP条目时工作线程异常或被中断。
 
