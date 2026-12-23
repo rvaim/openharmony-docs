@@ -88,7 +88,7 @@ getLocationPolicy(admin: Want): LocationPolicy
 
 查询位置服务管理策略。可在企业设备管理应用中检查当前设备的位置服务策略状态，用于策略合规性验证或策略调整前的状态确认。适用于确认当前策略配置、设备管理应用启动时读取策略状态、排查位置服务问题时检查策略等场景。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[locationManager.getLocationPolicy](#locationmanagergetlocationpolicy-1)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[locationManager.getLocationPolicy()](#locationmanagergetlocationpolicy-1)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_LOCATION
 

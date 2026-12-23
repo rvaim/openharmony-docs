@@ -208,9 +208,9 @@ addOutgoingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: 
 
 以下情况下，通过本接口添加通话呼出的允许或禁用名单，会报策略冲突：
 
-1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口添加通话呼出的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
-2. 已经通过本接口设置了通话呼出的禁用名单，再通过本接口添加通话呼出允许名单，返回9200010错误码。通过[removeOutgoingCallPolicyNumbers](#telephonymanagerremoveoutgoingcallpolicynumbers)接口将之前设置的通话呼出禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了通话呼出的允许名单，再通过本接口添加通话呼出禁用名单，返回9200010错误码。通过[removeOutgoingCallPolicyNumbers](#telephonymanagerremoveoutgoingcallpolicynumbers)接口将之前设置的通话呼出允许名单移除后，可解除冲突。
+1. 已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口添加通话呼出的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
+2. 已经通过本接口设置了通话呼出的禁用名单，再通过本接口添加通话呼出允许名单，返回9200010错误码。通过[removeOutgoingCallPolicyNumbers()](#telephonymanagerremoveoutgoingcallpolicynumbers)接口将之前设置的通话呼出禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了通话呼出的允许名单，再通过本接口添加通话呼出禁用名单，返回9200010错误码。通过[removeOutgoingCallPolicyNumbers()](#telephonymanagerremoveoutgoingcallpolicynumbers)接口将之前设置的通话呼出允许名单移除后，可解除冲突。
 
 
 > **说明：**
@@ -282,7 +282,7 @@ removeOutgoingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, number
 
 以下情况下，通过本接口移除通话呼出的允许或禁用名单，会报策略冲突：
 
-已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口移除通话呼出的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
+已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口移除通话呼出的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
 
 
 > **说明：**
@@ -352,7 +352,7 @@ getOutgoingCallPolicyNumbers(admin: Want, policy: adminManager.Policy): Array\<s
 
 获取通话呼出的允许或禁用名单。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[telephonyManager.getOutgoingCallPolicyNumbers](#telephonymanagergetoutgoingcallpolicynumbers-1)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[telephonyManager.getOutgoingCallPolicyNumbers()](#telephonymanagergetoutgoingcallpolicynumbers-1)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
 
@@ -474,9 +474,9 @@ addIncomingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, numbers: 
 
 以下情况下，通过本接口添加通话呼入的允许或禁用名单，会报策略冲突：
 
-1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口添加通话呼入的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
-2. 已经通过本接口设置了通话呼入的禁用名单，再通过本接口添加通话呼入允许名单，返回9200010错误码。通过[removeIncomingCallPolicyNumbers](#telephonymanagerremoveincomingcallpolicynumbers)接口将之前设置的通话呼入禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了通话呼入的允许名单，再通过本接口添加通话呼入禁用名单，返回9200010错误码。通过[removeIncomingCallPolicyNumbers](#telephonymanagerremoveincomingcallpolicynumbers)接口将之前设置的通话呼入允许名单移除后，可解除冲突。
+1. 已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口添加通话呼入的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
+2. 已经通过本接口设置了通话呼入的禁用名单，再通过本接口添加通话呼入允许名单，返回9200010错误码。通过[removeIncomingCallPolicyNumbers()](#telephonymanagerremoveincomingcallpolicynumbers)接口将之前设置的通话呼入禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了通话呼入的允许名单，再通过本接口添加通话呼入禁用名单，返回9200010错误码。通过[removeIncomingCallPolicyNumbers()](#telephonymanagerremoveincomingcallpolicynumbers)接口将之前设置的通话呼入允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -547,7 +547,7 @@ removeIncomingCallPolicyNumbers(admin: Want, policy: adminManager.Policy, number
 
 以下情况下，通过本接口移除通话呼入的允许或禁用名单，会报策略冲突：
 
-1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口移除通话呼入的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
+1. 已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了设备通话能力，再通过本接口移除通话呼入的禁用或允许名单，返回203错误码。通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用设备通话能力后，可解除冲突。
 
 
 > **说明：**
@@ -617,7 +617,7 @@ getIncomingCallPolicyNumbers(admin: Want, policy: adminManager.Policy): Array\<s
 
 获取通话呼入的允许或禁用名单。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[telephonyManager.getIncomingCallPolicyNumbers](#telephonymanagergetincomingcallpolicynumbers-1)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[telephonyManager.getIncomingCallPolicyNumbers()](#telephonymanagergetincomingcallpolicynumbers-1)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_TELEPHONY
 
@@ -1159,9 +1159,9 @@ addSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>): v
 
 以下情况下，通过本接口添加短信发送的允许或禁用名单，会报策略冲突：
 
-1. 已经通过 [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
-2. 已经通过本接口设置了短信发送的禁用名单，再通过本接口添加短信发送允许名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了短信发送的允许名单，再通过本接口添加短信发送禁用名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送允许名单移除后，可解除冲突。
+1. 已经通过 [setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+2. 已经通过本接口设置了短信发送的禁用名单，再通过本接口添加短信发送允许名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers()](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信发送的允许名单，再通过本接口添加短信发送禁用名单，返回9200010错误码。通过[removeSendSmsPolicyNumbers()](#telephonymanagerremovesendsmspolicynumbers)接口将之前设置的短信发送允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -1228,7 +1228,7 @@ removeSendSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 
 以下情况下，通过本接口移除短信发送的允许或禁用名单，会报策略冲突：
 
-已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短信发送的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
 
 > **说明：**
 >
@@ -1348,9 +1348,9 @@ addReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<string>)
 
 以下情况下，通过本接口添加短信接收的允许或禁用名单，会报策略冲突：
 
-1. 已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
-2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
-3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
+1. 已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口添加短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+2. 已经通过本接口设置了短信接收的禁用名单，再通过本接口添加短信接收允许名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers()](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收禁用名单移除后，可解除冲突。
+3. 已经通过本接口设置了短信接收的允许名单，再通过本接口添加短信接收禁用名单，返回9200010错误码。通过[removeReceiveSmsPolicyNumbers()](#telephonymanagerremovereceivesmspolicynumbers)接口将之前设置的短信接收允许名单移除后，可解除冲突。
 
 > **说明：**
 >
@@ -1417,7 +1417,7 @@ removeReceiveSmsPolicyNumbers(policy: adminManager.Policy, numbers: Array\<strin
 
 以下情况下，通过本接口移除短信接收的允许或禁用名单，会报策略冲突：
 
-已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
+已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口同时禁用设备短信和彩信能力，再通过本接口移除短信接收的禁用或允许名单，返回203错误码。解除禁用设备短信或彩信能力后，可解除冲突。
 
 > **说明：**
 >
