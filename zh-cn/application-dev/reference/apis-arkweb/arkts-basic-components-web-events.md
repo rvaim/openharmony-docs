@@ -2056,7 +2056,9 @@ struct Index {
 
 onPermissionRequest(callback: Callback\<OnPermissionRequestEvent\>)
 
-通知收到获取权限请求，需配置"ohos.permission.CAMERA"、"ohos.permission.MICROPHONE"权限。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+通知收到获取权限请求。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+
+**需要权限：** ohos.permission.CAMERA 和 ohos.permission.MICROPHONE
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -5461,7 +5463,7 @@ onCameraCaptureStateChange(callback: OnCameraCaptureStateChangeCallback)
 
 通知应用当前网页的摄像头状态，摄像头有三个状态：无状态、捕获中、暂停中。使用callback异步回调。
 
-可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启，暂停，停止摄像头功能。示例使用场景详见[startCamera](arkts-apis-webview-WebviewController.md#startcamera12)。
+可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启、暂停、停止摄像头功能。示例使用场景详见[startCamera](arkts-apis-webview-WebviewController.md#startcamera12)。
 
 > **说明：**
 >
@@ -5641,6 +5643,10 @@ onMicrophoneCaptureStateChange(callback: OnMicrophoneCaptureStateChangeCallback)
     aboutToAppear(): void {
       let context: Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
       atManager.requestPermissionsFromUser(context, ['ohos.permission.MICROPHONE'], (err: BusinessError, data: PermissionRequestResult) => {
+        if (err) {
+          console.error(`requestPermissionsFromUser failed, Code: ${err.code}, Message: ${err.message}`);
+          return;
+        }
         console.info('data:' + JSON.stringify(data));
         console.info('data permissions:' + data.permissions);
         console.info('data authResults:' + data.authResults);

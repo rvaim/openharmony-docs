@@ -522,8 +522,7 @@ mediaPlayGestureAccess(access: boolean)
   <body>
   <h1>视频播放</h1>
   <video id="testVideo" controls autoplay>
-      // 需要在video标签中配置autoplay属性，允许视频自动播放
-      // 在resources的rawfile目录放置任意一个mp4媒体文件，并将其命名为example.mp4
+      <!-- 需要在video标签中配置autoplay属性，允许视频自动播放；在resources的rawfile目录放置任意一个mp4媒体文件，并将其命名为example.mp4 -->
       <source src="example.mp4" type="video/mp4">
   </video>
   </body>
@@ -4776,12 +4775,15 @@ keyboardAppearance(mode: WebKeyboardAppearanceMode)
 
 enableFullscreenVideoOverlay(enabled: boolean)
 
-设置 Web 组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
+设置Web组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
 
 > **说明：**
 >
 > - 当前只支持H264、H265解码格式的视频。
+>
 > - 只有视频元素发出的全屏请求才会响应。
+>
+> - 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
 
 **起始版本：** 26.0.0
 
@@ -4789,13 +4791,11 @@ enableFullscreenVideoOverlay(enabled: boolean)
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**设备行为差异：** 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
-
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明                         |
 | ------ | -------- | ---- | -------------------------------- |
-| enabled | boolean  | 是   | 设置 Web 组件是否开启覆盖式全屏播放功能。<br>true 表示开启该功能。<br>false 表示不开启。<br>传入 undefined 或 null 时为 false。 |
+| enabled | boolean  | 是   | 设置Web组件是否开启覆盖式全屏播放功能。<br>true 表示开启该功能。<br>false 表示不开启。<br>传入 undefined 或 null 时为 false。 |
 
 **示例：**
 

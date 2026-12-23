@@ -21,13 +21,15 @@ Web组件引用第三方H5页面加载的视频，当单击视频全屏时，视
 
 | 图1 退出全屏模式 | 图2 非沉浸式全屏模式 | 图3 沉浸式全屏模式 |
 | :--------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
-| ![web_fullscreen1](figures/web_fullscreen1.png)| ![web_fullscreen2](figures/web_fullscreen2.png) | ![web_fullscreen3](figures/web_fullscreen3.png) |
+| ![web-fullscreen1](figures/web-fullscreen1.png)| ![web-fullscreen2](figures/web-fullscreen2.png) | ![web-fullscreen3](figures/web-fullscreen3.png) |
 
-Web组件可通过[onFullScreenEnter](../reference/apis-arkweb/arkts-basic-components-web-events.md#onfullscreenenter9)和[onFullScreenExit](../reference/apis-arkweb/arkts-basic-components-web-events.md#onfullscreenexit9)回调监听全屏按键的单击事件。其中，onFullScreenEnter表示Web组件进入全屏模式，onFullScreenExit表示Web组件退出全屏模式。在这两个监听事件中，可根据具体业务场景调整某些全局变量，例如组件的显隐状态、组件的margin属性等，以实现退出和进入沉浸式全屏模式的界面效果，如图1和图3所示。
+Web组件可通过[onFullScreenEnter](../reference/apis-arkweb/arkts-basic-components-web-events.md#onfullscreenenter9)和[onFullScreenExit](../reference/apis-arkweb/arkts-basic-components-web-events.md#onfullscreenexit9)回调监听全屏按钮的单击事件。其中，onFullScreenEnter表示Web组件进入全屏模式，onFullScreenExit表示Web组件退出全屏模式。在这两个监听事件中，可根据具体业务场景调整某些全局变量，例如组件的显隐状态、组件的margin属性等，以实现退出和进入沉浸式全屏模式的界面效果，如图1和图3所示。
 
 可见性[visibility](../reference/apis-arkui/arkui-ts/ts-universal-attributes-visibility.md#visibility)是ArkUI提供的组件通用属性。开发者可通过设置组件属性visibility的不同值，控制组件的显隐状态。
 
-<!-- @[web_full_screen](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebPictureInPicture/entry1/src/main/ets/pages/Index.ets) --> 
+**示例：**
+
+<!-- @[web_full_screen](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebPictureInPicture/entry1/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 import { webview } from '@kit.ArkWeb';
@@ -36,20 +38,19 @@ import { webview } from '@kit.ArkWeb';
 @Component
 struct ShortWebPage {
   controller: webview.WebviewController = new webview.WebviewController();
-  CONSTANT_HEIGHT = 100;
-  @State marginTop: number = this.CONSTANT_HEIGHT;
+  @State marginTop: number = 100;
   @State isVisible: boolean = true; // 自定义标志位isVisible，来控制是否需要显示组件
 
   build() {
     Column() {
       Text('TextTextTextText')
         .width('100%')
-        .height(this.CONSTANT_HEIGHT)
+        .height(this.marginTop)
         .backgroundColor('#e1dede')
         .visibility(this.isVisible ? Visibility.Visible :
           Visibility.None) // 当isVisible标志位为true的时候，组件状态为可见，否则组件状态为不可见，不参与布局、不进行占位
       Web({
-        src: $rawfile('FullScreen.html'), // 示例网址
+        src: $rawfile('FullScreen.html'), // 示例本地资源文件
         controller: this.controller
       })
         .onFullScreenEnter((event) => {
