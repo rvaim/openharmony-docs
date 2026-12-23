@@ -1494,12 +1494,12 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle�
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | builder | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 是 | 迷你栏的自定义内容区。未设置时不显示迷你栏内容。 |
-| miniBarWidth | [TabsMiniBarWidth](#tabsminibarwidth对象说明) | 否 | 是 | 迷你栏展开时在不同断点下的宽度。不支持百分比，最大宽度不超过328vp。 |
-| miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 否 | 是 | 迷你栏的折叠或展开样式。<br>默认值：TabsMiniBarStyle.COLLAPSE。 |
-| barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode枚举说明) | 否 | 是 | 迷你栏相对于页签栏的布局模式，Tabs宽度大于等于600vp时，布局模式只会生效单行布局。<br>默认值：TabsMiniBarLayoutMode.HORIZONTAL（单行布局）。 |
+| miniBarWidth | [TabsMiniBarWidth](#tabsminibarwidth) | 否 | 是 | 迷你栏展开时在不同断点下的宽度。不支持百分比，最大宽度不超过328vp。 |
+| miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 否 | 是 | 迷你栏的折叠或展开样式。<br>默认值：TabsMiniBarStyle.COLLAPSE。 |
+| barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode) | 否 | 是 | 迷你栏相对于页签栏的布局模式，Tabs宽度大于等于600vp时，布局模式只会生效单行布局。<br>默认值：TabsMiniBarLayoutMode.HORIZONTAL（单行布局）。 |
 | onBarStyleChange | [BarStyleChangeCallback](#barstylechangecallback) | 否 | 是 | 迷你栏或页签栏样式变化时触发。 |
 | onMiniBarAnimationStart | [MiniBarAnimationStartCallback](#minibaranimationstartcallback) | 否 | 是 | 迷你栏折叠或展开动画开始时触发。 |
-| onMiniBarAnimationEnd | [Callback](ts-types.md#callback12)<[TabsMiniBarStyle](#tabsminibarstyle枚举说明)> | 否 | 是 | 迷你栏折叠/展开动画结束时触发。 |
+| onMiniBarAnimationEnd | [Callback](ts-types.md#callback12)<[TabsMiniBarStyle](#tabsminibarstyle)> | 否 | 是 | 迷你栏折叠/展开动画结束时触发。 |
 | onTabBarAnimationStart | [TabBarAnimationStartCallback](#tabbaranimationstartcallback) | 否 | 是 | 页签栏折叠或展开动画开始时触发。 |
 
 **示例：**
@@ -1576,7 +1576,7 @@ struct TabsMiniBarExample {
 
 ![tabsMiniBar](figures/tabsMiniBar.png)
 
-## TabsMiniBarWidth对象说明
+## TabsMiniBarWidth
 
 不同Tabs宽度下迷你栏非圆形折叠态时的宽度。各属性均不支持百分比。
 
@@ -1584,7 +1584,7 @@ struct TabsMiniBarExample {
 >
 >  - 迷你栏侧边距（margin）是指迷你栏和页签栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth = Tabs宽度 - 2 * margin - TabBar高度 - space。
 >
->  - 迷你栏宽度默认计算规则如下表。子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
+>  - 子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
 
 **起始版本：** 26.1.0
 
@@ -1600,7 +1600,7 @@ struct TabsMiniBarExample {
 | mediumBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs宽度在440vp至600vp之间，或在600vp至840vp之间且高宽比小于0.8时，迷你栏的宽度。<br>单位：vp |
 | largeBarWidth | [Length](ts-types.md#length) | 否 | 是 | Tabs宽度大于840vp，或在600vp至840vp之间且高宽比大于0.8时，迷你栏的宽度。<br>单位：vp |
  
-## TabsMiniBarStyle枚举说明
+## TabsMiniBarStyle
 
 迷你栏的折叠或展开样式枚举。
 
@@ -1617,7 +1617,7 @@ struct TabsMiniBarExample {
 | COLLAPSE | 0 | 折叠样式。迷你栏以窄形式展示，显示最少内容。 |
 | EXPAND | 1 | 展开样式。迷你栏以宽形式展示，显示完整内容。 |
  
-## TabsMiniBarLayoutMode枚举说明
+## TabsMiniBarLayoutMode
 
 迷你栏与页签栏的排布模式枚举。
 
@@ -1634,9 +1634,9 @@ struct TabsMiniBarExample {
 | HORIZONTAL | 0 | 迷你栏位于页签栏左侧（单行布局）。 |
 | VERTICAL | 1 | 迷你栏位于页签栏上方（双行布局）。 |
  
-## TabsMiniBarChangeMode枚举说明
+## TabsMiniBarChangeMode
 
-迷你栏样式变化的触发方式枚举。
+迷你栏样式变化的触发模式枚举。
 
 **起始版本：** 26.1.0
 
@@ -1654,7 +1654,7 @@ struct TabsMiniBarExample {
 
 ## BarStyleChangeCallback
 
-type BarStyleChangeCallback = (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number, tabBarWidth: number, mode: [TabsMiniBarChangeMode](#tabsminibarchangemode枚举说明)) => void
+type BarStyleChangeCallback = (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyle), tabBarStyle: [TabsMiniBarStyle](#tabsminibarstyle), miniBarWidth: number, tabBarWidth: number, mode: [TabsMiniBarChangeMode](#tabsminibarchangemode)) => void
 
 迷你栏或页签栏样式变化时触发的回调函数。
 
@@ -1670,15 +1670,15 @@ type BarStyleChangeCallback = (miniBarStyle: [TabsMiniBarStyle](#tabsminibarstyl
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 是 | 变化后的迷你栏样式。 |
-| tabBarStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 是 | 变化后的页签栏样式。 |
+| miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 变化后的迷你栏样式。 |
+| tabBarStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 变化后的页签栏样式。 |
 | miniBarWidth | number | 是 | 变化后迷你栏的宽度，单位为vp。 |
 | tabBarWidth | number | 是 | 变化后页签栏的宽度，单位为vp。 |
-| mode | [TabsMiniBarChangeMode](#tabsminibarchangemode枚举说明) | 是 | 触发样式变化的方式。 |
+| mode | [TabsMiniBarChangeMode](#tabsminibarchangemode) | 是 | 触发样式变化的模式。 |
 
 ## MiniBarAnimationStartCallback
 
-type MiniBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), miniBarWidth: number) => void
+type MiniBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarstyle), miniBarWidth: number) => void
 
 迷你栏折叠或展开动画开始时触发的回调函数。
 
@@ -1694,12 +1694,12 @@ type MiniBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibars
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| barStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 是 | 迷你栏动画目标样式。 |
+| barStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 迷你栏动画目标样式。 |
 | miniBarWidth | number | 是 | 动画结束时迷你栏的宽度，单位为vp。 |
 
 ## TabBarAnimationStartCallback
 
-type TabBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarstyle枚举说明), tabBarWidth: number) => void
+type TabBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarstyle), tabBarWidth: number) => void
 
 页签栏折叠或展开动画开始时触发的回调函数。
 
@@ -1715,7 +1715,7 @@ type TabBarAnimationStartCallback = (barStyle: [TabsMiniBarStyle](#tabsminibarst
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| barStyle | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 是 | 页签栏动画目标样式。 |
+| barStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 页签栏动画目标样式。 |
 | tabBarWidth | number | 是 | 动画结束时页签栏的宽度，单位为vp。 |
 
 ## FloatingTabBarWidth
@@ -2831,7 +2831,7 @@ changeMiniBarStyle(style: TabsMiniBarStyle): void
  
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| style | [TabsMiniBarStyle](#tabsminibarstyle枚举说明) | 是 | 迷你栏的目标样式。 |
+| style | [TabsMiniBarStyle](#tabsminibarstyle) | 是 | 迷你栏的目标样式。 |
 
 ## 示例
 
