@@ -7525,7 +7525,9 @@ startCamera(): void
 
 开启当前网页摄像头捕获。
 
-**需要权限：** ohos.permission.CAMERA
+> **说明：** 
+> 
+> 请在module.json5中添加权限：ohos.permission.CAMERA，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -10899,7 +10901,9 @@ resumeMicrophone(): void
 
 恢复当前网页麦克风捕获。
 
-**需要权限：** ohos.permission.MICROPHONE
+> **说明：** 
+> 
+> 请在module.json5中添加权限：ohos.permission.MICROPHONE，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
