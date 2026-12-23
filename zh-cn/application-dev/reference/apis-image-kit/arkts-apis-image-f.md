@@ -623,8 +623,6 @@ createPixelMapUsingAllocator(colors: ArrayBuffer, param: InitializationOptions, 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
 |  7600201    | Unsupported operation. |
-|  7600301    | Memory alloc failed. |
-|  7600302    | Memory copy failed. |
 
 **示例：**
 
@@ -681,8 +679,6 @@ createPixelMapUsingAllocatorSync(colors: ArrayBuffer, param: InitializationOptio
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
 |  7600201    | Unsupported operation. |
-|  7600301    | Memory alloc failed. |
-|  7600302    | Memory copy failed. |
 
 **示例：**
 
@@ -744,7 +740,6 @@ createPixelMapUsingAllocatorSync(param: InitializationOptions, allocatorType?: A
 | 错误码ID | 错误信息 |
 | -------- | --------------------------------------------|
 | 7600201  | Unsupported operation. |
-| 7600301  | Memory alloc failed. |
 
 **示例：**
 
