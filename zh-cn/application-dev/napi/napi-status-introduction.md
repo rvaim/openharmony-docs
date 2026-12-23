@@ -32,7 +32,7 @@ status: active
 | napi_throw_error | 抛出一个带文本信息的ArkTS Error。 | napi_invalid_arg | 入参msg为nullptr | 确保入参正确 |
 | napi_throw_business_error | 抛出一个带文本信息且错误对象的code属性类型为number类型的ArkTS Error对象。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_throw_business_error | 抛出一个带文本信息且错误对象的code属性类型为number类型的ArkTS Error对象。 | napi_invalid_arg | 入参msg为nullptr | 确保入参正确 |
-| napi_throw_business_error | 抛出一个带文本信息且错误对象的code属性类型为number类型的ArkTS Error对象。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS Error | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_throw_business_error | 抛出一个带文本信息且错误对象的code属性类型为number类型的ArkTS Error对象。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_throw_type_error | 抛出一个带文本信息的ArkTS TypeError。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_throw_type_error | 抛出一个带文本信息的ArkTS TypeError。 | napi_invalid_arg | 入参msg为nullptr | 确保入参正确 |
 | napi_throw_range_error | 抛出一个带文本信息的ArkTS RangeError。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
@@ -70,11 +70,11 @@ status: active
 | napi_close_escapable_handle_scope | 关闭传入的可逃逸的handle scope。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_close_escapable_handle_scope | 关闭传入的可逃逸的handle scope。 | napi_invalid_arg | 入参scope为nullptr | 确保入参正确 |
 | napi_close_escapable_handle_scope | 关闭传入的可逃逸的handle scope。 | napi_handle_scope_mismatch | napi_open_escapable_handle_scope调用次数小于napi_close_escapable_handle_scope | napi_open_escapable_handle_scope和napi_close_escapable_handle_scope需要成对使用 |
-| napi_escape_handle | 提升传入的ArkTS object的生命周期到其父作用域。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_escape_handle | 提升传入的ArkTS object的生命周期到其父作用域。 | napi_invalid_arg | 入参scope为nullptr | 确保入参正确 |
-| napi_escape_handle | 提升传入的ArkTS object的生命周期到其父作用域。 | napi_invalid_arg | 入参escapee为nullptr | 确保入参正确 |
-| napi_escape_handle | 提升传入的ArkTS object的生命周期到其父作用域。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_escape_handle | 提升传入的ArkTS object的生命周期到其父作用域。 | napi_escape_called_twice | 该scope已经调用过napi_escape_handle | 请勿重复调用napi_escape_handle |
+| napi_escape_handle | 提升传入的ArkTS Object的生命周期到其父作用域。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_escape_handle | 提升传入的ArkTS Object的生命周期到其父作用域。 | napi_invalid_arg | 入参scope为nullptr | 确保入参正确 |
+| napi_escape_handle | 提升传入的ArkTS Object的生命周期到其父作用域。 | napi_invalid_arg | 入参escapee为nullptr | 确保入参正确 |
+| napi_escape_handle | 提升传入的ArkTS Object的生命周期到其父作用域。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
+| napi_escape_handle | 提升传入的ArkTS Object的生命周期到其父作用域。 | napi_escape_called_twice | 该scope已经调用过`napi_escape_handle()` | 请勿重复调用`napi_escape_handle()` |
 | napi_create_reference | 为Object创建一个reference，以延长其生命周期。调用者需要自己管理reference生命周期。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_reference | 为Object创建一个reference，以延长其生命周期。调用者需要自己管理reference生命周期。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_create_reference | 为Object创建一个reference，以延长其生命周期。调用者需要自己管理reference生命周期。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
@@ -134,10 +134,10 @@ status: active
 | napi_create_string_utf8 | 通过UTF8编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_string_utf8 | 通过UTF8编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参str为nullptr | 确保入参正确 |
 | napi_create_string_utf8 | 通过UTF8编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_create_string_utf16 | 通过UTF16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_create_string_utf16 | 通过UTF16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参str为nullptr | 确保入参正确 |
-| napi_create_string_utf16 | 通过UTF16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_create_string_utf16 | 通过UTF16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参length值不为NAPI_AUTO_LENGTH，但超过INT_MAX | 确保入参正确 |
+| napi_create_string_utf16 | 通过UTF-16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_create_string_utf16 | 通过UTF-16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参str为nullptr | 确保入参正确 |
+| napi_create_string_utf16 | 通过UTF-16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
+| napi_create_string_utf16 | 通过UTF-16编码的C字符串数据创建ArkTS String。 | napi_invalid_arg | 入参length值不为NAPI_AUTO_LENGTH且length大于INT_MAX | 确保入参正确 |
 | napi_get_array_length | 获取array的length。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_array_length | 获取array的length。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_get_array_length | 获取array的length。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
@@ -154,14 +154,14 @@ status: active
 | napi_get_prototype | 获取给定ArkTS Object的prototype。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_get_typedarray_info | 获取给定TypedArray的各种属性。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_typedarray_info | 获取给定TypedArray的各种属性。 | napi_invalid_arg | 入参typedarray为nullptr | 确保入参正确 |
-| napi_get_typedarray_info | 获取给定TypedArray的各种属性。 | napi_invalid_arg | 入参typedarray既不是ArkTS TypedArray类型，也不是SharedTypedArray类型 | 确保入参正确 |
+| napi_get_typedarray_info | 获取给定TypedArray的各种属性。 | napi_invalid_arg | 入参typedarray既不是ArkTS TypedArray类型，也不是Sendable TypedArray类型 | 确保入参正确 |
 | napi_get_dataview_info | 获取给定DataView的各种属性。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_dataview_info | 获取给定DataView的各种属性。 | napi_invalid_arg | 入参dataview为nullptr | 确保入参正确 |
 | napi_get_dataview_info | 获取给定DataView的各种属性。 | napi_invalid_arg | 入参dataview不为ArkTS DataView类型 | 确保入参正确 |
 | napi_get_value_bool | 获取给定ArkTS Boolean对应的C bool值。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_value_bool | 获取给定ArkTS Boolean对应的C bool值。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_get_value_bool | 获取给定ArkTS Boolean对应的C bool值。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_get_value_bool | 获取给定ArkTS Boolean对应的C bool值。 | napi_boolean_expected | 入参value不为ArkTS Bool类型 | 确保入参正确 |
+| napi_get_value_bool | 获取给定ArkTS Boolean对应的C bool值。 | napi_boolean_expected | 入参value不为ArkTS Boolean类型 | 确保入参正确 |
 | napi_get_value_double | 获取给定ArkTS Number对应的C double值。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_value_double | 获取给定ArkTS Number对应的C double值。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_get_value_double | 获取给定ArkTS Number对应的C double值。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
@@ -186,10 +186,10 @@ status: active
 | napi_get_value_string_utf8 | 获取给定ArkTS value对应的UTF8编码的字符串。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_get_value_string_utf8 | 获取给定ArkTS value对应的UTF8编码的字符串。 | napi_invalid_arg | 入参buf与result都为nullptr | 确保入参正确 |
 | napi_get_value_string_utf8 | 获取给定ArkTS value对应的UTF8编码的字符串。 | napi_string_expected | 入参value不为ArkTS String类型 | 确保入参正确 |
-| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF16编码的字符串。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF16编码的字符串。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
-| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF16编码的字符串。 | napi_invalid_arg | 入参buf与result都为nullptr | 确保入参正确 |
-| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF16编码的字符串。 | napi_string_expected | 入参value不为ArkTS String类型 | 确保入参正确 |
+| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF-16编码的字符串。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF-16编码的字符串。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
+| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF-16编码的字符串。 | napi_invalid_arg | 入参buf与result都为nullptr | 确保入参正确 |
+| napi_get_value_string_utf16 | 获取给定ArkTS value对应的UTF-16编码的字符串。 | napi_string_expected | 入参value不为ArkTS String类型 | 确保入参正确 |
 | napi_get_value_uint32 | 获取给定ArkTS Number对应的C uint32值。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_value_uint32 | 获取给定ArkTS Number对应的C uint32值。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_get_value_uint32 | 获取给定ArkTS Number对应的C uint32值。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
@@ -333,15 +333,15 @@ status: active
 | napi_check_object_type_tag | 判断给定的tag指针是否被关联到了ArkTS Object上。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_check_object_type_tag | 判断给定的tag指针是否被关联到了ArkTS Object上。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
 | napi_check_object_type_tag | 判断给定的tag指针是否被关联到了ArkTS Object上。 | napi_pending_exception | 调用接口前有未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
-| napi_call_function | 在Native方法中调用ArkTS function，即native call ArkTS。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_call_function | 在Native方法中调用ArkTS function，即native call ArkTS。 | napi_invalid_arg | 入参func为nullptr | 确保入参正确 |
-| napi_call_function | 在Native方法中调用ArkTS function，即native call ArkTS。 | napi_invalid_arg | 入参argc大于0且argv为nullptr | 确保入参正确 |
-| napi_call_function | 在Native方法中调用ArkTS function，即native call ArkTS。 | napi_function_expected | 入参func不为ArkTS Function类型 | 确保入参正确 |
-| napi_call_function | 在Native方法中调用ArkTS function，即native call ArkTS。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_call_function | 在native方法中调用ArkTS function，即native call ArkTS。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_call_function | 在native方法中调用ArkTS function，即native call ArkTS。 | napi_invalid_arg | 入参func为nullptr | 确保入参正确 |
+| napi_call_function | 在native方法中调用ArkTS function，即native call ArkTS。 | napi_invalid_arg | 入参argc大于0且argv为nullptr | 确保入参正确 |
+| napi_call_function | 在native方法中调用ArkTS function，即native call ArkTS。 | napi_function_expected | 入参func不为ArkTS Function类型 | 确保入参正确 |
+| napi_call_function | 在native方法中调用ArkTS function，即native call ArkTS。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_create_function | 创建native方法给ArkTS使用，以便于ArkTS call native。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_function | 创建native方法给ArkTS使用，以便于ArkTS call native。 | napi_invalid_arg | 入参cb为nullptr | 确保入参正确 |
 | napi_create_function | 创建native方法给ArkTS使用，以便于ArkTS call native。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_create_function | 创建native方法给ArkTS使用，以便于ArkTS call native。 | napi_invalid_arg | new c++对象失败 | 内存不足，检查是否有c++内存泄漏 |
+| napi_create_function | 创建native方法给ArkTS使用，以便于ArkTS call native。 | napi_invalid_arg | new C++对象失败 | 内存不足，检查是否有C++内存泄漏 |
 | napi_create_function | 创建native方法给ArkTS使用，以便于ArkTS call native。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_get_cb_info | 从给定的callback info中获取有关调用的详细信息，如参数和this指针。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_cb_info | 从给定的callback info中获取有关调用的详细信息，如参数和this指针。 | napi_invalid_arg | 入参cbinfo为nullptr | 确保入参正确 |
@@ -360,24 +360,24 @@ status: active
 | napi_define_class | 定义与C++类相对应的JavaScript类。 | napi_invalid_arg | 入参constructor为nullptr | 确保入参正确 |
 | napi_define_class | 定义与C++类相对应的JavaScript类。 | napi_invalid_arg | 入参property_count大于0且properties为nullptr | 确保入参正确 |
 | napi_define_class | 定义与C++类相对应的JavaScript类。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_define_class | 定义与C++类相对应的JavaScript类。 | napi_object_expected | 入参length值不为NAPI_AUTO_LENGTH，但超过INT_MAX | 确保入参正确 |
+| napi_define_class | 定义与C++类相对应的JavaScript类。 | napi_object_expected | 入参length值不为NAPI_AUTO_LENGTH且length大于INT_MAX | 确保入参正确 |
 | napi_define_class | 定义与C++类相对应的JavaScript类。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
-| napi_wrap | 在ArkTS object上绑定一个native对象实例。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_wrap | 在ArkTS object上绑定一个native对象实例。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
-| napi_wrap | 在ArkTS object上绑定一个native对象实例。 | napi_invalid_arg | 入参native_object为nullptr | 确保入参正确 |
-| napi_wrap | 在ArkTS object上绑定一个native对象实例。 | napi_invalid_arg | 入参finalize_cb为nullptr | 确保入参正确 |
-| napi_wrap | 在ArkTS object上绑定一个native对象实例。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
-| napi_wrap | 在ArkTS object上绑定一个native对象实例。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
-| napi_unwrap | 从ArkTS object上获取先前绑定的native对象实例。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_unwrap | 从ArkTS object上获取先前绑定的native对象实例。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
-| napi_unwrap | 从ArkTS object上获取先前绑定的native对象实例。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_unwrap | 从ArkTS object上获取先前绑定的native对象实例。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
-| napi_unwrap | 从ArkTS object上获取先前绑定的native对象实例。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
-| napi_remove_wrap | 从ArkTS object上获取先前绑定的native对象实例，并解除绑定。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_remove_wrap | 从ArkTS object上获取先前绑定的native对象实例，并解除绑定。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
-| napi_remove_wrap | 从ArkTS object上获取先前绑定的native对象实例，并解除绑定。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_remove_wrap | 从ArkTS object上获取先前绑定的native对象实例，并解除绑定。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
-| napi_remove_wrap | 从ArkTS object上获取先前绑定的native对象实例，并解除绑定。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_wrap | 在ArkTS Object上绑定一个native对象实例。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_wrap | 在ArkTS Object上绑定一个native对象实例。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
+| napi_wrap | 在ArkTS Object上绑定一个native对象实例。 | napi_invalid_arg | 入参native_object为nullptr | 确保入参正确 |
+| napi_wrap | 在ArkTS Object上绑定一个native对象实例。 | napi_invalid_arg | 入参finalize_cb为nullptr | 确保入参正确 |
+| napi_wrap | 在ArkTS Object上绑定一个native对象实例。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
+| napi_wrap | 在ArkTS Object上绑定一个native对象实例。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_unwrap | 从ArkTS Object上获取先前绑定的native对象实例。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_unwrap | 从ArkTS Object上获取先前绑定的native对象实例。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
+| napi_unwrap | 从ArkTS Object上获取先前绑定的native对象实例。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
+| napi_unwrap | 从ArkTS Object上获取先前绑定的native对象实例。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
+| napi_unwrap | 从ArkTS Object上获取先前绑定的native对象实例。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_remove_wrap | 从ArkTS Object上获取先前绑定的native对象实例，并解除绑定。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_remove_wrap | 从ArkTS Object上获取先前绑定的native对象实例，并解除绑定。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
+| napi_remove_wrap | 从ArkTS Object上获取先前绑定的native对象实例，并解除绑定。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
+| napi_remove_wrap | 从ArkTS Object上获取先前绑定的native对象实例，并解除绑定。 | napi_object_expected | 入参js_object不是ArkTS Object类型 | 确保入参正确 |
+| napi_remove_wrap | 从ArkTS Object上获取先前绑定的native对象实例，并解除绑定。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_create_async_work | 创建一个异步工作对象。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_async_work | 创建一个异步工作对象。 | napi_invalid_arg | 入参async_resource_name为nullptr | 确保入参正确 |
 | napi_create_async_work | 创建一个异步工作对象。 | napi_invalid_arg | 入参execute为nullptr | 确保入参正确 |
@@ -405,11 +405,11 @@ status: active
 | napi_open_callback_scope | 创建一个回调作用域（不支持与async_hook相关功能）。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_close_callback_scope | 关闭先前创建的回调作用域（不支持与async_hook相关功能）。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_close_callback_scope | 关闭先前创建的回调作用域（不支持与async_hook相关功能）。 | napi_invalid_arg | 入参scope为nullptr | 确保入参正确 |
-| napi_close_callback_scope | 关闭先前创建的回调作用域（不支持与async_hook相关功能）。 | napi_invalid_arg | new c++对象失败 | 内存不足，检查是否有c++内存泄漏 |
+| napi_close_callback_scope | 关闭先前创建的回调作用域（不支持与async_hook相关功能）。 | napi_invalid_arg | new C++对象失败 | 内存不足，检查是否有C++内存泄漏 |
 | napi_close_callback_scope | 关闭先前创建的回调作用域（不支持与async_hook相关功能）。 | napi_callback_scope_mismatch | napi_open_callback_scope调用次数小于napi_close_callback_scope | napi_open_callback_scope和napi_close_callback_scope需要成对使用 |
-| napi_get_node_version | 获取node的版本信息。 | 不涉及 | 不涉及 | 不涉及 |
-| napi_get_version | 获取Node运行时支持的最高 N-API 版本。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_get_version | 获取Node运行时支持的最高 N-API 版本。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
+| napi_get_node_version | 获取Node的版本信息。 | 不涉及 | 不涉及 | 不涉及 |
+| napi_get_version | 获取Node运行时支持的最高 Node-API 版本。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_get_version | 获取Node运行时支持的最高 Node-API 版本。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_create_promise | 创建一个延迟对象和ArkTS promise。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_promise | 创建一个延迟对象和ArkTS promise。 | napi_invalid_arg | 入参deferred为nullptr | 确保入参正确 |
 | napi_create_promise | 创建一个延迟对象和ArkTS promise。 | napi_invalid_arg | 入参promise为nullptr | 确保入参正确 |
@@ -434,7 +434,7 @@ status: active
 | napi_create_threadsafe_function | 创建线程安全函数。 | napi_invalid_arg | 入参initial_thread_count为0或者大于128 | 确保入参正确 |
 | napi_create_threadsafe_function | 创建线程安全函数。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_create_threadsafe_function | 创建线程安全函数。 | napi_invalid_arg | 入参func与call_js_cb都为nullptr | 确保入参正确 |
-| napi_create_threadsafe_function | 创建线程安全函数。 | napi_invalid_arg | new c++对象失败 | 内存不足，检查是否有c++内存泄漏 |
+| napi_create_threadsafe_function | 创建线程安全函数。 | napi_invalid_arg | new C++对象失败 | 内存不足，检查是否有C++内存泄漏 |
 | napi_create_threadsafe_function | 创建线程安全函数。 | napi_generic_failure | uv_loop_t为nullptr | NA |
 | napi_create_threadsafe_function | 创建线程安全函数。 | napi_generic_failure | uv_async_init失败 | NA |
 | napi_get_threadsafe_function_context | 获取线程安全函数中的context。 | napi_invalid_arg | 入参func为nullptr | 确保入参正确 |
@@ -452,7 +452,7 @@ status: active
 | napi_release_threadsafe_function | 指示线程安全函数将停止使用。 | napi_generic_failure | threadsafe_function正在关闭/已关闭 | 请勿在napi_release_threadsafe_function关闭了func后再调用本接口 |
 | napi_release_threadsafe_function | 指示线程安全函数将停止使用。 | napi_generic_failure | 调用本接口时，占用threadsafe_function的线程数是0 | release次数需要与initial_thread_count和acquire匹配 |
 | napi_release_threadsafe_function | 指示线程安全函数将停止使用。 | napi_generic_failure | uv_async_send失败 | NA |
-| napi_release_threadsafe_function | 指示线程安全函数将停止使用。 | napi_generic_failure | 创建func时使用的env已销毁 | 确保入参正确 |
+| napi_release_threadsafe_function | 指示线程安全函数将停止使用。 | napi_generic_failure | 创建func时使用的env已销毁 | 请勿在env销毁后再使用本接口 |
 | napi_ref_threadsafe_function | 指示在主线程上运行的事件循环在线程安全函数被销毁之前不应退出。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_ref_threadsafe_function | 指示在主线程上运行的事件循环在线程安全函数被销毁之前不应退出。 | napi_invalid_arg | 入参func为nullptr | 确保入参正确 |
 | napi_ref_threadsafe_function | 指示在主线程上运行的事件循环在线程安全函数被销毁之前不应退出。 | napi_generic_failure | 当前线程不是env所在线程 | 该接口只能从env所在线程调用 |
@@ -535,9 +535,9 @@ status: active
 | napi_is_detached_arraybuffer | 判断给定的ArrayBuffer是否已被分离过。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_is_detached_arraybuffer | 判断给定的ArrayBuffer是否已被分离过。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_is_detached_arraybuffer | 判断给定的ArrayBuffer是否已被分离过。 | napi_invalid_arg | 入参value不为ArkTS ArrayBuffer类型 | 确保入参正确 |
-| napi_run_script | 将给定对象作为ArkTS代码运行。当前接口实际为空实现，可使用系统扩展接口napi_run_script_path接口，提升安全性。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_run_script | 将给定对象作为ArkTS代码运行。当前接口实际为空实现，可使用系统扩展接口napi_run_script_path接口，提升安全性。 | napi_invalid_arg | 入参script为nullptr | 确保入参正确 |
-| napi_run_script | 将给定对象作为ArkTS代码运行。当前接口实际为空实现，可使用系统扩展接口napi_run_script_path接口，提升安全性。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
+| napi_run_script | 将给定对象作为ArkTS代码运行。当前接口实际为空实现，可使用系统扩展接口`napi_run_script_path()`，提升安全性。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_run_script | 将给定对象作为ArkTS代码运行。当前接口实际为空实现，可使用系统扩展接口`napi_run_script_path()`，提升安全性。 | napi_invalid_arg | 入参script为nullptr | 确保入参正确 |
+| napi_run_script | 将给定对象作为ArkTS代码运行。当前接口实际为空实现，可使用系统扩展接口`napi_run_script_path()`，提升安全性。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_set_instance_data | 绑定与当前运行的环境相关联的数据项。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_instance_data | 检索与当前运行的环境相关联的数据项。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_instance_data | 检索与当前运行的环境相关联的数据项。 | napi_invalid_arg | 入参data为nullptr | 确保入参正确 |
@@ -570,19 +570,19 @@ status: active
 | napi_create_object_with_properties | 使用给定的napi_property_descriptor创建ArkTS Object。descriptor的键名必须为 string，且不可转为number。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_create_object_with_named_properties | 使用给定的napi_value和键名创建ArkTS Object。键名必须为 string，且不可转为number。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_object_with_named_properties | 使用给定的napi_value和键名创建ArkTS Object。键名必须为 string，且不可转为number。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_invalid_arg | 入参detach_cb为nullptr | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_invalid_arg | 入参attach_cb为nullptr | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_invalid_arg | 入参native_object为nullptr | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_invalid_arg | new c++对象失败 | 内存不足，检查是否有c++内存泄漏 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_object_expected | js_object不是ArkTS Object类型 | 确保入参正确 |
-| napi_coerce_to_native_binding_object | 强制将ArkTS Object和Native对象绑定。 | napi_generic_failure | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_invalid_arg | 入参js_object为nullptr | 确保入参正确 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_invalid_arg | 入参detach_cb为nullptr | 确保入参正确 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_invalid_arg | 入参attach_cb为nullptr | 确保入参正确 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_invalid_arg | 入参native_object为nullptr | 确保入参正确 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_invalid_arg | new C++对象失败 | 内存不足，检查是否有C++内存泄漏 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_object_expected | js_object不是ArkTS Object类型 | 确保入参正确 |
+| napi_coerce_to_native_binding_object | 强制将ArkTS Object和native对象绑定。 | napi_generic_failure | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_create_ark_runtime | 创建基础运行时环境。 | napi_invalid_arg | g_createNapiEnvCallback为nullptr | NA |
 | napi_create_ark_runtime | 创建基础运行时环境。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_ark_runtime | 创建基础运行时环境。 | napi_create_ark_runtime_only_one_env_per_thread | 当前线程已创建过env | 避免重复创建 |
 | napi_create_ark_runtime | 创建基础运行时环境。 | napi_create_ark_runtime_too_many_envs | 达到最大ArkRuntime数量（64）或ArkTS线程数超上限（80） | 避免滥用接口 |
-| napi_create_ark_runtime | 创建基础运行时环境。 | napi_generic_failure | 创建ark_runtime失败 | 根据hilog信息排查原因 |
+| napi_create_ark_runtime | 创建基础运行时环境。 | napi_generic_failure | 创建ArkRuntime失败 | 根据hilog信息排查原因 |
 | napi_destroy_ark_runtime | 销毁基础运行时环境。 | napi_invalid_arg | g_createNapiEnvCallback为nullptr | NA |
 | napi_destroy_ark_runtime | 销毁基础运行时环境。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_destroy_ark_runtime | 销毁基础运行时环境。 | napi_destroy_ark_runtime_env_not_exist | env未创建 | 与create接口配套使用 |
@@ -621,7 +621,7 @@ status: active
 | napi_define_sendable_class | 创建一个Sendable类。 | napi_invalid_arg | 入参constructor为nullptr | 确保入参正确 |
 | napi_define_sendable_class | 创建一个Sendable类。 | napi_invalid_arg | 入参property_count大于0且入参properties为nullptr | 确保入参正确 |
 | napi_define_sendable_class | 创建一个Sendable类。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_define_sendable_class | 创建一个Sendable类。 | napi_object_expected | 入参length值不为NAPI_AUTO_LENGTH，但超过INT_MAX | 确保入参正确 |
+| napi_define_sendable_class | 创建一个Sendable类。 | napi_object_expected | 入参length值不为NAPI_AUTO_LENGTH且length大于INT_MAX | 确保入参正确 |
 | napi_define_sendable_class | 创建一个Sendable类。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_create_sendable_object_with_properties | 使用给定的napi_property_descriptor创建一个Sendable对象。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_sendable_object_with_properties | 使用给定的napi_property_descriptor创建一个Sendable对象。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
@@ -693,30 +693,30 @@ status: active
 | napi_create_external_string_utf16 | 需要通过外部UTF-16编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_external_string_utf16 | 需要通过外部UTF-16编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参str为nullptr | 确保入参正确 |
 | napi_create_external_string_utf16 | 需要通过外部UTF-16编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_create_external_string_utf16 | 需要通过外部UTF-16编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参length不等于NAPI_AUTO_LENGTH或length大于INT_MAX | 确保入参length等于NAPI_AUTO_LENGTH或length不大于INT_MAX |
+| napi_create_external_string_utf16 | 需要通过外部UTF-16编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参length不等于NAPI_AUTO_LENGTH且length大于INT_MAX | 确保入参length等于NAPI_AUTO_LENGTH或length不大于INT_MAX |
 | napi_create_external_string_utf16 | 需要通过外部UTF-16编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_create_external_string_ascii | 需要通过外部ASCII编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_external_string_ascii | 需要通过外部ASCII编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参str为nullptr | 确保入参正确 |
 | napi_create_external_string_ascii | 需要通过外部ASCII编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
-| napi_create_external_string_ascii | 需要通过外部ASCII编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参length不等于NAPI_AUTO_LENGTH或length大于INT_MAX | 确保入参length等于NAPI_AUTO_LENGTH或length不大于INT_MAX |
+| napi_create_external_string_ascii | 需要通过外部ASCII编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_invalid_arg | 入参length不等于NAPI_AUTO_LENGTH且length大于INT_MAX | 确保入参length等于NAPI_AUTO_LENGTH或length不大于INT_MAX |
 | napi_create_external_string_ascii | 需要通过外部ASCII编码的字符串缓冲区创建ArkTS字符串值且避免内存拷贝时使用此函数。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_create_strong_sendable_reference | 创建指向Sendable ArkTS对象的Sendable强引用。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_create_strong_sendable_reference | 创建指向Sendable ArkTS对象的Sendable强引用。 | napi_invalid_arg | 入参value为nullptr | 确保入参正确 |
 | napi_create_strong_sendable_reference | 创建指向Sendable ArkTS对象的Sendable强引用。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_create_strong_sendable_reference | 创建指向Sendable ArkTS对象的Sendable强引用。 | napi_invalid_arg | 入参env不是main context | 确保入参正确 |
-| napi_create_strong_sendable_reference | 创建指向Sendable ArkTS对象的Sendable强引用。 | napi_object_expected | 入参value不是sendable的 | 确保入参正确 |
+| napi_create_strong_sendable_reference | 创建指向Sendable ArkTS对象的Sendable强引用。 | napi_object_expected | 入参value不是Sendable的 | 确保入参正确 |
 | napi_delete_strong_sendable_reference | 删除Sendable强引用。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_delete_strong_sendable_reference | 删除Sendable强引用。 | napi_invalid_arg | 入参ref为nullptr | 确保入参正确 |
 | napi_delete_strong_sendable_reference | 删除Sendable强引用。 | napi_invalid_arg | 入参env不是main context | 确保入参正确 |
-| napi_delete_strong_sendable_reference | 删除Sendable强引用。 | napi_generic_failure | 从napi_sendable_ref中获取的napi_value不是sendable的 | 确保入参正确 |
+| napi_delete_strong_sendable_reference | 删除Sendable强引用。 | napi_generic_failure | 从napi_sendable_ref中获取的napi_value不是Sendable的 | 确保入参正确 |
 | napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 | napi_invalid_arg | 入参ref为nullptr | 确保入参正确 |
 | napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 | napi_invalid_arg | 入参result为nullptr | 确保入参正确 |
 | napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 | napi_invalid_arg | 入参env不是main context | 确保入参正确 | 
-| napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 | napi_generic_failure | 从napi_sendable_ref中获取的napi_value不是sendable的 | 确保入参正确 |
+| napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 | napi_generic_failure | 从napi_sendable_ref中获取的napi_value不是Sendable的 | 确保入参正确 |
 | napi_get_global_handle_count | 遍历并获取global handle数量。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_get_global_handle_count | 遍历并获取global handle数量。 | napi_invalid_arg | 入参count为nullptr | 确保入参正确 |
-| napi_get_global_handle_count | 遍历并获取global handle数量。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS Error | 根据异常信息（hilog/crash栈）处理异常 |
+| napi_get_global_handle_count | 遍历并获取global handle数量。 | napi_pending_exception | 调用该接口前或调用过程中出现未捕获的ArkTS异常 | 根据异常信息（hilog/crash栈）处理异常 |
 | napi_open_microtask_scope | 打开微任务作用域，限制微任务的执行。 | napi_invalid_arg | 入参env为nullptr | 确保入参正确 |
 | napi_open_microtask_scope | 打开微任务作用域，限制微任务的执行。 | napi_invalid_arg | 入参scope为nullptr | 确保入参正确 |
 | napi_open_microtask_scope | 打开微任务作用域，限制微任务的执行。 | napi_invalid_arg | 已存在打开的微任务作用域，微任务作用域不支持嵌套打开 | 确保已关闭当前打开的微任务作用域 |
