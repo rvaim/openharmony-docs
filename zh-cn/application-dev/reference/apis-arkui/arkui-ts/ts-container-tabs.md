@@ -1481,7 +1481,7 @@ Scrollable模式下的TabBar的布局样式对象。
 
 ## TabsMiniBar
 
-TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle的minibar属性设置。
+TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle的miniBar属性设置。
 
 **起始版本：** 26.1.0
 
@@ -1508,7 +1508,7 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle�
 
 >  **说明：**
 >
->  - 迷你栏侧边距（margin）是指迷你栏和侧边栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth计算规则 = Tabs宽度 - 2 * margin - TabBar高度 - space。
+>  - 迷你栏侧边距（margin）是指迷你栏和页签栏距Tabs边缘的边距。它根据Tabs宽度确定：小于600vp时为16vp，600-840vp时为24vp，大于等于840vp时为32vp。迷你栏与页签栏之间的间距（space）固定为8vp。TabsMiniBarWidth计算规则 = Tabs宽度 - 2 * margin - TabBar高度 - space。
 >
 >  - 迷你栏宽度默认计算规则如下表。子节点数量小于5个时，单行布局最大宽度为264vp、双行布局最大宽度为328vp；子节点数量大于等于5个时，单行布局最大宽度为296vp、双行布局最大宽度为360vp。
 
@@ -1653,7 +1653,7 @@ TabBar悬浮样式。
 | maxWidth | [Length](ts-types.md#length) | 否 | 是 | TabBar的最大宽度。<br/>单位：vp<br/>取值范围：[0, +∞)<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | offset | [Position](ts-types.md#position) \| [Edges](ts-types.md#edges12) \| [LocalizedEdges](ts-types.md#localizededges12) | 否 | 是 | TabBar的偏移量。<br/>单位：vp<br/>默认值为{ x: 0, y: 0 }。<br/>x、y的取值范围：(-∞, +∞)<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | adaptiveTabItemLayout | boolean | 否 | 是 | 是否随断点变化自适应切换页签图标和文本的布局。<br/>true表示根据断点变化在上下布局和水平布局之间切换；false表示不进行切换。<br/>**说明：**<br/>断点判断条件为：Tabs宽度大于600vp且Tabs高宽比（高度/宽度）小于0.8。<br/>默认值：false<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
-| minibar | [TabsMiniBar](#tabsminibar) | 否 | 是 | 悬浮页签栏的迷你栏配置。设置后，迷你栏作为页签栏子节点挂载，渲染配置的builder内容并应用指定的宽度、样式和布局模式；未设置时不显示迷你栏。<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| miniBar | [TabsMiniBar](#tabsminibar) | 否 | 是 | 悬浮页签栏的迷你栏配置。设置后，迷你栏作为页签栏子节点挂载，渲染配置的builder内容并应用指定的宽度、样式和布局模式；未设置时不显示迷你栏。<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## TopFloatingTabBarStyle
 
@@ -5270,7 +5270,7 @@ struct TabsTopFloatingStyleExample {
 
 本示例展示了如何通过[barFloatingStyle](#barfloatingstyle)接口设置TabBar的迷你栏样式，包括迷你栏的自定义内容、宽度、折叠/展开样式及布局模式，并注册迷你栏和页签栏的样式变化及动画回调，同时通过[changeMiniBarStyle](#changeminibarstyle)接口切换迷你栏的折叠/展开样式。
 
-从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增minibar属性，[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
+从API版本26.1.0开始，[FloatingTabBarStyle](#floatingtabbarstyle)新增miniBar属性，[TabsController](#tabscontroller)新增[changeMiniBarStyle](#changeminibarstyle)接口。
 
 ```ts
 import { ComponentContent } from '@kit.ArkUI';
