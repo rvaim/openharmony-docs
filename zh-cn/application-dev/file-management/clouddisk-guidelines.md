@@ -16,7 +16,7 @@
 - [文件变更感知与同步状态管理开发指导](#文件变更感知与同步状态管理开发指导)：监听同步根下文件变更、查询历史操作记录、管理文件同步状态，依赖已注册的同步根。
 - [占位符文件操作开发指导](#占位符文件操作开发指导)：在同步根下创建、更新、识别占位符文件，查询占位符状态与读写自定义信息，是水合/脱水的操作对象，依赖已注册的同步根。
 - [按需水合与脱水开发指导](#按需水合与脱水开发指导)：注册回调表后触发水合/脱水，依赖已创建的占位符文件与已注册的同步根。
-- [占位符规则与约束](#占位符规则与约束)：要求占位符预设大小与云侧文件实际大小保持一致，依赖已创建的占位符文件。
+- [占位符元数据一致性](#占位符元数据一致性)：要求占位符预设大小与云侧文件实际大小保持一致，依赖已创建的占位符文件。
 
 ## 约束与限制
 
@@ -27,7 +27,7 @@
 网盘服务底座各项能力对IDE与SDK版本的要求不同，请根据实际使用的能力选择对应的版本：
 
 - [同步根管理开发](#同步根管理开发指导)与[文件变更感知与同步状态管理开发](#文件变更感知与同步状态管理开发指导)：IDE为DevEco Studio 6.0.0 Release及以上版本，SDK为API版本21及以上。
-- [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符规则与约束](#占位符规则与约束)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
+- [占位符文件操作开发](#占位符文件操作开发指导)、[按需水合与脱水开发](#按需水合与脱水开发指导)与[占位符元数据一致性](#占位符元数据一致性)：IDE为DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。
 
 如需使用网盘服务底座的全部能力，请使用DevEco Studio 26.0.0 Release及以上版本，SDK为API版本26.0.1及以上。IDE下载地址：[DevEco Studio官网](https://developer.huawei.com/consumer/cn/deveco-studio/)。
 
@@ -462,7 +462,7 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
 
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(path);
 
-    // 调用SDK增量获取变更（结果由SDK分配内存，返回结构体指针）
+    // 调用网盘服务增量获取变更（结果由网盘服务分配内存，返回结构体指针）
     CloudDisk_ChangesResult* changesResult = nullptr;
     // ...
     auto ret = OH_CloudDisk_GetSyncFolderChanges(syncFolderPath, static_cast<uint64_t>(usn),
@@ -720,7 +720,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 >
 > relativePathInfo为占位符文件在同步根内的相对路径，不能为空，不能以"/"开头或结尾，且不能包含"./"、"../"路径段。
 
-<!-- @[create_placeholder](https://gitcode.com/openharmony/applications/app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
@@ -883,7 +883,7 @@ static napi_value IsPlaceholderFile(napi_env env, napi_callback_info info)
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(syncPath);
     CloudDisk_PathInfo relativePathInfo = MakePathInfo(relativePath);
 
-    // 调用SDK查询是否为占位符（结果写入isPlaceholder）
+    // 调用网盘服务查询是否为占位符（结果写入isPlaceholder）
     bool isPlaceholder = false;
     // ...
     auto ret = OH_CloudDisk_IsPlaceholderFile(syncFolderPath, relativePathInfo, &isPlaceholder);
@@ -943,7 +943,7 @@ static napi_value GetPlaceholderState(napi_env env, napi_callback_info info)
     CloudDisk_SyncFolderPath syncFolderPath = MakePathInfo(syncPath);
     CloudDisk_PathInfo relativePathInfo = MakePathInfo(relativePath);
 
-    // 调用SDK查询占位符状态（结果写入state，出错时SDK置NONE）
+    // 调用网盘服务查询占位符状态（结果写入state，出错时网盘服务置NONE）
     OH_CloudDisk_PlaceholderState state = OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE;
     // ...
     auto ret = OH_CloudDisk_GetPlaceholderState(syncFolderPath, relativePathInfo, &state);
@@ -968,7 +968,6 @@ static napi_value GetPlaceholderState(napi_env env, napi_callback_info info)
     return result;
 }
 ```
-
 
 **读取占位符自定义信息**
 
@@ -1025,7 +1024,6 @@ static napi_value GetPlaceholderCustomInfo(napi_env env, napi_callback_info info
     return resultObj;
 }
 ```
-
 
 **将占位符文件转换为0字节普通文件**
 
@@ -1117,7 +1115,6 @@ static napi_value MarkFileAsPlaceholder(napi_env env, napi_callback_info info)
 }
 ```
 
-
 **取消占位符标记**
 
 当应用需要使完全水合的占位符文件脱离占位符语义、回归普通文件操作策略时，可调用OH_CloudDisk_UnmarkPlaceholderFile()接口取消占位符标记，取消标记过程不改变文件的数据与元数据。目标不是占位符文件时返回OH_CLOUD_DISK_NOT_A_PLACEHOLDER；文件未完全水合时返回OH_CLOUD_DISK_PLACEHOLDER_NOT_FULLY_HYDRATED。
@@ -1162,8 +1159,6 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
     return result;
 }
 ```
-
-
 
 ## 按需水合与脱水开发指导
 
@@ -1314,14 +1309,23 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
 
    DEHYDRATE为**同步回调**：应用调用OH_CloudDisk_DehydrateFile()后，网盘服务底座通过回调向应用征求脱水授权。应用须在回调返回前读取reqContext.dehydrateData（OH_CloudDisk_DehydrateInfo），结合自身同步状态决策并填写allow后返回：allow为true时系统执行脱水；allow为false时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED。系统侧不会根据同步状态拦截脱水请求，是否允许脱水完全由应用决策（例如目标文件存在未上传的本地修改时，应用应该校验并拒绝脱水）。
 
-   **说明**：此分支仅为应用侧回调函数内部的处理逻辑，不修改系统回调表本身，无需取消注册再重新注册——开发者在实现回调函数时同时处理FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE三种回调类型即可。
+   > **说明**：
+   >
+   > 此分支仅为应用侧回调函数内部的处理逻辑，不修改系统回调表本身，无需取消注册再重新注册——开发者在实现回调函数时同时处理FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE三种回调类型即可。
 
    ``` C++
-   // DEHYDRATE（脱水授权）分支：同步回调，须在返回前完成决策
-   // 注意：这只是回调函数内部的一个分支，不影响回调表注册
    if (reqHead.callbackType == OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE && reqContext.dehydrateData) {
-       // 结合应用自身同步状态决策：存在未上传的本地修改时应拒绝
+       // DEHYDRATE：脱水授权
+       g_lastDehydratePathStr =
+           std::string(reqContext.dehydrateData->filePath.value, reqContext.dehydrateData->filePath.length);
+       g_lastDehydrateInfo.filePath.value = const_cast<char *>(g_lastDehydratePathStr.c_str());
+       g_lastDehydrateInfo.filePath.length = g_lastDehydratePathStr.length();
+       // 在此判断是否可以执行脱水（例如目标文件存在未上传的本地修改时应返回false）
        reqContext.dehydrateData->allow = CheckUploadState(reqContext.dehydrateData->filePath);
+       g_lastDehydrateInfo.allow = reqContext.dehydrateData->allow;
+       copiedContext.dehydrateData = &g_lastDehydrateInfo;
+       LOGI("  DEHYDRATE: filePath=%{public}s, allow=%{public}d.",
+           g_lastDehydratePathStr.c_str(), static_cast<int>(reqContext.dehydrateData->allow));
    }
    ```
 
@@ -1506,7 +1510,7 @@ static napi_value HydratePlaceholder(napi_env env, napi_callback_info info)
 >
 > 目标须为完全或部分水合的占位符文件且未在水合中，否则返回错误码；对未水合的占位符文件调用直接返回成功，无实际动作。
 >
-> 脱水授权由应用确认：系统通过DEHYDRATE同步回调征求应用授权（应用填写allow，见"注册回调表"示例的脱水授权分支），应用拒绝时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED；系统侧不会根据同步状态拦截脱水请求。
+> 脱水授权由应用确认：系统通过DEHYDRATE同步回调征求应用授权（应用填写allow，见“注册回调表”示例的脱水授权分支），应用拒绝时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED；系统侧不会根据同步状态拦截脱水请求。
 >
 > 若目标文件存在未上传的本地修改，脱水将导致修改丢失，应用应在确认本地修改已上传后再允许脱水。
 
@@ -1551,21 +1555,16 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
 }
 ```
 
-## 占位符规则与约束
-
-### 占位符元数据一致性
-
+## 占位符元数据一致性
 
 占位符的logicalSize是应用创建占位符文件时设置的预设大小，用于映射云侧文件的实际大小。本章节说明占位符预设大小与云侧文件实际大小不一致的影响，以及应用侧的设置与修正要求，依赖[占位符文件操作开发指导](#占位符文件操作开发指导)中的占位符创建与更新能力。
 
 **占位符预设大小与云侧文件实际大小不一致的影响**
 
-
 - 占位符预设大小（logicalSize）小于云侧文件实际大小（totalSize）：取数写入后文件被实际数据扩展至真实大小，但完成判定以预设大小（logicalSize）为准，文件终态为部分水合；水合进度百分比、文件管理器显示的文件大小与应用本地记录的文件大小不一致，应用无法再根据预设大小校验文件数据。
 - 占位符预设大小（logicalSize）大于云侧文件实际大小（totalSize）：取数写入的数据量（totalSize）始终小于预设大小，水合无法达成完成判定，文件终态为部分水合，应用无法正常使用该文件。
 
 **示例代码**
-
 
 - 创建占位符文件时按云侧文件实际大小设置logicalSize；云侧大小未知时，应用应先从自身维护的云侧元数据获取实际大小，再创建占位符文件，避免为未知大小的文件创建占位符。
 - 云侧文件大小变化时，需先通过OH_CloudDisk_GetPlaceholderState()确认目标文件为占位符文件，再调用OH_CloudDisk_UpdatePlaceholder()按云侧最新元数据重置占位符。重置会清空本地已水合数据，占位符回到未水合状态；若已水合数据中存在未上传的本地修改，重置将导致修改丢失，重置前应确认本地修改已上传。若存在水合任务会返回OH_CLOUD_DISK_HYDRATE_IN_PROGRESS，可稍后重试或者取消水合后重试，详见下方示例代码。
@@ -1611,4 +1610,3 @@ Button($r('app.string.update_on_cloud_size_change_btn'))
     }
   })
 ```
-
