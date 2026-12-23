@@ -302,7 +302,7 @@ on(type: 'inputStart', callback: (kbController: KeyboardController, textInputCli
 inputMethodEngine.getInputMethodEngine()
   .on('inputStart',
     (keyboardController: inputMethodEngine.KeyboardController, textInputClient: inputMethodEngine.TextInputClient) => {
-      // 使用kbController和textClient进行相关操作
+      // 使用keyboardController和textInputClient进行相关操作
     });
 ```
 
@@ -438,7 +438,7 @@ on(type: 'inputStart', callback: (kbController: KeyboardController, inputClient:
 inputMethodEngine.getInputMethodAbility()
   .on('inputStart',
     (keyboardController: inputMethodEngine.KeyboardController, inputClient: inputMethodEngine.InputClient) => {
-      // 使用kbController和client进行相关操作
+      // 使用keyboardController和inputClient进行相关操作
     });
 ```
 
@@ -994,8 +994,8 @@ let panelInfo: inputMethodEngine.PanelInfo = {
 }
 
 class InputMethodExt extends InputMethodExtensionAbility {
-    onCreate(want: Want): void {
-        console.info(`onCreate, want: ${want.abilityName}`);
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
         // context为InputMethodExtensionAbility类提供的上下文对象，无需额外获取
         if (this.context) {
             // 创建输入法面板
@@ -1060,17 +1060,17 @@ let panelInfo: inputMethodEngine.PanelInfo = {
 }
 
 class InputMethodExt extends InputMethodExtensionAbility {
-    onCreate(want: Want): void {
-        console.info(`onCreate, want: ${want.abilityName}`);
-        if (this.context) {
-            inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo)
-                .then((panel: inputMethodEngine.Panel) => {
-                console.info('Succeed in creating panel.');
-            }).catch((err: BusinessError) => {
-                console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
-            })
-        }
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
+    if (this.context) {
+      inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo)
+        .then((panel: inputMethodEngine.Panel) => {
+          console.info('Succeed in creating panel.');
+        }).catch((err: BusinessError) => {
+        console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
+      })
     }
+  }
 }
 ```
 
@@ -1107,6 +1107,8 @@ destroyPanel(panel: Panel, callback: AsyncCallback&lt;void&gt; ): void
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
+import { inputMethodEngine, InputMethodExtensionAbility } from '@kit.IMEKit';
+import { Want } from '@kit.AbilityKit';
 
 // 创建面板信息，设置面板类型为软键盘，状态为固定态
 let panelInfo: inputMethodEngine.PanelInfo = {
@@ -1114,26 +1116,29 @@ let panelInfo: inputMethodEngine.PanelInfo = {
   flag: inputMethodEngine.PanelFlag.FLG_FIXED
 }
 
-// 在InputMethodExtensionAbility类中使用
-let inputPanel: inputMethodEngine.Panel | undefined = undefined;
-inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo, (err: BusinessError, panel: inputMethodEngine.Panel) => {
-  if (err) {
-    console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
-    return;
-  }
-  inputPanel = panel;
-  console.info('Succeed in creating panel.');
-  // 创建成功后再销毁
-  if (inputPanel) {
-    inputMethodEngine.getInputMethodAbility().destroyPanel(inputPanel, (err: BusinessError) => {
-      if (err) {
-        console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
-        return;
-      }
-      console.info('Succeed in destroying panel.');
-    });
-  }
-});
+class InputMethodExt extends InputMethodExtensionAbility {
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
+      if (this.context) {
+        inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo)
+          .then((panel: inputMethodEngine.Panel) => {
+            console.info('Succeed in creating panel.');
+            // 创建成功后再销毁
+            if (inputPanel) {
+                inputMethodEngine.getInputMethodAbility().destroyPanel(inputPanel, (err: BusinessError) => {
+                if (err) {
+                  console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
+                  return;
+                  }
+                  console.info('Succeed in destroying panel.');
+                });
+              }
+            }).catch((err: BusinessError) => {
+                console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
+            })
+        }
+    }
+}
 ```
 
 ### destroyPanel<sup>10+</sup>
@@ -4970,12 +4975,12 @@ import { BusinessError } from '@kit.BasicServicesKit';
 inputMethodEngine.getInputMethodAbility().on('inputStart', (kbController, textInputClient) => {
   let record: Record<string, inputMethodEngine.CommandDataType> = {
     "valueString1": "abcdefg",
-    "valueString2": true,
-    "valueString3": 500
+    "valueBoolean": true,
+    "valueNumber": 500
   }
-textInputClient.sendPrivateCommand(record).then(() => {
-  // do something
-}).catch((err: BusinessError) => {
+  textInputClient.sendPrivateCommand(record).then(() => {
+    // do something
+  }).catch((err: BusinessError) => {
     if (err) {
       console.error(`sendPrivateCommand catch error: ${err.code}, message: ${err.message}`);
     }

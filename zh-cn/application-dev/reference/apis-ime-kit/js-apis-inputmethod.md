@@ -765,8 +765,8 @@ setSimpleKeyboardEnabled(enable: boolean): void
 **示例：**
 
 ```ts
-  let enable: boolean = false;
-  inputMethod.setSimpleKeyboardEnabled(enable);
+let simpleKeyboardEnabled: boolean = false;
+inputMethod.setSimpleKeyboardEnabled(simpleKeyboardEnabled);
 ```
 
 ## inputMethod.onAttachmentDidFail<sup>22+</sup>
