@@ -1040,7 +1040,7 @@ AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession* avsession, OH_
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
 | [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 媒体会话被抢占的回调。 |
 
-**返回值：**
+**返回：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -1065,7 +1065,7 @@ AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession* avsession, O
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
 | [OH_AVSessionCallback_SessionOccupiedLost](#oh_avsessioncallback_sessionoccupiedlost) callback | 媒体会话被抢占的回调。 |
 
-**返回值：**
+**返回：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -1091,7 +1091,7 @@ AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
 |  char* moduleName | 抢占会话的模块名。 |
 
-**返回值：**
+**返回：**
 
 | 类型 | 说明 |
 | -- | -- |
