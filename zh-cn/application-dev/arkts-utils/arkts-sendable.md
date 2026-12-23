@@ -260,7 +260,7 @@ class SendableTestClass {
     this.callback = func;
   }
 
-  callback: SendableFuncType; // 自定义sendable函数类型属性，仅可赋值顶层sendable function
+  callback: SendableFuncType; // 顶层sendable function
 
   callSendableFunc() {
     sendableTestFunction(); // 顶层sendable function
