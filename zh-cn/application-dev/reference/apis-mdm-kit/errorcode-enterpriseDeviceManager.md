@@ -425,7 +425,7 @@ Failed to uninstall the device management application.
 
 **处理步骤**
 
-尝试重试或者重启设备。
+进行重试操作。
 
 ## 9201001 管理证书失败
 
