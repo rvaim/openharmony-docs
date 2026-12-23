@@ -1469,11 +1469,11 @@ on(type: 'audioCapturerChange', callback: Callback\<audio.AudioCapturerChangeInf
 ```ts
 import { audio } from '@kit.AudioKit';
 
-let capturerChangeInfo: audio.AudioCapturerChangeInfo;
+let audioCapturerChangeInfo: audio.AudioCapturerChangeInfo;
 
 avRecorder.on('audioCapturerChange', (audioCapturerChangeInfo: audio.AudioCapturerChangeInfo) => {
   console.info('audioCapturerChange called');
-  capturerChangeInfo = audioCapturerChangeInfo;
+  audioCapturerChangeInfo = audioCapturerChangeInfo;
 });
 ```
 
