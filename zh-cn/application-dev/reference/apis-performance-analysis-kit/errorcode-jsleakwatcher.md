@@ -90,7 +90,14 @@ Parameter invalid. The input parameter cannot be extended to add a marker.
 
 **可能原因**
 
-obj参数传入不可扩展的ArkTS对象。
+obj参数传入不可扩展的ArkTS对象，例如被@Sendable标记的ArkTS对象。
+
+```
+@Sendable
+class MyObj {
+  name: string = 'demo-obj';
+}
+```
 
 **处理步骤**
 
