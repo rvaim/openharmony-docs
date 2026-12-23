@@ -492,13 +492,9 @@ async function Release(auxPictureObj: image.AuxiliaryPicture) {
   let funcName = "Release";
   if (auxPictureObj != null) {
     auxPictureObj.release();
-    if (auxPictureObj.getType() == null) {
-      console.info(funcName, 'Success !');
-    } else {
-      console.error(funcName, 'Failed !');
-    }
+    console.info(funcName, 'AuxiliaryPicture released successfully.');
   } else {
-    console.error('PictureObj is null');
+    console.error(funcName, 'AuxiliaryPicture is null, nothing to release.');
   }
 }
 ```

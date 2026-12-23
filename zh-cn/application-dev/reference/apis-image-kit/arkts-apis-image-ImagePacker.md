@@ -267,7 +267,7 @@ async function PackToDataFromPixelmapSequence(context : Context) {
   let pixelMapList = await imageSource.createPixelMapList();
   let ops: image.PackingOptionsForSequence = {
     frameCount: 3,  // 指定GIF编码中的帧数为3。
-    delayTimeList: [10, 10, 10],  // 指定GIF编码中3帧的延迟时间分别为100ms、100ms、100ms。
+    delayTimeList: [10, 10, 10],  // 指定GIF编码中3帧的延迟时间分别为10ms、10ms、10ms。
     disposalTypes: [3, 2, 3], // 指定GIF编码中3帧的帧过渡模式分别为3（恢复到之前的状态）、2（恢复背景色)、3(恢复到之前的状态)。
     loopCount: 0 // 指定GIF编码中循环次数为无限循环。
   };
@@ -706,7 +706,7 @@ async function PackToFile(context : Context) {
   let file = fileIo.openSync(path, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE);
   let ops: image.PackingOptionsForSequence = {
     frameCount: 3,  // 指定GIF编码中的帧数为3。
-    delayTimeList: [10, 10, 10],  // 指定GIF编码中3帧的延迟时间分别为100ms、100ms、100ms。
+    delayTimeList: [10, 10, 10],  // 指定GIF编码中3帧的延迟时间分别为10ms、10ms、10ms。
     disposalTypes: [3, 2, 3], // 指定GIF编码中3帧的帧过渡模式分别为3（恢复到之前的状态）、2（恢复背景色)、3(恢复到之前的状态)。
     loopCount: 0 // 指定GIF编码中循环次数为无限循环。
   };
