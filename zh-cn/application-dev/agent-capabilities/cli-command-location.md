@@ -108,7 +108,7 @@ ohos-location enable [--userId <id>]
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
+| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | --help | flag | 否 | 显示 `enable` 子命令帮助信息。 |
 
 ### 返回字段说明
@@ -121,7 +121,7 @@ ohos-location enable [--userId <id>]
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | ERR_LOC_ENABLE_FAIL | 开启位置开关失败 | 检查位置服务是否正常、权限是否满足 |
 
 ### 示例代码
@@ -162,7 +162,7 @@ ohos-location disable [--userId <id>]
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
+| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | --help | flag | 否 | 显示 `disable` 子命令帮助信息。 |
 
 ### 返回字段说明
@@ -175,7 +175,7 @@ ohos-location disable [--userId <id>]
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号)  |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号)  |
 | ERR_LOC_DISABLE_FAIL | 关闭位置开关失败 | 检查位置服务是否正常、权限是否满足 |
 
 ### 示例代码
