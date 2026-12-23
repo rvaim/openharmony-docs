@@ -89,7 +89,7 @@ struct Index {
                   + writeLen);
                 let result = await context.saveEditedContentWithUri(filePath);
                 hilog.info(0x0000, TAG,
-                  `saveContentEditingWithUri result: ${JSON.stringify(result)}`);
+                  `saveEditedContentWithUri result: ${JSON.stringify(result)}`);
               } catch (err) {
                 hilog.error(0x0000, TAG, `writeImage failed:${err}`);
               } finally {
@@ -165,7 +165,7 @@ struct Index {
               context.saveEditedContentWithImage(this.originalImage as image.PixelMap,
                 packOpts).then(data => {
                   hilog.info(0x0000, TAG,
-                    `saveContentEditingWithImage result: ${JSON.stringify(data)}`);
+                    `saveEditedContentWithImage result: ${JSON.stringify(data)}`);
                 }).catch((error: BusinessError) => {
                   hilog.error(0x0000, TAG, `saveEditedContentWithImage failed: ${error.message}`);
                 });
