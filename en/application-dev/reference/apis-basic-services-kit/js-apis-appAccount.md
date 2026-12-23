@@ -1434,7 +1434,7 @@ Subscribes to account information changes of apps.
 
 | Name     | Type                                      | Mandatory  | Description                            |
 | -------- | ---------------------------------------- | ---- | ------------------------------ |
-| type     | 'accountChange'                          | Yes   | Event type to unsubscribe from. The value is **'accountChange'**.|
+| type     | 'accountChange'                          | Yes   | Event type to subscribe to. The value is **'accountChange'**.|
 | owners   | Array&lt;string&gt;                      | Yes   | Application bundle names of the account.                     |
 | callback | Callback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | Yes   | Callback registered to return the list of changed application accounts.          |
 
