@@ -99,7 +99,7 @@ enum Hid_EventType
 | HID_EV_KEY = 0x01 | 按键事件。 |
 | HID_EV_REL = 0x02 | 相对坐标事件。 |
 | HID_EV_ABS = 0x03 | 绝对坐标事件。 |
-| HID_EV_MSC = 0x04 | 特殊事件。 |
+| HID_EV_MSC = 0x04 | 杂项事件。 |
 
 ### Hid_SynEvent
 
