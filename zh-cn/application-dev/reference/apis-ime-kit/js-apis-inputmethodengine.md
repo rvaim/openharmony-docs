@@ -5063,6 +5063,7 @@ setPreviewTextWithStyle(text: string, range: Range, style: PreviewTextStyle): Pr
 | -- | -- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800011 | text preview not supported. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -5116,6 +5117,7 @@ setPreviewTextWithStyleSync(text: string, range: Range, style: PreviewTextStyle)
 | -- | -- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800011 | text preview not supported. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
