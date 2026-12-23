@@ -109,4 +109,9 @@ typedef void (*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, 
 
 **起始版本：** 26.1.0
 
+**参数：**
 
+| 参数项 | 描述 |
+| -- | -- |
+| int32_t resultCode | 证书管理的错误码，请参考[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数的错误码定义。 |
+| void *callerContext | 调用方的上下文信息，通过[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数进行指定。 |
