@@ -52,7 +52,7 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 
    开始直播时调用declarePageInfo，保存返回的页面信息唯一标识key，供后续更新页面信息使用。
 
-   <!-- @[onscreen_declare_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[onscreen_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
 
    ``` TypeScript
      private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
@@ -98,7 +98,7 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 
    直播状态变化时，使用declarePageInfo返回的key，调用updatePageInfo更新页面信息。
 
-   <!-- @[onscreen_update_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[onscreen_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
 
    ``` TypeScript
      private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
