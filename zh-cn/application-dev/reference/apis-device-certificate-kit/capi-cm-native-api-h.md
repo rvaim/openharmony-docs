@@ -1,5 +1,12 @@
 # cm_native_api.h
 
+<!--Kit: Device Certificate Kit-->
+<!--Subsystem: Security-->
+<!--Owner: @wxb_code-->
+<!--Designer: @chande-->
+<!--Tester: @zhangzhi1995-->
+<!--Adviser: @zengyawen-->
+
 ## 概述
 
 定义查询不同类型证书和凭据列表、详情，导入USB Key证书相关的API接口。
