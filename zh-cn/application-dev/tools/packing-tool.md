@@ -3085,7 +3085,7 @@ Packing with multiple threads exception.
 
 **错误描述**
 
-开启native库压缩（[compressNativeLibs()](../quick-start/module-configuration-file.md#配置文件标签)为true）时，打包工具使用多线程压缩模块目录并写入HAP或HSP包，过程中发生异常。
+开启native库压缩时，打包工具使用多线程压缩模块目录并写入HAP或HSP包，过程中发生异常。
 
 **可能原因**
 
