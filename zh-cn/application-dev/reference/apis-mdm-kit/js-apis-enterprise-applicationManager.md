@@ -4189,7 +4189,7 @@ struct Index {
             // 需根据实际情况进行替换
             let bundleName: string = 'com.example.exampleapplication';
             this.iconData = applicationManager.getApplicationIconData(bundleName);
-            console.info(`Succeeded in getting application icon data, iconData length: ${iconData.length}`);
+            console.info(`Succeeded in getting application icon data, iconData length: ${this.iconData.length}`);
           } catch (err) {
             console.error(`Failed to get application icon data. Code is ${err.code}, message is ${err.message}`);
           }
