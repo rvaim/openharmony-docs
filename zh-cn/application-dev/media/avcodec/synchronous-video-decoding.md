@@ -159,14 +159,14 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-2. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
+2. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册视频解码实例的资源回收回调。
 
    从API版本26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
 
    <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
 
    ```c++
-   // 资源回收回调OH_AVCodecOnReclaim实现，系统回收实例时触发。
+   // 资源回收回调函数实现，系统回收实例时触发。
    // 回调中请勿执行耗时操作，建议仅设置标志并尽快返回，由业务线程完成停流、销毁和重建。
    void SampleCallback::OnReclaim(OH_AVCodec *codec, void *userData)
    {
@@ -667,14 +667,14 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    }
    ```
 
-2. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册资源回收回调。
+2. （可选）调用OH_VideoDecoder_RegisterReclaimCallback()注册视频解码实例的资源回收回调。
 
    从API版本26.1.0开始支持，当系统资源紧张（如内存占用高、硬件解码资源不足）时，系统将回收部分硬件解码器实例。仅注册资源回收回调的实例会参与回收并接收回收通知；未注册回调的实例不参与回收、也不会收到通知，请按需注册。
 
    <!-- @[SampleCallback::OnReclaim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/sample_callback.cpp)-->
 
    ```c++
-   // 资源回收回调OH_AVCodecOnReclaim实现，系统回收实例时触发。
+   // 资源回收回调函数实现，系统回收实例时触发。
    // 回调中请勿执行耗时操作，建议仅设置标志并尽快返回，由业务线程完成停流、销毁和重建。
    void SampleCallback::OnReclaim(OH_AVCodec *codec, void *userData)
    {
