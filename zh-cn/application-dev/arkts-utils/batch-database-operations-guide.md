@@ -18,7 +18,7 @@ status: active
 
 对于需要频繁数据库操作的场景，由于读写数据库存在耗时，因此推荐在子线程中操作，避免阻塞UI线程。通过ArkTS提供的TaskPool能力，可以将数据库操作任务移到子线程中。
 
-TaskPool作用是为应用程序提供一个多线程的运行环境，降低整体资源的消耗、提高系统的整体性能，且开发者无需关心线程实例的生命周期。更多原理请参见[TaskPool简介](taskpool-introduction.md)。
+TaskPool的作用是为应用程序提供一个多线程的运行环境，降低整体资源的消耗、提高系统的整体性能，且开发者无需关心线程实例的生命周期。更多原理请参见[TaskPool简介](taskpool-introduction.md)。
 
 TaskPool运作机制示意图
 
