@@ -68,7 +68,7 @@ ohos-location is-enabled
 
 | 返回字段 | 说明 |
 | -------- | -------- |
-| data.isEnabled | `true`：位置开关已开启；`false`：位置开关已关闭。 |
+| isEnabled | `true`：位置开关已开启；`false`：位置开关已关闭。 |
 
 ### 错误码
 
@@ -108,20 +108,20 @@ ohos-location enable [--userId <id>]
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
+| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | --help | flag | 否 | 显示 `enable` 子命令帮助信息。 |
 
 ### 返回字段说明
 
 | 返回字段 | 说明 |
 | -------- | -------- |
-| data.isEnabled | 操作完成后的位置开关状态，固定为 `true`。 |
+| isEnabled | 操作完成后的位置开关状态，固定为 `true`。 |
 
 ### 错误码
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | `100`~`999` 之间的用户 ID |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | ERR_LOC_ENABLE_FAIL | 开启位置开关失败 | 检查位置服务是否正常、权限是否满足 |
 
 ### 示例代码
@@ -162,20 +162,20 @@ ohos-location disable [--userId <id>]
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
+| --userId | integer | 否 | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号) |
 | --help | flag | 否 | 显示 `disable` 子命令帮助信息。 |
 
 ### 返回字段说明
 
 | 返回字段 | 说明 |
 | -------- | -------- |
-| data.isEnabled | 操作完成后的位置开关状态，固定为 `false`。 |
+| isEnabled | 操作完成后的位置开关状态，固定为 `false`。 |
 
 ### 错误码
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](../../basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号)  |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，获取系统账号ID可参考[查询所有已创建的系统账号](./basic-services/account/manage-os-account-sys.md#查询所有已创建的系统账号)  |
 | ERR_LOC_DISABLE_FAIL | 关闭位置开关失败 | 检查位置服务是否正常、权限是否满足 |
 
 ### 示例代码
@@ -222,20 +222,20 @@ ohos-location get-last-approximate-location
 
 | 返回字段 | 说明 |
 | -------- | -------- |
-| data.latitude | 纬度 |
-| data.longitude | 经度 |
-| data.altitude | 海拔高度 |
-| data.accuracy | 精度（米） |
-| data.speed | 速度 |
-| data.direction | 航向 |
-| data.timeStamp | 位置时间戳 |
-| data.timeSinceBoot | 自本次开机到获取位置成功经过的时间（纳秒） |
-| data.isFromMock | 是否来自模拟位置 |
-| data.sourceType | 定位结果来源 |
-| data.altitudeAccuracy | 高度精度 |
-| data.speedAccuracy | 速度精度 |
-| data.directionAccuracy | 航向精度 |
-| data.uncertaintyOfTimeSinceBoot | 位置时间戳不确定度 |
+| latitude | 纬度，单位：度（°） |
+| longitude | 经度，单位：度（°） |
+| altitude | 椭球高（相对 WGS-84 椭球面的高度），单位：米（m） |
+| accuracy | 水平精度，单位：米（m） |
+| speed | 速度，单位：米/秒（m/s） |
+| direction | 航向，单位：度（°） |
+| timeStamp | 位置时间戳（自 Unix 纪元起的毫秒数），单位：毫秒（ms） |
+| timeSinceBoot | 自本次开机到获取位置成功经过的时间，单位：纳秒（ns） |
+| isFromMock | 是否来自模拟位置 |
+| sourceType | 定位结果来源 |
+| altitudeAccuracy | 高度精度，单位：米（m） |
+| speedAccuracy | 速度精度，单位：米/秒（m/s） |
+| directionAccuracy | 航向精度，单位：度（°） |
+| uncertaintyOfTimeSinceBoot | 位置时间戳不确定度，单位：纳秒（ns） |
 
 ### 错误码
 
@@ -281,7 +281,22 @@ ohos-location get-last-precise-location
 
 ### 返回字段说明
 
-同 `get-last-approximate-location`，见上文位置字段说明。
+| 返回字段 | 说明 |
+| -------- | -------- |
+| latitude | 纬度，单位：度（°） |
+| longitude | 经度，单位：度（°） |
+| altitude | 椭球高（相对 WGS-84 椭球面的高度），单位：米（m） |
+| accuracy | 水平精度，单位：米（m） |
+| speed | 速度，单位：米/秒（m/s） |
+| direction | 航向，单位：度（°） |
+| timeStamp | 位置时间戳（自 Unix 纪元起的毫秒数），单位：毫秒（ms） |
+| timeSinceBoot | 自本次开机到获取位置成功经过的时间，单位：纳秒（ns） |
+| isFromMock | 是否来自模拟位置 |
+| sourceType | 定位结果来源 |
+| altitudeAccuracy | 高度精度，单位：米（m） |
+| speedAccuracy | 速度精度，单位：米/秒（m/s） |
+| directionAccuracy | 航向精度，单位：度（°） |
+| uncertaintyOfTimeSinceBoot | 位置时间戳不确定度，单位：纳秒（ns） |
 
 ### 错误码
 
@@ -331,7 +346,20 @@ ohos-location get-current-approximate-location [--priority <accuracy|speed>] [--
 
 | 返回字段 | 说明 |
 | -------- | -------- |
-| data | 定位结果，字段同“获取缓存粗略位置”；若等待超时且无缓存结果，`data` 可能为空。 |
+| latitude | 纬度，单位：度（°） |
+| longitude | 经度，单位：度（°） |
+| altitude | 椭球高（相对 WGS-84 椭球面的高度），单位：米（m） |
+| accuracy | 水平精度，单位：米（m） |
+| speed | 速度，单位：米/秒（m/s） |
+| direction | 航向，单位：度（°） |
+| timeStamp | 位置时间戳（自 Unix 纪元起的毫秒数），单位：毫秒（ms） |
+| timeSinceBoot | 自本次开机到获取位置成功经过的时间，单位：纳秒（ns） |
+| isFromMock | 是否来自模拟位置 |
+| sourceType | 定位结果来源 |
+| altitudeAccuracy | 高度精度，单位：米（m） |
+| speedAccuracy | 速度精度，单位：米/秒（m/s） |
+| directionAccuracy | 航向精度，单位：度（°） |
+| uncertaintyOfTimeSinceBoot | 位置时间戳不确定度，单位：纳秒（ns） |
 
 ### 错误码
 
@@ -390,7 +418,20 @@ ohos-location get-current-precise-location [--priority <accuracy|speed>] [--time
 
 | 返回字段 | 说明 |
 | -------- | -------- |
-| data | 定位结果，字段同“获取缓存粗略位置”；若等待超时且无缓存结果，`data` 可能为空。 |
+| latitude | 纬度，单位：度（°） |
+| longitude | 经度，单位：度（°） |
+| altitude | 椭球高（相对 WGS-84 椭球面的高度），单位：米（m） |
+| accuracy | 水平精度，单位：米（m） |
+| speed | 速度，单位：米/秒（m/s） |
+| direction | 航向，单位：度（°） |
+| timeStamp | 位置时间戳（自 Unix 纪元起的毫秒数），单位：毫秒（ms） |
+| timeSinceBoot | 自本次开机到获取位置成功经过的时间，单位：纳秒（ns） |
+| isFromMock | 是否来自模拟位置 |
+| sourceType | 定位结果来源 |
+| altitudeAccuracy | 高度精度，单位：米（m） |
+| speedAccuracy | 速度精度，单位：米/秒（m/s） |
+| directionAccuracy | 航向精度，单位：度（°） |
+| uncertaintyOfTimeSinceBoot | 位置时间戳不确定度，单位：纳秒（ns） |
 
 ### 错误码
 
