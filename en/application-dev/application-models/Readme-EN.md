@@ -78,7 +78,7 @@
   - App Startup<!--app-start-->
     - [Application Startup Process](application-startup-process.md)
     - [App Startup Settings](application-startup-options.md)
-    - [App Startup Framework AppStartup](app-startup.md)
+    - [AppStartup](app-startup.md)
     - [App Preloading](preload-application.md)
     - [Application Quick Start](hyperstartup-application.md)
   - [App Exit](app-stop.md)<!--RP2--><!--RP2End-->
