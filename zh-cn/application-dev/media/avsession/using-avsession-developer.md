@@ -1,7 +1,7 @@
 ---
 kits: ["AVSession Kit / 音视频播控服务"]
-description: "介绍音视频应用使用ArkTS作为媒体会话提供方接入AVSession的开发流程，涵盖会话创建激活、元数据与播放状态设置、播控命令监听及资源释放。"
-keywords: [媒体会话提供方, AVMetadata, AVPlaybackState, 播控命令监听, 媒体播放列表, 会话激活, 固定播控命令, 高级播控事件]
+description: "介绍音视频应用使用ArkTS作为媒体会话提供方接入AVSession的开发流程，涵盖会话创建激活、元数据与播放状态设置、播控命令监听、多模块会话抢占及资源释放。"
+keywords: [媒体会话提供方, AVMetadata, AVPlaybackState, 播控命令监听, 媒体播放列表, 会话激活, 固定播控命令, 高级播控事件，多会话并发]
 doctype: guide
 status: active
 ---
@@ -658,7 +658,7 @@ status: active
 
 ## 多会话并发场景
 
-一个应用进程仅允许存在一个AVSession对象。当应用内多个模块（如浏览器小说播放与网页视频）需要复用同一会话时，可通过抢占机制实现会话对象复用。
+一个UIAbility仅允许存在一个AVSession对象，重复创建会失败。当应用内多个模块（如浏览器小说播放与网页视频）需要复用同一会话时，可通过抢占机制实现会话对象复用。
 
 ### 抢占机制
 
