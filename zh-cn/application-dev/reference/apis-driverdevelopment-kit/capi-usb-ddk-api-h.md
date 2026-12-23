@@ -70,7 +70,7 @@ int32_t OH_Usb_Init(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode) 调用接口成功。<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode) 连接USB DDK服务失败或内部错误，请检查USB DDK服务状态后重试。<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode) 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode) 内存分配失败，请检查内存大小和有效性。 |
+| int32_t | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode) 调用接口成功。<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode) 连接USB DDK服务失败或内部错误。<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode) 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode) 内存分配失败，请检查内存大小和有效性。 |
 
 ### OH_Usb_Release()
 
@@ -317,7 +317,7 @@ int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct Usb
 | const struct [UsbControlRequestSetup](capi-usbddk-usbcontrolrequestsetup.md) *setup | 控制传输请求的参数，对应USB协议中的Setup Data，详细定义请参考[UsbControlRequestSetup](capi-usbddk-usbcontrolrequestsetup.md)。 |
 | uint32_t timeout | 超时时间（单位：毫秒），表示未收到响应时等待的最大时间，设置为0表示无限制等待。 |
 | uint8_t *data | 要读取的数据缓冲区，用于存放从设备读取到的数据。 |
-| uint32_t *dataLen | 表示data的数据长度（单位：Byte），取值应不小于setup包中wLength字段指定的数据长度。在函数返回后，表示实际读取到的数据的长度。 |
+| uint32_t *dataLen | 表示data的数据长度，取值应不小于setup包中wLength字段指定的数据长度。在函数返回后，表示实际读取到的数据的长度。 |
 
 **返回：**
 
@@ -348,7 +348,7 @@ int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct Us
 | const struct [UsbControlRequestSetup](capi-usbddk-usbcontrolrequestsetup.md) *setup | 控制传输请求的参数，对应USB协议中的Setup Data，详细定义请参考[UsbControlRequestSetup](capi-usbddk-usbcontrolrequestsetup.md)。 |
 | uint32_t timeout | 超时时间（单位：毫秒），表示未收到响应时等待的最大时间，设置为0表示无限制等待。 |
 | const uint8_t *data | 要写入的数据缓冲区，指向要往设备发送的数据。 |
-| uint32_t dataLen | 表示data数据长度（单位：Byte），取值应与setup包中的wLength字段一致，且最大不超过1024。 |
+| uint32_t dataLen | 表示data数据长度，取值应与setup包中的wLength字段一致，且最大不超过1024。 |
 
 **返回：**
 
@@ -542,7 +542,7 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub)
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode) 调用接口成功。<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode) 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode) 连接USB DDK服务失败，请先调用[OH_Usb_Init](#oh_usb_init)完成初始化。<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode) 入参nonRootHub为空指针，请检查参数有效性。 |
+| int32_t | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode) 查询操作成功。<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode) 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode) 连接USB DDK服务失败，请先调用[OH_Usb_Init](#oh_usb_init)完成初始化。<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode) 入参nonRootHub为空指针，请检查参数有效性。 |
 
 ### OH_Usb_CreateDeviceMemBuffer()
  
