@@ -94,8 +94,6 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
    ``` C++
    // 为URI资源文件创建source资源实例（可选）。使用网络URI前需先在module.json5中申请Internet权限。
    source_ = OH_AVSource_CreateWithURI(const_cast<char *>(info.source.inputUri.c_str()));
-   CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
-       "Create demuxer source failed, uri: %{public}s", info.source.inputUri.c_str());
    ```
 
    <!-- @[Demuxer::CreateSourceWithDataSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
@@ -108,8 +106,6 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
        "Get file status failed, path: %{public}s", g_filePath.c_str());
    OH_AVDataSource dataSource = {fileStatus.st_size, AVSourceReadAt};
    source_ = OH_AVSource_CreateWithDataSource(&dataSource);
-   CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
-       "Create demuxer source with data source failed, path: %{public}s", g_filePath.c_str());
    ```
 
    <!-- @[Demuxer::CreateSourceWithFD](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
@@ -120,9 +116,6 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
    // fd指向多个连续拼接的资源文件时（如多个mp3二进制拼接），offset、fileSize按实际偏移和大小设置。
    source_ = OH_AVSource_CreateWithFD(info.source.inputFd, info.source.inputFileOffset,
        info.source.inputFileSize);
-   CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
-       "Create demuxer source failed, fd: %{public}d, offset: %{public}" PRId64", file size: %{public}" PRId64,
-       info.source.inputFd, info.source.inputFileOffset, info.source.inputFileSize);
    ```
 
    开发者HAP中使用open获取fd时，filepath需要转换为[沙箱路径](../../file-management/app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系)，才能获取沙盒资源。
@@ -367,8 +360,13 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
    {
        OH_AVDemuxer_SelectTrackByID(demuxer_, index);
    
-       char *videoCodecMime = nullptr;
-       OH_AVFormat_GetStringValue(trackFormat.get(), OH_MD_KEY_CODEC_MIME, const_cast<char const **>(&videoCodecMime));
+       const char *videoCodecMime = nullptr;
+       OH_AVFormat_GetStringValue(trackFormat.get(), OH_MD_KEY_CODEC_MIME, &videoCodecMime);
+       // 此处已确认轨道类型为视频。解封装器可能用图片MIME标记Motion JPEG。
+       if (videoCodecMime != nullptr && (strcmp(videoCodecMime, OH_AVCODEC_MIMETYPE_IMAGE_JPG) == 0 ||
+           strcmp(videoCodecMime, MJPEG_IMAGE_MIME) == 0)) {
+           videoCodecMime = OH_AVCODEC_MIMETYPE_VIDEO_MJPEG;
+       }
        if (videoCodecMime == nullptr || strncmp(videoCodecMime, "video/", strlen("video/")) != 0) {
            AVCODEC_SAMPLE_LOGW("Not a video track, mime: %{public}s", videoCodecMime);
            return;
@@ -379,26 +377,16 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
        OH_AVFormat_GetDoubleValue(trackFormat.get(), OH_MD_KEY_FRAME_RATE, &info.video.frameRate);
        OH_AVFormat_GetLongValue(trackFormat.get(), OH_MD_KEY_BITRATE, &info.video.bitrate);
        OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_ROTATION, &info.video.rotation);
-       int32_t colorPrimary = static_cast<int32_t>(info.video.primary);
-       if (OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_COLOR_PRIMARIES, &colorPrimary)) {
-           info.video.primary = static_cast<OH_ColorPrimary>(colorPrimary);
-       }
-       int32_t transfer = static_cast<int32_t>(info.video.transfer);
-       if (OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_TRANSFER_CHARACTERISTICS, &transfer)) {
-           info.video.transfer = static_cast<OH_TransferCharacteristic>(transfer);
-       }
-       int32_t matrix = static_cast<int32_t>(info.video.matrix);
-       if (OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_MATRIX_COEFFICIENTS, &matrix)) {
-           info.video.matrix = static_cast<OH_MatrixCoefficient>(matrix);
-       }
-       OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_RANGE_FLAG, &info.video.rangFlag);
-       int32_t hdrVividContainerSignaled = 0;
-       if (OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_VIDEO_IS_HDR_VIVID,
-           &hdrVividContainerSignaled)) {
-           info.video.hdrVividContainerSignaled = hdrVividContainerSignaled == 1;
-       }
+       ReadVideoColorInfo(trackFormat.get(), info.video);
    
        info.video.videoCodecMime = videoCodecMime;
+       info.video.codecConfig = ReadCodecConfig(trackFormat.get());
+       info.video.rawVideoInputPixelFormat.reset();
+       int32_t rawVideoInputPixelFormat = 0;
+       if (info.video.videoCodecMime == RAW_VIDEO_MIME &&
+           OH_AVFormat_GetIntValue(trackFormat.get(), RAW_VIDEO_INPUT_PIXEL_FORMAT, &rawVideoInputPixelFormat)) {
+           info.video.rawVideoInputPixelFormat = rawVideoInputPixelFormat;
+       }
        OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_PROFILE, &info.video.hevcProfile);
        videoTrackId_ = index;
    
@@ -443,6 +431,9 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
        info.audio = candidateInfo.audio;
        // 读取音频样本时使用此容器轨道ID，因此必须和上方选中的元数据同步。
        audioTrackId_ = trackIndex;
+       audioTimestampDivisor_ = ResolveAudioTimestampDivisor(info);
+       firstAudioTimestampUs_.reset();
+       audioTimestampDivisorVerified_ = false;
        LogAudioConfig(info, info.audio.audioCodecMime.c_str());
        return AVCODEC_SAMPLE_ERR_OK;
    }
@@ -456,6 +447,14 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
    int32_t Demuxer::Seek(int64_t positionMs, OH_AVSeekMode mode)
    {
        std::lock_guard<std::mutex> lock(demuxerMutex_);
+       if (elementaryStream_ != nullptr) {
+           const int64_t maxPositionMs = std::numeric_limits<int64_t>::max() / US_PER_MILLISECOND;
+           CHECK_AND_RETURN_RET_LOG(positionMs >= 0 && positionMs <= maxPositionMs, AVCODEC_SAMPLE_ERR_ERROR,
+               "Invalid elementary stream seek position");
+           CHECK_AND_RETURN_RET_LOG(elementaryStream_->Seek(positionMs * US_PER_MILLISECOND,
+               ToElementarySeekMode(mode)), AVCODEC_SAMPLE_ERR_ERROR, "Seek elementary video sample failed");
+           return AVCODEC_SAMPLE_ERR_OK;
+       }
        CHECK_AND_RETURN_RET_LOG(demuxer_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Demuxer is null");
        int32_t ret = OH_AVDemuxer_SeekToTime(demuxer_, positionMs, mode);
        if (ret == AV_ERR_OK) {
@@ -528,12 +527,15 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
        // 注意：在avi、mpg、wmv格式下，由于容器标准不支持封装时间戳信息，
        // demuxer解出的帧中不含pts信息，需要调用方根据帧率及解码出帧后的显示顺序自行计算显示时间戳信息。
        std::lock_guard<std::mutex> lock(demuxerMutex_);
+       if (elementaryStream_ != nullptr) {
+           return ReadElementarySample(trackId, buffer, attr);
+       }
        CHECK_AND_RETURN_RET_LOG(demuxer_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Demuxer is null");
        int32_t ret = OH_AVDemuxer_ReadSampleBuffer(demuxer_, trackId, buffer);
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Read sample failed");
        ret = OH_AVBuffer_GetBufferAttr(buffer, &attr);
        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "GetBufferAttr failed");
-       return AVCODEC_SAMPLE_ERR_OK;
+       return CorrectAudioTimestamp(trackId, buffer, attr);
    }
    ```
 
@@ -578,6 +580,7 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
         std::lock_guard<std::mutex> lock(demuxerMutex_);
         // 需要用户调用OH_AVDemuxer_Destroy接口成功后，手动将实例置为nullptr，对同一实例重复调用会导致程序错误。
         // Demuxer必须先于Source销毁；fd由应用侧管理，不由解封装模块关闭。
+        elementaryStream_.reset();
         if (demuxer_ != nullptr) {
             OH_AVDemuxer_Destroy(demuxer_);
             demuxer_ = nullptr;
