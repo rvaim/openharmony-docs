@@ -1089,7 +1089,7 @@ AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession* avsession, char* moduleName)
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | 媒体会话对象。 |
-|  char* moduleName | 抢占会话的模块名。 |
+| char* moduleName | 抢占会话的模块名。 |
 
 **返回：**
 
