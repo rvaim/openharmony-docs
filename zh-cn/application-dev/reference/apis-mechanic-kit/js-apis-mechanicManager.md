@@ -429,6 +429,9 @@ console.info(`isSupported: ${isSupported}`);
 | 名称         | 值  | 说明              |
 | ----------- | ---- | --------------- |
 | GIMBAL_DEVICE | 0 | 便携式云台设备。 |
+| DESKTOP_GIMBAL_DEVICE | 1 | 桌面云台。 |
+| WHEELED_BASE_DEVICE | 2 | 轮式底座。 |
+| POCKET_GIMBAL_CAMERA_DEVICE | 3 | 口袋云台相机。 |
 
 ## AttachState
 

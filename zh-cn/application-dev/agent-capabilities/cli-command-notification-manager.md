@@ -21,7 +21,7 @@ ohos-notificationManager <subcommand> [options]
 
 - **权限要求**：除help和publish外，执行各子命令所需的权限不同，详见[命令列表](#命令列表)及各命令的约束限制。涉及的权限包括ohos.permission.NOTIFICATION_CONTROLLER和ohos.permission.NOTIFICATION_AGENT_CONTROLLER，两者的权限级别均为system_core，授权方式均为system_grant。
 - **系统服务**：需要通知服务正常运行。
-- **调用方式**：Agent需在应用内通过Native（C/C++）代码以fork+execvp方式调用，详情请参见[实现CLI调用](cli-invocation-guide.md)。
+- **调用方式**：Agent需在应用内通过Native（C/C++）代码以POSIX子进程执行方式调用，详情请参见[实现CLI调用](cli-invocation-guide.md)。
 
 ## 命令列表
 

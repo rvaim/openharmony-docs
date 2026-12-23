@@ -32,9 +32,9 @@ typedef struct InputMethod_PrivateCommand InputMethod_PrivateCommand
 | [OH_PrivateCommand_Create()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_create) | 创建InputMethod_PrivateCommand实例。|
 | [OH_PrivateCommand_Destroy()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_destroy) | 销毁InputMethod_PrivateCommand实例。 |
 | [OH_PrivateCommand_SetKey()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setkey) | 设置key值。 |
-| [OH_PrivateCommand_SetBoolValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setboolvalue) | 设置布尔类型value值。 |
-| [OH_PrivateCommand_SetIntValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setintvalue) | 设置整数类型value值。 |
-| [OH_PrivateCommand_SetStrValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setstrvalue) | 设置字符串类型value值。 |
+| [OH_PrivateCommand_SetBoolValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setboolvalue) | 设置布尔类型value值。<br>**说明：** 布尔、整数、字符串三种value类型互斥，同一实例仅支持设置一种类型的value。 |
+| [OH_PrivateCommand_SetIntValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setintvalue) | 设置整数类型value值。<br>**说明：** 布尔、整数、字符串三种value类型互斥，同一实例仅支持设置一种类型的value。 |
+| [OH_PrivateCommand_SetStrValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setstrvalue) | 设置字符串类型value值。<br>**说明：** 布尔、整数、字符串三种value类型互斥，同一实例仅支持设置一种类型的value。 |
 | [OH_PrivateCommand_GetKey()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getkey) | 获取key值。 |
 | [OH_PrivateCommand_GetValueType()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getvaluetype) | 获取value的数据类型。 |
 | [OH_PrivateCommand_GetBoolValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getboolvalue) | 获取布尔类型value值。 |

@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍如何获取系统字体配置信息并按字体家族名切换系统字体，以及通过禁用系统字体避免回退，确保应用仅使用自定义字体渲染。"
+keywords: [系统字体, 字体配置信息, 字体家族名, 系统字体切换, 禁用系统字体, 字体回退]
+doctype: guide
+status: active
+---
+
 # 系统字体的信息获取和使用（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->

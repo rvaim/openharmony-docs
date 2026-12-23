@@ -136,9 +136,115 @@
   @Require @Env(SystemProperties.BREAK_POINT) breakpoint3: uiObserver.WindowSizeLayoutBreakpointInfo; // 错误写法，编译时报错
   @Local @Env(SystemProperties.BREAK_POINT) breakpoint4: uiObserver.WindowSizeLayoutBreakpointInfo; // 错误写法，编译时报错
   ```
-- \@Env装饰的变量在\@Component和\@ComponentV2传递遵循以下规则：
-  - \@Env装饰的变量仅能用于初始化\@ComponentV2中@Param装饰的变量，否则会有编译时报错。
-  - \@Env装饰的变量仅能用于初始化\@Component中常规变量，否则会有编译时报错。需要注意，通过[BuilderNode](../reference/apis-arkui/js-apis-arkui-builderNode.md)切换窗口，会导致\@Env依据新的窗口更新环境变量实例。在切换窗口的场景中，不建议开发者使用\@Env变量来初始化子组件的常规变量，否则会造成该常规变量无法被\@Env通知触发其关联UI组件刷新。具体示例可见[通过BuilderNode切换窗口](#通过buildernode切换窗口)。
+- 在同一自定义组件中，声明其他成员变量时，不能直接使用\@Env装饰的变量或其属性进行初始化，否则会有编译时报错。
+
+- 不同环境变量的初始化时机不同。组件构造阶段，`WritableEnvKey`对应的局部环境值还未初始化，此时通过\@Env读取会得到`undefined`。
+
+  以下示例使用`WritableEnvKey.FONT_SCALE`（从API版本26.0.0开始支持）。父组件通过`WithEnv`设置局部字体缩放比例。子组件在构造阶段通过方法读取该值，并在`build()`中分别显示构造阶段保存的值和当前值。
+
+  <!-- @[EnvFontScaleInitialization](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EnvSample/entry/src/main/ets/pages/EnvFontScaleInitialization.ets) -->
+
+  ``` TypeScript
+  import { WithEnv } from '@kit.ArkUI';
+
+  @Entry
+  @ComponentV2
+  struct Index {
+    build() {
+      WithEnv() {
+        FontScaleExample()
+      }
+      .env(WritableEnvKey.FONT_SCALE, 1.5)
+    }
+  }
+
+  @ComponentV2
+  struct FontScaleExample {
+    @Env(WritableEnvKey.FONT_SCALE) fontScale: number;
+    // 构造阶段尚未取得局部字体缩放比例，此时读取结果为 undefined
+    private fontScaleAtConstruction: number | undefined = this.readFontScale();
+
+    private readFontScale(): number | undefined {
+      return this.fontScale;
+    }
+
+    build() {
+      Column() {
+        Text(`构造阶段保存的字体缩放比例：${this.fontScaleAtConstruction}`)
+        Text(`当前局部字体缩放比例：${this.fontScale}`)
+      }
+    }
+  }
+  ```
+
+  构造阶段保存的值为`undefined`。子组件取得局部环境值后，当前字体缩放比例显示为`1.5`，`fontScaleAtConstruction`的值保持不变。
+
+  ![env-font-scale-initialization](./figures/env-font-scale-initialization.png)
+
+- 在`aboutToAppear()`等非声明阶段将\@Env装饰的变量赋给其他成员变量时，接收变量保存当时的值或对象引用。\@Env装饰的变量整体赋值时，框架不会自动为接收变量重新赋值。具体行为见下表。
+
+  | \@Env装饰的变量类型 | 可被赋值的变量 | 环境变化后的表现 |
+  | --- | --- | --- |
+  | 简单类型，如窗口是否获焦（`ReadonlyEnvKey.WINDOW_IS_FOCUSED`） | 常规变量、[\@State](./state-management/arkts-state.md)等V1状态变量，以及[\@Local](./state-management/arkts-new-local.md)等V2状态变量 | 接收变量保留赋值时的值。给接收变量重新赋值不会改变环境变量。 |
+  | 可观察对象，如`SystemProperties.BREAK_POINT`对应的断点信息对象 | 常规变量、\@Local装饰的变量 | 接收变量和\@Env装饰的变量引用同一个对象时，该对象的\@Trace属性变化会触发读取该属性的UI刷新。如果\@Env装饰的变量获取了新实例，接收变量仍引用原实例。 |
+
+  \@Env返回的可观察对象是[\@ObservedV2](./state-management/arkts-new-observedV2-and-trace.md)装饰的类实例。将该对象赋给\@State等V1状态变量会导致运行时报错，错误码为[140115](../reference/apis-arkui/errorcode-stateManagement.md#140115-状态管理v1状态变量使用了非法的类型)。
+
+  以下示例在`aboutToAppear()`中将断点对象分别赋给V1组件的常规变量和V2组件的\@Local变量。
+
+  <!-- @[EnvBreakpointReference](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EnvSample/entry/src/main/ets/pages/EnvBreakpointReference.ets) -->
+
+  ``` TypeScript
+  import { uiObserver } from '@kit.ArkUI';
+
+  @Entry
+  @Component
+  struct Index {
+    @Env(SystemProperties.BREAK_POINT) breakpoint: uiObserver.WindowSizeLayoutBreakpointInfo;
+    @State breakpointCopy: uiObserver.WindowSizeLayoutBreakpointInfo | undefined = undefined;
+    private breakpointCopy2: uiObserver.WindowSizeLayoutBreakpointInfo | undefined = undefined;
+
+    aboutToAppear(): void {
+      // 将断点对象赋给@State变量会导致运行时报错，错误码为140115
+      // this.breakpointCopy = this.breakpoint;
+      // 常规变量可以保存断点对象的引用
+      this.breakpointCopy2 = this.breakpoint;
+    }
+
+    build() {
+      Column() {
+        Text(`当前宽度断点：${this.breakpoint.widthBreakpoint}`)
+        Text(`通过对象引用读取的宽度断点：${this.breakpointCopy2?.widthBreakpoint}`)
+        BreakpointExample()
+      }
+    }
+  }
+
+  @ComponentV2
+  struct BreakpointExample {
+    @Env(SystemProperties.BREAK_POINT) breakpoint: uiObserver.WindowSizeLayoutBreakpointInfo;
+    // 声明成员变量时直接读取@Env装饰的变量会导致编译报错
+    // @Local initialBreakpoint: WidthBreakpoint = this.breakpoint.widthBreakpoint;
+    @Local breakpointRef: uiObserver.WindowSizeLayoutBreakpointInfo | undefined = undefined;
+
+    aboutToAppear(): void {
+      this.breakpointRef = this.breakpoint;
+    }
+
+    build() {
+      Column() {
+        Text(`当前宽度断点：${this.breakpoint.widthBreakpoint}`)
+        Text(`通过对象引用读取的宽度断点：${this.breakpointRef?.widthBreakpoint}`)
+      }
+    }
+  }
+  ```
+
+  ![env-breakpoint-reference](./figures/env-breakpoint-reference.png)
+
+- 父组件将\@Env装饰的变量直接传给子组件时，需遵循以下规则，否则会有编译时报错。
+  - 子组件使用\@ComponentV2时，只能传给[\@Param](./state-management/arkts-new-param.md)装饰的变量。
+  - 子组件使用\@Component时，只能传给常规变量。通过[BuilderNode](../reference/apis-arkui/js-apis-arkui-builderNode.md)切换窗口后，\@Env可能会获取新的环境变量实例，子组件的常规变量仍引用原实例。此时建议通过闭包获取最新的实例，具体示例见[通过BuilderNode切换窗口](#通过buildernode切换窗口)。
   ```ts
   import { uiObserver } from '@kit.ArkUI';
   
@@ -193,7 +299,7 @@
 
 ## \@Env初始化流程
 
-\@Env变量不允许开发者初始化，其值由框架根据当前窗口的环境变量自动提供，\@Env变量在被第一次读值的时候，会触发初始化。\@Env变量初始化遵循以下流程：
+\@Env装饰的变量由框架在首次读取时初始化。以`SystemProperties.BREAK_POINT`为例，框架按以下步骤查找或创建环境变量实例。
 
 1. 从父组件中查找已有实例：
    - 向上递归查找父组件。

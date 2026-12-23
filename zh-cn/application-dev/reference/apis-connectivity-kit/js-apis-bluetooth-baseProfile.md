@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供不同的蓝牙技术协议的基础公共方法，为[A2DP](../../connectivity/bluetooth/terminology.md#a2dp)、[HFP](../../connectivity/bluetooth/terminology.md#hfp)、[PAN](../../connectivity/bluetooth/terminology.md#pan)等蓝牙[Profile](../../connectivity/bluetooth/terminology.md#profile)提供连接状态查询、连接状态订阅与取消订阅等公共能力，适用于需要在应用中统一管理多种蓝牙Profile连接状态的场景。
+本模块提供不同的蓝牙技术协议的基础公共方法，为[A2DP](../../connectivity/bluetooth/terminology.md#advanced-audio-distribution-profile-a2dp增强音频分发协议)、[HFP](../../connectivity/bluetooth/terminology.md#hands-free-profile-hfp免提协议)、[PAN](../../connectivity/bluetooth/terminology.md#personal-area-network-pan蓝牙个人局域网协议)等蓝牙[Profile](../../connectivity/bluetooth/terminology.md#profile规范)提供连接状态查询、连接状态订阅与取消订阅等公共能力，适用于需要在应用中统一管理多种蓝牙Profile连接状态的场景。
 
 > **说明：**
 >
@@ -49,7 +49,7 @@ type ProfileConnectionState = constant.ProfileConnectionState
 | deviceId | string                        | 否   | 否   | 对端设备地址，例如："11:22:33:44:55:66"。   |
 | state    | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate)        | 否   | 否   | Profile连接状态。 |
 | cause<sup>12+</sup>| [DisconnectCause](#disconnectcause12) | 否 | 否 | Profile断开连接的原因。|
-| role| [PanRole](#panrole) | 否 | 是 | 当前对端设备对应的[PAN](../../connectivity/bluetooth/terminology.md#pan)角色。仅PAN Profile连接状态发生变化时返回该字段，非PAN场景下该字段不存在。<br> **起始版本**：26.0.0|
+| role| [PanRole](#panrole) | 否 | 是 | 当前对端设备对应的[PAN](../../connectivity/bluetooth/terminology.md#personal-area-network-pan蓝牙个人局域网协议)角色。仅PAN Profile连接状态发生变化时返回该字段，非PAN场景下该字段不存在。<br> **起始版本**：26.0.0|
 
 ## DisconnectCause<sup>12+</sup>
 
@@ -80,8 +80,8 @@ type ProfileConnectionState = constant.ProfileConnectionState
 
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| ROLE_PANNAP            | 0    |[NAP](../../connectivity/bluetooth/terminology.md#nap)角色。 |
-| ROLE_PANU      | 1    |[PANU](../../connectivity/bluetooth/terminology.md#panu)角色。 |
+| ROLE_PANNAP            | 0    |[NAP](../../connectivity/bluetooth/terminology.md#network-access-point-nap网络接入点)角色。 |
+| ROLE_PANU      | 1    |[PANU](../../connectivity/bluetooth/terminology.md#personal-area-network-user-panu个人局域网用户)角色。 |
 
 
 ## BaseProfile.getConnectedDevices

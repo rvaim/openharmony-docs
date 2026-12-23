@@ -15,12 +15,12 @@ CLI的权限要求与调用方式及执行的命令相关，开发者需根据�
 
 | 调用场景 | 所需权限 | 说明 |
 | -------- | -------- | -------- |
-| 通过cliManager接口执行命令 | ohos.permission.EXEC_PUBLIC_CLI_TOOL | 从API版本26.0.1开始，三方应用可申请该权限并通过接口执行CLI命令。 |
-| 通过cliManager接口查询工具 | ohos.permission.QUERY_PUBLIC_CLI_TOOL | 从API版本26.1.0开始支持，仅可查询public工具。 |
-| 应用内通过fork+execvp直接调用ohos-aa工具 | ohos.permission.CUSTOM_SANDBOX | 权限级别为system_basic，授权方式为系统授权（system_grant），允许应用自定义沙箱。 |
-| 执行具体CLI命令 | 以各命令的权限要求为准 | 各命令权限要求不同，如字体管理命令需申请ohos.permission.UPDATE_FONT、窗口管理命令需申请ohos.permission.CONTROL_DEVICE，详见对应命令文档。 |
+| 通过cliManager接口执行命令 | [ohos.permission.EXEC_PUBLIC_CLI_TOOL](../security/AccessToken/permissions-for-all.md#ohospermissionexec_public_cli_tool) | 从API版本26.0.1开始，三方应用可申请该权限并通过接口执行CLI命令。 |
+| 通过cliManager接口查询工具 | [ohos.permission.QUERY_PUBLIC_CLI_TOOL](../security/AccessToken/permissions-for-all.md#ohospermissionquery_public_cli_tool) | 从API版本26.1.0开始支持，仅可查询public工具。 |
+| 应用内通过POSIX子进程执行方式直接调用ohos-aa工具 | [ohos.permission.CUSTOM_SANDBOX](../security/AccessToken/restricted-permissions.md#ohospermissioncustom_sandbox) | 权限级别为system_basic，授权方式为系统授权（system_grant），允许应用自定义沙箱。 |
+| 执行具体CLI命令 | 以各命令的权限要求为准 | 各命令权限要求不同，如窗口管理命令需申请ohos.permission.CONTROL_DEVICE，详见对应命令文档。 |
 
-下面以应用内通过fork+execvp调用ohos-aa工具为例，说明权限的声明与配置方法：
+下面以应用内通过POSIX子进程执行方式调用ohos-aa工具为例，说明权限的声明与配置方法：
 
 1. 在应用工程的[module.json5配置文件](../quick-start/module-configuration-file.md#配置文件示例)的`requestPermissions`字段中声明`ohos.permission.CUSTOM_SANDBOX`权限，详见[向应用申请权限](../security/AccessToken/determine-application-mode.md)。
 

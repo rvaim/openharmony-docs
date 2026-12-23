@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=b09e692fe2a985cba0032fc586c23d65a7bb28bf translatedAt=2026-12-10T08:46:40.355Z nl=1 -->
+<!-- md-trans-meta sourceCommit=35cd11e24a4acf67a0f4737251b5354680032f9c translatedAt=2026-12-22T11:40:13.087Z nl=1 -->
 
 ## When to Use
 
@@ -43,55 +43,155 @@ The following issues can occur when calling CLI commands:
 
 The complete workflow consists of the following steps:
 
-> **NOTE**
->
-> This section shows key code snippets. For the complete example, see [In-App Invocation](cli-command-aa.md#in-app-invocation) in the ohos-aa guide.
-
 1. **Configure module.json5**: Declare `ohos.permission.CUSTOM_SANDBOX` and the PC/2-in-1 device type in the [module.json5 configuration file](../quick-start/module-configuration-file.md#configuration-file-example). See [Requesting CLI Access Permissions](cli-permission-guide.md).
 
+    <!-- @[cli_start_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/module.json5) -->
     ```json5
     {
       "module": {
-        "deviceTypes": ["2in1"],
+        "name": "entry",
+        "type": "entry",
+        "deviceTypes": [
+          "2in1"
+        ],
+        "abilities": [
+          {
+            "name": "EntryAbility",
+            "srcEntry": "./ets/entryability/EntryAbility.ets",
+            "exported": true
+          }
+        ],
         "requestPermissions": [
-          { "name": "ohos.permission.CUSTOM_SANDBOX" }
+          {
+            "name": "ohos.permission.CUSTOM_SANDBOX"
+          }
         ]
       }
     }
     ```
 
-2. **Implement fork and execvp in native code**: Use `fork()` to create a child process and `execvp()` to run the CLI executable in the child. Use `waitpid()` in the parent to wait for the child and obtain its exit code.
+2. **Implement fork and execvp in native code**: Use `fork()` to create a child process and `execvp()` to run the CLI executable in the child. Use `waitpid()` in the parent to wait for the child and obtain its exit code. This example uses the `start` command of ohos-aa.
 
+    <!-- @[cli_start_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/cpp/napi_init.cpp) -->
     ```cpp
-    std::string aaCmd = "/system/bin/cli_tool/executable/ohos-aa";
-    std::vector<char*> execArgs;
-    // Build the command arguments...
-    execArgs.push_back(nullptr);
+    #include "napi/native_api.h"
+    #include <unistd.h>
+    #include <sys/wait.h>
+    #include <string>
+    #include <vector>
 
-    pid_t pid = fork();
-    if (pid == 0) {
-        execvp(aaCmd.c_str(), execArgs.data());
-        _exit(127);
+    static napi_value ForkAndExecute(napi_env env, napi_callback_info info)
+    {
+        size_t argc = 2;
+        napi_value args[2] = {nullptr};
+        napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
+        // Read the bundleName and abilityName parameters
+        const size_t bufSize = 1024;
+        char buf[bufSize];
+        size_t len = 0;
+        napi_get_value_string_utf8(env, args[0], buf, bufSize, &len);
+        std::string bundleName = std::string(buf);
+
+        char buf2[bufSize];
+        napi_get_value_string_utf8(env, args[1], buf2, bufSize, &len);
+        std::string abilityName = std::string(buf2);
+
+        // Build the arguments for ohos-aa
+        std::string aaCmd = "/system/bin/cli_tool/executable/ohos-aa";
+        std::string subCmd = "start";
+        std::string optBundleName = "--bundlename";
+        std::string optAbilityName = "--abilityname";
+        std::vector<char*> execArgs;
+        execArgs.push_back(const_cast<char *>(aaCmd.c_str()));
+        execArgs.push_back(const_cast<char *>(subCmd.c_str()));
+        execArgs.push_back(const_cast<char *>(optBundleName.c_str()));
+        execArgs.push_back(const_cast<char *>(bundleName.c_str()));
+        execArgs.push_back(const_cast<char *>(optAbilityName.c_str()));
+        execArgs.push_back(const_cast<char *>(abilityName.c_str()));
+        execArgs.push_back(nullptr);
+
+        // Fork a child process to run ohos-aa
+        pid_t pid = fork();
+        if (pid < 0) {
+            napi_value result;
+            napi_create_int32(env, -1, &result);
+            return result;
+        }
+        if (pid == 0) {
+            // Child process: run the ohos-aa command
+            execvp(aaCmd.c_str(), execArgs.data());
+            const int exitExecFailed = 127;
+            _exit(exitExecFailed); // Exit if execvp fails
+        }
+        // Parent process: wait for the child process to exit
+        int status = 0;
+        waitpid(pid, &status, 0);
+        napi_value result;
+        napi_create_int32(env, WIFEXITED(status) ? WEXITSTATUS(status) : -1, &result);
+        return result;
     }
-    int status = 0;
-    waitpid(pid, &status, 0);
-    // Use WEXITSTATUS(status) to get the exit code
+
+    EXTERN_C_START
+    static napi_value Init(napi_env env, napi_value exports)
+    {
+        napi_property_descriptor desc[] = {
+            { "forkAndExecute", nullptr, ForkAndExecute, nullptr, nullptr, nullptr, napi_default, nullptr },
+        };
+        napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+        return exports;
+    }
+    EXTERN_C_END
     ```
 
 3. **Declare the native interface in ArkTS**: Declare the corresponding interface in Index.d.ts.
 
+    <!-- @[cli_start_declare](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/cpp/types/libentry/Index.d.ts) -->
     ```ts
     // Index.d.ts
     export const forkAndExecute: (bundleName: string, abilityName: string) => number;
     ```
 
-4. **Call the native interface from ArkTS**: Use an event such as a button click to invoke the native interface, which runs the CLI command.
+4. **Call the native interface from ArkTS**: Use an event such as a button click to invoke the native interface and run the CLI command to start the target app.
 
-    ```typescript
+    <!-- @[cli_start_index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/CliInvocation/entry/src/main/ets/pages/Index.ets) -->
+    ``` TypeScript
+    import { hilog } from '@kit.PerformanceAnalysisKit';
     import testNapi from 'libentry.so';
 
-    Button($r('app.string.button_start_target_app'))
-      .onClick(() => {
-        const ret = testNapi.forkAndExecute('com.example.myapp', 'EntryAbility');
-      })
+    const DOMAIN = 0x0000;
+
+    @Entry
+    @Component
+    struct Index {
+      @State message: string | Resource = 'Hello World';
+
+      build() {
+        Row() {
+          Column() {
+            Text(this.message)
+              .id('text_message')
+              .fontSize($r('app.float.page_text_font_size'))
+              .fontWeight(FontWeight.Bold)
+
+            Button($r('app.string.button_start_target_app'))
+              .id('button_start_target_app')
+              .margin({ top: 20 })
+              .onClick(() => {
+                const ret = testNapi.forkAndExecute('com.example.agentExtension', 'EntryAbility');
+                hilog.info(DOMAIN, 'testTag', 'forkAndExecute ret = %{public}d', ret);
+                this.message = ret === 0 ? $r('app.string.message_start_success') : $r('app.string.message_start_failed', ret);
+              })
+          }
+          .width('100%')
+        }
+        .height('100%')
+      }
+    }
     ```
+
+## Debugging and Verification
+
+Install and launch the sample app, then click **Start target application (ohos-aa)**. The sample reports success for a return value of 0 and failure for a nonzero value.
+
+![ohos-aa-pc-guide](figures/ohos-aa-pc.gif)

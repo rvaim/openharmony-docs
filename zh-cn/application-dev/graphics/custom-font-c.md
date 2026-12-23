@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍使用OH_Drawing_RegisterFont注册自定义字体并通过字体家族名应用于文本绘制，以及通过OH_Drawing_UnregisterFont注销字体的过程。"
+keywords: [自定义字体, 字体注册, 字体家族名, 可共享的字体集, 注销, ttf/otf]
+doctype: guide
+status: active
+---
+
 # 自定义字体的注册和使用（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->

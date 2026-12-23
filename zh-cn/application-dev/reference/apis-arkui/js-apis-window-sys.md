@@ -258,7 +258,7 @@ import { window } from '@kit.ArkUI';
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -266,8 +266,8 @@ import { window } from '@kit.ArkUI';
 
 | 名称       | 值   | 说明                          |
 | ---------- | ---- | ----------------------------- |
-| WINDOW_LAYOUT_MODE_CASCADE<sup>(deprecated)</sup>  | 0    | 表示使用层叠布局模式。层叠布局下，多个自由窗口层叠放置，以Z轴次序区分。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代枚举。|
-| WINDOW_LAYOUT_MODE_TILE<sup>(deprecated)</sup> | 1    | 表示使用平铺布局模式。平铺布局下，新打开的应用窗口出现在最右侧。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代枚举。|
+| WINDOW_LAYOUT_MODE_CASCADE<sup>(deprecated)</sup>  | 0    | 表示使用层叠布局模式。层叠布局下，多个自由窗口层叠放置，以Z轴次序区分。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代枚举。|
+| WINDOW_LAYOUT_MODE_TILE<sup>(deprecated)</sup> | 1    | 表示使用平铺布局模式。平铺布局下，新打开的应用窗口出现在最右侧。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代枚举。|
 
 ## window.minimizeAll<sup>9+</sup>
 minimizeAll(id: number, callback: AsyncCallback&lt;void&gt;): void
@@ -1149,6 +1149,64 @@ try {
 }
 ```
 
+## window.getAllWindowInfo
+
+getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
+
+获取所有窗口信息，包括应用窗口和系统窗口。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------------------- | ----------------------- |
+| Promise&lt;Array&lt;[WindowInfo](arkts-apis-window-i.md#windowinfo18)&gt;&gt; | Promise对象，返回窗口的相关信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | ------------------------------ |
+| 202     | Permission verification failed. A non-system application calls a system API. |
+| 801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 1300003 | This window manager service works abnormally. Possible cause: Internal task error. |
+
+**示例：**
+
+```ts
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let promise = window.getAllWindowInfo();
+  promise.then((data) => {
+    data.forEach((windowInfo) => {
+      console.info(`rect=${JSON.stringify(windowInfo.rect)}`);
+      console.info(`bundleName=${windowInfo.bundleName}`);
+      console.info(`abilityName=${windowInfo.abilityName}`);
+      console.info(`windowId=${windowInfo.windowId}`);
+      console.info(`windowStatusType=${windowInfo.windowStatusType}`);
+      console.info(`isFocused=${windowInfo.isFocused}`);
+      console.info(`globalDisplayRect=${JSON.stringify(windowInfo.globalDisplayRect)}`);
+      console.info(`displayId=${windowInfo.displayId}`);
+      console.info(`globalRect=${JSON.stringify(windowInfo.globalRect)}`);
+    });
+  }).catch((err: BusinessError) => {
+    console.error(`Failed. Cause code: ${err.code}, message: ${err.message}`);
+  });
+} catch (exception) {
+  console.error(`Panic. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
 ## window.getTopNavDestinationName<sup>20+</sup>
 
 getTopNavDestinationName(windowId: number): Promise&lt;string&gt;
@@ -1425,7 +1483,7 @@ setWindowLayoutMode(mode: WindowLayoutMode, callback: AsyncCallback&lt;void&gt;)
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1474,7 +1532,7 @@ setWindowLayoutMode(mode: WindowLayoutMode): Promise&lt;void&gt;
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2036,7 +2094,7 @@ detachLayoutToParentWindow(): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
-| 801     | Capability not supported. Function detachLayoutToParentWindow can not work correctly due to limited device capabilities.|
+| 801     | Capability not supported. Function detachLayoutToParentWindow cannot work correctly due to limited device capabilities.|
 | 202     | Permission verification failed. A non-system application calls a system API. |
 | 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed; 2. Internal task error.|
 | 1300003 | This window manager service works abnormally.|
@@ -4366,7 +4424,7 @@ setForbidSplitMove(isForbidSplitMove: boolean, callback: AsyncCallback&lt;void&g
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -4435,7 +4493,7 @@ setForbidSplitMove(isForbidSplitMove: boolean): Promise&lt;void&gt;
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 

@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍C++侧多语言、多行与多样式文本绘制，涵盖渐变文字、高对比度、行高行间距、省略号与断行策略，以及文本段落与阴影样式的拷贝复用。"
+keywords: [断词策略, 渐变色, 文本对齐, 装饰线, 可变字体, 高对比度, 省略号样式, 行首标点压缩, 文本阴影]
+doctype: guide
+status: active
+---
+
 # 复杂文本绘制与显示（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->

@@ -838,7 +838,7 @@ AppFreeze log files are stored in `/data/log/faultlog/freeze_ext`. The following
 ...
 ```
 
-The `.ts` paths in the JS frames are compiled output paths. Use SourceMap to map them back to locations in the `.ets` source files. For details about parsing compiled output paths, see [Exception Stack Parsing Principles: SourceMap Key Fields](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-exception-stack-parsing-principle#section1145914292713).
+The `.ts` paths in the JS frames are compiled output paths. Use SourceMap to map them back to locations in the `.ets` source files. For details about parsing compiled output paths, see [Exception Stack Parsing Principles: SourceMap Key Fields](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-exception-stack-parsing-principle#section1145914292713).
 
 ## AppFreeze Clustering
 

@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍字体引擎在文本排版、测量、绘制与显示方面的能力范围，涵盖字体管理、字体样式、文本排版、文本测量、文本绘制五大场景，以及实现流程。"
+keywords: [字体引擎, 文本排版, 文本测量, 文本绘制, 字体管理, 字体样式, 塑形, 文本显示]
+doctype: guide
+status: active
+---
+
 # 文本开发概述
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
