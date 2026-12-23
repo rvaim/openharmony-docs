@@ -90,7 +90,7 @@ Parameter invalid. The input parameter cannot be extended to add a marker.
 
 **可能原因**
 
-1. obj参数传入不可扩展的ArkTS对象。
+obj参数传入不可扩展的ArkTS对象。
 
 **处理步骤**
 
