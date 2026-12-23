@@ -56,7 +56,7 @@ When the system updates the key state information of a widget, it sends the widg
 
 ### Constraints
 
-In addition to [animation request constraints](arkts-ui-liveform-sceneanimation-development.md#parameter-request), the following limitations apply once an interactive widget enters the long-term activated state:
+In addition to [animation request constraints](arkts-ui-liveform-sceneanimation-development.md#animation-request), the following limitations apply once an interactive widget enters the long-term activated state:
 1. The system allows a maximum of five widgets in active state at a time. If more than five widgets are in active state, the widget that first switched to the active state will be deactivated.
 2. After an interactive widget successfully requests an animation, the current widget's animation will be interrupted and the widget will switch to the inactive state if any of the following conditions are met:
    - The [cancelOverflow](../reference/apis-form-kit/js-apis-app-form-formProvider.md#formprovidercanceloverflow20) API is called to cancel the animation.
