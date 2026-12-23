@@ -35,7 +35,7 @@ Flutter提供了PlatformView与Texture抽象组件，这些组件可使用系统
 ## 整体架构
 ArkWeb同层渲染特性主要提供两种能力：同层标签生命周期和事件命中转发处理。 
 
-同层标签生命周期主要关联前端标签（&lt;embed&gt;/&lt;object&gt;），同时命中到同层标签的事件会被上报到开发者侧，由开发者分发到对应组件树。在渲染机制上，开启同层渲染后，ArkWeb内核会将同层标签区域以纹理方式导出并提供surfaceId，应用侧通过BuilderNode绑定该surfaceId（RENDER_TYPE_TEXTURE模式）渲染ArkUI组件，组件画面再与Web页面内容同层合成显示。整体框架如下图所示：
+同层标签生命周期主要关联前端标签（&lt;embed&gt;/&lt;object&gt;），同时命中到同层标签的事件会被上报到开发者侧，由开发者分发到对应组件树。整体框架如下图所示：
 
 **图1** 同层渲染整体架构 
 
@@ -96,19 +96,19 @@ display，position，z-index，visibility，opacity，background-color，backgro
 
 - 不支持同层标签所在的应用页面缩放和[initialScale](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#initialscale9)、[zoom](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#zoom)、[zoomIn](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#zoomin)、[zoomOut](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#zoomout)等缩放接口。
 
-- 暂不支持键盘事件上报；鼠标、触摸板事件可通过[onNativeEmbedMouseEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedmouseevent20)回调上报（详见“同层渲染鼠标事件”小节）。
+- 从API版本20开始，完整模式支持鼠标左键、中键和右键，不支持hover和滚轮。
 
-- 支持默认将鼠标和触摸板左键事件（MousePress/MouseRelease/MouseMove）转换为触摸事件（TouchDown/TouchUp/TouchMove）上报。
+- 从API版本20开始，精简模式支持默认将鼠标和触摸板左键事件（MousePress/MouseRelease/MouseMove）转换为触摸事件（TouchDown/TouchUp/TouchMove）上报。
 
 **同层标签的可见状态变化：**
-当同层标签可见状态变化时触发[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)回调，该接口从API版本12开始支持。
+从API版本12开始，当同层标签可见状态变化时会触发[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)回调。
 
 - 支持同层标签相对于视口的可见状态上报。
 
 - 默认不支持由于同层标签CSS样式或尺寸变化导致的可见状态变化上报，具体规格参考[onNativeEmbedVisibilityChange](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedvisibilitychange12)。
 
 **同层渲染&lt;object&gt;标签内嵌param元素状态变化：**
-当同层渲染&lt;object&gt;内嵌标签param元素变化时触发[onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedobjectparamchange21)回调，该接口从API版本21开始支持。
+从API版本21开始，当同层渲染&lt;object&gt;内嵌标签param元素变化时会触发[onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedobjectparamchange21)回调。
 
 - 支持上报param元素的增加、修改、删除三种状态变化。
 
@@ -128,7 +128,7 @@ display，position，z-index，visibility，opacity，background-color，backgro
 
 - Web组件：仅支持一层同层渲染嵌套，不支持多层同层渲染嵌套。输入事件只支持滑动、点击、长按，不支持拖拽、旋转、缩放。
 
-- 涉及界面交互的ArkUI组件（如TextInput等）：建议在页面布局中使用Stack包裹同层组件容器（NodeContainer）与Web组件，并使NodeContainer要与&lt;embed&gt;/&lt;object&gt;标签对齐，以保障组件正常交互。如两者位置不一致，可能出现的问题有：TextInput/TextArea等附属的文本选择框位置错位（如下图）、LoadingProgress/Marquee等组件的动画启停与组件可见状态不匹配。
+- 涉及界面交互的ArkUI组件（如TextInput等）：建议在页面布局中使用Stack包裹同层组件容器与BuilderNode，并使两者位置一致，NodeContainer要与&lt;embed&gt;/&lt;object&gt;标签对齐，以保障组件正常交互。如两者位置不一致，可能出现的问题有：TextInput/TextArea等附属的文本选择框位置错位（如下图）、LoadingProgress/Marquee等组件的动画启停与组件可见状态不匹配。
 
   **图2** 未使用Stack包裹，TextInput的位置错位
 
@@ -1370,7 +1370,7 @@ struct Page{
   
 - 前端页面示例：
 
-  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在应用侧注册&lt;object&gt;标签及type类型。
+  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在ets侧注册&lt;object&gt;标签及type类型。
   ```html
   <!-- HAP's src/main/resources/rawfile/test4.html -->
   <!DOCTYPE html>
@@ -1599,7 +1599,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
 - 前端页面示例：
 
-  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在应用侧注册&lt;object&gt;标签及type类型。
+  示例代码使用&lt;embed&gt;标签，若使用&lt;object&gt;标签，请在ets侧注册&lt;object&gt;标签及type类型。
   ```html
     <!-- HAP's src/main/resources/rawfile/test.html -->
     <!DOCTYPE html>
@@ -1686,7 +1686,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   如果使用&lt;embed&gt;标签，需要显式书写embed，并且type类型以"native/"开头；如果使用&lt;object&gt;标签，需要注册&lt;object&gt;标签及type类型。
 
 ### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位的解决方法
-首先，需使用Stack包裹同层组件容器（NodeContainer）和Web组件。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
+首先，需使用Stack包裹同层组件容器和BuilderNode。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
 <!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
 
 ``` TypeScript
